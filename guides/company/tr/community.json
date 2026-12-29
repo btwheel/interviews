@@ -1,0 +1,49 @@
+{
+  "id": "community",
+  "name": "Topluluk",
+  "question": "Kim kime yardım ediyor, barışı kim koruyor ve herkesin önünde bizi kim temsil ediyor?",
+  "blind": "Diğer ekipler ürünü ve pazarlamayı görür. Topluluk ise ürünü kullanan, birbiriyle konuşan ve markanın onlar için ne anlama geldiğine karar veren insanları görür. Orada sessizlik de bir sinyaldir.",
+  "own": [
+    "Üyeler, cevap destekten daha hızlı geldiğinde ve kendileri saygı kazandığında birbirine yardım eder. Tasarımı buna göre yap, paylaşım sayısına göre değil.",
+    "Kurallar kısa, yazılı ve herkese, kurucu dahil, aynı biçimde uygulanmalı.",
+    "İlk yüz üye tek tek seçilir ve tek tek konuşulur. Kalabalık kendiliğinden oluşmaz.",
+    "Herkesin önündeki yanıtlar ürünün parçasıdır. Yavaş ya da savunmacı bir yanıt, hâlâ karar vermekte olan herkes tarafından okunur."
+  ],
+  "words": [
+    { "term": "Moderation (moderasyon)", "meaning": "Kurallara aykırı paylaşımları kaldırmak ya da gizlemek, aynı ihlali tekrarlayanlara uyarı ya da yasak vermek." },
+    { "term": "Code of conduct (davranış kuralları)", "meaning": "Davranışa dair kısa yazılı kurallar. İhlalden sonra ne olacağını da söyler, böylece kararlar her seferinde aynı görünür." },
+    { "term": "Escalation path (yükseltme yolu)", "meaning": "Moderatörün çözemediği sorunlar için yazılı yol: hukuki tehdit, taciz ya da güvenlik bildirimi gibi." },
+    { "term": "Champion (gönüllü destekçi)", "meaning": "Ekstra yardım görevi verilen ve güvenilen üye. Net sınırları ve ekibe bildirme yolu olmalı." },
+    { "term": "Lurker (sessiz izleyici)", "meaning": "Okuyan ama hiç yazmayan üye. Sayıları tek başına bir şey söylemez; geri dönmelerini sağlayanın ne olduğunu sor." },
+    { "term": "Time to first reply (ilk yanıt süresi)", "meaning": "Yeni bir paylaşımla ilk faydalı yanıt arasındaki saat. Uzun bekleme, insanlara gitmeyi öğretir." },
+    { "term": "Brigading (koordineli saldırı)", "meaning": "Birçok hesabın bir üyeye ya da paylaşıma birlikte saldırması, çoğu zaman topluluk dışından. Hızlı yanıt ve kanıt saklamak gerekir." },
+    { "term": "Ban (kalıcı uzaklaştırma)", "meaning": "Birini topluluktan çıkarmak. Kararın nedenini sonradan açıklayabilmek için kaydını tut." },
+    { "term": "Public relations (halkla ilişkiler, PR)", "meaning": "Şirketin basında ve kamuoyunda nasıl göründüğü üzerine bilinçli çalışma. Topluluk üyelerin yaptığıdır; PR ise şirketin kendi sesidir." }
+  ],
+  "start": [
+    "Gelecekteki üyelerinin şu an nerede konuştuğunu yaz ve her yerde son 30 paylaşımı oku.",
+    "İlk 20 kişiyi adıyla davet et. Her birine hangi sorunun çözülmesini istediğini sor ve cevapları onların kendi kelimeleriyle yaz.",
+    "Tutabileceğin bir yanıt süresi koy, örneğin bir iş günü. Değiştirmeden önce bu süreyi dört hafta tut."
+  ],
+  "talk": [
+    { "ask": "Bir üye ilk kez kuralı çiğnediğinde ne oldu ve ilk saatte ne yaptın?", "listen": "Somut bir örnek, kullanılan yazılı kural, kararı kimin verdiği ve kararın üyeye ve diğerlerine nasıl anlatıldığı." },
+    { "ask": "İlk yüz üyeyi nasıl seçtin ve yolda kimleri kaybettin?", "listen": "Adı belli kaynak kanallar, tek tek yapılan davetler ve her kayıp için dürüst bir neden. Yalnızca toplam sayı yetmez." },
+    { "ask": "Hakkımızda bir şikâyet herkesin önünde yayıldığında ne dedin ve hangi sırayla?", "listen": "Hızlı ve olgusal bir yanıt, yalnızca gerektiği yerde özür ve adını sayabildikleri bir değişiklik." }
+  ],
+  "prompt": "Küçük yazılım ve hizmet işleri için forum ve üye grupları kurmuş bir topluluk yöneticisisin. Ürünüm: [ne yapıyor, kimin için]. Topluluğum: [nerede, örneğin forum, Discord sunucusu veya grup sohbeti], şu an aktif üye sayısı: [sayı], konuştukları konular: [konular].\n1. En fazla on kuraldan oluşan yazılı bir davranış kuralı öner. Her kural için ilk ve ikinci ihlalde ne olacağını yaz.\n2. İlk yüz üyeye nasıl ulaşacağımı planla: şu an zaten toplandıkları kanalları say ve her gruba gönderilecek mesajı yaz.\n3. İlk yanıt için hedef süresi olan bir yanıt politikası yaz. Bana ya da bir avukata gitmesi gereken durumları ayrı bir listede ver.\nEksik bir sayı varsa bana sor. Kaynağını ve yılını vermeden topluluklarla ilgili istatistik kullanma. Hangi kısımların kayıtlı olduğum ülkeye ve platformun kendi kurallarına bağlı olduğunu belirt.",
+  "check": [
+    "Her kural ya da sayı için AI'dan kaynak iste. Sonra kaynağı aç ve AI'ın iddia ettiğini gerçekten söyleyip söylemediğini kontrol et.",
+    "Örnek yanıtlar iste, yüksek sesle oku ve gerçek bir üyenin böyle yazıp yazmayacağını sor. Sıcak ama genel bir dil zayıf bir cevabın işaretidir.",
+    "Tavsiyeyi kendi durumunda dene. Her konudaki her topluluğa uyuyorsa senin için yazılmamıştır."
+  ],
+  "call": "Bir üye hukuki tehdit savurduğunda, başkasının kişisel verisini paylaştığında ya da bir güvenlik riskini bildirdiğinde. O zaman ülkende yetkili bir avukata danış ve ne yapıldığının kaydını tut.",
+  "links": [
+    { "to": "growth", "why": "Growth yeni üye getirir. Topluluk, onların kalıp başkalarına anlatıp anlatmayacağına karar verir." },
+    { "to": "support", "why": "Herkesin önünde sorulan soruların çoğu destek sorusudur. Topluluk yanıtları, desteğin verdiği sürelerle uyuşmalıdır." },
+    { "to": "legal", "why": "Konuşma, kişisel veri ve hesap silme kurallarını hukuk ekibi belirler. Bir şikâyet yüzünden birini yasaklamadan önce sor." }
+  ],
+  "sources": [
+    { "title": "Online community, Wikipedia", "url": "https://en.wikipedia.org/wiki/Online_community", "evidence": "An online community can act as an information system where members can post" },
+    { "title": "Content moderation, Wikipedia", "url": "https://en.wikipedia.org/wiki/Content_moderation", "evidence": "Content moderation can result in a range of outcomes, including blocking and visibility moderation such as shadow banning" }
+  ]
+}

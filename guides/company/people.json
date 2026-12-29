@@ -1,0 +1,51 @@
+{
+  "id": "people",
+  "name": "People",
+  "question": "Who do we need, how do we hire them fairly, and how do we part ways well?",
+  "blind": "Other teams see roles on a chart. People sees the person in each role: how they are found, paid, trained, given feedback and let go, and the law that applies at each step.",
+  "own": [
+    "A job description lists results and the first ninety days, not a wish list of every skill you hope to find.",
+    "Ask every candidate the same questions and score each answer on a written scale before you compare candidates.",
+    "Contractors and employees differ in law and tax. The label on the contract does not decide it; the way the work is done does.",
+    "Equity is not a cash bonus. Its vesting, exercise and tax rules differ by country and by contract, so read them before you grant it."
+  ],
+  "words": [
+    { "term": "Job description", "meaning": "The purpose of the role, its main results, who it reports to and the skills it needs, written so a candidate can judge their own fit." },
+    { "term": "Structured interview", "meaning": "The same questions, in the same order, with a scoring guide for every candidate. It is more reliable than an open chat." },
+    { "term": "Onboarding", "meaning": "The first weeks: accounts and tools, first tasks, a named buddy and clear goals for the first ninety days." },
+    { "term": "Probation period", "meaning": "A trial period at the start of employment. Its rules on notice and dismissal depend on the country." },
+    { "term": "Contractor", "meaning": "A person who works for you on their own business terms. Whether someone is a contractor depends on how the work is controlled." },
+    { "term": "Compensation", "meaning": "Salary, bonus, benefits and equity together. Compare offers on the whole package, not on the salary alone." },
+    { "term": "Equity", "meaning": "A share of the company given to staff, often as options. Read the vesting schedule and the exercise terms before accepting." },
+    { "term": "Vesting", "meaning": "The schedule on which granted equity becomes the person's own. A cliff means nothing vests before a set date." },
+    { "term": "Performance feedback", "meaning": "Regular, specific talk about results and behavior, written down, so both sides know what changed and why." },
+    { "term": "Termination", "meaning": "Ending employment for reasons the law accepts. Notice, pay and documents required vary by country." }
+  ],
+  "start": [
+    "Write a one-page job description for your first hire: the three results they must deliver in 90 days, who they report to, and the pay range you can afford.",
+    "Write five questions that test those results, and one scoring scale from 1 to 4 with a note for each score. Use it for every candidate.",
+    "Before you pay anyone, write down what the work is, who sets its hours and tools, and whether the person also works for others. Ask a lawyer or the tax office to confirm."
+  ],
+  "talk": [
+    { "ask": "Which interview question best predicted your good hires, and what did you check before you trusted it?", "listen": "A question tied to a real result, scores compared with later performance, and a note on how they checked for bias." },
+    { "ask": "How did you decide between a contractor and an employee for your first role?", "listen": "Who controls the hours and the method, who supplies the tools, whether the person is exclusive, and what legal check they did, not only the contract label." },
+    { "ask": "Why did the last person leave, and what did you do in their final conversation?", "listen": "An honest reason, a documented process, and what they changed for the next person." }
+  ],
+  "prompt": "You are an employment adviser who has set up hiring and payroll for small companies. My company: [what it does, number of staff, country]. The role I want to fill: [title, main results for the first 90 days, reporting line, pay range I can afford]. Whether the person will work only for me, and how I will control hours and tools: [details].\n1. Write a job description with the results, the first 90 days and the required skills, without a list of wishes.\n2. Write five structured interview questions tied to those results and a 1 to 4 scoring guide for each question.\n3. Decide with me whether this should be an employee or a contractor. List the facts that point each way under the law of [country], with the official source for each rule you name.\nIf a fact or a pay figure is missing, ask me for it. Do not quote a salary survey unless you give its name, year and source. Mark every point a local employment lawyer or the tax office must confirm.",
+  "check": [
+    "Ask for the local rule and its source before any answer on hiring or dismissal. An answer that names no country cannot be used.",
+    "Check each salary figure against public salary surveys you can open yourself, and ask the AI where its numbers come from.",
+    "Read any sample contract the AI writes against your country's law. A generic clause can be void or illegal there."
+  ],
+  "call": "Before a dismissal or a dispute, for equity grants, for union or works council matters, or when you hire someone in another country. Use an employment lawyer and a local payroll provider.",
+  "links": [
+    { "to": "legal", "why": "Employment contracts, contractors and dismissals carry legal duties. Legal must check each one before it is signed." },
+    { "to": "finance", "why": "Salaries and equity grants change the cash plan and the future cost of each role. Finance must see them first." },
+    { "to": "operations", "why": "Hiring is slow when a process has no owner. Operations writes the steps and the handover for each role." }
+  ],
+  "sources": [
+    { "title": "Structured interview, Wikipedia", "url": "https://en.wikipedia.org/wiki/Structured_interview", "evidence": "Structured interviews have been advocated for use in the hiring process as well" },
+    { "title": "Vesting, Wikipedia", "url": "https://en.wikipedia.org/wiki/Vesting", "evidence": "The vesting schedule is most often a pro-rata monthly vesting over the period with a six or twelve month cliff" },
+    { "title": "Independent contractor, Wikipedia", "url": "https://en.wikipedia.org/wiki/Independent_contractor", "evidence": "A lot of workers that fulfill gigs are often hired as independent contractors" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "partnerships",
+  "name": "Ortaklıklar",
+  "question": "Seninle birlikte kim satış yapabilir ya da teslim edebilir ve karşılığında her biri ne alır?",
+  "blind": "Diğer ekipler ürünü yapar ve doğrudan satar. Ortaklıklar ise senin ulaşamadığın alıcılara ulaşan başkalarını bulur ve iki tarafa da adil gelen koşulları yazar.",
+  "own": [
+    "Bir ortak, ürününü alıcısına anlatabildiği zaman para kazanır. İmzalamadan önce bunu, adını verebileceği gerçek bir müşteriyle kontrol et.",
+    "Gelir paylaşımının açık bir tabanı olmalı: fiyatın brüt mü net mi hesaplandığı, dönem, ücretleri ve iadeleri kimin ödediği ve ödemenin ne zaman yapıldığı.",
+    "Kanal çatışması, bir ortak ile kendi satış ekibin aynı alıcının peşine düştüğünde başlar. İlk anlaşmadan önce bunun kuralını koy.",
+    "Demoda çalışan bir entegrasyon, günlük kullanımda aksayabilir. Tanıtmadan önce ne kadar destek talebi yaratacağını say."
+  ],
+  "words": [
+    { "term": "Reseller (satış ortağı)", "meaning": "Senden alıp kendi müşterilerine satan, genelde bir marj tutan ortak." },
+    { "term": "Referral partner (yönlendirme ortağı)", "meaning": "Ürünü kendisi satmadan, bir ücret ya da pay karşılığında sana potansiyel müşteri gönderen ortak." },
+    { "term": "Affiliate (bağlı ortak)", "meaning": "Gönderdiği her satış ya da kayıt için komisyon alan kişi ya da firma. Genelde bir bağlantıyla izlenir." },
+    { "term": "Revenue share (gelir paylaşımı)", "meaning": "Bir anlaşmanın getirdiği paranın, sabit bir taban ve sabit bir dönemle bölüşülmesi." },
+    { "term": "Integration (entegrasyon)", "meaning": "Ürününle başka bir araç arasında bağlantı. Veri, elle bir adım atmadan iki taraf arasında akar." },
+    { "term": "Co-marketing (ortak pazarlama)", "meaning": "Bir webinar ya da vaka çalışması gibi, iki tarafın mesajı kabul ettiği ve maliyeti paylaştığı ortak tanıtım." },
+    { "term": "Channel conflict (kanal çatışması)", "meaning": "Bir ortakla kendi satış ekibin arasında aynı alıcı, fiyat ya da bölge üzerine anlaşmazlık." },
+    { "term": "Partner program (ortak programı)", "meaning": "Ortaklara verdiğin yazılı kurallar, avantajlar ve destek: indirimler, eğitim, anlaşma koruması ve bir iletişim kişisi." },
+    { "term": "Deal registration (anlaşma kaydı)", "meaning": "Bir ortağın adı geçen anlaşmasını belli bir süre koruyan kural. İki taraf aynı alıcının peşine düşmez." },
+    { "term": "Territory (bölge)", "meaning": "Anlaşma kapsamında bir ortağın satabileceği alıcılar, ülkeler ya da segmentler." }
+  ],
+  "start": [
+    "Alıcılarına zaten hizmet veren ve sana rakip olmayan on şirketi listele. Her birinin seninle çalışarak ne kazanabileceğini yaz.",
+    "Tek sayfalık bir koşul taslağı yaz: her tarafın ne yaptığı, gelir paylaşımı ve tabanı, ödeme tarihi, iade kuralı ve müşterinin kime ait olduğu.",
+    "Tek bir ortakla altı haftalık bir pilot yürüt. Potansiyel müşterileri, kazanılan anlaşmaları, destek taleplerini ve ortağın yeniden yönlendirip yönlendirmeyeceğini takip et."
+  ],
+  "talk": [
+    { "ask": "Müşterilerinden hangileri bizim aracımızı seninkinin yanında zaten kullanıyor ve bu konuda ne diyorlar?", "listen": "Gerçek müşterilerden, her birinin çözdüğü sorunla birlikte adı konmuş kullanım senaryoları. Genel bir iddia değil." },
+    { "ask": "Ürünümüzü satsaydın alıcıların önce ne sorardı ve bunu kim yanıtlardı?", "listen": "Belirli bir itiraz ve cevabın sahibi: eğitim, destek ya da bir vaka çalışması." },
+    { "ask": "Altı ay sonra bizi alıcı yönlendirmeyi bırakmana ne sebep olurdu?", "listen": "Geç ödeme, zayıf destek, aynı alıcı için çekişme ya da bir ürün değişikliği gibi açık bir cevap. Her biri yazılacak bir kurala dönüşür." }
+  ],
+  "prompt": "Yazılım şirketleri için satış ortaklığı, yönlendirme ve entegrasyon programları kurmuş bir ortaklık yöneticisisin. Ürünüm: [ne yaptığı, fiyatı, hedef alıcılar]. Değerlendirdiğim ortaklar ve her birinin kime ne sattığı: [liste]. Karşılayabileceğim gelir paylaşımı ve kullanacağım taban: [yüzde, brüt ya da net]. Kendi satış ekibim ve üzerinde çalıştığı alıcılar: [liste].\n1. Benim durumum için ortak türlerini sırala (satış ortağı, yönlendirme, bağlı ortak, entegrasyon, ortak pazarlama) ve nedenini açıkla.\n2. Taban, dönem, ödeme tarihi, iade kuralı, bölge ve iki tarafın da istediği bir anlaşmanın kuralını içeren bir koşul taslağı yaz.\n3. Devam etmek için görmem gereken sayıyı ve durmam gerektiğini gösteren sayıyı içeren altı haftalık bir pilot planı ver.\nOrtakların nasıl davrandığına ya da bir programın ne kazandığına dair her iddia için bir kaynak göster. Başka bir şirketin gelir paylaşım oranını kaynağı olmadan bir ölçüt olarak kullanma. Eksik bir sayı varsa bana sor.",
+  "check": [
+    "Yapay zekânın bir ortağın erişimi ya da geliri için kullandığı sayıları iste. Bunları yapay zekânın hafızasıyla değil, ortağın kendi yayımladığı rakamlarla karşılaştır.",
+    "Gelir paylaşımı hesabını bir örnek satış üzerinde elle kontrol et. Yanlış bir taban, bütün anlaşmayı değiştirir.",
+    "Her ürüne uyabilecek fikirlere dikkat et. Bu ortağın diğerlerinde olmayan neyi olduğunu ve alıcılarının zaten ondan alıp almadığını sor."
+  ],
+  "call": "Şirketler arasında para akışı olduğunda, münhasır bir bölge söz konusuysa ya da bağlı ortaklar para veya sonuç hakkında açık iddialarda bulunuyorsa, bir avukatı ve bir muhasebeciyi çağır.",
+  "links": [
+    { "to": "marketing", "why": "Ortak pazarlama ve ortakların içerikleri, kendi mesajınız kadar disiplin gerektirir." },
+    { "to": "finance", "why": "Gelir paylaşımının hesabı ve ödeme zamanlaması finans kontrolü ister." },
+    { "to": "legal", "why": "Münhasırlık, veri paylaşımı ve ortakların açıklama kuralları hukuki inceleme ister." }
+  ],
+  "sources": [
+    { "title": "Affiliate marketing, Wikipedia", "url": "https://en.wikipedia.org/wiki/Affiliate_marketing", "evidence": "affiliates receive a commission for each visit, signup or sale they generate for a merchant" },
+    { "title": "Channel conflict, Wikipedia", "url": "https://en.wikipedia.org/wiki/Channel_conflict", "evidence": "disagreement or competition among members of a marketing channel over goals, roles, resources" }
+  ]
+}

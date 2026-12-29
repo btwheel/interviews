@@ -1,0 +1,26 @@
+name: "A correction or a better source"
+description: "Something here is wrong, old or could be explained better."
+title: "Improve: "
+labels: ["content"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "Which page?"
+      description: "The address of the page"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "What should change?"
+      description: "The sentence that is wrong, or what is missing."
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: "The source"
+      description: "A link to the page that proves it. For a book: title, author and chapter."
+    validations:
+      required: false

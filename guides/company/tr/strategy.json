@@ -1,0 +1,50 @@
+{
+  "id": "strategy",
+  "name": "Strateji",
+  "question": "Hangi sorunu, kime çözüyoruz ve neden bizi seçsinler?",
+  "blind": "Diğer ekipler istenen şeyi yapar. Strateji ise hiç yapılıp yapılmayacağına, kime yapılacağına ve neyin reddedileceğine karar verir. Diğer bütün seçimler bundan çıkar.",
+  "own": [
+    "Önce tek bir müşteri grubu ve canını yakan tek bir sorun seç. Herkese hitap eden ürünü kimseye satmak zordur.",
+    "Yalnızca müşterinin hissettiği bir konuda belirgin şekilde iyi olduğun ve bir rakibin hızla kopyalayamayacağı yerde kazanırsın.",
+    "Hayır demek de stratejinin parçası. Uç bir durum için eklenen her özellik ana müşteriden zaman çalar.",
+    "Müşterinin bugün kullandığı alternatifi adlandır, hiçbir şey yapmamak dahil. Asıl rakibin çoğu zaman odur."
+  ],
+  "words": [
+    { "term": "Target customer (hedef müşteri)", "meaning": "Sorunu en sık yaşayan ve en çok hisseden belirli grup. Ürünü kullanabilecek herkes değil." },
+    { "term": "Positioning (konumlandırma)", "meaning": "Müşterinin seni zaten bildiği seçeneklerin yanına nasıl koyduğu. Ne olmak istediğin değil, neyi iyi yaptığın belirler." },
+    { "term": "Competitive alternative (rakip alternatif)", "meaning": "Müşterinin sorunu bugün çözmek için kullandığı şey: bir tablo, bir telefon görüşmesi ya da hiçbir şey yapmamak." },
+    { "term": "Differentiation (farklılaşma)", "meaning": "Müşterinin değer verdiği ve bir rakibin kopyalamasının pahalı olacağı gerçek fark. Örneğin bir süreç, veri ya da güven." },
+    { "term": "Jobs to be done (yapılacak iş yaklaşımı)", "meaning": "Müşterilerin bir ürünü belirli bir işi yapmak için tuttuğu fikri. Gerçek rakibi ürün kategorisi değil, bu iş gösterir." },
+    { "term": "Opportunity cost (fırsat maliyeti)", "meaning": "Tek bir seçime zaman ya da para harcayınca vazgeçtiğin şey. Her evet bu maliyeti taşır, sayılmasa bile." },
+    { "term": "Switching cost (geçiş maliyeti)", "meaning": "Müşterinin başka bir ürüne geçerken kaybettiği zaman, para ya da emek. Müşteriyi tutar ama ürününü sevdirmez." },
+    { "term": "Wedge (giriş noktası)", "meaning": "Müşterinin hızla satın aldığı dar bir ilk kullanım. Ürün sonra bundan daha geniş bir şeye büyüyebilir." },
+    { "term": "Market segment (pazar segmenti)", "meaning": "Ortak bir ihtiyacı, bütçesi ya da durumu olan müşteri grubu. Önce birine hizmet verip sonra genişlersin." }
+  ],
+  "start": [
+    "Müşteriyi, sorunu ve bugün kullandıkları alternatifi birer satır olarak yaz. Yazamıyorsan önce beş müşteriyle daha konuş.",
+    "Önümüzdeki altı ayda yapmayacağın üç şeyi listele. Ekibine sor, bunlardan hangisini savunacaklarını.",
+    "Beş müşteriye bugünkü çözümü neden seçtiklerini sor. Tahminini değil, onların kelimelerini yaz."
+  ],
+  "talk": [
+    { "ask": "Reddettiğin müşteri kim ve sen reddettiğinde onlar neyi kaybediyor?", "listen": "Adı belli bir grup ve reddetmenin gerçek bedeli. Ürünü kullanabilecek herkesin listesi değil." },
+    { "ask": "Müşteriler bugün bizim yerimize ne kullanıyor ve neyin onları geçirir?", "listen": "Gerçek alternatif, hiçbir şey yapmamak dahil, ve bir tetikleyici: son tarih, maliyet ya da bir arıza." },
+    { "ask": "Bizi geçmek için bir rakibin neyi kopyalaması gerekir ve bu ne kadar sürer?", "listen": "Belirli bir varlık ya da süreç ve dürüst bir süre. 'Her şeyi kopyalarlar' bir cevap değil." }
+  ],
+  "prompt": "Küçük şirketlerin ilk pazarını seçmesine yardım etmiş bir strateji danışmanısın. Ürünüm: [ne yaptığı, tek cümleyle]. Hizmet verdiğimi düşündüğüm müşteri grubu: [kim oldukları, kaç kişi oldukları, nerede oldukları]. Çözdüğüm sorun ve müşterilerin bugün bunu nasıl çözdüğü: [anlat]. Şu an kullandıkları araçlar ya da şirketler: [liste]. Ekibimin önümüzdeki altı ayda yapabileceği şeyler: [kişi, beceri, bütçe].\n1. Stratejimi dört satırda yaz: hedef müşteri, sorun, alternatif, kazanma nedeni. Her satır 25 kelimeyi geçmesin.\n2. Bu dört satırdaki en zayıf üç varsayımı adlandır. Her biri için iki haftada nasıl test edebileceğimi söyle.\n3. Önümüzdeki altı ay yapmamam gereken üç şeyi listele ve her reddetmenin maliyetini yaz.\n4. Hâlâ ihtiyacın olan her bilgiyi bana sor. Yaptığın her pazar büyüklüğü ya da rakip iddiası için kaynağını ver, bilmiyorsan bunu açıkça söyle.",
+  "check": [
+    "Her pazar büyüklüğü ve rakip iddiası için kaynak iste, sonra o kaynağı aç. Kaynaksız cevap bir görüştür.",
+    "Adı geçen her rakibi bugün kendi sitesinde kontrol et. Yapay zekânın uydurduğu bir rakip ayını boşa harcar.",
+    "Aynı plan pazarındaki her şirkete uyuyorsa çok geneldir. Hangi müşterilere hizmet vermeyeceğini sor."
+  ],
+  "call": "Yeni bir pazara ya da ürüne bir yıldan uzun süre paranın büyük kısmını bağlayacaksan. Pazarını bilen deneyimli bir danışman planı önce kontrol etmeli.",
+  "links": [
+    { "to": "product", "why": "Strateji müşteriyi seçer. Ürün, o müşterinin neye ihtiyacı olduğunu bulur." },
+    { "to": "pricing", "why": "Konumun, hangi farkın para etmeye değer olduğunu söyler. Fiyatlandırma rakamı belirler." },
+    { "to": "marketing", "why": "Pazarlama seçilen müşteriye konumunu anlatır. Konumu kendisi uyduramaz." },
+    { "to": "finance", "why": "Finans, seçilen pazarın planı nakdinle ödeyip ödeyemeyeceğini kontrol eder." }
+  ],
+  "sources": [
+    { "title": "Startup Ideas, Paul Graham", "url": "https://paulgraham.com/startupideas.html", "evidence": "And yet by far the most common mistake startups make is to solve problems no one has" },
+    { "title": "Positioning (marketing), Wikipedia", "url": "https://en.wikipedia.org/wiki/Positioning_(marketing)", "evidence": "Brand and product positioning methods include product differentiation" }
+  ]
+}

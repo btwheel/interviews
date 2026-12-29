@@ -1,0 +1,52 @@
+{
+  "id": "data",
+  "name": "Veri",
+  "question": "Neyi ölçüyoruz ve sayıların söylediğine güvenebilir miyiz?",
+  "blind": "Diğer ekipler sayı bildirir. Veri ise her sayının ne anlama geldiğini, nasıl sayıldığını, örneklemin yeterince büyük olup olmadığını ve bir değişikliğin sonucu gerçekten yaratıp yaratmadığını ya da yalnızca onunla birlikte geldiğini kontrol eder.",
+  "own": [
+    "Her metriğe bakmadan önce tanımını yaz. 'Aktif kullanıcı' tüm şirket için tek bir şey anlamalı.",
+    "Yukarı çıkan bir grafik nedenin kanıtı değildir. Değişikliği almayan bir grupla karşılaştır.",
+    "Küçük örneklem gürültülü bir sayı verir. Örneklem büyüklüğünü, sonuç iyi göründüğünde değil, testten önce belirle.",
+    "Kötü veri, biri kontrol edene kadar iyi veri gibi görünür. Sayılarını her ay bağımsız bir kaynakla karşılaştır."
+  ],
+  "words": [
+    { "term": "Metric (metrik)", "meaning": "Bir hedefi izleyen sayı; neyin sayıldığı, hangi dönem ve hangi veriden alındığı yazılı olmalı." },
+    { "term": "Event (olay)", "meaning": "Üründe kaydedilen tek bir eylem, örneğin kaydın tamamlanması. Her olayın net bir adı, zamanı ve sahibi olmalı." },
+    { "term": "Funnel (huni)", "meaning": "Bir hedefe doğru kullanıcının attığı adımlar ve her adımdaki sayı. Çoğu insanın nerede ayrıldığını gösterir." },
+    { "term": "Segment (segment)", "meaning": "Kullanıcıların ülke, plan ya da ilk kaynak gibi bir kurala göre seçilmiş bir parçası. Segmentler arasında sonuçlar çok farklı olabilir." },
+    { "term": "Sample size (örneklem büyüklüğü)", "meaning": "Bir testin sonucuna güvenilebilmesi için kaç kullanıcı ya da olay gerektiği. Ne kadar küçük bir değişikliği görmek istediğine bağlıdır." },
+    { "term": "Statistical significance (istatistiksel anlamlılık)", "meaning": "Bu büyüklükte bir farkın yalnızca şansla ne sıklıkla çıkacağı. Değişikliğin büyük ya da faydalı olduğunu söylemez." },
+    { "term": "Confounder (karıştırıcı etken)", "meaning": "Hem değişikliği hem sonucu etkileyen üçüncü bir faktör. Değişiklik aslında neden değilken neden gibi görünmesine yol açabilir." },
+    { "term": "Correlation (korelasyon)", "meaning": "İki sayının birlikte hareket ettiği bir ilişki. Hangisinin diğerine neden olduğunu göstermez." },
+    { "term": "Data quality (veri kalitesi)", "meaning": "Verinin ne kadar eksiksiz, doğru ve güncel olduğu. Tekrarlı kayıtlar, eksik değerler ve yanlış saat dilimleri sık görülen hatalardır." },
+    { "term": "Dashboard (gösterge paneli)", "meaning": "Bir karar için metrik sayfası. Sahibi ve sorusu olmayan bir gösterge paneli genelde görmezden gelinir." }
+  ],
+  "start": [
+    "Üç ana metriğinin tanımını yaz: neyin sayıldığı, hangi olaydan, hangi dönemde. Bunu gösterge paneliyle yan yana koy.",
+    "Test etmeyi planladığın bir değişiklik seç. Başlamadan önce değişmesi gereken sayıyı, gereken örneklem büyüklüğünü ve bitiş tarihini yaz.",
+    "Analitikteki bir sayıyı, ödeme ya da mağaza kaydındaki aynı sayıyla karşılaştır. Farkı ve muhtemel nedenini yaz."
+  ],
+  "talk": [
+    { "ask": "Ana metriklerimizin her birinin tanımı ne ve o tanımın sahibi kim?", "listen": "Sahibi olan yazılı tanımlar; 'aktif' ne demek sorusuna ortak bir his değil." },
+    { "ask": "Örneklem büyüklüğünü nasıl belirledin ve hangi sonuç testi durdurmana neden olurdu?", "listen": "Testten önce yapılmış bir hesap ya da kural ve yazılı durdurma koşulu." },
+    { "ask": "Bu değişikliği başka hangi faktör açıklayabilir ve bunu nasıl eledin?", "listen": "Mevsimsel etki ya da fiyat değişikliği gibi adlandırılmış bir alternatif ve ona karşı yapılmış bir kontrol." }
+  ],
+  "prompt": "Küçük ürün ekipleri için metrik ve deney kurmuş kıdemli bir veri analistisin. Ürünüm: [ne yaptığı, kimin için]. Ana hedef metriğim ve tam tanımı: [tanım; olay, dönem ve varsa filtreyle]. Kaydettiğim olaylar ve nerede: [liste, aracıyla]. Test etmek istediğim değişiklik ve bu sayının oynamasını beklediğim değer: [anlat; mevcut değer ve tarih aralığıyla]. Haftada kullanıcı ya da ziyaret sayısı: [sayı].\n1. Metrik tanımımda tekrarlı kayıtlar, saat dilimleri ve test hesapları gibi boşlukları kontrol et. Her boşluğu listele.\n2. Beklediğim değişikliği yakalamak için gereken örneklem büyüklüğünü hesapla. Formülü ve her girdiyi göster.\n3. Bu sayıdaki bir değişikliği açıklayabilecek üç başka faktör adlandır ve her birini nasıl kontrol edebileceğimi söyle.\n4. Durdurma kuralını yaz: test ne zaman biter, hangi sonucu kabul ederim ve sonuç belirsizse ne yaparım.\nEksik bir sayı varsa bana sor. Kullandığın istatistik formülünün ya da kıyas değerinin kaynağını göster.",
+  "check": [
+    "Örneklem büyüklüğünü ayrı bir hesap makinesiyle ya da ders kitabı formülüyle yeniden hesapla. İki farklı cevap bir girdinin yanlış olduğunu gösterir.",
+    "Yapay zekâya sonucu her gün kontrol etseydin ne olacağını sor. Doğru bir cevap erken durmaya karşı uyarır.",
+    "Metrik tanımını aracındakiyle karşılaştır. Kelimeler farklıysa sayılar da farklı olur."
+  ],
+  "call": "Bir para ya da hukuki karar bir sonuca bağlıysa, yatırımcıya ya da müşteriye sayı yayımlıyorsan ya da veride kişisel bilgi varsa. Bir veri koruma uzmanı kurulumu incelemeli.",
+  "links": [
+    { "to": "growth", "why": "Büyüme, insanların hangi adımda kaybolduğunu sorar. Veri her adımdaki sayıyı verir." },
+    { "to": "product", "why": "Ürün neyin değişeceğine karar verir. Veri, değişikliğin işe yarayıp yaramadığını söyler." },
+    { "to": "legal", "why": "Hukuk, hangi kişisel veriyi ne kadar süreyle saklayabileceğini söyler." },
+    { "to": "engineering", "why": "Mühendislik olayları kurar. Her olay adının tek bir ortak listede bir kez sabitlenmesini iste." }
+  ],
+  "sources": [
+    { "title": "How Not To Run an A/B Test, Evan Miller", "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html", "evidence": "Repeated significance testing always increases the rate of false positives" },
+    { "title": "Correlation does not imply causation, Wikipedia", "url": "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation", "evidence": "refers to the inability to legitimately deduce a cause-and-effect relationship" },
+    { "title": "Sample size determination, Wikipedia", "url": "https://en.wikipedia.org/wiki/Sample_size_determination", "evidence": "the need for it to offer sufficient statistical power" }
+  ]
+}

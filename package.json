@@ -1,0 +1,25 @@
+{
+  "name": "break-the-wheel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Learn any job, practise its interview with your own AI, then build your own business.",
+  "homepage": "https://breakthewheel.org",
+  "repository": "github:btwheel/interviews",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node ops/build.mjs --missing && node site/server.mjs",
+    "build": "node ops/build.mjs",
+    "new": "node ops/new.mjs",
+    "check": "node ops/check.mjs",
+    "check:links": "node guides/check.mjs --links",
+    "translate": "node locales/check.mjs",
+    "hero": "node site/hero/preview.mjs",
+    "images": "node site/tools/share-images.mjs",
+    "export": "node ops/export.mjs",
+    "format": "npx --yes prettier@3.10.3 --write .",
+    "format:check": "npx --yes prettier@3.10.3 --check .",
+    "deploy": "node ops/export.mjs https://breakthewheel.org && npx --yes wrangler@4 deploy"
+  }
+}

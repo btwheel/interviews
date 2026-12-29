@@ -22,8 +22,12 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY, owner INTEGER NOT NULL REFERENCES users(id), pack INTEGER NOT NULL REFERENCES packs(id) ON DELETE CASCADE, reason TEXT NOT NULL, created TEXT NOT NULL, UNIQUE(owner, pack));
   CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
 `)
-const columns = db.prepare('PRAGMA table_info(packs)').all().map((c) => c.name)
-for (const c of ['guide', 'guide_live', 'guide_stale']) if (!columns.includes(c)) db.exec(`ALTER TABLE packs ADD COLUMN ${c} TEXT`)
+const columns = db
+  .prepare('PRAGMA table_info(packs)')
+  .all()
+  .map((c) => c.name)
+for (const c of ['guide', 'guide_live', 'guide_stale'])
+  if (!columns.includes(c)) db.exec(`ALTER TABLE packs ADD COLUMN ${c} TEXT`)
 
 const cache = new Map()
 const prep = (sql) => cache.get(sql) ?? cache.set(sql, db.prepare(sql)).get(sql)
@@ -39,7 +43,8 @@ export const meta = {
 
 const hash = (t) => createHash('sha256').update(t).digest('hex')
 export function createUser(handle, role = 'contributor') {
-  if (!/^[a-z0-9][a-z0-9-]{1,30}$/.test(handle)) throw new Error('A handle has 2 to 31 lowercase letters, digits or hyphens.')
+  if (!/^[a-z0-9][a-z0-9-]{1,30}$/.test(handle))
+    throw new Error('A handle has 2 to 31 lowercase letters, digits or hyphens.')
   const token = `itv_${randomBytes(32).toString('base64url')}`
   run('INSERT INTO users (handle, token_hash, role, created) VALUES (?, ?, ?, ?)', handle, hash(token), role, now())
   return token

@@ -1,8 +1,21 @@
-export interface Link { title: string; url: string; source: string }
+export interface Link {
+  title: string
+  url: string
+  source: string
+}
 
-export interface Keyword { term: string; meaning: string; say: string }
+export interface Keyword {
+  term: string
+  meaning: string
+  say: string
+}
 
-export interface Category { id: string; icon: string; title: { en: string; tr: string }; terms: string[] }
+export interface Category {
+  id: string
+  icon: string
+  title: { en: string } & Partial<Record<string, string>>
+  terms: string[]
+}
 
 export type Level = 'junior' | 'mid' | 'senior'
 
@@ -40,9 +53,21 @@ export interface ModuleData {
   resources: (Link & { kind: 'docs' | 'article' | 'video' | 'course' | 'book' | 'repo'; why: string })[]
 }
 
-export interface ModuleRef { id: string; title: string; phase: number; prereqs: string[] }
+export interface ModuleRef {
+  id: string
+  title: string
+  phase: number
+  prereqs: string[]
+}
 
-export interface MarketRow { k: string; ads: number; pct: number; companies: number; means: string; modules: string[] }
+export interface MarketRow {
+  k: string
+  ads: number
+  pct: number
+  companies: number
+  means: string
+  modules: string[]
+}
 
 export interface Market {
   collected: string
@@ -54,7 +79,13 @@ export interface Market {
   quotes: { text: string; role: string; company: string; url: string }[]
 }
 
-export interface Round { name: string; tests: string; prepare: string; ai: string; modules: string[] }
+export interface Round {
+  name: string
+  tests: string
+  prepare: string
+  ai: string
+  modules: string[]
+}
 
 export interface Recipe {
   id: string
@@ -68,7 +99,12 @@ export interface Recipe {
   skill?: string
 }
 
-export interface Skill { name: string; repo: string; url: string; use: string }
+export interface Skill {
+  name: string
+  repo: string
+  url: string
+  use: string
+}
 
 export interface Track {
   slug: string
@@ -88,9 +124,20 @@ export interface Track {
   sources: (Link & { used: string })[]
 }
 
-export interface Module extends ModuleRef, Omit<ModuleData, 'id'> { lesson: string; englishOnly: boolean; visual?: Visual; levels?: Levels }
+export interface Module extends ModuleRef, Omit<ModuleData, 'id'> {
+  lesson: string
+  englishOnly: boolean
+  visual?: Visual
+  levels?: Levels
+}
 
-export interface LevelLayer { bar: string; know: string[]; task: string; strong: string; trap: string }
+export interface LevelLayer {
+  bar: string
+  know: string[]
+  task: string
+  strong: string
+  trap: string
+}
 export type Levels = Record<Level, LevelLayer> & { questions: Question[] }
 
 export interface Sector {
@@ -116,19 +163,47 @@ export interface Visual {
   flow: { title: string; steps: { label: string; note: string; icon: string }[] }
   remember: string
   cheat: { q: string; a: string }[]
-  media: { kind: 'video' | 'interactive' | 'animation'; title: string; url: string; source: string; why: string; minutes?: number; level: 'start' | 'deeper' }[]
+  media: {
+    kind: 'video' | 'interactive' | 'animation'
+    title: string
+    url: string
+    source: string
+    why: string
+    minutes?: number
+    level: 'start' | 'deeper'
+  }[]
 }
 
 export type SimKind = 'review' | 'debug' | 'performance' | 'incident' | 'algorithm' | 'ai-review' | 'design'
 export type Severity = 'blocker' | 'major' | 'minor'
 
-export interface SimIssue { file: string; lines: [number, number]; severity: Severity; title: string; why: string; fix: string }
-export interface SimTest { name: string; code: string }
+export interface SimIssue {
+  file: string
+  lines: [number, number]
+  severity: Severity
+  title: string
+  why: string
+  fix: string
+}
+export interface SimTest {
+  name: string
+  code: string
+}
 
 export type SimStep =
   | { type: 'find'; say: string; issues: SimIssue[]; clean?: { file: string; lines: [number, number]; why: string }[] }
   | { type: 'choose'; say: string; options: { text: string; verdict: 'best' | 'ok' | 'bad'; why: string }[] }
-  | { type: 'fix'; say: string; file: string; exports: string[]; starter: string; solution: string; tests: SimTest[]; hints: string[]; note: string }
+  | {
+      type: 'fix'
+      say: string
+      file: string
+      exports: string[]
+      starter: string
+      solution: string
+      tests: SimTest[]
+      hints: string[]
+      note: string
+    }
   | { type: 'answer'; say: string; points: string[]; model: string }
 
 export interface Sim {

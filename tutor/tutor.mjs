@@ -1,16 +1,19 @@
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { join, resolve, delimiter } from 'node:path'
+import { join, delimiter } from 'node:path'
 import { homedir } from 'node:os'
+import { hasTrack } from '../lib/courses.mjs'
+import { ROOT as root } from '../lib/paths.mjs'
 
-const root = resolve(import.meta.dirname, '..')
 const model = process.env.TUTOR_MODEL ?? 'sonnet'
 
 const claudeBin = [...(process.env.PATH ?? '').split(delimiter), join(homedir(), '.local/bin'), '/opt/homebrew/bin']
   .map((d) => join(d, 'claude'))
   .find((p) => existsSync(p))
 
-const mcpConfig = JSON.stringify({ mcpServers: { interviews: { command: process.execPath, args: [join(root, 'tutor', 'mcp.mjs')] } } })
+const mcpConfig = JSON.stringify({
+  mcpServers: { interviews: { command: process.execPath, args: [join(root, 'tutor', 'mcp.mjs')] } },
+})
 
 const interviewSystem = `You are a patient senior engineer tutoring someone for a job interview. They study inside a local prep app; each workspace is one company application.
 
@@ -63,7 +66,7 @@ How to answer:
 - Start with a plain answer in one or two sentences. Then explain how it works, then give one small concrete example. Use a short fenced code block when it helps.
 - Match the learner's level and sector when the message names them.
 - Say how an interviewer could probe it and what answer costs points, when relevant.
-- Ground answers in the course: use the interviews tools (search, then read) on the learner's workspace. End with "Read more:" (in Turkish "Devamı:") and the path of the file that covers it, in backticks, for example \`content/modules/caching.md\`. Files under content/tr are the Turkish version. Do not dump tool output.
+- Ground answers in the course: use the interviews tools (search, then read) on the learner's workspace. End with "Read more:" (translated to the language of the answer) and the path of the file that covers it, in backticks, for example \`content/modules/caching.md\`. Files under content/<language>, such as content/tr, are translations. Do not dump tool output.
 - On a simulation page, act as a coach. Give a hint first. Give the solution only when they ask for it or have finished.
 - When they give a URL, fetch it with WebFetch before answering.
 - Never invent facts about a company, a law or a product. If you do not know, say so.
@@ -82,7 +85,8 @@ How to answer:
 - Keep it to about 120 to 300 words unless they ask for depth.
 - Use Markdown. No emoji.`
 
-const systems = { english: englishSystem, algorithms: algorithmsSystem, frontend: courseSystem, backend: courseSystem, 'ai-fluency': courseSystem, ceo: courseSystem, site: jobsSystem }
+const systems = { english: englishSystem, algorithms: algorithmsSystem, site: jobsSystem }
+const systemFor = (workspace) => systems[workspace] ?? (hasTrack(workspace) ? courseSystem : interviewSystem)
 
 function prompt({ workspace, page, context, selection, question }) {
   const parts = [`Workspace: ${workspace}`]
@@ -115,18 +119,35 @@ export function handleTutor(req, res) {
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' })
     const emit = (e) => res.write(`data: ${JSON.stringify(e)}\n\n`)
     if (!claudeBin) {
-      emit({ type: 'error', message: 'The claude CLI was not found on this Mac. Install Claude Code and sign in, then restart the interview service.' })
+      emit({
+        type: 'error',
+        message:
+          'The claude CLI was not found on this Mac. Install Claude Code and sign in, then restart the interview service.',
+      })
       return res.end()
     }
     const args = [
-      '-p', prompt(input),
-      '--model', model,
-      '--setting-sources', '',
-      '--strict-mcp-config', '--mcp-config', mcpConfig,
-      '--tools', 'WebFetch,WebSearch',
-      '--allowedTools', 'mcp__interviews', 'WebFetch', 'WebSearch',
-      '--system-prompt', systems[input.workspace] ?? interviewSystem,
-      '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
+      '-p',
+      prompt(input),
+      '--model',
+      model,
+      '--setting-sources',
+      '',
+      '--strict-mcp-config',
+      '--mcp-config',
+      mcpConfig,
+      '--tools',
+      'WebFetch,WebSearch',
+      '--allowedTools',
+      'mcp__interviews',
+      'WebFetch',
+      'WebSearch',
+      '--system-prompt',
+      systemFor(input.workspace),
+      '--output-format',
+      'stream-json',
+      '--verbose',
+      '--include-partial-messages',
     ]
     if (typeof input.session === 'string' && /^[0-9a-f-]{36}$/.test(input.session)) args.push('--resume', input.session)
     const child = spawn(claudeBin, args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -147,8 +168,10 @@ export function handleTutor(req, res) {
         if (e.type === 'system' && e.subtype === 'init') emit({ type: 'session', id: e.session_id })
         else if (e.type === 'stream_event') {
           const ev = e.event
-          if (ev?.type === 'content_block_delta' && ev.delta?.type === 'text_delta') emit({ type: 'text', text: ev.delta.text })
-          else if (ev?.type === 'content_block_start' && ev.content_block?.type === 'tool_use') emit({ type: 'tool', name: ev.content_block.name })
+          if (ev?.type === 'content_block_delta' && ev.delta?.type === 'text_delta')
+            emit({ type: 'text', text: ev.delta.text })
+          else if (ev?.type === 'content_block_start' && ev.content_block?.type === 'tool_use')
+            emit({ type: 'tool', name: ev.content_block.name })
           else if (ev?.type === 'message_start') emit({ type: 'turn' })
         } else if (e.type === 'result') {
           if (e.is_error) emit({ type: 'error', message: e.result || 'Claude returned an error.' })
@@ -158,7 +181,11 @@ export function handleTutor(req, res) {
     })
     child.stderr.on('data', (c) => (errText += c))
     child.on('close', (code) => {
-      if (code !== 0 && code !== null) emit({ type: 'error', message: errText.trim().split('\n').slice(-2).join(' ') || `claude exited with code ${code}` })
+      if (code !== 0 && code !== null)
+        emit({
+          type: 'error',
+          message: errText.trim().split('\n').slice(-2).join(' ') || `claude exited with code ${code}`,
+        })
       res.end()
     })
     res.on('close', () => child.exitCode === null && child.kill('SIGTERM'))

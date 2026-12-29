@@ -26,7 +26,7 @@ export const practice = `How to run the interview
 6. After about five questions give them the case or the task of the interview. Do not solve it for them.
 7. Finish with where they stand: ready, close, or not yet, with the reason and the next three things to study. Then name what this job would give them when they leave: one skill, one kind of person to meet, and one act for this week. Use the "own" part of the guide.
 
-Never write a false experience for the person. Speak their language. Turkish job guides are in roles/tr.`
+Never write a false experience for the person. Speak their language. Translated job guides are in roles/<language>, for example roles/tr.`
 
 export const choose = `How to help someone choose a business
 

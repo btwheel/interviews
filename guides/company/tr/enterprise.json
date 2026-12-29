@@ -1,0 +1,51 @@
+{
+  "id": "enterprise",
+  "name": "Kurumsal satış",
+  "question": "Evet demeden önce aylarca form, onay ve inceleme isteyen bir şirkete nasıl satış yaparsın?",
+  "blind": "Diğer ekipler tek bir alıcıya satar. Kurumsal satış ise her biri hayır diyebilen birkaç kişiyle çalışır: kullanıcı, güvenlik ekibi, satın alma ve hukuk. Hepsi için plan yapar.",
+  "own": [
+    "Büyük bir alıcı bir süreç işletir. Bunu yazılı iste: adımları, kişileri, formları ve her adımın gerektirdiği onayı.",
+    "Şampiyonun, anlaşmayı isteyen ve süreçten geçirebilen kişidir. Kim olduğunu baştan öğren ve gerçekten yetkisi olup olmadığını kontrol et.",
+    "Güvenlik incelemeleri ve sözleşme maddeleri zaman alır. Anketi ve veri koşullarını hazır tutarak erken başlat, yoksa anlaşma en sonda bekler.",
+    "Pilot, başlamadan önce üzerinde anlaşılmış bir başarı testi, bir tarih ve bir sorumluyla yürümeli. Yoksa pilot sessizce biten ücretsiz denemeye döner."
+  ],
+  "words": [
+    { "term": "Procurement (satın alma)", "meaning": "Alıcının mal ve hizmet satın alan birimi. Fiyat, koşullar ve hangi tedarikçilerin kabul edileceği için kurallar koyar." },
+    { "term": "Security questionnaire (güvenlik anketi)", "meaning": "Sözleşmeden önce alıcının güvenliğini kontrol etmek için gönderdiği uzun soru listesi. Cevapları tek bir ortak dosyada tut." },
+    { "term": "SSO (tek oturum açma)", "meaning": "Kullanıcıların şirketin kendi kimlik servisiyle giriş yapmasını sağlayan sistem. Büyük alıcılar çoğu zaman bunu ister." },
+    { "term": "SLA (hizmet seviyesi sözleşmesi)", "meaning": "Çalışma süresi ve yanıt süreleri gibi hizmet seviyelerinin yazılı taahhüdü ve bunlar tutmadığında ne olacağı." },
+    { "term": "DPA (veri işleme sözleşmesi)", "meaning": "Bir tedarikçinin müşteri adına kişisel veriyi nasıl işleyeceğini belirleyen sözleşme. Kişisel veri paylaşılmadan önce çoğu zaman gerekir." },
+    { "term": "SOC 2", "meaning": "Bağımsız bir denetçinin şirketin kontrolleri hakkında hazırladığı denetim raporu. Yalnızca içinde yazan kapsam ve dönem için geçerlidir, bu yüzden ikisini de oku." },
+    { "term": "ISO 27001", "meaning": "Bilgi güvenliği yönetim sistemi için uluslararası bir standart. Akredite bir belgelendirme kuruluşu tarafından doğrulanır." },
+    { "term": "Champion (şampiyon)", "meaning": "Anlaşmanın başarılı olmasını isteyen ve bunu alıcının şirketindeki başkalarına anlatabilen iç kişi." },
+    { "term": "Pilot (pilot uygulama)", "meaning": "Üzerinde anlaşılmış bir başarı testi, belirli sayıda kullanıcı ve bir bitiş tarihi olan sınırlı deneme." },
+    { "term": "Legal review (hukuki inceleme)", "meaning": "Alıcının avukatlarının sözleşmeni okuması. Sorumluluk, veri ve fikri mülkiyet maddeleri en çok zamanı alır." }
+  ],
+  "start": [
+    "Bir hedef hesap için satın alma grubunu çıkar: kullanıcı, şampiyon, güvenlik, satın alma, hukuk ve bütçe sahibi. Kimin evet dediğini, kiminle henüz görüşmediğini işaretle.",
+    "Güvenlik cevaplarını, veri işleme koşullarını, gerçekten sahip olduğun sertifikaları ve standart sözleşmeni tek bir dosyada hazırla.",
+    "Pilotu yazılı olarak kararlaştır: başarı testi, kullanıcı sayısı, başlangıç ve bitiş tarihleri ve işe yararsa izleyecek adım."
+  ],
+  "talk": [
+    { "ask": "Bunu kimin onaylaması gerekiyor ve her biri benden önce ne sorar?", "listen": "Güvenlik, satın alma ve hukuk için adı konmuş roller ve her birinin genellikle ilk sorduğu soru." },
+    { "ask": "Benzer bir anlaşma süreçin sonuna geldiğinde ama kapanmadığında en son ne oldu?", "listen": "Eksik bir rapor, bir madde ya da bütçe dönemi gibi belirli bir neden ve sonradan neyi değiştirdikleri." },
+    { "ask": "Pilotu ne zaman erken durdururdun, ne zaman genişletirdin?", "listen": "Pilot başlamadan önce üzerinde anlaşılmış, sayı ya da tarih içeren iki yazılı kriter." }
+  ],
+  "prompt": "Büyük ve düzenlemeye tabi şirketlere yazılım satmış bir kurumsal hesap yöneticisisin. Ürünüm: [ne yaptığı, fiyatı, minimum sözleşme büyüklüğü]. Hedef hesabım: [şirket türü, büyüklüğü, zaten kullandıkları araçlar]. Satın alma grubu hakkında bildiklerim: [roller, biliniyorsa isimler, kim evet dedi]. Bugün sunabildiklerim: [güvenlik anketinin durumu, gerçekten sahip olduğumuz sertifikalar, SSO desteği, veri işleme koşulları, SLA].\n1. Bu alıcının muhtemelen geçeceği onay adımlarının bir haritasını çıkar ve hangi kısımları tahmin ettiğini belirt.\n2. İlk güvenlik incelemesinden önce hazırlamam gereken belgeleri listele ve her biri için hangi soruyu cevapladığını yaz.\n3. Yazılı bir başarı testi, haftalara yayılmış bir zaman çizelgesi ve bir durdurma kuralı olan bir pilot öner.\nHer gereksinim için arkasındaki standardı ya da kaynağı belirt. Listelemediğim hiçbir sertifikaya sahip olduğumu iddia etme. Eksik bir bilgi varsa bana sor.",
+  "check": [
+    "Her gereksinim için kaynak iste: adı konmuş bir standart ya da alıcının kendi politikası. Genel bir kontrol listesi, alıcının soracaklarını göstermez.",
+    "Yapay zekâdan gelen bir sertifika ya da uygunluk iddiasını, sertifikayı, tarihini ve kapsamını kontrol etmeden kabul etme.",
+    "Sözleşme taslağını, alıcının koşullarını okuyan bir avukatla gözden geçir. Yapay zekâ yerel hukukunun ne istediğini ya da bir maddenin sana neye mal olacağını bilemez."
+  ],
+  "call": "Alıcı bir sertifika, veri işleme sözleşmesi ya da sorumluluk maddesi istediğinde ya da bir sözleşme sunamayacağın bir taahhüde seni bağladığında.",
+  "links": [
+    { "to": "security", "why": "Güvenlik incelemeleri, büyük bir anlaşmanın ne kadar hızlı ilerleyeceğini belirler." },
+    { "to": "legal", "why": "Sorumluluk, veri ve fikri mülkiyet maddeleri imzadan önce bir avukat ister." },
+    { "to": "sales", "why": "Büyük anlaşmalarda da aynı keşif becerileri kullanılır, sadece masada daha fazla kişi olur." }
+  ],
+  "sources": [
+    { "title": "Procurement, Wikipedia", "url": "https://en.wikipedia.org/wiki/Procurement", "evidence": "Procurement is the commercial process of purchasing goods, services, or other works from external sources" },
+    { "title": "Single sign-on, Wikipedia", "url": "https://en.wikipedia.org/wiki/Single_sign-on", "evidence": "is an authentication scheme that allows a user to log in with a single ID" },
+    { "title": "SOC 2 and the system and organization controls suite, AICPA", "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2", "evidence": "Reporting on an Examination of Controls at a Service Organization Relevant to Security, Availability, Processing Integrity, Confidentiality, or Privacy" }
+  ]
+}

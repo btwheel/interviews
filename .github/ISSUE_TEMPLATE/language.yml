@@ -1,0 +1,28 @@
+name: "A new language"
+description: "Bring the site to people who speak your language."
+title: "Language: "
+labels: ["languages"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: "Which language?"
+    validations:
+      required: true
+  - type: textarea
+    id: part
+    attributes:
+      label: "What do you want to translate first?"
+      description: "You can start with the pages and leave the guides for later. locales/README.md shows how."
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: "How well do you speak it?"
+      options:
+        - "It is my first language"
+        - "I work in it every day"
+        - "I am learning it"
+    validations:
+      required: true

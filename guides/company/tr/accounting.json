@@ -1,0 +1,50 @@
+{
+  "id": "accounting",
+  "name": "Muhasebe",
+  "question": "Ne oldu, paraca ne anlama geliyor ve kayıt doğru mu?",
+  "blind": "Diğer ekipler planları ve satışları görür. Muhasebe olanları tarih ve belgeyle kaydeder, sayıların nerede yanlış olduğunu da gösterir.",
+  "own": [
+    "Her kaydın bir belgesi olmalı: fatura, fiş, banka hareketi ya da bordro. Belge yoksa kayıt da yoktur.",
+    "Tahakkuk esasında gelir, para girmeden, kazanıldığında kaydedilir. Nakit ile kazanılan iki ayrı sorudur.",
+    "Ay, banka bakiyeleri, faturalar ve ödemeler mutabakattan geçmeden ve her fark açıklanmadan kapatılmaz.",
+    "Eski bir kaydı değiştirmeden önce sor. Düzeltme, nedeniyle birlikte yeni bir kayıt olarak girilir ki iz okunabilir kalsın."
+  ],
+  "words": [
+    { "term": "Double entry (çift taraflı kayıt)", "meaning": "Her kayıt en az iki hesaba girer ve borç ile alacak toplamı eşit olmak zorundadır. Birçok hatayı defter bu sayede yakalar." },
+    { "term": "Accrual basis (tahakkuk esası)", "meaning": "Gelir ve giderler kazanıldıkları ya da doğdukları anda kaydedilir; para hareket ettiğinde değil." },
+    { "term": "Cash basis (nakit esası)", "meaning": "Gelir ve giderler para alındığında ya da ödendiğinde kaydedilir. Daha basittir, ama ödenmemiş borçları gizleyebilir." },
+    { "term": "Balance sheet (bilanço)", "meaning": "Tek bir tarihteki durum: şirketin sahip olduğu varlıklar, borçları ve kalan özkaynak." },
+    { "term": "Profit and loss (kâr ve zarar tablosu)", "meaning": "Bir dönemin gelir ve giderleri ve o dönemin sonucu. Bankadaki paranın toplamıyla aynı şey değildir." },
+    { "term": "Reconciliation (mutabakat)", "meaning": "Banka ekstresi ile defter gibi iki kaynağı eşleştirmek ve her farkı açıklamak." },
+    { "term": "Accounts receivable (alacaklar)", "meaning": "Müşterilerin, yapılmış iş ya da teslim edilmiş mal için sana borçlu olduğu tutar." },
+    { "term": "Accounts payable (borçlar)", "meaning": "Aldığın mal ya da hizmet için tedarikçilere ödemen gereken tutar." },
+    { "term": "Sales tax or VAT (satış vergisi veya KDV)", "meaning": "Satışa eklenen ve belirli takvimde beyan edilen vergi. Oranlar, formlar ve kurallar ülkeye göre değişir." }
+  ],
+  "start": [
+    "Dört sütunlu bir tablo aç: tarih, belge, tutar ve hesap. Geçen ayın faturalarını ve banka hareketlerini gir, toplamların bankayla tuttuğunu kontrol et.",
+    "Tek bir mutabakat seç: banka hesabı. Her farkı bul ve nedenini bir satırda yaz.",
+    "Şirketinin hangi muhasebe esasını ve hangi vergi beyan takvimini kullanması gerektiğini mali müşavirine sor ve cevabı tarihiyle birlikte yaz."
+  ],
+  "talk": [
+    { "ask": "Her ay hangi kayıtları yapıyorsun ve hangisini ilk kontrol ediyorsun?", "listen": "Tekrarlayan kayıtların kısa listesi, sıranın nedeni ve banka mutabakatı ya da ikinci bir kişinin onayı gibi adı belli bir kontrol." },
+    { "ask": "Müşteri bir yıllık aboneliği peşin ödediğinde bunu nasıl kaydediyorsun?", "listen": "Tutar, hizmetin verildiği aylara yayılır; henüz kazanılmamış kısım o zamana kadar borç olarak tutulur." },
+    { "ask": "Ayı kapatırken en sık hangi hatayla karşılaşırsın?", "listen": "Somut bir tür, örneğin atlanmış bir fatura ya da iki kez girilmiş bir fatura, ve bunu nasıl fark ettikleri." }
+  ],
+  "prompt": "Küçük şirketlerle çalışan bir muhasebecisin. Şirketim: [ne satıyor, hukuki türü, ülkesi]. Bildiğim kadarıyla muhasebe esasım: [nakit ya da tahakkuk]. Geçen ayın işlemlerinin listesi, her satırda tarih, açıklama, tutar ve belge olacak şekilde: [listeyi yapıştır ya da banka ve fatura dosyalarını anlat].\n1. Her satırın bir belgesi olup olmadığını kontrol et. Belgesi olmayan satırları listele.\n2. Her satırı borç ve alacak hesaplarıyla çift taraflı kayıt olarak yaz. İki tarafı bir tabloda göster.\n3. Banka hesabını mutabakata bağla. Her işlemi banka ekstresiyle eşleştir ve her farkı olası nedeniyle birlikte listele.\n4. Kullandığın kuralları adlandır, örneğin IFRS ya da [ülke] muhasebe kuralları, ve her biri için resmi kaynağı ver.\nBir belge, tarih ya da oran eksikse bana sor. Vergi oranını ya da son tarihi varsayma. Hangi kısımların yetkili bir mali müşavir tarafından onaylanması gerektiğini belirt.",
+  "check": [
+    "Çift taraflı kaydı kontrol et. Her kaydın iki tarafında aynı toplam olmalı. AI'dan her kaydın iki tarafını göstermesini iste.",
+    "Cevaptaki bir sayıyı banka ekstresi ya da asıl faturayla karşılaştır. Hiçbir belgeyle eşleşmeyen rakam, açıklama ne kadar düzgün olursa olsun yanlıştır.",
+    "Cevabın hangi standardı izlediğini sor, örneğin IFRS ya da ülkenin muhasebe kuralları. Adı verilmeyen bir kural, tahmin demektir."
+  ],
+  "call": "Vergi beyanı, personel, başka ülkeye satış ya da rakamların imzalanması gerektiğinde. Ülkenin kurallarını bilen yetkili bir mali müşavire git.",
+  "links": [
+    { "to": "finance", "why": "Finans, planını senin kaydettiğin sayılarla yapar. Muhasebe ona karşılaştıracağı gerçek sonuçları verir." },
+    { "to": "legal", "why": "Sözleşmeler, vergi kaydı ve beyan süreleri yasadan gelir ve hukuk ekibi bunları kontrol eder." },
+    { "to": "people", "why": "Bordro kayıtları, sosyal güvenlik kesintileri ve izin bakiyeleri, insan kaynakları verileriyle yapılan muhasebe işidir." }
+  ],
+  "sources": [
+    { "title": "Accrual accounting, Wikipedia", "url": "https://en.wikipedia.org/wiki/Accrual_accounting", "evidence": "This approach contrasts with cash basis accounting, which recognizes transactions only when cash changes hands" },
+    { "title": "Bank reconciliation, Wikipedia", "url": "https://en.wikipedia.org/wiki/Bank_reconciliation", "evidence": "Reconciliation is used to ensure that the money leaving an account matches the actual money spent" },
+    { "title": "Revenue recognition, Wikipedia", "url": "https://en.wikipedia.org/wiki/Revenue_recognition", "evidence": "Revenue is recognized when control of the goods or services is transferred to the customer" }
+  ]
+}

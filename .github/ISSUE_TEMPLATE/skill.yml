@@ -1,0 +1,34 @@
+name: "A skill or a prompt for Claude"
+description: "It does one task of your work well. Let others use it and build on it."
+title: "Skill: "
+labels: ["skills"]
+body:
+  - type: markdown
+    attributes:
+      value: "Write in your own words, in any language. Leave out the names of people and companies, and anything you promised to keep secret."
+  - type: input
+    id: task
+    attributes:
+      label: "Which task does it do?"
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: "The skill or the prompt"
+      description: "Take out names, keys and private data."
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: "How do you check its answer?"
+      description: "One test that would show a wrong result."
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: "Where does it fail?"
+    validations:
+      required: false

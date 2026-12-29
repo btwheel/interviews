@@ -11,8 +11,18 @@ export default function Editor({ value, onChange }: { value: string; onChange: (
   change.current = onChange
   useEffect(() => {
     const view = new EditorView({
-      doc: value, parent: host.current!,
-      extensions: [basicSetup, javascript({ typescript: true }), oneDark, indentUnit.of('  '), EditorView.contentAttributes.of({ 'aria-label': t('Code editor') }), EditorView.updateListener.of((u) => { if (u.docChanged) change.current(u.state.doc.toString()) })],
+      doc: value,
+      parent: host.current!,
+      extensions: [
+        basicSetup,
+        javascript({ typescript: true }),
+        oneDark,
+        indentUnit.of('  '),
+        EditorView.contentAttributes.of({ 'aria-label': t('Code editor') }),
+        EditorView.updateListener.of((u) => {
+          if (u.docChanged) change.current(u.state.doc.toString())
+        }),
+      ],
     })
     return () => view.destroy()
   }, [])

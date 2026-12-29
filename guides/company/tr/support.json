@@ -1,0 +1,49 @@
+{
+  "id": "support",
+  "name": "Müşteri desteği",
+  "question": "Bir müşteriye ne kadar hızlı ve ne kadar iyi cevap veriyorsun, soruları sana ne öğretiyor?",
+  "blind": "Diğer ekipler sorunları geç duyar. Destek ise bunları ilk duyan ekiptir, her gün, müşterinin kendi sözleriyle. Müşteriyi yanıtlar ve tekrar eden kalıbı ürüne geri gönderir.",
+  "own": [
+    "İlk yanıt süresi müşteriye orada olduğunu gösterir. Çözüm süresi ise yardım edip etmediğini gösterir. İkisini birlikte izle, yalnızca birini değil.",
+    "Her talebi kısa ve sabit bir listeden bir nedenle etiketle. Etiket olmazsa ürün düzeltmesinin ihtiyaç duyduğu kalıbı göremezsin.",
+    "Bilgi tabanı müşterilerin en çok sorduklarını yanıtlar. Aynı soru tekrar tekrar geldiğinde bir makale yaz, ürün değiştikçe güncelle.",
+    "İlk kızgın müşteriden önce iade kuralını yaz. Neyi kimin onaylayabileceğine ve bir kararın ne kadar sürebileceğine karar ver."
+  ],
+  "words": [
+    { "term": "First response time (ilk yanıt süresi)", "meaning": "Müşterinin mesajından, bir insandan ya da otomatik sistemden gelen ilk faydalı yanıta kadar geçen süre. Destek saatlerin sınırlıysa çalışma saatleriyle ölç." },
+    { "term": "Resolution time (çözüm süresi)", "meaning": "İlk mesajdan sorunun çözüldüğü ve müşterinin talebin kapanmasını kabul ettiği ana kadar geçen süre." },
+    { "term": "Ticket tagging (talep etiketleme)", "meaning": "Her talebe sabit bir listeden bir ya da daha fazla neden vermek. Böylece kalıplar sayılabilir." },
+    { "term": "Knowledge base (bilgi tabanı)", "meaning": "Müşterilerin en çok sorduğu soruları yanıtlayan, destek ekibi tarafından yazılan ve güncel tutulan makaleler." },
+    { "term": "Escalation (üst kademeye aktarma)", "meaning": "Bir talebi daha yetkili ya da daha becerikli birine, nedeni ve geçmişiyle birlikte devretmek." },
+    { "term": "Macro (hazır yanıt)", "meaning": "Sık görülen bir durum için kaydedilmiş cevap. Hızlıdır, ama güncel politikayla kontrol edilmezse tehlikelidir." },
+    { "term": "CSAT (memnuniyet puanı)", "meaning": "Bir talepten sonra müşteriye memnuniyetini soran kısa soru. Yanıt oranı düşükse tek başına zayıf bir ölçüdür." },
+    { "term": "Refund policy (iade politikası)", "meaning": "Paranın ne zaman geri döneceğini, bunu kimin onayladığını ve ne kadar sürdüğünü yazan kural." },
+    { "term": "Backlog (bekleyen talepler)", "meaning": "Yanıt ya da düzeltme bekleyen açık talepler. Büyüyen bir birikim, sadece kadro sorusu değil, erken bir uyarıdır." },
+    { "term": "Voice of the customer (müşterinin sesi)", "meaning": "Müşterilerin bir sorun hakkındaki kendi sözleri. Talep ve görüşmelerden toplanır, ürünü ve metinleri şekillendirmek için kullanılır." }
+  ],
+  "start": [
+    "Son 90 günün taleplerini dışa aktar. En sık görülen on nedeni say ve etiketle. Sonra en büyük nedenden yirmi talebi oku.",
+    "Her birinin bir sorumlusu ve bir süre sınırı olan üç üst kademe yaz. Kuralı tüm ekip görebilsin.",
+    "İlk üç nedeni seç ve her biri için bir yardım makalesi ya da bir ürün değişikliği yaz. Gelecek ay sayılarının düşüp düşmediğine bak."
+  ],
+  "talk": [
+    { "ask": "Geçen haftaki talepler arasında hangi üçünü bir ürün değişikliği, hangi üçünü daha iyi bir makale önleyebilirdi?", "listen": "Nedene göre sıralanmış, adı konmuş talepler ve her ürün vakası için bir sorumlu." },
+    { "ask": "Bir talebi üst kademeye aktardığında bir sonraki kişi neyi alıyor?", "listen": "Müşterinin sorunu, denenenler, süre ve müşterinin beklentisi. Tüm yazışmanın kopyası değil." },
+    { "ask": "Desteğin neresinde yapay zekâyı kullanıyorsun ve bir insan kontrol etmeden neyin gönderilmesine asla izin vermezsin?", "listen": "Net bir çizgi: yapay zekâ taslak yazar ve sıralar, iadeleri, hukuki yanıtları ve paraya dokunan her şeyi bir insan onaylar." }
+  ],
+  "prompt": "Küçük yazılım ve hizmet şirketleri için destek ekipleri ve bilgi tabanları kurmuş bir destek yöneticisisin. Ürünüm: [ne yaptığı, planları ve fiyatları]. İade kuralları ve bunları kimin onaylayabileceği dahil destek politikam: [metin]. Son 90 günün talepleri, nedenlere göre sayılarla: [tablo]. Mevcut ilk yanıt ve çözüm süreleri: [sayılar].\n1. Talepleri en büyük beş nedene göre grupla. Her biri için yardım makalesi, ürün değişikliği ya da politika değişikliği gerekip gerekmediğini söyle.\n2. Aynı talebi iki kişinin de aynı şekilde etiketlemesi için, her biri tek satır tanımlı en fazla on iki nedenlik bir etiket listesi yaz.\n3. En büyük neden için bir yanıt şablonu taslağı yaz ve gönderilmeden önce kontrol etmem gereken bilgileri belirt.\nHer öneri için gelecek ay nasıl ölçebileceğimi söyle. Eksik bir sayı ya da politika varsa bana sor. Ölçmediğim bir yanıt süresi vaat etme.",
+  "check": [
+    "Yapay zekâdan bir yanıt taslağı iste, sonra içindeki her bilgiyi politikanla ve ürününle karşılaştır. Yanlış bir iade kuralı içeren nazik bir cevap para kaybettirir.",
+    "Bir etiket listesi iste ve yirmi gerçek talep üzerinde dene. İki kişi aynı talebi farklı etiketlerse liste henüz net değildir.",
+    "Herhangi bir destek ölçütünün formülünü iste. Ortalama yavaş kuyruğu gizler, bu yüzden süre sınırını aşan taleplerin oranına da bak."
+  ],
+  "call": "Bir iade ya da şikâyet yasal yükümlülükler, büyük bir para tutarı ya da sağlık ve güvenlik sorunu içeriyorsa ya da bir müşterinin kişisel verisi açığa çıktıysa.",
+  "links": [
+    { "to": "product", "why": "Destek talepleri elindeki en ucuz araştırmadır. Neyin değişeceğine ürün karar verir." },
+    { "to": "success", "why": "Destek soruyu yanıtlar. Başarı ekibi ise müşterinin hedefini takip eder." },
+    { "to": "finance", "why": "İadeler ve alacak notları geliri değiştirir, bu yüzden finansın kuralı bilmesi gerekir." }
+  ],
+  "sources": [
+    { "title": "Customer service, Wikipedia", "url": "https://en.wikipedia.org/wiki/Customer_service", "evidence": "Customer service is the assistance and advice provided by a company to those who buy" }
+  ]
+}

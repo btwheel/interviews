@@ -1,0 +1,48 @@
+name: "The job I do"
+description: "Tell us about your job, so it can become an interview guide."
+title: "Job: "
+labels: ["interviews"]
+body:
+  - type: markdown
+    attributes:
+      value: "Write in your own words, in any language. Leave out the names of people and companies, and anything you promised to keep secret."
+  - type: input
+    id: job
+    attributes:
+      label: "What is the job called?"
+      description: "Add other names for it too."
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: "What do people outside get wrong about it?"
+    validations:
+      required: true
+  - type: textarea
+    id: day
+    attributes:
+      label: "A bad day in this job"
+      description: "What goes wrong, and what does a good person do then?"
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: "What does only experience teach?"
+    validations:
+      required: false
+  - type: textarea
+    id: words
+    attributes:
+      label: "Words and numbers of the job"
+      description: "The terms and the numbers people talk about every week."
+    validations:
+      required: false
+  - type: textarea
+    id: sources
+    attributes:
+      label: "Where can people learn more?"
+      description: "Links to books, standards, articles or talks."
+    validations:
+      required: false

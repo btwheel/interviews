@@ -1,0 +1,50 @@
+{
+  "id": "success",
+  "name": "Customer success",
+  "question": "Do customers reach the result they paid for, and do they stay and buy more?",
+  "blind": "Other teams sell and support the product. Customer success follows each customer's own goal after the sale, and watches the signs that show a customer is about to leave or to grow.",
+  "own": [
+    "Onboarding is finished when the customer reaches the first result they bought the product for, not when the contract is signed.",
+    "A health score is useful only if its parts predict renewal. Check them against the customers who have already left.",
+    "Renewal is decided in the months before it, not in the week of the invoice. Start the renewal talk early, with their results in hand.",
+    "Net revenue retention shows whether existing customers pay you more or less over a year. Read it next to gross retention, which ignores upsells."
+  ],
+  "words": [
+    { "term": "Onboarding", "meaning": "The steps that take a new customer from purchase to their first real result with the product." },
+    { "term": "Adoption", "meaning": "How many of the paid seats or features are used regularly, by whom and how often." },
+    { "term": "Health score", "meaning": "A combined rating of a customer's risk, built from measurable signals such as usage, support contact and sponsor engagement." },
+    { "term": "Renewal", "meaning": "The moment a customer chooses to continue. Often decided months before the contract date." },
+    { "term": "Expansion", "meaning": "Selling more to an existing customer: more seats, a higher plan or a new product." },
+    { "term": "Churn", "meaning": "Customers who leave in a period, as a share of the customers at the start of that period." },
+    { "term": "Gross retention", "meaning": "Revenue kept from existing customers after cancellations and downgrades, without counting any expansion." },
+    { "term": "Net revenue retention (NRR)", "meaning": "Revenue from existing customers after losses and expansion, divided by their revenue at the start. Above one hundred percent, the base grows on its own." },
+    { "term": "Churn interview", "meaning": "A short call with a customer who left, asking what they expected, what happened and what would have kept them." },
+    { "term": "Sponsor", "meaning": "The person in the customer's company who approved the purchase and can keep the product in place or stop it." }
+  ],
+  "start": [
+    "Write each customer's goal in their own words at the start. Put it in the account record and check it at every review.",
+    "Pull the customers who churned in the last twelve months. Call five and ask what they expected, what they did and when they decided to leave.",
+    "Build a simple health score from three signals you can measure this week, such as logins, reaching the first result and support tickets. Then check it against the next renewals."
+  ],
+  "talk": [
+    { "ask": "What does a customer do in their first month that predicts they will renew?", "listen": "A specific action or result, and how they checked it by comparing renewed customers with churned ones." },
+    { "ask": "Which customers did we lose last year, and what did they say when they left?", "listen": "Named reasons in the customers' own words, and a change made after each one." },
+    { "ask": "Which customer could pay us more next year, and what would they buy?", "listen": "A named account that already reached a result, and a specific offer that fits it, not a general upsell plan." }
+  ],
+  "prompt": "You are a customer success director who has run renewals and expansion for software companies that sell on subscription. My product: [what it does, plans, prices, contract length]. My customers: [number, typical size, how they use the product]. The result each customer bought the product for, from the first call: [list or notes]. The last 12 months: customers at the start, new customers, churned customers, revenue lost to cancellations and downgrades, expansion revenue: [numbers].\n1. Calculate gross and net revenue retention with the formula shown, and say which figures you had to assume.\n2. Propose a health score from no more than five signals I can measure, and explain how to test whether it predicts churn.\n3. Write an onboarding plan that ends at the customer's first result, with the step, the owner and the date for each.\nFor every benchmark you use, name its source. If a number is missing, ask me for it. Do not call a retention rate normal without a source.",
+  "check": [
+    "Ask for the formula for net retention, and check that it uses the same customers in both periods. Adding new customers to the figure inflates it.",
+    "Ask for churn reasons in the customers' own words. A reason such as 'not a fit' is too vague to act on.",
+    "Ask whether the health score was tested against past churn. A score that looks sensible but was never checked against real outcomes is a guess."
+  ],
+  "call": "When churn or a dispute involves a large account, when you must change prices on existing contracts, or when customer data is needed to prove a renewal term.",
+  "links": [
+    { "to": "support", "why": "Tickets and churn reasons come from support. Success uses them to plan renewals." },
+    { "to": "sales", "why": "Expansion starts from the buyer's real results and the sales rules you agreed." },
+    { "to": "finance", "why": "Revenue lost to churn and gained by expansion go into finance's forecast." }
+  ],
+  "sources": [
+    { "title": "Customer attrition, Wikipedia", "url": "https://en.wikipedia.org/wiki/Customer_attrition", "evidence": "Customer attrition, also known as customer churn" },
+    { "title": "Net dollar retention and gross retention, Bessemer Venture Partners", "url": "https://www.bvp.com/atlas/scaling-to-100-million", "evidence": "differs from gross retention by accounting for the upsells and expansion revenue" }
+  ]
+}

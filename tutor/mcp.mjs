@@ -16,12 +16,19 @@ function handle(msg) {
         protocolVersion: params?.protocolVersion ?? '2025-06-18',
         capabilities: { tools: {} },
         serverInfo: { name: 'interviews', version: '1.0.0' },
-        instructions: 'Study content for the user\'s interview preparation workspaces. Search before answering a question about a topic the lessons cover, and cite the lesson path.',
+        instructions:
+          "Study content for the user's interview preparation workspaces. Search before answering a question about a topic the lessons cover, and cite the lesson path.",
       })
     case 'ping':
       return reply({})
     case 'tools/list':
-      return reply({ tools: Object.entries(tools).map(([name, t]) => ({ name, description: t.description, inputSchema: t.inputSchema })) })
+      return reply({
+        tools: Object.entries(tools).map(([name, t]) => ({
+          name,
+          description: t.description,
+          inputSchema: t.inputSchema,
+        })),
+      })
     case 'tools/call': {
       const t = tools[params?.name]
       if (!t) return fail(-32602, `Unknown tool ${params?.name}`)

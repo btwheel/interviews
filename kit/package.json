@@ -5,13 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "check": "node tools/check.mjs",
     "typecheck": "tsc -b",
-    "build": "npm run build:frontend && npm run build:backend && npm run build:ai-fluency && npm run build:ceo && npm run build:widget",
-    "build:frontend": "tsc -b && TRACK=frontend vite build",
-    "build:backend": "tsc -b && TRACK=backend vite build",
-    "build:ai-fluency": "tsc -b && TRACK=ai-fluency vite build",
-    "build:ceo": "tsc -b && TRACK=ceo vite build",
+    "build:course": "tsc -b && vite build",
     "build:widget": "tsc -b && vite build --mode widget"
   },
   "dependencies": {

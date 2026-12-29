@@ -1,0 +1,49 @@
+{
+  "id": "sales",
+  "name": "Sales",
+  "question": "Who will pay, why now, and what would stop them from saying yes?",
+  "blind": "Other teams know the product. Sales knows the buyer's real problem, what they will pay and why a deal stalls. It turns a conversation into a decision.",
+  "own": [
+    "Ask about the past, not the future. What did they try, what did it cost them, and what made them act this month?",
+    "A deal without a named problem, a budget owner and a date is a hope. Qualify it before you write a proposal.",
+    "A no is information. Ask what would have to be true for a yes, and write the answer down.",
+    "Every call ends with a written next step, a date and an owner. Without them, a deal drifts away quietly."
+  ],
+  "words": [
+    { "term": "Qualification", "meaning": "Deciding whether a prospect has the problem, the budget, the authority to buy and a reason to act now." },
+    { "term": "Discovery call", "meaning": "A conversation that finds the buyer's problem, what it costs them and who is involved, before anyone presents a product." },
+    { "term": "Pipeline", "meaning": "All open deals grouped by stage, with the value and the expected close date of each." },
+    { "term": "Stage", "meaning": "A step a deal passes through, with a clear rule for entering it. Vague stages make a forecast useless." },
+    { "term": "Objection", "meaning": "The reason a buyer gives for not buying yet. Price, timing, trust and risk are the usual kinds, and each needs a different answer." },
+    { "term": "Close", "meaning": "The moment the buyer agrees to a specific next step, such as a signed order or a pilot with a start date." },
+    { "term": "Win rate", "meaning": "Deals won divided by deals that reached a decision in a period. Count only deals that have ended." },
+    { "term": "Follow-up", "meaning": "A message after a call that restates what was agreed, the next step and its date." },
+    { "term": "Forecast", "meaning": "An estimate of revenue closed in a period, built from stages and win rates. Check it against what actually closed last quarter." },
+    { "term": "Champion", "meaning": "An insider who wants the deal to succeed and can explain it to others in the buyer's company." }
+  ],
+  "start": [
+    "Write down the last five customers you won. For each, record the problem they had, who paid and what made them decide.",
+    "Make a list of fifty companies or people who match those five. Find one named person in each with a reason to talk to you now.",
+    "Run five discovery calls this week. Ask only about past events. After each call, write the next step with a date, and review the pipeline on Friday."
+  ],
+  "talk": [
+    { "ask": "Tell me about the last time a customer bought something like ours. What happened first?", "listen": "A specific story with dates, the problem, the alternatives they tried and who said yes." },
+    { "ask": "Which deal did you lose last quarter, and what was the real reason?", "listen": "The actual cause, such as no budget owner or a cheaper competitor, not a vague 'they went quiet'." },
+    { "ask": "What do you say when a buyer tells you the price is too high?", "listen": "A question that first finds what the problem costs them, and a clear rule for when to discount and when not to." }
+  ],
+  "prompt": "You are a sales coach who has trained B2B sales teams at small companies. My product: [what it does, price, average deal size, typical buyer title]. My pipeline stages and the rule for entering each one: [list]. The last five deals I won, with the problem, who decided and what triggered the decision: [notes]. The last five deals I lost, with the stated reason: [notes].\n1. Show what my data says about which buyers to target first, and name what you could not check from it.\n2. Write a discovery call plan with five questions about past events. For each, describe what a good answer sounds like.\n3. Write three likely objections, a reply to each, and the question that finds out whether the objection is real.\nFor every rule of thumb you give, say where it comes from and how I can test it on my own deals. If a number is missing, ask me for it.",
+  "check": [
+    "Check every buyer on the AI's list against a real source and your own data. A plausible company name is not a lead until someone there has a need you can name.",
+    "Ask the AI to show how it reached a forecast. A forecast made without your stage rules and win rates is a guess.",
+    "Ask the AI to play the buyer and raise objections, then test the strongest one with a real buyer. The AI does not know what your market fears."
+  ],
+  "call": "When a deal is large enough to need contracts, legal review or a long security check, or when you promise revenue or discounts you may not be able to deliver.",
+  "links": [
+    { "to": "marketing", "why": "Marketing brings the first conversations. Sales decides which of them are real." },
+    { "to": "pricing", "why": "Price and discount rules decide which objections you hear most often." },
+    { "to": "finance", "why": "Finance checks whether a deal's margin and payment terms are safe." }
+  ],
+  "sources": [
+    { "title": "The Mom Test, Rob Fitzpatrick", "url": "https://www.momtestbook.com/", "evidence": "How to figure out whether someone is really going to buy" }
+  ]
+}

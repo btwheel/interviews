@@ -1,0 +1,50 @@
+{
+  "id": "pricing",
+  "name": "Pricing",
+  "question": "What do we charge, and how does the price follow the value?",
+  "blind": "Sales sees deal size and engineering sees cost. Pricing decides what each customer pays, what the price is measured in, and how much money is left after serving them.",
+  "own": [
+    "Price from the value the customer gets, not from your cost. Cost sets the floor, not the price.",
+    "Choose a value metric that grows when the customer gets more value, such as users, orders or stored files.",
+    "What people say they would pay is a guess. Offer a real price to a small group and watch what they do.",
+    "A discount is a price cut. Give one only for a clear reason, with a time limit and a condition, such as a yearly plan."
+  ],
+  "words": [
+    { "term": "Value metric", "meaning": "The unit you charge for, such as seats, orders or gigabytes. It should rise when the customer gets more value." },
+    { "term": "Willingness to pay", "meaning": "The highest price a customer would accept before choosing another option. You learn it by testing, not by asking." },
+    { "term": "Price elasticity", "meaning": "How much demand falls when the price rises. If demand drops a lot after a small rise, it is elastic." },
+    { "term": "Gross margin", "meaning": "Revenue minus the direct cost of serving a customer, as a share of revenue. Pricing decides how much of it you keep." },
+    { "term": "Price anchor", "meaning": "The first price a customer sees, which makes the later prices look high or low." },
+    { "term": "Price discrimination", "meaning": "Charging different groups different prices for the same product, by plan, use or location. Some places limit it, so check the rules." },
+    { "term": "Annual plan", "meaning": "A plan paid for a full year. It brings cash early and fewer cancellations, but the customer must trust the product first." },
+    { "term": "Unit economics", "meaning": "The money one customer brings in, minus the money it costs to serve and win that customer. If it is negative, growth loses money." },
+    { "term": "Freemium", "meaning": "A free plan that brings users, with paid features for those who need more. It works only if the free plan does not give away the main value." }
+  ],
+  "start": [
+    "Write what one customer gets from you in a month, in their own words. Then write what it costs to serve them.",
+    "Show three price options to ten real buyers. Ask which one they would choose and why the others do not fit.",
+    "Test one value metric for a month with a small group. Compare their cancellations and revenue with the old plan."
+  ],
+  "talk": [
+    { "ask": "What does a customer pay for, and what could they not get without us?", "listen": "A specific unit and an outcome the customer can name, not a list of features." },
+    { "ask": "What happens to revenue if the price doubles, and how do you know?", "listen": "A number from a test or past data, with the assumption written next to it." },
+    { "ask": "Which discounts did we give last year, and did those customers stay?", "listen": "How many customers got a discount and how many of them renewed, so the cost of each discount is clear." }
+  ],
+  "prompt": "You are a pricing adviser who has set prices for small software and service businesses. My product: [what it does, for whom]. What one customer gets from it in a month, in their words: [outcome]. My costs per customer per month: [hosting, support, payment fees, staff time]. Competitors and their prices, with the page where you saw them: [list with links]. My current prices, customers and churn: [numbers].\n1. Name the value metric that fits best, and explain why it grows with the value the customer gets.\n2. Build three price options and the gross margin each one gives after my costs.\n3. Propose a one-month test for the best option: the group, the number I should watch, and the result that means keep or stop.\n4. List the data you still need from me before you trust these numbers. Do not use a market average without its source.",
+  "check": [
+    "Recalculate the margin of one plan by hand, including payment fees. A missing cost makes every option look better.",
+    "Check each competitor price on its public page today. A price from an old article may no longer be true.",
+    "Ten buyers can show a direction, not an exact price. Ask the AI how large a test must be before you trust it."
+  ],
+  "call": "When you change prices for existing customers, or when a plan touches tax, consumer law or contract terms. A lawyer and an accountant in your country should check it.",
+  "links": [
+    { "to": "strategy", "why": "Strategy says who the customer is. Pricing says what that customer should pay." },
+    { "to": "finance", "why": "Finance turns margin into a cash plan and checks each price against it." },
+    { "to": "data", "why": "Data shows which plan people choose and where they cancel." },
+    { "to": "sales", "why": "Sales hears the objections first. Ask what they say about the price." }
+  ],
+  "sources": [
+    { "title": "Price sensitivity meter, Wikipedia", "url": "https://en.wikipedia.org/wiki/Van_Westendorp%27s_Price_Sensitivity_Meter", "evidence": "The traditional PSM approach asks four price-related questions" },
+    { "title": "Value-based pricing, Wikipedia", "url": "https://en.wikipedia.org/wiki/Value-based_pricing", "evidence": "the price is not dependent on its cost of production" }
+  ]
+}

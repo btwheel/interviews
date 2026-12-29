@@ -1,0 +1,25 @@
+name: "The site: a bug, a design or an animation"
+description: "Something is broken, hard to read, or could move better."
+title: "Site: "
+labels: ["site"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "Which page?"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What do you see, and what should be there?"
+      description: "Add a screenshot or a short video if you can."
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "Device and browser"
+      description: "For example: iPhone 15, Safari"
+    validations:
+      required: false

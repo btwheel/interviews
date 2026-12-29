@@ -1,0 +1,47 @@
+name: "A question from a real interview"
+description: "You were asked something. Help the next person prepare for it."
+title: "Question: "
+labels: ["interviews"]
+body:
+  - type: markdown
+    attributes:
+      value: "Write in your own words, in any language. Leave out the names of people and companies, and anything you promised to keep secret."
+  - type: input
+    id: job
+    attributes:
+      label: "Which job?"
+      description: "For example: product manager"
+    validations:
+      required: true
+  - type: input
+    id: round
+    attributes:
+      label: "Which round?"
+      description: "For example: first call, case, last talk with the manager"
+    validations:
+      required: false
+  - type: dropdown
+    id: level
+    attributes:
+      label: "Which level?"
+      options:
+        - "Junior"
+        - "Mid"
+        - "Senior"
+        - "I do not know"
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: "The question"
+      description: "As close to the real words as you remember."
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: "What does a good answer have?"
+      description: "And what did you learn from your own answer?"
+    validations:
+      required: false

@@ -1,0 +1,50 @@
+{
+  "id": "security",
+  "name": "Bilgi güvenliği",
+  "question": "Kim neye erişebiliyor ve birisi içeri girdiyse bunu nasıl anlarsın?",
+  "blind": "Diğer ekipler ürün yapar ve satar. Güvenlik ise şunu sorar: bir şifre sızarsa, bir dizüstü kaybolursa ya da biri sahte bir faturayı öderse ne olur? Bu gün gelmeden planını yapar.",
+  "own": [
+    "Her kişiye yalnızca işinin gerektirdiği erişimi ver. Ayrıldığında ya da görev değiştirdiğinde o erişimi aynı gün kaldır.",
+    "Çok faktörlü doğrulamayı önce e-posta, yönetici hesapları ve ödeme araçları için aç. Ciddi zararın çoğu bu üçünden gelir.",
+    "Yedeğin bir kopyası çevrimdışı ya da ayrı bir hesapta dursun ve geri yüklemeyi düzenli olarak test et. Hiç geri yüklenmemiş bir yedek sadece umuttur.",
+    "Bir şey bozulmadan önce kimin neye karar vereceğini yaz. Bir olayın ilk saatinde belirsiz roller her şeyi yavaşlatır."
+  ],
+  "words": [
+    { "term": "Least privilege (en az yetki)", "meaning": "Her hesap işi için gereken erişimi alır, bundan fazlasını almaz." },
+    { "term": "Multifactor authentication, MFA (çok faktörlü doğrulama)", "meaning": "İki ya da daha fazla kanıt isteyen giriş: bildiğin bir şey, sahip olduğun bir şey ya da olduğun bir şey." },
+    { "term": "Phishing (oltalama)", "meaning": "Kişiyi şifresini, ödemesini ya da bir dosyayı vermeye ikna eden mesaj. Çoğu zaman kişinin zaten güvendiği bir göndericiyi taklit eder." },
+    { "term": "Restore test (geri yükleme testi)", "meaning": "Yedeğin çalıştığını kanıtlamak için veriyi yedekten yeniden kurduğun deneme. Hiç geri yüklenmemiş yedek kanıtlanmış sayılmaz." },
+    { "term": "Incident response (olay müdahalesi)", "meaning": "Bir ihlal ya da kesinti şüphesinden itibaren atılan adımlar: olayı sınırlamak, nedenini bulmak, toparlanmak ve öğrenmek." },
+    { "term": "Patch (yama)", "meaning": "Bilinen bir açık için yazılım üreticisinin verdiği düzeltme. Uygulanmayan yama, o bilinen açığı açık bırakır." },
+    { "term": "Vendor risk assessment (tedarikçi risk değerlendirmesi)", "meaning": "Verini ya da erişimini alan bir tedarikçinin güvenliğini, sözleşmeden önce ve her yenilemede kontrol etme." },
+    { "term": "Asset inventory (varlık envanteri)", "meaning": "Şirketin kullandığı her cihazın, hesabın ve servisin listesi. Listede olmayanı koruyamazsın." },
+    { "term": "Device management, MDM (cihaz yönetimi)", "meaning": "Şirket telefonlarında ve dizüstülerinde ekran kilidini, şifrelemeyi ve güncellemeleri ayarlayan, kayıp cihazı silebilen yazılım." },
+    { "term": "Logging (kayıt tutma)", "meaning": "Kimin neyi ne zaman yaptığının kaydı. Kayıt olmazsa bir saldırganın neye eriştiğini ve neyi değiştirdiğini anlayamazsın." }
+  ],
+  "start": [
+    "Para hareket ettirebilen, müşteri verisini değiştirebilen ya da şirket alan adını yönetebilen her hesabı listele. Her birinin sahibini yaz.",
+    "Bu hafta bu hesaplarda çok faktörlü doğrulamayı aç. Geri kalanlar için bir şifre yöneticisi kullan.",
+    "İki durum için bir sayfalık plan yaz: dizüstü kaybı ve sahte fatura e-postası. Kimi arayacağını, neyi kapatacağını ve ödeme yapanlara ne diyeceğini yaz."
+  ],
+  "talk": [
+    { "ask": "Ele geçirilirse en çok zarar verecek üç hesap hangileri ve her birini nasıl koruyoruz?", "listen": "Hesapların adları, her birindeki kontroller ve bir kontrolün çalıştığının varsayılmak yerine nasıl sınandığı." },
+    { "ask": "Bir dizüstü kaybolduktan sonraki ilk saatte kim neyi, hangi sırayla yapıyor?", "listen": "Sıralı adımlar: oturumları kapatma, cihazı kilitleme ya da silme, bilmesi gerekenlere haber verme, kayıtları saklama." },
+    { "ask": "Kullanması çok zahmetli olduğu için en son kapattığın koruma neydi ve yerine ne yaptın?", "listen": "Dürüst bir ödünleşim ve yerine konan bir önlem, örneğin daha güvenli bir varsayılan ya da daha kısa bir oturum. Omuz silkme değil." }
+  ],
+  "prompt": "Küçük şirketlere olay müdahalesi yapmış bir bilgi güvenliği mühendisisin. Şirketim: [ne yaptığımız, kaç kişi olduğumuz, e-posta, dosya, ödeme ve kod için hangi araçları kullandığımız]. Cihazlar: [şirket dizüstüleri, kişisel telefonlar, diğerleri]. Bugün yönetici erişimine sahip olanlar: [roller].\n1. Ele geçirilirse en çok zarar verecek beş hesabı ya da sistemi listele ve nedenini yaz.\n2. Her biri için şu an sahip olmam gereken kontrolleri (çok faktörlü doğrulama, en az yetki, kayıt tutma, yedekleme) ve her birinin gerçekten çalıştığını nasıl kontrol edeceğimi söyle.\n3. Kayıp dizüstü ve sahte fatura e-postası için ilk saati adım adım anlatan, bir sayfalık bir müdahale planı yaz.\nHer kontrol için dayandığın kaynağı (resmi rehber ya da standart) belirt ve açıklamamdan kontrol edemediğin şeyleri söyle. Eksik bir bilgi varsa bana sor. Her şirkete uyacak genel tavsiyeler verme.",
+  "check": [
+    "Kaynak iste. İyi bir cevap, sen de açıp kontrol edebileceğin bir standart ya da resmi rehberin adını verir.",
+    "Gerçek hesaplara ya da cihazlara uygulamadan önce o somut adımı bir kopyada ya da test hesabında dene.",
+    "Çalışmayı kolaylaştırmak için bir korumayı kapatmayı öneren tavsiyelere dikkat et. Kabul etmeden önce neyi koruduğunu sor."
+  ],
+  "call": "Müşteri ya da ödeme verisi işin içindeyse ya da birinin zaten içeri girdiğinden şüpheleniyorsan. O zaman bir güvenlik uzmanını, bildirim yükümlülükleri için de bir avukatı çağır.",
+  "links": [
+    { "to": "engineering", "why": "Mühendisler kontrolleri kurar. Güvenlik, hangilerinin en önemli olduğunu söyler." },
+    { "to": "legal", "why": "İhlal bildirimi yükümlülükleri, sözleşmeler ve veri kuralları bir avukat ister." },
+    { "to": "people", "why": "İşe alım ve ayrılma, erişimin ne zaman başlayıp biteceğini belirler." }
+  ],
+  "sources": [
+    { "title": "Multifactor authentication, CISA", "url": "https://www.cisa.gov/secure-our-world/turn-mfa", "evidence": "Multifactor authentication (MFA) adds an extra layer of protection by requiring two or more ways to verify" },
+    { "title": "Use strong passwords and a password manager, CISA", "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords", "evidence": "Password managers identify weak or re-used passwords and can generate strong passwords as replacements" }
+  ]
+}

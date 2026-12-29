@@ -1,0 +1,49 @@
+{
+  "id": "sales",
+  "name": "Satış",
+  "question": "Kim ödeyecek, neden şimdi ve onu evet demekten ne alıkoyabilir?",
+  "blind": "Diğer ekipler ürünü tanır. Satış ise alıcının gerçek sorununu, ne kadar ödeyeceğini ve bir anlaşmanın neden takıldığını bilir. Bir sohbeti bir karara çevirir.",
+  "own": [
+    "Geleceğe değil geçmişe sor. Ne denediler, bu onlara neye mal oldu ve bu ay harekete geçmelerine ne sebep oldu?",
+    "Adı konmamış bir sorun, bütçe sahibi ve bir tarihi olmayan anlaşma bir umuttur. Teklif yazmadan önce elemeden geçir.",
+    "Hayır bir bilgidir. Evet demek için neyin doğru olması gerektiğini sor ve cevabı yaz.",
+    "Her görüşme yazılı bir sonraki adım, bir tarih ve bir sorumlu ile bitsin. Yoksa anlaşma sessizce dağılır."
+  ],
+  "words": [
+    { "term": "Qualification (nitelendirme)", "meaning": "Bir adayın sorununun, bütçesinin, satın alma yetkisinin ve şimdi harekete geçmek için bir nedeninin olup olmadığına karar vermek." },
+    { "term": "Discovery call (keşif görüşmesi)", "meaning": "Kimse ürün sunmadan önce alıcının sorununu, bunun maliyetini ve işe kimlerin karıştığını bulduğun görüşme." },
+    { "term": "Pipeline (satış hattı)", "meaning": "Açık tüm anlaşmaların aşamalarına göre gruplanmış hali. Her birinin değeri ve beklenen kapanış tarihi yazılır." },
+    { "term": "Stage (aşama)", "meaning": "Bir anlaşmanın geçtiği adım ve bu adıma girmenin net kuralı. Belirsiz aşamalar tahmini işe yaramaz hale getirir." },
+    { "term": "Objection (itiraz)", "meaning": "Alıcının henüz almamak için verdiği neden. Fiyat, zamanlama, güven ve risk en yaygın türler, her birinin cevabı farklıdır." },
+    { "term": "Close (kapanış)", "meaning": "Alıcının belirli bir sonraki adıma, örneğin imzalı siparişe ya da başlangıç tarihi olan bir pilota, razı olduğu an." },
+    { "term": "Win rate (kazanma oranı)", "meaning": "Bir dönemde karara ulaşan anlaşmalardan kazanılanların oranı. Sadece bitmiş anlaşmaları say." },
+    { "term": "Follow-up (takip)", "meaning": "Görüşmeden sonra, konuşulanı, sonraki adımı ve tarihini tekrar eden mesaj." },
+    { "term": "Forecast (tahmin)", "meaning": "Aşamalar ve kazanma oranlarından yola çıkarak bir dönemde kapanacak geliri tahmin etme. Geçen çeyrekte gerçekte kapananla karşılaştır." },
+    { "term": "Champion (şampiyon)", "meaning": "Anlaşmanın başarılı olmasını isteyen ve bunu alıcının şirketindeki başkalarına anlatabilen iç kişi." }
+  ],
+  "start": [
+    "Kazandığın son beş müşteriyi yaz. Her biri için yaşadığı sorunu, ödemeyi kimin yaptığını ve karar vermelerini sağlayanı not et.",
+    "Bu beşine benzeyen elli şirket ya da kişiden oluşan bir liste yap. Her birinde şimdi seninle konuşmak için nedeni olan adı belli bir kişi bul.",
+    "Bu hafta beş keşif görüşmesi yap. Sadece geçmiş olayları sor. Her görüşmeden sonra bir tarihle sonraki adımı yaz ve satış hattını cuma günü gözden geçir."
+  ],
+  "talk": [
+    { "ask": "Bize benzer bir şeyi son alan müşteri hakkında anlat. İlk olarak ne oldu?", "listen": "Tarihleri, sorunu, denedikleri alternatifleri ve evet diyeni içeren belirli bir hikâye." },
+    { "ask": "Geçen çeyrek hangi anlaşmayı kaybettin ve gerçek sebep neydi?", "listen": "Gerçek neden, örneğin bütçe sahibinin olmaması ya da daha ucuz bir rakip. 'Sessizleşti' gibi belirsiz bir cevap değil." },
+    { "ask": "Bir alıcı fiyatın çok yüksek olduğunu söylediğinde ne dersin?", "listen": "Önce sorunun onlara neye mal olduğunu bulan bir soru ve indirimin ne zaman yapılacağına dair net bir kural." }
+  ],
+  "prompt": "Küçük şirketlerde B2B satış ekiplerini eğitmiş bir satış koçusun. Ürünüm: [ne yaptığı, fiyatı, ortalama anlaşma büyüklüğü, tipik alıcının unvanı]. Satış hattımın aşamaları ve her birine girme kuralı: [liste]. Kazandığım son beş anlaşma, sorun, karar verenler ve kararı tetikleyen şey: [notlar]. Kaybettiğim son beş anlaşma ve söylenen neden: [notlar].\n1. Verilerime göre önce hangi alıcılara odaklanmam gerektiğini göster ve bunun hakkında kontrol edemediğin şeyleri belirt.\n2. Geçmiş olaylarla ilgili beş soruluk bir keşif görüşmesi planı yaz. Her biri için iyi bir cevabın nasıl olduğunu anlat.\n3. Muhtemel üç itiraz, her birine cevap ve itirazın gerçek olup olmadığını anlatan soruyu yaz.\nVerdiğin her pratik kural için nereden geldiğini ve kendi anlaşmalarımda nasıl test edebileceğimi söyle. Eksik bir sayı varsa bana sor.",
+  "check": [
+    "Listedeki her alıcıyı gerçek bir kaynakla ve kendi verilerinle karşılaştır. Akla yatkın bir şirket adı, ihtiyacını adlandırabileceğin biri çıkana kadar aday değildir.",
+    "Yapay zekâdan bir tahminin nasıl yapıldığını göstermesini iste. Aşama kuralların ve kazanma oranların yoksa çıkan sayı öngörü değil, temennidir.",
+    "Yapay zekâdan alıcı rolü oynayıp itiraz etmesini iste, sonra en güçlü itirazı gerçek bir alıcıyla dene. Yapay zekâ pazarının neden korktuğunu bilmez."
+  ],
+  "call": "Anlaşma sözleşme, hukuki inceleme ya da uzun bir güvenlik değerlendirmesi gerektirecek kadar büyükse ya da karşılayamayabileceğin bir gelir ya da indirim vaadediyorsan.",
+  "links": [
+    { "to": "marketing", "why": "Pazarlama ilk konuşmaları getirir. Satış, bunlardan hangilerinin gerçek olduğuna karar verir." },
+    { "to": "pricing", "why": "Fiyat ve indirim kuralları, en sık hangi itirazları duyacağını belirler." },
+    { "to": "finance", "why": "Finans, bir anlaşmanın marjının ve ödeme koşullarının güvenli olup olmadığını kontrol eder." }
+  ],
+  "sources": [
+    { "title": "The Mom Test, Rob Fitzpatrick", "url": "https://www.momtestbook.com/", "evidence": "How to figure out whether someone is really going to buy" }
+  ]
+}

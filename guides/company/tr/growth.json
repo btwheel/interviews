@@ -1,0 +1,47 @@
+{
+  "id": "growth",
+  "name": "Growth",
+  "question": "Sıradaki müşteriler nereden gelecek ve kalacaklar mı?",
+  "blind": "Diğer ekipler özellikleri ve kampanyaları görür. Growth tek bir yol görür: ilk ziyaretten ikinci ödemeye kadar. Bu yolun hangi adımda su kaçırdığını bilir.",
+  "own": [
+    "Önce elde tutma gelir. İnsanlar gidiyorsa daha çok ziyaretçi, daha çok giden demektir.",
+    "Huniye adım adım bak. Kalmak isteyen insanları en çok kaybeden adımı düzelt.",
+    "Bir kanal, müşteri maliyetinden fazlasını getiriyorsa ve bunu nakdin bitmeden yapıyorsa çalışıyor demektir.",
+    "Bir deneyde tek değişiklik, tek sayı ve baştan belirlenmiş bir bitiş tarihi olur."
+  ],
+  "words": [
+    { "term": "Activation (aktivasyon)", "meaning": "Yeni kullanıcının aradığı faydayı ilk kez gördüğü an. Örneğin gönderilen ilk fatura." },
+    { "term": "Retention (elde tutma)", "meaning": "Bir hafta, bir ay ya da bir yıl sonra hâlâ kullanan veya ödeyen müşterilerin oranı." },
+    { "term": "Churn (müşteri kaybı)", "meaning": "Bir dönemde ayrılan müşterilerin oranı. Elde tutmanın öbür yüzü." },
+    { "term": "Cohort (kohort)", "meaning": "Aynı hafta ya da ay başlayan grup. Kohortları karşılaştırmak ürünün iyileşip iyileşmediğini gösterir." },
+    { "term": "CAC (müşteri edinme maliyeti)", "meaning": "Satış ve pazarlamaya harcanan tüm paranın, getirdiği yeni müşteri sayısına bölümü." },
+    { "term": "LTV (yaşam boyu değer)", "meaning": "Bir müşterinin ayrılana kadar bıraktığı brüt kâr." },
+    { "term": "Payback period (geri ödeme süresi)", "meaning": "Müşterinin, onu kazanmak için harcanan parayı geri ödemesi için geçen ay sayısı." },
+    { "term": "Referral loop (tavsiye döngüsü)", "meaning": "Her müşterinin, ürünü kullanırken doğal olarak başkalarını getirmesi." }
+  ],
+  "start": [
+    "İlk ziyaretten ikinci ödemeye kadar beş adımı yaz. Son bir ayda her adımda kaç kişi olduğunu say.",
+    "En kötü adımda duran beş kişiyi ara. Ne olmasını beklediklerini sor.",
+    "O adımda tek bir şeyi değiştir. Gelecek ayı geçen ayla karşılaştır."
+  ],
+  "talk": [
+    { "ask": "Bir kullanıcının kalacağını ilk haftada hangi hareketinden anlıyorsun?", "listen": "Belirli bir hareket ve onu nasıl bulduğu. Örneğin kalanlarla gidenleri karşılaştırarak." },
+    { "ask": "Önce hangi kanalı kapatırdın, neden?", "listen": "Ziyaretçi sayısı değil, kanal başına maliyet ve geri ödeme süresi." },
+    { "ask": "Başarısız olan son deneyin neydi?", "listen": "Net bir tahmin, bir sayı ve bu yüzden neyi bıraktıkları." }
+  ],
+  "prompt": "Küçük şirketlerle çalışmış bir growth yöneticisisin. Ürünüm: [ne yapıyor, kimin için, fiyatı]. Son 30 günün hunisi: [ziyaret, kayıt, aktif olan, ilk ödeme, ikinci ödeme]. Kanallarım ve her birinin maliyeti: [liste]. Ayda harcayabileceğim para: [tutar].\n1. Her adımın dönüşümünü hesapla ve formülü göster.\n2. Önce hangi adımı düzeltmem gerektiğini söyle. Neden diğerleri değil, açıkla.\n3. O adım için üç deney öner. Her biri için: tahmin, oynatması gereken tek sayı, sonuca inanmam için kaç kullanıcı gerektiği ve hangi sonuçta durmam gerektiği.\nEksik bir sayı varsa bana sor. Kaynağını vermeden sektör ortalaması kullanma.",
+  "check": [
+    "Bir dönüşümü elle yeniden hesapla. Yanlış bir bölme bütün planı değiştirir.",
+    "Kullanıcı azsa küçük fark şanstır. Farkın sayılması için ne kadar büyük olması gerektiğini sor.",
+    "Öneri her şirkete uyuyorsa senin sayılarını kullanmamıştır."
+  ],
+  "call": "Her ay reklama ciddi para harcıyor ve hangi müşterileri getirdiğini söyleyemiyorsan.",
+  "links": [
+    { "to": "data", "why": "Growth, insanların hangi adımda kaybolduğunu sorar. Data bunu bir sayıyla yanıtlar." },
+    { "to": "product", "why": "Büyüme sorunlarının çoğu üründe bir değişiklikle biter." },
+    { "to": "finance", "why": "Finans, yeni bir müşterinin en fazla kaça mal olabileceğini söyler." }
+  ],
+  "sources": [
+    { "title": "Startup = Growth, Paul Graham", "url": "https://paulgraham.com/growth.html", "evidence": "A startup is a company designed to grow fast" }
+  ]
+}

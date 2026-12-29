@@ -1,0 +1,630 @@
+/* Hallmark custom: a company as a small town at night, one lit window per thing you can talk about. Cabinet Grotesk over Switzer. Signature: the wolf runs to the room you open and its lights go on. */
+:root {
+  --paper: oklch(98.8% 0.006 90);
+  --card: oklch(100% 0 0);
+  --ink: oklch(27% 0.045 270);
+  --ink-2: oklch(40% 0.04 270);
+  --muted: oklch(50% 0.035 268);
+  --rule: oklch(90% 0.018 262);
+  --night: oklch(25% 0.045 268);
+  --night-2: oklch(31% 0.05 268);
+  --night-3: oklch(42% 0.05 266);
+  --night-4: oklch(20% 0.04 268);
+  --on-night: oklch(97% 0.01 262);
+  --on-night-2: oklch(83% 0.03 262);
+  --light: oklch(88% 0.14 92);
+  --steer: oklch(86% 0.11 92);
+  --keep: oklch(83% 0.08 20);
+  --make: oklch(82% 0.075 262);
+  --sell: oklch(83% 0.1 65);
+  --run: oklch(83% 0.09 165);
+  --c: var(--make);
+  --hero-wolf: oklch(66% 0.03 258);
+  --hero-wolf-dark: oklch(50% 0.035 262);
+  --hero-wolf-pale: oklch(92% 0.02 80);
+  --hero-eye: oklch(80% 0.15 80);
+  --hero-scarf: oklch(68% 0.175 32);
+  --hero-ink: oklch(16% 0.03 268);
+  --display: 'Cabinet Grotesk', 'Cabinet Grotesk fallback', 'Switzer', ui-sans-serif, sans-serif;
+  --sans: 'Switzer', 'Switzer fallback', ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font: 400 17px/1.55 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 800;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--hero-scarf);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+[hidden] {
+  display: none !important;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 9;
+  padding: 10px 16px;
+  background: var(--card);
+  border-radius: 12px;
+}
+.skip:focus {
+  top: 12px;
+}
+[data-d='steer'] {
+  --c: var(--steer);
+}
+[data-d='keep'] {
+  --c: var(--keep);
+}
+[data-d='make'] {
+  --c: var(--make);
+}
+[data-d='sell'] {
+  --c: var(--sell);
+}
+[data-d='run'] {
+  --c: var(--run);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+}
+.town {
+  position: sticky;
+  top: 68px;
+  height: calc(100vh - 68px);
+  height: calc(100svh - 68px);
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 6px;
+  background: var(--night);
+  color: var(--on-night);
+}
+.plots {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 28px 28px;
+}
+.plot {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 14px 8px;
+  border-radius: 26px;
+  background: var(--night-2);
+}
+.plot[data-d='make'],
+.plot[data-d='sell'],
+.plot[data-d='run'] {
+  grid-column: 1 / -1;
+}
+.plot h2 {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--c);
+}
+.plot ul {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  list-style: none;
+}
+.plot li {
+  min-height: 0;
+}
+.plot a {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 5px;
+  border-radius: 16px;
+  text-decoration: none;
+}
+.plot a span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--on-night-2);
+}
+.t-house {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 156px;
+  width: 100%;
+  overflow: visible;
+  transform-origin: bottom;
+  transition: transform 0.4s var(--spring);
+}
+.plot a:hover .t-house {
+  transform: scale(1.06);
+}
+.plot a:hover span {
+  color: var(--on-night);
+}
+.t-wall {
+  fill: var(--night-3);
+}
+.t-roof {
+  fill: var(--c);
+  opacity: 0.42;
+}
+.t-win {
+  fill: var(--night-4);
+}
+.t-door {
+  fill: var(--night-4);
+}
+.t-line {
+  fill: none;
+  stroke: var(--on-night-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+.t-house * {
+  transition:
+    fill 0.5s,
+    opacity 0.5s;
+}
+.lit-up .t-wall {
+  fill: var(--paper);
+}
+.lit-up .t-roof {
+  opacity: 1;
+}
+.lit-up .t-win {
+  fill: var(--light);
+}
+.lit-up .t-door {
+  fill: var(--ink);
+}
+.lit-up .t-line {
+  stroke: var(--ink);
+  opacity: 0.75;
+}
+/* The open room is a solid tile with its lights on, the rooms it works with keep their colour, the rest step back. */
+.plot a {
+  padding: 6px 4px;
+  transition:
+    background-color 0.3s,
+    opacity 0.3s;
+}
+.plots:has([aria-current]) a:not([aria-current], .linked, :hover, :focus-visible) {
+  opacity: 0.6;
+}
+.plot .linked {
+  background: color-mix(in oklch, var(--c) 17%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--c) 60%, transparent);
+}
+.plot .linked span {
+  color: var(--on-night);
+}
+.plot .linked .t-roof {
+  opacity: 0.9;
+}
+.plot [aria-current] {
+  background: var(--c);
+}
+.plot [aria-current] span {
+  color: var(--ink);
+  font-weight: 700;
+}
+.plot [aria-current] .t-wall {
+  fill: var(--night-2);
+}
+.plot [aria-current] .t-roof {
+  fill: var(--ink);
+  opacity: 1;
+}
+.plot [aria-current] .t-win {
+  fill: var(--light);
+}
+.plot [aria-current] .t-line {
+  stroke: var(--ink);
+  opacity: 0.8;
+}
+.roads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.roads .road {
+  fill: none;
+  stroke: var(--light);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 10;
+}
+
+.side {
+  min-width: 0;
+  padding: 0 clamp(24px, 4vw, 72px) 120px;
+}
+.intro {
+  min-height: calc(100vh - 68px);
+  min-height: calc(100svh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 0;
+}
+.intro h1 {
+  font-size: clamp(2.7rem, 1.6rem + 3.1vw, 4.9rem);
+  line-height: 0.95;
+}
+.intro > p {
+  margin-top: 20px;
+  font-size: 1.15rem;
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+.intro > p + p {
+  margin-top: 14px;
+}
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}
+.tools label {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: 8px;
+  font-weight: 600;
+}
+.tools :is(select, input) {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 18px;
+  border: 2px solid var(--rule);
+  border-radius: 26px;
+  background: var(--card);
+  font-weight: 400;
+}
+.found {
+  margin-top: 14px;
+  list-style: none;
+}
+.found a {
+  display: block;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+.found a:hover b {
+  text-decoration: underline;
+}
+.found span {
+  display: block;
+  color: var(--ink-2);
+}
+.intro .lit {
+  margin-top: 26px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.room {
+  padding: 48px 0;
+  outline: none;
+  scroll-margin-top: 68px;
+}
+.room + .room {
+  border-top: 1px solid var(--rule);
+}
+.js .room {
+  min-height: 100vh;
+  border: 0;
+  animation: come 0.5s var(--ease);
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.room header {
+  padding: 30px;
+  border-radius: 30px;
+  background: var(--c);
+}
+.room-name {
+  font-weight: 600;
+}
+.room header h2 {
+  margin: 10px 0 16px;
+  font-size: clamp(2.1rem, 1.4rem + 1.9vw, 3.3rem);
+  line-height: 0.98;
+}
+.room h3 {
+  margin: 52px 0 16px;
+  font-size: 1.7rem;
+}
+.room h4 {
+  margin: 24px 0 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.room > :is(ul, ol) {
+  padding-left: 1.2em;
+  display: grid;
+  gap: 10px;
+}
+.room li::marker {
+  color: var(--muted);
+  font-weight: 600;
+}
+.room dl {
+  display: grid;
+}
+.room dl div {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.room dl div:target {
+  background: var(--c);
+}
+dt {
+  font-weight: 600;
+}
+dd {
+  color: var(--ink-2);
+}
+.talk {
+  display: grid;
+  gap: 22px;
+}
+.talk p:first-child {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.talk p + p {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+.talk b,
+.call b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.prompt {
+  position: relative;
+}
+.prompt pre {
+  margin: 0;
+  padding: 26px 24px 30px;
+  border-radius: 26px;
+  background: var(--night);
+  color: var(--on-night);
+  font: 0.95rem/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prompt button {
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 8px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.call {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.room .with {
+  list-style: none;
+  padding: 0;
+}
+.with a {
+  font-weight: 600;
+}
+.tracks {
+  list-style: none;
+  padding: 0 !important;
+  display: grid;
+  gap: 10px;
+}
+.tracks a {
+  display: grid;
+  gap: 4px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background: color-mix(in oklch, var(--c) 42%, var(--paper));
+  text-decoration: none;
+  transition: transform 0.25s var(--ease);
+}
+.tracks a:hover {
+  transform: translateX(5px);
+}
+.tracks b {
+  font: 800 1.35rem/1.1 var(--display);
+  letter-spacing: -0.025em;
+}
+.tracks span {
+  color: var(--ink-2);
+}
+.room-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 56px;
+}
+.room-end a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+.btn {
+  min-height: 54px;
+  padding: 8px 26px;
+  border: 0;
+  border-radius: 27px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s var(--spring);
+}
+.btn:hover {
+  transform: translateY(-3px);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn[aria-pressed='true'] {
+  background: var(--light);
+  color: var(--ink);
+}
+
+@media (max-width: 1000px) {
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  .side {
+    display: contents;
+  }
+  .town {
+    order: 2;
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding-top: 18px;
+  }
+  .intro {
+    order: 1;
+    min-height: 0;
+    padding: 44px 20px;
+  }
+  .room {
+    order: 3;
+    margin: 0 20px;
+    padding: 40px 0 80px;
+  }
+  .plots {
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px 28px;
+  }
+  .plot {
+    padding: 14px 10px 14px;
+  }
+  .plot h2 {
+    padding-left: 6px;
+  }
+  .plot ul {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 4px;
+    margin-top: 8px;
+  }
+  .plot a span {
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  .t-house {
+    flex: none;
+    height: 82px;
+  }
+  .room header {
+    padding: 24px;
+  }
+}
+@media (min-width: 1001px) {
+  .room-end a {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

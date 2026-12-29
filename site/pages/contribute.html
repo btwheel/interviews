@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribute | Break the Wheel</title>
+<meta name="description" content="Break the Wheel is open source.">
+<meta name="theme-color" content="#192036">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/contribute.css">
+</head>
+<body class="contribute">
+<a class="skip" href="#ways">Skip to the ways to help</a>
+<header class="site-head night"><!--NAV--></header>
+<main>
+<section class="c-top">
+  <div class="wrap c-top-grid">
+    <div>
+      <h1>You know something the next person needs.</h1>
+      <p>This site is open source. Everyone can read it, copy it and make it better. You know your job from the inside: put that here, and somebody you will never meet walks into the interview prepared.</p>
+      <p class="c-go"><a class="btn glow" href="#ways">Add what you know</a><a class="c-repo" href="%REPO%" rel="noopener"><!--GITHUB-->See the project on GitHub</a></p>
+    </div>
+    <img src="/images/climb-network.webp" width="1200" height="920" alt="">
+  </div>
+</section>
+
+<section class="c-ways wrap" id="ways">
+  <h2 data-in>What can you bring?</h2>
+  <p class="c-lead" data-in>You do not need to write code for the first five. A short form asks you the questions, and a free GitHub account is all it takes.</p>
+  <ul>
+    <li data-in><h3>A question you were asked</h3><p>The job, the round, the question, and what a good answer has. Leave out the names of people and companies.</p><a href="%REPO%/issues/new?template=question.yml" rel="noopener">Send a question</a></li>
+    <li data-in><h3>The job you do</h3><p>What people outside get wrong about it, a bad day, the thing only experience teaches. It becomes an interview guide.</p><a href="%REPO%/issues/new?template=job.yml" rel="noopener">Share your job</a></li>
+    <li data-in><h3>A business you started</h3><p>Who paid first, how you found them, what went wrong. A business that closed teaches as much as one that lives.</p><a href="%REPO%/issues/new?template=business.yml" rel="noopener">Tell your story</a></li>
+    <li data-in><h3>A better source</h3><p>A book, a standard, an article or a talk that explains it well. Or a sentence here that is wrong, with the proof.</p><a href="%REPO%/issues/new?template=improve.yml" rel="noopener">Send a source or a correction</a></li>
+    <li data-in><h3>A skill for Claude</h3><p>Do you have a prompt or a skill that does one task of your work well? Others can install it and build on it.</p><a href="%REPO%/issues/new?template=skill.yml" rel="noopener">Share a skill</a></li>
+    <li data-in><h3>Your language</h3><p>English is the source and Turkish is complete. A new language is a folder of texts. You can translate it page by page.</p><a href="%REPO%/blob/main/locales/README.md" rel="noopener">Start a translation</a></li>
+    <li data-in><h3>Design and animation</h3><p>The wolf, the wheel and the climb are drawn in Blender and SVG. Make them move better, or make a page easier to read.</p><a href="%REPO%/blob/main/site/hero/README.md" rel="noopener">See how the animation works</a></li>
+    <li data-in><h3>Code and courses</h3><p>A new course, a simulation, a faster page, a bug you can fix. The guide shows where everything is.</p><a href="%REPO%/blob/main/CONTRIBUTING.md" rel="noopener">Read the contributor guide</a></li>
+  </ul>
+</section>
+
+<section class="c-path">
+  <div class="wrap">
+    <h2 data-in>What happens with it?</h2>
+    <ol>
+      <li data-in><h3>You write it down</h3><p>In your own words, in any language. A few honest lines are worth more than a perfect page.</p></li>
+      <li data-in><h3>We check it together</h3><p>Every fact needs a source that opens. We ask when something is unclear, in public, on the same page.</p></li>
+      <li data-in><h3>It goes online</h3><p>For everyone, free, and also in the lessons that Claude reads during an interview.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="c-code wrap" id="code">
+  <div data-in>
+    <h2>Run it, change it, send it.</h2>
+    <p>You need Node 24 or later. The site starts on your own computer, and one command shows you what is not right yet.</p>
+    <p>Work with Claude if you like: open the folder in Claude Code and say “Write an interview for the job I do”. The project has a skill for that. Read every line before you send it. You answer for the text, the model does not.</p>
+    <a class="btn" href="%REPO%/fork" rel="noopener"><!--GITHUB-->Make your own copy</a>
+  </div>
+  <div class="prompt" data-in><button data-copy data-done="Copied" data-fail="Select the text to copy">Copy the commands</button><pre tabindex="0"><code>git clone %REPO%
+cd interviews
+npm start
+
+# a new job, business, course or language
+npm run new
+
+# what is missing or wrong
+npm run check</code></pre></div>
+</section>
+
+<section class="c-rules">
+  <div class="wrap">
+    <h2 data-in>Three promises</h2>
+    <dl>
+      <div data-in><dt>It stays free</dt><dd>The MIT licence lets everyone use, copy and change the project, also for their own business. What you add is published under the same licence.</dd></div>
+      <div data-in><dt>Nobody gets hurt</dt><dd>No names of people or companies, no secrets of an employer, nothing you promised to keep to yourself.</dd></div>
+      <div data-in><dt>We stay honest</dt><dd>No invented numbers, no copied text, and no promise of a job or an income.</dd></div>
+    </dl>
+    <p class="c-links" data-in><a href="%REPO%/issues" rel="noopener">Open tasks</a><a href="%REPO%/blob/main/VISION.md" rel="noopener">What we believe</a><a href="%REPO%/blob/main/CODE_OF_CONDUCT.md" rel="noopener">How we treat each other</a><a href="%REPO%/blob/main/LICENSE" rel="noopener">The licence</a></p>
+  </div>
+</section>
+</main>
+<!--ONWARD-->
+<script type="module" src="/page.js"></script>
+<script type="module">import { copyFrom } from '/copy.js'
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-copy]'); if (b) copyFrom(b) })</script>
+</body>
+</html>

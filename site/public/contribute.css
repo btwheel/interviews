@@ -1,0 +1,170 @@
+/* The page for people who want to add something. */
+.contribute .btn,
+.c-repo {
+  gap: 10px;
+}
+.c-top {
+  padding: clamp(56px, 7vw, 110px) 0 clamp(64px, 7vw, 110px);
+  background: var(--night);
+  color: var(--on-night);
+  overflow: clip;
+}
+.c-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.c-top img {
+  width: 100%;
+  height: auto;
+}
+.c-top h1 {
+  max-width: 12ch;
+  font-size: clamp(2.9rem, 1.4rem + 5.2vw, 6rem);
+}
+.c-top p {
+  max-width: 46ch;
+  margin-top: 28px;
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  line-height: 1.5;
+  color: var(--code-ink);
+}
+.c-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+}
+.c-go .btn {
+  background: var(--on-night);
+  color: var(--night);
+  font-size: 1.05rem;
+}
+.c-repo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.c-ways {
+  padding: clamp(80px, 9vw, 140px) 0;
+}
+.c-lead {
+  max-width: 52ch;
+  margin-top: 22px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.c-ways ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(36px, 6vw, 96px);
+  margin-top: clamp(36px, 4vw, 60px);
+}
+.c-ways li {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 26px 0 22px;
+  border-top: 2px solid var(--ink);
+}
+.c-ways h3 {
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+}
+.c-ways li p {
+  max-width: 46ch;
+  margin-top: 12px;
+  font-size: 1.1rem;
+  color: var(--ink-2);
+}
+.c-ways li a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.c-path {
+  padding: clamp(80px, 9vw, 130px) 0;
+  background: var(--leaf);
+}
+.c-path ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(28px, 4vw, 64px);
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.c-path h3 {
+  font-size: 1.6rem;
+}
+.c-path p {
+  max-width: 38ch;
+  margin-top: 12px;
+  font-size: 1.12rem;
+}
+
+.c-code {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px clamp(36px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(80px, 9vw, 140px) 0;
+}
+.c-code p {
+  max-width: 50ch;
+  margin-top: 20px;
+  font-size: 1.15rem;
+  color: var(--ink-2);
+}
+.c-code .btn {
+  margin-top: 28px;
+}
+
+.c-rules {
+  padding: clamp(80px, 9vw, 130px) 0;
+  background: var(--dawn);
+}
+.c-rules dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(28px, 4vw, 64px);
+  margin: clamp(32px, 4vw, 56px) 0 0;
+}
+.c-rules dt {
+  font: 800 1.6rem/1.1 var(--display);
+  letter-spacing: -0.03em;
+}
+.c-rules dd {
+  max-width: 40ch;
+  margin: 12px 0 0;
+  font-size: 1.12rem;
+}
+.c-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 40px;
+}
+.c-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+@media (max-width: 860px) {
+  .c-top-grid,
+  .c-ways ul,
+  .c-path ol,
+  .c-code,
+  .c-rules dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .c-top img {
+    max-width: 420px;
+  }
+}

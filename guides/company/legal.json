@@ -1,0 +1,52 @@
+{
+  "id": "legal",
+  "name": "Legal",
+  "question": "Who owns the company, the code and the customer data, and what can go wrong on paper?",
+  "blind": "Other teams make promises. Legal decides which promises can be enforced, who is responsible when they fail, and what the law of your country requires.",
+  "own": [
+    "Rules differ by country and sometimes by region. Treat every legal answer as a guess for your country until a local lawyer confirms it.",
+    "Write down who owns the code, the name, the content and the customer data. Ownership is never assumed.",
+    "A contract should say what each side delivers and when, what happens on breach, and how it ends.",
+    "Collect personal data only for a stated purpose and on a legal basis, and be able to explain both in one sentence."
+  ],
+  "words": [
+    { "term": "Limited liability", "meaning": "If the company is run properly, the owners risk only the money they put into it, not their personal property." },
+    { "term": "Company form", "meaning": "The legal type you register, such as a sole proprietorship, a partnership or a limited company. Tax and liability rules differ for each." },
+    { "term": "Terms of service", "meaning": "The contract between you and each user of your product. It covers access, payments, liability and how an account ends." },
+    { "term": "Privacy policy", "meaning": "A notice that says which personal data you collect, why, who receives it, and how users can ask for changes or deletion." },
+    { "term": "Personal data", "meaning": "Any information about an identifiable person. The definition is broad, so names, email addresses and device IDs often count." },
+    { "term": "Data processor", "meaning": "A party that handles personal data for you, and only on your instructions. You need a written agreement with each one." },
+    { "term": "Intellectual property", "meaning": "Rights over creations of the mind, such as code, text, designs, names and inventions. Each type has its own rules and terms." },
+    { "term": "Trademark", "meaning": "A sign that tells customers who sells a product or service. Protection usually depends on registering it in each country where you need it." },
+    { "term": "Work made by an employee", "meaning": "Who owns code or designs made by an employee depends on the contract and on local law. Read it before the work starts." },
+    { "term": "Non-disclosure agreement (NDA)", "meaning": "A contract that limits what a person may reveal or use. It should name the information and say for how long it is protected." }
+  ],
+  "start": [
+    "Write one page: who owns the company, the product name, the code and the customer data. Ask a lawyer to check it before you sign anything.",
+    "List the countries where you will sell. For each one, find the official company registry and the personal data authority, and note their websites.",
+    "If you have an employment contract, check its clauses on exclusivity, competing work and intellectual property. Do not start your own work until a lawyer has read it."
+  ],
+  "talk": [
+    { "ask": "Which of our current agreements would a judge read first, and what does it say about who owns what?", "listen": "The exact clauses, a clear answer on who owns the code and the data, and a note that the answer depends on the country." },
+    { "ask": "What does my employment contract say about side projects, and what do you need from me to check it?", "listen": "Clause names and their text, a request for the full contract and the local law, and a plain 'I need to read it first'." },
+    { "ask": "If a user asks us to delete their data, what steps do we take, and within what time?", "listen": "A written procedure, a named owner, what is kept for legal reasons, and the time limit set by the local law." }
+  ],
+  "prompt": "You are a lawyer who advises small software and service companies on contracts and data protection. My company: [what it does, legal form if any, country where it is registered]. Countries where I sell or hold users' data: [list]. Documents I have or need: [terms of service, privacy policy, contracts with suppliers or contractors, employment contract]. Who wrote the code and the content so far: [describe].\n1. List the questions of ownership I must settle: the code, the name, the content and the customer data. For each, say what I must write down and who must sign.\n2. For each country in my list, name the main law on personal data and on company registration, with its official source, and say what it requires me to do before I collect data.\n3. Draft the clauses I need for the terms of service and the privacy policy, with a bracket where my facts go.\nIf a fact or a country is missing, ask me for it. Do not invent a law name or an article number, and say when you are not sure of one. Mark every point that a licensed lawyer in my country must confirm before I rely on it.",
+  "check": [
+    "Check each law name and article number on the official government site. Made-up article numbers are common in AI answers.",
+    "Ask which country's rules the answer uses. If it does not say, the answer may apply to the wrong place.",
+    "Ask for the exact clause from your own contract. A summary can miss the one sentence that changes the answer."
+  ],
+  "call": "Before you sign, before you take investment, before you collect sensitive data, or when someone threatens to sue. Use a lawyer licensed in the country where you operate.",
+  "links": [
+    { "to": "people", "why": "Hiring, contractors and dismissals carry legal duties. People runs each step and legal checks the contract." },
+    { "to": "finance", "why": "Loans, shares and payment terms are contracts. Finance needs legal's review before it promises any cash." },
+    { "to": "security", "why": "A breach of personal data is both a security event and a legal duty with deadlines. Plan both together." },
+    { "to": "accounting", "why": "Tax registration, invoices and filing deadlines come from the law, and accounting must follow them." }
+  ],
+  "sources": [
+    { "title": "GDPR Article 4, definitions", "url": "https://gdpr-info.eu/art-4-gdpr/", "evidence": "personal data means any information relating to an identified or identifiable natural person" },
+    { "title": "What is Intellectual Property, WIPO", "url": "https://www.wipo.int/en/web/about-ip", "evidence": "Explore the main IP types and how the law protects them" },
+    { "title": "Trademark, Wikipedia", "url": "https://en.wikipedia.org/wiki/Trademark", "evidence": "Almost anything that identifies the source of goods or services can serve as a trademark" }
+  ]
+}

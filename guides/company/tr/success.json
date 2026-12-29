@@ -1,0 +1,50 @@
+{
+  "id": "success",
+  "name": "Müşteri başarısı",
+  "question": "Müşteriler ödedikleri sonuca ulaşıyor mu, kalıyor mu ve daha fazla satın alıyor mu?",
+  "blind": "Diğer ekipler ürünü satar ve destekler. Müşteri başarısı ise satıştan sonra her müşterinin kendi hedefini takip eder ve bir müşterinin ayrılmak üzere mi yoksa büyümek üzere mi olduğunu gösteren işaretleri izler.",
+  "own": [
+    "Onboarding, sözleşme imzalandığında değil, müşteri ürünü aldığı ilk gerçek sonuca ulaştığında biter.",
+    "Sağlık puanı, parçaları yenilemeyi tahmin ediyorsa işe yarar. Bunu zaten ayrılmış müşterilerle karşılaştır.",
+    "Yenileme, fatura haftasında değil, ondan aylar önce belirlenir. Yenileme konuşmasını erken başlat ve müşterinin sonuçlarını elinde tut.",
+    "Net gelir tutundurma, mevcut müşterilerin bir yılda sana daha fazla mı yoksa daha az mı ödediğini gösterir. Ek satışları hesaba katmayan brüt tutundurma ile birlikte oku."
+  ],
+  "words": [
+    { "term": "Onboarding (ilk kullanım süreci)", "meaning": "Yeni bir müşteriyi satın alma anından ürünle aldığı ilk gerçek sonuca kadar taşıyan adımlar." },
+    { "term": "Adoption (benimseme)", "meaning": "Ödenen kullanıcı ya da özelliklerin ne kadarının düzenli kullanıldığı, kimin ve ne sıklıkla kullandığı." },
+    { "term": "Health score (sağlık puanı)", "meaning": "Kullanım, destek temasları ve sponsor ilgisi gibi ölçülebilir sinyallerden oluşan, müşterinin riskini gösteren birleşik puan." },
+    { "term": "Renewal (yenileme)", "meaning": "Müşterinin devam etmeyi seçtiği an. Çoğu zaman sözleşme tarihinden aylar önce belirlenir." },
+    { "term": "Expansion (genişleme)", "meaning": "Mevcut bir müşteriye daha fazla satmak: daha fazla kullanıcı, daha yüksek bir plan ya da yeni bir ürün." },
+    { "term": "Churn (müşteri kaybı)", "meaning": "Bir dönemde ayrılan müşterilerin, o dönemin başındaki müşterilere oranı." },
+    { "term": "Gross retention (brüt tutundurma)", "meaning": "İptaller ve düşürmeler sonrasında mevcut müşterilerden kalan gelir. Hiçbir genişleme sayılmaz." },
+    { "term": "NRR (net gelir tutundurma)", "meaning": "Mevcut müşterilerden, kayıplar ve genişlemeden sonra kalan gelirin başlangıçtaki gelire bölümü. Yüzün üzerinde olması, tabanın kendiliğinden büyüdüğünü gösterir." },
+    { "term": "Churn interview (kayıp görüşmesi)", "meaning": "Ayrılmış bir müşteriyle, ne beklediğini, neler olduğunu ve neyin onu tutabileceğini sorduğun kısa görüşme." },
+    { "term": "Sponsor (sponsor)", "meaning": "Müşterinin şirketinde satın almayı onaylayan ve ürünün kullanılmaya devam edip etmeyeceğine karar verebilen kişi." }
+  ],
+  "start": [
+    "Her müşterinin hedefini başta kendi sözleriyle yaz. Hesap kaydına koy ve her incelemede kontrol et.",
+    "Son on iki ayda ayrılan müşterileri çek. Beşini ara ve ne beklediklerini, ne yaptıklarını ve ne zaman ayrılmaya karar verdiklerini sor.",
+    "Bu hafta ölçebileceğin üç sinyalden basit bir sağlık puanı kur: girişler, ilk sonuca ulaşma ve destek talepleri. Sonra bunu gelecek yenilemelerle karşılaştır."
+  ],
+  "talk": [
+    { "ask": "Bir müşterinin ilk ayda yaptığı hangi hareket, yenileyeceğini gösteriyor?", "listen": "Belirli bir hareket ya da sonuç ve bunu yenileyen ile ayrılan müşterileri karşılaştırarak nasıl kontrol ettikleri." },
+    { "ask": "Geçen yıl hangi müşterileri kaybettik ve ayrılırken ne dediler?", "listen": "Müşterilerin kendi sözleriyle adı konmuş nedenler ve her biri için yapılan bir değişiklik." },
+    { "ask": "Gelecek yıl hangi müşteri bize daha fazla ödeyebilir ve ne satın alırdı?", "listen": "Zaten bir sonuca ulaşmış adı belli bir hesap ve ona uyan belirli bir teklif. Genel bir ek satış planı değil." }
+  ],
+  "prompt": "Abonelikle satış yapan yazılım şirketlerinde yenileme ve genişleme yönetmiş bir müşteri başarısı direktörüsün. Ürünüm: [ne yaptığı, planları, fiyatları, sözleşme süresi]. Müşterilerim: [sayı, tipik büyüklük, ürünü nasıl kullandıkları]. Her müşterinin ilk görüşmede ürünü hangi sonuç için aldığı: [liste ya da notlar]. Son 12 ay: dönem başındaki müşteriler, yeni müşteriler, ayrılan müşteriler, iptallerden ve düşürmelerden kaybedilen gelir, genişleme geliri: [sayılar].\n1. Brüt ve net gelir tutundurmayı gösterdiğin formülle hesapla ve hangi rakamları varsaydığını söyle.\n2. Ayrılmayı tahmin edip etmediğini nasıl test edeceğimi anlatarak, ölçebileceğim en fazla beş sinyalden bir sağlık puanı öner.\n3. Müşterinin ilk sonucunda biten bir onboarding planı yaz; her adım için adımı, sorumluyu ve tarihi belirt.\nKullandığın her karşılaştırma ölçütünün kaynağını göster. Eksik bir sayı varsa bana sor. Kaynağı olmadan bir tutundurma oranını normal diye nitelendirme.",
+  "check": [
+    "Net tutundurma formülünü iste ve iki dönemde de aynı müşterilerin kullanıldığını kontrol et. Yeni müşterileri rakama eklemek oranı şişirir.",
+    "Kayıp nedenlerini müşterilerin kendi sözleriyle iste. 'Uyum sağlamadı' gibi bir neden, harekete geçmek için fazla belirsizdir.",
+    "Sağlık puanının geçmiş kayıplara karşı test edilip edilmediğini sor. Mantıklı görünen ama gerçek sonuçlarla hiç sınanmamış bir puan bir tahmindir."
+  ],
+  "call": "Bir kayıp ya da anlaşmazlık büyük bir hesabı ilgilendiriyorsa, mevcut sözleşmelerde fiyatları değiştirmen gerekiyorsa ya da bir yenileme şartını kanıtlamak için müşteri verisi gerekiyorsa.",
+  "links": [
+    { "to": "support", "why": "Talepler ve kayıp nedenleri destekten gelir. Başarı ekibi bunları yenilemeleri planlamak için kullanır." },
+    { "to": "sales", "why": "Genişleme, alıcının gerçek sonuçlarından ve birlikte kararlaştırdığınız satış kurallarından başlar." },
+    { "to": "finance", "why": "Ayrılan müşterilerle kaybedilen ve genişlemeyle kazanılan gelir, finansın tahminine girer." }
+  ],
+  "sources": [
+    { "title": "Customer attrition, Wikipedia", "url": "https://en.wikipedia.org/wiki/Customer_attrition", "evidence": "Customer attrition, also known as customer churn" },
+    { "title": "Net dollar retention and gross retention, Bessemer Venture Partners", "url": "https://www.bvp.com/atlas/scaling-to-100-million", "evidence": "differs from gross retention by accounting for the upsells and expansion revenue" }
+  ]
+}

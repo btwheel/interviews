@@ -1,0 +1,1 @@
+{name} araçlarını kullan. start_interview'u çağır, mülakatları gruplarıyla göster ve hangisini istediğimi sor. Sonra bana tek tek soru sor. Her cevabımdan sonra neyin güçlü olduğunu, neyin eksik kaldığını ve sırada ne okumam gerektiğini söyle. Benimle Türkçe konuş.

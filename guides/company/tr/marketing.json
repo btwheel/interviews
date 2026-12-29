@@ -1,0 +1,51 @@
+{
+  "id": "marketing",
+  "name": "Pazarlama",
+  "question": "Yabancılar ne yaptığını nasıl öğrenir, buna inanır ve satın almanın yolunu nasıl bulur?",
+  "blind": "Diğer ekipler ürünü yapar. Pazarlama ise ürünün ne işe yaradığına, kime yaradığına ve hangi kelimelerle anlatılacağına karar verir. Sonra yabancıların bunu anlayıp anlamadığını test eder.",
+  "own": [
+    "Önce konumlandırma gelir, metin sonra. Ürünün kime yaradığını, neyin yerini aldığını ve neden daha iyi olduğunu, bir yabancının tekrar edebileceği tek cümleyle söyle.",
+    "Bir mesajı, yabancı onu geri anlatabildiğinde test etmiş olursun. Bir sonraki sürümü göstermeden önce insanlara ürünün ne yaptığını sor.",
+    "Bir kanalı beğeniyle ya da ziyaretle değil, getirdiği ödeyen müşterilerle ve onların maliyetiyle değerlendir.",
+    "Arama ve içerik karşılığını aylar sonra verir. Ücretli reklam, para bittiği an durur. Zamanını hangisine yatırdığını bil."
+  ],
+  "words": [
+    { "term": "Positioning (konumlandırma)", "meaning": "Bir ürünün, alıcının zihnindeki yeri. Alıcının zaten bildiği seçeneklerle kıyaslanır. Ne söylediğin ve ne söylemediğinle oluşur." },
+    { "term": "Value proposition (değer önerisi)", "meaning": "Belirli bir alıcıya vaat ettiğin somut sonuç ve bunu neden verebileceğin." },
+    { "term": "Brand (marka)", "meaning": "İnsanların adınla bağdaştırdığı duygular, sözler ve vaatler. Sadece logoyla değil, zamanla davranışla oluşur." },
+    { "term": "Channel (kanal)", "meaning": "Alıcılara ulaşma yolu: arama, sosyal paylaşımlar, e-posta, etkinlikler ya da ortaklar." },
+    { "term": "Landing page (açılış sayfası)", "meaning": "Tek bir hedefi olan, çoğunlukla kayıt ya da satın alma isteyen sayfa. Ziyaretçiyi potansiyel müşteriye ya da satışa çevirmek için vardır." },
+    { "term": "Conversion rate (dönüşüm oranı)", "meaning": "Ziyaretçilerden sayfanın istediği tek eylemi yapanların oranı. Sadece aynı kitleye sahip sayfalar arasında karşılaştır." },
+    { "term": "A/B test (A/B testi)", "meaning": "Benzer iki gruba aynı anda iki sürüm göstermek. Yalnızca bir şey değiştirilir ki sonuç okunabilsin." },
+    { "term": "Organic search (organik arama)", "meaning": "Ücretsiz arama sonuçlarından gelen ziyaretler. Yavaş büyür ve gerçek soruları iyi yanıtlayan sayfaları ödüllendirir." },
+    { "term": "Attribution (atfetme)", "meaning": "Bir satışı bir kaynağa bağlayan kural. Son tıklama sadece son adımı sayar ve ilk temasın değerini düşürür." },
+    { "term": "Message testing (mesaj testi)", "meaning": "Mesajı yaymak için para harcamadan önce gerçek alıcılara gösterip neyi anladıklarını, tekrar ettiklerini ve ne yaptıklarını kaydetmek." }
+  ],
+  "start": [
+    "Tek bir cümle yaz: ürün kime yarıyor, hangi sonucu veriyor ve bugün kullandıklarından farkı ne? Bunu beş kişiye oku.",
+    "Açılış sayfanı hedef kitleden beş kişiye otuz saniyeliğine göster. Neyi sunduğunu ve kime yaradığını sor, cevapları senin kastettiğinle karşılaştır.",
+    "Alıcılarının zaten vakit geçirdiği bir kanal seç. Tek bir teklifle dört hafta çalıştır ve getirdiği kayıtları ile ödeyen müşterileri yaz."
+  ],
+  "talk": [
+    { "ask": "Bizi bulmadan önce alıcılar sorunlarını hangi kelimelerle anlatıyordu?", "listen": "Gerçek müşteri konuşmalarından ve yorumlardan alınmış birebir ifadeler. Ekibin sevdiği özelliklerin listesi değil." },
+    { "ask": "Sayfamızdaki hangi iddiaya şüpheci bir alıcı inanmaz ve onu ne ikna eder?", "listen": "Adı konmuş bir iddia, kabul edilecek kanıt ve onu eklemek için bir plan, örneğin bir vaka çalışması ya da demo." },
+    { "ask": "Bir çeyrek boyunca sadece bir kanal tutabilseydik hangisi olurdu ve nasıl ölçerdik?", "listen": "Alıcılarla bağlantılı bir gerekçesi olan tek kanal, ödeyen müşterileri sayan bir ölçüt ve ne zaman duracağına dair bir kural." }
+  ],
+  "prompt": "Küçük yazılım ve hizmet işletmeleri için ürün konumlandırmış bir pazarlama stratejistisin. Ürünüm: [ne yaptığı, kime yaradığı, fiyatı, alıcıların bugün kullandığı ana alternatif]. Müşterilerimin sorunlarını yorumlardan ya da görüşmelerden nasıl anlattığı: [alıntılar]. Mevcut sayfa başlığım ve kanallarım: [metin, liste]. Ayda bütçem: [tutar]. Her hafta ayırabileceğim zaman: [saat].\n1. Üç konumlandırma cümlesi yaz. Her biri için alıcıyı, sonucu ve yendiği alternatifi belirt.\n2. Metnimdeki, şüpheci bir alıcının inanmayacağı iddiaları göster ve her birinin hangi kanıta ihtiyacı olduğunu söyle.\n3. Dört hafta test edilecek bir kanal öner. Bunun için mesajı, başarıyı gösteren tek sayıyı ve durmam gerektiğini gösteren sayıyı ver.\nBir kanalın ya da arama motorunun nasıl davrandığına dair her iddia için kontrol edebileceğim bir kaynak göster. Bir sayı vermediysem bana sor. Kaynağını vermeden sektör karşılaştırması kullanma.",
+  "check": [
+    "Her sayının nereden geldiğini sor ve alıcıları mı yoksa sadece ziyaretçileri mi saydığını öğren. Tek başına ziyaretçi sayısı çok şey kanıtlamaz.",
+    "Yapay zekâ çoğu zaman her ürüne uyan pürüzsüz metinler yazar. Bir rakibin adını koy: metin yine işe yarıyorsa senin ürünün hakkında bir şey söylemiyordur.",
+    "Arama tavsiyeleri sık değişir. Bir blog yazısının vaadine değil, arama motorunun kendi yönergelerine ve kendi verilerine bak."
+  ],
+  "call": "Alıcıları harekete geçiren kelimeleri bilmeden reklama ya da satışa ciddi para harcıyorsan. Ya da sağlık, para veya sonuçla ilgili bir iddia yasal bir soruna dönüşebilecekse.",
+  "links": [
+    { "to": "growth", "why": "Growth, müşterinin hangi adımda kaybedildiğini ölçer. Pazarlama ise ilk adımın ne vadettiğine karar verir." },
+    { "to": "design", "why": "Tasarım, mesajı insanların birkaç saniyede okuyabileceği bir sayfaya çevirir." },
+    { "to": "sales", "why": "Pazarlama ilk konuşmaları getirir. Satış, bunlardan hangilerinin gerçek olduğuna karar verir." }
+  ],
+  "sources": [
+    { "title": "Positioning (marketing), Wikipedia", "url": "https://en.wikipedia.org/wiki/Positioning_(marketing)", "evidence": "positioning is the mental perception of a product or brand by customers" },
+    { "title": "Landing page, Wikipedia", "url": "https://en.wikipedia.org/wiki/Landing_page", "evidence": "The general goal of a landing page is to convert site visitors into sales or leads" },
+    { "title": "SEO starter guide, Google Search Central", "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide", "evidence": "Google primarily finds pages through links from other pages it already crawled" }
+  ]
+}

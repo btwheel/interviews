@@ -2,7 +2,7 @@
 
 # Break the Wheel
 
-**[breakthewheel.org](https://breakthewheel.org)** · [Our mission](https://breakthewheel.org/mission/) · [Interviews](https://breakthewheel.org/interviews/) · [Businesses](https://breakthewheel.org/business/) · [Türkçe](https://breakthewheel.org/tr/)
+**[breakthewheel.org](https://breakthewheel.org)** · [Our mission](https://breakthewheel.org/mission/) · [Interviews](https://breakthewheel.org/interviews/) · [Businesses](https://breakthewheel.org/business/) · [Contribute](https://breakthewheel.org/contribute/) · [Türkçe](https://breakthewheel.org/tr/)
 
 Learn how a job works, practise its interview with your own Claude, and take what you learn into a business of your own.
 
@@ -50,51 +50,51 @@ Then say: "Interview me for a product manager job", or "Help me choose a busines
 To add the skills too:
 
 ```
-claude plugin marketplace add cihat/break-the-wheel
+claude plugin marketplace add btwheel/interviews
 claude plugin install break-the-wheel@break-the-wheel
 ```
 
 In the Claude app, download a skill on the [AI page](https://breakthewheel.org/ai/) and add it in the settings for skills. Change any of them. They are short texts, and your own version is the better one for your work.
 
-## Contribute
+## Add what you know
 
-You do not need to write code. The most useful things you can bring:
+You know something the next person needs. You do not have to write code, a short form asks you the questions:
 
-- a question you were asked in a real interview, without the name of the company
-- an interview for a job that is missing
-- a business you started, also one that failed, and what you learned
-- a correction, with a source
-- a translation
+| | |
+| --- | --- |
+| [A question you were asked](https://github.com/btwheel/interviews/issues/new?template=question.yml) | Without the name of the company |
+| [The job you do](https://github.com/btwheel/interviews/issues/new?template=job.yml) | It becomes an interview guide |
+| [A business you started](https://github.com/btwheel/interviews/issues/new?template=business.yml) | Also one that closed |
+| [A correction or a better source](https://github.com/btwheel/interviews/issues/new?template=improve.yml) | A book, a standard, a talk |
+| [A skill for Claude](https://github.com/btwheel/interviews/issues/new?template=skill.yml) | One task of your work, done well |
+| [Your language](locales/README.md) | Page by page, without code |
+| [The animation](site/hero/README.md) | The wolf, the wheel and the climb |
 
-[CONTRIBUTING.md](CONTRIBUTING.md) shows how. A place for the community to meet comes later. Until then, [open an issue](https://github.com/cihat/break-the-wheel/issues).
+[CONTRIBUTING.md](CONTRIBUTING.md) is the full guide. [Good first issues](https://github.com/btwheel/interviews/labels/good%20first%20issue) are small tasks to start with, and the [discussions](https://github.com/btwheel/interviews/discussions) are for ideas.
 
 ## Run it on your computer
 
 Node 24 or later:
 
-```
-git clone https://github.com/cihat/break-the-wheel
-cd break-the-wheel
-sh ops/start.sh
+```sh
+git clone https://github.com/btwheel/interviews
+cd interviews
+npm start
 ```
 
-This builds every course and serves them on http://127.0.0.1:4319. The local copy also has an "Ask Claude" panel that uses the `claude` command on your computer. For that reason, never put `server.mjs` or `platform/server.mjs` on the internet. [ops/DEPLOY.md](ops/DEPLOY.md) shows how the public site is published: static pages and one small Cloudflare Worker.
-
-<details>
-<summary>Where things are</summary>
+This builds every course and serves the site on http://localhost:4319. The local copy also has an "Ask Claude" panel that uses the `claude` command on your computer. For that reason, never put `site/server.mjs` or `platform/server.mjs` on the internet.
 
 | Folder | Content |
 | --- | --- |
-| `site/` | Pages of the site. `roles/`, `business/` and `company/` hold the guides in both languages, `tr.json` the Turkish text of the pages |
-| `frontend/`, `backend/`, `ai-fluency/`, `ceo/` | Course content, shown by the React app in `kit/` |
-| `algorithms/`, `data-platform/`, `english/` | Courses with an app of their own |
-| `plugin/` | The skills, as a Claude plugin |
-| `mcp/` | The public MCP server, a Worker without state |
-| `platform/` | MCP server for people who write courses with their own Claude, see [platform/README.md](platform/README.md). `platform/hero/` holds the wolf and the first screen |
-| `tutor/` | The "Ask Claude" panel |
-| `ops/` | Start, export and publish |
+| `guides/` | Jobs, businesses and departments, one file each |
+| `courses/` | One folder per course |
+| `locales/` | Texts of the site, one folder per language |
+| `site/` | Pages, styles, pictures and the animated story |
+| `kit/` | The app that shows the courses |
+| `plugin/`, `mcp/`, `tutor/`, `platform/` | Skills, public server for Claude, "Ask Claude" panel, tools for course writers |
+| `ops/` | Check, build and [publish](ops/DEPLOY.md) |
 
-</details>
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows how the parts fit together.
 
 ## Licence
 

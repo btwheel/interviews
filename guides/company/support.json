@@ -1,0 +1,49 @@
+{
+  "id": "support",
+  "name": "Customer support",
+  "question": "How fast and how well do you answer a customer, and what do their questions teach you?",
+  "blind": "Other teams hear about problems late. Support hears them first, every day, in the customer's own words. It answers the customer and sends the pattern back to the product.",
+  "own": [
+    "First response time tells the customer you are there. Resolution time tells them whether you helped. Track both, never only one.",
+    "Tag every ticket with a reason from a short, fixed list. Without tags you cannot see the pattern that a product fix needs.",
+    "The knowledge base answers what customers ask most. Write an article when the same question keeps coming back, and update it when the product changes.",
+    "Write the refund rule before the first angry customer. Decide who may approve what, and how long a decision may take."
+  ],
+  "words": [
+    { "term": "First response time", "meaning": "The time from a customer's message to the first useful reply, by a person or an automated answer. Measure it in working hours if your cover is limited." },
+    { "term": "Resolution time", "meaning": "The time from the first message until the issue is solved and the customer agrees it is closed." },
+    { "term": "Ticket tagging", "meaning": "Giving each ticket one or more reasons from a fixed list, so that patterns can be counted." },
+    { "term": "Knowledge base", "meaning": "A set of articles that answers the questions customers ask most, written and kept current by support." },
+    { "term": "Escalation", "meaning": "Passing a ticket to someone with more power or skill, with the reason and the history attached." },
+    { "term": "Macro (saved reply)", "meaning": "A stored reply for a common case. Fast to use, but dangerous when nobody checks it against the current policy." },
+    { "term": "CSAT", "meaning": "Customer satisfaction score: a short question after a ticket about how satisfied the customer was. Low response rates make it weak on its own." },
+    { "term": "Refund policy", "meaning": "The written rule for when money goes back, who approves it and how long it takes." },
+    { "term": "Backlog", "meaning": "Open tickets waiting for a reply or a fix. A growing backlog is an early warning, not only a staffing question." },
+    { "term": "Voice of the customer", "meaning": "Customers' own words about a problem, collected from tickets and calls, used to shape the product and the copy." }
+  ],
+  "start": [
+    "Export the tickets from the last 90 days. Count the ten most common reasons and tag them. Then read twenty tickets from the largest reason.",
+    "Write three escalation levels, each with an owner and a time limit. Make the rule visible to the whole team.",
+    "Pick the top three reasons and write one help article or one product change for each. Next month, check whether their count fell."
+  ],
+  "talk": [
+    { "ask": "Which three tickets from last week a product change would have prevented, and which a better article would have prevented?", "listen": "Named tickets sorted by cause, with an owner for each product case." },
+    { "ask": "When you escalate a ticket, what does the next person receive?", "listen": "The customer's problem, what was tried, the time, and what the customer expects. Not a copy of the whole thread." },
+    { "ask": "Where do you use AI in support, and what do you never let it send without a person checking it?", "listen": "A clear line: AI drafts and sorts, while a person approves refunds, legal replies and anything involving money." }
+  ],
+  "prompt": "You are a customer support lead who has built support teams and knowledge bases for small software and service companies. My product: [what it does, plans and prices]. My support policy, including the refund rules and who may approve them: [text]. The tickets from the last 90 days, as a list of reasons with counts: [table]. Current first response and resolution times: [numbers].\n1. Group the tickets into the five largest causes. For each, say whether it needs a help article, a product change or a policy change.\n2. Write a tag list of no more than twelve reasons, with a one-line definition for each, so that two people tag the same ticket the same way.\n3. Draft a reply template for the top cause, with the facts I must check before it is sent.\nFor each recommendation, say how I can measure it next month. If a number or a policy is missing, ask me for it. Do not promise a response time I have not measured.",
+  "check": [
+    "Ask the AI to draft a reply, then check every fact in it against your policy and your product. A polite reply with a wrong refund rule costs money.",
+    "Ask for a tag list and test it on twenty real tickets. If two people tag the same ticket differently, the list is not clear yet.",
+    "Ask for the formula behind any support metric. An average hides the slow tail, so also check the share of tickets that go past your time limit."
+  ],
+  "call": "When a refund or complaint involves legal duties, a large amount of money or a health or safety issue, or when a customer's personal data was exposed.",
+  "links": [
+    { "to": "product", "why": "Support tickets are the cheapest research you have. Product decides what to change." },
+    { "to": "success", "why": "Support answers the question. Success follows up on the customer's goal." },
+    { "to": "finance", "why": "Refunds and credit notes change revenue, so finance needs the rule." }
+  ],
+  "sources": [
+    { "title": "Customer service, Wikipedia", "url": "https://en.wikipedia.org/wiki/Customer_service", "evidence": "Customer service is the assistance and advice provided by a company to those who buy" }
+  ]
+}

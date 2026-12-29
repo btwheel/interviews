@@ -1,0 +1,50 @@
+{
+  "id": "strategy",
+  "name": "Strategy",
+  "question": "Which problem do we solve, for whom, and why would they choose us?",
+  "blind": "Other teams build what they are asked for. Strategy decides what to build at all, for whom, and what to refuse. Every other choice follows from it.",
+  "own": [
+    "Pick one customer group and one painful problem first. A product for everyone is hard to sell to anyone.",
+    "You win only where you are clearly better at something the customer feels and a rival cannot copy quickly.",
+    "Saying no is part of strategy. Each feature for an edge case takes time away from the main customer.",
+    "Name the alternative your customer uses today, including doing nothing. Your real competitor is often that."
+  ],
+  "words": [
+    { "term": "Target customer", "meaning": "The specific group that has the problem most often and feels it most. Not everyone who could possibly use the product." },
+    { "term": "Positioning", "meaning": "How a customer places you next to the options they already know. It is decided by what you do well, not by what you wish to be." },
+    { "term": "Competitive alternative", "meaning": "What the customer uses today to solve the problem, such as a spreadsheet, a phone call or doing nothing." },
+    { "term": "Differentiation", "meaning": "A real difference the customer values and a rival would find costly to copy, such as a process, data or trust." },
+    { "term": "Jobs to be done", "meaning": "The idea that customers hire a product to get a job done. The job shows the real competitor, not the product category." },
+    { "term": "Opportunity cost", "meaning": "What you give up when you spend time or money on one choice. Every yes has this cost, even when nobody counts it." },
+    { "term": "Switching cost", "meaning": "The time, money or effort a customer loses by moving to another product. It keeps customers, but it does not make them want you." },
+    { "term": "Wedge", "meaning": "A narrow first use that a customer buys quickly, from which the product can grow into something wider." },
+    { "term": "Market segment", "meaning": "A group of customers with a shared need, budget or situation. You serve one segment first, then expand." }
+  ],
+  "start": [
+    "Write the customer, the problem and the alternative they use today, one line each. If you cannot, talk to five more customers first.",
+    "List three things you will not do in the next six months. Ask your team which one they would defend.",
+    "Ask five customers why they chose their current solution. Write their words down, not your guess."
+  ],
+  "talk": [
+    { "ask": "Who is the customer you turn down, and what do they lose when you do?", "listen": "A named group and a real cost of refusal, not a list of everyone who could use the product." },
+    { "ask": "What do customers use instead of us today, and what would make them switch?", "listen": "The real alternative, including doing nothing, and a trigger such as a deadline, a cost or a failure." },
+    { "ask": "What would a rival need to copy to beat us, and how long would that take?", "listen": "A specific asset or process and an honest time. 'They could copy everything' is not an answer." }
+  ],
+  "prompt": "You are a strategy adviser who has helped small companies choose their first market. My product: [what it does, in one sentence]. The customer group I think I serve: [who they are, how many, where they are]. The problem I solve and how they solve it today: [describe]. Tools or companies they use now: [list]. What my team can build in the next six months: [people, skills, budget].\n1. Write my strategy in four lines: target customer, problem, alternative, reason to win. Keep each line under 25 words.\n2. Name the three weakest assumptions in these four lines. For each, say how I can test it in two weeks.\n3. List three things I should refuse to build in the next six months, and the cost of each refusal.\n4. Ask me for any fact you still need. For each market size or competitor claim you make, give its source, or say that you do not know it.",
+  "check": [
+    "Ask for the source of every market size and competitor claim, then open it. An answer without a source is an opinion.",
+    "Check each named competitor on its own website today. A rival the AI invents would waste a month of your work.",
+    "If the same plan would fit any company in your market, it is too vague. Ask which customers it would not serve."
+  ],
+  "call": "When a new market or product will take a large part of your money for more than a year. An experienced advisor who knows your market should check the plan first.",
+  "links": [
+    { "to": "product", "why": "Strategy picks the customer. Product finds out what that customer needs." },
+    { "to": "pricing", "why": "Your position tells you which difference is worth paying for. Pricing sets the number." },
+    { "to": "marketing", "why": "Marketing tells the chosen customer about your position. It cannot invent one." },
+    { "to": "finance", "why": "Finance checks whether the chosen market can pay for the plan from your cash." }
+  ],
+  "sources": [
+    { "title": "Startup Ideas, Paul Graham", "url": "https://paulgraham.com/startupideas.html", "evidence": "And yet by far the most common mistake startups make is to solve problems no one has" },
+    { "title": "Positioning (marketing), Wikipedia", "url": "https://en.wikipedia.org/wiki/Positioning_(marketing)", "evidence": "Brand and product positioning methods include product differentiation" }
+  ]
+}

@@ -1,0 +1,1 @@
+Use {name}. Call start_interview, show me the interviews by group and ask me which one I want. Then interview me one question at a time, and after each answer tell me what was strong, what was missing and what to read next.

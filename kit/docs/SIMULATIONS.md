@@ -2,7 +2,7 @@
 
 A simulation is a piece of real work with an interviewer beside it: a pull request, an outage, a broken function, a report from an assistant. It replaces the quiz. One file: `<track>/content/simulations/<id>.json`, type `RawSim` in `kit/src/sim.ts`.
 
-Copy the quality of these four: `frontend/content/simulations/search-race.json` (review), `backend/content/simulations/checkout-timeouts.json` (incident), `frontend/content/simulations/merge-intervals.json` (algorithm), `ai-fluency/content/simulations/churn-summary.json` (check AI output).
+Copy the quality of these four: `courses/frontend/content/simulations/search-race.json` (review), `courses/backend/content/simulations/checkout-timeouts.json` (incident), `courses/frontend/content/simulations/merge-intervals.json` (algorithm), `courses/ai-fluency/content/simulations/churn-summary.json` (check AI output).
 
 ## Rules
 

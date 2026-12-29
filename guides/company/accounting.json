@@ -1,0 +1,50 @@
+{
+  "id": "accounting",
+  "name": "Accounting",
+  "question": "What happened, in money, and is the record of it correct?",
+  "blind": "Other teams see plans and sales. Accounting records what has happened, with dates and proof, and shows where your numbers are wrong.",
+  "own": [
+    "Every entry needs a document: an invoice, a receipt, a bank line or a payroll report. No document, no entry.",
+    "Under accrual accounting, revenue is recorded when it is earned, not when the cash arrives. Cash and earned are two different questions.",
+    "A month is closed only when bank balances, invoices and payments are reconciled and every difference is explained.",
+    "Ask before you change an old entry. A correction goes in as a new entry with a reason, so the trail stays readable."
+  ],
+  "words": [
+    { "term": "Double entry", "meaning": "Every entry hits at least two accounts, and the debits and credits must add up to the same total. This is how the ledger catches many errors." },
+    { "term": "Accrual basis", "meaning": "Income and costs are recorded when they are earned or incurred, not when cash moves." },
+    { "term": "Cash basis", "meaning": "Income and costs are recorded when cash is received or paid. Simpler, but it can hide unpaid bills." },
+    { "term": "Balance sheet", "meaning": "A snapshot on one date: what the company owns (assets), owes (liabilities) and what is left (equity)." },
+    { "term": "Profit and loss", "meaning": "Income and costs over a period, and the result for that period. It is not the same as the cash in the bank." },
+    { "term": "Reconciliation", "meaning": "Matching two sources, such as the bank statement and the ledger, and explaining every difference." },
+    { "term": "Accounts receivable", "meaning": "Money that customers owe you for work or goods already delivered." },
+    { "term": "Accounts payable", "meaning": "Money you owe suppliers for goods or services you have already received." },
+    { "term": "Sales tax or VAT", "meaning": "A tax added to a sale and reported on a set schedule. Rates, forms and rules depend on the country." }
+  ],
+  "start": [
+    "Open a spreadsheet with four columns: date, document, amount and account. Enter last month's invoices and bank lines, and check that the totals match the bank.",
+    "Pick one reconciliation, the bank account. Find every difference and write its cause in one line.",
+    "Ask your accountant which accounting basis and which tax filing schedule your company must use, and write the answer down with the date."
+  ],
+  "talk": [
+    { "ask": "Which entries do you make every month, and which one do you check first?", "listen": "A short list of recurring entries, a reason for the order, and a named control, such as a bank reconciliation or a second person signing off." },
+    { "ask": "How do you record a yearly subscription that a customer pays in advance?", "listen": "The amount is spread over the months the service is delivered, and the part not yet earned stays a liability until then." },
+    { "ask": "What is the most common error you find when you close a month?", "listen": "A specific type, such as a missed bill or a duplicated invoice, and how they found it." }
+  ],
+  "prompt": "You are an accountant who works with small companies. My company: [what it sells, legal form, country]. My accounting basis, as far as I know: [cash or accrual]. Here is my list of last month's transactions, one per line with date, description, amount and document: [paste the list or describe the bank and invoice files].\n1. Check that every line has a document. List the lines that have none.\n2. Record each line as a double entry with the debit and credit accounts. Show both sides in a table.\n3. Reconcile the bank account. Match each transaction to the bank statement and list every difference with its likely cause.\n4. Name the rules you used, for example IFRS or the accounting rules of [country], and give the official source for each one.\nIf a document, a date or a rate is missing, ask me for it. Do not assume a tax rate or a deadline. Say which parts a licensed accountant must confirm.",
+  "check": [
+    "Check the double entry. Each entry must have the same total on both sides. Ask the AI to show both sides of every entry.",
+    "Compare one number from the answer with the bank statement or the original invoice. A figure that matches no document is wrong, however neat the explanation.",
+    "Ask which rule the answer follows, for example IFRS or your local accounting rules. An answer that names no rule is a guess."
+  ],
+  "call": "When you file taxes, hire staff, sell in another country, or when someone must sign the numbers. Use a licensed accountant who knows the rules where you operate.",
+  "links": [
+    { "to": "finance", "why": "Finance plans with the numbers you record. Accounting gives it the actual results to compare against." },
+    { "to": "legal", "why": "Contracts, tax registration and filing deadlines come from law, and legal checks them." },
+    { "to": "people", "why": "Payroll records, social security deductions and leave balances are accounting work on People's data." }
+  ],
+  "sources": [
+    { "title": "Accrual accounting, Wikipedia", "url": "https://en.wikipedia.org/wiki/Accrual_accounting", "evidence": "This approach contrasts with cash basis accounting, which recognizes transactions only when cash changes hands" },
+    { "title": "Bank reconciliation, Wikipedia", "url": "https://en.wikipedia.org/wiki/Bank_reconciliation", "evidence": "Reconciliation is used to ensure that the money leaving an account matches the actual money spent" },
+    { "title": "Revenue recognition, Wikipedia", "url": "https://en.wikipedia.org/wiki/Revenue_recognition", "evidence": "Revenue is recognized when control of the goods or services is transferred to the customer" }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "finance",
+  "name": "Finance",
+  "question": "How much cash do we have, how long will it last, and what should we spend it on?",
+  "blind": "Other teams ask for money. Finance decides which promises the money can keep, and how long the company can last if sales arrive late.",
+  "own": [
+    "In the short run cash matters more than profit. A profitable company can still run out of cash while it waits to be paid.",
+    "Every cost has a fixed part and a variable part. Know both before you set a price or hire someone.",
+    "Forecast cash week by week for the next three months, and replace the guesses with bank balances every week.",
+    "Decide before you start which cost you will stop when the runway falls below a number of months you set."
+  ],
+  "words": [
+    { "term": "Cash flow", "meaning": "Money in and out of the bank in a period. It differs from profit because sales and bills are not paid on the same day." },
+    { "term": "Runway", "meaning": "How many months the cash lasts at current spending, before the company must raise money or cut costs." },
+    { "term": "Burn rate", "meaning": "The net cash that goes out each month. Gross burn is all spending; net burn is spending minus the money coming in." },
+    { "term": "Gross margin", "meaning": "Sales minus the direct cost of what you sell, divided by sales. It shows how much is left to pay the rest of the company." },
+    { "term": "Fixed cost", "meaning": "A cost that stays the same whatever you sell in the month, such as rent or a fixed salary." },
+    { "term": "Variable cost", "meaning": "A cost that rises with each sale, such as card fees or the materials in one unit." },
+    { "term": "Break-even", "meaning": "The sales level where income covers all costs. Below it you lose money; above it you make money." },
+    { "term": "Working capital", "meaning": "Current assets minus current liabilities. It is the cash tied up in stock, unpaid invoices and work in progress." },
+    { "term": "Unit economics", "meaning": "The money one sale brings in, minus the costs that come with that sale, such as acquiring the customer and delivering the order." },
+    { "term": "Budget", "meaning": "A plan of expected income and spending by month and by owner, compared with actual results every month." }
+  ],
+  "start": [
+    "Write today's bank balance and every payment due in the next 90 days. Subtract them, and you have a first cash forecast.",
+    "Pick your three largest costs. Mark each one fixed or variable, and ask what happens to it if sales fall by half.",
+    "Calculate break-even sales for one month: fixed costs divided by gross margin as a fraction. Then check the result by hand."
+  ],
+  "talk": [
+    { "ask": "How many months of runway do we have, and what happens when it reaches three?", "listen": "A calculation from the actual burn rate, a named trigger, and a written plan that is ready before it is needed." },
+    { "ask": "Which costs did you cut first in the last slow period, and why those?", "listen": "Specific items with the reason each was fixed or variable, and what they saw later in the numbers." },
+    { "ask": "What is the gross margin of our product, and what would change it most?", "listen": "A number for each product or service, the cost lines behind it, and the one or two factors they watch closely." }
+  ],
+  "prompt": "You are a finance lead who has run cash planning for small companies. My company: [what it sells, to whom, price]. Legal form and country: [details]. Bank balance today: [amount]. Payments due in the next 90 days, by week: [list]. Expected receipts by week, and how late customers usually pay: [details]. Fixed monthly costs: [list]. Variable costs per unit sold: [list].\n1. Build a 13-week cash forecast: receipts, payments and closing balance for each week. Show the formula for each line.\n2. Calculate my monthly break-even sales and the gross margin behind it. Show the calculation step by step.\n3. Name the first week in which cash falls below one month of fixed costs. List the three costs I could reduce first, with the effect of each.\nIf a number is missing, ask me for it. Do not use an industry benchmark unless you give its source and date. Say which tax, loan and payroll dates I must confirm with my accountant.",
+  "check": [
+    "Recalculate break-even by hand. A mix-up between monthly and yearly costs changes the answer many times over.",
+    "Ask for the inputs and the formula. A forecast without its inputs is a story, not a forecast.",
+    "Test the forecast with a late payment. If the result does not change when your biggest customer pays 60 days late, the forecast did not use your receivables."
+  ],
+  "call": "When you borrow money, sell shares, or when cash could run out in under six months. Ask an accountant and a lawyer to check the loan or share terms where you operate.",
+  "links": [
+    { "to": "growth", "why": "Growth says how much a new customer may cost. Finance checks that the cost is paid back in time." },
+    { "to": "pricing", "why": "The price sets gross margin. Finance tests every price against the fixed and variable costs behind it." },
+    { "to": "funding", "why": "Funding decides how long the runway is. Finance writes the cash plan that funding conversations rely on." },
+    { "to": "accounting", "why": "Finance plans with the numbers that accounting records. Wrong records make every forecast wrong." }
+  ],
+  "sources": [
+    { "title": "Break-even point, Wikipedia", "url": "https://en.wikipedia.org/wiki/Break-even_point", "evidence": "Total profit at the break-even point is zero" },
+    { "title": "Working capital, Wikipedia", "url": "https://en.wikipedia.org/wiki/Working_capital", "evidence": "Working capital is calculated as current assets minus current liabilities" },
+    { "title": "Ramen profitable, Paul Graham", "url": "https://paulgraham.com/ramenprofitable.html", "evidence": "Ramen profitable means a startup makes just enough to pay the founders' living expenses" }
+  ]
+}

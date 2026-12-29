@@ -1,11 +1,11 @@
 # Writing a module
 
-A track (`frontend/`, `backend/`, `ai-fluency/`) is a set of modules. One module is two files in `<track>/content/modules/`:
+A track (`courses/frontend/`, `courses/backend/`, `courses/ai-fluency/`, `courses/ceo/`) is a set of modules. One module is two files in `courses/<track>/content/modules/`:
 
 - `<id>.json`: structured data, type `ModuleData` in `kit/src/types.ts`.
 - `<id>.md`: the lesson. It starts at `##`; the app renders the title.
 
-The model to copy is `frontend/content/modules/performance.json` and `performance.md`: same depth, same tone, same field shapes. `id` values come from the track's `content/track.json`.
+The model to copy is `courses/frontend/content/modules/performance.json` and `performance.md`: same depth, same tone, same field shapes. `id` values come from the track's `content/track.json`.
 
 ## The point of view
 
@@ -86,14 +86,14 @@ Simulations are described in `SIMULATIONS.md`.
 
 ## Levels and sectors
 
-- `modules/<id>.levels.json` (type `Levels`): the junior, mid and senior layer of one module, plus `questions` that bring the module to at least 2 questions per level. Model: `frontend/content/modules/performance.levels.json`.
-- `sectors/<id>.json` (type `Sector`): one sector of a role track. Model: `frontend/content/sectors/fintech.json`.
+- `modules/<id>.levels.json` (type `Levels`): the junior, mid and senior layer of one module, plus `questions` that bring the module to at least 2 questions per level. Model: `courses/frontend/content/modules/performance.levels.json`.
+- `sectors/<id>.json` (type `Sector`): one sector of a role track. Model: `courses/frontend/content/sectors/fintech.json`.
 
 What each must contain, and the bar for the senior layer, is in `LEVELS_AND_SECTORS.md`.
 
 ## Turkish version
 
-English is the source. The Turkish files live in `<track>/content/tr` with the same names, and a page falls back to English when its Turkish file is missing. Do not edit structure there by hand: `kit/tools/tr.mjs` moves only the text.
+English is the source. The Turkish files live in `courses/<track>/content/tr` with the same names, and a page falls back to English when its Turkish file is missing. Do not edit structure there by hand: `kit/tools/tr.mjs` moves only the text.
 
 1. `node kit/tools/tr.mjs extract <track> <workdir>` writes one JSON list of strings per file that has no current translation.
 2. Translate each list into `<file>.tr.json` beside it, with the same number of items in the same order. Code, commands, links and names stay as they are.

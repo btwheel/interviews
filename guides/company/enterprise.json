@@ -1,0 +1,51 @@
+{
+  "id": "enterprise",
+  "name": "Enterprise sales",
+  "question": "How do you sell to a company that needs months, forms and approvals before it says yes?",
+  "blind": "Other teams sell to one buyer. Enterprise sales works with several people who can each say no: the user, the security team, procurement and legal. It plans for all of them.",
+  "own": [
+    "A large buyer runs a process. Ask for it in writing: the steps, the people, the forms and the approval each step needs.",
+    "Your champion wants the deal and can carry it through the process. Find out who it is in the first month, and check that they have the power to move it.",
+    "Security reviews and contract terms take time. Start them early, with the questionnaire and data terms ready, or the deal waits at the very end.",
+    "A pilot needs a success test agreed before it starts, with a date and an owner. Without one, a pilot is a free trial that ends in silence."
+  ],
+  "words": [
+    { "term": "Procurement", "meaning": "The buyer's department that buys goods and services. It sets the rules for price, terms and which vendors are allowed." },
+    { "term": "Security questionnaire", "meaning": "A long list of questions a buyer sends to check your security before a contract. Keep the answers in one shared file." },
+    { "term": "SSO (single sign-on)", "meaning": "A login system that lets users sign in with the company's own identity service. Large buyers often require it." },
+    { "term": "SLA (service level agreement)", "meaning": "A written promise of service levels, such as uptime and response times, and what happens when they are missed." },
+    { "term": "DPA (data processing agreement)", "meaning": "A contract that sets how a supplier handles personal data for a customer. Often needed before any personal data is shared." },
+    { "term": "SOC 2", "meaning": "An audit report from an independent auditor on a company's controls. It covers only the scope and period it names, so read both." },
+    { "term": "ISO 27001", "meaning": "An international standard for an information security management system, confirmed by an accredited certification body." },
+    { "term": "Champion", "meaning": "An insider who wants the deal to succeed and can explain it to others in the buyer's company." },
+    { "term": "Pilot", "meaning": "A limited trial with an agreed success test, a set number of users and an end date." },
+    { "term": "Legal review", "meaning": "The buyer's lawyers reading your contract. Liability, data and intellectual property clauses take the most time." }
+  ],
+  "start": [
+    "Map the buying group for one target account: user, champion, security, procurement, legal and budget owner. Mark who has said yes and who you have not yet met.",
+    "Prepare one file with your security answers, the data processing terms, the certificates you actually hold and your standard contract.",
+    "Agree a pilot in writing: the success test, the number of users, the start and end dates, and the step that follows if it works."
+  ],
+  "talk": [
+    { "ask": "Who else must approve this, and what will each of them ask me first?", "listen": "Named roles for security, procurement and legal, and the first question each one usually raises." },
+    { "ask": "What happened the last time a deal like this reached the end of the process and did not close?", "listen": "A specific cause, such as a missing report, a clause or a budget cycle, and what they changed afterwards." },
+    { "ask": "What would make you stop the pilot early, and what would make you expand it?", "listen": "Two written criteria with numbers or dates, agreed before the pilot starts." }
+  ],
+  "prompt": "You are an enterprise account executive who has sold software to large, regulated companies. My product: [what it does, price, minimum contract size]. The account I want: [type of company, size, tools they already use]. What I know about the buying group: [roles, names if known, who has said yes]. What I can provide today: [security questionnaire status, certifications we actually hold, SSO support, data processing terms, SLA].\n1. Write a map of the approval steps this buyer will probably go through, and say which parts you are guessing.\n2. List the documents I must prepare before the first security review, and for each one, the question it answers.\n3. Propose a pilot with a written success test, a timeline in weeks and a stop rule.\nFor each requirement, name the standard or source behind it. Do not claim any certification I did not list. If a fact is missing, ask me for it.",
+  "check": [
+    "Ask for the source of each requirement, such as a named standard or the buyer's own policy. A generic checklist is not what your buyer will ask.",
+    "Never accept a claim of certification or compliance from the AI without checking the certificate, its date and its scope.",
+    "Have a lawyer who reads the buyer's terms review the contract outline. The AI cannot know what your local law requires or what a clause will cost you."
+  ],
+  "call": "When the buyer asks for a certificate, a data processing agreement or a liability clause, or when a contract commits you to more than you can deliver.",
+  "links": [
+    { "to": "security", "why": "Security reviews decide how fast a large deal can move." },
+    { "to": "legal", "why": "Liability, data and intellectual property clauses need a lawyer before you sign." },
+    { "to": "sales", "why": "Large deals use the same discovery skills, with more people in the room." }
+  ],
+  "sources": [
+    { "title": "Procurement, Wikipedia", "url": "https://en.wikipedia.org/wiki/Procurement", "evidence": "Procurement is the commercial process of purchasing goods, services, or other works from external sources" },
+    { "title": "Single sign-on, Wikipedia", "url": "https://en.wikipedia.org/wiki/Single_sign-on", "evidence": "is an authentication scheme that allows a user to log in with a single ID" },
+    { "title": "SOC 2 and the system and organization controls suite, AICPA", "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2", "evidence": "Reporting on an Examination of Controls at a Service Organization Relevant to Security, Availability, Processing Integrity, Confidentiality, or Privacy" }
+  ]
+}

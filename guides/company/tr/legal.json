@@ -1,0 +1,52 @@
+{
+  "id": "legal",
+  "name": "Hukuk",
+  "question": "Şirketi, kodu ve müşteri verisini kim sahiplenir ve kâğıt üzerinde neler ters gidebilir?",
+  "blind": "Diğer ekipler söz verir. Hukuk, hangi sözlerin uygulanabileceğine, bozulduğunda kimin sorumlu olacağına ve ülkenin kanunlarının neyi istediğine karar verir.",
+  "own": [
+    "Kurallar ülkeye ve bazen bölgeye göre değişir. Yerel bir avukat onaylamadan her hukuki cevabı, senin ülken için bir tahmin say.",
+    "Kodun, adın, içeriğin ve müşteri verisinin kime ait olduğunu yaz. Sahiplik hiçbir zaman varsayılmaz.",
+    "Bir sözleşme, her tarafın neyi ne zaman teslim ettiğini, ihlalde ne olacağını ve nasıl biteceğini söylemelidir.",
+    "Kişisel veriyi yalnızca belirtilmiş bir amaç ve hukuki dayanakla topla; ikisini de tek cümleyle açıklayabilmelisin."
+  ],
+  "words": [
+    { "term": "Limited liability (sınırlı sorumluluk)", "meaning": "Şirket düzgün yönetildiği sürece ortaklar yalnızca şirkete koydukları parayı riske atar, kişisel mallarını değil." },
+    { "term": "Company form (şirket türü)", "meaning": "Kaydettireceğin hukuki tür, örneğin şahıs işletmesi, ortaklık ya da limited şirket. Vergi ve sorumluluk kuralları her biri için farklıdır." },
+    { "term": "Terms of service (hizmet koşulları)", "meaning": "Ürününü kullanan her kişiyle senin aranızdaki sözleşme. Erişimi, ödemeleri, sorumluluğu ve hesabın nasıl kapanacağını kapsar." },
+    { "term": "Privacy policy (gizlilik politikası)", "meaning": "Hangi kişisel veriyi neden topladığını, kimlerin aldığını ve kullanıcının değişiklik ya da silme isteğini nasıl ileteceğini söyleyen bildirim." },
+    { "term": "Personal data (kişisel veri)", "meaning": "Tanımlanabilir bir kişiye ait her bilgi. Tanım geniş olduğu için isim, e-posta ve cihaz kimliği çoğu zaman bu kapsamdadır." },
+    { "term": "Data processor (veri işleyen)", "meaning": "Kişisel veriyi senin adına ve yalnızca senin talimatınla işleyen taraf. Her biriyle yazılı bir sözleşme gerekir." },
+    { "term": "Intellectual property (fikri mülkiyet)", "meaning": "Kod, metin, tasarım, isim ve buluş gibi zihin ürünleri üzerindeki haklar. Her türün kendi kuralları ve süreleri vardır." },
+    { "term": "Trademark (marka tescili)", "meaning": "Müşteriye bir ürün ya da hizmeti kimin sattığını söyleyen işaret. Koruma çoğu zaman ihtiyaç duyduğun her ülkede tescille sağlanır." },
+    { "term": "Work made by an employee (çalışanın ürettiği iş)", "meaning": "Çalışanın ürettiği kod ya da tasarımın kime ait olduğu sözleşmeye ve yerel kanuna bağlıdır. İş başlamadan önce oku." },
+    { "term": "Non-disclosure agreement (gizlilik sözleşmesi, NDA)", "meaning": "Bir kişinin neyi açıklayıp kullanamayacağını sınırlayan sözleşme. Bilginin neyi kapsadığını ve ne kadar süreyle korunduğunu yazmalı." }
+  ],
+  "start": [
+    "Tek sayfa yaz: şirketin, ürün adının, kodun ve müşteri verisinin kime ait olduğunu. Bir şey imzalamadan önce bir avukata kontrol ettir.",
+    "Satış yapacağın ülkeleri listele. Her biri için resmi ticaret sicilini ve kişisel veri kurumunu bul, sitelerini not et.",
+    "Bir iş sözleşmen varsa, münhasırlık, rekabet ve fikri mülkiyetle ilgili maddelerini kontrol et. Bir avukat okumadan kendi işine başlama."
+  ],
+  "talk": [
+    { "ask": "Mevcut sözleşmelerimizden bir hâkim önce hangisini okur ve sahiplik konusunda ne yazar?", "listen": "Tam maddeler, kodun ve verinin kime ait olduğuna dair net bir cevap ve cevabın ülkeye bağlı olduğu notu." },
+    { "ask": "İş sözleşmem yan projeler hakkında ne diyor ve bunu kontrol etmek için benden ne istersin?", "listen": "Madde adları ve metinleri, tam sözleşme ile yerel kanun talebi ve açık bir 'önce okumam lazım' cevabı." },
+    { "ask": "Bir kullanıcı verisinin silinmesini istediğinde hangi adımları izliyoruz ve ne kadar sürede?", "listen": "Yazılı bir prosedür, adı belli bir sorumlu, yasal nedenle saklanan veriler ve yerel kanunun koyduğu süre." }
+  ],
+  "prompt": "Küçük yazılım ve hizmet şirketlerine sözleşme ve veri koruma konusunda danışmanlık yapan bir avukatsın. Şirketim: [ne yapıyor, varsa hukuki türü, kayıtlı olduğu ülke]. Sattığım veya kullanıcı verisi tuttuğum ülkeler: [liste]. Elimde olan ya da ihtiyacım olan belgeler: [kullanım koşulları, gizlilik politikası, tedarikçi ya da yüklenici sözleşmeleri, iş sözleşmesi]. Şu ana kadar kodu ve içeriği kimin yazdığı: [açıkla].\n1. Çözmem gereken sahiplik sorularını listele: kod, ad, içerik ve müşteri verisi. Her biri için neyi yazılı hale getirmem ve kimin imzalaması gerektiğini söyle.\n2. Listemdeki her ülke için kişisel veri ve şirket kaydı konusundaki ana kanunu, resmi kaynağıyla birlikte göster ve veri toplamadan önce ne yapmam gerektiğini belirt.\n3. Kullanım koşulları ve gizlilik politikası için ihtiyacım olan maddeleri, bilgilerimin yerine [köşeli parantez] koyarak taslak olarak yaz.\nBir bilgi ya da ülke eksikse bana sor. Bir kanun adı ya da madde numarası uydurma ve emin olmadığın yerde bunu söyle. Ülkemdeki ruhsatlı bir avukatın doğrulaması gereken her noktayı işaretle.",
+  "check": [
+    "Cevaptaki her kanun adını ve madde numarasını resmi devlet sitesinde kontrol et. Uydurma madde numaraları AI cevaplarında sık görülür.",
+    "Cevabın hangi ülkenin kurallarını kullandığını sor. Söylemiyorsa yanlış bir yere uygulanıyor olabilir.",
+    "Kendi sözleşmendeki tam maddeyi iste. Özet, cevabı değiştiren tek cümleyi kaçırabilir."
+  ],
+  "call": "İmzalamadan önce, yatırım almadan önce, hassas veri toplamadan önce ya da biri dava açmakla tehdit ettiğinde. Faaliyet gösterdiğin ülkede yetkili bir avukata danış.",
+  "links": [
+    { "to": "people", "why": "İşe alma, yüklenici çalıştırma ve fesih yasal yükümlülük taşır. İnsan kaynakları her adımı yürütür, hukuk ekibi sözleşmeyi kontrol eder." },
+    { "to": "finance", "why": "Krediler, paylar ve ödeme koşulları birer sözleşmedir. Finans, nakit sözü vermeden önce hukukun incelemesini ister." },
+    { "to": "security", "why": "Kişisel veri ihlali hem bir güvenlik olayı hem de süreli bir yasal yükümlülüktür. İkisini birlikte planla." },
+    { "to": "accounting", "why": "Vergi kaydı, faturalar ve beyan süreleri yasadan gelir ve muhasebe bunlara uymak zorundadır." }
+  ],
+  "sources": [
+    { "title": "GDPR Article 4, definitions", "url": "https://gdpr-info.eu/art-4-gdpr/", "evidence": "personal data means any information relating to an identified or identifiable natural person" },
+    { "title": "What is Intellectual Property, WIPO", "url": "https://www.wipo.int/en/web/about-ip", "evidence": "Explore the main IP types and how the law protects them" },
+    { "title": "Trademark, Wikipedia", "url": "https://en.wikipedia.org/wiki/Trademark", "evidence": "Almost anything that identifies the source of goods or services can serve as a trademark" }
+  ]
+}

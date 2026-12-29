@@ -1,0 +1,52 @@
+{
+  "id": "finance",
+  "name": "Finans",
+  "question": "Nakdimiz ne kadar, ne kadar yeter ve parayı nereye harcamalıyız?",
+  "blind": "Diğer ekipler para ister. Finans, paranın hangi sözleri tutabileceğine ve satışlar geç gelirse şirketin ne kadar dayanabileceğine karar verir.",
+  "own": [
+    "Kısa vadede nakit, kârdan daha önemlidir. Kârlı bir şirket, ödeme beklerken nakdi bitirebilir.",
+    "Her maliyetin sabit ve değişken bir kısmı vardır. Fiyat koymadan ya da birini işe almadan önce ikisini de bil.",
+    "Önümüzdeki üç ay için nakdi haftalık tahmin et ve her hafta tahminleri gerçek banka bakiyeleriyle değiştir.",
+    "Kalan süre belirlediğin bir ayın altına düşerse hangi harcamayı durduracağına şimdiden karar ver."
+  ],
+  "words": [
+    { "term": "Cash flow (nakit akışı)", "meaning": "Bir dönemde bankaya giren ve çıkan para. Satış ve faturalar aynı gün ödenmediği için kârdan farklıdır." },
+    { "term": "Runway (kalan süre)", "meaning": "Mevcut harcamayla nakdin kaç ay yeteceği. Bu süre bitmeden para bulunmalı ya da harcama kısılmalı." },
+    { "term": "Burn rate (aylık nakit eriyişi)", "meaning": "Her ay net çıkan nakit. Brüt eriyiş tüm harcamadır; net eriyiş ise harcamadan gelen parayı düşer." },
+    { "term": "Gross margin (brüt kâr marjı)", "meaning": "Satıştan satılanın doğrudan maliyetini çıkar, kalanı satışa böl. Şirketin geri kalan giderlerine ne kadar para kaldığını gösterir." },
+    { "term": "Fixed cost (sabit maliyet)", "meaning": "Ay içinde ne satarsan sat aynı kalan maliyet, örneğin kira ya da sabit bir maaş." },
+    { "term": "Variable cost (değişken maliyet)", "meaning": "Her satışla artan maliyet, örneğin kart komisyonu ya da bir birimin malzemesi." },
+    { "term": "Break-even (başabaş noktası)", "meaning": "Gelirin tüm maliyetleri karşıladığı satış düzeyi. Altında zarar, üstünde kâr edilir." },
+    { "term": "Working capital (işletme sermayesi)", "meaning": "Dönen varlıklar eksi kısa vadeli borçlar. Stokta, ödenmemiş faturalarda ve yarım işlerde bağlanmış parayı gösterir." },
+    { "term": "Unit economics (birim ekonomisi)", "meaning": "Bir satıştan gelen para eksi o satışa bağlı maliyetler, örneğin müşteriyi kazanmak ve siparişi teslim etmek." },
+    { "term": "Budget (bütçe)", "meaning": "Ay ve sorumlu kişiye göre beklenen gelir ve harcama planı. Her ay gerçek sonuçlarla karşılaştırılır." }
+  ],
+  "start": [
+    "Bugünkü banka bakiyeni ve önümüzdeki 90 gün içinde ödenecek her şeyi yaz. Çıkardığında ilk nakit tahminin ortaya çıkar.",
+    "En büyük üç maliyetini seç. Her birini sabit ya da değişken olarak işaretle ve satış yarıya düşerse ne olacağını sor.",
+    "Bir ay için başabaş satışını hesapla: sabit maliyetler, brüt kâr marjına bölünür. Sonra sonucu elle kontrol et."
+  ],
+  "talk": [
+    { "ask": "Kaç aylık kalan süremiz var ve üç aya düştüğünde ne olur?", "listen": "Gerçek eriyiş hızından yapılmış bir hesap, adı konmuş bir tetikleyici ve gerektiğinde hazır olan yazılı bir plan." },
+    { "ask": "Son yavaş dönemde ilk hangi maliyetleri kestin ve neden onları?", "listen": "Sabit mi değişken mi olduklarının gerekçesiyle belirli kalemler ve sonradan sayılarda ne gördüklerini." },
+    { "ask": "Ürünümüzün brüt kâr marjı nedir ve onu en çok ne değiştirir?", "listen": "Her ürün ya da hizmet için bir sayı, arkasındaki maliyet kalemleri ve yakından izlediği bir iki etken." }
+  ],
+  "prompt": "Küçük şirketlerde nakit planlaması yapmış bir finans yöneticisisin. Şirketim: [ne satıyor, kime, fiyatı]. Hukuki türü ve ülkesi: [bilgi]. Bugünkü banka bakiyesi: [tutar]. Önümüzdeki 90 günde haftalara göre ödemeler: [liste]. Haftalara göre beklenen tahsilatlar ve müşterilerin genelde ne kadar geç ödediği: [bilgi]. Aylık sabit giderler: [liste]. Satılan birim başına değişken giderler: [liste].\n1. On üç haftalık bir nakit tahmini yap: her hafta için tahsilat, ödeme ve kapanış bakiyesi. Her satır için formülü göster.\n2. Aylık başabaş satışımı ve arkasındaki brüt kâr marjını hesapla. Hesabı adım adım göster.\n3. Nakdin bir aylık sabit gideri karşılamayacak kadar düştüğü ilk haftayı belirle. Önce azaltabileceğim üç gideri, her birinin etkisiyle birlikte listele.\nEksik bir sayı varsa bana sor. Kaynağını ve tarihini vermeden sektör karşılaştırma verisi kullanma. Vergi, kredi ve bordro tarihlerinden hangilerini mali müşavirimle doğrulamam gerektiğini belirt.",
+  "check": [
+    "Başabaş noktasını elle yeniden hesapla. Aylık ve yıllık maliyetin karışması sonucu kat kat değiştirir.",
+    "Girdileri ve formülü iste. Girdisiz bir tahmin tahmin değil, hikâyedir.",
+    "Tahmini geç ödemeyle test et. En büyük müşterin 60 gün geç ödediğinde sonuç değişmiyorsa, tahmin alacaklarını kullanmamıştır."
+  ],
+  "call": "Kredi çekeceğinde, pay satacağında ya da nakit altı ay içinde bitebilecekse. Kredi ya da pay şartlarını faaliyet gösterdiğin ülkede bir mali müşavir ve bir avukatla kontrol ettir.",
+  "links": [
+    { "to": "growth", "why": "Growth, yeni bir müşterinin ne kadara mal olabileceğini söyler. Finans, bu maliyetin zamanında geri dönüp dönmediğine bakar." },
+    { "to": "pricing", "why": "Fiyat brüt kâr marjını belirler. Finans her fiyatı arkasındaki sabit ve değişken maliyetlerle sınar." },
+    { "to": "funding", "why": "Yatırım, kalan süreyi belirler. Finans, yatırım görüşmelerinin dayandığı nakit planını yazar." },
+    { "to": "accounting", "why": "Finans, muhasebenin kaydettiği sayılarla plan yapar. Yanlış kayıt her tahmini yanlış yapar." }
+  ],
+  "sources": [
+    { "title": "Break-even point, Wikipedia", "url": "https://en.wikipedia.org/wiki/Break-even_point", "evidence": "Total profit at the break-even point is zero" },
+    { "title": "Working capital, Wikipedia", "url": "https://en.wikipedia.org/wiki/Working_capital", "evidence": "Working capital is calculated as current assets minus current liabilities" },
+    { "title": "Ramen profitable, Paul Graham", "url": "https://paulgraham.com/ramenprofitable.html", "evidence": "Ramen profitable means a startup makes just enough to pay the founders' living expenses" }
+  ]
+}

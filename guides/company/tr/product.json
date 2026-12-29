@@ -1,0 +1,50 @@
+{
+  "id": "product",
+  "name": "Ürün",
+  "question": "Sırada ne yapmalıyız ve kullanıcıların bunu istediğini nereden bileceğiz?",
+  "blind": "Mühendisler görevleri, tasarımcılar ekranları görür. Ürün ise sonraki sürümün hangi sorunu, hangi kullanıcı için çözeceğine ve hangi parçaların bekleyebileceğine karar verir.",
+  "own": [
+    "Yapmadan önce kullanıcılarla konuş. Birkaç görüşme birkaç gün alır, ama yanlış bir özellik aylarca kod ve destek maliyeti getirir.",
+    "Ana tahminini test eden en küçük sürümü yap. Parça eklemeyi ancak o tahminin bir cevabı olduktan sonra düşün.",
+    "Her fikri tek bir listeye yaz: çözdüğü sorun, bunu yaşayan kullanıcı sayısı ve ne sıklıkla yaşandığı. Listeyi bu sayılara göre sırala.",
+    "Kimsenin kullanmadığı bir özellik yine de bir maliyettir. Her sürümde bakımını, anlatımını ve testini yapmak zorunda kalırsın."
+  ],
+  "words": [
+    { "term": "Problem statement (problem tanımı)", "meaning": "Kullanıcıyı, durumu ve acıyı adlandıran, bir özelliğin adını koymadan yazılmış tek cümle. Ekibin çözüm tartışmasına erken girmesini önler." },
+    { "term": "User interview (kullanıcı görüşmesi)", "meaning": "Kişinin sorunu en son yaşadığında ne yaptığını konuşmak. Ne yapacağını değil, geçmişteki davranışını sor." },
+    { "term": "Assumption (varsayım)", "meaning": "Planın doğru olması gereken bir inanç, örneğin insanların bunun için ödeyeceği. Test edebilmen için her birini yaz." },
+    { "term": "MVP (minimum uygulanabilir ürün)", "meaning": "Kullanıcının gerçekten kullanabileceği kadar gerçek olan ve tek bir ana soruyu yanıtlayan en küçük sürüm." },
+    { "term": "Scope creep (kapsam genişlemesi)", "meaning": "Küçük eklemelerle planın büyümesi; sonunda yayın gecikir ve hedef bulanıklaşır." },
+    { "term": "Prioritization (önceliklendirme)", "meaning": "İşlerin sırasını değer, maliyet ve riske göre seçmek. Her maddeyi aynı ölçekte puanla, yoksa puanların anlamı kalmaz." },
+    { "term": "Roadmap (yol haritası)", "meaning": "Çözülecek sorunların sırayla planı; öğrendikçe değişir. Özelliklere sabit tarih koyarsan bu bir söze dönüşür." },
+    { "term": "Activation (aktivasyon)", "meaning": "Yeni kullanıcının aradığı faydayı ilk kez aldığı an. Ürün çalışması kullanıcıyı bu ana daha hızlı götürmeli." },
+    { "term": "Feature request (özellik talebi)", "meaning": "Tek bir kullanıcının istediği bir özellik. Bunu bir sinyal saymadan önce aynı sorunu yaşayan kaç kişi olduğunu say." }
+  ],
+  "start": [
+    "Bu hafta beş kullanıcıyı ara. Sorunu en son yaşadıklarında ne yaptıklarını sor ve kelimelerini yaz.",
+    "Yanlış çıkarsa fikri öldürecek tek varsayımı yaz. Ona en küçük testi tasarla ve karar tarihini belirle.",
+    "Fikirlerini sorun, kullanıcı sayısı ve ne sıklıkla yaşandığıyla listele. Alttaki yarısını bir sonraki sürümden çıkar."
+  ],
+  "talk": [
+    { "ask": "Son bir ayda hangi kullanıcı sorununu öğrendin ve bunu nasıl doğruladın?", "listen": "Belirli bir kişi, bir durum ve görüşme ya da kullanım verisi gibi bir yöntem." },
+    { "ask": "Ne yapmamaya karar verdin ve neden?", "listen": "Adı belli bir madde ve kullanıcı ya da maliyet açısından bir gerekçe. 'Zamanımız yetmedi' değil." },
+    { "ask": "Bu projeyi hangi sonuçta durdurursun ve daha önce durdurduğun bir projede ne gördün?", "listen": "Önceden belirlenmiş ölçülebilir bir eşik ve dürüst bir durdurma örneği." }
+  ],
+  "prompt": "Küçük ekiplerle ilk fikirden yayına kadar ürün yönetmiş bir ürün yöneticisisin. Ürün fikrim: [ne yaptığı, kimin için]. Konuştuğum kullanıcılar ve her birinin sorunla ilgili son deneyimi hakkında dediği: [notlar, sayısıyla]. Mevcut kullanıcılar ve ürünü ne sıklıkla kullandıkları: [rakamlar]. Ekibimin önümüzdeki dört haftada yapabileceği şey: [ekip büyüklüğü ve saat]. Aynı sorun için rakiplerin sunduğu şeyler: [bağlantılı liste].\n1. Kullanıcıyı, durumu ve acıyı içeren bir problem tanımını tek cümlede yaz.\n2. Varsayımlarımı listele. Her biri için tam özelliği yapmadan iki haftada nasıl test edebileceğimi söyle.\n3. Dört haftada yayınlayabileceğim en küçük sürümü ve yanıtladığı tek soruyu öner.\n4. Sonraki fikirlerimi kullanıcı sayısına, sıklığa ve çabaya göre sırala ve puanları göster.\nKullanıcılar hakkındaki her iddia için notlarımdaki ilgili satırı göster. Beşten az görüşmem varsa bunu söyle ve daha fazlasını nasıl alacağımı öner.",
+  "check": [
+    "Yapay zekâya hangi iddiaların notlarından, hangilerinin genel tavsiyeden geldiğini sor. Karışık bir cevap zayıf noktaları gizler.",
+    "Her talebin arkasındaki kullanıcı sayısını say. Yüksek sesle konuşan tek kullanıcı bir örüntü değildir. Yapay zekâya kaç kullanıcı varsaydığını sor.",
+    "Tavsiye, başka bir ürüne hiç değişmeden uyuyorsa geneldir. Her adımın notlarındaki hangi satıra dayandığını sor."
+  ],
+  "call": "Ürün sağlık, para, çocuk verisi ya da başka düzenlenmiş bir bilgiyle çalışacaksa. Yapmadan önce bu alanın uzmanı kapsamı incelemeli.",
+  "links": [
+    { "to": "strategy", "why": "Strateji, ürünün önce hangi müşteriye hizmet edeceğine karar verir." },
+    { "to": "design", "why": "Tasarım, doğrulanmış problemi kullanıcının tamamlayabileceği ekranlara çevirir. Ekranları kullanıcıyla test et." },
+    { "to": "engineering", "why": "Mühendislik, bir özelliğin yapımının ve sonra çalışır tutulmasının ne kadar tutacağını söyler." },
+    { "to": "data", "why": "Data, yayından sonra bir özelliği gerçekte kaç kullanıcının kullandığını gösterir." }
+  ],
+  "sources": [
+    { "title": "Customer development, Wikipedia", "url": "https://en.wikipedia.org/wiki/Customer_development", "evidence": "Customer development starts with the key idea that there are no facts inside your building" },
+    { "title": "Minimum viable product, Wikipedia", "url": "https://en.wikipedia.org/wiki/Minimum_viable_product", "evidence": "is a version of a product with just enough features to be usable by early customers" }
+  ]
+}

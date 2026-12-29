@@ -1,0 +1,51 @@
+{
+  "id": "engineering",
+  "name": "Mühendislik",
+  "question": "Neyi kendimiz yapacağız, neyi satın alacağız ve her parça sonradan ne kadar tutacak?",
+  "blind": "Kurucular özellikleri görür. Mühendislik ise lansmandan sonra çalışmaya devam etmesi gereken parçaları görür: veri, çalışma süresi, yedekler, güvenlik ve her değişikliğin sonradan ne kadar tutacağı.",
+  "own": [
+    "Ürününün parçası olmayan her şeyi satın al. Yalnızca ürününü diğerlerinden ayıran parçayı kendin yap.",
+    "Her kısayol, birinin sonradan ödeyeceği bir borçtur. Maliyetiyle birlikte yaz ki onu bilerek ödeyesin.",
+    "Verinin bir kopyasını onu kullanan sistemin dışında tut ve geri yüklemeyi düzenli aralıklarla test et. Hiç geri yüklenmemiş bir yedek kanıtlanmamıştır.",
+    "Çalışma süresi ölçülmesi gereken bir sayıdır. Site kapandığında kimse uyarı almıyorsa, bunu ilk öğrenen müşterilerin olur."
+  ],
+  "words": [
+    { "term": "Build or buy (yap ya da satın al)", "meaning": "Bir parçayı kendin yazmak mı, hazır bir hizmet mi kullanmak? İlk fiyatı değil, sonra değiştirmenin maliyetini karşılaştır." },
+    { "term": "Architecture (mimari)", "meaning": "Sistemin ana parçaları ve birbirleriyle nasıl konuştukları. Net bağlantıları olan basit parçalar değiştirmek daha ucuzdur." },
+    { "term": "Technical debt (teknik borç)", "meaning": "Bir kısayolun sonradan yarattığı ek iş. Tek başına kötü değildir, ama bilinmeli ve planlanmalıdır." },
+    { "term": "Deployment (yayına alma)", "meaning": "Test edilmiş bir sürümü canlı sisteme taşımak. İyi bir süreç, yayın bozulduğunda geri almana izin verir." },
+    { "term": "Backup (yedekleme)", "meaning": "Verinin güvenli bir kopyası; bir arıza ya da hatadan sonra geri yükleyebilesin diye." },
+    { "term": "Uptime (çalışma süresi)", "meaning": "Bir dönem içinde hizmetin kullanıcılara açık olduğu zamanın oranı. Bir hedef koy ve ölç." },
+    { "term": "Cost of change (değişiklik maliyeti)", "meaning": "Bir parçayı sonradan değiştirmenin maliyeti. Parçalar birbirine sıkı bağlıysa yüksek olur." },
+    { "term": "API (uygulama arayüzü)", "meaning": "İki programın veri alışverişi kuralları; örneğin uygulamanla bir ödeme hizmeti arasında." },
+    { "term": "Staging environment (test ortamı)", "meaning": "Canlı kurulumun bir kopyası; yayın kullanıcılar görmeden burada kontrol edilir." },
+    { "term": "Vendor lock-in (sağlayıcıya bağımlılık)", "meaning": "Tek bir sağlayıcıya öyle bağlanmak ki ayrılmak kalmaktan pahalıya gelir. Önce verilerini nasıl dışa aktaracağını sor." }
+  ],
+  "start": [
+    "Ürününün her parçasını tek bir sütunda listele. Her birinin yanına yap, satın al ya da uzmana sor yaz, nedeniyle birlikte.",
+    "Sistemi işleten kişiye sor: veriler nerede, nasıl yedekleniyor ve en son ne zaman geri yüklendi?",
+    "Site kapandığında gelecek bir uyarı kur ve son yedeğini bir kez geri yükleyerek test et. Her birinin ne kadar sürdüğünü not et."
+  ],
+  "talk": [
+    { "ask": "Bizim sistemde bir yılda değiştirmesi pahalı olacak parçalar hangileri ve neden?", "listen": "Adı belli parçalar ve bağlantıları; veri formatları ya da sağlayıcı sözleşmesi gibi bir nedenle." },
+    { "ask": "Son yedeği ne zaman geri yükledik ve bu ne kadar sürdü?", "listen": "Bir tarih ve bir süre. Geri yükleme testi olmadan 'yedeklerimiz var' bir cevap değildir." },
+    { "ask": "Ana sağlayıcımız bir gün kapalı kalırsa kullanıcılarımıza ne olur?", "listen": "O gün için bir plan: durum sayfası, yedek yol ve kullanıcılarla kimin konuşacağı." }
+  ],
+  "prompt": "Küçük ekiplerin araç seçmesine ve ürünleri canlıda çalıştırmasına yardım etmiş kıdemli bir yazılım mühendisi ve mimarsın. Ürünüm: [ne yaptığı, kimin için, kullanıcı sayısı]. İhtiyacım olduğunu düşündüğüm parçalar: [liste, örneğin web sitesi, ödeme, veritabanı, e-posta, analitik]. Her parçayı bugün kimin kurup işlettiği: [kişi ya da sağlayıcı]. Mevcut kurulumun aylık maliyeti: [parça başına tutar]. Veriler nasıl saklanıyor ve yedekleniyor: [anlat ya da bilmiyorum yaz].\n1. Her parça için yap ya da satın al öner; nedenini tek satırda yaz ve sonradan değiştirmenin maliyetini de ekle.\n2. Ana parçaları ve veri akışını basit bir metin listesi olarak çiz.\n3. En büyük üç riski adlandır: kesinti, veri kaybı ve sağlayıcıya bağımlılık. Her biri için bu hafta yapabileceğim bir kontrol öner.\n4. Daha fazla tavsiye vermeden önce kurulumum hakkında neyi bilmen gerektiğini söyle. Her hizmet için dayandığın resmi dokümantasyonu adlandır.",
+  "check": [
+    "Önerdiği her hizmetin dayandığı dokümantasyon sayfasını iste. Sayfayı aç ve fiyatı ile limitleri kontrol et.",
+    "Tavsiyeyi neyin yanlış çıkarabileceğini sor. İyi bir cevap koşulları adlandırır: trafik, veri boyutu ya da ekip becerisi.",
+    "Mimari listeyi güvendiğin bir geliştiriciye ver. Sağlayıcının sunmadığı bir özelliğe dayanan plan başarısız olur."
+  ],
+  "call": "Kişisel, ödeme ya da sağlık verisi saklamadan, ücretli kullanıcılarla lansman yapmadan ve bir kesinti ya da veri kaybından sonra. Bir güvenlik uzmanı ve deneyimli bir mühendis incelemeli.",
+  "links": [
+    { "to": "product", "why": "Ürün kullanıcının neye ihtiyacı olduğunu söyler. Mühendislik, bunun yapımının ve çalışır tutulmasının ne tutacağını söyler." },
+    { "to": "security", "why": "Güvenlik verinin nasıl korunacağına karar verir. Mühendislik istenen kontrolleri kurar." },
+    { "to": "finance", "why": "Finans her parçanın aylık maliyetini görür. Sadece yıllık toplamı değil, özellik başına maliyeti iste." },
+    { "to": "operations", "why": "Operasyon sistemi her gün çalıştırır ve çalışma süresi hedeflerini mühendislikle birlikte taşır." }
+  ],
+  "sources": [
+    { "title": "Technical Debt, Martin Fowler", "url": "https://martinfowler.com/bliki/TechnicalDebt.html", "evidence": "Technical Debt is a metaphor, coined by Ward Cunningham" },
+    { "title": "Backup, Wikipedia", "url": "https://en.wikipedia.org/wiki/Backup", "evidence": "there should be at least 3 copies of the data" }
+  ]
+}

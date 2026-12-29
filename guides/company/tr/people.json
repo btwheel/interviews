@@ -1,0 +1,51 @@
+{
+  "id": "people",
+  "name": "İnsan kaynakları",
+  "question": "Kime ihtiyacımız var, onları adil biçimde nasıl işe alırız ve ayrılığı nasıl iyi yaparız?",
+  "blind": "Diğer ekipler görevleri şemada görür. İnsan kaynakları ise her görevdeki kişiyi görür: nasıl bulunduğunu, ücretini, eğitimini, geri bildirimini ve ayrılışını; her adımda geçerli olan yasayı da.",
+  "own": [
+    "İş tanımı, aradığın her beceri için bir istek listesi değil, sonuçları ve ilk doksan günü yazar.",
+    "Her adaya aynı soruları sor ve adayları karşılaştırmadan önce her cevabı yazılı bir ölçekle puanla.",
+    "Yüklenici ile çalışan, hukuken ve vergi açısından farklıdır. Sözleşmedeki etiket bunu belirlemez; işin nasıl yapıldığı belirler.",
+    "Hisse nakit prim değildir. Hak kazanma, kullanma ve vergi kuralları ülkeye ve sözleşmeye göre değişir; vermeden önce oku."
+  ],
+  "words": [
+    { "term": "Job description (iş tanımı)", "meaning": "Görevin amacı, ana sonuçları, bağlı olduğu kişi ve gerekli beceriler. Adayın kendi uygunluğunu görebileceği biçimde yazılır." },
+    { "term": "Structured interview (yapılandırılmış mülakat)", "meaning": "Her aday için aynı sorular, aynı sırayla ve bir puanlama rehberiyle yapılan görüşme. Serbest sohbetten daha güvenilirdir." },
+    { "term": "Onboarding (işe alıştırma)", "meaning": "İlk haftalar: hesaplar ve araçlar, ilk işler, bir rehber kişi ve ilk doksan gün için net hedefler." },
+    { "term": "Probation period (deneme süresi)", "meaning": "İşe başlangıçtaki deneme dönemi. İhbar ve fesih kuralları ülkeye göre değişir." },
+    { "term": "Contractor (yüklenici)", "meaning": "Kendi işi üzerinden sana çalışan kişi. Yüklenici olup olmadığı, işin nasıl denetlendiğine göre belirlenir." },
+    { "term": "Compensation (ücret paketi)", "meaning": "Maaş, prim, yan haklar ve hisse birlikte. Teklifleri yalnızca maaşa değil, tüm pakete göre karşılaştır." },
+    { "term": "Equity (hisse payı)", "meaning": "Personele verilen şirket payı, çoğu zaman opsiyon olarak. Kabul etmeden hak kazanma takvimini ve kullanma koşullarını oku." },
+    { "term": "Vesting (hak kazanma)", "meaning": "Verilen hisselerin kişiye ait olma takvimi. Uçurum (cliff), belirli bir tarihe kadar hiçbir hakkın kazanılmadığı anlamına gelir." },
+    { "term": "Performance feedback (performans geri bildirimi)", "meaning": "Sonuçlar ve davranış üzerine düzenli, somut ve yazılı konuşma. İki taraf neyin neden değiştiğini bilir." },
+    { "term": "Termination (iş akdinin feshi)", "meaning": "Kanunun kabul ettiği nedenlerle iş ilişkisinin bitirilmesi. İhbar, ödeme ve belge şartları ülkeye göre değişir." }
+  ],
+  "start": [
+    "İlk çalışanın için tek sayfalık bir iş tanımı yaz: doksan günde teslim etmesi gereken üç sonuç, kime bağlı olacağı ve karşılayabileceğin ücret aralığı.",
+    "Bu sonuçları ölçen beş soru yaz, bir de 1 ile 4 arasında her puan için notu olan bir ölçek hazırla. Her aday için aynısını kullan.",
+    "Kimseye ödeme yapmadan önce işin ne olduğunu, saatleri ve araçları kimin belirlediğini, kişinin başkalarına da çalışıp çalışmadığını yaz. Bunu bir avukata ya da vergi dairesine doğrulat."
+  ],
+  "talk": [
+    { "ask": "Hangi mülakat sorusu iyi işe aldıklarını en iyi öngördü ve ona güvenmeden önce neyi kontrol ettin?", "listen": "Gerçek bir sonuçla bağlantılı bir soru, puanların sonraki performansla karşılaştırılması ve önyargıyı nasıl kontrol ettiklerine dair bir not." },
+    { "ask": "İlk rol için yüklenici ile çalışan arasında nasıl karar verdin?", "listen": "Saat ve yöntemi kimin belirlediği, araçları kimin verdiği, kişinin münhasır olup olmadığı ve yapılan hukuki kontrol. Yalnızca sözleşmenin etiketi yetmez." },
+    { "ask": "En son ayrılan kişi neden ayrıldı ve son görüşmede ne yaptın?", "listen": "Dürüst bir neden, belgelenmiş bir süreç ve bir sonraki kişi için neyi değiştirdikleri." }
+  ],
+  "prompt": "Küçük şirketler için işe alım ve bordro kurmuş bir istihdam danışmanısın. Şirketim: [ne yapıyor, çalışan sayısı, ülke]. Doldurmak istediğim görev: [unvan, ilk 90 gün için ana sonuçlar, bağlı olacağı kişi, karşılayabileceğim ücret aralığı]. Kişi yalnızca bana mı çalışacak, saatlerini ve araçlarını nasıl denetleyeceğim: [bilgi].\n1. Sonuçları, ilk 90 günü ve gerekli becerileri içeren, istek listesi olmayan bir iş tanımı yaz.\n2. Bu sonuçlara bağlı beş yapılandırılmış mülakat sorusu ve her soru için 1 ile 4 arası puanlama rehberi yaz.\n3. Bu kişinin çalışan mı yüklenici mi olması gerektiğine benimle birlikte karar ver. [ülke] hukukuna göre her yöne işaret eden gerçekleri listele ve adlandırdığın her kural için resmi kaynağı ver.\nBir bilgi ya da ücret rakamı eksikse bana sor. Adını, yılını ve kaynağını vermeden bir maaş araştırmasından rakam verme. Yerel bir iş hukuku avukatının ya da vergi dairesinin doğrulaması gereken her noktayı işaretle.",
+  "check": [
+    "İşe alma ya da fesih konusunda her cevaptan önce yerel kuralı ve kaynağını iste. Hangi ülke olduğunu söylemeyen cevap kullanılamaz.",
+    "Her maaş rakamını kendin açabileceğin kamuya açık maaş araştırmalarıyla karşılaştır ve AI'a sayıların nereden geldiğini sor.",
+    "AI'ın yazdığı örnek sözleşmeyi ülkenin kanunuyla karşılaştır. Genel bir madde orada geçersiz ya da yasa dışı olabilir."
+  ],
+  "call": "İşten çıkarma ya da uyuşmazlık, hisse verme, sendika konusu veya başka ülkede işe alım olduğunda. Bir iş hukuku avukatına ve yerel bir bordro hizmetine danış.",
+  "links": [
+    { "to": "legal", "why": "İş sözleşmeleri, yükleniciler ve fesihler yasal yükümlülük taşır. Hukuk, her birini imzadan önce kontrol etmelidir." },
+    { "to": "finance", "why": "Maaşlar ve hisse verme kararları nakit planını ve her rolün gelecekteki maliyetini değiştirir. Finans bunları önce görmelidir." },
+    { "to": "operations", "why": "Sahibi olmayan bir süreçte işe alma yavaşlar. Operasyon her rol için adımları ve devir teslimi yazar." }
+  ],
+  "sources": [
+    { "title": "Structured interview, Wikipedia", "url": "https://en.wikipedia.org/wiki/Structured_interview", "evidence": "Structured interviews have been advocated for use in the hiring process as well" },
+    { "title": "Vesting, Wikipedia", "url": "https://en.wikipedia.org/wiki/Vesting", "evidence": "The vesting schedule is most often a pro-rata monthly vesting over the period with a six or twelve month cliff" },
+    { "title": "Independent contractor, Wikipedia", "url": "https://en.wikipedia.org/wiki/Independent_contractor", "evidence": "A lot of workers that fulfill gigs are often hired as independent contractors" }
+  ]
+}

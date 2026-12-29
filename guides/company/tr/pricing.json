@@ -1,0 +1,50 @@
+{
+  "id": "pricing",
+  "name": "Fiyatlandırma",
+  "question": "Ne ücret alıyoruz ve fiyat değeri nasıl takip ediyor?",
+  "blind": "Satış ekibi anlaşma büyüklüğünü, mühendislik maliyeti görür. Fiyatlandırma her müşterinin ne ödediğine, fiyatın neyle ölçüldüğüne ve onlara hizmet verdikten sonra ne kadar para kaldığına karar verir.",
+  "own": [
+    "Fiyatı maliyetinden değil, müşterinin aldığı değerden belirle. Maliyet tabanı belirler, fiyatı değil.",
+    "Müşteri daha fazla değer aldıkça büyüyen bir değer ölçütü seç: kullanıcı sayısı, sipariş ya da saklanan dosya gibi.",
+    "İnsanların ne ödeyeceklerini söylemesi bir tahmindir. Küçük bir grup için gerçek bir fiyat koy ve ne yaptıklarını izle.",
+    "İndirim bir fiyat düşüşüdür. Yalnızca açık bir gerekçeyle, süre sınırı ve bir koşulla ver; örneğin yıllık plan."
+  ],
+  "words": [
+    { "term": "Value metric (değer ölçütü)", "meaning": "Müşterinin ödediği birim, örneğin koltuk, sipariş ya da gigabayt. Müşteri daha fazla değer aldıkça bu artmalı." },
+    { "term": "Willingness to pay (ödeme isteği)", "meaning": "Müşterinin başka bir seçeneği tercih etmeden önce kabul edeceği en yüksek fiyat. Bunu sorarak değil, test ederek öğrenirsin." },
+    { "term": "Price elasticity (fiyat esnekliği)", "meaning": "Fiyat yükselince talebin ne kadar düştüğü. Küçük bir artışta talep çok düşüyorsa esnektir." },
+    { "term": "Gross margin (brüt marj)", "meaning": "Doğrudan hizmet maliyeti düşüldükten sonra kalan paranın gelire oranı. Fiyat, bunun ne kadarını tutacağını belirler." },
+    { "term": "Price anchor (fiyat çapası)", "meaning": "Müşterinin gördüğü ilk fiyat. Sonraki fiyatların yüksek ya da makul görünmesini sağlar." },
+    { "term": "Price discrimination (fiyat ayrımcılığı)", "meaning": "Aynı ürünü plana, kullanıma ya da konuma göre farklı gruplara farklı fiyatla satmak. Bazı yerlerde sınırlandırılmıştır, kurallarını kontrol et." },
+    { "term": "Annual plan (yıllık plan)", "meaning": "Bir yıl peşin ödenen plan. Nakdi erken getirir ve iptalleri azaltır, ama müşterinin önce ürüne güvenmesi gerekir." },
+    { "term": "Unit economics (birim ekonomisi)", "meaning": "Bir müşterinin getirdiği paradan, onu kazanmak ve ona hizmet vermek için harcanan parayı çıkardığında kalan. Negatifse büyümek para kaybettirir." },
+    { "term": "Freemium (ücretsiz temel sürüm)", "meaning": "Kullanıcı getiren ücretsiz bir plan; daha çok ihtiyacı olanlara ücretli özellikler. Ücretsiz plan değeri göstermeli ama ödemek için bir neden de bırakmalı." }
+  ],
+  "start": [
+    "Bir müşterinin senden ayda ne aldığını onun kendi kelimeleriyle yaz. Sonra ona hizmet vermenin maliyetini yaz.",
+    "On gerçek alıcıya üç fiyat seçeneği göster. Hangisini seçeceklerini ve diğerlerinin neden uymadığını sor.",
+    "Bir değer ölçütünü küçük bir grupla bir ay test et. Onların iptallerini ve gelirini eski planla karşılaştır."
+  ],
+  "talk": [
+    { "ask": "Müşteri neye para veriyor ve biz olmadan neyi alamazdı?", "listen": "Belirli bir birim ve müşterinin adını koyabileceği bir sonuç. Özellik listesi değil." },
+    { "ask": "Fiyat iki katına çıkarsa gelir ne olur ve bunu nereden biliyorsun?", "listen": "Bir testten ya da geçmiş veriden gelen bir sayı, yanında yazılı varsayımıyla." },
+    { "ask": "Geçen yıl hangi indirimleri verdik ve o müşteriler kaldı mı?", "listen": "İndirim alan müşteri sayısı ve kaçının yenilediği. Her indirimin maliyeti böylece görünür." }
+  ],
+  "prompt": "Küçük yazılım ve hizmet işletmelerine fiyat belirlemiş bir fiyatlandırma danışmanısın. Ürünüm: [ne yaptığı, kimin için]. Bir müşterinin ayda aldığı sonuç, onun kendi sözleriyle: [sonuç]. Müşteri başına aylık maliyetlerim: [barındırma, destek, ödeme komisyonu, personel zamanı]. Rakipler ve fiyatları, fiyatı gördüğün sayfayla birlikte: [bağlantılı liste]. Şu anki fiyatlarım, müşterilerim ve kayıp oranım: [rakamlar].\n1. En uygun değer ölçütünü adlandır ve neden müşterinin aldığı değerle birlikte büyüdüğünü açıkla.\n2. Üç fiyat seçeneği hazırla ve maliyetlerimi düştükten sonra her birinin brüt marjını göster.\n3. En iyi seçenek için bir aylık test öner: grup, izlemem gereken sayı ve tutmak ya da durdurmak anlamına gelen sonuç.\n4. Bu sayılara güvenmeden önce benden hâlâ istediğin verileri listele. Kaynağı olmayan bir sektör ortalamasını kullanma.",
+  "check": [
+    "Bir planın marjını ödeme komisyonu dahil elle yeniden hesapla. Eksik bir maliyet her seçeneği daha iyi gösterir.",
+    "Her rakip fiyatını bugün kendi herkese açık sayfasından kontrol et. Eski bir yazıdaki fiyat artık geçerli olmayabilir.",
+    "On alıcı bir yönü gösterir, kesin fiyatı değil. Güvenmeden önce testin ne kadar büyük olması gerektiğini sor."
+  ],
+  "call": "Mevcut müşterilerin fiyatını değiştireceksen ya da bir plan vergi, tüketici hukuku ya da sözleşme şartlarına dokunuyorsa. Ülkendeki bir avukat ve bir muhasebeci kontrol etmeli.",
+  "links": [
+    { "to": "strategy", "why": "Strateji müşterinin kim olduğunu söyler. Fiyatlandırma o müşterinin ne ödemesi gerektiğini söyler." },
+    { "to": "finance", "why": "Finans, marjı bir nakit planına çevirir ve her fiyatı buna göre kontrol eder." },
+    { "to": "data", "why": "Data, insanların hangi planı seçtiğini ve nerede iptal ettiğini gösterir." },
+    { "to": "sales", "why": "Satış itirazları ilk duyan ekiptir. Fiyatla ilgili ne dediklerini sor." }
+  ],
+  "sources": [
+    { "title": "Price sensitivity meter, Wikipedia", "url": "https://en.wikipedia.org/wiki/Van_Westendorp%27s_Price_Sensitivity_Meter", "evidence": "The traditional PSM approach asks four price-related questions" },
+    { "title": "Value-based pricing, Wikipedia", "url": "https://en.wikipedia.org/wiki/Value-based_pricing", "evidence": "the price is not dependent on its cost of production" }
+  ]
+}

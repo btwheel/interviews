@@ -1,0 +1,48 @@
+.climb svg {
+  --hero-ink: oklch(27% 0.045 270);
+  --hero-white: oklch(99% 0.004 90);
+  --hero-eye: oklch(80% 0.15 80);
+  --hero-wolf: oklch(46% 0.03 262);
+  --hero-wolf-dark: oklch(29% 0.03 265);
+  --hero-wolf-pale: oklch(82% 0.02 80);
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.c-wall,
+.c-top {
+  shape-rendering: crispEdges;
+}
+.c-wall {
+  fill: oklch(25% 0.045 268);
+}
+.c-win {
+  fill: oklch(35% 0.045 268);
+  transition: fill 0.5s 0.3s;
+}
+.c-top {
+  fill: oklch(92% 0.062 72);
+}
+.step:nth-child(2) .c-top {
+  fill: oklch(94% 0.08 95);
+}
+.step:nth-child(3) .c-top {
+  fill: oklch(91% 0.055 165);
+}
+.step:nth-child(4) .c-top {
+  fill: oklch(91.5% 0.042 25);
+}
+.c-ink {
+  fill: none;
+  stroke: oklch(74% 0.035 262);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.5s 0.3s;
+}
+.step.on .c-win {
+  fill: oklch(94% 0.08 95);
+}
+.step.on .c-ink {
+  stroke: oklch(27% 0.045 270);
+}

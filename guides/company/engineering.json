@@ -1,0 +1,51 @@
+{
+  "id": "engineering",
+  "name": "Engineering",
+  "question": "What do we build ourselves, what do we buy, and what will each part cost later?",
+  "blind": "Founders see features. Engineering sees the parts that must keep working after launch: data, uptime, backups, security, and what each change will cost later.",
+  "own": [
+    "Buy anything that is not your product. Build only the part that makes your product different from others.",
+    "Every shortcut is a debt someone pays later. Write it down with its cost, so you pay it on purpose.",
+    "Keep a copy of your data outside the system that uses it, and test a restore on a schedule. A backup you never restored is unproven.",
+    "Uptime is a number you have to measure. If nobody gets an alert when the site goes down, customers will tell you first."
+  ],
+  "words": [
+    { "term": "Build or buy", "meaning": "Deciding whether to write a part yourself or use a ready service. Compare the cost of changing it later, not only the first price." },
+    { "term": "Architecture", "meaning": "The main parts of a system and how they talk to each other. Simple parts with clear links are cheaper to change." },
+    { "term": "Technical debt", "meaning": "The extra work a shortcut creates later. It is not bad in itself, but it must be known and planned for." },
+    { "term": "Deployment", "meaning": "Moving a tested version of the software to the live system. A good process lets you roll back when a release breaks." },
+    { "term": "Backup", "meaning": "A safe copy of your data, so you can restore it after a fault or a mistake." },
+    { "term": "Uptime", "meaning": "The share of time the service is available to users over a period. Set a target and measure it." },
+    { "term": "Cost of change", "meaning": "What it costs to change one part later. It is high when parts depend tightly on each other." },
+    { "term": "API", "meaning": "The rules that let two programs exchange data, for example your app and a payment service." },
+    { "term": "Staging environment", "meaning": "A copy of the live setup where a release is checked before users see it." },
+    { "term": "Vendor lock-in", "meaning": "Depending on one provider so much that leaving costs more than staying. Ask how you would export your data first." }
+  ],
+  "start": [
+    "List every part of your product in one column. Next to each, write build, buy or ask a specialist, and why.",
+    "Ask whoever runs your system: where is the data, how is it backed up, and when did anyone last restore it?",
+    "Set up one alert for when the site is down, and do one test restore of your latest backup. Note how long each takes."
+  ],
+  "talk": [
+    { "ask": "Which parts of our system would be expensive to change in a year, and why?", "listen": "Named parts and their links, with a reason such as data formats or a provider contract." },
+    { "ask": "When did we last restore a backup, and how long did it take?", "listen": "A date and a duration. 'We have backups' without a restore test is not an answer." },
+    { "ask": "What happens to our users if our main provider is down for a day?", "listen": "A plan for that day: a status page, a fallback, and who speaks to users." }
+  ],
+  "prompt": "You are a senior software engineer and architect who has helped small teams choose tools and run products in production. My product: [what it does, for whom, number of users]. The parts I think I need: [list, for example website, payments, database, email, analytics]. Who builds and runs each part today: [person or provider]. Monthly cost of the current setup: [amount per part]. How data is stored and backed up: [describe, or write unknown].\n1. For each part, recommend build or buy, with one line of reason that includes the cost of changing it later.\n2. Draw the main parts and how data flows between them, as a simple text list.\n3. Name the three biggest risks: downtime, data loss and lock-in. For each one, propose a check I can do this week.\n4. Tell me what you need to know about my setup before you advise further. Name the official documentation you rely on for each service.",
+  "check": [
+    "Ask the AI for the documentation page behind each service it recommends. Open it and check the price and the limits.",
+    "Ask what would make its advice wrong. A good answer names the conditions, such as traffic, data size or team skills.",
+    "Give the architecture list to a developer you trust. A plan that relies on a feature the provider does not offer will fail."
+  ],
+  "call": "Before you store personal, payment or health data, before a launch with paying users, and after any outage or data loss. A security specialist and an experienced engineer should review it.",
+  "links": [
+    { "to": "product", "why": "Product says what users need. Engineering says what it costs to build and keep running." },
+    { "to": "security", "why": "Security decides how data is protected. Engineering builds the controls it asks for." },
+    { "to": "finance", "why": "Finance sees the monthly cost of each part. Ask for it per feature, not only as a yearly total." },
+    { "to": "operations", "why": "Operations runs the system day to day and shares the uptime targets with engineering." }
+  ],
+  "sources": [
+    { "title": "Technical Debt, Martin Fowler", "url": "https://martinfowler.com/bliki/TechnicalDebt.html", "evidence": "Technical Debt is a metaphor, coined by Ward Cunningham" },
+    { "title": "Backup, Wikipedia", "url": "https://en.wikipedia.org/wiki/Backup", "evidence": "there should be at least 3 copies of the data" }
+  ]
+}

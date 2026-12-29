@@ -8,7 +8,7 @@ The public site is https://breakthewheel.org. One domain, one Cloudflare Worker,
 | --- | --- | --- |
 | Pages, courses, images | static assets are free and have no request limit | visitors cost nothing |
 | MCP server at `/mcp` | 100,000 requests a day, 10 ms CPU each | one tool call is one request. A practice hour is a few dozen |
-| Files | 20,000 files, 25 MB each | the export has about 1,400 files and checks both limits |
+| Files | 20,000 files, 25 MB each | the export has about 1,650 files and checks both limits |
 | Claude | nothing | every reader uses their own Claude |
 | Domain | yearly price of the registrar | the only bill |
 
@@ -16,7 +16,7 @@ Above 100,000 requests on one day, Cloudflare answers `/mcp` with an error until
 
 ## Steps
 
-1. Build every course: `sh ops/start.sh`, and stop it when the server answers.
+1. Build every course: `npm run build`.
 2. Write the site to `out/`:
 
    ```
@@ -27,7 +27,7 @@ Above 100,000 requests on one day, Cloudflare answers `/mcp` with an error until
 3. Look at it on your own computer. This runs the same code as Cloudflare:
 
    ```
-   npx wrangler@latest dev
+   npx wrangler@4 dev
    ```
 
 4. `routes` in `wrangler.jsonc` holds the domain. It must be in your Cloudflare account. For a copy of your own, write your domain there and in the command of step 2.
@@ -35,7 +35,7 @@ Above 100,000 requests on one day, Cloudflare answers `/mcp` with an error until
 5. Publish:
 
    ```
-   npx wrangler@latest deploy
+   npx wrangler@4 deploy
    ```
 
 6. Check from outside: the first page, `/sitemap.xml`, one share image under `/og/`, and the connection:
@@ -49,7 +49,7 @@ Above 100,000 requests on one day, Cloudflare answers `/mcp` with an error until
 
 ## A new version
 
-Repeat steps 1, 2 and 5. `plugin/.mcp.json` holds the address of the public MCP server for people who install the skills.
+Run `npm run build`, then `npm run deploy`. It does steps 2 and 5 for breakthewheel.org. `plugin/.mcp.json` holds the address of the public MCP server for people who install the skills.
 
 ## What the public site does not have
 
@@ -57,4 +57,4 @@ Repeat steps 1, 2 and 5. `plugin/.mcp.json` holds the address of the public MCP 
 - The English course does not mark texts itself and cannot load texts from other sites.
 - People cannot publish a course on the public site. They write one in their own copy, or send it to the project.
 
-Never put `server.mjs` or `platform/server.mjs` on the internet: they start the `claude` command of the person who runs them.
+Never put `site/server.mjs` or `platform/server.mjs` on the internet: they start the `claude` command of the person who runs them.

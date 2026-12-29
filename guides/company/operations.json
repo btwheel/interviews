@@ -1,0 +1,50 @@
+{
+  "id": "operations",
+  "name": "Operations",
+  "question": "How does work get done the same way each time, and what breaks when one person is away?",
+  "blind": "Other teams make things and sell them. Operations makes sure the same work comes out the same way each time, with the parts and people it needs, and finds the step that holds everything back.",
+  "own": [
+    "A process you can write as numbered steps can be checked, taught and fixed. If you cannot write it down, you cannot improve it.",
+    "Find the bottleneck, the one step that limits the whole output. Speeding up any other step does not raise total output.",
+    "Remove single points of failure: one person, one supplier or one account whose failure stops everything.",
+    "Automate after the process is stable. Automating an unclear process only repeats its mistakes faster."
+  ],
+  "words": [
+    { "term": "Standard operating procedure (SOP)", "meaning": "A written, step-by-step method for a routine task, so that each person does it the same way." },
+    { "term": "Checklist", "meaning": "A short list of steps that must be ticked, in order, before a task is called done. It prevents forgotten steps." },
+    { "term": "Bottleneck", "meaning": "The step with the least capacity in a flow. Its speed sets the speed of the whole flow." },
+    { "term": "Capacity", "meaning": "The most a step can produce in a period at normal quality. Measure it; do not guess it." },
+    { "term": "Single point of failure", "meaning": "One part whose failure stops the whole system. It can be a person, a supplier, a server or a password." },
+    { "term": "Lead time", "meaning": "The time from an order or request to its completion. A long lead time often hides waiting, not work." },
+    { "term": "Purchase order", "meaning": "A written order to a supplier with items, price, quantity and delivery date, approved before anything is bought." },
+    { "term": "Inventory", "meaning": "Goods or materials held before use or sale. Stock ties up cash and can hide problems." },
+    { "term": "Throughput", "meaning": "Units completed through the whole flow in a period. This is the number customers feel." }
+  ],
+  "start": [
+    "Pick one task you repeat every week. Watch someone do it, write the steps as they go, and mark each place where they wait or redo something.",
+    "List every person, supplier and account the business cannot run without. Next to each one, write who could take over within one day.",
+    "Find the step where work waits longest over ten working days. Write the number and the reason, then change only that step."
+  ],
+  "talk": [
+    { "ask": "Where is the bottleneck in your work right now, and how did you prove it was there?", "listen": "A named step, a measured queue or lead time, and a test that showed what changing it did." },
+    { "ask": "Which single person, supplier or system would stop you for a week, and what did you do about it?", "listen": "Specific names, a backup, and a handover that was tested, not a note that says 'we should'." },
+    { "ask": "Which process did you automate too early, and what did you undo?", "listen": "An honest example, the mistake that got copied faster, and the rule they follow now: stable first, automate second." }
+  ],
+  "prompt": "You are an operations consultant who has organized the daily work of small product and service businesses. My business: [what it sells, how many people, main suppliers and tools]. The process I want to fix: [describe the task from start to finish, who does each step, how long it takes]. Where work waits or gets redone, as far as I know: [details]. My counts for the last week, if I have them: [numbers].\n1. Write the process as numbered steps, with an owner for each step and the handover between owners.\n2. Find the bottleneck from the counts I give you. Show the calculation of capacity for each step, and say which numbers are missing.\n3. List the single points of failure in this process, and for each one propose a backup, with the cost in time or money.\nIf a count or a figure is missing, ask me for it. Do not use an industry benchmark unless you give its source and year. Name any rule that applies to this work, such as food, safety or transport rules in [country], with its official source, and mark what a specialist must confirm.",
+  "check": [
+    "Ask for the steps as a numbered list with an owner for each. A step without an owner means the process is not finished.",
+    "Check throughput against your own counts for one week. A number from the AI without your data is not a result.",
+    "Check any tool or vendor claim on the vendor's official page, not in the AI's memory."
+  ],
+  "call": "When a supplier contract, a product or safety rule, a food, health or transport rule, or a lease is involved. Use a specialist licensed where you work.",
+  "links": [
+    { "to": "finance", "why": "Stock, lead times and capacity cost money. Finance needs your numbers to see the cash effect of each fix." },
+    { "to": "people", "why": "A process with one owner is a person risk. People plans cover, training and handovers." },
+    { "to": "security", "why": "Shared passwords and single admin accounts are single points of failure and a security risk." }
+  ],
+  "sources": [
+    { "title": "Single point of failure, Wikipedia", "url": "https://en.wikipedia.org/wiki/Single_point_of_failure", "evidence": "Design structures that create single points of failure include bottlenecks and series circuits" },
+    { "title": "Standard operating procedure, Wikipedia", "url": "https://en.wikipedia.org/wiki/Standard_operating_procedure", "evidence": "SOPs are compiled by an organization to help workers carry out routine operations" },
+    { "title": "Bottleneck, Wikipedia", "url": "https://en.wikipedia.org/wiki/Bottleneck_(production)", "evidence": "Long-term bottlenecks occur all the time and can cumulatively significantly slow down production" }
+  ]
+}

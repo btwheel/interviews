@@ -1,0 +1,50 @@
+{
+  "id": "product",
+  "name": "Product",
+  "question": "What should we build next, and how do we know users want it?",
+  "blind": "Engineers see tasks and designers see screens. Product decides which problem the next version solves, for which user, and which parts can wait.",
+  "own": [
+    "Talk to users before you build. A few conversations cost days, but a wrong feature costs months of code and support.",
+    "Build the smallest version that tests your main guess. Add parts only after that guess has an answer.",
+    "Put every idea on one list, with the problem it solves, how many users have it and how often. Rank the list by those numbers.",
+    "A feature nobody uses is still a cost. Every release has to maintain, explain and test it."
+  ],
+  "words": [
+    { "term": "Problem statement", "meaning": "One sentence that names the user, the situation and the pain, without naming a feature. It keeps the team from arguing about solutions too early." },
+    { "term": "User interview", "meaning": "A conversation about what the person did the last time they had the problem. Ask about past behaviour, not what they would do." },
+    { "term": "Assumption", "meaning": "A belief the plan needs to be true, such as people will pay for this. Write each one down so you can test it." },
+    { "term": "MVP (minimum viable product)", "meaning": "The smallest version that is real enough for users to act on and answers one main question." },
+    { "term": "Scope creep", "meaning": "The growth of a plan through small additions, until the release is late and its goal is blurred." },
+    { "term": "Prioritization", "meaning": "Choosing the order of work by value, cost and risk. Score every item on the same scale, or the scores mean nothing." },
+    { "term": "Roadmap", "meaning": "A plan of problems to solve in order, which changes as you learn. Fixed feature dates turn it into a promise." },
+    { "term": "Activation", "meaning": "The first moment a new user gets the value they came for. Product work should bring users there faster." },
+    { "term": "Feature request", "meaning": "One user asking for a feature. Count how many users have the same problem before you treat it as a signal." }
+  ],
+  "start": [
+    "Call five users this week. Ask what they did the last time they had the problem, and write their words down.",
+    "Write the one assumption that would kill the idea if it were false. Design the smallest test for it, with a date to decide.",
+    "List your ideas with the problem, the number of users and how often it happens. Cut the bottom half from the next release."
+  ],
+  "talk": [
+    { "ask": "Which user problem did you learn about last month, and how did you check it?", "listen": "A specific person, a situation and a method, such as interviews or usage data." },
+    { "ask": "What did you decide not to build, and why?", "listen": "A named item and a reason in terms of users or cost, not 'we ran out of time'." },
+    { "ask": "What would make you stop this project, and what did you see the last time you stopped one?", "listen": "A measurable threshold set in advance, and an honest example of a stop." }
+  ],
+  "prompt": "You are a product manager who has led small teams from the first idea to launch. My product idea: [what it does, for whom]. Users I have talked to and what each one said about their last time with the problem: [notes, with the count]. Current users and how often they use the product: [numbers]. What my team can build in the next four weeks: [team size and hours]. Competitors and what they offer for the same problem: [list with links].\n1. Write a problem statement in one sentence, with the user, the situation and the pain.\n2. List my assumptions. For each one, say how I can test it in two weeks without building the full feature.\n3. Propose the smallest version I can release in four weeks, and the one question it answers.\n4. Rank my next ideas by user count, frequency and effort, and show the scores.\nFor each claim about users, give the line in my notes it comes from. If I have fewer than five interviews, say so and suggest how to get more.",
+  "check": [
+    "Ask the AI which claims come from your notes and which from general advice. A mixed answer hides the weak points.",
+    "Count the users behind each request. One loud user is not a pattern. Ask the AI how many users it assumed.",
+    "If the advice would fit a different product unchanged, it is generic. Ask what in your notes led to each step."
+  ],
+  "call": "When the product handles health, money, children's data or other regulated information. A specialist in that field must review the scope before you build.",
+  "links": [
+    { "to": "strategy", "why": "Strategy decides which customer the product should serve first." },
+    { "to": "design", "why": "Design turns a validated problem into screens users can finish. Test those screens with users." },
+    { "to": "engineering", "why": "Engineering says what a feature costs to build and to keep running." },
+    { "to": "data", "why": "Data shows how many users actually use a feature after release." }
+  ],
+  "sources": [
+    { "title": "Customer development, Wikipedia", "url": "https://en.wikipedia.org/wiki/Customer_development", "evidence": "Customer development starts with the key idea that there are no facts inside your building" },
+    { "title": "Minimum viable product, Wikipedia", "url": "https://en.wikipedia.org/wiki/Minimum_viable_product", "evidence": "is a version of a product with just enough features to be usable by early customers" }
+  ]
+}

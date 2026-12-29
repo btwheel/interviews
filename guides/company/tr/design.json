@@ -1,0 +1,51 @@
+{
+  "id": "design",
+  "name": "Tasarım",
+  "question": "Gerçek insanlar görevi bitirebiliyor mu ve sıradaki adımı biliyorlar mı?",
+  "blind": "Diğer ekipler bir ekranı nasıl göründüğüne bakarak yargılar. Tasarım ise hedefi olan bir kişinin sonraki adımı bulup anlayıp bitirip bitiremeyeceğine bakar. Bu, farklı görebilen, duyabilen ya da hareket edebilen insanlar için de geçerlidir.",
+  "own": [
+    "Tasarımı bir toplantıda ekranın nasıl göründüğüne göre değil, kullanıcının bitirdiği göreve göre değerlendir. Görevin kendisini test et.",
+    "Beş kullanıcıyla yapılan küçük bir test ana sorunların çoğunu bulur. Aralarda düzeltmeler yapılan birkaç küçük tur, tek bir büyük çalışmadan daha fazlasını bulur.",
+    "Erişilebilirlik baştan tasarımın parçasıdır. Kontrast, net etiketler ve klavye kullanımı yalnızca engelli kullanıcılara değil, herkese yardım eder.",
+    "Hiyerarşi kullanıcıya önce neyin önemli olduğunu söyler. Her şey önemli görünüyorsa hiçbir şey önemli görünmez."
+  ],
+  "words": [
+    { "term": "Usability (kullanılabilirlik)", "meaning": "Belirli kullanıcıların belirli bir ortamda bir ürünle hedefine ne kadar kolay ulaştığı. Bu iddia her zaman kullanıcıyı ve görevi adlandırır." },
+    { "term": "Heuristic evaluation (sezgisel değerlendirme)", "meaning": "Bir ekranı bilinen kullanılabilirlik kurallarına göre uzman incelemesi. Hızlı ve ucuzdur, ama gerçek kullanıcılarla testin yerini tutmaz." },
+    { "term": "Visual hierarchy (görsel hiyerarşi)", "meaning": "Gözün bir ekranı hangi sırayla okuduğu; boyut, kalınlık, renk ve boşlukla belirlenir. Ana eylem en görünür olan olmalı." },
+    { "term": "Accessibility (erişilebilirlik)", "meaning": "Ürünü farklı yeteneklere sahip insanlar için kullanılabilir yapmak. Örneğin kontrast, net etiketler ve klavye erişimi ile." },
+    { "term": "Task analysis (görev analizi)", "meaning": "Bir hedefi, kullanıcının ona ulaşmak için attığı adımlara bölmek. Kararları ve beklediği noktaları da içerir." },
+    { "term": "Think-aloud test (sesli düşünme testi)", "meaning": "Kullanıcının bir görevi yaparken ne düşündüğünü söylediği test. Kafa karışıklığını sonradan değil, olurken gösterir." },
+    { "term": "Affordance (affordans)", "meaning": "Bir öğenin ne işe yaradığına dair görünür ipucu; örneğin basılabilir görünen bir düğme. Kullanıcının göremediği eylemlerin net bir ilk ipucu gerekir." },
+    { "term": "Information architecture (bilgi mimarisi)", "meaning": "İçeriğin nasıl gruplandığı ve adlandırıldığı; kullanıcı aramadan bulabilsin diye. Menü etiketleri de bunun parçasıdır." },
+    { "term": "Empty state (boş durum)", "meaning": "Henüz veri yokken ekranın gösterdiği şey. Yeni bir kullanıcının ilk adımı bilip bilmediğini çoğu zaman bu belirler." },
+    { "term": "Cognitive load (bilişsel yük)", "meaning": "Bir ekranın kullanıcıdan istediği zihinsel çaba. Her adımdaki seçenek sayısını azaltmak genelde bunu düşürür." }
+  ],
+  "start": [
+    "Ürünündeki en önemli üç görevi seç. Her biri için yeni bir kullanıcının izlemesi gereken adımları tek sayfada yaz.",
+    "Kullanıcına uyan, arkadaş ya da aile olmayan beş kişi bul. Her birine bir görev ver ve yardım etmeden izle.",
+    "En sık gördüğün üç sorunu yaz. Yalnızca onları düzelt, sonra beş yeni kişiyle tekrar test et."
+  ],
+  "talk": [
+    { "ask": "Hangi görevi, kaç kullanıcıyla test ettin ve nerede takıldılar?", "listen": "Adı belli bir görev, kullanıcı sayısı ve belirli başarısızlıklar. 'İyi gitti' genel hissi değil." },
+    { "ask": "Bir yayından önce erişilebilirliği nasıl kontrol ediyorsun?", "listen": "Kontrast, klavye kullanımı, ekran okuyucu etiketleri ve büyük yazı boyutu gibi adlandırılmış kontroller ve bunları kimin yaptığı." },
+    { "ask": "Son testten sonra neyi değiştirdin ve o görevdeki başarı oranı arttı mı?", "listen": "Aynı görevde değişiklik öncesi ve sonrası sayılar; neyin değiştiğine dair açık bir not." }
+  ],
+  "prompt": "Küçük ürünler için kullanılabilirlik testleri yönetmiş kıdemli bir UX tasarımcısısın. Ürünüm: [ne yaptığı, kimin için]. Kullanıcının tamamlaması gereken ana görev: [hedefi ve adımları anlat]. Bu görevin ekranları: [liste ya da açıklama, ya da bağlantılar]. Test edebileceğim kişiler ve onları nasıl bulduğum: [sayı, profil]. Zaten bildiğim sorunlar: [liste].\n1. Ana görev için yeni bir kullanıcının attığı adımları yaz ve kullanıcının durabileceği her noktayı işaretle.\n2. Ekranları hiyerarşi, etiketler, boş durumlar ve erişilebilirlik açısından incele. Her sorunu, ekranı ve bozulan kuralı adlandır.\n3. Beş görevlik bir test senaryosu yaz; her görevden sonra sorulacak soruyu ve başarının ne sayılacağını belirt.\n4. Başarı için üç ölçü ver ve bir ekranı değiştirmem gereken hata sayısını söyle.\nKullandığın her kuralın ya da yönergenin kaynağını göster. Kullanıcılarımı yeterince anlatmadıysam tahmin yürütmeden önce bana sor.",
+  "check": [
+    "Yapay zekânın adını verdiği her yönergeyi kaynak sayfasında kontrol et. O sayfada olmayan bir kural uydurulmuştur.",
+    "Yapay zekâya hangi kanıtın fikrini değiştireceğini sor. Hiçbir kanıtın değiştiremeyeceği bir cevap bir görüştür.",
+    "Tavsiyeye güvenmeden önce değiştirilmiş bir ekranı gerçek kullanıcılarla test et. Yalnızca inceleme, insanların gerçekte ne yaptığını kaçırabilir."
+  ],
+  "call": "Ürün çocuklar, hastalar ya da bakım altındaki yaşlılar için tasarlanıyorsa ya da bir kamu ihalesi resmi erişilebilirlik uyumu istiyorsa. Bir erişilebilirlik uzmanı denetlemeli.",
+  "links": [
+    { "to": "product", "why": "Ürün en önemli görevin hangisi olduğunu söyler. Tasarım o görevi kolay bitirilir hale getirir." },
+    { "to": "engineering", "why": "Mühendislik bileşenleri kurar. Tasarım ise hata ve boş ekran gibi durumlarını belirler." },
+    { "to": "support", "why": "Destek kafa karışıklığını ilk duyan ekiptir. Destek talepleri bir sonraki test edilecek ekranı gösterir." },
+    { "to": "marketing", "why": "Pazarlama bir sonuç vaat eder. Tasarım, bunu kullanıcının gördüğü ilk ekranda sunmak zorundadır." }
+  ],
+  "sources": [
+    { "title": "Why You Only Need to Test with 5 Users, Nielsen Norman Group", "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/", "evidence": "The best results come from testing no more than 5 users" },
+    { "title": "Usability 101, Nielsen Norman Group", "url": "https://www.nngroup.com/articles/usability-101-introduction-to-usability/", "evidence": "Usability is not a property of the design alone" }
+  ]
+}

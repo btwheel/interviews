@@ -10,17 +10,18 @@ People who do a job know what the books leave out. Get that out of them, prove t
 
 ## In a copy of the project
 
-1. Read `VISION.md`, then the format: `site/roles/ROLES.md` for a job, `site/business/BUSINESS.md` for a business, `kit/docs/AUTHORING.md` for an in-depth course.
+1. Read `VISION.md`, then the format: `guides/roles/ROLES.md` for a job, `guides/business/BUSINESS.md` for a business, `kit/docs/AUTHORING.md` for an in-depth course.
 2. Read one finished example of the same kind.
-3. Ask the person what they know from doing the work: the mistake every beginner makes, the question that shows experience, a bad day and what they did. Keep names of people and companies out.
-4. Research the rest from primary sources. Open every source. Facts without a source are left out.
-5. Write the English file, then the Turkish one. Turkish must sound like a Turkish person wrote it.
-6. Run the check and fix all it reports:
-   - Job: `node site/roles/check.mjs --links --tr <id>`
-   - Business: `node site/business/check.mjs --links <id>`
-   - Course: `node kit/tools/check.mjs --links`
-7. Look at the page in the browser with `sh ops/start.sh`.
-8. Show the person the change. Commit and open a pull request only when they ask for it.
+3. Set up the files: `npm run new role <id> <department>`, `npm run new business <id> <group>` or `npm run new course <id> "<title>"`.
+4. Ask the person what they know from doing the work: the mistake every beginner makes, the question that shows experience, a bad day and what they did. Keep names of people and companies out.
+5. Research the rest from primary sources. Open every source. Facts without a source are left out.
+6. Write the English file. Add the Turkish one only when the person can judge it: it must sound like a Turkish person wrote it.
+7. Run the check and fix all it reports:
+   - Job: `node guides/check.mjs roles <id> --links`
+   - Business: `node guides/check.mjs business <id> --links`
+   - Course: `node kit/tools/check.mjs --links <course>`
+8. Look at the page in the browser with `npm start`.
+9. Show the person the change. Commit and open a pull request only when they ask for it.
 
 ## Without a copy
 

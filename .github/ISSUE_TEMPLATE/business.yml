@@ -1,0 +1,43 @@
+name: "A business I started"
+description: "Also one that closed. Others learn from both."
+title: "Business: "
+labels: ["business"]
+body:
+  - type: markdown
+    attributes:
+      value: "Write in your own words, in any language. Leave out the names of people and companies, and anything you promised to keep secret."
+  - type: input
+    id: business
+    attributes:
+      label: "What did you sell?"
+    validations:
+      required: true
+  - type: textarea
+    id: first
+    attributes:
+      label: "Who paid first, and how did you find them?"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: "What went wrong?"
+    validations:
+      required: true
+  - type: textarea
+    id: again
+    attributes:
+      label: "What would you do in the first week today?"
+    validations:
+      required: false
+  - type: dropdown
+    id: now
+    attributes:
+      label: "Where is it now?"
+      options:
+        - "It runs"
+        - "I closed it"
+        - "I sold it"
+        - "I am testing it"
+    validations:
+      required: false

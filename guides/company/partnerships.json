@@ -1,0 +1,50 @@
+{
+  "id": "partnerships",
+  "name": "Partnerships",
+  "question": "Who can sell or deliver with you, and what does each of you get in return?",
+  "blind": "Other teams build the product and sell it directly. Partnerships finds others who reach buyers you cannot reach, and writes terms that stay fair to both sides.",
+  "own": [
+    "A partner earns money only when they can explain your product to their buyer. Check that before you sign, with a real customer they can name.",
+    "A revenue share needs a clear base: gross or net price, the period, who pays fees and refunds, and when payment is due.",
+    "Channel conflict starts when a partner and your own sales team go after the same buyer. Set the rule for that before the first deal.",
+    "An integration that works in a demo can fail in daily use. Count the support tickets it creates before you promote it."
+  ],
+  "words": [
+    { "term": "Reseller", "meaning": "A partner who buys from you and sells to its own customers, usually keeping a margin." },
+    { "term": "Referral partner", "meaning": "A partner who sends a lead to you for a fee or a share, without selling the product itself." },
+    { "term": "Affiliate", "meaning": "A person or firm paid a commission for each sale or sign-up it sends, usually tracked by a link." },
+    { "term": "Revenue share", "meaning": "A split of the money a deal brings in, with a fixed base and a fixed period." },
+    { "term": "Integration", "meaning": "A link between your product and another tool, so data moves between them without manual steps." },
+    { "term": "Co-marketing", "meaning": "Joint promotion, such as a webinar or a case study, where both sides agree the message and share the cost." },
+    { "term": "Channel conflict", "meaning": "Disagreement between a partner and your own sales team over the same buyer, price or territory." },
+    { "term": "Partner program", "meaning": "The written rules, benefits and support you give partners: discounts, training, deal protection and a named contact." },
+    { "term": "Deal registration", "meaning": "A rule that protects a partner's named deal for a set period, so two sides do not chase the same buyer." },
+    { "term": "Territory", "meaning": "The buyers, countries or segments a partner may sell to under the agreement." }
+  ],
+  "start": [
+    "List ten companies that already serve your buyers and do not compete with you. Write what each one could gain by working with you.",
+    "Write a one-page term sheet: what each side does, the revenue share and its base, the payment date, the refund rule and who owns the customer.",
+    "Run a six-week pilot with one partner. Track the leads, the deals won, the support tickets and whether the partner would refer again."
+  ],
+  "talk": [
+    { "ask": "Which of your customers already use our tool next to yours, and what do they say about it?", "listen": "Named use cases from real customers, each with the problem it solves, not a general claim." },
+    { "ask": "If you sold our product, what would your buyers ask first, and who would answer it?", "listen": "A specific objection and an owner for the answer, such as training, support or a case study." },
+    { "ask": "What would make you stop referring buyers to us after six months?", "listen": "A plain answer such as late payment, poor support, a fight over buyers or a product change. Each one becomes a rule to write down." }
+  ],
+  "prompt": "You are a partnerships lead who has built reseller, referral and integration programs for software companies. My product: [what it does, price, target buyers]. Partners I am considering, and what each one sells to whom: [list]. The revenue share I can afford and the base I would use: [percent, gross or net]. My own sales team and the buyers it already works on: [list].\n1. Rank the partner types for my case (reseller, referral, affiliate, integration, co-marketing) and explain why.\n2. Draft a term sheet with the base, the period, the payment date, the refund rule, the territory and the rule for a deal both sides want.\n3. Give a six-week pilot plan with the number I must see to continue and the number that means stop.\nFor every claim about how partners behave or what a program earns, name a source. Do not use a revenue share from elsewhere as a benchmark without its source. If a number is missing, ask me for it.",
+  "check": [
+    "Ask for the numbers the AI used for a partner's reach or revenue. Check them against the partner's own published figures, not against the AI's memory.",
+    "Check the revenue share math by hand on one sample sale. A wrong base changes the whole deal.",
+    "Be wary of ideas that would fit any product. Ask what this partner has that others do not, and whether their buyers already buy from them."
+  ],
+  "call": "When money flows between companies, when an exclusive territory is involved, or when affiliates make public claims about money or results. Then bring in a lawyer and an accountant.",
+  "links": [
+    { "to": "marketing", "why": "Co-marketing and affiliate content need the same message discipline as your own." },
+    { "to": "finance", "why": "Revenue share math and payment timing need a finance check." },
+    { "to": "legal", "why": "Exclusivity, data sharing and affiliate disclosure rules need legal review." }
+  ],
+  "sources": [
+    { "title": "Affiliate marketing, Wikipedia", "url": "https://en.wikipedia.org/wiki/Affiliate_marketing", "evidence": "affiliates receive a commission for each visit, signup or sale they generate for a merchant" },
+    { "title": "Channel conflict, Wikipedia", "url": "https://en.wikipedia.org/wiki/Channel_conflict", "evidence": "disagreement or competition among members of a marketing channel over goals, roles, resources" }
+  ]
+}

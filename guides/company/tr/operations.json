@@ -1,0 +1,50 @@
+{
+  "id": "operations",
+  "name": "Operasyon",
+  "question": "İşler her seferinde aynı şekilde nasıl yapılıyor ve bir kişi yokken neler bozuluyor?",
+  "blind": "Diğer ekipler ürünü yapar ve satar. Operasyon, aynı işin her seferinde aynı çıkmasını, doğru parça ve insanla yapılmasını sağlar ve her şeyi geciktiren adımı bulur.",
+  "own": [
+    "Numaralı adımlar olarak yazabildiğin bir süreç kontrol edilir, öğretilir ve düzeltilir. Yazamıyorsan iyileştiremezsin.",
+    "Tüm çıktıyı sınırlayan tek adımı, yani darboğazı bul. Başka bir adımı hızlandırmak toplam çıktıyı artırmaz.",
+    "Tek hata noktalarını kaldır: bir kişi, bir tedarikçi ya da bir hesap ki o çökünce her şey durur.",
+    "Önce süreci sabitle, sonra otomatikleştir. Belirsiz bir süreci otomatikleştirmek, hataları daha hızlı tekrarlatır."
+  ],
+  "words": [
+    { "term": "Standard operating procedure (standart işletim prosedürü)", "meaning": "Rutin bir iş için yazılı, adım adım yöntem. Herkesin işi aynı şekilde yapması için vardır." },
+    { "term": "Checklist (kontrol listesi)", "meaning": "Bir iş bitti denmeden önce sırayla işaretlenmesi gereken kısa adımlar. Unutulan adımları önler." },
+    { "term": "Bottleneck (darboğaz)", "meaning": "Bir akıştaki en düşük kapasiteli adım. Hızı, bütün akışın hızını belirler." },
+    { "term": "Capacity (kapasite)", "meaning": "Bir adımın normal kalitede bir dönemde üretebileceği en fazla miktar. Ölç; tahmin etme." },
+    { "term": "Single point of failure (tek hata noktası)", "meaning": "Bozulduğunda tüm sistemi durduran tek parça. Bir kişi, bir tedarikçi, bir sunucu ya da bir şifre olabilir." },
+    { "term": "Lead time (teslim süresi)", "meaning": "Bir siparişten ya da talepten tamamlanmasına kadar geçen süre. Uzun teslim süresi çoğu zaman işi değil, beklemeyi gizler." },
+    { "term": "Purchase order (satın alma siparişi)", "meaning": "Tedarikçiye verilen yazılı sipariş: ürünler, fiyat, miktar ve teslim tarihi. Satın alınmadan önce onaylanır." },
+    { "term": "Inventory (stok)", "meaning": "Kullanılmadan ya da satılmadan önce tutulan mal ya da malzeme. Stok nakit bağlar ve sorunları gizleyebilir." },
+    { "term": "Throughput (toplam çıktı)", "meaning": "Bir dönemde tüm akıştan tamamlanan birim sayısı. Müşterinin hissettiği sayı budur." }
+  ],
+  "start": [
+    "Her hafta tekrar ettiğin bir işi seç. Birinin yapmasını izle, adımları yaptıkça yaz ve beklediği ya da bir şeyi yeniden yaptığı her yeri işaretle.",
+    "İşin onsuz yürümediği her kişiyi, tedarikçiyi ve hesabı listele. Her birinin yanına bir günde kimin devralabileceğini yaz.",
+    "On iş günü boyunca işin en uzun beklediği adımı bul. Sayıyı ve nedenini yaz, sonra yalnızca o adımı değiştir."
+  ],
+  "talk": [
+    { "ask": "İşinde şu an darboğaz nerede ve orada olduğunu nasıl kanıtladın?", "listen": "Adı belli bir adım, ölçülmüş bir kuyruk ya da teslim süresi ve adımı değiştirmenin ne yaptığını gösteren bir deneme." },
+    { "ask": "Hangi tek kişi, tedarikçi ya da sistem seni bir hafta durdurur ve bunun için ne yaptın?", "listen": "Belirli isimler, bir yedek ve denenmiş bir devir teslim. 'Yapmalıyız' diyen bir not yetmez." },
+    { "ask": "Hangi süreci çok erken otomatikleştirdin ve neyi geri aldın?", "listen": "Dürüst bir örnek, daha hızlı kopyalanan hata ve şimdi uyduğu kural: önce sabitle, sonra otomatikleştir." }
+  ],
+  "prompt": "Küçük ürün ve hizmet işletmelerinin günlük işlerini düzenlemiş bir operasyon danışmanısın. İşletmem: [ne satıyor, kaç kişi, başlıca tedarikçiler ve araçlar]. Düzeltmek istediğim süreç: [işi baştan sona anlat, her adımı kimin yaptığını ve ne kadar sürdüğünü ekle]. Bildiğim kadarıyla işin beklediği ya da yeniden yapıldığı yerler: [bilgi]. Varsa son bir haftanın sayıları: [rakamlar].\n1. Süreci, her adımın sahibi ve sahipler arasındaki devirle birlikte numaralı adımlar olarak yaz.\n2. Verdiğim sayılardan darboğazı bul. Her adım için kapasite hesabını göster ve hangi rakamların eksik olduğunu söyle.\n3. Bu süreçteki tek hata noktalarını listele ve her biri için zaman ya da para maliyetiyle birlikte bir yedek öner.\nBir sayı ya da rakam eksikse bana sor. Kaynağını ve yılını vermeden sektör karşılaştırma verisi kullanma. [ülke] içinde bu işe uygulanan gıda, güvenlik ya da taşıma kurallarını resmi kaynağıyla birlikte adlandır ve bir uzmanın doğrulaması gereken kısımları işaretle.",
+  "check": [
+    "AI'dan adımları, her birinin sahibi yazılı numaralı bir liste olarak iste. Sahibi olmayan adım, sürecin bitmediği anlamına gelir.",
+    "Toplam çıktıyı bir haftalık kendi sayımlarınla karşılaştır. Senin verin olmadan AI'dan gelen bir rakam sonuç değildir.",
+    "Her araç ya da satıcı iddiasını AI'ın hafızasında değil, satıcının resmi sayfasında kontrol et."
+  ],
+  "call": "Tedarikçi sözleşmesi, ürün ya da güvenlik kuralı, gıda, sağlık ya da taşıma mevzuatı ya da kira sözleşmesi söz konusuysa. Çalıştığın yerde yetkili bir uzmana danış.",
+  "links": [
+    { "to": "finance", "why": "Stok, teslim süreleri ve kapasite paraya mal olur. Finans, her düzeltmenin nakit etkisini görmek için senin sayılarına ihtiyaç duyar." },
+    { "to": "people", "why": "Tek sahibi olan bir süreç, bir kişi riskidir. İnsan kaynakları yedekleme, eğitim ve devirleri planlar." },
+    { "to": "security", "why": "Ortak şifreler ve tek yönetici hesapları hem tek hata noktasıdır hem de bir güvenlik riskidir." }
+  ],
+  "sources": [
+    { "title": "Single point of failure, Wikipedia", "url": "https://en.wikipedia.org/wiki/Single_point_of_failure", "evidence": "Design structures that create single points of failure include bottlenecks and series circuits" },
+    { "title": "Standard operating procedure, Wikipedia", "url": "https://en.wikipedia.org/wiki/Standard_operating_procedure", "evidence": "SOPs are compiled by an organization to help workers carry out routine operations" },
+    { "title": "Bottleneck, Wikipedia", "url": "https://en.wikipedia.org/wiki/Bottleneck_(production)", "evidence": "Long-term bottlenecks occur all the time and can cumulatively significantly slow down production" }
+  ]
+}
