@@ -1,0 +1,81 @@
+{
+  "why": {
+    "problem": "If a consumer crashes after it saves a deposit but before it saves its offset, the event comes again. Without a check, the ledger credits the user's 500.00 TRY twice.",
+    "fix": "A processed_events row, written in the same transaction as the balance change, makes the second copy do nothing. The user gets the credit once.",
+    "useWhen": [
+      "Ledger and balance updates from Kafka events",
+      "Notification or payment consumers that must not repeat",
+      "Choosing the offset commit order in a consumer"
+    ]
+  },
+  "picture": {
+    "title": "Idempotent consumer: commit last",
+    "steps": [
+      {
+        "label": "Read event from broker",
+        "note": "The consumer reads one deposit.settled event with its stable event id.",
+        "icon": "queue"
+      },
+      {
+        "label": "Insert processed_events row",
+        "note": "ON CONFLICT DO NOTHING. A repeat gives zero new rows.",
+        "icon": "db"
+      },
+      {
+        "label": "Apply balance change",
+        "note": "Runs only if the insert added a row. Otherwise it is skipped.",
+        "icon": "money"
+      },
+      {
+        "label": "Commit DB transaction",
+        "note": "The row and the balance change save together, or not at all.",
+        "icon": "check"
+      },
+      {
+        "label": "Commit Kafka offset",
+        "note": "Last step. A crash before it means a redelivery, which is safe.",
+        "icon": "gear"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A club guest list is like processed_events",
+    "text": "A name already ticked off gets no second entry, so a repeated arrival changes nothing. The tick and the entry must happen in one step, or a crash in the middle can still cause a problem. The analogy stops working because a crashed consumer cannot see its own side effect.",
+    "icon": "user"
+  },
+  "cheat": [
+    {
+      "q": "What is the difference between at-most-once and at-least-once?",
+      "a": "At-most-once commits before processing, so a crash can lose an event. At-least-once processes first and commits after, so a crash can repeat an event."
+    },
+    {
+      "q": "How do you avoid applying a balance change twice?",
+      "a": "Use at-least-once delivery with a stable event id. Insert the id into a processed_events table in the same transaction as the balance change, and commit the Kafka offset last."
+    },
+    {
+      "q": "Does Kafka exactly-once make a PostgreSQL write exactly-once?",
+      "a": "No. Kafka exactly-once covers only Kafka-to-Kafka work. Database, API and email writes still need deduplication in the consumer."
+    },
+    {
+      "q": "Why not use a hash of the payload as the event id?",
+      "a": "Two different events can have the same body, so they would look like duplicates. Use the producer's stable event id, such as the outbox id."
+    },
+    {
+      "q": "Is the outbox pattern exactly-once?",
+      "a": "The outbox makes the business write and the event write atomic. Delivery to Kafka stays at-least-once, so consumers must still remove duplicates by event id."
+    },
+    {
+      "q": "What is a poison pill, and how do you handle it?",
+      "a": "A message that always fails. Limit the retries, send it to a dead-letter queue, and alert. Do not retry it forever in place, because that blocks the partition."
+    },
+    {
+      "q": "How do you replay a DLQ safely?",
+      "a": "Fix the cause first. Replay to the original topic with the same key and the original event id, so the consumer's deduplication recognizes events already applied."
+    },
+    {
+      "q": "Why is a Redis marker written before processing risky?",
+      "a": "If the worker crashes after the marker but before the side effect, the redelivered event looks like a duplicate and is silently skipped."
+    }
+  ],
+  "remember": "Commit last, and always deduplicate: a repeat is normal, so make the repeat do nothing."
+}

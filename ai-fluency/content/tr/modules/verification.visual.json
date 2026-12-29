@@ -1,0 +1,91 @@
+{
+  "oneLine": "Kontrol çabanı, yanlış olursa en çok maliyet getirecek iddialara harca ve tam olarak neyi kontrol ettiğini kaydet.",
+  "know": [
+    "Akıcı bir cevap, doğru olduğunun kanıtı değildir.",
+    "Yanlış bir tarih, doğru bir tarihle tamamen aynı görünür.",
+    "Kontrol, iddiayı üreten modele bağlı olmamalı."
+  ],
+  "learn": [
+    "Her rakamı, tarihi ya da son tarihi tam kaynak satırıyla karşılaştır.",
+    "Her atfı aç ve alıntılanan kelimeleri ara.",
+    "Rutin satırları örnekle, ama yüksek riskli her satırı kontrol et.",
+    "Her kontrolün yanına belge adını, sürümü ve tarihi kaydet."
+  ],
+  "why": {
+    "problem": "Bir sözleşme özeti bildirim süresini gün olarak veriyor. Kira sözleşmesi iş günü diyor ve bir ek bunu değiştirmiş; yani özet yanlış ama doğru okunuyor.",
+    "fix": "Denetçi imzalı kira sözleşmesini açar, her maddeyi rakamın yanında alıntılar ve ek tarihini not eder. Her uyuşmazlık işaretlenir, üstü örtülmez.",
+    "useWhen": [
+      "Bir müşteri görmeden önce bir sözleşme özetini kontrol ederken",
+      "Bir yönetim kurulu dosyası için rakamları gözden geçirirken",
+      "Bir asistanın verdiği atıfları denetlerken",
+      "Uzun bir çıktının ne kadarını örnekleyeceğine karar verirken"
+    ]
+  },
+  "flow": {
+    "title": "Kontrolü seçmek",
+    "steps": [
+      {
+        "label": "İddia",
+        "note": "Çıktıdaki her ifade, tek tek",
+        "icon": "doc"
+      },
+      {
+        "label": "Ne türden?",
+        "note": "Bir sayı, bir alıntı, bir sonuç ya da kod",
+        "icon": "branch"
+      },
+      {
+        "label": "Kaynak kontrolü",
+        "note": "Tam satır, sayfa ya da test çalıştırmasıyla karşılaştır",
+        "icon": "search"
+      },
+      {
+        "label": "Karar",
+        "note": "Doğrulandı, kaynakta yok ya da yanlış; asla 'muhtemelen' değil",
+        "icon": "check"
+      },
+      {
+        "label": "Kaydet",
+        "note": "Neyin okunduğunu, sürümü ve tarihiyle birlikte yaz",
+        "icon": "clock"
+      }
+    ]
+  },
+  "remember": "Yanlış olursa en çok maliyet getirecek iddiaları kaynağın kendisine karşı doğrula ve neyi kontrol ettiğini yaz.",
+  "cheat": [
+    {
+      "q": "Düzgün bir tabloya verilen denetçi onayı neden yetmez?",
+      "a": "Düzgün bir tablo güveni davet eder; denetçiler birkaç satırı okuyup geri kalanını onaylar. Rastgele bir örneği ve yüksek riskli her satırı kontrol ederim ve gerçekte hangi satırları okuduğumu kaydederim; böylece onay bir anlam taşır."
+    },
+    {
+      "q": "Aynı model kendi çıktısını kontrol edebilir mi?",
+      "a": "Güvenilir biçimde edemez. Aynı girdilerden başlar ve çoğu zaman aynı hatayı tekrarlar; yani kontrolü aynı kör noktayı paylaşır. Bağımsız bir kontrol farklı bir kaynak, farklı bir yöntem ya da özeti görmemiş bir kişi kullanır."
+    },
+    {
+      "q": "Bir iddiayı doğrulayamadığında ne yazmalısın?",
+      "a": "Doğrulanmadığını, nedeniyle birlikte yazarım; tahmin yürütmem ya da yumuşatmam. Kısa ve dürüst bir boşluk, destekleyemeyeceğim özgüvenli bir satırdan iyidir. Okuyucu, güvenmeden önce neyi kontrol etmesi gerektiğini böylece bilir."
+    },
+    {
+      "q": "Bir kaynağın sürümünü neden kaydedersin?",
+      "a": "Eski bir taslaktan alınmış bir madde kusursuz kontrol edilebilir ve yine de yanlış madde olabilir. Belge adını, sürümünü ve tarihini kaydetmek kontrolün hangi metne karşı yapıldığını gösterir; böylece sonraki bir okuyucu cevabın hâlâ geçerli olup olmadığını anlayabilir."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Why Large Language Models Hallucinate",
+      "url": "https://www.youtube.com/watch?v=cfqtFvWOfg0",
+      "source": "IBM Technology",
+      "why": "Akıcı ama yanlış cevapların neden ortaya çıktığını ve neden kaynağı kontrol etmen gerektiğini açıklar.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "source": "Claude API docs",
+      "why": "Bir modelin bir iddianın arkasındaki tam pasajları döndürebildiğini ve bunları kaynağa karşı kontrol edebildiğini gösterir.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "oneLine": "Image'ı bir kez build et, digest'ini değiştirmeden terfi ettir, trafiği adım adım kaydır ve hızlı bir geri dönüş yolu tut.",
+  "know": [
+    "Kodu makinelere koymak ile kullanıcıları ona göndermek ayrı kararlardır.",
+    "Scheduler Pod'ları request'lerine göre yerleştirir; bu yüzden tahmini bir sayı onu yanıltır.",
+    "Başarısız bir liveness probe konteyneri yeniden başlatır; başarısız bir readiness probe ise yalnızca trafikten çıkarır."
+  ],
+  "learn": [
+    "Aynı image digest'ini her ortamdan geçir.",
+    "Rollout başlamadan önce rollback yolunu kontrol et.",
+    "Her feature flag'e bir sahip ve bir kaldırma tarihi ver.",
+    "Request'leri tahminden değil, yük testinden belirle."
+  ],
+  "why": {
+    "problem": "Bir liveness probe veritabanını çağırır. Veritabanı yavaşlar, her Pod probe'u geçemez ve platform hepsini aynı anda yeniden başlatır; bu yüzden olay boyunca checkout kapalı kalır.",
+    "fix": "Liveness yalnızca process'in hâlâ yanıt verdiğini kontrol eder. Readiness bağımlılıkları kontrol eder; böylece yavaş bir Pod trafik almayı bırakır ve sağlıklı hiçbir Pod yeniden başlatılmaz.",
+    "useWhen": [
+      "Bir Kubernetes manifest'i yazmak ya da incelemek",
+      "Bir canary ya da blue-green yayın planlamak",
+      "Riskli bir değişikliğe feature flag eklemek",
+      "Bir şema değişikliğinin nasıl geri alınacağına karar vermek"
+    ]
+  },
+  "flow": {
+    "title": "Tek bir release, sırayla",
+    "steps": [
+      {
+        "label": "Bir kez build et",
+        "note": "Image bir kez build edilir ve digest'iyle tanımlanır",
+        "icon": "app"
+      },
+      {
+        "label": "Test et ve tara",
+        "note": "Aynı digest testlerden ve bir zafiyet taramasından geçer",
+        "icon": "check"
+      },
+      {
+        "label": "Canary yüzde 5",
+        "note": "Gerçek trafiğin küçük bir payı yeni sürüme ulaşır",
+        "icon": "branch"
+      },
+      {
+        "label": "Karşılaştır",
+        "note": "Hata oranı ve gecikme eski sürümle karşılaştırılır",
+        "icon": "chart"
+      },
+      {
+        "label": "Genişlet ya da geri al",
+        "note": "Trafik yalnızca metrikler tutarsa artar; aksi halde eski sürüme döner",
+        "icon": "alert"
+      }
+    ]
+  },
+  "remember": "Tek bir değişmez image deploy et, adım adım yayınla ve rollback yolunu şemaya karşı test edilmiş tut.",
+  "cheat": [
+    {
+      "q": "Liveness ile readiness probe arasındaki fark nedir?",
+      "a": "Liveness, bir konteynerin yeniden başlatılması gerekip gerekmediğine karar verir; bu yüzden yalnızca process'in takılı kalıp kalmadığını kontrol etmeli. Readiness, Pod'un trafik alıp almayacağına karar verir; bu yüzden bir bağımlılığı kontrol edebilir. Başarısız bir readiness probe, Pod'u yeniden başlatmadan çıkarır. İkisini karıştırmak restart fırtınalarına yol açar."
+    },
+    {
+      "q": "Request'leri ve limit'leri nasıl belirlersin?",
+      "a": "Gerçekçi bir yük testinde ölçülen kullanımdan başlarım. Request'ler scheduler için kapasite ayırır, bu yüzden onları tipik kullanıma yakın koyarım. Bellek limiti tepe değerin üstünde olmalı, çünkü onu aşmak konteyneri öldürür. CPU limiti ise throttle eder; bu da gecikme olarak görünür."
+    },
+    {
+      "q": "Canary, blue-green'den nasıl ayrılır?",
+      "a": "Canary, gerçek trafiğin küçük bir payını yeni sürüme gönderir ve büyümeden önce hata oranını ve gecikmesini eskisiyle karşılaştırır. Blue-green iki tam kopya çalıştırır ve tüm trafiği bir anda değiştirir. Canary kullanıcılardan kanıt verir, blue-green ise iki katı kapasiteye mal olur."
+    },
+    {
+      "q": "Bir şema değişikliğinden sonra rollback'i nasıl mümkün tutarsın?",
+      "a": "Expand ve contract kullanırım. Önce yeni kolonu ekleyip iki yere de yazarım; böylece eski image hâlâ çalışır. Sonra okumaları taşırım. Yalnızca rollback penceresi kapandıktan sonra eski kolonu düşürürüm."
+    },
+    {
+      "q": "Bir feature flag neden bir son kullanma tarihine sahip olmalı?",
+      "a": "Aylarca açık kalan bir flag, kapalı yolunu test edilmemiş bırakır; yol çürür ve flag kapatıldığında bir şey bozulur. Her flag'e bir sahip ve bir kaldırma tarihi veririm. Eski yol silinene kadar deploy ile release ayrı kalır."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Day 18/40 - Kubernetes Health Probes Explained | Liveness vs Readiness Probes",
+      "url": "https://www.youtube.com/watch?v=x2e6pIBLKzw",
+      "source": "Tech Tutorials with Piyush",
+      "why": "Sağlık probe'ları üzerine daha uzun bir anlatım; liveness ile readiness'e odaklanarak.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Configure Liveness, Readiness and Startup Probes",
+      "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+      "source": "Kubernetes",
+      "why": "Her probe tipinin resmi kuralı. Manifest'indeki her probe'u adının söylediği işe karşı kontrol et.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Resource Management for Containers",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "source": "Kubernetes",
+      "why": "Request'ler ve limit'ler bir node'da scheduling, throttling ve eviction'ı nasıl belirler.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Config",
+      "url": "https://12factor.net/config",
+      "source": "12factor.net",
+      "why": "Ayarların ortamda, gizli bilgilerin image'ın dışında tutulduğu twelve-factor kuralı.",
+      "level": "start"
+    }
+  ]
+}

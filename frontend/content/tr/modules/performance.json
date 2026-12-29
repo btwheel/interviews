@@ -1,0 +1,249 @@
+{
+  "id": "performance",
+  "summary": "Core Web Vitals, bunları gerçekte neyin geciktirdiği ve bir düzeltmeyi saha verisiyle nasıl kanıtlayacağın.",
+  "signal": "Bir çözüm önermeden önce metriği ve ölçümü sorarsın. Yavaş bir sayfayı ipucu listesi yerine fazlara bölersin.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "75. yüzdelikte iyi eşikler: LCP 2,5 sn, INP 200 ms, CLS 0,1.",
+      "INP, Mart 2024'te FID'in yerine Core Web Vital oldu.",
+      "JavaScript, layout ve paint ile aynı ana thread'i paylaşır; 50 ms'yi aşan bir task uzun task sayılır ve girdiyi geciktirir.",
+      "Saha verisi kararı verir, lab verisi nedeni bulmana yardım eder.",
+      "LCP görselini asla lazy-load etme ve görseller ile gömülü içerikler için her zaman yer ayır."
+    ],
+    "explain": [
+      "LCP'nin dört fazı ve her faza ait düzeltme.",
+      "Hidrasyon, bir sayfa hazır görünürken tıklamaları neden yok sayabilir.",
+      "Memoizasyon, kazandırdığı render'dan ne zaman daha pahalıya gelir.",
+      "Bir performans bütçesi gerilemeleri nasıl durdurur ve neyi yakalayamaz."
+    ],
+    "lookup": [
+      "`scheduler.yield()` için tam sözdizimi ve tarayıcı desteği.",
+      "Manuel chunk'lar için bundler seçenekleri.",
+      "Tüm resource hint özniteliklerinin listesi.",
+      "Lighthouse CI'ı pipeline'ın için nasıl yapılandıracağın."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "LCP'yi faza göre optimize et",
+      "why": "Çoğu aday metriği bilir. Dört fazından hangisinin yavaş olduğunu söyleyebilen azdır.",
+      "url": "https://web.dev/articles/optimize-lcp",
+      "source": "web.dev"
+    },
+    {
+      "topic": "Uzun task'leri böl",
+      "why": "INP sorunları ana thread'den gelir ve kıdemli mülakatlar hızla oraya gider.",
+      "url": "https://web.dev/articles/optimize-long-tasks",
+      "source": "web.dev"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "LCP",
+      "meaning": "Viewport'taki en büyük görsel ya da metin bloğunun boyanmasına kadar geçen süre.",
+      "say": "LCP'miz yavaş, çünkü yükleme gecikiyor: hero görseli ancak JavaScript çalıştıktan sonra keşfediliyor."
+    },
+    {
+      "term": "INP",
+      "meaning": "Sayfanın ziyaret boyunca etkileşimlere görsel yanıt vermesi ne kadar sürer.",
+      "say": "Filtre panelini ekledikten sonra INP kötüleşti, bu yüzden o tıklamanın bir trace'ini kaydettim."
+    },
+    {
+      "term": "CLS",
+      "meaning": "Kullanıcı neden olmadan ne kadar görünür içeriğin kaydığını gösteren bir puan.",
+      "say": "Geç gelen bir banner CLS'ye yol açtı, bu yüzden yüksekliğini ayırdık."
+    },
+    {
+      "term": "TTFB",
+      "meaning": "Navigasyon başladığında yanıtın ilk byte'ı gelene kadar geçen süre.",
+      "say": "Burada LCP'nin büyük kısmı TTFB, bu yüzden tek başına hiçbir frontend değişikliği sorunu çözmez."
+    },
+    {
+      "term": "field data",
+      "meaning": "Gerçek kullanıcıların gerçek cihaz ve ağlarda yaptığı ölçümler.",
+      "say": "Lab çalışması iyi, ama p75 saha verisi orta seviye Android telefonlarda kırmızı."
+    },
+    {
+      "term": "p75",
+      "meaning": "Ziyaretlerin yüzde 75'inin eşit ya da altında kaldığı değer.",
+      "say": "Ortalamaya değil p75'e bakarım, çünkü ortalama yavaş ziyaretleri gizler."
+    },
+    {
+      "term": "long task",
+      "meaning": "50 ms'den uzun süre, araya girmeden çalışan ana thread işi.",
+      "say": "Uzun task'i böldüm, böylece tarayıcı parçalar arasında girdiyi işleyebilir."
+    },
+    {
+      "term": "code splitting",
+      "meaning": "JavaScript'i ihtiyaç duyulduğunda yüklenen parçalar halinde göndermek.",
+      "say": "Editör kodu artık landing sayfasında yüklenmesin diye route'a göre böldük."
+    },
+    {
+      "term": "hydration",
+      "meaning": "Sunucunun render ettiği HTML'e event handler ve state eklemek.",
+      "say": "Sayfa erken boyanıyor, ama hidrasyon ana thread'i bir saniye daha meşgul tutuyor."
+    },
+    {
+      "term": "performance budget",
+      "meaning": "Bir değişiklik geçtiğinde build'i başarısız kılan boyut ya da zamanlama sınırı.",
+      "say": "Bu route için sıkıştırılmış 170 KB'lık bir JavaScript performans bütçesi koyduk."
+    },
+    {
+      "term": "RUM",
+      "meaning": "Gerçek kullanıcı izleme (RUM): üretim ziyaretlerinden zamanlama verisi toplamak.",
+      "say": "RUM verimiz INP'yi route'a göre ayırıyor, bu yüzden önce hangi sayfayı açacağımızı biliyoruz."
+    }
+  ],
+  "ai": {
+    "scenario": "Ürün sayfasının mobilde p75 LCP değeri 4,1 saniye. Bir trace'in var ve nedeni bulup bir düzeltme planlamak istiyorsun.",
+    "context": [
+      "LCP dökümü: TTFB, yükleme gecikmesi, yükleme süresi, render gecikmesi",
+      "head'in HTML'i ve hero elemanı",
+      "Framework, render modu ve CDN",
+      "Değiştiremediğin şeyler, örneğin görsel boyutu ya da tag manager"
+    ],
+    "weak": "Ürün sayfam yavaş, nasıl daha hızlı yapabilirim?",
+    "strong": "Teşhisimi inceleyen bir gözden geçirici gibi davran. Genel ipuçları verme.\n\nSayfa: ürün detayı, Next.js, sunucuda render edilen, mobil trafik.\nSaha verisi, p75: LCP 4,1 sn. TTFB 0,6 sn, yükleme gecikmesi 2,2 sn, yükleme süresi 0,9 sn, render gecikmesi 0,4 sn.\nLCP elemanı hero görseli. Aşağıya <head> ve hero işaretlemesini yapıştırdım.\n\nGörevler:\n1. Baskın fazı adlandır ve işaretlemedeki neden olan satırı alıntıla.\n2. En fazla iki değişiklik ver, beklenen etkiye göre sıralı. Her biri için tam diff, risk ve hangi fazı azalttığı.\n3. Her değişikliğin yayından önce DevTools trace'inde, yayından sonra saha verisinde nasıl doğrulanacağını söyle.\n\nKısıtlar: yeni bağımlılık yok, görsel boyutu korunmalı, tag manager kalmalı.\nVeri bir sonuç desteklemiyorsa neyin eksik olduğunu söyle. Kimsenin ölçmediği bir hız kazancını tahmin etme.",
+    "why": [
+      "Faz dökümü modele 2,2 sn'lik yükleme gecikmesi üzerine akıl yürütmek zorunda bırakır.",
+      "\"Satırı alıntıla\" her iddiayı kontrol edebileceğin bir kanıta bağlar.",
+      "\"En fazla iki değişiklik\" bir öncelik sırası zorlar ve ipucu listesini engeller.",
+      "Son cümle, modele veri eksikse bunu kabul etmek için güvenli bir yol verir."
+    ],
+    "checks": [
+      "Sayfayı, metriği ve yüzdeliği adlandırdın mı?",
+      "Yalnızca toplamı değil, LCP fazlarını verdin mi?",
+      "LCP elemanının işaretlemesini ekledin mi?",
+      "Neyin değişmemesi gerektiğini söyledin mi?",
+      "Her değişikliği doğrulamanın bir yolunu istedin mi?",
+      "Öneri sayısını sınırladın mı?"
+    ],
+    "verify": [
+      "Aynı throttling profiliyle önce ve sonra bir DevTools Performance trace'i kaydet ve LCP fazlarını karşılaştır.",
+      "Waterfall'a bak: hero isteği HTML'den hemen sonra başlamalı.",
+      "Trafiğin bir kısmına yayınla ve iki grup arasında p75 LCP'yi karşılaştır.",
+      "CLS ve INP'nin kötüleşmediğini kontrol et."
+    ],
+    "human": [
+      "Bu sayfanın çabaya değip değmediği: trafiğini ve değerini yalnızca sen bilirsin.",
+      "İşletmenin hangi üçüncü taraf script'lerinden vazgeçebileceği.",
+      "Sonucun ne zaman yeterince iyi olduğu ve durmanın uygun olduğu an."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir metriğin güncel tanımı ve eşiği",
+      "how": "Metriğin kendi sayfasını oku. Blog yazıları eski sayıları tutar.",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev"
+    },
+    {
+      "need": "Herkese açık bir site için gerçek kullanıcı verileri",
+      "how": "URL'yi PageSpeed Insights'ta çalıştır ve önce saha bölümünü oku.",
+      "url": "https://pagespeed.web.dev/",
+      "source": "PageSpeed Insights"
+    },
+    {
+      "need": "Ana thread'i ne tıkıyor",
+      "how": "DevTools Performance panelinde bir trace kaydet ve en uzun task'i aç.",
+      "url": "https://developer.chrome.com/docs/devtools/performance",
+      "source": "Chrome for Developers"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir ürün yöneticisi sayfanın yavaş hissettirdiğini söylüyor. İlk ne yaparsın?",
+      "level": "mid",
+      "listening": "Koda dokunmadan önce bir hissi bir metriğe ve bir segmente çevirirsin.",
+      "answer": "Önce yavaşın ne anlama geldiğini bulurum. Geç görünmesi, geç tepki vermesi ya da zıplaması üç farklı sorun ve üç farklı metrik demektir. Hangi sayfa ve hangi kullanıcılar olduğunu sorar, sonra cihaz ve route'a göre ayrılmış p75 saha verisine bakarım. LCP kırmızıysa onu TTFB, yükleme gecikmesi, yükleme süresi ve render gecikmesine ayırırım, çünkü her parçanın kendi düzeltmesi vardır. INP kırmızıysa yavaş etkileşimin bir trace'ini kaydeder ve uzun task'i ararım. Sonra tek bir şeyi değiştirir, trafiğin bir kısmına yayınlar ve iki grubu karşılaştırırım. Ödün zamandır: bu, bir kontrol listesi uygulamaktan daha uzun sürer. Ama işe yarayıp yaramadığını bilirim ve hiçbir işe yaramayan karmaşıklık eklemem.",
+      "followups": [
+        "Henüz saha verin yoksa ne yaparsın?",
+        "O ürün yöneticisine p75'i nasıl anlatırsın?"
+      ],
+      "redflags": [
+        "Bir optimizasyon listesiyle başlar",
+        "Tek bir Lighthouse puanını tüm gerçek sayar"
+      ]
+    },
+    {
+      "q": "Lighthouse 98 veriyor ama sahadaki INP kötü. Bu nasıl olabilir?",
+      "level": "senior",
+      "listening": "Her aracın neyi ölçebildiğini ve neyi ölçemediğini bilirsin.",
+      "answer": "Normal bir Lighthouse çalıştırması sayfayı yükler ve durur. Kimse tıklamaz, bu yüzden INP'yi ölçemez. Kaba bir yedek olarak Total Blocking Time raporlar. INP, ziyaret boyunca gerçek telefonlarda gerçek verilerle yapılan gerçek etkileşimlerden gelir. Bu yüzden atribüsyonlu saha verisine bakar ve hangi elemanın ve hangi olayın yavaş olduğunu bulurum. Sonra o etkileşimi CPU throttling ile yeniden üretir ve kaydederim. Olağan nedenler ağır bir handler, çok büyük bir ağacı render eden bir state güncellemesi ya da thread'i elinde tutan bir üçüncü taraf script'tir. Düzeltme parçaya bağlıdır. Uzun işlemede tarayıcıya yer verir ya da önce geri bildirim gösterir, kalanını sonra yaparım. Yavaş sunumda DOM'u ya da render kapsamını küçültürüm.",
+      "followups": [
+        "300 ms süren bir handler'ı nasıl bölersin?",
+        "Ekibinde üçüncü taraf script'lerin sahibi kim?"
+      ],
+      "redflags": [
+        "Saha verisinin yanlış olması gerektiğini söyler",
+        "FID ile INP'yi karıştırır"
+      ]
+    },
+    {
+      "q": "React'te memoizasyon ne zaman bir hatadır?",
+      "level": "mid",
+      "listening": "Onu bir maliyet ve bir kazanç olarak ele alırsın ve bir profiler kullanırsın.",
+      "answer": "Memoizasyonun bir bedeli vardır. React eski değeri tutar, her render'da bağımlılıkları karşılaştırır ve kod okunması zorlaşır. İş ucuzsa ya da bir bağımlılık her render'da değişiyorsa hatadır, çünkü ödersin ve hiç kazanamazsın. Profiler ile başlarım. Bir bileşen aynı prop'larla sık ve yavaş render oluyorsa memo yardımcı olabilir. Bundan önce yapıyı kontrol ederim: state'i aşağı taşımak ya da children'ı geçirmek, memo olmadan render'ı çoğu zaman ortadan kaldırır. Proje React Compiler kullanıyorsa bunun çoğunu otomatik ekler ve elle memoizasyon istisna olur. Benim kuralım: profil çıkar, yapıyı düzelt, sonra hâlâ yavaş olanı memoize et.",
+      "followups": [
+        "Bir object literal geçtiğinde memo'yu ne bozar?",
+        "State'i aşağı taşımak neden yardımcı olur?"
+      ],
+      "redflags": [
+        "Her fonksiyonu varsayılan olarak useCallback ile sarar",
+        "Etkiyi nasıl ölçeceğini söyleyemez"
+      ]
+    },
+    {
+      "q": "Bir düzeltmeden sonra performansın yeniden kötüleşmesini nasıl önlersin?",
+      "level": "senior",
+      "listening": "Sadece yamayı değil, ekibi ve süreci düşünürsün.",
+      "answer": "Üç katman kullanırım. CI'da her önemli route için JavaScript boyutu bütçesi build'i başarısız kılar, çünkü boyut kararlıdır ve test etmesi kolaydır. Zamanlama için sabit bir profilde lab kontrolü yapar ve trende bakarım, çünkü tek çalıştırmalar gürültülüdür. Üretimde gerçek kullanıcı izleme vitals'ı route ve sürüme göre ayırır, p75'te uyarı verir. Üçüncü katman sahiplik: her route'un bir ekibi, her üçüncü taraf script'in ise onu savunabilecek bir kişisi vardır. Ödün sürtünmedir. Çok sıkı bir bütçe ya yok sayılır ya da düşünmeden yükseltilir, bu yüzden onu bugünkü değerin biraz üstüne koyar ve her iyileştirmeden sonra düşürürüm.",
+      "followups": [
+        "Bütçeyi kim yükseltebilir?",
+        "Gürültülü lab sonuçlarını nasıl yönetirsin?"
+      ],
+      "redflags": [
+        "Kontrol etmeyi hatırlayacak insanlara güvenir",
+        "Yalnızca hızlı bir dizüstü bilgisayarda ölçer"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev",
+      "why": "Tanımlar ve eşikler, onları sahiplenen ekip tarafından güncel tutulur."
+    },
+    {
+      "kind": "docs",
+      "title": "Optimize Interaction to Next Paint",
+      "url": "https://web.dev/articles/optimize-inp",
+      "source": "web.dev",
+      "why": "Yavaş bir etkileşimin nasıl bulunacağını ve neresinin düzeltileceğini gösterir."
+    },
+    {
+      "kind": "docs",
+      "title": "Web performance",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+      "source": "MDN",
+      "why": "Tarayıcı tarafı için satıcıdan bağımsız bir referans."
+    },
+    {
+      "kind": "repo",
+      "title": "web-vitals",
+      "url": "https://github.com/GoogleChrome/web-vitals",
+      "source": "GitHub",
+      "why": "Bu metrikleri gerçek kullanıcılardan atribüsyonla toplayan küçük kütüphane."
+    },
+    {
+      "kind": "repo",
+      "title": "Web quality skills",
+      "url": "https://github.com/addyosmani/web-quality-skills",
+      "source": "GitHub",
+      "why": "Core Web Vitals ve performans için agent skill'leri. Bir uzmanın talimatları nasıl yazdığını görmek için oku."
+    }
+  ]
+}

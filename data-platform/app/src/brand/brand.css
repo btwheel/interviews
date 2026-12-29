@@ -1,0 +1,87 @@
+/* Colour, type and signature layer. Loads after index.css. */
+:root {
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --surface-2: #eeedf3;
+  --surface-3: #e3e1ea;
+  --border: #e2e0e8;
+  --border-strong: #c5c2cc;
+  --text: #0d0d10;
+  --text-2: #433e4d;
+  --muted: #6f6880;
+  --accent: #3e50f9;
+  --accent-ink: #2b3ad6;
+  --accent-soft: #e7e9fe;
+  --on-accent: #ffffff;
+  --info: #0b7489;
+  --info-soft: #dcf5fa;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --display: ui-serif, 'Iowan Old Style', 'Charter', Georgia, serif;
+  --brand-gradient: linear-gradient(67deg, #3e50f9 42%, #8b96fb 100%);
+  --brand-dots: radial-gradient(circle, rgb(13 13 16 / 0.12) 1px, transparent 1.6px);
+  --shadow: 0 1px 2px rgb(13 13 16 / 0.04), 0 6px 18px rgb(67 62 77 / 0.07);
+  --shadow-lg: 0 12px 32px rgb(13 13 16 / 0.18);
+}
+
+:root[data-theme='dark'] {
+  --bg: #0d0d10;
+  --surface: #151419;
+  --surface-2: #211f26;
+  --surface-3: #2b2931;
+  --border: #29272f;
+  --border-strong: #433e4d;
+  --text: #f2f4f8;
+  --text-2: #c5c2cc;
+  --muted: #a9a4b3;
+  --accent: #5a6afa;
+  --accent-ink: #8b96fb;
+  --accent-soft: #1b1d3f;
+  --on-accent: #ffffff;
+  --info: #35d2ee;
+  --info-soft: #0e272e;
+  --brand-dots: radial-gradient(circle, rgb(242 244 248 / 0.16) 1px, transparent 1.6px);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+/* Display serif: regular weight, tight tracking. */
+h1, .vis-title, .co-hero h1, .lead-name, .stat-tile strong, .stat-num, .brand strong {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+h1 { font-size: 2.2rem; line-height: 1.08; }
+.lesson-head h1 { font-size: 2.5rem; }
+.vis-title { font-size: 1.55rem; }
+.brand strong { font-size: 1.05rem; letter-spacing: -0.01em; }
+
+/* Primary actions are pills with the blue gradient. */
+button.primary, button.big, button.send, button:not([class]) {
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+
+/* Sidebar: active row in blue. */
+.nav-link.active { background: var(--accent-soft); color: var(--accent-ink); }
+:root[data-theme='dark'] .nav-link.active { color: #c9cffd; }
+
+/* Signature: a dot field behind headers. */
+.co-hero, .ms-head, .page-head {
+  position: relative;
+  isolation: isolate;
+}
+.co-hero::before, .ms-head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: var(--brand-dots);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(70% 90% at 85% 30%, #000, transparent);
+  -webkit-mask-image: radial-gradient(70% 90% at 85% 30%, #000, transparent);
+  pointer-events: none;
+}

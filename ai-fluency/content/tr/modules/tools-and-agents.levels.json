@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bağlı bir aracı yalnızca sonucunun kontrol edilebildiği yerde kullanır, bir özete güvenmeden önce aracın döndürdüğünü okur ve hangi eylemin hangi kaydı değiştirdiğini söyleyebilirsin.",
+    "know": [
+      "Veri yazan bir araç önce kuru bir çalıştırma yapmalı. Değiştireceği satırları listeleyen bir kuru çalıştırma, sistem değişikliği yapmadan önce bir kişinin onu kontrol etmesini sağlar.",
+      "Modelin yazdığı bir özet, başarısız bir araç çağrısını başarı diye bildirebilir. Sonuca güvenmeden önce aracın kendi sonucunu oku, onun hakkındaki cümleyi değil.",
+      "İzinler sohbete değil, bağlı hesaba aittir. Aynı hesabı kullanan her sohbet, talimatları ne derse desin aynı erişime sahiptir.",
+      "Her araç çağrısının argümanlarını ve çalıştığı saati içeren bir kayıt tut. Bir kayıt yanlış olduğunda, hangi eylemin bunu ürettiğini hızlıca görmenin tek yolu o kayıttır.",
+      "Bir hatadan sonra yapılan yeniden deneme, zaten çalışmış bir eylemi tekrarlayabilir. Bir gönderimi ya da güncellemeyi yeniden denemeden önce ilk denemenin tamamlanıp tamamlanmadığını kontrol et."
+    ],
+    "task": "Bir satış operasyonları asistanısın. Yöneticin, bölge değişikliğinden sonra yeni sahipleri içeren bir elektronik tabloyu kullanarak CRM'de 200 hesabın sahibini güncellemek istiyor. Yazma yetkili bağlı bir CRM aracın var. Asistana neyi, hangi sırayla yapmasına izin verirsin?",
+    "strong": "Asistanın önce CRM'i ve elektronik tabloyu okumasına izin veririm, hiçbir şey yazmadan. Her hesabı, mevcut sahibini ve tablodaki yeni sahibini listeleyen bir kuru çalıştırma döndürür. Tablo ile on satırı elle karşılaştırır ve her yeni sahibin aktif bir kullanıcı olduğunu doğrularım. Ancak o zaman güncellemeye izin veririm: 50'lik gruplar halinde, kayıt açıkken. Her gruptan sonra CRM'deki sayıyı tablodaki sayıyla karşılaştırırım. Hiçbir kullanıcıyla eşleşmeyen ya da iki kullanıcıyla eşleşen bir hesap, tahmin edilmek yerine benim karar vereceğim bir listeye girer.",
+    "trap": "Asistana yazma yetkisi verip 200 sahibin hepsini tek seferde güncellemesini istemek; sonucu yalnızca bir temsilci şikâyet ettiğinde kontrol etmek."
+  },
+  "mid": {
+    "bar": "Meslektaşlarının güvendiği, araç kullanan bir iş akışı kuruyorsun: her aracın tek bir işi var, okuma ve yazma eylemleri ayrı ve para ya da müşteri etkilendiğinde bir kişi imza atar.",
+    "know": [
+      "Her aracı tek bir fiil ve tek bir nesneyle adlandır, örneğin fatura oku ya da taslak liste yaz. İki işi birden yapan bir araç, modelin seçimini tahmin etmeyi ve denetimini okumayı zorlaştırır.",
+      "Yapılandırmada okuma araçlarını yazma araçlarından ayır; böylece bir yetki incelemesi veriyi değiştiren her eylemi görebilsin.",
+      "Bir zincire katılmadan önce her aracı tek başına geçmiş veride test et. Tek başına çalışan bir araç, modelin beklemediğin bir argüman geçirmesiyle yine de başarısız olabilir.",
+      "Her çalıştırmanın hangi araç açıklamasının sürümünü kullandığını kaydet. Bir düzenlemeden sonra sonuçlar değişirse, modelin hangi metni okuduğunu bilmen gerekir.",
+      "Her çalıştırmaya yalnızca adım sayısıyla değil, hedefe bağlı bir durma koşulu ver. Bir çalıştırma tüm adımlarını bitirmeden kullanabilir ya da yanlış sonuçla erken bitebilir."
+    ],
+    "task": "40 kişilik bir şirketin borçlar hesabını yürütüyorsun. Ekip haftalık bir iş akışı istiyor: tedarikçi faturalarını ortak sürücüden çekmek, muhasebe defterindeki satın alma siparişleriyle eşleştirmek, uyuşmazlıkları işaretlemek ve mali kontrolör için bir ödeme listesi taslaklamak. İş akışı sürücüye ve deftere dokunuyor. Meslektaşlarının güvenebileceği şekilde tasarla.",
+    "strong": "İş akışını dört araca bölerim, her birinin tek bir fiili var: faturaları oku, satın alma siparişlerini oku, uyuşmazlıkları işaretle ve bir ödeme listesi taslakla. İlk ikisi yalnızca okuma; taslak bir kayıt değil, bir dosyadır. Deftere yalnızca bir kişi yazar. Zincir çalışmadan önce her aracı tek başına geçen ayın faturalarında test ederim ve her çalıştırmanın hangi açıklama sürümünü kullandığını kaydederim. Her çalıştırma, her fatura eşleşip işaretlenince ya da onaylı listede olmayan bir tedarikçiyle karşılaşınca durur. Hiçbir şey ödenmeden önce kontrolör listeyi onaylar. İşaretlerin ne kadarının gerçek hata çıktığını izlerim; bu oran düşükse eşleştirme kuralını değiştiririm.",
+    "trap": "Ödemeleri doğrudan kaydeden bir liste oluşturmak için deftere yazma yetkisi bağlamak, sonra iş akışı hata vermeden çalıştığı için güvenilir saymak."
+  },
+  "senior": {
+    "bar": "Bir satış agent'ının hangi eylemleri alabileceğine, hangilerinin bir kişide ya da masada kalacağına ve agent'ın riskine değdiğini hangi ölçülerin gösterdiğine karar verirsin.",
+    "know": [
+      "Agent'ın hızını değil hatalarının bedelini fiyatlandır. Müşteriye giden yanlış bir indirim, kazandırılan saatlerden daha pahalıya mal olabilir ve bu maliyet kontrol noktalarını nereye koyacağını belirler.",
+      "Bir agent'a görevin ihtiyaç duyduğu en dar yazma kapsamını ver ve ekip değiştiğinde o kapsamı gözden geçir. Kapsam genellikle bir karar yoluyla değil, kolaylık yoluyla genişler.",
+      "İnsanların agent'ın eylemlerini, eylem türüne göre ne sıklıkla geri aldığını ölç. Genel oran düşük olsa bile, hesapların bir bölümünde sessizce başarısız olan bir kural bu oranın altında gizli kalabilir.",
+      "Her çalıştırma için araç çağrısı ve token bütçesi koy. Sınırsız bir döngü, tek bir kötü prompt'u büyük bir faturaya çevirir; bütçe ise uygulayabileceğin en ucuz kontroldür.",
+      "Denetim kaydını agent'ın kendi erişiminin dışında tut. Kendi kaydını düzenleyebilen bir agent, yaptığı hatayı da gizleyebilir."
+    ],
+    "task": "90 temsilcilik bir satış örgütü, görüşmelerden sonra CRM alanlarını güncelleyen, takip e-postaları taslaklayan ve yüzde 10'a kadar indirim öneren bir agent istiyor. CRM'e yazma yetkisi ve e-posta gönderme izni olacak. Finans direktörü neyin ölçüleceğini ve yanlış bir indirimden kimin sorumlu olacağını soruyor. Kapsamı, kontrol noktalarını ve ölçüleri belirle.",
+    "strong": "İşi üçe bölerdim. Görüşmelerden sonraki alan güncellemeleri yazma yetkisi alır ve bir satış operasyonları sorumlusunun örneklediği günlük bir kayıt tutulur. Takip e-posta taslakları, temsilci her birini onayladıktan sonra gönderilebilir; çünkü yanlış bir e-posta müşteriye ulaşır. İndirimler anlaşma masasında kalır: agent mevcut kural içinde bir indirim önerebilir, ama onu bir kişi onaylar. Her eylem türünün bir bütçesi ve agent'ın düzenleyemediği bir kaydı var. Eylem türüne göre geri alma oranını, değişmeden gönderilen taslakların payını ve agent olmadan yapılan anlaşmalarla karşılaştırmalı indirim sızıntısını ölçerim. Gönderimi onaylayan temsilci bundan sorumludur ve her indirimin sahibi anlaşma masasıdır.",
+    "trap": "Tüm görevler için aynı yazma ve gönderme haklarını tek bir agent'a vermek, çünkü inceleme süresinden tasarruf sağlar; başarıyı yalnızca kazandırılan saatlere bakarak yargılamak."
+  },
+  "questions": [
+    {
+      "q": "Bir meslektaşın, asistanın sistemdeki en son fiyata baktığını söylüyor. Bunu doğrulamak için neyi istersin?",
+      "level": "junior",
+      "listening": "Asistanın bunun açıklamasını değil, aramanın kaydını istersin.",
+      "answer": "Hangi aracın çağrıldığını ve ne döndürdüğünü sorarım. Kayıt çağrıyı, argümanlarını ve okuduğu kaydı göstermelidir. Sonucun içindeki zaman damgasına bakarım, çünkü önbelleğe alınmış ya da eski bir değer yeni bir arama gibi görünebilir. Sonra fiyatı sistemle kendim karşılaştırırım; kayıttaki kayıt kimliğini kullanarak. Kayıt kimliği yoksa cevap sistemden değil metinden gelmiştir ve bunu bir arama saymam. Bedeli birkaç dakikalık kontroldür; bu, yanlış fiyatla bir müşteriye giden bir teklifin yanında küçük kalır.",
+      "followups": [
+        "Araç bir hata döndürmüş ama cevap yine de bir fiyat gösteriyorsa ne yaparsın?",
+        "Sistem zaman damgası göstermediğinde zaman damgasını nasıl kontrol edersin?"
+      ],
+      "redflags": [
+        "Asistanın fiyata baktığı yönündeki açıklamasını kabul eder.",
+        "Bir araç sonucunun nereye kaydedildiğini bilmez."
+      ]
+    },
+    {
+      "q": "Bir ekip, agent'ının geçen çeyrekte 400 saat kazandırdığını söylüyor. Yönetim kuruluna bunu bildirmeden önce ne sorarsın?",
+      "level": "senior",
+      "listening": "Tasarrufun nasıl ölçüldüğünü ve agent'ın inceleme ile hatalarda ne maliyet getirdiğini sorarım.",
+      "answer": "Saatlerin nasıl ölçüldüğünü sorarım. Kendi bildirdiği kazanılan zaman genellikle şişirilir ve çoğu zaman çıktıyı kontrol etme ve hataları düzeltme süresini hesaba katmaz. Kapsamdaki görevlerin listesini, insanların değiştirdiği ya da geri aldığı çıktıların payını ve bir müşteriye ulaşan her hatanın maliyetini isterim. Ayrıca aynı haftalarda agent olmadan yapılan aynı görevleri karşılaştırırım, çünkü yoğun bir çeyrek neredeyse her aracı iyi gösterir. Bedeli, adil bir ölçünün haftalar almasıdır; yönetim ise bugün bir sayı isteyebilir. Rakamı, yöntemi ve açığıyla birlikte raporlarım; yalnızca manşet sayıyı değil. Geri alma oranı yüksekse ya da hatalar pahalıysa, saat sayısı ne derse desin tasarruf gerçek değildir.",
+      "followups": [
+        "Yönetim kuruluna sunulan özete hangi tek ölçüyü koyardın?",
+        "Geri alma oranı düşük olsaydı görüşün neyi değiştirirdi?"
+      ],
+      "redflags": [
+        "Ölçümün nasıl yapıldığını sormadan saat sayısını bildirir.",
+        "Agent'ın çıktısını incelemek için harcanan zamanı göz ardı eder."
+      ]
+    }
+  ]
+}

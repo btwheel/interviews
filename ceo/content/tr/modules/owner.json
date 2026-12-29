@@ -1,0 +1,249 @@
+{
+  "id": "owner",
+  "summary": "Gereken parayı hesapla, sözleşmeni kontrol et, önce küçük bir şey sat ve büyümeyi yalnızca kanıta dayanarak yap.",
+  "signal": "Mülakatçı; gerçekçi bir fikir testi, dürüst rakamlar ve mevcut yükümlülüklere saygı arar.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "İşinden ayrılmaya karar vermeden önce aylık ihtiyaçlarını bil.",
+      "Talebin kanıtı para ya da imzadır, övgü değil.",
+      "Önce iş sözleşmendeki rekabet ve sahiplik maddelerini oku.",
+      "Hukuki yapı; sorumluluğu, vergiyi ve evrak işini belirler.",
+      "İlk ödemeden itibaren vergi için para ayır."
+    ],
+    "explain": [
+      "Neden önce bir ürün yerine hizmet satabileceğin.",
+      "İşinden ne zaman ayrılacağına nasıl karar verdiğin.",
+      "İlk ayda neyi test edeceğin ve bunu nasıl değerlendireceğin.",
+      "Küçük bir işletme için hangi hukuki yapının uygun olduğu ve neden."
+    ],
+    "lookup": [
+      "Kayıt, vergi ve sosyal güvenlik kuralları.",
+      "Mesleğin için gereken ruhsatlar.",
+      "Fatura gereklilikleri.",
+      "Kamu destek programları ve tarihleri."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Küçükken ayakta kalmak",
+      "why": "Genç bir şirketi çok daha güvenli kılan bir hedef.",
+      "url": "https://paulgraham.com/ramenprofitable.html",
+      "source": "Paul Graham"
+    },
+    {
+      "topic": "Hukuki yapı seçmek",
+      "why": "Yapıların resmi bir karşılaştırması.",
+      "url": "https://www.sba.gov/business-guide/launch-your-business/choose-business-structure",
+      "source": "US Small Business Administration"
+    },
+    {
+      "topic": "İnsanların istediği bir şey yapmak",
+      "why": "En çok önem taşıyan tek hata.",
+      "url": "https://paulgraham.com/startupmistakes.html",
+      "source": "Paul Graham"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "side project",
+      "meaning": "İşinin dışında yaptığın iş.",
+      "say": "Bunu üç ay boyunca yan proje olarak test ettim."
+    },
+    {
+      "term": "minimum viable product",
+      "meaning": "Sonucu veren en küçük sürüm.",
+      "say": "En küçük işe yarar ürünümüz bir tablo ve haftalık bir görüşmeydi."
+    },
+    {
+      "term": "sole trader",
+      "meaning": "Ayrı bir şirket kurmadan, kendi adına ticaret yapan kişi.",
+      "say": "Şahıs işletmesi olarak başladım, sonra şirket kurdum."
+    },
+    {
+      "term": "limited company",
+      "meaning": "Sahiplerin sorumluluğunu sınırlayan, ayrı bir tüzel kişilik.",
+      "say": "Limited şirketin kendi hesapları ve bildirimleri olur."
+    },
+    {
+      "term": "ramen profitable",
+      "meaning": "Kâr, temel geçim giderlerini karşılar.",
+      "say": "Yedi müşteriyle geçinmeye yetecek kâra ulaştık."
+    },
+    {
+      "term": "non-compete",
+      "meaning": "Rakipler için işi sınırlayan bir sözleşme maddesi.",
+      "say": "Kimseyle görüşmeden önce rekabet yasağımı kontrol ettim."
+    },
+    {
+      "term": "notice period",
+      "meaning": "İstifa ile ayrılış arasında geçen süre.",
+      "say": "İhbar süremiz iki ay, buna göre plan yapıyorum."
+    },
+    {
+      "term": "first invoice",
+      "meaning": "Kendi işin için bir müşteriye kestiğin ilk fatura.",
+      "say": "İlk faturayı gönderince iş gerçek oldu."
+    },
+    {
+      "term": "pre-sale",
+      "meaning": "Ürün bitmeden satış yapmak.",
+      "say": "Beş koltuğun ön satışı, geliştirmenin parasını çıkardı."
+    },
+    {
+      "term": "business plan",
+      "meaning": "Ne sattığını, kime sattığını ve rakamları anlatan kısa yazılı bir plan.",
+      "say": "İş planım iki sayfa ve her ay değişiyor."
+    }
+  ],
+  "ai": {
+    "scenario": "Hâlâ çalışırken bir iş fikrini test etmek istiyorsun.",
+    "context": [
+      "Sorun ve bu sorunu kimin yaşadığı",
+      "Becerilerin ve haftalık saatlerin",
+      "Aylık giderlerin ve birikimin",
+      "Ülken ve sözleşme sınırların"
+    ],
+    "weak": "Fikrim için bana bir iş planı yaz.",
+    "strong": "Fikrim: [sorun, bu sorunu kimin yaşadığı]. Haftada [saat] saat ayırabiliyorum ve [birikim] birikimim var. Aylık giderim [tutar]. [Ülke] ülkesinde çalışıyorum. Sözleşme maddeleri: [maddeler, ya da henüz kontrol etmedim].\n\nÖnce bu fikrin başarısız olabileceği nedenleri, en güçlüsünden başlayarak üç tane ver. Sonra 30 günlük bir test öner: kiminle konuşmalıyım, ne satmalıyım ve devam etme ve durma sayıları neler. Gereken müşteri sayısını formüller ve adımlarıyla göster. Açabileceğim bir kaynak göstermedikçe her pazar rakamını [UNVERIFIED] diye işaretle. Bir profesyonele sormam gereken hukuki ve sözleşme sorularını listele. Beni övme.",
+    "why": [
+      "\"başarısız olabileceği nedenleri\" uzlaşmacı yanıtlara karşı koyar.",
+      "\"devam etme ve durma sayıları\" bitmeyen oyalanmayı önler.",
+      "\"formüller\" müşteri sayısını kendin kontrol etmeni sağlar.",
+      "\"Sözleşme maddeleri\" gerçek bir hukuki riski erken gösterir."
+    ],
+    "checks": [
+      "Gerçek saatlerini ve birikimini yazdın mı?",
+      "Ülkeni belirttin mi?",
+      "Sözleşmenden söz ettin mi?",
+      "Başarısızlık nedenlerini sordun mu?",
+      "Durma ölçütlerini sordun mu?",
+      "Kaynak istedin mi?"
+    ],
+    "verify": [
+      "Gereken müşteri sayısını yeniden hesapla.",
+      "Her kaynağı aç.",
+      "Sözleşmeni oku ya da bir avukata sor.",
+      "Talebe inanmadan önce gerçek beş kişiye sor."
+    ],
+    "human": [
+      "Riski alıp almayacağın.",
+      "İşverenine ve ailene karşı dürüst olmak.",
+      "Alıcılarla ilk konuşmalar."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir işletme kurmanın adımları",
+      "how": "Ülkenin resmi adımlarını izle.",
+      "url": "https://www.gov.uk/set-up-business",
+      "source": "GOV.UK"
+    },
+    {
+      "need": "Yapılar ve sorumluluk",
+      "how": "Yapıları resmi sayfada karşılaştır.",
+      "url": "https://www.sba.gov/business-guide/launch-your-business/choose-business-structure",
+      "source": "US Small Business Administration"
+    },
+    {
+      "need": "Türkiye'de şirket türleri",
+      "how": "Bakanlığın şirketlerle ilgili sayfasını oku.",
+      "url": "https://www.ticaret.gov.tr/ic-ticaret/sirketler",
+      "source": "Turkish Ministry of Trade"
+    },
+    {
+      "need": "Türkiye'de yeni firmalara destek",
+      "how": "Güncel programları ve tarihleri kontrol et.",
+      "url": "https://www.kosgeb.gov.tr/",
+      "source": "KOSGEB"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Kendi işini kurmak istiyorsun. Fikri nasıl test ederdin?",
+      "level": "junior",
+      "listening": "Önce müşteri, düşük maliyet ve değerlendirme için bir tarih.",
+      "answer": "Tek bir cümle yazarım: sorunu kimin yaşadığını ve bunun ona neye mal olduğunu. Bu tür on beş kişiyle, fikrimden değil, geçen seferki deneyimlerinden konuşurum. Sonra, örneğin tek seferlik bir hizmet gibi, elle çözen küçük ve ücretli bir teklif sunarım. Altı hafta sonrası için bir tarih ve bir sayı belirlerim; örneğin üç ödeyen müşteri. Sayıya ulaşırsam daha fazlasını yaparım; ulaşamazsam müşteriyi ya da sorunu değiştiririm. Bunu maaş aldığım dönemde akşamları yaparım; ama önce sözleşmemin buna izin verdiğini kontrol ederim. Bunun sınırı şu: akşamlar yavaş ilerler, o yüzden küçük bir test seçerim.",
+      "followups": [
+        "Seni hangi sayı durdururdu?",
+        "Önce neyi geliştirirdin?"
+      ],
+      "redflags": [
+        "Önce istifa eder, planı sonra yapar",
+        "Alıcılarla hiç konuşmaz"
+      ]
+    },
+    {
+      "q": "İşinden ne zaman ayrılırdın?",
+      "level": "mid",
+      "listening": "Nakit ömrü, kanıt ve risk iştahı, sayılarla ifade edilmiş.",
+      "answer": "Kanıtım ve tamponum olduğunda. Kanıt, tekrarlanabilir bir yolla bulduğum ödeyen müşteriler demek; bir arkadaşım değil. Tampon, kişisel ve işletme giderlerimi vergisiyle birlikte hesaplayarak birkaç ay yetecek birikim demek. Karar vermeden önce yazılı bir eşik belirlerim: örneğin aylık kârın ihtiyacımın yarısını karşılaması ve on iki aylık birikim. İhbar süremi ve sözleşmemi gözetirim; işverenime ait hiçbir şeyi almadan ayrılırım. Ödün şu: daha uzun kalmak büyümeyi geciktirir, ama çok erken ayrılmak kötü müşterileri ve düşük fiyatları beraberinde getirir. Bana bağımlı olan aile üyelerimin de söz hakkı vardır.",
+      "followups": [
+        "Senin eşiğin nedir?",
+        "Ya kaçırırsan?"
+      ],
+      "redflags": [
+        "Bir hisle ayrılır",
+        "İşverenin müşterilerini ya da dosyalarını alır"
+      ]
+    },
+    {
+      "q": "Beş çalışanın var ve düşünecek vaktin yok. Önce ne değişir?",
+      "level": "mid",
+      "listening": "Daha fazla işe almadan önce yetki devri, ritim ve fiyat.",
+      "answer": "Bir haftada ne yaptığımı yazar, yalnızca benim yapabileceklerimi işaretlerim. Gerisini nasıl yapılacağını yazarım ve her seferinde bir alanı, izleyeceği bir sayıyla birlikte bir kişiye devrederim. Haftalık kısa bir toplantı ve düşünmek için bir sessiz yarım gün ayarlarım. Fiyatımın, birinin işimi üstlenmesine yetip yetmediğine bakarım; yetmiyorsa ilk sorun fiyattır. Başkalarının işleri farklı yapacağını kabul eder, tarza değil sonuçlara bakarım. Bedeli, insanlar öğrenirken birkaç hafta işlerin daha yavaş ilerlemesi.",
+      "followups": [
+        "Önce neyi devrederdin?",
+        "Bir iş ters giderse ne olur?"
+      ],
+      "redflags": [
+        "Tüm kararları kendinde tutar",
+        "Rolü belli olmadan daha fazla kişi işe alır"
+      ]
+    },
+    {
+      "q": "Bir kurucu sana fikrinin rakibi olmadığını söylüyor. Nasıl yanıt verirsin?",
+      "level": "senior",
+      "listening": "İnsanların bugün ne yaptığını ve talebin olup olmadığını araştırırsın.",
+      "answer": "Alıcının bunu çözmek için bugün ne yaptığını sorarım; çünkü hiçbir şey yapmamak, bir tablo ya da bir arkadaş da rakiptir. Gerçekten kimsenin denemediği ortaya çıkarsa nedenini sorarım: sorun belki acı verici değildir, belki alıcılar ödeyemez, ya da yeni yeni mümkün hale gelmiştir. Geçici bir çözüme harcanan para gibi davranış kanıtı isterim. Sonra fiyatlı bir test öneririm. Bazı iyi fikirler garip görünür, bu yüzden fikri erken öldürmemeye dikkat ederim; ama onu yanlışlayabilecek bir sayı isterim. Ödün, cesaret kırılması ile yanlış umut arasında; ben hızlı ve dürüst bir testi tercih ederim.",
+      "followups": [
+        "Hangi kanıt fikrini değiştirirdi?",
+        "Pazarı nasıl boyutlandırırdın?"
+      ],
+      "redflags": [
+        "Alkışlar ve destekler",
+        "Sormadan reddeder"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Ramen Profitable",
+      "url": "https://paulgraham.com/ramenprofitable.html",
+      "source": "Paul Graham",
+      "why": "Yeni bir işletme için mantıklı bir ilk hedef."
+    },
+    {
+      "kind": "article",
+      "title": "The 18 Mistakes That Kill Startups",
+      "url": "https://paulgraham.com/startupmistakes.html",
+      "source": "Paul Graham",
+      "why": "Planını karşılaştırabileceğin bir kontrol listesi."
+    },
+    {
+      "kind": "video",
+      "title": "How to Get and Test Startup Ideas - Michael Seibel",
+      "url": "https://www.youtube.com/watch?v=vDXkpJw16os",
+      "source": "Y Combinator",
+      "why": "Kurmadan önce bir fikri nasıl kontrol edersin?"
+    },
+    {
+      "kind": "video",
+      "title": "Michael Seibel - How to Plan an MVP",
+      "url": "https://www.youtube.com/watch?v=1hHMwLxN6EM",
+      "source": "Y Combinator",
+      "why": "İlk sürümü küçük tutmak."
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "id": "accountant",
+  "title": "Accountant",
+  "also": [
+    "Staff Accountant",
+    "Senior Accountant",
+    "Finans Kontrolörü"
+  ],
+  "line": "Defterdeki her sayının kuruşu kuruşuna doğru olmasını sağlar ve bunu bir belgeyle kanıtlayabilir.",
+  "real": "Her kuralı ezbere bilen birini aramıyorlar. Bir ayı kuruşu kuruşuna doğru kapatabilen, her kaydı bir belgeyle açıklayabilen ve bir farkı geçici hesapta gizlemeyi reddeden birini istiyorlar. İyi bir muhasebeci, bir sayının yanlış olduğunu ilk fark eden kişidir.",
+  "levels": {
+    "junior": "Faturaları, ödemeleri ve rutin kayıtları yazar, banka hareketlerini kasa defteriyle eşleştirir. Hesap planını ve dönem kesimi (cut-off) kurallarını öğrenir, açıklanamayan her farkı adı belli bir sorumluya gönderir.",
+    "mid": "Bir ya da daha fazla defterin ay sonu kapanışından sorumludur, örneğin banka, ticari borçlar ya da KDV (katma değer vergisi). Mutabakatları hazırlar, kontrolleri yürütür ve her düzeltmeyi kontrolöre yazılı olarak açıklar.",
+    "senior": "Muhasebe politikasından ve kontrol ortamından sorumludur. Bir hatanın nasıl düzeltileceğine, geçmiş bir dönemin yeniden düzenlenip düzenlenmeyeceğine ve denetçilerin hangi kanıtı ne zaman alacağına karar verir."
+  },
+  "rounds": [
+    {
+      "name": "Teknik test",
+      "tests": "Borç ve alacak kayıtlarını, tahakkukları ve her kalemin kaydın hangi tarafına ait olduğunu bilip bilmediğin.",
+      "prepare": "On kaydı ezberden çalış: bordro, tahakkuk eden bir gider, peşin ödenen bir gider, banka masrafı ve KDV'li bir fatura."
+    },
+    {
+      "name": "Mutabakat vakası",
+      "tests": "Bir farkı nasıl bulduğun ve aramayı olasılığa göre mi, yoksa en kolay kontrol edilene göre mi yaptığın.",
+      "prepare": "Bir çift ödeme ve bir kaydedilmemiş masraf içeren bir banka ekstresini mutabakata bağla. Süreni tut, sonra kayıtları yaz."
+    },
+    {
+      "name": "Kapanış ve kontrol tartışması",
+      "tests": "Bir hatayı yakalayan bir kontrolü nasıl tasarladığın ve bunun ekibe zaman ile gecikme olarak neye mal olduğu.",
+      "prepare": "Bir kontrol seç, örneğin ödeme onayı. Kimin yürüttüğünü, hangi kanıtı sakladığını ve kontrol başarısız olduğunda ne olduğunu anlat."
+    },
+    {
+      "name": "Kontrolör ya da denetim turu",
+      "tests": "Bir düzeltmeyi onu hazırlamamış birine nasıl açıkladığın ve bir denetçinin sorusunu nasıl yanıtladığın.",
+      "prepare": "Bir denetçinin senden bulmanı istediği bir kanıtın olduğu bir vakayı getir ve sonunda ona ne verdiğini anlat."
+    },
+    {
+      "name": "Muhasebe direktörü turu",
+      "tests": "Önemli bir hatayı doğru değerlendirip değerlendirmediğin ve bir düzeltmenin bu döneme mi, yoksa geçmiş bir dönemi yeniden düzenleyerek mi gireceğine nasıl karar verdiğin.",
+      "prepare": "Küçük bir şirket için önemliliği nasıl değerlendireceğini bil ve önemli bir hata saydığın bir vakayı hazırla."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Banka mutabakat farkı",
+      "how": "Banka bakiyesi artı yoldaki para yatırmalar, eksi bekleyen ödemeler. Bu toplam, banka kalemleriyle düzeltilmiş kasa defteriyle karşılaştırılır.",
+      "trap": "İki tarafı bir geçici hesapla eşitlersen gerçek bir hata gizlenir ve bir sonraki aya taşınır."
+    },
+    {
+      "name": "Kapanış süresi",
+      "how": "Ay sonundan defterlerin kilitlendiği güne kadar geçen takvim günü. Her ay aynı şekilde sayılır.",
+      "trap": "Kapanış kısa olabilir, çünkü tahakkuklar atlanmıştır. Sayı iyi görünür, ama ay yanlıştır."
+    },
+    {
+      "name": "Yaşlandırılmış ticari borçlar",
+      "how": "Tedarikçi bakiyeleri, faturanın vadesinden bu yana geçen güne göre gruplanır ve toplam borca oranla gösterilir.",
+      "trap": "Bir tedarikçinin alacak dekontunu ilgisiz bir faturayla mahsup edersen, geri alınması gereken bir alacağı gizlersin."
+    },
+    {
+      "name": "KDV beyannamesi farkı",
+      "how": "Satışlarda hesaplanan KDV eksi alışlarda indirilecek KDV, KDV hesabındaki bakiyeyle karşılaştırılır.",
+      "trap": "Proforma fatura ya da irsaliyeye dayanarak KDV indirimi istersen, beyanname bu rakamı destekleyemez."
+    }
+  ],
+  "words": [
+    {
+      "term": "Accrual (tahakkuk)",
+      "meaning": "Bir gider ya da gelirin, nakit sonra hareket etse bile ait olduğu döneme kaydedilmesi."
+    },
+    {
+      "term": "Deposit in transit (yoldaki para yatırma)",
+      "meaning": "Defterlere kaydedilmiş ama dönem sonunda bankanın henüz hesaba geçirmediği bir tahsilat."
+    },
+    {
+      "term": "Outstanding payment (bekleyen ödeme)",
+      "meaning": "Defterlere kaydedilmiş ama bankanın henüz çıkmadığı bir ödeme."
+    },
+    {
+      "term": "Suspense account (geçici hesap)",
+      "meaning": "Henüz açıklayamadığın farklar için bir bekletme hesabı. Ay kapandığında boş olmalıdır."
+    },
+    {
+      "term": "Cut-off (dönem kesimi)",
+      "meaning": "Bir işlemin hangi döneme ait olduğunu belirleyen kural. Genellikle malın ya da hizmetin verildiği tarihe göre belirlenir."
+    },
+    {
+      "term": "Journal entry (yevmiye kaydı)",
+      "meaning": "Defteri değiştiren borç ve alacak satırlarından oluşan kayıt. Kendi belgesi olmalıdır."
+    },
+    {
+      "term": "Materiality (önemlilik)",
+      "meaning": "Hesapları okuyan birinin kararını değiştirebilecek bir hatanın büyüklüğü."
+    },
+    {
+      "term": "Control (kontrol)",
+      "meaning": "Bir hatayı yakalama olasılığı yüksek bir adım. Sorumlusu ve gerçekten çalıştığını gösteren bir kanıtı vardır."
+    },
+    {
+      "term": "Input VAT (indirilecek KDV)",
+      "meaning": "Alışlarda ödenen KDV. Yalnızca geçerli bir faturayla geri talep edilebilir."
+    },
+    {
+      "term": "Reversal (ters kayıt)",
+      "meaning": "Önceki bir kaydı iptal eden kayıt. Böylece düzeltme, silme yerine görünür kalır."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Tahakkuk nedir ve neden ona ihtiyacımız var?",
+      "listening": "Bir maliyet, faturası sonra gelse bile kullanıldığı aya aittir.",
+      "answer": "Tahakkuk, bir gider ya da geliri ait olduğu döneme kaydeder. Nakit başka bir dönemde hareket etse bile. Diyelim ki bir danışman Mart boyunca çalışıyor ve faturasını Nisan'da gönderiyor. İş Mart'ta yapıldı, o yüzden maliyet Mart'a ait olmalı. Faturayı beklersem Mart olması gerekenden ucuz, Nisan ise olması gerekenden pahalı görünür. Ay sonunda faturası gelmemiş işleri listelerim, tutarı sözleşmeden ya da zaman çizelgesinden tahmin eder ve tahakkuk eden gideri kaydederim. Nisan'da bu kaydı ters kayıtla iptal ederim, böylece gerçek fatura iki kez sayılmaz. Tahakkuk, tahmini kadar iyidir. Bu yüzden dayanağını yazar, fatura geldiğinde yeniden bakarım. Tahakkuk olmadan aylık kâr, işletmenin durumundan çok faturaların zamanlamasını anlatır.",
+      "followups": [
+        "Henüz tahmin edemediğin bir maliyeti nasıl tahakkuk ettirirsin?",
+        "Tahakkuku ters kayıtla iptal etmeyi unutursan ne olur?"
+      ],
+      "redflag": "Tahakkuku faturaları geciktirme yolu olarak anlatır ve kullanım dönemiyle bir bağlantı kurmaz."
+    },
+    {
+      "level": "junior",
+      "q": "Ay sonunda bir banka hesabını nasıl mutabakata bağlarsın?",
+      "listening": "Banka ekstresinden başlar, zamanlama ve eksik kalemler için iki tarafı düzeltir ve eşit bakiyeyle biter.",
+      "answer": "İki rakamla başlarım: banka ekstresindeki kapanış bakiyesi ve kasa defterindeki bakiye. Sonra farkı açıklayan kalemleri listelerim. Defterde kayıtlı ama bankanın henüz hesaba geçirmediği para yatırmalar, yoldaki para yatırmalardır. Defterde olan ama bankanın henüz ödemediği ödemeler de bekleyen ödemelerdir. Bunlar zamanlama farklarıdır ve kayıt gerektirmez. Ekstrede görünen ama defterde olmayan banka masrafları, faizler ve otomatik ödemeler ise yevmiye kaydı ister. Bunları ekstre satırını belge olarak kullanarak kaydederim. Sonra iki tarafı tek bir rakama getiririm. Kuruşuna kadar tutmazsa aramaya devam ederim, çünkü küçük bir fark çoğu zaman bir çift kaydı ya da yanlış bir tutarı gizler. Farkı geçici hesapla zorlamam. Mutabakatı imzalar, tarihini atar ve ekstreyi ekleyerek kontrolörün bana sormadan kontrol edebilmesini sağlarım.",
+      "followups": [
+        "Bir para yatırma banka ekstresinde hiç yok. Ne yaparsın?",
+        "Mutabakata neden ekstreyi ekliyorsun?"
+      ],
+      "redflag": "Her farkın ne olduğunu bilmeden kasa defterini bankaya uyacak şekilde düzeltir."
+    },
+    {
+      "level": "junior",
+      "q": "Bir tedarikçi faturasını kaydetmeden önce neyi kontrol edersin?",
+      "listening": "Tedarikçi, tutar, KDV, dönem ve faturanın daha önce kaydedilmiş bir şeyi çoğaltıp çoğaltmadığı.",
+      "answer": "Tedarikçi faturasını kaydetmeden önce beş şeye bakarım. Birincisi, tedarikçi ve banka bilgileri tedarikçi kaydıyla eşleşiyor mu? Değişen bir banka hesabı sık görülen bir dolandırıcılıktır. İkincisi, tutar ve KDV doğru mu, KDV numarası geçerli mi? Proforma fatura ya da irsaliye bir KDV indirimini desteklemez. Üçüncüsü, dönem doğru mu? İş geçen ay yapıldıysa, fatura bugünün tarihini taşısa bile oraya aittir. Dördüncüsü, aynı tedarikçi, tutar ve fatura numarasını arayarak ödenmeden önce bir mükerrer kaydı yakalarım. Beşincisi, harcamanın bir satın alma siparişine ya da sözleşmeye göre onaylandığını kontrol ederim. Kontrollerden biri başarısız olursa faturayı tutar, tedarikçiye ya da bütçe sorumlusuna soru gönderirim. Şimdi kaydedip sonra düzeltmem, çünkü ödeme koşuları benim için beklemez.",
+      "followups": [
+        "Bir tedarikçi sana e-posta ile yeni banka bilgileri gönderiyor. Ne yaparsın?",
+        "Geçen yıl yapılmış bir iş için bir fatura geliyor. Nereye kaydedilir?"
+      ],
+      "redflag": "Faturayı hızlıca kaydeder, ödeme gittikten sonra düzeltmeyi planlar."
+    },
+    {
+      "level": "mid",
+      "q": "Ay sonu kapanışı iki gün gecikti. İlk neye bakarsın?",
+      "listening": "Kapanışı durduran açık kalemleri bulur, sayıları değiştirenleri değiştirmeyenlerden ayırır.",
+      "answer": "Kapanış kontrol listesine bakar, açık kalemleri yaşına göre değil etkisine göre sıralarım. Bazı kalemler her şeyi durdurur, örneğin mutabakatı yapılmamış bir banka hesabı ya da eksik bir bordro yevmiyesi. Onlar önce gelir. Diğerleri küçüktür ve bekleyebilir, örneğin kâra etkisi olmayan küçük bir tahakkuk. Sonra her sorumludan bir tarih ve gecikme nedeni isterim. Sık görülen neden, geç gelen ve elle tahakkuk gerektiren bir faturadır. Çözüm de kâğıdı beklemek değil, tutarı tahmin edip ilerlemektir. Gecikmenin, çalıştırılmamış bir kontrolden mi yoksa tasarımı gereği yavaş bir süreçten mi geldiğine de bakarım. İlk tür bu ay düzeltilmeli. İkincisi için takvimde değişiklik gerekir. Kontrolöre kesin sayıların tarihini ve hâlâ neyin açık olduğunu söylerim, böylece yönetim kurulu paketi planlanabilir.",
+      "followups": [
+        "Kontrolör bordro kalemi olmadan kapatmak istiyor. Katılır mısın?",
+        "Kapanış adımlarından hangisini önce otomatikleştirirsin ve neden?"
+      ],
+      "redflag": "Kontrol listesini sırayla işler ve hangi açık kalemlerin sayıları değiştirdiğini sormaz."
+    },
+    {
+      "level": "mid",
+      "q": "Bir hatanın önemli olup olmadığına nasıl karar verirsin?",
+      "listening": "Büyüklük ve niteliği birlikte ele alır, hesapları okuyanların verdiği kararlarla test eder.",
+      "answer": "Önemlilik tek bir yüzde değil, bir yargıdır. Hatanın büyüklüğüne bakarım: kâra, gelire ve üzerinde durduğu bakiyeye göre. Sonra niteliğine bakarım. Küçük bir hata, bir zararı kâra çeviriyorsa, bir kredi sözleşmesi şartını bozuyorsa ya da bir hileyi gizliyorsa önemli olabilir. Kimsenin kullanmadığı büyük bir bakiyedeki büyük bir hata önemsiz olabilir. Küçük bir şirket için kârın bir yüzdesinden başlarım, ama sonucu okuyucuların kararlarına karşı test ederim: kredi verenler, sahipler ve vergi dairesi. Akıl yürütmeyi hesabıyla birlikte yazılı olarak belgelerim, çünkü bir denetçi bunu isteyecektir. Hata önemliyse ve kurallar gerektiriyorsa geçmiş dönemi yeniden düzenlerim ve önceki rakamlara güvenen kişilere bunu söylerim. Önemli değilse cari dönemde düzeltir ve neden geçmişi yeniden düzenlemediğimi not ederim.",
+      "followups": [
+        "Hata küçük, ama bir kredi sözleşmesi şartı hesabında. Şimdi ne olacak?",
+        "Şirketinizde önemlilik kararını kim onaylar?"
+      ],
+      "redflag": "Okuyucunun o rakamla ne karar verdiğini sormadan sabit bir yüzde kullanır."
+    },
+    {
+      "level": "mid",
+      "q": "Tedarikçi ödemelerine hangi kontrolleri koyardın?",
+      "listening": "Görevlerin ayrılması, satın alma siparişine göre onay, banka değişikliği kontrolü ve mükerrer kayıtları yakalayan bir gözden geçirme.",
+      "answer": "Üç adımı farklı kişiler arasında bölerdim: tedarikçi oluşturma, fatura onayı ve ödemeyi serbest bırakma. Banka hesabını değiştirebilen kişi ödemeleri onaylamamalı. Belirli bir tutarın üstündeki her fatura için satın alma siparişi ya da sözleşme isterdim ve fatura ödenmeden önce kontrol ederdim. Mükerrer kayıtlar için her hafta tedarikçi, tutar ve fatura numarasına göre ödemeleri gruplayan bir rapor çalıştırırım ve bir kişi her eşleşmeyi gözden geçirir. Banka bilgileri değiştiğinde, değişikliği isteyen e-postaya cevap vererek değil, zaten bildiğimiz bir kişiyi arayarak doğrularım. Her kontrolün bir sorumlusu, bir sıklığı ve çalıştığına dair bir kanıtı olmalı, örneğin imzalı bir rapor. Kanıtı olmayan bir kontrol yalnızca bir umuttur. Bunun maliyeti biraz gecikmedir, bu yüzden hangi faturaların incelemeyi bekleyebileceğini operasyonla birlikte kararlaştırırım.",
+      "followups": [
+        "Ekip onay adımının ödemeleri yavaşlattığını söylüyor. Ne değiştirirsin?",
+        "Mükerrer kontrolünün gerçekten çalıştığını nasıl test edersin?"
+      ],
+      "redflag": "Sorumlusu, sıklığı ve kanıtı olmayan kontroller listeler."
+    },
+    {
+      "level": "senior",
+      "q": "Önceki bir dönemi ne zaman yeniden düzenlersin, ne zaman cari dönemde düzeltirsin?",
+      "listening": "Muhasebe çerçevesi ve önemlilik birlikte, seçim yazılı olarak açıklanır.",
+      "answer": "Başlangıç noktası, şirketin raporlama yaptığı muhasebe çerçevesidir. UFRS (IFRS) kapsamında geçmiş dönemdeki önemli bir hata, karşılaştırmalı rakamların yeniden düzenlenmesiyle düzeltilir. Diğer çerçevelerin kuralları farklıdır, bu yüzden önce çerçeveyi kontrol ederim. Hata önemli değilse cari dönemde düzeltir ve gerektiğinde açıklarım. Daha zor soru, hataların toplamda önemli olup olmadığıdır. Her biri eşiğin altında kalan birkaç küçük hata toplandığında bir yanlış beyana dönüşebilir ya da bir oranı kredi şartının ötesine itebilir. Bu yüzden düzeltmediğimiz hataları izlerim ve her çeyrek kontrolörle birlikte gözden geçiririm. Yeniden düzenlemenin maliyetleri vardır: yönetim kurulu yeni rakamları onaylamalı, bankaya bilgi verilmesi gerekebilir ve vergi beyannamesi değişebilir. Birini önermeden önce kanıtları hazırlarım. Önerim hesabı ve seçenekleriyle birlikte yazılı olarak denetim komitesine gider. Karar onlarındır.",
+      "followups": [
+        "Denetçiler hatanın önemsiz olduğunu söylüyor, ama yönetim kurulu buna katılmıyor. Kim karar verir?",
+        "Düzeltmemeyi seçtiğin hataları nasıl takip edersin?"
+      ],
+      "redflag": "Cari dönemde her şeyi düzeltir ve rakamlara kimin güvendiğine ya da önemliliğe dair hiçbir görüş bildirmez."
+    },
+    {
+      "level": "senior",
+      "q": "Bir hafta sonra başlayacak bir denetime nasıl hazırlanırsın?",
+      "listening": "Denetçinin isteyeceği kanıtlar ve soruları yanıtlaması gereken kişiler, istek gelmeden hazır olur.",
+      "answer": "Geçen yılın dosyasından değil, denetçinin önemsediği risklerden başlarım. Bunlar genelde hasılatın dönem kesimi, karşılıklar gibi tahminler, ilişkili taraf işlemleri ve yılın sonlarına doğru elle girilen geç yevmiye kayıtlarıdır. Her biri için kanıtı istenmeden önce hazırlarım: sözleşme, hesap, onay ve banka teyidi. Ayrıca hangi soruları kimin yanıtlayacağını listeler ve o hafta müsait olup olmadıklarını kontrol ederim. Sonra en büyük elle girilen yevmiyeleri kendim gözden geçiririm, çünkü denetçi bunlardan örnek alacaktır. Sık görülen hata, belgesi olmayan ve kaydı yapan kişinin artık ayrılmış olduğu bir yevmiyedir. Bu yüzden eşiğin üstündeki her elle kaydın destek dosyası olup olmadığını kontrol ederim. Her kalemin nerede olduğunu ve kimin sağladığını gösteren tek bir dizin tutarım. Yanıt soruyla birlikte hazır olduğunda denetim hızlı ilerler ve herkes aynı rakamları kullanır.",
+      "followups": [
+        "Denetçi var olmayan bir belge istiyor. Ne yaparsın?",
+        "Hemen yanıtlayamadığın bir soruyla nasıl başa çıkarsın?"
+      ],
+      "redflag": "Geçen yılın dosyasını yeniden açar ve denetçi istemeden hiçbir şey toplamaz."
+    },
+    {
+      "level": "senior",
+      "q": "Bir kontrol başarısızlığının zarara yol açtığını yönetim kuruluna nasıl anlatırsın?",
+      "listening": "Olgular, zararın büyüklüğü, düzeltme ve aynı açığın başka yerde de olup olmadığı.",
+      "answer": "Önce olguları, sade bir dille anlatırım: ne oldu, ne zaman fark edildi ve neye mal oldu. Zararı euro cinsinden veririm ve tamamının, bir kısmının ya da hiçbirinin geri alınmadığını söylerim. Sonra başarısız olan kontrolü ve neden başarısız olduğunu adlandırırım. Bir kişi hata yaptıysa, buna izin veren süreci anlatırım, çünkü yönetim kurulunun değiştirebileceği şey süreçtir. Ardından neyin düzeltildiğini ve neyin açık kaldığını, tarih ve sorumlularla birlikte söylerim. En önemli kısım kapsamdır. Aynı hata başka bir ödeme turunda, başka bir ülkede ya da başka bir üründe olabilir mi? Sunmadan önce bunu kontrol ederim ve neyi kontrol ettiğimi, neyi etmediğimi söylerim. Ekibi korumak için sayıyı yumuşatmam, kapsamlı görünmek için de büyütmem. Yönetim kurulu, neye karar vermesi gerektiğini ve neyi güvenle bırakabileceğini bilerek çıkmalıdır.",
+      "followups": [
+        "Yönetim kurulu kimin suçlu olduğunu soruyor. Ne dersin?",
+        "Zarardan ne kadar sonra yönetim kuruluna raporlarsın?"
+      ],
+      "redflag": "Zararı tek bir kişinin hatası olarak anlatır ve aynı kontrolün başka yerde aynı açığı taşıyıp taşımadığına bakmaz."
+    }
+  ],
+  "case": {
+    "title": "Uyuşmayan banka",
+    "minutes": 35,
+    "brief": "Fırınlar için karton ambalaj üreten bir şirketin muhasebecisisin. Tarih 4 Nisan ve mart ayının banka ekstresi gelen kutunda. Kasa defteri 31 Mart itibarıyla 90.393,40 €, banka ise 84.512,60 € gösteriyor. Kontrolör, mart ayı kapanış kilitlenmeden önce mutabakatın imzalanmasını istiyor.",
+    "table": {
+      "head": [
+        "Kalem",
+        "Tutar (€)",
+        "Kaynağı",
+        "İşlem"
+      ],
+      "rows": [
+        [
+          "Banka ekstresi bakiyesi, 31 Mart",
+          "84.512,60",
+          "Banka ekstresi",
+          "Başlangıç noktası"
+        ],
+        [
+          "Yoldaki para yatırma",
+          "+3.640,00",
+          "31 Mart'ta kaydedildi, 2 Nisan'da hesaba geçti",
+          "Bankaya ekle"
+        ],
+        [
+          "Bekleyen ödemeler",
+          "-2.215,40",
+          "Henüz geçmeyen iki tedarikçi ödemesi",
+          "Bankadan düş"
+        ],
+        [
+          "Kasa defteri bakiyesi, 31 Mart",
+          "90.393,40",
+          "Kasa defteri",
+          "Başlangıç noktası"
+        ],
+        [
+          "Mükerrer tedarikçi ödemesi",
+          "-4.380,00",
+          "Ödeme turumuz bir faturayı iki kez gönderdi",
+          "Tedarikçiden alacak kaydet"
+        ],
+        [
+          "Defterde olmayan banka masrafları",
+          "-118,50",
+          "Banka ekstresi",
+          "Gider kaydet"
+        ],
+        [
+          "Defterde olmayan alınan faiz",
+          "+42,30",
+          "Banka ekstresi",
+          "Gelir kaydet"
+        ],
+        [
+          "Düzeltilmiş bakiye, iki taraf",
+          "85.937,20",
+          "Hesaplandı",
+          "İki tarafta da eşit olmalı"
+        ]
+      ]
+    },
+    "ask": "Mutabakat tutuyor mu? Gider olmayan kalemi adlandır ve kaydettiğin yevmiye kayıtlarını listele.",
+    "points": [
+      "Yoldaki para yatırmayı ekler, bankadan 1.215,40 € ve 1.000,00 € olmak üzere iki bekleyen ödemeyi düşer ve düzeltilmiş banka bakiyesine ulaşır.",
+      "Kasa defterini, defterde olmayan 118,50 € banka masrafı ve 42,30 € faiz için düzeltir.",
+      "Bankadan çıkmış ama kasa defterinde görünmeyen ikinci 4.380,00 € tedarikçi ödemesini fark eder.",
+      "Mükerrer kaydı gider değil, tedarikçiden alacak olarak kaydeder ve yazılı olarak iade ya da alacak dekontu ister.",
+      "İki düzeltilmiş bakiyenin kuruşuna kadar eşit olduğunu kontrol eder ve farkı geçici hesapta saklamayı reddeder.",
+      "KDV'nin ödemeye değil faturaya bağlı olduğunu açıklar, sonra mutabakatı ekstreyle birlikte dosyalar."
+    ],
+    "model": "Düzeltilmiş bakiyeler 85.937,20 € ile eşit, yani mutabakat kuruşuna kadar tutuyor. İki başlangıç bakiyesi arasındaki 5.880,80 €'luk fark dört rutin nedenden ve bir önemli nedenden oluşuyor. Bir müşteri 31 Mart'ta 3.640,00 € ödedi. Ben kaydettim, ama banka parayı 2 Nisan'da hesaba geçirdi. Yani bu yoldaki bir para yatırma. İki tedarikçi ödemesi, 1.215,40 € ve 1.000,00 €, defterden çıkmış ama bankada henüz geçmemiş, yani bekliyorlar. Banka ayrıca 118,50 € masraf kesti ve 42,30 € faiz ödedi. İkisi de kasa defterinde yoktu. Önemli olan 4.380,00 €. Ödeme turumuz bir faturayı iki kez göndermiş, ama kasa defterinde tek ödeme görünüyor. Bunu gider olarak yazmam, çünkü bu para karşılığında bir şey almadık. Tedarikçiden alacak kaydederim ve bugün her iki banka referansıyla yazarak iade ya da alacak dekontu isterim. Tek fatura olduğu için tek KDV indirimi var. İkinci ödemede KDV yok. Kayıtlar şöyle: Borç banka masrafları 118,50, alacak banka 118,50. Borç banka 42,30, alacak faiz geliri 42,30. Borç tedarikçiden alacaklar 4.380,00, alacak banka 4.380,00. Farkı geçici hesaba koymam, çünkü bu, sorunun kendisini gizler.",
+    "trap": "Birçok kişi 4.380,00 €'yu gidere ya da geçici hesaba yazar, çünkü ikisi de mutabakatı bitmiş gibi gösterir. Bu, bir tedarikçi borcunu gizler ve mart giderlerini olduğundan yüksek gösterir."
+  },
+  "proof": [
+    "Gerçek bir ay için hazırladığın bir banka mutabakatı, isimler çıkarılmış: zamanlama kalemleri, yaptığın kayıtlar ve iki bakiyenin eşit olduğunu gösteren son kontrol.",
+    "Yazdığın ya da iyileştirdiğin bir ay sonu kapanış kontrol listesi. Her satır için sorumlu, son tarih ve kanıt yazılı olsun.",
+    "Tasarladığın ya da test ettiğin bir kontrol: sorumlusu, ne sıklıkla çalıştığı ve çalıştığını kanıtlayan kayıt."
+  ],
+  "ai": {
+    "helps": "AI, banka satırlarını tutara ve tarihe göre defterdeki satırlarla eşleştirmekte, bir açıklamadan yevmiye kaydı taslağı çıkarmakta ve mutabakatı aritmetik açısından kontrol etmekte hızlıdır. Eşleştirmeden kazanılan zaman, eşleşmeyen kalemlere harcanabilir.",
+    "breaks": "Bir mükerrer kaydı yanlış asıl kayda bağlar, hesap planında olmayan bir hesap kodu uydurur ve bir açığı kapatmak için geçici hesap önerir. Muamelesini değiştiren sözleşmeyi ya da telefonda onaylanan bir ödemeyi göremez.",
+    "prompt": "Ay sonu mutabakatlarını hatalar açısından inceleyen kıdemli bir muhasebecisin.\n\nBağlam: Şirketimiz [ülke] ortamında [iş türü] alanında faaliyet gösteriyor. [tarih] itibarıyla banka ekstresi kapanış bakiyesi [tutar]. Aynı tarihte kasa defteri bakiyesi [tutar]. Bulduğum kalemler aşağıda.\n\nKalemler:\n[kalem, tarih, tutar, banka ya da defter, notum]\n\nŞunları sırayla yap:\n1. Banka bakiyesini yalnızca zamanlama kalemleriyle, kasa defterini de yevmiye kaydı gerektiren kalemlerle düzelt. İki düzeltilmiş bakiyeyi göster.\n2. İki düzeltilmiş bakiyenin kuruşuna kadar eşit olup olmadığını kontrol et. Eşit değilse kalan farkı açıklayabilecek nedenleri listele.\n3. Yevmiye kaydı gerektiren her kalem için borç ve alacak satırlarını yaz. Hesap adlarını benim hesap planımdan kullan.\n4. Mükerrer olabilecek her kalemi işaretle ve nedenini söyle.\n\nBir hesap adı ya da belge eksikse bana sor. Farkı geçici hesaba yazma.",
+    "check": [
+      "İki düzeltilmiş bakiyeyi kendin yeniden hesapla ve yevmiye kayıtlarının kasa defterini banka rakamına kuruşuna kadar taşıdığını doğrula.",
+      "Kayıtlardaki her hesap adının hesap planında var olduğunu kontrol et ve yapay zekânın bir tane uydurmadığından emin ol.",
+      "Bir mükerrer ödemenin gider mi, alacak mı yoksa iade talebi mi olduğunu, önerdiği kaydı kabul etmeden önce sor."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Hangi mutabakat farkını bulmak en uzun sürdü ve neydi?",
+      "why": "Cevap, kişinin bir sistemde arama yapıp yapmadığını ya da yalnızca bulmayı beklediği şeyi kontrol edip etmediğini gösterir."
+    },
+    {
+      "q": "Geçici hesaba ne kaydettin ve onu nasıl kapattın?",
+      "why": "Cevap hiçbir şey ya da uzun bir liste ise kişi sorunları çözmemiş, gizlemiş olabilir."
+    },
+    {
+      "q": "Çalışmanı kim gözden geçiriyor ve sana katılmadıklarında ne oluyor?",
+      "why": "İyi bir muhasebeci yalnızca süreci değil, gözden geçirenin kim olduğunu ve sorun yükseltme yolunu da söyleyebilir."
+    }
+  ],
+  "plan": [
+    "1. gün: Yayımlanmış bir finansal tablo seti al ve tahakkuk eden giderleri ile peşin ödemeleri bul. Her birinin neden var olduğunu bir cümleyle açıkla.",
+    "2. gün: Kendi hazırladığın örnek bir ekstreden banka mutabakatı yap. İçinde bir çift ödeme ve bir kaydedilmemiş masraf olsun. İkisini de bul.",
+    "3. gün: Bu sayfadaki mutabakat vakasını süre tutarak çöz, sonra model cevaba bakmadan her yevmiye kaydını yeniden yaz.",
+    "4. gün: Kendi işinden iki hikâye yaz: önemli hâle gelmeden bulduğun bir hata ve başarısız olan bir kontrol. Her birinde bir sayı ve bir düzeltme olsun.",
+    "5. gün: Ay sonu sürecini muhasebe dışından birine 90 saniyede sesli anlat, kaydet ve hiçbir rakamı değiştirmeyen her adımı çıkar."
+  ],
+  "own": {
+    "line": "Bir ayı kuruşu kuruşuna doğru kapatmayı ve her kaydı gösterebileceğin bir belgeyle açıklamayı öğrenirsin.",
+    "take": [
+      { "skill": "Banka ekstresini her ay eşleştirmek", "use": "Kendi işinin banka ekstresindeki her satırı ayın satış kayıtlarıyla eşleştir; eşleşmeyen tutarı genel hesapta değil ayrı bir listede tut." },
+      { "skill": "Her kayda belge eklemek", "use": "Kendi işinin her giderinin faturasını ay adıyla bir klasöre koy ve neden ödediğini tek satırla yaz." },
+      { "skill": "Tedarikçi faturasını kontrol etmek", "use": "Tedarikçi faturasını kaydetmeden önce tutarını, tarihini ve banka bilgilerini siparişle ve irsaliyeyle karşılaştır; farklıysa düzeltilmiş fatura iste." }
+    ],
+    "gap": "Şirkette bir kontrolör (controller, mali işlerden sorumlu yönetici) ve bir denetçi çalışmanı inceler. Bu iş sana defterleri tek başına imzalamayı ya da vergi dairesine kendi başına cevap vermeyi öğretmez.",
+    "business": ["bookkeeping", "office-automation"],
+    "first": "Kendi banka hesabının geçen ayki ekstresinden on satır al, her birini bir fişle eşleştir ve eşleşmeyenleri bir kağıda yaz."
+  },
+  "sources": [
+    {
+      "title": "Bank reconciliation, OpenStax Financial Accounting",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/8-6-define-the-purpose-of-a-bank-reconciliation-and-prepare-a-bank-reconciliation-and-its-associated-journal-entries",
+      "evidence": "both the bank balance and the company balance will be the same amount",
+      "why": "Zamanlama farklarını ve ardından gelen yevmiye kayıtlarını içeren tam bir mutabakatı adım adım gösterir."
+    },
+    {
+      "title": "Types of adjusting entries, OpenStax Financial Accounting",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/4-2-discuss-the-adjustment-process-and-illustrate-common-types-of-adjusting-entries",
+      "evidence": "Accrued expenses are expenses incurred in a period but have yet to be recorded, and no money has been paid.",
+      "why": "Junior cevabında kullanılan tahakkuk eden gider tanımını verir ve ay sonu kaydını gösterir."
+    },
+    {
+      "title": "Journal entries and T-accounts, OpenStax Financial Accounting",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/3-5-use-journal-entries-to-record-transactions-and-post-to-t-accounts",
+      "evidence": "The debit account title(s) always come first and on the left.",
+      "why": "Vakadaki her düzeltmenin izlediği yevmiye kaydı biçimini gösterir."
+    }
+  ]
+}

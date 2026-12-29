@@ -1,0 +1,142 @@
+{
+  "id": "checkout-timeouts", "kind": "incident", "title": "Checkout is timing out at noon", "level": "senior", "minutes": 25,
+  "from": "Marek, incident lead", "modules": ["observability-incidents", "indexes-transactions", "reliability"],
+  "brief": "12:07. One in five checkouts fails with a timeout. The last release went out at 11:52. Database CPU looks calm. You have the metrics, the logs and the changed file. Tell me what is going on, then what we do first.",
+  "files": [
+    {
+      "path": "checkout.ts", "lang": "ts",
+      "before": [
+        "export async function checkout(cart: Cart, user: User) {",
+        "  const charge = await payments.charge(user, cart.total)",
+        "  return db.transaction(async (tx) => {",
+        "    const order = await tx.orders.insert({ userId: user.id, chargeId: charge.id })",
+        "    await tx.stock.decrement(cart.lines)",
+        "    return order",
+        "  })",
+        "}"
+      ],
+      "code": [
+        "export async function checkout(cart: Cart, user: User) {",
+        "  return db.transaction(async (tx) => {",
+        "    await tx.stock.decrement(cart.lines)",
+        "    const order = await tx.orders.insert({ userId: user.id, status: 'pending' })",
+        "    const charge = await payments.charge(user, cart.total)",
+        "    await tx.orders.update(order.id, { chargeId: charge.id, status: 'paid' })",
+        "    return order",
+        "  })",
+        "}"
+      ]
+    },
+    {
+      "path": "payments.ts", "lang": "ts",
+      "code": [
+        "export const payments = {",
+        "  async charge(user: User, amount: number) {",
+        "    for (let attempt = 0; attempt < 5; attempt++) {",
+        "      const response = await fetch(PROVIDER_URL, {",
+        "        method: 'POST',",
+        "        body: JSON.stringify({ customer: user.paymentId, amount }),",
+        "      })",
+        "      if (response.ok) return response.json()",
+        "    }",
+        "    throw new Error('payment failed')",
+        "  },",
+        "}"
+      ]
+    }
+  ],
+  "signals": [
+    { "name": "Checkout p99", "unit": "ms", "points": [410, 420, 405, 430, 415, 900, 2600, 6100, 9800, 10000, 10000], "mark": 4, "note": "The dashed line is the release at 11:52. Requests are cut at 10 seconds." },
+    { "name": "Payment provider p99", "unit": "ms", "points": [310, 320, 300, 330, 340, 700, 1500, 2300, 2400, 2350, 2400], "mark": 4, "note": "The provider is slower than usual. Its status page is green." },
+    { "name": "Database connections in use", "unit": "of 40", "points": [6, 7, 6, 8, 7, 19, 33, 40, 40, 40, 40], "mark": 4, "note": "The pool holds 40 connections." },
+    { "name": "Database CPU", "unit": "%", "points": [31, 33, 30, 32, 31, 28, 24, 19, 17, 16, 16], "mark": 4, "note": "Lower than normal for noon." }
+  ],
+  "logs": [
+    "12:06:51 WARN  pool   timeout acquiring connection after 5000 ms (in use 40, waiting 212)",
+    "12:06:51 ERROR http   POST /checkout 504 10002 ms",
+    "12:06:52 WARN  db     lock wait 4120 ms on stock sku=TEA-250 held by tx 88121 (idle in transaction)",
+    "12:06:53 INFO  pay    charge ok 2310 ms attempt=2",
+    "12:06:53 ERROR http   GET /products 500 pool timeout",
+    "12:06:54 WARN  db     lock wait 6870 ms on stock sku=TEA-250 held by tx 88121 (idle in transaction)"
+  ],
+  "steps": [
+    {
+      "type": "choose", "say": "Before you open the code: what do these four charts say together?",
+      "options": [
+        { "text": "The database is overloaded and needs a bigger instance before the next peak", "verdict": "bad", "why": "CPU went down. A database with too much work shows the opposite." },
+        { "text": "Requests hold connections while they wait for something else, so the pool runs dry", "verdict": "best", "why": "All 40 connections are in use while CPU falls. They are held, not busy. `idle in transaction` in the logs says the same." },
+        { "text": "The payment provider is down, so every checkout fails until they recover", "verdict": "bad", "why": "The provider answers in about 2.4 seconds. That is slow, but it does not explain why `/products` fails too." },
+        { "text": "Noon traffic is higher than the pool was sized for, so the pool must grow", "verdict": "ok", "why": "The pool is the bottleneck, so the direction is right. But the cause is how long each request holds a connection, and a bigger pool fills up too." }
+      ]
+    },
+    {
+      "type": "find", "say": "Now the code. Mark what caused this and what makes it worse.",
+      "issues": [
+        { "file": "checkout.ts", "at": "const charge = await payments.charge", "severity": "blocker", "title": "A network call inside a database transaction", "why": "The transaction stays open while the provider answers. Each checkout now holds a connection for seconds, not milliseconds. 40 connections are gone at 17 checkouts per second when a charge takes 2.4 seconds.", "fix": "Reserve stock and create a pending order in one short transaction, commit, charge outside, then record the result in a second one." },
+        { "file": "checkout.ts", "at": "await tx.stock.decrement(cart.lines)", "severity": "major", "title": "A hot row is locked for the whole payment", "why": "The stock row of a popular product is locked first and released after the charge. Every other buyer of that product waits in line. The logs show it for `TEA-250`.", "fix": "Keep the lock short: reserve in its own transaction with an expiry, and release the reservation when the payment fails." },
+        { "file": "payments.ts", "at": "for (let attempt = 0; attempt < 5; attempt++)", "severity": "blocker", "title": "Retries without an idempotency key", "why": "A charge that succeeded but answered late is sent again. The customer can pay twice. Five fast retries also push more load onto a provider that is already slow.", "fix": "Send one idempotency key per order, retry only on errors that are safe to repeat, and add backoff with jitter." },
+        { "file": "payments.ts", "at": "const response = await fetch(PROVIDER_URL, {", "severity": "major", "title": "No timeout on the provider call", "why": "One hanging call holds its transaction until the server gives up. The caller decides how long to wait, not the provider.", "fix": "Pass `signal: AbortSignal.timeout(3000)` and count the time against a budget for the whole request." }
+      ],
+      "clean": [
+        { "file": "checkout.ts", "at": "status: 'pending'", "why": "A pending state is a good idea. It is what lets you move the charge out of the transaction." }
+      ]
+    },
+    {
+      "type": "choose", "say": "It is 12:15 and customers are waiting. What do you do first?",
+      "options": [
+        { "text": "Raise the pool from 40 to 200 connections and watch the timeouts", "verdict": "bad", "why": "The lock on the hot row stays, and 200 open transactions can push the database over its own limits. You trade one outage for a bigger one." },
+        { "text": "Move the charge out of the transaction and ship that fix right now", "verdict": "ok", "why": "It is the right fix and the wrong moment. It changes the money path under pressure while a known good version exists." },
+        { "text": "Roll back the 11:52 release, then check for customers who paid twice or without an order", "verdict": "best", "why": "The old order of calls held no connection during the charge. Rolling back is quick and known, and the money needs a check because retries and cut requests already happened." },
+        { "text": "Restart the service to free the connections and keep the release", "verdict": "bad", "why": "The pool empties and fills again within minutes. A restart also cuts payments that are in progress." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Service is back. Write the charge function we should have had: same key on every attempt, retry only when it can help, and never wait forever.", "file": "charge.ts", "exports": ["charge"],
+      "starter": [
+        "type Reply = { status: number; id?: string }",
+        "type Send = (body: { amount: number; key: string }) => Promise<Reply>",
+        "",
+        "export async function charge(send: Send, orderId: string, amount: number, wait: (ms: number) => Promise<void>) {",
+        "  for (let attempt = 0; attempt < 5; attempt++) {",
+        "    const reply = await send({ amount, key: String(Math.random()) })",
+        "    if (reply.status === 200) return reply.id",
+        "  }",
+        "  throw new Error('payment failed')",
+        "}"
+      ],
+      "solution": [
+        "type Reply = { status: number; id?: string }",
+        "type Send = (body: { amount: number; key: string }) => Promise<Reply>",
+        "",
+        "const retryable = (status: number) => status === 429 || status >= 500",
+        "",
+        "export async function charge(send: Send, orderId: string, amount: number, wait: (ms: number) => Promise<void>) {",
+        "  for (let attempt = 0; attempt < 3; attempt++) {",
+        "    if (attempt) await wait(200 * 2 ** attempt * (0.5 + Math.random() / 2))",
+        "    const reply = await send({ amount, key: orderId })",
+        "    if (reply.status === 200) return reply.id",
+        "    if (!retryable(reply.status)) throw new Error(`payment refused: ${reply.status}`)",
+        "  }",
+        "  throw new Error('payment unknown, reconcile before you try again')",
+        "}"
+      ],
+      "tests": [
+        { "name": "Every attempt sends the same key", "code": "const keys = []; await charge(async (b) => { keys.push(b.key); return { status: keys.length < 3 ? 503 : 200, id: 'c1' } }, 'order-7', 900, async () => {}); eq(new Set(keys).size, 1)" },
+        { "name": "A declined card is not retried", "code": "let calls = 0; try { await charge(async () => { calls++; return { status: 402 } }, 'o', 1, async () => {}) } catch {} eq(calls, 1)" },
+        { "name": "It waits between attempts", "code": "const waits = []; let n = 0; await charge(async () => ({ status: ++n < 3 ? 500 : 200, id: 'c' }), 'o', 1, async (ms) => { waits.push(ms) }); eq(waits.length, 2); ok(waits.every((ms) => ms > 0))" },
+        { "name": "It gives up after a few attempts", "code": "let calls = 0; let failed = false; try { await charge(async () => { calls++; return { status: 503 } }, 'o', 1, async () => {}) } catch { failed = true } ok(failed, 'expected an error'); ok(calls <= 4, `sent ${calls} requests`)" }
+      ],
+      "hints": ["Which value is the same for every attempt of one order, and different for another order?", "4xx answers other than 429 will not change on a second try."],
+      "note": "After the last failed attempt the state is unknown, not failed: the provider may have charged the card. That is why the message asks for reconciliation. In the real client, `send` also carries a timeout."
+    },
+    {
+      "type": "answer", "say": "Give me the update for the company channel. Support and the board read it.",
+      "points": ["Impact in customer terms, with a time range", "Current state: service restored or not", "Cause in one sentence without blame", "What is still unknown, above all double charges", "The next update time or the next action with an owner"],
+      "model": "From 11:52 to 12:19 about one in five checkouts failed, and some product pages did not load. Service is back to normal after we rolled back today's release. The release kept database connections open while we waited for the payment provider, and a slow provider then used all of them. We are checking whether any customer was charged twice or has a payment without an order. Support gets that list first. Next update at 13:00."
+    }
+  ],
+  "debrief": {
+    "strong": "Reads low CPU with a full pool as waiting, restores service with the smallest known step, and treats payments in an unknown state as part of the incident.",
+    "weak": "Scales the database, debugs in production while customers wait, or closes the incident without looking at the money."
+  }
+}

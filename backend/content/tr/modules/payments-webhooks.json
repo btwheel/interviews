@@ -1,0 +1,266 @@
+{
+  "id": "payments-webhooks",
+  "summary": "Parayı bir kez almak: ödeme durumları, idempotency key'ler, imzalı webhook'lar, mutabakat, iadeler ve kart verisinin PCI kapsamı.",
+  "signal": "Bir ödemenin ortak bir işlem paylaşmayan iki sistemden geçtiğini biliyorsun, bu yüzden her adımı tekrarlanabilir, sırası değişebilir veya sonradan kontrol edilebilir olacak şekilde tasarlarsın.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "API v1'de Stripe, bir idempotency key ile yapılan ilk isteğin durum kodunu ve gövdesini saklar. Aynı key ile yapılan tekrar denemeler bu kayıtlı yanıtı döndürür.",
+      "Stripe, canlı modda bir webhook teslimini üç güne kadar yeniden dener, bu yüzden handler'ın aynı olayı birden fazla kez alabileceğini hesaba katmalısın.",
+      "Stripe webhook olaylarının sırasını garanti etmez, bu yüzden handler bir olayın diğerinden önce geleceğini varsaymamalıdır.",
+      "Stripe-Signature başlığı, zaman damgası ve ham istek gövdesi üzerinde SHA-256 ile hesaplanmış bir HMAC taşır. Resmi kütüphaneler bunu varsayılan olarak 5 dakikalık tolerans içinde kabul eder.",
+      "Stripe tutarları, para biriminin en küçük biriminde tam sayılardır. Yani 1000, 10 USD'dir ve JPY'nin ondalığı olmadığı için 500, 500 JPY'dir.",
+      "succeeded durumundaki bir PaymentIntent, ödeme akışının tamamlandığı anlamına gelir. Reddedilen bir deneme ise onu requires_payment_method durumuna geri döndürür."
+    ],
+    "explain": [
+      "Bir sipariş neden doğrulanmış bir webhook'tan ya da ödemenin sunucu tarafında okunmasından paid durumuna geçmeli, asla tarayıcı yönlendirmesinden değil.",
+      "Bir state guard, sırası bozuk olayları nasıl zararsız no-op işlemlere çevirir.",
+      "Bir iadenin neden kendi kaydına ihtiyacı olduğunu ve kısmi bir iadenin sipariş toplamını nasıl değiştirmeden bıraktığını.",
+      "Barındırılan veya gömülü bir ödeme sayfası PCI DSS kapsamını nasıl küçültür ve yine de neyin senin kapsamında kaldığını.",
+      "Gece yapılan mutabakatın, idempotency key'lerin ve webhook'ların göremediği boşlukları neden bulduğunu."
+    ],
+    "lookup": [
+      "Kullandığın entegrasyonun API sürümündeki PaymentIntent durumlarının tam listesi.",
+      "Endpoint'inin aldığı yapılandırılmış webhook olay türleri ve her biri için olay adları.",
+      "Her para birimi ve ödeme yöntemi için minimum ve maksimum tahsilat tutarı.",
+      "İadeler için hata nedenleri ve fonları bekleyen bir iadenin başarısız olduğu 45 günlük sınır.",
+      "Sağlayıcının webhook endpoint'leri için istediği TLS sürümü. Stripe, ödeme sayfaları için TLS 1.2 veya üstünü belirtir."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Webhook'ların tekrarlarını, sırasını ve yeniden denemelerini yönet",
+      "why": "Sağlayıcının tekrarlanan olaylar, sırasız teslim ve yeniden deneme penceresi için kendi kuralları. Handler'ının nasıl davranması gerektiğini bunlar belirler.",
+      "url": "https://docs.stripe.com/webhooks",
+      "source": "Stripe documentation"
+    },
+    {
+      "topic": "Idempotency-Key HTTP başlığı",
+      "why": "Bir key'i istemcinin ürettiği bir değer olarak tanımlayan ve sunucunun farklı bir içerikle key yeniden kullanımını reddetmesi gerektiğini söyleyen standart taslağı.",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+      "source": "IETF Internet-Draft"
+    },
+    {
+      "topic": "PCI DSS neleri kapsar",
+      "why": "Standart kimlere uygulanır ve kart verisi işleyen her sistemin neden denetime dahil olduğu.",
+      "url": "https://www.pcisecuritystandards.org/pci_security/",
+      "source": "PCI Security Standards Council"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "payment intent",
+      "meaning": "Sağlayıcının, bir ödeme tahsilatı denemesinin kaydı. Tanımlı bir yaşam döngüsünde ilerleyen bir durumu vardır.",
+      "say": "PaymentIntent, bir kart eklenene kadar requires_payment_method durumunda kalır. Bu yüzden siparişi yalnızca succeeded durumundan sonra paid olarak işaretleriz."
+    },
+    {
+      "term": "idempotency key",
+      "meaning": "İstemcinin gönderdiği, sunucunun tekrarlanan isteği aynı istek gibi ele almasını sağlayan benzersiz bir değer.",
+      "say": "Her sipariş denemesi için bir idempotency key üretiyoruz. Böylece zaman aşımından sonraki bir tekrar ikinci bir tahsilat oluşturamaz."
+    },
+    {
+      "term": "webhook signature",
+      "meaning": "Bir olayın sağlayıcıdan geldiğini ve yolda değiştirilmediğini kanıtlayan, bir başlıkta taşınan imza.",
+      "say": "Handler, imzası aldığı ham gövdeyle eşleşmeyen her webhook'u reddeder."
+    },
+    {
+      "term": "webhook event id",
+      "meaning": "Her olayın benzersiz kimliği. Handler, zaten uyguladığı bir teslimi tanımak için bunu saklar.",
+      "say": "Her event id'yi sipariş değişikliğiyle aynı transaction içinde saklıyoruz, böylece bir tekrar no-op olur."
+    },
+    {
+      "term": "out-of-order event",
+      "meaning": "Sağlayıcı teslim sırasını garanti etmediği için, aynı nesnenin daha sonraki bir olayından sonra gelen bir olay.",
+      "say": "Bir iade olayı başarı olayından önce gelebilir. Bu yüzden handler siparişi değiştirmeden önce mevcut durumu kontrol eder."
+    },
+    {
+      "term": "at-least-once",
+      "meaning": "Bir olayın en az bir kez, bazen birden fazla kez ulaştığı bir teslim garantisi. Alıcı tekrarları ele almalıdır.",
+      "say": "Webhook'lar tekrar edebilir. Bu yüzden handler aynı olayda iki kez çalıştığında aynı sonucu vermelidir."
+    },
+    {
+      "term": "minor units",
+      "meaning": "Bir para biriminin en küçük birimi, örneğin kuruş. Ondalıklı sayı yerine tam sayı olarak saklanır.",
+      "say": "On euro doksan dokuz sent için 1099 saklıyoruz, asla kayan noktalı bir sayı kullanmıyoruz."
+    },
+    {
+      "term": "reconciliation",
+      "meaning": "Sağlayıcının kayıtlarını kendi kayıtlarımızla kimlik ve tutar üzerinden eşleştirerek her farkı bulmak.",
+      "say": "Her gece sağlayıcının ödemelerini siparişlerimizle karşılaştırıp her farkı inceleme için listeliyoruz."
+    },
+    {
+      "term": "refund",
+      "meaning": "Başarılı bir ödemenin tamamının veya bir kısmının orijinal ödeme yöntemine geri dönmesi.",
+      "say": "Kısmi bir iade kendi kaydını alır. Sipariş, finans onaylayana kadar orijinal toplamını korur."
+    },
+    {
+      "term": "hosted checkout",
+      "meaning": "Sağlayıcının sunduğu bir ödeme sayfası. Müşteri kart bilgilerini kendi sayfana değil, sağlayıcının sayfasına girer.",
+      "say": "Sağlayıcının barındırdığı checkout'u kullanıyoruz. Bu yüzden sunucularımız hiçbir zaman kart numarası almaz ve PCI kapsamımız küçük kalır."
+    },
+    {
+      "term": "PCI DSS",
+      "meaning": "Ödeme hesabı verisini saklayan, işleyen veya ileten her kuruluşa uygulanan Payment Card Industry Data Security Standard.",
+      "say": "Kart verisini sağlayıcının sayfası aldığı için kendi sistemlerimizde PCI DSS'in tam kapsamından kaçınıyoruz."
+    }
+  ],
+  "ai": {
+    "scenario": "Mağazan her siparişi bir ödeme sağlayıcısına gönderiyor ve webhook'tan sonra paid olarak işaretliyor. İstemci zaman aşımına uğradıktan sonra bir müşteri iki kez tahsil edildi, bazı ödenmiş siparişler hâlâ pending görünüyor. Düzeltmenin taslağını çıkarması için bir asistana soruyorsun.",
+    "context": [
+      "Sağlayıcı, API sürümü ve endpoint'inin aldığı webhook olayları",
+      "Idempotency key'in nerede üretildiği ve nerede saklandığı",
+      "Sipariş durumları ve aralarındaki izin verilen geçişler",
+      "Web framework'ünün, handler'ın okumasından önce ham istek gövdesini değiştirip değiştirmediği",
+      "Veritabanının kullandığı tutar türü ve para birimi kodu"
+    ],
+    "weak": "Müşterilerin iki kez tahsil edilmemesi ve ödeme yaptıklarında siparişlerin güncellenmesi için ödeme kodumuzu düzelt.",
+    "strong": "Bir ödeme düzeltmesinin gözden geçiren kişisi gibi davran. Yalnızca gerekeni değiştir ve her değişikliği listele.\n\nYığın: Express ile Node API, Postgres ve barındırılan Checkout ile Stripe. Yalnızca EUR. Tutarlar sent cinsinden tam sayılar olarak saklanır.\nSorun: istemci zaman aşımına uğradıktan sonra tekrar deneme ikinci bir ödeme denemesi oluşturdu. Bazı ödenmiş siparişler hâlâ pending görünüyor.\nKurallar: (1) Sipariş denemesi başına bir idempotency key üret ve istek gönderilmeden önce siparişe kaydet. (2) Webhook handler, herhangi bir ayrıştırma yapmadan önce Stripe-Signature başlığını ham istek gövdesine karşı doğrular. (3) Her event id yalnızca bir kez işlenir ve bu, sipariş değişikliğiyle aynı veritabanı transaction'ında yapılır. (4) Bir sipariş yalnızca mevcut durumu pending ise paid olur. (5) Başarı sayfası hiçbir zaman bir siparişi paid olarak işaretlemez.\nGörevler:\n1. Bir sipariş için çağrı sırasını, her adımdaki key ile birlikte göster.\n2. Bir tekrar denemenin veya geç gelen bir olayın ikinci bir tahsilata yol açabileceği ya da bir siparişi değişmeden bırakabileceği her yeri göster.\n3. Handler kodunu ver ve yaptığı her kontrolün adını yaz.\n4. Sağlayıcının test modunda çalıştırılacak testleri ve her birinin neyi kanıtladığını listele.\nBir detay eksikse bana sor. Bir tutarı, durum adını veya yapılandırma değerini tahmin etme.",
+    "why": [
+      "Yığın, tutar türü ve beş kural adlandırıldığı için model farklı bir tasarım uyduramaz.",
+      "Kural 1, key'i tek bir deneme için sabit tutar. Zaman aşımından sonra çift tahsilatın olağan nedeni budur.",
+      "Kural 2 kontrollerin sırasını belirler, çünkü ayrıştırılıp yeniden serileştirilmiş bir gövde imza doğrulamasında başarısız olur.",
+      "Önce çağrı sırasını istemek, modelin geç bir olayın durum kontrol edilmeden önce siparişe nasıl ulaşabileceğini göstermesini sağlar."
+    ],
+    "checks": [
+      "Sağlayıcının adını, API sürümünü ve kodun kullandığı olayları belirttin mi?",
+      "Sipariş denemesi başına bir idempotency key'i ve isteği göndermeden önce saklanmasını şart koştun mu?",
+      "İmza kontrolünün ayrıştırmadan önce ham gövde üzerinde yapılmasını şart koştun mu?",
+      "Event id'lerin sipariş değişikliğiyle aynı transaction içinde saklanmasını şart koştun mu?",
+      "Siparişin başarı sayfasından paid olarak işaretlenmesini yasakladın mı?",
+      "Modele eksik değerleri tahmin etmek yerine sormasını söyledin mi?"
+    ],
+    "verify": [
+      "Aynı webhook olayını sağlayıcının test modunda iki kez tekrar oynat ve siparişin yalnızca bir kez değiştiğini doğrula.",
+      "Ödeme isteğinden sonra bir zaman aşımı zorla, aynı key ile yeniden dene ve siparişin yalnızca bir ödemesi olduğunu doğrula.",
+      "Yanlış imzalı bir webhook gönder ve handler'ın 400 döndüğünü ve hiçbir şeyi değiştirmediğini doğrula.",
+      "Sağlayıcı kayıtlarında karşılığı olmayan, paid olarak işaretlenmiş siparişleri sorgula.",
+      "Bilinen test ödemeleri olan bir günde mutabakat işini çalıştır ve hiçbir fark listelemediğini doğrula."
+    ],
+    "human": [
+      "İşletme hangi sipariş durumlarını kabul ediyor ve manuel iadeyi kim onaylıyor?",
+      "Bekleyen bir sipariş, bir kişi tarafından incelenmeden önce ne kadar bekleyebilir ve bu sırada müşteri ne görür?",
+      "Bekleyen bir sipariş paid olarak gösterilebilir mi? Bu teknik değil, ürün ve hukuki bir karar."
+    ]
+  },
+  "find": [
+    {
+      "need": "Hangi PaymentIntent durumları var ve her biri sonrasında neye izin veriyor?",
+      "how": "Yaşam döngüsü tablosunu oku ve her durumu, onu izleyebilecek tek adımla birlikte yaz.",
+      "url": "https://docs.stripe.com/payments/paymentintents/lifecycle",
+      "source": "Stripe documentation"
+    },
+    {
+      "need": "Bir webhook imzası nasıl doğrulanır ve ham baytlar neden önemlidir",
+      "how": "Manuel doğrulama adımlarını oku, sonra handler'ını resmi kütüphane çağrısıyla karşılaştır.",
+      "url": "https://docs.stripe.com/webhooks",
+      "source": "Stripe documentation"
+    },
+    {
+      "need": "Bir idempotency key neyi garanti etmelidir",
+      "how": "Taslağın farklı bir içerikle yeniden kullanım kuralını oku ve sağlayıcının belgelenmiş davranışıyla karşılaştır.",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe documentation"
+    },
+    {
+      "need": "Sunucularımız hangi kart verisini tutabilir ve PCI kapsamı neleri kapsar",
+      "how": "PCI genel bakışını, sonra Stripe güvenlik rehberini oku ve veritabanının saklamasına izin verilen alanları listele.",
+      "url": "https://docs.stripe.com/security/guide",
+      "source": "Stripe documentation"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir müşteri zaman aşımından sonra iki kez tahsil edildiğini söylüyor. Önce neyi kontrol edersin?",
+      "level": "mid",
+      "listening": "Aday, koda dokunmadan önce istemci tekrarını, idempotency key'i ve sağlayıcının kayıtlarını birbirinden ayırır.",
+      "answer": "Önce sağlayıcının kayıtlarını bizimkilerle karşılaştırırım. Sağlayıcının iki başarılı tahsilat oluşturup oluşturmadığını, yoksa kodumuzun tek istek gönderdiğini ve kartı başka bir şeyin tahsil ettiğini anlamak isterim. Zaman aşımından sonra olağan neden, idempotency key olmadan ya da her denemede yeni bir key ile yapılan tekrardır, çünkü o zaman sağlayıcı tekrarı tanıyamaz. Bu yüzden key'in nerede üretildiğini kontrol ederim. Sipariş denemesi başına bir kez üretilmeli, istek gönderilmeden önce saklanmalı ve her tekrarda yeniden kullanılmalıdır. Sonra çift tahsilatı kendi kaydıyla iade ederim ve bir sonraki boşluğun bir gün içinde görünmesi için gece mutabakatı eklerim. Bedeli, key'ler ve sonuçlar için bir tablo daha olmasıdır. Bu olmadan bir zaman aşımı, müşterinin harcamak istemediği parayı kaybetmesine yol açabilir.",
+      "followups": [
+        "İdempotency key'leri ne kadar süre saklarsın?",
+        "Bir iadenin müşteriye ulaştığını nasıl doğrularsın?"
+      ],
+      "redflags": [
+        "İsteği her seferinde yeni bir key ile yeniden dener",
+        "Kayıt veya kontrol olmadan çift tahsilatı iade eder"
+      ]
+    },
+    {
+      "q": "Olaylar geç, iki kez veya sırasız geldiğinde webhook handler'ını nasıl doğru yaparsın?",
+      "level": "senior",
+      "listening": "Aday, webhook'u durumu kontrol etme sinyali olarak ele alır ve her yazmayı tekrara karşı güvenli yapar.",
+      "answer": "Her webhook'u tam gerçek olarak değil, bir şeyin değiştiğine dair bir bildirim olarak ele alırım. Önce handler, Stripe-Signature başlığını ham gövdeye karşı doğrular ve eşleşmeyen her şeyi reddeder. Sonra olay id'sini kaydeder ve siparişi tek bir veritabanı transaction'ında değiştirir. Böylece aynı olayın tekrar teslimi id'yi bulur ve hiçbir şey yapmaz. Teslim sırası garanti edilmediği için handler hiçbir zaman varış sırasına güvenmez. Siparişin mevcut durumunu okur ve yalnızca izin verilen geçişlerle ilerletir. Bir iade olayı başarı olayından önce gelirse, iadeyi kaydeder ve ödeme durumu eşleşene kadar bekler ya da nesneyi API'den okur. Hızlıca 2xx döner ve yavaş işleri bir kuyruğa devreder, çünkü canlı modda sağlayıcı başarısız teslimleri üç güne kadar yeniden dener. Bedeli, bir siparişin kısa süre pending kalabilmesi ve ürünün bu durumu dürüstçe göstermesi gerekmesidir.",
+      "followups": [
+        "Kuyruk nerede durur ve başarısız olursa ne olur?",
+        "Bir hata düzeltmesinden sonra olayları nasıl yeniden oynatırsın?"
+      ],
+      "redflags": [
+        "Olayların varış sırasına güvenir",
+        "İmzayı doğrulamadan önce siparişi paid olarak işaretler"
+      ]
+    },
+    {
+      "q": "Kart numaraları neden kendi sunucularımıza hiç ulaşmamalı ve bu neyi değiştirir?",
+      "level": "mid",
+      "listening": "Aday, kart verisi işlemenin PCI maliyetini bilir ve bundan kaçınan bir tasarım seçer.",
+      "answer": "Kart numaraları bir ödemenin en hassas parçasıdır. PCI DSS, ödeme hesabı verisini saklayan, işleyen veya ileten her kuruluşa uygulanır. Stripe'ın güvenlik rehberi ise hassas kart verisini doğrudan işleyen bir işletmenin 300'den fazla güvenlik kontrolünü karşılamak zorunda kalabileceğini belirtir. Bu yüzden sağlayıcının barındırdığı checkout'u veya gömülü alanları kullanırım. Müşteri kart numarasını sağlayıcının sunduğu bir sayfaya girer, sunucum yalnızca ödeme için bir tanımlayıcı alır. Veritabanım kart numarası içermez ve kapsamım yalnızca siparişe dokunan parçalarla sınırlı kalır. Bu sorumluluklarımı ortadan kaldırmaz. Yine TLS 1.2 veya üstünü kullanırım, gizli anahtarlarımı korurum ve uyumluluğumu her yıl beyan ederim. Bedeli, form düzeni üzerinde daha az kontrole sahip olmaktır.",
+      "followups": [
+        "Ne zaman kendi kart formunu yazarsın?",
+        "Bir tahsilattan sonra hangi kart verisini saklayabilirsin?"
+      ],
+      "redflags": [
+        "Zaman kazanmak için kart numaralarını kendi API'sine gönderir",
+        "Bir sağlayıcı kullanıldığı için PCI'nin uygulanmadığını söyler"
+      ]
+    },
+    {
+      "q": "Sağlayıcıdaki paranın sistemindeki siparişlerle eşleştiğini nasıl kanıtlarsın?",
+      "level": "senior",
+      "listening": "Aday, webhook'ların hiç başarısız olmayacağına güvenmeden bir mutabakat döngüsü kurar.",
+      "answer": "Mutabakatı bir temizlik işi değil, bir kontrol olarak görüyorum. Her gece o günün sağlayıcı ödeme ve iade kayıtlarını çekip her birini tanımlayıcısıyla bir siparişe eşleştiriyorum ve tutarı minör birim ve para birimi cinsinden karşılaştırıyorum. Karşılığı olmayan her kayıt, sahibi ve durumu olan bir kuyrukta istisna olur. Idempotency key'ler ve webhook'lar boşlukların çoğunu önler. Ama kaybolan bir olay, handler'daki bir hata ya da panelde yapılan manuel bir işlem yine de boşluk yaratabilir ve gecelik kontrol bunu bir gün içinde bulur. Ayrıca yakalanan toplamı, sağlayıcının bildirdiği ödemeyle de karşılaştırırım, çünkü ücretler ve kur dönüşümü ulaşan tutarı değiştirir. Bedeli, işin net bir sahibinin olmasıdır. Sahibi yoksa rapor yazılır ama kimse okumaz.",
+      "followups": [
+        "Bir haftadan eski olan bir istisnayla ne yaparsın?",
+        "Oluşturulduktan sonra başarısız olan iadeleri nasıl mutabakata bağlarsın?"
+      ],
+      "redflags": [
+        "Webhook'ların asla kaybolmadığını varsayar",
+        "Yalnızca toplamları karşılaştırır, tanımlayıcıyla eşleştirme yapmaz"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Receive Stripe events in your webhook endpoint",
+      "url": "https://docs.stripe.com/webhooks",
+      "source": "Stripe",
+      "why": "İmza kontrolü, yeniden deneme penceresi, tekrar ve sıra kuralları. Olayları gönderen sağlayıcı tarafından yazılmıştır."
+    },
+    {
+      "kind": "docs",
+      "title": "Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe",
+      "why": "Tekrarlanan bir istek için kayıtlı sonucun nasıl döndüğü ve bir key farklı parametrelerle kullanıldığında ne olduğu."
+    },
+    {
+      "kind": "docs",
+      "title": "Refund and cancel payments",
+      "url": "https://docs.stripe.com/refunds",
+      "source": "Stripe",
+      "why": "Kısmi ve tam iadeler, başarısız iadeler ve iade tablonu belirleyen, dinlenmesi gereken olaylar."
+    },
+    {
+      "kind": "docs",
+      "title": "Integration security guide",
+      "url": "https://docs.stripe.com/security/guide",
+      "source": "Stripe",
+      "why": "Hangi kart verisinin saklanmasının güvenli olduğu ve düşük riskli bir entegrasyonun PCI yükümlülüklerini nasıl azalttığı."
+    },
+    {
+      "kind": "docs",
+      "title": "The Idempotency-Key HTTP Header Field",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+      "source": "IETF",
+      "why": "Key için standart taslağı. Farklı bir içerikle yeniden kullanılan bir key'in reddedilmesi kuralı dahil."
+    }
+  ]
+}

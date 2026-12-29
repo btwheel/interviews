@@ -1,0 +1,199 @@
+{
+  "id": "n-plus-one",
+  "kind": "review",
+  "title": "40.001 sorgu çalıştıran müşteri listesi",
+  "level": "junior",
+  "minutes": 15,
+  "from": "Elif, backend lideri",
+  "modules": [
+    "indexes-transactions",
+    "data-modeling"
+  ],
+  "brief": "Müşteri listesi artık her müşterinin son siparişini gösteriyor. Staging'de 50 müşteriyle iyi görünüyordu. Üretimde 40.000 müşteri var ve sayfa zaman aşımına uğruyor. Pull request birleşmeden önce incele.",
+  "files": [
+    {
+      "path": "customers.ts",
+      "lang": "ts",
+      "before": [
+        "export async function listCustomers(db: Db) {",
+        "  return db.customers.findMany({ orderBy: { id: 'asc' } })",
+        "}"
+      ],
+      "code": [
+        "export async function listCustomers(db: Db) {",
+        "  const customers = await db.customers.findMany({ orderBy: { id: 'asc' } })",
+        "  await Promise.all(customers.map(async (c) => {",
+        "    c.lastOrder = await db.orders.findFirst({",
+        "      where: { customerId: c.id },",
+        "      orderBy: { createdAt: 'desc' },",
+        "    })",
+        "  }))",
+        "  return customers",
+        "}"
+      ]
+    },
+    {
+      "path": "schema.sql",
+      "lang": "sql",
+      "code": [
+        "CREATE TABLE customers (",
+        "  id    bigint PRIMARY KEY,",
+        "  name  text NOT NULL",
+        ");",
+        "",
+        "CREATE TABLE orders (",
+        "  id          bigint PRIMARY KEY,",
+        "  customer_id bigint NOT NULL REFERENCES customers (id),",
+        "  total_cents integer NOT NULL,",
+        "  created_at  timestamptz NOT NULL",
+        ");",
+        "",
+        "CREATE INDEX orders_created_at_idx ON orders (created_at);"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Pull request'i oku. Sayfayı yavaşlatan her satırı işaretle ve bir sayfa yüklemesinin kaç sorgu çalıştırdığını yaz.",
+      "issues": [
+        {
+          "file": "customers.ts",
+          "at": "c.lastOrder = await db.orders.findFirst({",
+          "severity": "blocker",
+          "title": "Müşteri başına bir sorgu",
+          "why": "Döngü, her müşteri için veritabanına ayrı ayrı sorar. 40.000 müşteriyle bir sayfa yüklemesi 40.001 sorgu çalıştırır. Sorgu başına bir milisaniye bile olsa, tek bir sayfa için 40 saniyelik veritabanı işi demektir.",
+          "fix": "Tüm müşteriler için en yeni siparişi tek bir sorguda oku, sonra sonucu bellekte ilişkilendir."
+        },
+        {
+          "file": "customers.ts",
+          "at": "const customers = await db.customers.findMany({ orderBy: { id: 'asc' } })",
+          "severity": "major",
+          "title": "Limit ve sayfalama yok",
+          "why": "Endpoint her müşteriyi tek bir yanıtta döndürüyor. Bellek ve yanıt boyutu tablo büyüdükçe artar, gönderme süresi de öyle.",
+          "fix": "take ve cursor ekle, sonraki cursor'u döndür ve sayfanın her seferinde yalnızca bir sayfa istemesini sağla."
+        },
+        {
+          "file": "schema.sql",
+          "at": "CREATE INDEX orders_created_at_idx ON orders (created_at);",
+          "severity": "major",
+          "title": "Index arama ile uyuşmuyor",
+          "why": "Sorgu customer_id ile filtreliyor ve created_at ile sıralıyor, ama yalnızca created_at üzerinde bir index var. Bir yıl önce sipariş vermiş bir müşteri için planner yalnızca o index'i gezip filtreleyebilir, yani önce daha yeni olan her siparişi okur.",
+          "fix": "Her arama tek ve kısa bir aralık olsun diye (customer_id, created_at) üzerine bir index ekle."
+        },
+        {
+          "file": "customers.ts",
+          "at": "await Promise.all(customers.map(async (c) => {",
+          "severity": "major",
+          "title": "Her müşteri sorgusu aynı anda başlıyor",
+          "why": "Promise.all 40.000 sorguyu bir arada gönderiyor. Her biri havuzdan bir bağlantı alıyor, bu yüzden havuz istek boyunca dolu kalıyor ve diğer sayfalar bağlantı için bekliyor.",
+          "fix": "Aramayı tek bir sorgu olarak yap, böylece paralel çalıştırılacak bir şey kalmasın."
+        }
+      ],
+      "clean": [
+        {
+          "file": "customers.ts",
+          "at": "orderBy: { createdAt: 'desc' },",
+          "why": "En yeniden eskiye doğru sıralamak doğru. Bu sıralamanın ilk satırı son sipariştir."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Yazar sayfayı nasıl hızlandıracağını soruyor. Hangi cevabı verirsin?",
+      "options": [
+        {
+          "text": "Servisi daha büyük bir veritabanı instance'ına taşı, 40.001 sorgu daha çabuk bitsin",
+          "verdict": "bad",
+          "why": "Sorgular yine müşteri başına bir kez çalışır. Daha büyük bir instance yalnızca her birini hızlandırır, havuz yine dolar."
+        },
+        {
+          "text": "Her müşterinin son siparişini on dakika cache'le, döngü veritabanına daha az gitsin",
+          "verdict": "ok",
+          "why": "Yükü azaltır, ama cache kaçırıldığında döngü yine çalışır. Önce sorgunun şeklini düzelt, hâlâ gerekiyorsa sonra cache ekle."
+        },
+        {
+          "text": "Döngüyü, pencere fonksiyonu kullanarak müşteri başına en yeni siparişi döndüren tek bir sorguyla değiştir",
+          "verdict": "best",
+          "why": "Tek sorgu, tek gidiş-dönüş ve işi müşteri ile tarih üzerindeki index yapar. Düzeltme budur."
+        },
+        {
+          "text": "Müşteri başına sorguları on'lu gruplar halinde çalıştır, böylece havuz hiç tam dolmasın",
+          "verdict": "bad",
+          "why": "Sayfa yine 40.000 sorgu çalıştırır. Gruplamak havuz sorununu gizler ve yavaş şekli korur."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "attachLast'i yaz. Tüm müşterileri ve tüm siparişleri alır, siparişler üzerinde tek bir geçiş yapar ve her müşterinin en yeni siparişini ilişkilendirir.",
+      "file": "attach-last.ts",
+      "exports": [
+        "attachLast"
+      ],
+      "starter": [
+        "type Customer = { id: number }",
+        "type Order = { id: number; customerId: number; createdAt: number }",
+        "",
+        "export function attachLast<C extends Customer>(customers: C[], orders: Order[]) {",
+        "  const latest = new Map<number, Order>()",
+        "  for (const order of orders) {",
+        "    if (!latest.has(order.customerId)) latest.set(order.customerId, order)",
+        "  }",
+        "  return customers.map((c) => ({ ...c, lastOrder: latest.get(c.id) ?? null }))",
+        "}"
+      ],
+      "solution": [
+        "type Customer = { id: number }",
+        "type Order = { id: number; customerId: number; createdAt: number }",
+        "",
+        "export function attachLast<C extends Customer>(customers: C[], orders: Order[]) {",
+        "  const latest = new Map<number, Order>()",
+        "  for (const order of orders) {",
+        "    const seen = latest.get(order.customerId)",
+        "    if (!seen || order.createdAt > seen.createdAt) latest.set(order.customerId, order)",
+        "  }",
+        "  return customers.map((c) => ({ ...c, lastOrder: latest.get(c.id) ?? null }))",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "Listenin sırası ne olursa olsun en yeni sipariş kazanır",
+          "code": "const out = attachLast([{ id: 7 }], [{ id: 1, customerId: 7, createdAt: 100 }, { id: 2, customerId: 7, createdAt: 300 }, { id: 3, customerId: 7, createdAt: 200 }]); eq(out[0].lastOrder.id, 2)"
+        },
+        {
+          "name": "Siparişi olmayan müşteri null alır",
+          "code": "const out = attachLast([{ id: 7 }, { id: 8 }], [{ id: 1, customerId: 7, createdAt: 100 }]); eq(out[1].lastOrder, null)"
+        },
+        {
+          "name": "Her müşteri yalnızca kendi siparişini alır",
+          "code": "const out = attachLast([{ id: 7 }, { id: 8 }], [{ id: 1, customerId: 8, createdAt: 50 }, { id: 2, customerId: 7, createdAt: 60 }]); eq(out.map((c) => c.lastOrder.id), [2, 1])"
+        },
+        {
+          "name": "Müşteriler sıralarını ve alanlarını korur",
+          "code": "const out = attachLast([{ id: 8, name: 'Ada' }, { id: 7, name: 'Bo' }], []); eq(out, [{ id: 8, name: 'Ada', lastOrder: null }, { id: 7, name: 'Bo', lastOrder: null }])"
+        }
+      ],
+      "hints": [
+        "Bir müşterinin iki siparişi var: hangisi kazanmalı, listenin sırası önemli mi?",
+        "Saklı siparişi değiştirmeden önce tarihleri karşılaştır."
+      ],
+      "note": "Döngü gitti. Sayfadaki müşterilerin siparişlerini tek sorguda yükle, sonra bu tek geçişi çalıştır. SQL'de aynı kural, her müşterinin siparişlerini tarihe göre numaralandıran bir pencere fonksiyonudur."
+    },
+    {
+      "type": "answer",
+      "say": "Yazar, bunu üretimden önce nasıl yakalayabileceğimizi soruyor. Ne dersin?",
+      "points": [
+        "50 satırla değil, üretim boyutuyla test et",
+        "Yalnızca süreyi değil, istek başına sorgu sayısını say",
+        "Sorgunun ihtiyaç duyduğu index'in adını koy",
+        "Review checklist'inde neyin değişeceğini söyle"
+      ],
+      "model": "Elli müşteriyle test ettik, ama elli sayı döngüyü saklıyor. Staging'de kırk bin müşterilik bir seed, sayfanın ilk çalıştırmada zaman aşımına uğradığını gösterirdi. Daha iyi sinyal, istek başına sorgu sayısıdır: bir sayfa kaç satır gösterirse göstersin sabit sayıda sorgu çalıştırmalı. Kod birleşmeden önce customer ve date üzerindeki index'i de isterdim. Bundan sonra review sorgu sayısını kontrol edecek ve staging üretim boyutunda olacak."
+    }
+  ],
+  "debrief": {
+    "strong": "Koda bakmadan önce istek başına sorgu sayısını sayar, döngüyü bulur ve index'in filtre ile sıralamaya uyup uymadığını kontrol eder.",
+    "weak": "Önce daha büyük bir instance ya da cache önerir, sayfa müşteri başına bir sorgu çalıştırırken isimlendirme hakkında yorum yapar."
+  }
+}

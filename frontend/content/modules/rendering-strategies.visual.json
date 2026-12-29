@@ -1,0 +1,101 @@
+{
+  "oneLine": "Pick a rendering mode per route by how often the content changes, who sees it, and how fast it must appear.",
+  "know": [
+    "CSR sends a shell, then runs script before the content appears.",
+    "SSR returns HTML per request, and hydration then attaches the handlers.",
+    "SSG serves a file from a CDN, fresh only as of the last build.",
+    "Streaming sends the shell first and fills slow sections later."
+  ],
+  "learn": [
+    "Decide per route, not per app, from who sees the content.",
+    "Name the freshness window before you choose a cache.",
+    "Keep personal responses out of any shared cache.",
+    "Keep a component on the server unless it needs state or handlers.",
+    "Keep server and client output identical on the first render."
+  ],
+  "why": {
+    "problem": "A cart page is cached for everyone, so one visitor sees another visitor's items. The same team renders a static product page per request, so every visitor waits.",
+    "fix": "The product page is built once and served from a CDN, then revalidated when the price changes. The cart renders on the server and never enters a shared cache.",
+    "useWhen": [
+      "Choosing a mode for a new route",
+      "Reviewing a page that caches personal data",
+      "Debugging a hydration mismatch",
+      "Setting how stale a static page may be"
+    ]
+  },
+  "flow": {
+    "title": "Where the HTML is made",
+    "steps": [
+      {
+        "label": "Build time",
+        "note": "Static pages render once and deploy as files to a CDN",
+        "icon": "server"
+      },
+      {
+        "label": "Request time",
+        "note": "SSR renders HTML per request, so the data is current",
+        "icon": "clock"
+      },
+      {
+        "label": "Browser",
+        "note": "CSR runs script first, so content waits for download and data",
+        "icon": "browser"
+      },
+      {
+        "label": "Hydrate",
+        "note": "Attached handlers must match the server HTML, or React reports a mismatch",
+        "icon": "check"
+      },
+      {
+        "label": "Stream",
+        "note": "Slow sections sit behind a boundary while the rest is sent",
+        "icon": "queue"
+      }
+    ]
+  },
+  "remember": "Choose each route's mode from how often its content changes and who sees it, then name the freshness it gives.",
+  "cheat": [
+    {
+      "q": "How would you choose between SSR and static generation for a page?",
+      "a": "I ask whether the content depends on the visitor and how often it changes. A page the same for everyone, which changes a few times a day, suits static generation with revalidation. A personal page must render on the server per request and stay out of shared caches. The trade-off is freshness against server work."
+    },
+    {
+      "q": "What is a hydration mismatch, and how do you fix it?",
+      "a": "Hydration attaches handlers to server HTML. If the client's first render differs, such as with a timestamp, React reports a mismatch. I compute such a value once and pass it as a prop, or render it only after mount in an effect, so the first client render matches the server."
+    },
+    {
+      "q": "How does streaming help when one data call is slow?",
+      "a": "The server sends the shell and the fast parts first, and a Suspense boundary holds the slow section until its data arrives. Without the boundary, the whole response waits for the slowest request. The user sees the page sooner, and the slow section fills in later."
+    },
+    {
+      "q": "A static page shows an old price. What do you do?",
+      "a": "I state the freshness window first, then choose a fix: a time-based revalidation, or an on-demand purge when the price changes. The stale window is the trade-off of static generation, so the team should agree on how long a visitor may see an old price."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "React Server Components Change Everything",
+      "url": "https://www.youtube.com/watch?v=rGPpQdbDbwo",
+      "source": "Web Dev Simplified",
+      "why": "An introduction to React Server Components, the option that keeps a component on the server.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Suspense",
+      "url": "https://react.dev/reference/react/Suspense",
+      "source": "React docs",
+      "why": "How a boundary holds a slow part of the page while the rest renders. Read it for the streaming pattern.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "hydrateRoot",
+      "url": "https://react.dev/reference/react-dom/client/hydrateRoot",
+      "source": "React docs",
+      "why": "Reference for attaching React to server-rendered HTML, the step where a mismatch appears.",
+      "level": "deeper"
+    }
+  ]
+}

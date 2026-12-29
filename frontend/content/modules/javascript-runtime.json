@@ -1,0 +1,237 @@
+{
+  "id": "javascript-runtime",
+  "summary": "The event loop, microtasks, closures, this, promise errors, AbortController cancellation, leaks, and debounce versus throttle.",
+  "signal": "You explain the order in which code runs before you touch a bug. You name the reference that keeps memory alive and the rule that cancels stale work.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "The event loop runs one task to completion, then drains the whole microtask queue before it takes the next task.",
+      "Promise callbacks run as microtasks, so a resolved promise still calls its callback after the current code finishes.",
+      "Closures capture variables, not values, which is why a var in a loop gives every callback the same binding.",
+      "An aborted fetch rejects with an AbortError, and the caller must handle it as a normal outcome.",
+      "A listener that is added on mount and never removed keeps its handler and everything the handler references alive."
+    ],
+    "explain": [
+      "Why setTimeout with zero delay does not run before a promise callback that is already queued.",
+      "How this is decided at the call site, and when an arrow function is the right choice.",
+      "The difference between debounce and throttle, including which one keeps the last call.",
+      "How an AbortController stops a stale request and why the response must still be ignored in the UI."
+    ],
+    "lookup": [
+      "The exact list of sources that enqueue microtasks in each browser.",
+      "The precise timing rules for nested timers in the HTML specification.",
+      "The full set of options that addEventListener accepts.",
+      "How a given runtime, such as Node, differs in its event loop phases."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "The JavaScript event loop",
+      "why": "Most ordering questions in an interview reduce to this model. Reading the full explanation makes the microtask rule automatic.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+      "source": "MDN"
+    },
+    {
+      "topic": "Cancelling fetch requests",
+      "why": "Stale responses are one of the most common bugs in search and filter UIs. The signal API is the standard tool for them.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "event loop",
+      "meaning": "The mechanism that picks the next task and runs queued microtasks between tasks.",
+      "say": "The update ran after the click handler, because the event loop drains the promise queue before the next task."
+    },
+    {
+      "term": "microtask",
+      "meaning": "A short callback, such as a promise reaction, that runs before the browser moves on to the next task.",
+      "say": "A long chain of promise callbacks can delay input, because the microtask queue is drained completely first."
+    },
+    {
+      "term": "task",
+      "meaning": "A unit of work from a source such as a timer, a user event or a network callback.",
+      "say": "I moved the heavy parsing into a separate task so the click handler could finish first."
+    },
+    {
+      "term": "closure",
+      "meaning": "A function together with the variables it can still reach after its outer function has returned.",
+      "say": "The counter is a closure, so each button keeps its own count without a global variable."
+    },
+    {
+      "term": "this binding",
+      "meaning": "The object that a function call uses as this, which depends on how the function is called.",
+      "say": "I pass a bound method to the listener, because a method extracted from its object loses this."
+    },
+    {
+      "term": "AbortController",
+      "meaning": "An object whose signal tells fetch and event listeners to stop work.",
+      "say": "Each new search aborts the previous request, so the older response never reaches the list."
+    },
+    {
+      "term": "debounce",
+      "meaning": "Running a function only after a quiet period with no new calls.",
+      "say": "The search waits 300 milliseconds after the last keystroke before it sends the query."
+    },
+    {
+      "term": "throttle",
+      "meaning": "Running a function at most once per interval, however often it is called.",
+      "say": "I throttle the scroll handler, so the position is read at a steady rate and not on every event."
+    },
+    {
+      "term": "memory leak",
+      "meaning": "Memory that stays reserved because something still references it, although the program no longer needs it.",
+      "say": "Each navigation added a window listener, which is a leak, because nothing removed it."
+    },
+    {
+      "term": "unhandled rejection",
+      "meaning": "A rejected promise with no catch handler, which the runtime reports as an error.",
+      "say": "The request failed without a catch, so it became an unhandled rejection in the console."
+    }
+  ],
+  "ai": {
+    "scenario": "A search box on a product list sends a request on every keystroke. Results sometimes show the answer for an earlier query, and the page slowly uses more memory after repeated navigation.",
+    "context": [
+      "The current handler code, including how it sets state",
+      "The request code and its error handling",
+      "What the page does on unmount, and which listeners it adds",
+      "The traffic pattern: keystrokes per second and typical response time"
+    ],
+    "weak": "My search is buggy and the page leaks memory. Fix it.",
+    "strong": "Act as a senior frontend engineer reviewing a fix. Explain the cause before you change code.\n\nContext: a product search sends one fetch per keystroke. Sometimes the list shows results for an earlier query. After I navigate back and forth, memory keeps growing. The search component and its effect are pasted below, together with the mount and unmount code.\n\nTasks:\n1. Explain, in the order of the event loop, how an older response can overwrite a newer one.\n2. Name each listener or timer that is not removed on unmount, and quote its line.\n3. Propose the smallest change that aborts stale requests and removes the listeners. Show the diff.\n4. Say how I can prove both fixes in a browser: what to check in the network panel and the heap snapshot.\n\nConstraints: no new dependency, keep the debounce at 300 ms, and keep the current API.\nOutput: a short section for each task.",
+    "why": [
+      "Asking for the event loop order forces the model to explain the race before it proposes code.",
+      "Quoting each unremoved listener ties the leak to a specific line the reviewer can check.",
+      "The smallest change limits how much the model can rewrite.",
+      "The proof step asks for a measurement, not a claim that the code is fixed."
+    ],
+    "checks": [
+      "Did you explain the symptom and not only the code?",
+      "Did you paste the unmount code as well as the effect?",
+      "Did you say which timing you want to keep, such as the 300 ms debounce?",
+      "Did you ask for a diff and not a complete rewrite?",
+      "Did you ask for a check in the network panel and the heap snapshot?",
+      "Did you forbid new dependencies?"
+    ],
+    "verify": [
+      "Throttle the network, type two queries quickly and confirm the list shows the last query's results.",
+      "Open the heap snapshot, navigate to the page and back five times, and compare the listener count and the detached nodes.",
+      "Run the unit test for the search hook in the project's test runner, where one exists.",
+      "Read the console for AbortError messages and confirm that they are caught."
+    ],
+    "human": [
+      "Whether the 300 millisecond delay fits the product, since only the team knows how fast users expect results.",
+      "Whether to add a request library for caching, which is a dependency decision.",
+      "Which errors the user sees on a failed search."
+    ]
+  },
+  "find": [
+    {
+      "need": "The exact order of tasks and microtasks",
+      "how": "Read the event loop article, then run a small script that logs from a timer, a promise and a click, and compare the output with your prediction.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+      "source": "MDN"
+    },
+    {
+      "need": "How to cancel a fetch and remove listeners with a signal",
+      "how": "Read the AbortController page, including the signal option of addEventListener.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    },
+    {
+      "need": "What a heap snapshot shows and how to find a leak",
+      "how": "Read the browser's memory tooling page, then take a snapshot before and after a navigation cycle.",
+      "url": "https://developer.chrome.com/docs/devtools/memory-problems",
+      "source": "Chrome for Developers"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What runs first: a promise callback or a setTimeout with zero delay?",
+      "level": "junior",
+      "listening": "You know the order and can explain why it happens.",
+      "answer": "The promise callback runs first. A promise reaction is a microtask, and the browser drains the whole microtask queue after the current task finishes. A setTimeout callback is a new task, and it waits until the current task and every queued microtask are done. Even with zero delay, the timer is only a request to run later. So if I schedule both from the same handler, the promise callback always goes first. The practical consequence is that a long chain of promise callbacks can delay input, because the browser cannot take the next task until the microtask queue is empty.",
+      "followups": [
+        "What happens if a microtask schedules another microtask?",
+        "When would you use setTimeout to let the browser handle input?"
+      ],
+      "redflags": [
+        "Says the timer runs immediately",
+        "Cannot say when the browser renders"
+      ]
+    },
+    {
+      "q": "A search shows results for an older query. How do you fix it?",
+      "level": "mid",
+      "listening": "You find the race and remove it, rather than hiding the symptom.",
+      "answer": "The two responses race. The first request can finish after the second, and the late answer overwrites the newer result. I fix it in two places. First, each new request aborts the previous one with an AbortController, so the older fetch rejects with an AbortError. Second, the code treats that error as a normal outcome and does not set state. For extra safety I compare the query that produced the answer with the current query before I write it. The trade-off is one extra object per request and a small amount of error handling. That cost is far smaller than a list that shows the wrong products.",
+      "followups": [
+        "Why is comparing the query still useful after an abort?",
+        "How would you test this race?"
+      ],
+      "redflags": [
+        "Adds a longer timeout to hide the problem",
+        "Cannot explain why the late response arrives"
+      ]
+    },
+    {
+      "q": "A component adds a window listener on every mount. What happens, and how do you prevent it?",
+      "level": "mid",
+      "listening": "You connect a missing cleanup to memory growth.",
+      "answer": "Each mount adds one more listener, and nothing removes the old ones. The listener holds the component's closure, so the data it references stays in memory. After repeated navigation the page keeps growing, and the same handler may run many times per event. The fix is a cleanup: remove the listener when the component unmounts, or pass a signal to addEventListener and abort it in the cleanup. I check the result with a heap snapshot after several navigation cycles, and I compare the listener count before and after. The trade-off is that a cleanup must match the add exactly, so the same function reference must be used.",
+      "followups": [
+        "Why does a new arrow function inside the render break removal?",
+        "How would you find the leak without reading the code?"
+      ],
+      "redflags": [
+        "Says the garbage collector will handle it",
+        "Adds the listener again with a different function each time"
+      ]
+    },
+    {
+      "q": "Is debounce or throttle the right choice for a scroll position that updates a progress bar?",
+      "level": "senior",
+      "listening": "You choose by the behaviour the user needs, not by habit.",
+      "answer": "I would throttle it. A progress bar should follow the scroll at a steady rate, so a debounce would freeze it until the user stopped scrolling. A throttle runs the handler at most once per interval, which keeps the bar moving and limits the work. The cost is that some intermediate positions are dropped, which does not matter for a visual bar. For a search box the answer is different: the final query matters and intermediate queries waste requests, so a debounce that fires after a pause fits better. The mistake I watch for is a debounce that drops the last call, because then the final position or the final query never reaches the state.",
+      "followups": [
+        "How does a leading or trailing option change throttle?",
+        "How would you test that the last call is not lost?"
+      ],
+      "redflags": [
+        "Uses debounce for everything by habit",
+        "Does not know that a debounce can drop the final value"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "The event loop",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+      "source": "MDN",
+      "why": "The clearest short model of tasks, microtasks and rendering."
+    },
+    {
+      "kind": "docs",
+      "title": "AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN",
+      "why": "The reference for cancelling requests and removing listeners."
+    },
+    {
+      "kind": "docs",
+      "title": "Fix memory problems",
+      "url": "https://developer.chrome.com/docs/devtools/memory-problems",
+      "source": "Chrome for Developers",
+      "why": "A step-by-step guide to heap snapshots and detached DOM nodes."
+    },
+    {
+      "kind": "article",
+      "title": "Tasks, microtasks, queues and schedules",
+      "url": "https://jakearchibald.com/2015/tasks-microtasks-queues-and-schedules/",
+      "source": "Jake Archibald",
+      "why": "A detailed walk through the queues with examples you can run in a browser."
+    }
+  ]
+}

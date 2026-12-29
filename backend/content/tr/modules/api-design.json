@@ -1,0 +1,242 @@
+{
+  "id": "api-design",
+  "summary": "Kaynaklar, durum kodları, idempotency key'ler, cursor pagination, hata gövdeleri, sürümleme ve webhook'lar; diğer ekiplerin bağımlı olduğu API'ler için.",
+  "signal": "Mutlu yolu tasarlamadan önce retry'ları, sayfalamayı ve zamanla gelen değişiklikleri tasarlarsın. Bir durum kodunu ve bir hata biçimini bilerek seçersin ve nedenini söyleyebilirsin.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "RFC 9110'a göre PUT idempotenttir; POST değildir, bu yüzden bir POST retry'ı bir idempotency key gerektirir.",
+      "RFC 9457, problem details'i tanımlar: type, title, status, detail ve instance alanlarına sahip JSON hata biçimi. RFC 7807'nin yerini alır.",
+      "Offset sayfalama, offset'ten önce ekleme yapılırsa satırları kaydırır; cursor sayfalama kaydırmaz.",
+      "Webhook teslimi genellikle en az bir kez yapılır, bu yüzden alıcı olay id'sine göre tekilleştirmelidir.",
+      "Sunset başlığı (RFC 8594), bir endpoint'in ne zaman emekli edileceği tarihini duyurur."
+    ],
+    "explain": [
+      "Bir idempotency key'in nasıl saklandığı, hangi kapsamda geçerli olduğu ve ne zaman süresinin dolduğu; iki aynı istek aynı anda gelirse ne olur.",
+      "Ekleme yapan bir değişikliğin neden uyumlu olduğunu, bir yeniden adlandırma ya da tip değişikliğinin neden olmadığını ve kullanımdan kaldırmanın nasıl güvenle yapılacağını.",
+      "Cursor sayfalamanın karmaşıklığına ne zaman değer ve opak cursor neyi korur.",
+      "REST, GraphQL ve gRPC arasında seçimi tercihe göre değil, istemcilere ve ekibe göre nasıl yaparsın."
+    ],
+    "lookup": [
+      "RFC 9110 metot özelliklerinin tam listesi, örneğin safe ve idempotent.",
+      "HTTP durum kodlarının IANA kaydı ve güncel adları.",
+      "RateLimit başlık alanlarının güncel taslak durumu.",
+      "OpenAPI 3.1 şema anahtar kelimelerinin sözdizimi."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Ödeme API'lerinde idempotency",
+      "why": "Retry'da para kaybedilir. Bir ödeme API'sinin idempotency kuralları tasarımı baştan sona gösterir.",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe docs"
+    },
+    {
+      "topic": "HTTP API'leri için problem details",
+      "why": "Tek bir hata biçimi istemcileri sadeleştirir ve hataları test etmeyi kolaylaştırır. RFC, genişletme noktalarını açıklar.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457",
+      "source": "IETF RFC 9457"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "idempotency key",
+      "meaning": "Sunucunun tekrarlanan bir isteği tanımasını ve ilk sonucu döndürmesini sağlayan, istemcinin seçtiği bir değer.",
+      "say": "İstemci bir idempotency key gönderir; böylece zaman aşımından sonraki bir retry, özgün transferi döndürür."
+    },
+    {
+      "term": "cursor pagination",
+      "meaning": "Satır sayısıyla değil, kararlı bir sıralama düzeninde opak bir konumla sayfalama.",
+      "say": "Akışı cursor sayfalamaya taşıdık; böylece yeni gönderiler bir sonraki sayfada öğeleri tekrarlamıyor."
+    },
+    {
+      "term": "offset pagination",
+      "meaning": "Veritabanının hâlâ saymak zorunda olduğu, belirli sayıda satırı atlayarak sayfalama.",
+      "say": "Offset sayfalar, küçük ve nadiren değişen admin tablosu için sorun değil."
+    },
+    {
+      "term": "problem details",
+      "meaning": "HTTP hataları için RFC 9457 JSON biçimi; makine tarafından okunabilir bir type ile.",
+      "say": "Her endpoint problem details döndürür, böylece mobil istemcinin tek bir hata ayrıştırıcısı olur."
+    },
+    {
+      "term": "versioning",
+      "meaning": "Mevcut istemcileri bozmadan bir sözleşmeyi değiştirme politikası.",
+      "say": "Yalnızca kırıcı değişiklikleri sürümleriz ve yeni alanları aynı sürüme ekleriz."
+    },
+    {
+      "term": "deprecation",
+      "meaning": "Bir alanı ya da endpoint'i, yayınlanmış bir tarih ve bir yerine geçen ile kaldırılmak üzere işaretlemek.",
+      "say": "Eski alan iki sürüm boyunca kalır ve yanıt bir Sunset başlığı taşır."
+    },
+    {
+      "term": "webhook",
+      "meaning": "Bir olay gerçekleştiğinde bir servisin kayıtlı bir URL'ye gönderdiği HTTP geri çağrısı.",
+      "say": "Her ödeme olayı için imzalı bir webhook gönderiyoruz ve geri çekilmeli (backoff) yeniden deniyoruz."
+    },
+    {
+      "term": "rate limit",
+      "meaning": "Pahalı işe başlamadan önce, belirli bir pencerede bir istemcinin yapabileceği istek sayısına üst sınır.",
+      "say": "Partner, kotası tükendiğinde bir yeniden deneme ipucu içeren 429 yanıtı alır."
+    },
+    {
+      "term": "OpenAPI",
+      "meaning": "Araçların istemci ve test üretmek için kullandığı, HTTP API'sinin makine tarafından okunabilir tanımı.",
+      "say": "Handler'ı yazmadan önce OpenAPI dokümanını pull request'te gözden geçiririz."
+    },
+    {
+      "term": "gRPC",
+      "meaning": "Protocol buffers ve HTTP/2 kullanan bir uzak prosedür çağrısı framework'ü.",
+      "say": "İç servislerimiz tipli çağrılar için gRPC kullanıyor; halka açık API ise REST olarak kalıyor."
+    },
+    {
+      "term": "GraphQL",
+      "meaning": "İstemcinin tek bir endpoint'ten hangi alanları okuyacağını seçtiği bir sorgu dili.",
+      "say": "Mobil uygulama aynı verinin birçok biçimine ihtiyaç duyuyor; bu yüzden GraphQL'i değerlendirdik."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir ödeme oluşturan ve retry'a karşı güvenli olması gereken bir POST endpoint'i ekliyorsun. Kod yazılmadan önce incelenmek üzere sözleşmenin taslağını asistanın çıkarmasını istiyorsun.",
+    "context": [
+      "Endpoint'i çağıran istemciler ve retry'ı nasıl yaptıkları",
+      "API'deki mevcut hata biçimi ve durum kodları",
+      "Para kuralları: para birimi, minör birimler ve limitler",
+      "Mevcut istemciler için neyin uyumlu kalması gerektiği"
+    ],
+    "weak": "API'me ödeme oluşturan bir POST endpoint'i yaz.",
+    "strong": "Bir API gözden geçirici gibi davran. Kod değil, incelenmek üzere bir sözleşme taslağı yaz.\n\nEndpoint: POST /v1/payments. İstemciler: mobil uygulamamız ve iki partner sunucusu. Zaman aşımında yeniden denerler.\nTutarlar minör birimlerde tam sayılardır. Para birimi ISO 4217'dir. Hatalar RFC 9457 problem details kullanır.\nMevcut hata tipleri yapıştırdığım listede. Yeni bir hata biçimi ekleme.\n\nGörevler:\n1. İstek ve yanıt gövdelerini tanımla; her sonuç için durum kodunu ver: oluşturuldu, tekrar oynatıldı, doğrulama hatası, iş kuralı reddi ve aynı anahtar altında farklı gövdeyle çakışma.\n2. Idempotency-Key başlığını belirt: kapsam, saklama süresi ve tekrarda sunucunun ne döndüreceği.\n3. Yeni bir sürüm olmadan sonradan eklenebilecek alanları ve yeni sürüm gerektirecek alanları listele.\n4. Her sonuç için, bir istemci yazarının çalıştırabileceği bir test ver.\n\nKısıtlar: yeni bağımlılık yok. Burada adı verilenlerin dışında başlık adı uydurma. Taslağı 500 kelimenin altında tut.\nBir kural, benim henüz vermediğim bir karara bağlıysa, onu açık bir soru olarak listele.",
+    "why": [
+      "Kod değil sözleşme istemek, incelemeyi hataların en ucuz olduğu seviyede tutar.",
+      "Her sonucu tek tek listelemek, modeli yalnızca başarıyı değil çakışmaları ve tekrarları da kapsamaya zorlar.",
+      "Mevcut hata biçimini adlandırmak, istemcilerin ayrıştıramayacağı yeni bir biçimi engeller.",
+      "Açık sorular kuralı, modelin sessizce bir saklama süresi seçmesini önler."
+    ],
+    "checks": [
+      "Endpoint'i kimin çağırdığını ve retry'ı nasıl yaptığını söyledin mi?",
+      "Her birinin bir durum koduna sahip olması gereken sonuçları listeledin mi?",
+      "Hata biçimini adlandırdın ve yenisini yasakladın mı?",
+      "Paranın nasıl temsil edildiğini belirttin mi?",
+      "Yeni bir sürüm olmadan hangi alanların eklenebileceğini sordun mu?",
+      "Sessiz kararlar yerine açık sorular istedin mi?"
+    ],
+    "verify": [
+      "Aynı isteği aynı anahtarla iki kez tekrar oynat ve ikinci yanıtın ilkiyle eşleştiğini doğrula.",
+      "Aynı anahtarı farklı bir gövdeyle gönder ve sunucunun bunu reddettiğini doğrula.",
+      "Taslak OpenAPI'yi bir linter ile doğrula ve her hata kodunu RFC'ye göre oku.",
+      "Sözleşmeden çıkan istemci testlerini bir staging sunucusuna karşı çalıştır."
+    ],
+    "human": [
+      "Idempotency key'ler için saklama penceresi; depolama ile gerçekçi en uzun retry arasında denge kurar.",
+      "Partnerlerin yeni bir alanı kabul edip etmeyeceği ya da sürüm artırmayı gerektirip gerektirmeyeceği; bu bir ilişki kararıdır.",
+      "Kullanıcıya hangi hatanın gösterilebileceği ve hangisinin gizlenmesi gerektiği."
+    ]
+  },
+  "find": [
+    {
+      "need": "Idempotent ve safe metotların anlamı",
+      "how": "Blog özeti yerine HTTP semantiği spesifikasyonundaki metot tanımlarını oku.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF RFC 9110"
+    },
+    {
+      "need": "API hataları için kullanılacak hata biçimi",
+      "how": "Problem details spesifikasyonunu ve örneklerini oku.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457",
+      "source": "IETF RFC 9457"
+    },
+    {
+      "need": "Olgun bir API idempotency'yi nasıl belgeler",
+      "how": "Bir ödeme sağlayıcısının rehberini oku ve kapsamı, saklama süresini ve tekrar kurallarını not al.",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir istemci POST /payments üzerinde zaman aşımına uğrar ve yeniden dener. Sunucu neyi garanti etmeli?",
+      "level": "mid",
+      "listening": "Retry'ın normal olduğunu ve mükerrer kaydı önleyenin istemci değil sunucu olması gerektiğini bilirsin.",
+      "answer": "Sunucu retry'ı zararsız hale getirmeli. İstemci aynı idempotency key'i aynı gövdeyle gönderir. Sunucu, anahtarı ilk sonucuyla birlikte ödemeyle aynı transaction içinde saklar; böylece anahtar ve ödeme ya birlikte kaydedilir ya da hiç kaydedilmez. Retry geldiğinde sunucu saklanan yanıtı döndürür ve yeniden tahsilat yapmaz. Aynı anahtar farklı bir gövdeyle gelirse isteği reddeder, çünkü bu bir istemci hatasıdır. Anahtarlar hesap bazında geçerlidir ve belirtilen bir pencereden sonra süresi dolar. Ödün depolamadır; çok erken süresi dolan bir anahtar, çok geç gelen bir retry'da yine mükerrer kayda izin verir.",
+      "followups": [
+        "Aynı iki istek tam aynı anda gelirse ne olur?",
+        "Bir anahtar ne kadar yaşamalı?"
+      ],
+      "redflags": [
+        "İstemcinin hiç retry yapmayacağına güvenir",
+        "Anahtarı ödeme transaction'ının dışında saklar"
+      ]
+    },
+    {
+      "q": "Halka açık bir yanıttan bir alanı kaldırmalısın. İstemcileri bozmadan nasıl yaparsın?",
+      "level": "senior",
+      "listening": "Her halka açık alanı bir söz gibi görürsün ve tarihli bir kullanımdan kaldırma planlarsın.",
+      "answer": "Bir alanı kaldırmak kırıcı bir değişikliktir, bu yüzden onu yerinde kaldırmam. Önce yerine geçecek alanı eklerim, ikisini de belgelerim ve istemcilere eski alanın hangi tarihte biteceğini söylerim. Eski alan en az bir tam kullanımdan kaldırma penceresi boyunca kalır. Yanıtlar o tarihle bir Sunset başlığı taşır; böylece istemci ekipleri bunu loglarında ve panolarında görür. İstek loglarını ve user agent'ları kullanarak, hâlâ eski alanı okuyan istemcileri ölçerim. Ancak kullanım sıfıra yakın olduğunda ve duyurulan tarih geçtiğinde kaldırırım. Ödün şu: iki alan da pencere boyunca depolama ve dikkat maliyeti getirir.",
+      "followups": [
+        "Eski alanı hâlâ kullanan istemcileri nasıl bulursun?",
+        "Hiç yükseltmeyen bir partnerle ne yaparsın?"
+      ],
+      "redflags": [
+        "Alanı bir sonraki sürümde kaldırır",
+        "Tek bir alan için tüm API'yi sürümlendirir"
+      ]
+    },
+    {
+      "q": "Offset sayfalama yerine ne zaman cursor sayfalamayı seçersin?",
+      "level": "mid",
+      "listening": "Seçimi değişen veriye ve saymanın maliyetine bağlarsın.",
+      "answer": "Liste kullanıcı okurken değişiyorsa ya da büyükse cursor sayfalamayı seçerim. Offset ile mevcut sayfadan önce yapılan bir ekleme, sonraki her satırı kaydırır; kullanıcı yinelenen öğeler görür ya da öğeleri kaçırır. Derin offset'ler de veritabanını çok sayıda satırı taramaya ve atmaya zorlar. Cursor, döndürdüğü son sıralama anahtarını kodlar ve sonraki sorgu o anahtardan sonra başlar. Sıralamada, eşit zaman damgalı satırların kaybolmaması için bir id gibi benzersiz bir tie-breaker gerekir. Ödün şu: kullanıcılar kırkıncı sayfaya atlayamaz ve cursor opak olduğu için istemciler kendileri oluşturamaz.",
+      "followups": [
+        "Sıralama anahtarına hangi tie-breaker'ı eklersin ve neden?",
+        "Offset hâlâ doğru cevap olduğunda ne zaman?"
+      ],
+      "redflags": [
+        "Cursor'ların her zaman daha hızlı olduğunu söyler",
+        "Tie-breaker'ı unutur"
+      ]
+    },
+    {
+      "q": "Yeni bir servis için REST, GraphQL ve gRPC arasında nasıl seçim yaparsın?",
+      "level": "senior",
+      "listening": "Çağıranlardan ve sözleşmenin sahiplerinden başlarsın ve her seçimin maliyetini adlandırırsın.",
+      "answer": "Servisi kimin çağırdığından başlarım. Birçok dış geliştiricinin kullandığı halka açık bir API için JSON üzerinden REST önbelleklemesi, test etmesi ve belgelemesi kolaydır ve kaynak yapısına iyi oturur. Tipli sözleşmeler ve düşük gecikme gereken kendi servislerim arasındaki iç çağrılar için protobuf ile gRPC daha uygundur; bunun bedeli tarayıcı desteği ve daha ağır araçlardır. GraphQL, aynı verinin farklı biçimlerine ihtiyaç duyan birçok istemci olduğunda yardımcı olur, ama maliyeti sorgu planlamaya taşır ve önbelleklemeyi zorlaştırır. Sonra sözleşmeyi kimin sürdüreceğini ve nasıl sürümleneceğini sorarım. Ekibin yıllarca işletebileceği seçim, en iyi benchmark'a sahip olanı çoğu zaman geçer.",
+      "followups": [
+        "Pahalı bir GraphQL sorgusunun maliyetini nasıl sınırlarsın?",
+        "Halka açık bir API için sana gRPC'yi seçtirecek ne olurdu?"
+      ],
+      "redflags": [
+        "Çağıranları adlandırmadan en yeni aracı seçer",
+        "Sözleşmeyi kimin sürdüreceğini yok sayar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "HTTP Semantics (RFC 9110)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF",
+      "why": "Metot özellikleri ve durum kodu anlamları için kaynak; bellekten asla güvenme."
+    },
+    {
+      "kind": "docs",
+      "title": "Problem Details for HTTP APIs (RFC 9457)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457",
+      "source": "IETF",
+      "why": "Standart hata biçimi, genişletme noktaları ve örneklerle."
+    },
+    {
+      "kind": "docs",
+      "title": "Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe docs",
+      "why": "Anahtar kapsamı, saklama ve tekrar davranışının üretimden bir örneği."
+    },
+    {
+      "kind": "docs",
+      "title": "OpenAPI Specification",
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "source": "OpenAPI Initiative",
+      "why": "Çoğu API aracının okuduğu sözleşme biçimi, güncel sürümüyle."
+    }
+  ]
+}

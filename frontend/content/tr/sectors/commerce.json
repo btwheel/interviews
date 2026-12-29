@@ -1,0 +1,345 @@
+{
+  "id": "commerce",
+  "title": "E-ticaret",
+  "summary": "Ürün sayfaları, arama, sepetler ve ödeme ekranı. Yavaş telefonlarda alışveriş yapan kullanıcılar için: bir saniyelik gecikme ya da kayan bir fiyat satışa mal olur.",
+  "different": [
+    {
+      "what": "Hız bir gelir metriğidir",
+      "code": "Gerçek kullanıcılardan ürün sayfalarında Largest Contentful Paint, Interaction to Next Paint ve Cumulative Layout Shift ölç. Hızlı bir masaüstünde yapılan laboratuvar testleri, en çok satın alan yavaş telefonları kaçırır. Her şablon için CI'da bir bütçe belirle ve bu bütçeyi bozan bir sürümü geri al."
+    },
+    {
+      "what": "Arama ve filtreler kataloğun kendisidir",
+      "code": "Filtreler URL'de yaşar; böylece bir sonuç paylaşılabilir, indekslenebilir ve geri tuşuyla geri yüklenebilir. Facet sayıları sayfadan değil, arama indeksinden gelir. Boş bir sonuç her zaman bir sıfırlama yolu gösterir, asla boş bir ızgara değil."
+    },
+    {
+      "what": "Sepette değişebilen bir fiyat olur",
+      "code": "Sepet satır kimliklerini ve adetleri tutar. Fiyatı ödeme sırasında sunucu hesaplar; ödeme yanıtı onaylayana kadar sepet fiyatı bir ipucu olarak gösterir. Fiyat ya da stok değiştiğinde ekran ödeme adımından önce bunu söyler."
+    },
+    {
+      "what": "Bayt sayısının çoğunu resimler oluşturur",
+      "code": "Duyarlı resimleri srcset ve sizes ile sun; her resim kutusunu en-boy oranından ayırarak dosya geldiğinde metnin yer değiştirmesini önle. Ekranın altındaki resimleri tembel yükle, ama ana ürün resmini asla; çünkü genellikle en büyük boyanan öğe odur."
+    },
+    {
+      "what": "Bir deney sayfayı kaydırmamalı",
+      "code": "İlk boyamadan sonra seçilen bir varyant düzeni kaydırır. Varyantı HTML sayfadan çıkmadan önce sunucuda ya da uç noktada seç ya da slot boyutunu önceden ayır. Bir deneyi yalnızca alışverişçi varyantı gerçekten gördüğünde kaydet; böylece analiz doğru kişileri sayar."
+    },
+    {
+      "what": "Sıralama ilk HTML'e bağlıdır",
+      "code": "Ürün sayfaları, başlık, fiyat, stok durumu ve Product yapılandırılmış verisi ilk yanıtta olacak şekilde sunucuda oluşturulur. Yalnızca istemcide var olan bir filtre indekslenebilir bir sayfa yaratamaz; bu yüzden önemli her filtrenin kendi taranabilir URL'si olur."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Consumer Rights Directive 2011/83/EU, Article 8(2)",
+      "region": "Avrupa Birliği",
+      "changes": "Siparişi tamamlayan düğmenin alıcının ödeyeceğini açıkça söylemesi gerekir, örneğin 'ödeme yükümlülüğüyle sipariş ver' ya da eşdeğer açıklıkta bir ifade. Önceden işaretli ekstralar ve 'devam' etiketli bir düğme bunu karşılamaz.",
+      "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Price Indication Directive 98/6/EC, as amended by Directive (EU) 2019/2161",
+      "region": "Avrupa Birliği",
+      "changes": "Bir mağaza fiyat indirimi gösterdiğinde, indirimden önceki 30 gün içinde uygulanan en düşük fiyatı da göstermelidir. Ürün sayfası şablonunun bu değeri bir alan olarak alması gerekir ve bu değer yokken indirim rozeti gösterilmemelidir.",
+      "url": "https://eur-lex.europa.eu/eli/dir/1998/6/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Digital Services Act, Regulation (EU) 2022/2065, Article 25",
+      "region": "Avrupa Birliği, çevrim içi platformlar ve pazaryerleri için",
+      "changes": "Bir platform, kullanıcıları yanıltacak ya da manipüle edecek, seçimlerini çarpıtacak bir arayüz tasarlamamalıdır. Sepette ya da ödeme ekranında önceden seçilmiş ekstralar, gizli maliyetler ve utandırma ile zorlayan metinler bu kurala girer.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "European Accessibility Act, Directive (EU) 2019/882",
+      "region": "Avrupa Birliği",
+      "changes": "E-ticaret hizmetleri 28 Haziran 2025'ten itibaren kapsamdadır. Ürün sayfaları, arama, sepet ve ödeme klavyeyle ve ekran okuyucuyla kullanılabilir olmalı; hata mesajları hangi alanın hatalı olduğunu söylemelidir.",
+      "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "Largest Contentful Paint",
+      "meaning": "Ekranda boyanan en büyük öğeye, çoğu zaman ana ürün resmine kadar geçen süre.",
+      "say": "Ürün sayfasında LCP ana ürün resmidir; bu yüzden onu önceden yüklerim ve tembel yüklemeye koymam."
+    },
+    {
+      "term": "Interaction to Next Paint",
+      "meaning": "Bir kullanıcı girdisi ile bir sonraki görsel güncelleme arasındaki gecikme; ziyaret boyunca ölçülür.",
+      "say": "Sepete ekle düğmesi, ağır bir script çalışırken bile orta sınıf bir telefonda INP bütçesi içinde yanıt vermelidir."
+    },
+    {
+      "term": "Cumulative Layout Shift",
+      "meaning": "Sayfa yüklenirken görünür içeriğin beklenmedik biçimde ne kadar kaydığını gösteren bir puan.",
+      "say": "Resim kutusunu ayırmak CLS'yi düşük tutar; böylece alışverişçi yanlış düğmeye dokunmaz."
+    },
+    {
+      "term": "faceted navigation",
+      "meaning": "Beden, renk ve fiyat gibi sonuç kümesini daraltan filtreler.",
+      "say": "Her facet durumu URL'de olur; böylece filtrelenmiş liste önemli olduğu yerde paylaşılabilir ve indekslenebilir."
+    },
+    {
+      "term": "structured data",
+      "meaning": "Bir ürünün fiyatını ve stok durumunu tanımlayan, JSON-LD gibi makine tarafından okunabilir işaretleme.",
+      "say": "Product işaretlemesi, sunucu yanıtındaki fiyatı ve stoğu tekrar eder; böylece ikisi asla çelişmez."
+    },
+    {
+      "term": "cart reconciliation",
+      "meaning": "Sepeti sunucunun fiyatları ve stoğuyla karşılaştırmak ve her değişikliği göstermek.",
+      "say": "Ödeme ekranında, alışverişçi ödemeden önce daha pahalı olmuş bir satırı mutabakat gösterir."
+    },
+    {
+      "term": "srcset",
+      "meaning": "Tarayıcının seçim yapabilmesi için bir resmi birkaç genişlikte listeleyen HTML özniteliği.",
+      "say": "srcset ile telefon, 2000 piksellik masaüstü dosyası yerine 480 piksellik bir resim indirir."
+    },
+    {
+      "term": "aspect-ratio box",
+      "meaning": "Resmin oranlarıyla ayrılmış, resim yüklendiğinde doldurulan bir alan.",
+      "say": "En-boy oranı kutusu resim gelmeden önce yeri tutar; bu da fiyatın yerinde kalmasını sağlar."
+    },
+    {
+      "term": "edge experiment",
+      "meaning": "Sayfa gönderilmeden önce CDN ya da uç noktada seçilen bir varyant.",
+      "say": "Uç nokta, HTML sayfadan çıkmadan önce varyantı seçer; böylece titreme ve kayma olmaz."
+    },
+    {
+      "term": "exposure logging",
+      "meaning": "Bir kullanıcının bir varyantı gerçekten gördüğünü kaydetmek.",
+      "say": "Deneyi, fiyat rozeti oluşturulduğunda kaydederiz; deney atandığında değil."
+    },
+    {
+      "term": "idempotent checkout",
+      "meaning": "Tekrarlanabilen ve ikinci bir sipariş oluşturmayan bir ödeme isteği.",
+      "say": "Ödeme ekranı, sepet sürümüyle birlikte bir anahtar gönderir; böylece çift dokunuş tek sipariş oluşturur."
+    },
+    {
+      "term": "guest checkout",
+      "meaning": "Hesap açmadan satın alma; adres ve ödeme aynı akışta alınır.",
+      "say": "Misafir yolu yalnızca kuryenin ihtiyacı olan alanları ister; hesap ödemeden sonra önerilir."
+    }
+  ],
+  "modules": [
+    {
+      "id": "performance",
+      "twist": "Ürün sayfaları gerçek telefonlarda değerlendirilir. LCP, INP ve CLS'yi saha verisinden ölç, ana resmi önceden yükle ve her şablon için bir bütçe belirle. Yorumlar ya da sohbet için eklenen bir script, kötü INP'nin olağan nedenidir."
+    },
+    {
+      "id": "rendering-strategies",
+      "twist": "Ürün ve kategori sayfaları sunucuda oluşturulur; böylece fiyat ve başlık ilk yanıtta bulunur. Filtreler ve sepet bundan sonra etkinleşir, ve JavaScript gelmeden de sayfa kullanışlı kalır."
+    },
+    {
+      "id": "state-data",
+      "twist": "Sepet ve fiyat sunucu durumudur. İstemci bir ipucu gösterir, sunucu ödemede onaylar ve bir değişiklik sessiz bir güncelleme olarak değil, görünür bir fark olarak gösterilir."
+    },
+    {
+      "id": "accessibility",
+      "twist": "Filtrelerin kaç sonuç göstereceğini söyleyen etiketleri olmalı ve bir değişiklikten sonra sonuç sayısı duyurulmalıdır. Ödeme hataları alanı adlandırmalı ve nasıl düzeltileceğini söylemelidir."
+    },
+    {
+      "id": "security",
+      "twist": "Kupon kodları, fiyatlar ve stok sunucuda kontrol edilir. Daha düşük bir fiyat gönderen istemci, sunucu fiyatını geri alır; sayfa kendi hesapladığı bir toplama asla güvenmez."
+    },
+    {
+      "id": "testing",
+      "twist": "Sepeti; ekleme ile ödeme arasında süresi dolan bir kuponla, ödeme sırasında tükenen bir ürünle, oturum sırasında değişen bir fiyatla ve yavaş bir ödeme yönlendirmesiyle test et. Para kaybedilen yollar bunlardır."
+    },
+    {
+      "id": "css-design-systems",
+      "twist": "Fiyat, rozet, resim ve deney banner'ı gibi her dinamik alan için yer ayır. Sabit slot boyutları olan bir tasarım sistemi, varyant değiştiğinde düzeni sabit tutar."
+    },
+    {
+      "id": "system-design",
+      "twist": "Önce bir ürün sayfası için istek yolunu çiz: CDN, sunucu oluşturma, önbellek, fiyat servisi ve stok servisi. Sonra neyin ne kadar süre eski kalabileceğine karar ver; eski stok ve eski fiyatın maliyetleri farklıdır."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Ürün detay sayfasında ana resim geç yükleniyor, fiyat aşağı kayıyor ve düzen kayma puanı kötü. Olası nedeni ve ilk düzeltmeyi açıkla.",
+      "strong": "Resmin ayrılmış bir boyutu yok; bu yüzden tarayıcı önce metni yerleştiriyor, resim gelince de aşağı itiyor. Düzeltme, resmin gerçek oranlarından genişlik ve yükseklik ya da bir en-boy oranı kutusu ayarlamaktır; böylece dosya yüklenmeden önce alan vardır. Ana resim ayrıca önceden yüklenmeli ve asla tembel yüklenmemeli, çünkü en büyük boyanan öğedir ve alışverişçi onu bekler. Yanlış bir yükseklik de aynı kaymaya yol açtığı için işaretlemedeki resim boyutlarını dosyayla karşılaştırırdım. Sonra CLS'yi yalnızca yerel çalıştırmada değil, saha verisinden ölçerdim; çünkü gerçek telefonlar ve gerçek ağ zamanlaması sorunu gösterir. Ayrılmış kutusu olmayan bir resim içeren ürün şablonunda başarısız olan bir CI kontrolü eklerdim.",
+      "followups": [
+        "Burada tembel yüklenen ana resim neden bir hatadır?",
+        "Bunu yayına çıkmadan nasıl yakalarsın?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Bir kupon uygulandıktan sonra sepet toplamı ile ödeme toplamı birkaç kuruş farklı. Olası nedeni bul ve düzeltmeyi tasarla.",
+      "strong": "En olası neden, sepetin her satırı, ödemenin ise tüm toplamı yuvarlaması ya da ikisinin farklı vergi ya da indirim kurallarını kullanmasıdır. İstemci nihai toplamı hiç hesaplamamalı. Sepet yanıtını göstermeli ve ödeme aynı sunucu hesabını sepet sürümüyle kullanmalıdır. Yuvarlamayı önce sunucu servisinde düzeltirim, çünkü sapmanın kaynağı o mantığın istemci kopyasıdır. Sonra sepet, ödeme yanıtı onaylayana kadar toplamlarını bir ipucu olarak gösterir ve bir değişiklik ödemeden önce gösterilir. Satırlar arasında bölünen bir kupon, ondalığı olmayan bir para birimi ve iki sayfa arasında değişen bir sepetle test ederim.",
+      "followups": [
+        "Yuvarlama kuralı nerede olmalı ve neden?",
+        "Ödemede toplam değişirse alışverişçi ne görür?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Yirmi bin birimlik bir flash satış öğlen başlıyor ve trafiğin çoğu ilk on dakikada ürün ve ödeme sayfalarına gelecek. Bunun için ön yüz tasarımını planla.",
+      "strong": "Önce neyin doğru kalması gerektiğiyle ve neyin eski kalabileceğiyle başlarım. Ürün sayfası uç noktada birkaç saniye önbelleğe alınabilir, çünkü eski bir başlık zararsızdır. Fiyat ve stok ödemede eski olamaz; bu yüzden ödeme, sepet sürümüyle sunucuyu çağırır ve sunucu kısa bir süre için stok ayırır. Sayfada stok rozeti zaman damgalı bir ipucudur, sepete ekle düğmesi ise nedeni gizlemeden sıraya alındı ya da tükendi gösterir. Tüm siteyi bloke eden bir bekleme odası kurmaktan kaçınır, ürün sayfasının yüklenmesine izin veririm. Ödeme yolunu gerçekçi bir telefon karışımıyla yük testine alır, sepete ekle eyleminde INP'yi ölçer ve önbellek isabet oranını izlerdim. Bu tercihin bedeli, listede hafifçe eski stok ile doğru ödeme arasındaki dengedir; bu kabul edilebilir bir ödündür.",
+      "followups": [
+        "Ödeme sırasında ayırma süresi dolarsa ne olur?",
+        "Hangi metrik tasarımı değiştirmen gerektiğini söylerdi?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "On iki ülkede satılan 800.000 ürünlük bir katalog için ürün listeleme, ürün detayı, arama ve mobil ödeme deneyimini tasarla.",
+    "requirements": [
+      "Ürün sayfaları 4G bağlantıda orta sınıf bir telefonda saha verisinden ölçülen iyi bir LCP'ye ulaşır",
+      "Arama ve filtreler paylaşılabilir, önemli yerlerde taranabilir ve geri tuşunda geri yüklenir",
+      "Sepet ve ödeme, sunucunun tahsil etmeyeceği bir fiyatı asla göstermez",
+      "Resimler her ülkede doğru boyutta ve biçimde sunulur",
+      "Deneyler hiçbir düzen kaymasına yol açmadan çalışır"
+    ],
+    "decisions": [
+      "Product yapılandırılmış verisi içeren, sunucuda oluşturulan ürün sayfaları; kısa bir yaşam süresiyle uç noktada önbelleğe alınır",
+      "URL'ye kodlanmış filtreler; facet sayıları arama indeksinden gelir",
+      "Yalnızca satır kimlikleri ve adetleri olan sepet; fiyatlar ödeme yanıtıyla onaylanır",
+      "Katalog verisinden srcset varyantları ve ayrılmış bir en-boy oranı kutusu döndüren resim servisi",
+      "Deneyler uç noktada atanır; slotlar ayrılmıştır ve gösterimler kaydedilir"
+    ],
+    "failures": [
+      "Uç önbellek kaldırılmış bir ürünü sunar: kaldırıldığında temizleme ve yeniden doğrulama penceresi zararı sınırlar",
+      "Bir yorum widget'ı ana thread'i bloke eder: sepete ekle düğmesinde INP yükselir, bu yüzden widget etkileşimden sonra yüklenir",
+      "Bir filtre URL'si binlerce kombinasyonla indekslenir: yalnızca arama talebi olan filtreler taranabilir URL alır, gerisi noindex etiketi taşır",
+      "Uç noktada atanan bir varyant yerel ayarı yok sayar: test yanlış ülkeyi kaydeder, bu yüzden atama anahtarına yerel ayar eklenir"
+    ],
+    "tradeoffs": [
+      "Uç önbellek sayfaları hızlandırır; listedeki bir fiyat en fazla yaşam süresi kadar eski olabilir, ama ödemede asla",
+      "Taranabilir filtre sayfaları sıralamaya değer katar, ama her biri bakımı gereken bir sayfadır",
+      "Sunucuda oluşturma statik dosyalardan pahalıdır, ama ilk boyamada gerçek fiyatı verir"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Ayrılmış resim kutusu olmayan bir ürün şablonunu başarısız kılan bir CI script'i yazmak",
+      "Bir test planı için kupon ve sepet fiyat hesabının durumlarını listelemek",
+      "On iki yerelde ürün sayfasının görsel kontrolü için bir kontrol listesi taslağı yazmak"
+    ],
+    "never": [
+      "Müşteri siparişleri, adresler, telefon numaraları ya da ödeme bilgileri",
+      "Yayınlanmamış kupon kodları, tedarikçi fiyatları ya da iç kâr marjı verileri",
+      "Müşteri adları içeren gerçek ürün yorumları"
+    ],
+    "prompt": "React ile yazılmış ve sunucuda oluşturulan bir ürün detay sayfasını inceliyorsun. Bağlam: fiyatlar bir fiyat servisinden, para birimi koduyla birlikte küçük birimde tam sayı olarak gelir. Sayfada ana resim, bir deneyden gelen fiyat rozeti, beden seçici ve sepete ekle düğmesi var. Saha verisi, bir pazarda telefonlarda kötü LCP gösteriyor. Aşağıdaki tüm ürün adları, fiyatlar ve kampanya verileri uydurmadır.\n\n[sayfa bileşenini, resim bileşenini ve deney kancasını yapıştır]\n\nÖnce sayfanın ilk HTML yanıtında neyi oluşturduğunu ve neyin JavaScript beklediğini listele. Sonra ilk boyamadan sonra içeriği aşağı itebilecek, ana resmi geciktirebilecek, sepete ekle düğmesinin yanıtını yavaşlatabilecek ya da fiyat servisindeki fiyattan farklı bir fiyat gösterebilecek her yeri bul. Her bulgu için tam satırı, yavaş bir telefon profilinde yeniden üretme adımlarını ve en küçük düzeltmeyi ver. Sayfayı yeniden yazma. Kod sana gerekli bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Orta sınıf bir telefon profilinde 4G ağla bir iz kaydet ve LCP ile CLS'yi oku",
+      "İlk HTML'deki fiyatı, on uydurma ürün için fiyat servisi yanıtıyla karşılaştır",
+      "Sayfayı iki yerelde yükle ve ayrılmış kutuların resim boyutlarıyla eşleştiğini kontrol et",
+      "Sayfayı deney açıkken ve kapalıyken çalıştır ve düzen kayması kayıtlarını karşılaştır"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Bir ürün sayfası için Core Web Vitals'ı neden yalnızca laboratuvar testinde değil, gerçek kullanıcılardan ölçersin?",
+      "level": "junior",
+      "listening": "Aday, laboratuvar testlerinin hızlı donanımda, en çok satın alan yavaş cihazları gizlediğini bilir.",
+      "answer": "Laboratuvar testi sabit bir cihaz ve ağ kullanır ve genellikle hızlı bir masaüstünde çalışır. Sayfaya en çok ihtiyaç duyan alışveriş yapanlar çoğu zaman yavaş ağlarda, orta sınıf telefonlarda ve ağır üçüncü taraf scriptleriyle gezinir. Bu koşullar LCP, INP ve CLS'yi laboratuvarın göstermediği biçimlerde değiştirir. Bu yüzden hedefleri belirlemek için gerçek ziyaretlerden alınan saha verisini cihaz ve pazara göre ayırırım. Laboratuvar testi yine işe yarar: bir sorunu yeniden üretmek ve yayından önce bir düzeltmeyi kontrol etmek için, gerçek bir telefona benzeyen bir kısıtlamayla kullanırım. CI'daki bir bütçe, laboratuvar sayılarını dürüst tutar. Saha verisi ise düzeltmenin önemli alışveriş yapanlara yardım edip etmediğini söyler.",
+      "followups": [
+        "Hangi saha verisi kaynağını kullanırdın ve nereden gelir?",
+        "Laboratuvar testi için hangi kısıtlama profilini seçersin?"
+      ],
+      "redflags": [
+        "Hedef olarak masaüstü laboratuvar puanını kullanır",
+        "Cihaz ve pazara göre ayrımı yok sayar"
+      ]
+    },
+    {
+      "q": "Bir ürün listesi sayfasında kullanıcı bir filtre seçtikten sonra filtre sayısı değişiyor. URL ve durum nasıl çalışmalı?",
+      "level": "junior",
+      "listening": "Filtreler URL'de, sayılar sunucudan; geri ve paylaşım çalışır.",
+      "answer": "Her filtre seçimi URL'yi değiştirmeli; böylece filtrelenmiş liste paylaşılabilir, yenilenebilir ve geri tuşuyla geri yüklenebilir. Filtre yalnızca bileşen durumunda yaşarsa yenileme onu kaybeder ve paylaşılan bağlantı yanlış listeyi gösterir. Sayılar, yüklenmiş ürünleri saymak yerine mevcut filtreler için arama indeksinden gelmeli, çünkü sayfa sonuçların yalnızca ilk sayfasını gösterir. Bir filtre hiç sonuç döndürmezse sayfa açık bir sıfırlama yolu göstermeli. Ayrıca URL parametrelerini sabit tutarım; böylece aynı filtre her zaman aynı adresi üretir ve önemli filtreler için arama motorlarının gördüğü adres budur.",
+      "followups": [
+        "Hangi filtreler kendi taranabilir URL'sini hak eder?",
+        "Sayılar listeden yavaşsa ne gösterirsin?"
+      ],
+      "redflags": [
+        "Filtreleri yalnızca bileşen durumunda tutar",
+        "Yalnızca yüklenmiş ürünleri sayar"
+      ]
+    },
+    {
+      "q": "Bir fiyat değişikliğinden sonra ödeme toplamı sepetteki toplamdan farklı. Sepeti, bu durum gizlenmeden ele alınacak şekilde nasıl tasarlarsın?",
+      "level": "mid",
+      "listening": "Fiyatın sahibi sunucudur ve değişiklik ödemeden önce gösterilir.",
+      "answer": "Sepet, sunucu durumunun bir görünümüdür. Satır tanımlayıcılarını ve adetleri tutar, fiyatları zaman damgalı ipuçları olarak gösterir. Ödeme başladığında sunucu her satırı yeniden hesaplar ve sepet sürümünü ile yeni toplamı döndürür. Bir şey değiştiyse sayfa hangi satırın değiştiğini, eski ve yeni fiyatı gösterir ve ödemeden önce onay ister. Ödeme adımında sessiz bir değişiklik en kötü sonuçtur, çünkü alışverişçinin toplama güvenini yok eder. Ayrıca ödeme isteğinde aynı sepet sürümünü tutarım; böylece sunucu eski bir fiyatla yapılmış ödemeyi reddeder. Oturum sırasında yükselen bir fiyatı ve ödeme adımında tükenen bir ürünü test ederim.",
+      "followups": [
+        "Alışveriş yapan değişikliği onaylamazsa ne olmalı?",
+        "Sunucu eski bir sepet sürümünde yapılan ödemeyi nasıl reddeder?"
+      ],
+      "redflags": [
+        "İstemci fiyatını nihai tutar olarak tutar",
+        "Ödemede toplamı sessizce günceller"
+      ]
+    },
+    {
+      "q": "Ürün resmi sayfadaki en büyük öğedir ve telefonlarda yavaştır. Neyi değiştirir, neyi korursun?",
+      "level": "mid",
+      "listening": "Doğru boyutlu dosyalar, ana resim için önceden yükleme, ayrılmış alan ve kahraman resim için tembel yükleme yok.",
+      "answer": "İlk adım neyin yavaş olduğunu ölçmektir: dosya boyutu, resmin ilk bayt süresi ya da resim URL'sinin geç keşfedilmesi. Olağan düzeltme, telefonun kendi genişliğinde bir dosya indirmesi için srcset ve sizes ile duyarlı resimler ve yedekli modern bir biçimdir. Ana resim, tarayıcı onu geç bulmasın diye HTML'den önceden yüklenmeli ve tembel yüklenmemelidir. En-boy oranından gelen ayrılmış kutuyu korurum; böylece dosya geldiğinde düzen kaymaz. Listedeki küçük resimler ekranın altında kaldığı için tembel yüklenebilir. Sonucu saha verisindeki LCP öğesiyle kontrol eder, telefonun indirdiği dosya boyutunun yeni dosya olduğunu doğrularım.",
+      "followups": [
+        "Hangi resmin LCP öğesi olduğunu nasıl anlarsın?",
+        "srcset için genişlikleri nasıl seçersin?"
+      ],
+      "redflags": [
+        "Ana resmi tembel yükler",
+        "Her cihaza tek bir büyük resim sunar"
+      ]
+    },
+    {
+      "q": "Katalogda on iki ülkede 800.000 ürün var ve arama motorları filtre sayfalarını indeksliyor. Hangi filtre kombinasyonları kendi URL'sini almalı?",
+      "level": "senior",
+      "listening": "Arama talebi ve yinelenme riskine dayalı, ölçülebilir bir kural.",
+      "answer": "Bir filtre sayfası, insanlar onu aradığında yerini hak eder; indekslenen her kombinasyon doğru tutulması gereken bir sayfadır. Aynı listede iki filtre yüzlerce neredeyse yinelenen sayfa yaratabilir ve önemli sayfaların sıralamasını seyreltir. Bu yüzden her kombinasyonu indekslemem. Her ülkede her facet için arama talebine Search Console verisi ve anahtar kelime araçlarından bakarım ve yalnızca gerçek talebi ve kararlı bir ürün kümesi olan kombinasyonlara taranabilir URL veririm. Diğerleri noindex etiketi taşır ama alışveriş yapanlar için çalışmaya devam eder. İndekslenen her sayfanın bir başlığı, bir canonical URL'si ve kısa bir girişi olmalı ve stok değiştiğinde doğru kalmalıdır. Kuralımı değiştirecek kanıt, bu sayfaların ülke başına getirdiği gösterim ve tıklama payıdır. Bu listeyi her çeyrek gözden geçirirdim.",
+      "followups": [
+        "Tüm ürünleri kaldıran bir facet'in indekslenmesini nasıl önlersin?",
+        "Listeye yeni bir kombinasyon eklemeni hangi sinyal gerektirir?"
+      ],
+      "redflags": [
+        "Her filtre kombinasyonunu indeksler",
+        "Talebi ölçmeden tüm filtre sayfalarını engeller"
+      ]
+    },
+    {
+      "q": "Pazarlama vitrinde aynı anda çok sayıda deney yapmak istiyor. Sonuçları geçerli ve sayfaları hızlı tutmak için nasıl davranırsın?",
+      "level": "senior",
+      "listening": "Görüntülemeden önce atama, gösterim kaydı, etkileşim etkileri ve eşzamanlı test sınırı.",
+      "answer": "Aynı anda çok deney, etkileşim etkileri yaratır. Aynı fiyat rozeti üzerindeki iki test birbirinin sonucunu değiştirebilir; sonuçlar geçerli görünür ama çok az şey anlatır. Bu yüzden bir kayıt defteriyle başlarım: her deney sayfasını, slotunu ve hedeflediği metriği adlandırır ve aynı slotu kullanan iki test birlikte çalışamaz. Atama, HTML gönderilmeden önce uç noktada, ziyaretçi kimliği ve yerel ayar gibi kararlı bir anahtarla yapılır; böylece titreme olmaz. Gösterim yalnızca varyant görüş alanında render edildiğinde kaydedilir. Bunun bedeli, daha yavaş bir fikir kuyruğu ve çalıştırılacak sunucu tarafı bir atama servisidir. Ayrıca her deneyin sayfa maliyetini, örneğin eklenen script ağırlığını ve düzen kaymasını ölçerim ve kazandırdığından fazla maliyeti olan testleri kapatırım. Başarısız bir atama kaydedilmesi gereken bir olgudur; rastgele bir varyant göstermek için neden değildir.",
+      "followups": [
+        "Aynı sayfada çalışması gereken iki testi nasıl yönetirsin?",
+        "Geliri artıran ama düzen kaymasını yükselten bir testi ne zaman durdurursun?"
+      ],
+      "redflags": [
+        "Her ekibin istediği testi yapmasına izin verir",
+        "Atama anında herkes için bir gösterim kaydeder"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev",
+      "why": "Bütçenin kullandığı LCP, INP ve CLS tanımları ve eşikleri."
+    },
+    {
+      "title": "Product structured data",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/product",
+      "source": "Google Search Central",
+      "why": "Zengin sonuçlar için bir ürün sayfasının taşıması gereken alanlar ve bunların görünen sayfayla nasıl eşleşmesi gerektiği."
+    },
+    {
+      "title": "Layout Instability API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Layout_Instability_API",
+      "source": "MDN",
+      "why": "Tarayıcının düzen kaymalarını nasıl bildirdiği; böylece hareket eden öğeyi bulabilirsin."
+    },
+    {
+      "title": "Responsive images",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+      "source": "MDN",
+      "why": "srcset ve sizes, tarayıcının her ekran için doğru dosyayı nasıl seçtiği."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You write the pass rule before the first run, include awkward cases on purpose, and read the passing cases as well as the failing ones.",
+    "know": [
+      "A pass rule written after you have seen the outputs fits those outputs by construction. Write the rule first, and keep it unchanged for the whole comparison.",
+      "A test set of easy cases measures only easy cases. Add an empty input, a message in another language and one with two problems, because those are where a prompt breaks.",
+      "Overlapping categories make scores unstable, since two careful people can both be right. Define the overlap, or merge the categories, before you measure anything.",
+      "Store the exact prompt, the model setting and the date with every result. Without them, last month's score cannot be reproduced or compared with today's.",
+      "A correct label can rest on a wrong reading of the input. Read a sample of passing cases as well as the failures before you trust the pass rate."
+    ],
+    "task": "You work in a customer support team. Your lead wants a new prompt that routes tickets to teams tested before it replaces the current one. You have 80 past tickets whose routing was agreed by two agents. What do you set up first, and what do you report?",
+    "strong": "Before I touch the prompt, I write the pass rule for each team and freeze it. I add the awkward tickets to the 80: one in another language, one with two complaints and one that is almost empty. I split the set so 50 tune the prompt and 30 are held back, and I make sure someone other than me has labelled the held-out tickets. I run the current prompt and the candidate on the same tickets. I report the pass rate for each part, the tickets that went from pass to fail, and the cost per ticket. Then I read a sample of passes as well as the failures.",
+    "trap": "Changing the pass rule after seeing which tickets failed, so the new prompt passes, and then reporting a gain that the rule itself created."
+  },
+  "mid": {
+    "bar": "You build a small eval for a team's prompt: a fixed set, a grader you can explain, a regression list and a comparison against the version in use.",
+    "know": [
+      "Write a rule as the grader wherever a rule can decide the case. Use a rubric only for cases a rule cannot decide, and check those by hand.",
+      "Label the set with two people working separately, then settle the disagreements together. Each disagreement is a rule that has not yet been written down.",
+      "Run the baseline first and save its outputs. Comparing a new run with a fresh baseline run mixes two sources of variation into one number.",
+      "Keep the set small enough that one person can read every failure in an afternoon. A set nobody reads produces scores nobody trusts.",
+      "Mark arguable cases in the set itself. A flagged case that counts as a failure is a judgement call, and the report should show it as one."
+    ],
+    "task": "A product team runs an onboarding assistant that answers questions from a 20-page guide. The team has changed the prompt three times this month, judging each change by how the answers felt. Build a small eval the team can run before every change.",
+    "strong": "I start with 50 real questions from the support log, each labelled by two people working separately. Where possible the pass rule is a rule: the answer names the correct setting and the correct menu path. Questions a rule cannot decide get a short rubric, checked by hand. I save the current prompt's answers as the baseline before any change. Each candidate prompt runs on the same 50, and the report lists the pass rate, the cases that moved from pass to fail, and the time per answer. The set stays small enough to read in an afternoon, and arguable cases are marked as judgement calls.",
+    "trap": "Accepting a new prompt because three people agreed its answers read better, when two of its answers now give the wrong menu path."
+  },
+  "senior": {
+    "bar": "You decide who owns the tests, who may change the pass rules, who releases a change on the result, and how much a score change must be before anyone acts on it.",
+    "know": [
+      "A model judge that scores your own outputs is part of the system it measures. Keep the judge, its rubric and its human labels under an owner who is not on the prompt team.",
+      "Decide in advance how large a score change must be before it counts. Otherwise every small rise is celebrated and every small fall is explained away.",
+      "Retire test cases that no longer match real traffic. A set built on last year's product measures a product that no longer exists.",
+      "Separate the people who may change the pass rule from the people who release a prompt on its result. Keeping those two roles apart stops a team from tuning its way to a green report.",
+      "Measure the cost of the eval itself: labelling hours, run time and the spend per run. A large eval that nobody runs is worth less than a small one that runs every week."
+    ],
+    "task": "A customer support group with 200 agents uses an assistant that suggests replies. The group wants to change the model and the prompt every quarter. Leadership asks how the team will know a change is safe to release, and who can approve it. Design the evaluation process.",
+    "strong": "I would keep one fixed eval set of about 400 tickets from the last three months, add a share of new tickets each quarter, and keep the old ones as a regression pool. The support quality lead owns the pass rules, and the head of support approves each release after reading the regression list first. A change is released only if it does not regress a case type that carries high cost, such as billing disputes, and if the cost per resolved ticket stays within the agreed limit. I check the release decisions a year later against complaint rate and the share of suggestions agents edit. If complaints do not fall over two quarters, the eval measures the wrong thing, and I change the set.",
+    "trap": "Rebuilding the eval set each quarter from whatever the newest tickets look like, so no two releases can be compared."
+  },
+  "questions": [
+    {
+      "q": "Your team's test set has 40 cases, and the person who wrote the prompt also wrote all 40. What is wrong with that?",
+      "level": "junior",
+      "listening": "You see that the author writes cases the prompt already handles, so the score flatters it.",
+      "answer": "The author knows how the prompt is meant to work, so the cases tend to match the situations it already handles well. The score then measures the author's expectations, not the traffic the product will receive. The fix is to draw cases from real inputs, and to have someone other than the author label them. I would also ask whether the 40 cases cover the rare inputs that cause most of the complaints. Even a small set from real traffic is more useful than a large set that the author wrote. The trade-off is effort, because sampling real inputs and labelling them takes time that the author would rather spend tuning.",
+      "followups": [
+        "How many real cases would you need before you trust the score?",
+        "Who should label the cases if the team is small?"
+      ],
+      "redflags": [
+        "Sees no problem because the cases look reasonable",
+        "Adds more cases the author writes to fix the imbalance"
+      ]
+    },
+    {
+      "q": "Your review of a feature's eval results says the new prompt is up 2 points. Why should you not release on that alone?",
+      "level": "senior",
+      "listening": "You ask whether the gain is larger than the noise, and whether it hid a loss elsewhere.",
+      "answer": "Two points on a small set can be noise, so the first question is how big the set is and how much the score moves when the same prompt runs twice. Then I look at the cases that changed, because a rise can hide losses in one category that matter more than the gain. I also check whether the set was tuned on, since a score on cases the prompt was adjusted for is inflated. A release decision needs a threshold set in advance, a regression list reviewed by the owner, and a cost limit. If the gain is inside the noise or it regresses a high-cost case, the answer is to wait or to change the prompt, not to release. The trade-off is slower releases, which I accept when a regression would reach customers.",
+      "followups": [
+        "How would you measure the noise on a set?",
+        "Who would you ask to sign the threshold?"
+      ],
+      "redflags": [
+        "Releases because the number went up",
+        "Ignores whether the set was used while tuning"
+      ]
+    }
+  ]
+}

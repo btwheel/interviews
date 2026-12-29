@@ -1,0 +1,21 @@
+{
+  "oneLine": "How a small company gets one trusted set of numbers with a small PostgreSQL setup, and why the check against the bookkeeper matters more than the tool.",
+  "know": ["What a customer, an order and a payment are", "Basic SQL: SELECT, WHERE, GROUP BY and JOIN", "What a monthly close means for a small company"],
+  "learn": ["Start from the three numbers the owner reads each week", "Keep one trusted list with stable ids and constraints", "Run one load that can be repeated safely", "Reconcile with the bookkeeper and show the error first", "Know the personal data duties that start with the first customer row"],
+  "words": [
+    {"word": "Reconciliation", "meaning": "Matching your totals with another trusted source, such as the bookkeeper's, and explaining every difference."},
+    {"word": "Upsert", "meaning": "Insert a row, or update it if a row with the same key already exists."},
+    {"word": "Staging table", "meaning": "A temporary table that holds raw rows before they are checked and moved to the real tables."},
+    {"word": "Fan-out", "meaning": "A join that repeats a row because the other table has several matches, so totals grow."},
+    {"word": "Dump", "meaning": "A saved copy of a database, made with pg_dump, that can be restored."},
+    {"word": "Reader role", "meaning": "A database account that can read the data it needs, but cannot change it."},
+    {"word": "Personal data", "meaning": "Any information about an identified or identifiable person, such as a name or an email address."}
+  ],
+  "tips": [
+    "Write the three numbers and their definitions before you write any SQL.",
+    "Reconcile a closed month before the owner sees a report. Show the difference first.",
+    "Check the row count after each join, not only the total at the end.",
+    "Restore a backup into a test database at least once. Write the date on the report page.",
+    "Treat every generated query as a draft until it passes the reconciliation."
+  ]
+}

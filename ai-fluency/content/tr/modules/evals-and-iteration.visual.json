@@ -1,0 +1,91 @@
+{
+  "oneLine": "Sabit vakalar, bir geçme kuralı ve her sürüm için aynı çalıştırma, bir prompt değişikliğini ölçülmüş bir sonuca çevirir.",
+  "know": [
+    "Bir eval olmadan daha iyi okunan bir prompt yalnızca bir görüştür.",
+    "Gerçek ve anonimleştirilmiş girdiler kullan, çünkü uydurulanlar fazla temizdir.",
+    "Son karara kadar açmadığın ayrılmış bir set tut."
+  ],
+  "learn": [
+    "Prompt'u ayarlamadan önce test setini kur.",
+    "Referans sürümü ve yeni sürümü aynı vakalarda çalıştır.",
+    "Geçerliyken başarısıza dönen her vakayı oku.",
+    "Her geçme oranının yanına maliyeti ve süreyi kaydet."
+  ],
+  "why": {
+    "problem": "Bir ekip prompt'u yeniden yazar, üç çıktıya bakar ve daha iyi olduğunu ilan eder. Şimdi sık görülen türden bir hata bildirimi başarısız olur ve eski vakaları kimse çalıştırmamıştır.",
+    "fix": "Gerçek, anonimleştirilmiş mesajlardan oluşan bir set tutarlar, ayrılmış bir kısmını ayırırlar ve iki sürümü aynı vakalarda çalıştırırlar. Geçerliyken başarısıza dönen her vakayı okurlar.",
+    "useWhen": [
+      "Bir üründe kullanılan prompt'u ayarlarken",
+      "Aynı görevde iki modeli karşılaştırırken",
+      "Bir değişikliğin yayınlanıp yayınlanamayacağına karar verirken",
+      "Bir değerlendirici modelin puanlarını kontrol ederken"
+    ]
+  },
+  "flow": {
+    "title": "Tek bir eval çalıştırması",
+    "steps": [
+      {
+        "label": "Test seti",
+        "note": "Her biri bir kuralı ya da beklenen sonucu olan gerçek girdiler",
+        "icon": "db"
+      },
+      {
+        "label": "İkisini de çalıştır",
+        "note": "Referans ve yeni sürüm aynı vakalara cevap verir",
+        "icon": "branch"
+      },
+      {
+        "label": "Puanla",
+        "note": "Her birini tam eşleşme, kural, puanlama ölçütü ya da kalibre edilmiş bir değerlendirici puanlar",
+        "icon": "check"
+      },
+      {
+        "label": "Karşılaştır",
+        "note": "Geçme oranları ve değişen tam vakalar",
+        "icon": "chart"
+      },
+      {
+        "label": "Karar ver",
+        "note": "Kilit bir vakadaki gerileme değişikliği durdurur",
+        "icon": "alert"
+      }
+    ]
+  },
+  "remember": "Bir prompt değişikliğini ayrılmış setteki geçme oranıyla, geriye gidişleriyle ve maliyetiyle değerlendir. Asla tek bir iyi örnekle değerlendirme.",
+  "cheat": [
+    {
+      "q": "Yeni bir prompt laboratuvarda daha yüksek puan alıyor ama kullanımda daha kötü. Neden?",
+      "a": "En olası neden, puanladığım vakalara göre ayar yapmış olmam. Yani puan beceriyi değil, ezberi ölçüyor. Ayrılmış bir set olup olmadığına bakar, test setinde eksik olan canlı girdileri ararım ve karşılaştırmayı yeniden çalıştırırım."
+    },
+    {
+      "q": "Bir değerlendirici model uzun cevapları tercih ediyor gibi görünürse ne yaparsın?",
+      "a": "Önce bir örneklemde insan etiketleriyle kalibre ederim, sonra her seferinde tek bir ölçütü puanlarım. Değerlendirici ile bir insanın ayrıştığı vakaları okurum, çünkü önyargı orada görünür. Hâlâ uzunluğu ödüllendiriyorsa o ölçüt için ona güvenmeyi bırakırım."
+    },
+    {
+      "q": "Neden her vakayı birden fazla kez çalıştırırsın?",
+      "a": "Çıktılar çalıştırmadan çalıştırmaya değişir, bu yüzden tek bir geçiş yarı zamanda başarısız olan bir vakayı gizleyebilir. Tekrarlı çalıştırmalar bir sonucun ne kadar oynadığını gösterir. Böylece gerçek bir iyileşmeyi şanslı bir çalıştırmadan ayırabilirim."
+    },
+    {
+      "q": "Bir test seti ne sıklıkla yenilenmeli?",
+      "a": "Ürün değiştiğinde ya da canlı geri bildirim yeni bir mesaj türü gösterdiğinde. Düzenli bir takvimle, tarihli gerçek girdi örneklemi eklerim ve her temada vaka olduğunu kontrol ederim. Böylece eval, kullanıcıların gerçekten gönderdiklerine yakın kalır."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "OpenAI Evaluations Tutorial: How to Test Your AI Models",
+      "url": "https://www.youtube.com/watch?v=fUv-c57H7qI",
+      "source": "Kody Simpson",
+      "why": "Model çıktıları için bir test çalıştırması kurmaya dair başlangıç seviyesinde bir anlatım.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Develop tests",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "source": "Claude API docs",
+      "why": "Test vakalarını nasıl yazacağını ve adım adım nasıl puanlayacağını anlatır.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "oneLine": "İnsanların tamamladığı formu kur: görünür etiketler, hataların doğru anda çıkması, tek güvenli gönderim ve sunucunun onayladığı sipariş.",
+  "know": [
+    "Placeholder bir etiket değildir; etiket görünür kalmalıdır.",
+    "Bağlantı koptuktan sonra yapılan tekrar deneme, istek bir idempotency key taşımıyorsa kartı iki kez çekebilir.",
+    "Ödeme sayfası ödemenin kanıtı değildir. Kanıt webhook'tur."
+  ],
+  "learn": [
+    "Her etiketi girdi alanına bağla ve doğru autocomplete değerini kullan.",
+    "Her hatayı alanın yanında, metin olarak göster ve nasıl düzeltileceğini söyle.",
+    "Her sipariş denemesiyle birlikte bir idempotency key gönder.",
+    "Siparişi başarı sayfasından değil, webhook'tan onayla."
+  ],
+  "why": {
+    "problem": "Yavaş bir telefonda müşteri Öde'ye iki kez dokunur ve kart iki kez çekilir. Başka bir müşterinin başarı sayfası hiç yüklenmez, bu yüzden onun siparişi de hiç oluşmaz.",
+    "fix": "Düğme gönderim sırasında devre dışı kalır, tek bir idempotency key denemeyi kapsar ve sayfa hiç yüklenmese bile webhook siparişi oluşturur.",
+    "useWhen": [
+      "Bir checkout ya da kayıt formu kurarken",
+      "Bir siteye kart ödemesi eklerken",
+      "Bir formu erişilebilirlik açısından incelerken",
+      "Bir ödeme hatasını ürün ekibine anlatırken"
+    ]
+  },
+  "flow": {
+    "title": "Alandan ödenmiş siparişe",
+    "steps": [
+      {
+        "label": "Etiket",
+        "note": "Her girdiye bağlı, görünür metin ve autocomplete değerleri",
+        "icon": "doc"
+      },
+      {
+        "label": "Doğrula",
+        "note": "Önce tarayıcı kontrolleri, sonra alanın yanında metin olarak hata",
+        "icon": "check"
+      },
+      {
+        "label": "Tek gönderim",
+        "note": "Düğmeyi devre dışı bırak ve tek bir idempotency key gönder",
+        "icon": "lock"
+      },
+      {
+        "label": "Öde",
+        "note": "Müşteri barındırılan sayfada öder, kart verisi Stripe'ta kalır",
+        "icon": "browser"
+      },
+      {
+        "label": "Onayla",
+        "note": "Bir webhook siparişi ödendi olarak işaretler ve siparişi tam bir kez yerine getirir",
+        "icon": "server"
+      }
+    ]
+  },
+  "remember": "Bir form, kişinin ne gireceğini, neyin yanlış gittiğini ve yalnızca bir kez ücretlendirildiğini bildiğinde tamamlanmış olur.",
+  "cheat": [
+    {
+      "q": "Placeholder, etiket için neden yeterli değil?",
+      "a": "Placeholder, kişi yazmaya başlar başlamaz kaybolur, çoğu zaman kontrastı düşüktür ve alanın güvenilir bir adı değildir. Görünür bir etiket ekranda kalır ve girdiye bağlıdır, böylece herkes aynı soruyu görür."
+    },
+    {
+      "q": "Doğrulama ne zaman çalışmalı?",
+      "a": "Her zaman gönderimde kontrol et; bir alanı, kişi o alandan ayrıldıktan sonra da kontrol et. İlk tuş vuruşunda hata gösterme, çünkü yarım yazılmış bir değer bitmeden yanlış görünür."
+    },
+    {
+      "q": "Çift tahsilatı nasıl durdurursun?",
+      "a": "İstek gönderilirken düğmeyi devre dışı bırak ve her denemeyle bir idempotency key gönder. Aynı key ile gelen tekrar deneme kaydedilmiş yanıtı alır, bu yüzden Stripe ikinci bir tahsilat oluşturmaz."
+    },
+    {
+      "q": "Bir siparişin ödendiğini nasıl bilirsin?",
+      "a": "checkout.session.completed webhook'undan; imzasıyla ve ödeme durumuyla doğrulanmış olarak. Başarı sayfası kapatılabilir ya da hiç yüklenmeyebilir, bu yüzden tek tetikleyici olamaz."
+    },
+    {
+      "q": "Neden barındırılan bir ödeme sayfası kullanılır?",
+      "a": "Kart bilgileri sağlayıcının barındırdığı bir sayfada girilir, bu yüzden kendi kodun kart numarasını hiç işlemez. Bedeli daha az tasarım kontrolüdür; formun geri kalanı yine senin sorumluluğunda."
+    }
+  ],
+  "media": [
+    {
+      "kind": "interactive",
+      "title": "Form validation",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "source": "MDN Web Docs",
+      "why": "Tarayıcının kendi kontrollerinin canlı örnekleri. Bir doğrulama fonksiyonu yazmadan önce her kuralı dene.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Fulfill orders",
+      "url": "https://docs.stripe.com/checkout/fulfillment",
+      "source": "Stripe",
+      "why": "Webhook işleyicisi ve Stripe CLI ile yerel test. Sipariş akışını baştan sona kontrol etmek için kullan.",
+      "level": "deeper"
+    }
+  ]
+}

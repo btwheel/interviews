@@ -1,0 +1,251 @@
+{
+  "id": "testing",
+  "summary": "Başarısız olabilecek en ucuz testi seçmek; gerçek bağımlılıklarla integration testleri, contract'lar, load testleri ve flaky test kontrolü.",
+  "signal": "Önce riski adlandırırsın ve o riskte gerçekten başarısız olabilecek testi seçersin; test paketine güvenilir kalacağını da anlatabilirsin.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Bir testin değeri, başarısız olabileceği şeyle ölçülür; yalnızca çağrıldığı kontrol edilen bir mock, veritabanı hakkında hiçbir şey kanıtlamaz.",
+      "Testcontainers, test çalışması için bir konteynerde gerçek bir veritabanı başlatır; böylece SQL, constraint'ler ve transaction'lar production'daki gibi davranır.",
+      "Consumer odaklı bir contract iki tarafta da kontrol edilir; böylece bir provider, consumer'ın hâlâ okuduğu bir alanı kaldıramaz.",
+      "Flaky test, aynı kodda hem geçer hem kalır; genellikle paylaşılan state, zaman, test sırası ya da ağ yüzünden.",
+      "Başarısız bir testi geçene kadar yeniden çalıştırmak hatayı düzeltmek yerine gizler.",
+      "Load testinin, yalnızca istek sayısı değil, gecikme ve hata oranı için belirtilmiş bir geçme koşulu olmalı."
+    ],
+    "explain": [
+      "Hangi test türünün hangi riski kanıtladığını ve bir unit testin neden unique index'in çalıştığını kanıtlayamayacağını.",
+      "Bir mock'un doğru araç olduğu zamanı, ve görmen gereken davranışı ne zaman gizlediğini.",
+      "Contract testleri ekipler arasındaki koordinasyonu nasıl azaltır ve hangi kısımları hâlâ test edilmemiş bırakır.",
+      "Release'leri yavaşlatmadan büyük bir suite'te flaky testleri nasıl kontrol altında tutarsın."
+    ],
+    "lookup": [
+      "Seçtiğin Testcontainers modülünün API'si ve bekleme stratejileri.",
+      "Test veritabanının varsayılan isolation seviyesi ve bağlantı limitleri.",
+      "Contract test broker'ının yapılandırması.",
+      "Load test aracının scripting API'si ve metrik adları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Pratik test piramidi",
+      "why": "Bir test paketinin katmanlarının neden farklı maliyetlere sahip olduğunu ve bunları birbirine göre nasıl dengeleyeceğini açıklar.",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "source": "Martin Fowler"
+    },
+    {
+      "topic": "Consumer odaklı contract'lar",
+      "why": "Contract modeli; iki ekibin ortak bir ortam olmadan release yapmasını sağlayan broker akışıyla birlikte.",
+      "url": "https://docs.pact.io/",
+      "source": "Pact"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "unit test",
+      "meaning": "Tek bir mantık parçasının, I/O olmadan, izole olarak test edilmesi.",
+      "say": "Fiyat kuralları saf fonksiyonlardır; bu yüzden unit testleri her kayıtta milisaniyeler içinde çalışır."
+    },
+    {
+      "term": "integration test",
+      "meaning": "Kodu bir veritabanı ya da kuyruk gibi gerçek bir bağımlılıkla birlikte çalıştıran bir test.",
+      "say": "Tekrarlayan sipariş kuralı, PostgreSQL'e karşı bir integration testiyle kanıtlanır; çünkü bunu zorlayan unique index'tir."
+    },
+    {
+      "term": "Testcontainers",
+      "meaning": "Test çalışması için gerçek servislerle tek kullanımlık konteynerler başlatan bir kütüphane.",
+      "say": "Testcontainers her çalıştırmada yeni bir PostgreSQL başlatır; böylece test, production ile aynı motoru görür."
+    },
+    {
+      "term": "contract test",
+      "meaning": "Bir consumer ile provider arasında kabul edilen request ve response'ları kontrol eden bir test.",
+      "say": "Bir contract testi, provider yayınlamadan önce kaldırılmış alanı yakaladı."
+    },
+    {
+      "term": "consumer-driven contract",
+      "meaning": "Consumer'ın yazdığı ve provider'ın kendi build'inde doğruladığı bir contract.",
+      "say": "Faturalandırma ekibi contract'ını yayınlar; sipariş ekibi bunu her build'de doğrular."
+    },
+    {
+      "term": "load test",
+      "meaning": "Bir sisteme gerçekçi trafik uygulayıp gecikmeyi ve hataları ölçen bir test.",
+      "say": "Load testi tepe hızda çalıştı ve geçme koşulu p95 gecikmenin 400 ms altında olmasıydı."
+    },
+    {
+      "term": "flaky test",
+      "meaning": "Aynı kodda farklı sonuç veren bir test.",
+      "say": "Bu test flaky; çünkü diğer testlerin çalışma sırasına bağlı."
+    },
+    {
+      "term": "quarantine",
+      "meaning": "Düzeltilene kadar flaky bir testi, sahibi ve bir tarihi belirtilerek, bloklayan çalıştırmadan çıkarmak.",
+      "say": "Bu hafta checkout testini karantinaya aldık; sahibi var ve düzeltmesi cuma günü bekleniyor."
+    },
+    {
+      "term": "test double",
+      "meaning": "Bir bağımlılığın yerine geçen şey: mock, stub ya da fake.",
+      "say": "Süre dolumu mantığını beklemeden kontrol edebilmek için test double olarak sahte bir saat kullandım."
+    },
+    {
+      "term": "mutation testing",
+      "meaning": "Kodu küçük değişikliklerle değiştirip her değişiklikte bir testin başarısız olduğunu kontrol etmek.",
+      "say": "Mutation raporu, değişseler hiçbir testin fark etmeyeceği üç satır gösteriyor."
+    },
+    {
+      "term": "test fixture",
+      "meaning": "Bir testin çalışmadan önce ihtiyaç duyduğu veri ve kurulum.",
+      "say": "Her test kendi fixture'ını kurar; böylece hiçbir test, başka bir testin oluşturduğu satırlara güvenmez."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir asistan tek seferde bir servis metodu ve onun için on iki unit testi yazdı. Her testte repository mock'lanmış ve suite yeşil. Testlerin release'i koruyup korumadığına sen karar vermelisin.",
+    "context": [
+      "Metodun karşıladığı gereksinim; kodda yazılmadan önce yazılmış hâli",
+      "Veritabanı motoru, sürümü ve çalışan migration'lar",
+      "Önemsediğin genel davranış, örneğin benzersizlik ve toplamlar",
+      "Test ortamında hangi bağımlılıkların gerçek, hangilerinin mock olduğu",
+      "Suite için CI süre bütçen"
+    ],
+    "weak": "Bu testleri incele ve iyi olup olmadıklarını söyle.",
+    "strong": "Bir test incelemecisi gibi davran. Her testi yakalayacağı gerçek hataya göre değerlendir.\n\nMetot: orders servisindeki OrderService.placeOrder. Gereksinim: bir sipariş anahtarı müşteri başına benzersizdir. Aynı anahtarla gelen ikinci istek ilk siparişi döndürür ve bir daha ücret almaz.\nStack: Java 21, db/migrations içindeki Flyway migration'ları olan PostgreSQL 16, integration testleri için Testcontainers.\nMevcut testler: mock'lanmış bir OrderRepository ile 12 unit testi. Hepsi yeşil.\n\nHer test için tek satırda cevap ver:\n1. Hangi production değişikliği onu başarısız kılardı? Yoksa bunu söyle.\n2. Mock, benzersiz index ya da transaction gibi gerçek bir davranışı gizliyor mu?\n\nSonra:\n3. Gerçek PostgreSQL'e karşı bir integration testi gerektiren davranışları, her biri bir satırda listele.\n4. Bunlardan ilkinin testini yaz: kurulum, çağrı ve assertion.\n\nGereksinimle bağını kuramadığın bir davranış için test ekleme. Gereksinim belirsizse bana sor.",
+    "why": [
+      "Gereksinim kodun önüne yazıldığı için inceleyen, testleri implementasyona değil davranışa göre değerlendirir.",
+      "Her testi hangi production değişikliğinin başarısız kılacağını sormak, yalnızca çağrıları kontrol eden mock'ları açığa çıkarır.",
+      "Gerçek veritabanını ve migration'larını adlandırmak, mock'un gizlediği unique index'e ve transaction'a işaret eder.",
+      "Gereksinime bağlanamayan testleri yasaklamak ve tek bir yazılı test istemek, çıktıyı küçük ve kontrol edilebilir tutar."
+    ],
+    "checks": [
+      "Kodun karşılaması gereken gereksinimi belirttin mi?",
+      "Hangi bağımlılıkların mock'landığını ve nedenini söyledin mi?",
+      "Her testin hangi production değişikliğini yakalayacağını sordun mu?",
+      "Gerçek motoru ve sürümünü adlandırdın mı?",
+      "Çıktıyı, ekibin kontrol edebileceği bir listeyle sınırladın mı?",
+      "Gereksinim belirsizse modele sormasını söyledin mi?"
+    ],
+    "verify": [
+      "Kodu bilerek boz, örneğin tekrar kontrolünü kaldırarak, ve bir testin başarısız olduğunu doğrula.",
+      "Servis sınıfında mutation testi çalıştır ve hayatta kalan her mutant'ı oku.",
+      "Integration testlerini taze bir konteynere karşı çalıştır, sonra bir kez daha çalıştır; kendi kendilerini temizlediklerini doğrula.",
+      "Tüm suite'i rastgele sırada üç kez çalıştır ve yeni hataları izle.",
+      "Tekrarlanan anahtar testinin gerçek iki istek gönderdiğini ve tablodaki satırları saydığını kontrol et."
+    ],
+    "human": [
+      "CI bütçesi göz önüne alındığında hangi davranışlar daha yavaş bir integration testini gerektiriyor?",
+      "Kararlı bir provider sandbox'ı gerektiren ödeme çağrıları için ne kadar mock kabul edilebilir?",
+      "Kimse assertion'ını açıklayamıyorsa üretilmiş bir test birleştirilebilir mi?"
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir testin piramitte nerede durduğu",
+      "how": "Piramit makalesini oku, sonra her testini bir katmana eşle.",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "source": "Martin Fowler"
+    },
+    {
+      "need": "Test için gerçek bir veritabanı nasıl başlatılır",
+      "how": "Modül listesini oku ve production'da çalıştırdığın motor ile sürüme uyan image'ı seç.",
+      "url": "https://testcontainers.com/",
+      "source": "Testcontainers"
+    },
+    {
+      "need": "Bir Java aracı hangi mutant'ları üretir",
+      "how": "Mutator listesini ve rapor formatını oku, sonra modülün tamamından önce tek bir sınıfta çalıştır.",
+      "url": "https://pitest.org/",
+      "source": "PIT (pitest)"
+    },
+    {
+      "need": "Bir contract nasıl yazılır ve doğrulanır",
+      "how": "Consumer testi ve provider doğrulama rehberlerini oku ve broker kurulumunu takip et.",
+      "url": "https://docs.pact.io/",
+      "source": "Pact"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir unit test neyi kanıtlar, neyi kanıtlamaz?",
+      "level": "mid",
+      "listening": "Unit testinin gücünü ve nerede durduğunu bilirsin.",
+      "answer": "Bir unit testi, verilen girdiler için bir mantık parçasının beklenen sonucu ürettiğini kanıtlar. Hızlıdır, deterministiktir ve kesindir; bu yüzden fiyatlandırma ya da durum geçişleri gibi çok durumlu kurallar için kullanırım. Kanıtlamadığı şey, parçaların birlikte çalışmasıdır. Repository'yi mock'layan bir unit testi SQL'i, constraint'leri, transaction sınırını ya da serileştirmeyi hiçbir şekilde kanıtlamaz. Örneğin unique index yalnızca gerçek bir veritabanına karşı kanıtlanabilir. Bu yüzden unit testlerini mantık için tutar, sonucu gerçek bağımlılığın belirlediği yerlere integration testleri eklerim. Ödün şu: integration testleri daha yavaştır; bu yüzden her dala değil, en çok önemli davranışlara yazarım.",
+      "followups": [
+        "Hangi davranışların bir integration testi gerektirdiğine nasıl karar verirsin?",
+        "Mock ne zaman doğru seçimdir?"
+      ],
+      "redflags": [
+        "Yeşil bir unit suite'in özelliğin çalıştığı anlamına geldiğini söyler",
+        "Her testte veritabanını mock'lar"
+      ]
+    },
+    {
+      "q": "Büyük bir integration suite'ini hızlı ve güvenilir nasıl tutarsın?",
+      "level": "senior",
+      "listening": "Yalnızca testleri değil, izolasyonu, paralelliği ve her testin maliyetini yönetirsin.",
+      "answer": "İzolasyonla başlarım, çünkü çoğu yavaşlık ve flakiness, state'i paylaşan testlerden gelir. Her test kendi verisini benzersiz tanımlayıcılarla kurar ve geri alınan bir transaction içinde çalışır; böylece testlerin sırası önemsizleşir. Pahalı konteynerler her testte değil, çalışma başına bir kez başlatılır ve yeniden kullanılır. Suite paralel çalışır; her worker kendi schema'sında ya da veritabanında olur. Gerçek ağa ihtiyaç duyan testler varsayılan çalıştırmanın dışında tutulur ve dış sağlayıcılar sandbox double'larıyla değiştirilir. Her hafta en yavaş testleri izlerim, çünkü bir saat süren bir suite atlanır. Ödün şu: paylaşılan bir konteyner bazı testleri daha az bağımsız yapar; bu yüzden izolasyon kuralları review'da ve suite'in rastgele sırada çalıştırılmasıyla zorlanmalıdır.",
+      "followups": [
+        "Birçok testi aynı veritabanına karşı paralel nasıl çalıştırırsın?",
+        "Yavaş ama değerli bir testle ne yaparsın?"
+      ],
+      "redflags": [
+        "Çözümün daha büyük bir CI makinesi olduğunu söyler",
+        "Testler arasında paylaşılan veriyi bırakır"
+      ]
+    },
+    {
+      "q": "Bir testi flaky yapan nedir ve onunla ne yaparsın?",
+      "level": "mid",
+      "listening": "Ortamı suçlamadan önce sebebi testin varsayımlarında ararsın.",
+      "answer": "Bir test, aynı kodda farklı sonuç verdiğinde flaky'dir. Olağan nedenler: başka bir testin bıraktığı paylaşılan state, gerçek saate güvenmek, seed'siz rastgele değerler, çalışma sırasına bağımlılık ve tahmini bir sleep ile beklemek. İlk adımım yeniden üretmektir: testi tek başına, sonra rastgele sırada, sonra bir döngüde defalarca çalıştırırım. Çoğu flakiness bu şekilde ortaya çıkar. Sonra varsayımı kaldırırım; örneğin sahte bir saat enjekte ederek ya da gerçek bir olayı bekleyerek. Neden bu hafta net değilse, testi sahibi ve bir tarihle karantinaya alırım; böylece release'leri bloklamaz ama görünür kalır. Yeşil olana kadar yeniden çalıştırmayı kabul etmem, çünkü suite'in verdiği sinyali yok eder.",
+      "followups": [
+        "Arkasında paylaşılan state bırakan testi nasıl bulursun?",
+        "Karantinadaki bir testin sahibi kimdir?"
+      ],
+      "redflags": [
+        "Bir sleep ekler ve geçer",
+        "Kanıt olmadan CI makinesinin güvenilmez olduğunu söyler"
+      ]
+    },
+    {
+      "q": "Bir servis ve onun consumer'ı farklı ekiplere ait. Arayüzlerini nasıl test edersin?",
+      "level": "senior",
+      "listening": "Bir contract ile koordinasyonu azaltırsın ve bir contract'ın neyi hâlâ kaçırabileceğini bilirsin.",
+      "answer": "Consumer odaklı contract'lar kullanırım. Consumer ekibi gönderdiği request'leri ve okuduğu alanları yazar ve bu contract'ı ortak bir broker'a yayınlar. Provider ekibi contract'ı kendi build'inde çalıştırır ve bir değişiklik onu bozacaksa başarısız olur. İki ekipten hiçbiri diğerinin servisinin çalışmasına ihtiyaç duymaz ve provider, kırıcı bir değişikliği deploy etmeden önce öğrenir. Contract, provider'ın davranışının her durum için doğru olduğunu kanıtlamaz; bu yüzden her ekip kendi mantığını yine test eder ve en önemli akışı küçük bir uçtan uca kontrol seti kapsar. Ödün süreçtir: broker'ın bir sahibi olmalı ve contract'lar küçük tutulmalıdır; aksi halde her değişiklik bir pazarlığa dönüşür.",
+      "followups": [
+        "Bir consumer yeni bir alana ihtiyaç duyduğunda ne değişir?",
+        "Neden hiç uçtan uca test tutmalısın?"
+      ],
+      "redflags": [
+        "Entegrasyonu yalnızca paylaşılan bir staging ortamında test eder",
+        "Contract'ların diğer tüm testlerin yerini aldığını söyler"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "JUnit 5 User Guide",
+      "url": "https://junit.org/junit5/docs/current/user-guide/",
+      "source": "JUnit",
+      "why": "Testlerin nasıl yapılandırıldığı ve sıralandığı; birçok sıraya bağlı hatanın kaynağı budur."
+    },
+    {
+      "kind": "docs",
+      "title": "Pact documentation",
+      "url": "https://docs.pact.io/",
+      "source": "Pact",
+      "why": "Contract modeli, broker ve iki taraf için doğrulama adımları."
+    },
+    {
+      "kind": "docs",
+      "title": "k6 documentation",
+      "url": "https://k6.io/docs/",
+      "source": "Grafana k6",
+      "why": "Load testi scriptleri, eşikler ve geçme koşulunun kullandığı metrikler."
+    },
+    {
+      "kind": "repo",
+      "title": "Stryker mutator",
+      "url": "https://stryker-mutator.io/",
+      "source": "Stryker",
+      "why": "Birçok dil için, hiçbir testin kontrol etmediği kodu gösteren bir mutation testing aracı."
+    }
+  ]
+}

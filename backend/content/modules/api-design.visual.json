@@ -1,0 +1,103 @@
+{
+  "oneLine": "Model resources, make retries safe with idempotency keys, and keep every change compatible with clients you cannot update.",
+  "know": [
+    "A retry after a timeout must not do the work twice.",
+    "Errors and pages need one shape that every client can parse.",
+    "Once published, a field is a promise to every client."
+  ],
+  "learn": [
+    "Store the idempotency key with its first result.",
+    "Page by a stable cursor, not by a row offset.",
+    "Return the status code that matches the outcome.",
+    "Add new fields first, then retire old ones with a date."
+  ],
+  "why": {
+    "problem": "A mobile app times out on a payment and retries. The server has no record of the first attempt, so the customer is charged twice and support gets the complaint.",
+    "fix": "The client sends an Idempotency-Key header with each attempt. The server saves that key with the first response, so the retry gets the saved result and no second charge is made.",
+    "useWhen": [
+      "Designing a payment or transfer endpoint",
+      "Publishing an API to partner teams",
+      "Changing a field that older mobile clients read",
+      "Choosing pagination for a feed that changes while users read it"
+    ]
+  },
+  "flow": {
+    "title": "One safe create request",
+    "steps": [
+      {
+        "label": "Send with a key",
+        "note": "The client adds an Idempotency-Key header to the POST",
+        "icon": "user"
+      },
+      {
+        "label": "Look up the key",
+        "note": "The server checks the key for this account before any work starts",
+        "icon": "lock"
+      },
+      {
+        "label": "Do the work once",
+        "note": "The transfer and the stored key are written in one transaction",
+        "icon": "db"
+      },
+      {
+        "label": "Save the response",
+        "note": "The response is kept against the key for a stated window",
+        "icon": "cache"
+      },
+      {
+        "label": "Replay on retry",
+        "note": "The same key returns the saved response, not a second transfer",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Make every create call safe to repeat, and every change safe for clients that have not upgraded yet.",
+  "cheat": [
+    {
+      "q": "How do you make a POST retry safe?",
+      "a": "The client sends an Idempotency-Key with each attempt. The server stores that key with the first response, in the same transaction as the write. A repeat with the same key and body returns the stored response. A repeat with a different body is rejected, because it is a different request."
+    },
+    {
+      "q": "Why is offset pagination a problem for a changing feed?",
+      "a": "Offset counts rows from the start, so an insert near the top shifts every later row by one. A user who loads the next page can see an item twice or miss one. A cursor holds the last row's sort position, so the next page starts exactly there."
+    },
+    {
+      "q": "A field must change type. What do you do?",
+      "a": "I add the new field beside the old one and keep both for a stated period. A Sunset header from RFC 8594 announces the end date, and I check which clients still read the old name. Only then do I remove it, in a new version if clients would break."
+    },
+    {
+      "q": "Which status code do you return when a business rule rejects a request?",
+      "a": "422 when the request is well formed but a business rule rejects it, such as insufficient funds. 400 is for a malformed request. 409 is for a conflict with current state. Every error body uses the same problem details shape."
+    },
+    {
+      "q": "When would you choose gRPC over REST?",
+      "a": "I ask who calls the API and how fast it must answer. Typed, low-latency calls between my own services suit gRPC. A public or partner API suits REST, because its clients need plain HTTP and JSON. I decide from the clients, not from preference."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Build a robust Payments service using Idempotency Keys",
+      "url": "https://www.youtube.com/watch?v=m6DtqSb1BDM",
+      "source": "Arpit Bhayani",
+      "why": "Idempotency keys applied to a payments service, the example this module returns to.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Problem Details for HTTP APIs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457",
+      "source": "IETF RFC 9457",
+      "why": "The standard error format with type, title, status, detail and instance. Read it to copy the field names exactly.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe docs",
+      "why": "A payment provider's rules for key scope, replay and conflicts. It shows the design in a live production API.",
+      "level": "deeper"
+    }
+  ]
+}

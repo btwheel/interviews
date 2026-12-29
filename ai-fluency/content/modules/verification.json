@@ -1,0 +1,245 @@
+{
+  "id": "verification",
+  "summary": "Checking AI output by risk: which claims to trace to the source, how to sample the rest, and how to record what you verified.",
+  "signal": "You decide what to check from the cost of being wrong. You trace claims to their source, and you can say what you did not check.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "A model's fluent answer carries no signal of accuracy. A wrong sentence reads with the same confidence as a right one.",
+      "Verification is planned by risk: the cost of a wrong claim decides how far you check it.",
+      "A citation counts only when the source contains the claim, and you have opened the source yourself.",
+      "A second answer from the same model, with the same context, shares its blind spots, so it is not an independent check.",
+      "Automation bias makes people approve machine output more readily when it looks tidy and organised.",
+      "Record the version, date and source of every checked claim, so that a later reader can repeat the check."
+    ],
+    "explain": [
+      "Why sampling works for a long output, and where it misses a single critical error.",
+      "How to choose between re-reading a source, recomputing a figure and asking for a second opinion.",
+      "How to write a verification note that a partner or a manager can rely on.",
+      "Why saying I do not know is part of a good answer, and how to phrase it."
+    ],
+    "lookup": [
+      "The rules that govern a given legal or financial term in a given jurisdiction.",
+      "Sample sizes for an audit or a statistical test.",
+      "The current version of a standard or regulation that you cite.",
+      "Which database or index covers a specific field of research."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Risk-based assurance for AI",
+      "why": "A widely used framework for deciding how much checking an AI output needs, and for writing that decision down.",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source": "NIST"
+    },
+    {
+      "topic": "Reducing hallucinations",
+      "why": "The vendor's own guidance on why models invent details, and which techniques reduce it. Read it before you rely on any prompt trick.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Claude API docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "hallucination",
+      "meaning": "A confident output that is not supported by the source or by fact.",
+      "say": "The summary included a deadline that does not appear anywhere in the lease, so it was a hallucination."
+    },
+    {
+      "term": "grounding",
+      "meaning": "Tying an answer to specific text or data that the reader can inspect.",
+      "say": "I asked for grounding: every claim needs a quote from the document."
+    },
+    {
+      "term": "citation",
+      "meaning": "A reference that points to the exact source of a claim.",
+      "say": "A citation only helps if the cited page actually says what the summary claims."
+    },
+    {
+      "term": "source of record",
+      "meaning": "The authoritative version of a document or dataset that all checks compare against.",
+      "say": "The signed lease is the source of record, not the draft in the shared folder."
+    },
+    {
+      "term": "sampling",
+      "meaning": "Checking a selected part of an output and using the result to judge the whole.",
+      "say": "I sampled twenty rows at random and checked the two largest rows in full."
+    },
+    {
+      "term": "automation bias",
+      "meaning": "The tendency to accept a machine's output because it looks organised and confident.",
+      "say": "Automation bias is why I read the first rows slowly and then check a random sample."
+    },
+    {
+      "term": "independent check",
+      "meaning": "A verification that does not share the blind spots of the first answer, such as a person or a different method.",
+      "say": "A second run of the same model is not an independent check, so a colleague reviews the figures."
+    },
+    {
+      "term": "verification note",
+      "meaning": "A short record of what was checked, against which source, by whom and with what result.",
+      "say": "The verification note lists each clause I checked and the version I checked it against."
+    },
+    {
+      "term": "spot check",
+      "meaning": "A quick check of one item to see whether the output is trustworthy.",
+      "say": "A spot check on one invoice showed the totals were wrong, so I checked every line."
+    },
+    {
+      "term": "calibrated confidence",
+      "meaning": "Confidence that matches how often the answer is actually right.",
+      "say": "Its confidence wording is not calibrated, so I ignore it and check the claim itself."
+    }
+  ],
+  "ai": {
+    "scenario": "A legal assistant has an AI summary of a forty-page commercial lease. It lists the notice period, a rent review date and a tenant break clause. The partner needs a verified version before a client call tomorrow.",
+    "context": [
+      "The full text of the lease and every amendment, with their dates",
+      "The three clauses the partner needs: notice, rent review and break",
+      "The version of each document you hold, and where it came from",
+      "What the summary is for: a client call, not a filing",
+      "What you want back when a point cannot be confirmed"
+    ],
+    "weak": "Summarise this lease and tell me if there is anything to worry about.",
+    "strong": "Task: produce a verification table for three points in the attached lease: the notice period for termination, the rent review date, and the tenant break clause. Use only the attached lease and its amendments. Do not use general knowledge about leases.\n\nDocuments: lease_v3.pdf (signed) and amendment_1.pdf (dated 14 March). Ignore lease_draft.docx.\n\nFor each point, return one row with these columns:\npoint | what the text says, with the clause number and the exact words | amendment that changes it, if any | status (confirmed, partly confirmed or not found) | the line you could not verify.\n\nRules:\n- Quote the exact words. A paraphrase is not evidence.\n- If an amendment changes a clause, say which wording applies and why.\n- If the text does not state something, write not found. Do not infer it.\n- Do not estimate any date or period.\n\nThen list the three points that would cost the client most if they were wrong, and say what I should check myself before the call.",
+    "why": [
+      "Naming both documents and excluding the draft stops the model from mixing versions, which is how a superseded clause gets into a summary.",
+      "Quoting the exact words makes each claim checkable in seconds.",
+      "The status value not found gives the model a safe answer when the text is silent.",
+      "Asking for the riskiest points sends your attention to the place where an error costs most."
+    ],
+    "checks": [
+      "Did you name the exact documents and say which versions to ignore?",
+      "Did you require quotes instead of paraphrase?",
+      "Did you give the model a way to report not found?",
+      "Did you ask how any amendment changes a clause?",
+      "Did you forbid general knowledge as a source?",
+      "Did you ask which points you should check yourself first?"
+    ],
+    "verify": [
+      "Open the signed lease at the clause the table names, and compare each number with the quote character by character.",
+      "Check that amendment 1 is dated 14 March and that it touches the clause the table says it changes.",
+      "For each row marked not found, search the document yourself for the words notice, review and break.",
+      "Ask a colleague to check the three highest-cost rows without seeing the summary."
+    ],
+    "human": [
+      "Whether the summary may be used on the call at all. The supervising partner decides that.",
+      "How to advise the client on the consequence of a date. The model does not know the client's plans.",
+      "Whether to raise a discrepancy with the other side. Only the partner can make that call."
+    ]
+  },
+  "find": [
+    {
+      "need": "How much checking an AI output needs for its risk",
+      "how": "Use the framework's risk functions, and write down the risk you accepted and why.",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source": "NIST"
+    },
+    {
+      "need": "Why models invent details, and how to reduce it",
+      "how": "Read the vendor's guide on reducing hallucinations, then apply one of its checks to a prompt of your own.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Claude API docs"
+    },
+    {
+      "need": "The current text of a statute, which is the primary source",
+      "how": "Open the official database for the jurisdiction and read the version in force on the date you need.",
+      "url": "https://www.legislation.gov.uk/",
+      "source": "legislation.gov.uk"
+    },
+    {
+      "need": "How a model can point to the exact passage it used",
+      "how": "Read the citations guide, then test whether each cited passage supports its claim.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "source": "Claude API docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How do you verify an AI-written summary of a contract before a client sees it?",
+      "level": "mid",
+      "listening": "You rank the claims by cost of error, and you go to the source, not the summary.",
+      "answer": "I start with risk. Not every line is equal, so I list the claims whose error would cost the client most: dates, amounts, notice periods, obligations and anything with a deadline. For those, I go to the source, not to the summary. I find the clause, read it with its definitions and any amendment, and check that the summary matches the words. For the rest I sample, and I record which claims I checked and by what method. I do not ask the same model to confirm its own summary, because it shares the same blind spots. The trade-off is time, so the depth of the check follows the cost of an error.",
+      "followups": [
+        "What do you do with a clause that the text does not settle?",
+        "How would you record the checks?"
+      ],
+      "redflags": [
+        "Asks the model whether its own summary is correct",
+        "Checks every line with the same depth"
+      ]
+    },
+    {
+      "q": "A model's chart in a board pack shows a growth figure that looks too good. What do you do?",
+      "level": "senior",
+      "listening": "You trace the number to its definition and do not defend the chart.",
+      "answer": "I treat the figure as a claim to test. First I trace it to its source: which table, which date range and which filter. A common cause is a definition mismatch, such as a churned customer counted as active, or a period that includes a one-off refund. I recompute the figure from the raw data with a second method, such as a direct query or a spreadsheet, and I compare the two. If they agree, the chart is right and the definition needs a note. If they disagree, I find the step where they split. I would not send the chart forward until the owner of the metric has signed off the definition. The trade-off is delay, set against an error that reaches the board.",
+      "followups": [
+        "Who should sign off the definition?",
+        "How would you tell a real improvement from a change in definition?"
+      ],
+      "redflags": [
+        "Accepts the figure because the model cited a source",
+        "Fixes the chart without finding the cause"
+      ]
+    },
+    {
+      "q": "What is automation bias, and how does it affect review?",
+      "level": "junior",
+      "listening": "You know that a neat output invites skimming, and you have a method against it.",
+      "answer": "Automation bias is the tendency to accept a machine's output because it looks organised and confident. In review it shows up as skimming. A reviewer checks the first few rows, finds them correct, and assumes the rest is right too. The mechanism is attention: a long, neat table invites trust. To counter it, I check a random sample, and I always check the rows that matter most, whatever the sample shows. I also write down what I checked, so I cannot later claim that I verified something I only skimmed. The trade-off is that sampling can miss one critical error, which is why high-stakes rows are checked in full.",
+      "followups": [
+        "How would you choose the sample?",
+        "When is a full check required?"
+      ],
+      "redflags": [
+        "Says trained professionals do not have this problem",
+        "Believes a tidy output is more likely to be correct"
+      ]
+    },
+    {
+      "q": "What is a useful answer when a model is asked something its source does not cover?",
+      "level": "mid",
+      "listening": "You value an honest gap over a confident guess, and you design for it.",
+      "answer": "A useful answer names what is missing and stops. For example: the lease does not state the notice period for the tenant, so I cannot give it. The model should show the search it made and what it found, and it should not fill the gap with a typical value. I design the prompt to allow that answer, with a column for not found, because a model under pressure to fill every cell will invent something. Then I check each not found row myself. The trade-off is that a table with gaps looks less finished. A partner would rather see a visible gap than a confident error on a client call.",
+      "followups": [
+        "How would you phrase the instruction?",
+        "What if the gap matters to the client?"
+      ],
+      "redflags": [
+        "Penalises the model for admitting a gap",
+        "Asks the model to guess the most likely answer"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "NIST AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source": "NIST",
+      "why": "A framework for deciding how much assurance an AI output needs, and for recording that decision."
+    },
+    {
+      "kind": "docs",
+      "title": "Reduce hallucinations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Claude API docs",
+      "why": "The mechanisms behind invented details and the checks that reduce them."
+    },
+    {
+      "kind": "docs",
+      "title": "Citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "source": "Claude API docs",
+      "why": "How a model can return the exact passages behind a claim, which you can then check."
+    },
+    {
+      "kind": "docs",
+      "title": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/",
+      "source": "legislation.gov.uk",
+      "why": "An example of a primary source: the official text of statutes, with the version in force."
+    }
+  ]
+}

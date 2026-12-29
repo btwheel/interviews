@@ -1,0 +1,245 @@
+{
+  "id": "verification",
+  "summary": "AI çıktısını riske göre kontrol etmek: hangi iddiaların kaynağına kadar izleneceği, geri kalanının nasıl örnekleneceği ve doğruladığın şeyin nasıl kaydedileceği.",
+  "signal": "Ne kontrol edeceğine, yanılmanın maliyetinden karar verirsin. İddialarını kaynağına kadar izlersin ve kontrol etmediğin şeyi söyleyebilirsin.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Bir modelin akıcı cevabı doğruluğa dair bir sinyal taşımaz. Yanlış bir cümle, doğru bir cümle kadar kendinden emin okunur.",
+      "Doğrulama riske göre planlanır: yanlış bir iddianın maliyeti, onu ne kadar kontrol edeceğini belirler.",
+      "Bir atıf, yalnızca kaynak iddiayı içeriyorsa ve kaynağı sen kendin açtıysan sayılır.",
+      "Aynı modelden, aynı bağlamla verilen ikinci bir cevap, aynı kör noktaları paylaşır; bu yüzden bağımsız bir kontrol değildir.",
+      "Otomasyon yanlılığı, düzenli ve derli toplu göründüğünde insanları makine çıktısını daha kolay onaylamaya iter.",
+      "Kontrol ettiğin her iddianın sürümünü, tarihini ve kaynağını kaydet; böylece sonraki bir okuyucu kontrolü tekrarlayabilir."
+    ],
+    "explain": [
+      "Uzun bir çıktı için örneklemenin neden işe yaradığı ve tek bir kritik hatayı neden kaçırabildiği.",
+      "Bir kaynağı yeniden okumak, bir rakamı yeniden hesaplamak ve ikinci bir görüş istemek arasında nasıl seçim yapılacağı.",
+      "Bir ortağın ya da yöneticinin güvenebileceği bir doğrulama notu nasıl yazılır.",
+      "'Bilmiyorum' demenin iyi bir cevabın parçası olduğu ve bunun nasıl ifade edileceği."
+    ],
+    "lookup": [
+      "Belirli bir yargı alanında belirli bir hukuki ya da mali terimi yöneten kurallar.",
+      "Bir denetim ya da istatistiksel test için örneklem büyüklükleri.",
+      "Alıntıladığın bir standardın ya da düzenlemenin güncel sürümü.",
+      "Belirli bir araştırma alanını hangi veri tabanı ya da dizin kapsıyor."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "AI için risk temelli güvence",
+      "why": "Bir AI çıktısının ne kadar kontrol gerektirdiğine karar vermek ve bu kararı yazmak için yaygın olarak kullanılan bir çerçeve.",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source": "NIST"
+    },
+    {
+      "topic": "Uydurmayı (halüsinasyonu) azaltmak",
+      "why": "Satıcının modellerin neden ayrıntı uydurduğuna ve hangi tekniklerin bunu azalttığına dair kendi rehberi. Bir prompt numarasına güvenmeden önce bunu oku.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Claude API docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "hallucination",
+      "meaning": "Kaynak ya da gerçek tarafından desteklenmeyen, kendinden emin bir çıktı.",
+      "say": "Özet, kiralama sözleşmesinde hiç geçmeyen bir son tarih eklemişti, bu yüzden bir uydurmaydı."
+    },
+    {
+      "term": "grounding",
+      "meaning": "Bir cevabı, okuyucunun inceleyebileceği belirli bir metne ya da veriye bağlamak.",
+      "say": "Kaynağa dayandırma istedim: her iddia belgeden bir alıntı gerektiriyor."
+    },
+    {
+      "term": "citation",
+      "meaning": "Bir iddianın tam kaynağına işaret eden bir referans.",
+      "say": "Bir atıf yalnızca gösterilen sayfa özetin iddia ettiğini gerçekten söylüyorsa yardımcı olur."
+    },
+    {
+      "term": "source of record",
+      "meaning": "Tüm kontrollerin karşılaştırdığı, bir belgenin ya da veri setinin yetkili sürümü.",
+      "say": "İmzalanmış kiralama sözleşmesi kayıt kaynağıdır, paylaşılan klasördeki taslak değil."
+    },
+    {
+      "term": "sampling",
+      "meaning": "Bir çıktının seçilmiş bir kısmını kontrol etmek ve sonucu bütünü yargılamak için kullanmak.",
+      "say": "Rastgele yirmi satır örnekledim ve en büyük iki satırın tamamını kontrol ettim."
+    },
+    {
+      "term": "automation bias",
+      "meaning": "Bir makinenin çıktısını düzenli ve kendinden emin göründüğü için kabul etme eğilimi.",
+      "say": "Otomasyon yanlılığı yüzünden ilk satırları yavaşça okuyup sonra rastgele bir örneği kontrol ederim."
+    },
+    {
+      "term": "independent check",
+      "meaning": "İlk cevabın kör noktalarını paylaşmayan bir doğrulama; örneğin bir kişi ya da farklı bir yöntem.",
+      "say": "Aynı modelin ikinci çalıştırması bağımsız bir kontrol değildir, bu yüzden rakamları bir meslektaş inceler."
+    },
+    {
+      "term": "verification note",
+      "meaning": "Neyin kontrol edildiğinin, hangi kaynağa karşı, kim tarafından ve hangi sonuçla kontrol edildiğinin kısa bir kaydı.",
+      "say": "Doğrulama notu, kontrol ettiğim her maddeyi ve karşılaştırdığım sürümü listeler."
+    },
+    {
+      "term": "spot check",
+      "meaning": "Çıktının güvenilir olup olmadığını görmek için tek bir öğenin hızlı bir kontrolü.",
+      "say": "Tek bir faturada yapılan spot kontrol toplamların yanlış olduğunu gösterdi, bu yüzden her satırı kontrol ettim."
+    },
+    {
+      "term": "calibrated confidence",
+      "meaning": "Güvenin, cevabın gerçekte ne sıklıkla doğru olduğuyla eşleşmesi.",
+      "say": "Güven ifadesi kalibre edilmemiş, bu yüzden ona bakmıyorum ve iddianın kendisini kontrol ediyorum."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir hukuk asistanının elinde kırk sayfalık bir ticari kiralama sözleşmesinin AI özeti var. Bildirim süresini, kira gözden geçirme tarihini ve kiracının çıkış maddesini listeliyor. Ortağın yarın bir müşteri görüşmesinden önce doğrulanmış bir versiyona ihtiyacı var.",
+    "context": [
+      "Sözleşmenin tam metni ve her değişikliğin, tarihleriyle birlikte",
+      "Ortağın ihtiyaç duyduğu üç madde: bildirim, kira gözden geçirmesi ve çıkış",
+      "Elinde tuttuğun her belgenin sürümü ve nereden geldiği",
+      "Özetin amacı: bir müşteri görüşmesi, bir dosyalama değil",
+      "Bir nokta doğrulanamadığında geri istediğin şey"
+    ],
+    "weak": "Bu kiralama sözleşmesini özetle ve endişe edilecek bir şey var mı söyle.",
+    "strong": "Görev: ekteki kiralama sözleşmesindeki üç nokta için bir doğrulama tablosu hazırla: fesih için bildirim süresi, kira gözden geçirme tarihi ve kiracının çıkış maddesi. Yalnızca ekteki sözleşmeyi ve değişikliklerini kullan. Kiralama sözleşmeleri hakkındaki genel bilgini kullanma.\n\nBelgeler: lease_v3.pdf (imzalı) ve amendment_1.pdf (14 Mart tarihli). lease_draft.docx dosyasını yok say.\n\nHer nokta için şu sütunlarla bir satır döndür:\nnokta | metnin ne dediği, madde numarası ve tam ifadeleriyle | varsa onu değiştiren değişiklik | durum (doğrulandı, kısmen doğrulandı veya bulunamadı) | doğrulayamadığın satır.\n\nKurallar:\n- Tam ifadeleri alıntıla. Yeniden ifade edilmiş bir metin kanıt değildir.\n- Bir değişiklik bir maddeyi değiştirdiyse, hangi ifadenin geçerli olduğunu ve neden olduğunu söyle.\n- Metin bir şeyi belirtmiyorsa, bulunamadı yaz. Çıkarım yapma.\n- Hiçbir tarihi ya da süreyi tahmin etme.\n\nSonra yanlış olmaları müşteriye en çok maliyet getirecek üç noktayı listele ve görüşmeden önce bunları kendim neyle kontrol etmem gerektiğini söyle.",
+    "why": [
+      "Her iki belgeyi adlandırmak ve taslağı dışarıda bırakmak, modelin sürümleri karıştırmasını engeller; aksi halde yerine geçmiş bir madde özete girer.",
+      "Tam ifadeleri istemek, her iddiayı saniyeler içinde kontrol edilebilir kılar.",
+      "Bulunamadı durum değeri, metin sustuğunda modele güvenli bir cevap verir.",
+      "En riskli noktaları istemek, dikkatini hatanın en pahalıya mal olacağı yere yönlendirir."
+    ],
+    "checks": [
+      "Tam belgeleri adlandırdın ve hangi sürümlerin yok sayılacağını söyledin mi?",
+      "Yeniden ifade yerine tam alıntı istedin mi?",
+      "Modele bulunamadı bildirme yolu verdin mi?",
+      "Bir değişikliğin bir maddeyi nasıl değiştirdiğini sordun mu?",
+      "Genel bilgiyi bir kaynak olarak yasakladın mı?",
+      "Önce kendimin hangi noktaları kontrol etmem gerektiğini sordun mu?"
+    ],
+    "verify": [
+      "İmzalı sözleşmeyi tabloda adı geçen maddede aç ve her sayıyı alıntıyla harf harf karşılaştır.",
+      "Değişiklik 1'in 14 Mart tarihli olduğunu ve tablonun değiştirdiğini söylediği maddeye dokunduğunu kontrol et.",
+      "Bulunamadı olarak işaretli her satır için belgede bildirim, gözden geçirme ve çıkış kelimelerini kendin ara.",
+      "Üç en pahalı satırı, özeti görmeden bir meslektaşına kontrol ettir."
+    ],
+    "human": [
+      "Özetin görüşmede hiç kullanılıp kullanılamayacağı. Yöneten ortak bunu belirler.",
+      "Bir tarihin sonucunu müşteriye nasıl anlatacağın. Model müşterinin planlarını bilmez.",
+      "Bir uyumsuzluğu karşı tarafa bildirip bildirmemek. Bu kararı yalnızca ortak verebilir."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir AI çıktısının riskine göre ne kadar kontrol gerektiği",
+      "how": "Çerçevenin risk fonksiyonlarını kullan ve kabul ettiğin riski ve nedenini yaz.",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source": "NIST"
+    },
+    {
+      "need": "Modeller neden ayrıntı uydurur ve bunu nasıl azaltırsın",
+      "how": "Satıcının halüsinasyonları azaltma rehberini oku, sonra kendi prompt'unda kontrollerinden birini uygula.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Claude API docs"
+    },
+    {
+      "need": "Bir kanunun güncel metni, birincil kaynak olarak",
+      "how": "Yargı alanının resmi veri tabanını aç ve ihtiyacın olan tarihte geçerli olan sürümü oku.",
+      "url": "https://www.legislation.gov.uk/",
+      "source": "legislation.gov.uk"
+    },
+    {
+      "need": "Bir model kullandığı tam pasaja nasıl işaret edebilir",
+      "how": "Atıf rehberini oku, sonra her atıf edilen pasajın iddiasını destekleyip desteklemediğini test et.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "source": "Claude API docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir müşteri görmeden önce, bir sözleşmenin AI ile yazılmış özetini nasıl doğrularsın?",
+      "level": "mid",
+      "listening": "İddiaları hata maliyetine göre sıralarsın ve özete değil, kaynağa gidersin.",
+      "answer": "Riskle başlarım. Her satır eşit değildir, bu yüzden hatası müşteriye en pahalıya mal olacak iddiaları listelerim: tarihler, tutarlar, bildirim süreleri, yükümlülükler ve son tarihi olan her şey. Bunlar için özete değil, kaynağa giderim. Maddeyi bulur, tanımları ve varsa değişikliğiyle birlikte okur ve özetin kelimelerle eşleştiğini kontrol ederim. Geri kalanı için örnek alırım ve hangi iddiaları kontrol ettiğimi ve yöntemini kaydederim. Aynı modelden kendi özetini onaylamasını istemem, çünkü aynı kör noktaları paylaşır. Bedeli zamandır, bu yüzden kontrolün derinliği bir hatanın maliyetini izler.",
+      "followups": [
+        "Metnin çözmediği bir maddeyle ne yaparsın?",
+        "Kontrolleri nasıl kaydedersin?"
+      ],
+      "redflags": [
+        "Modele kendi özetinin doğru olup olmadığını sorar.",
+        "Her satırı aynı derinlikte kontrol eder."
+      ]
+    },
+    {
+      "q": "Bir yönetim kurulu dosyasındaki bir modelin grafiği, çok iyi görünen bir büyüme rakamı gösteriyor. Ne yaparsın?",
+      "level": "senior",
+      "listening": "Rakamı tanımına kadar izler ve grafiği savunmazsın.",
+      "answer": "Rakamı kontrol edilecek bir iddia olarak ele alırım. Önce kaynağına kadar izlerim: hangi tablo, hangi tarih aralığı ve hangi filtre. Yaygın bir neden tanım uyuşmazlığıdır, örneğin kaybedilmiş bir müşterinin aktif sayılması ya da döneme tek seferlik bir iadenin dahil edilmesi. Rakamı ham veriden ikinci bir yöntemle, örneğin doğrudan bir sorgu ya da elektronik tabloyla yeniden hesaplarım ve ikisini karşılaştırırım. Uyuşurlarsa grafik doğrudur ve tanımın bir notla açıklanması gerekir. Uyuşmazlarsa ayrıldıkları adımı bulurum. Metriğin sahibi tanımı onaylamadan grafiği ileri göndermem. Bedeli gecikmedir; buna karşılık yönetim kuruluna ulaşacak bir hata vardır.",
+      "followups": [
+        "Tanımı kim onaylamalı?",
+        "Gerçek bir iyileşmeyi tanım değişikliğinden nasıl ayırt edersin?"
+      ],
+      "redflags": [
+        "Modelin bir kaynak göstermesi nedeniyle rakamı kabul eder.",
+        "Nedeni bulmadan grafiği düzeltir."
+      ]
+    },
+    {
+      "q": "Otomasyon yanlılığı nedir ve incelemeyi nasıl etkiler?",
+      "level": "junior",
+      "listening": "Derli toplu bir çıktının göz gezdirmeyi davet ettiğini bilirsin ve buna karşı bir yönteme sahipsin.",
+      "answer": "Otomasyon yanlılığı, düzenli ve kendinden emin göründüğü için makine çıktısını kabul etme eğilimidir. İncelemede göz gezdirme olarak ortaya çıkar. Bir gözden geçiren ilk birkaç satırı kontrol eder, doğru bulur ve geri kalanın da doğru olduğunu varsayar. Mekanizma dikkattir: uzun ve düzgün bir tablo güveni davet eder. Buna karşı rastgele bir örnek kontrol ederim ve örnek ne gösterirse göstersin her zaman en çok önemli olan satırları kontrol ederim. Ayrıca neyi kontrol ettiğimi yazarım, böylece sadece göz gezdirdiğim bir şeyi doğruladım diyemem. Bedeli, örneklemenin tek bir kritik hatayı kaçırabilmesidir; bu yüzden yüksek riskli satırlar tamamen kontrol edilir.",
+      "followups": [
+        "Örneği nasıl seçersin?",
+        "Tam kontrol ne zaman gereklidir?"
+      ],
+      "redflags": [
+        "Eğitimli uzmanların bu sorunu yaşamadığını söyler.",
+        "Düzenli bir çıktının doğru olma ihtimalinin daha yüksek olduğuna inanır."
+      ]
+    },
+    {
+      "q": "Bir model, kaynağının kapsamadığı bir şey sorulduğunda ne tür bir cevap faydalıdır?",
+      "level": "mid",
+      "listening": "Kendinden emin bir tahmin yerine dürüst bir boşluğa değer verir ve bunun için tasarlarsın.",
+      "answer": "Faydalı bir cevap neyin eksik olduğunu adlandırır ve durur. Örneğin: sözleşme kiracı için bildirim süresini belirtmiyor, bu yüzden veremem. Model yaptığı aramayı ve ne bulduğunu göstermeli, boşluğu tipik bir değerle doldurmamalı. Prompt'u bu cevabı mümkün kılacak şekilde tasarlarım; bulunamadı için bir sütunla, çünkü her hücreyi doldurmak zorunda hisseden bir model bir şey uydurur. Sonra her bulunamadı satırını kendim kontrol ederim. Bedeli, boşlukları olan bir tablonun daha az bitmiş görünmesidir. Bir ortak, müşteri görüşmesinde görünür bir boşluğu, kendinden emin bir hataya tercih eder.",
+      "followups": [
+        "Talimatı nasıl ifade ederdin?",
+        "Boşluk müşteri için önemliyse ne olur?"
+      ],
+      "redflags": [
+        "Modeli bir boşluğu kabul ettiği için cezalandırır.",
+        "Modelden en olası cevabı tahmin etmesini ister."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "NIST AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source": "NIST",
+      "why": "Bir AI çıktısının ne kadar güvenceye ihtiyaç duyduğuna karar vermek ve bu kararı kaydetmek için bir çerçeve."
+    },
+    {
+      "kind": "docs",
+      "title": "Reduce hallucinations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Claude API docs",
+      "why": "Uydurulmuş ayrıntıların arkasındaki mekanizmalar ve bunları azaltan kontroller."
+    },
+    {
+      "kind": "docs",
+      "title": "Citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "source": "Claude API docs",
+      "why": "Bir model bir iddianın arkasındaki tam pasajları nasıl döndürebilir, sen de bunları kontrol edebilirsin."
+    },
+    {
+      "kind": "docs",
+      "title": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/",
+      "source": "legislation.gov.uk",
+      "why": "Birincil bir kaynağa örnek: kanunların resmi metni ve yürürlükteki sürümü."
+    }
+  ]
+}

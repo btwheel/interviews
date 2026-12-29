@@ -1,0 +1,262 @@
+{
+  "id": "reliability",
+  "summary": "SLOs and error budgets, deadlines, bounded retries, circuit breakers, load shedding and the RPO and RTO of recovery.",
+  "signal": "You define reliability as a measurable promise before you add a mechanism. You know that retries can take down the system they are meant to protect.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "An SLO is a target for an SLI over a window; the error budget is 100 percent minus the target.",
+      "99.9 percent over 30 days allows about 43 minutes of full downtime.",
+      "Three layers of three attempts can send 27 calls to the deepest service for one user request.",
+      "Retry only transient errors on idempotent operations, or with an idempotency key.",
+      "A circuit breaker has three states: closed, open and half-open.",
+      "RPO is the most data you can lose; RTO is the longest you can stay down."
+    ],
+    "explain": [
+      "Why an SLO on a user-facing SLI is a better paging rule than a CPU alert.",
+      "How deadlines shrink down a call chain, and why a timeout alone does not stop wasted work.",
+      "When load shedding beats queueing, and what the user sees in each case.",
+      "Why one shared breaker for a whole client can block healthy endpoints."
+    ],
+    "lookup": [
+      "The multi-window, multi-burn-rate alert thresholds in the SRE Workbook.",
+      "The default timeouts and retry settings of your HTTP client library.",
+      "The replication lag limits your database engine documents for its replicas.",
+      "The configuration keys of your resilience library for breakers and bulkheads."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Cascading failures",
+      "why": "Most large outages are a chain of overload rather than one broken machine, and this chapter follows that chain.",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "source": "Google SRE book"
+    },
+    {
+      "topic": "Timeouts, retries and backoff with jitter",
+      "why": "Shows the arithmetic of retry storms and why full jitter spreads the load.",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "source": "Amazon Builders' Library"
+    },
+    {
+      "topic": "Alerting on SLOs",
+      "why": "Burn-rate alerts page on how fast budget is spent, so a sharp outage and a slow leak are both caught.",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "source": "Google SRE Workbook"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "SLI",
+      "meaning": "A measured value of user-visible behaviour, such as the share of requests that succeed within a latency limit.",
+      "say": "Our SLI counts a checkout as good only if it succeeds in under 1.5 seconds, measured at the edge."
+    },
+    {
+      "term": "SLO",
+      "meaning": "A target for an SLI over a time window.",
+      "say": "The SLO is 99.9 percent of checkouts succeeding over thirty days, and that is what we alert on."
+    },
+    {
+      "term": "error budget",
+      "meaning": "The failure the SLO allows, which is 100 percent minus the target.",
+      "say": "We still have error budget left this month, so the risky release can go out on Tuesday."
+    },
+    {
+      "term": "retry storm",
+      "meaning": "A burst of retries that multiplies the load on a service that is already failing.",
+      "say": "The outage turned into a retry storm, because every client retried on the same schedule."
+    },
+    {
+      "term": "jitter",
+      "meaning": "Random variation added to a delay so that many clients do not act at the same moment.",
+      "say": "We added full jitter to the backoff, so the retries spread out instead of arriving in waves."
+    },
+    {
+      "term": "circuit breaker",
+      "meaning": "A component that stops calls to a failing dependency for a cooldown period.",
+      "say": "The breaker opens after repeated timeouts, so checkout fails fast instead of waiting."
+    },
+    {
+      "term": "bulkhead",
+      "meaning": "A separate resource pool per dependency, so one slow dependency cannot use every thread.",
+      "say": "Each downstream gets its own connection pool, which acts as a bulkhead against one slow service."
+    },
+    {
+      "term": "load shedding",
+      "meaning": "Rejecting excess requests early, usually with 503 or 429, to keep the rest healthy.",
+      "say": "Under overload we shed low-priority traffic first and keep checkout responsive."
+    },
+    {
+      "term": "deadline",
+      "meaning": "An absolute time by which a request must finish, passed down to each call.",
+      "say": "The deadline travels with the request, so the payment call does not run after the user has given up."
+    },
+    {
+      "term": "graceful degradation",
+      "meaning": "Serving a reduced but useful response when a non-critical part fails.",
+      "say": "When recommendations fail, the product page still loads with the price and the buy button."
+    },
+    {
+      "term": "RPO",
+      "meaning": "The maximum acceptable amount of data loss, measured in time.",
+      "say": "Our RPO for orders is five minutes, so replication lag must stay below that."
+    },
+    {
+      "term": "RTO",
+      "meaning": "The maximum acceptable time to restore service after a failure.",
+      "say": "The RTO for payments is one hour, which decides whether we need a warm standby."
+    }
+  ],
+  "ai": {
+    "scenario": "A checkout service calls pricing, inventory and payments. Under load, p99 latency climbs and users see timeouts. You want a reliability change for next sprint, and you will ask an assistant to draft it.",
+    "context": [
+      "The SLO and the exact definition of its SLI, including where it is measured",
+      "The call graph, with the timeout and retry setting of each call",
+      "Which operations are idempotent and which need an idempotency key",
+      "The recovery targets agreed with the business, as RPO and RTO",
+      "The current peak traffic and the capacity of each service"
+    ],
+    "weak": "Our checkout is flaky under load. Add retries and timeouts so it is more reliable.",
+    "strong": "Act as a reviewer of a reliability change. Do not add mechanisms I have not asked for.\n\nService: checkout API, which calls pricing, inventory and payments over HTTP.\nSLO: 99.9 percent of checkout requests succeed in under 1.5 s, over 30 days, measured at the edge.\nCurrent settings: client timeout 5 s, 3 retries on every error, no breaker, no deadline header.\nConstraints: payments is not idempotent unless the request carries an idempotency key. Inventory may be read from cache for 30 s.\n\nTasks:\n1. Trace one checkout request and name each point where it can wait longer than the user will.\n2. For each point, propose one mechanism from: deadline, bounded retry with jitter, circuit breaker, load shedding, degraded response. Give the exact setting and the status the user sees.\n3. Name every call where a retry is unsafe, and what must change first.\n4. Give a staging test that proves each mechanism works: which fault to inject and what result to expect.\n\nIf a number is missing from my description, ask for it. Do not estimate a speed-up.",
+    "why": [
+      "The SLO and the current settings let the model reason about the real gap, instead of offering generic advice.",
+      "\"Name each point where it can wait longer than the user will\" makes the model find the 5 s timeout against a 1.5 s target, and the retry multiplication.",
+      "\"Do not add mechanisms I have not asked for\" stops it from adding every pattern it knows.",
+      "The question about unsafe retries targets idempotency, which is the usual way a retry causes a double charge."
+    ],
+    "checks": [
+      "Did you state the SLO with its SLI, its window and where it is measured?",
+      "Did you list every timeout and retry that already exists?",
+      "Did you say which operations are idempotent?",
+      "Did you ask for one mechanism per waiting point, not a list of options?",
+      "Did you ask for a fault test in staging for each mechanism?",
+      "Did you tell the model to ask for missing numbers instead of guessing them?"
+    ],
+    "verify": [
+      "Count the worst-case attempts for one request across all layers, and compare the result with the retry budget.",
+      "Read the trace of one slow checkout and confirm the deadline reaches pricing, inventory and payments.",
+      "Inject 2 s of latency into inventory in staging and check that the breaker opens and checkout degrades as designed.",
+      "Send two payment requests with the same idempotency key and confirm that only one charge is created.",
+      "Run the same load test before and after the change and compare the success rate at the same request rate."
+    ],
+    "human": [
+      "Which degraded response the business accepts, such as a cached price or a hidden recommendation block.",
+      "The RPO and RTO for orders, which decide how much replication cost is justified.",
+      "Whether a higher error rate is acceptable during a flash sale, and who approves that trade-off."
+    ]
+  },
+  "find": [
+    {
+      "need": "How a retry should treat status codes and idempotent methods",
+      "how": "Read the sections on methods and status codes, and mark which responses describe a temporary condition.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF RFC 9110"
+    },
+    {
+      "need": "How SLOs and error budgets are defined",
+      "how": "Read the SLO chapter and write down the definitions of SLI and error budget in your own words.",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "source": "Google SRE book"
+    },
+    {
+      "need": "How a client library propagates deadlines",
+      "how": "Read the library's own guide on deadlines and cancellation, then check its default values in the source.",
+      "url": "https://grpc.io/docs/guides/deadlines/",
+      "source": "gRPC"
+    },
+    {
+      "need": "The states and rules of a circuit breaker",
+      "how": "Read the pattern description and compare its states with the settings of your breaker library.",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+      "source": "Microsoft Azure Architecture Center"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A service times out under load. What do you change first?",
+      "level": "mid",
+      "listening": "You find the cause before you add a mechanism, and you start with the change that removes amplification.",
+      "answer": "First I want to know where the time goes. I trace one slow request and list each call with its timeout, its retries and the time it spent waiting. Often the problem is not the slow dependency itself but my own retries, which multiply the load and keep the queue full. So I start with the cheapest change that removes amplification: one retry layer, backoff with jitter, and a deadline passed down the chain. Then I check whether the dependency needs a circuit breaker, and whether the service should shed load when the queue grows. I do not add everything at once. Each change gets a test that injects the fault, so I can see its effect. The trade-off is that failing fast returns errors sooner, and the product must decide what users see when that happens.",
+      "followups": [
+        "How do you choose the timeout value?",
+        "When would you accept a higher error rate on purpose?"
+      ],
+      "redflags": [
+        "Adds retries as the first fix",
+        "Sets one timeout everywhere without a reason"
+      ]
+    },
+    {
+      "q": "How do you stop retries from causing an outage?",
+      "level": "senior",
+      "listening": "You know retries amplify load, and you can bound them.",
+      "answer": "Retries help with transient errors, but they are dangerous when many callers retry at the same moment. Three layers of three attempts can send 27 calls for one user request, so the first rule is to retry at one layer only. The second is backoff with full jitter, so retries spread out in time. The third is a budget, for example retries may add no more than 10 percent extra load, enforced by the client. I also check idempotency, because a retried write that was already applied creates a duplicate. The trade-off is that a budget can fail some requests that a patient retry would have served. That is the right choice when the alternative is a storm that takes everything down.",
+      "followups": [
+        "How do you make a payment call safe to retry?",
+        "Where does the retry budget live in your code?"
+      ],
+      "redflags": [
+        "Retries every error",
+        "Says retries always improve reliability"
+      ]
+    },
+    {
+      "q": "What is an error budget, and who uses it?",
+      "level": "mid",
+      "listening": "You turn reliability into a shared rule that product and engineering agreed on in advance.",
+      "answer": "An error budget is the failure that the SLO allows. If the target is 99.9 percent over 30 days, the budget is 0.1 percent of requests, or about 43 minutes of full outage. It turns reliability into a shared decision. While budget remains, the team can ship risky changes. When the budget is spent, feature work pauses and the team works on stability until the budget recovers. Product and engineering agree on this rule in advance, so the argument happens once and not during each incident. The trade-off is that the SLI must reflect what users feel. A budget measured on a health endpoint can stay green while checkout fails.",
+      "followups": [
+        "What do you do when the budget runs out in the first week?",
+        "Who decides the SLO target?"
+      ],
+      "redflags": [
+        "Treats the budget as a number to hit exactly",
+        "Cannot say how the SLI is measured"
+      ]
+    },
+    {
+      "q": "A customer asks for 99.999 percent availability. How do you respond?",
+      "level": "senior",
+      "listening": "You translate a number into the design and cost it, instead of agreeing to it.",
+      "answer": "I ask what the customer is trying to protect. Five nines allows about 5 minutes of downtime per year, which a single region with a normal deployment process cannot promise without substantial design. I would translate the request into its cost: multi-region data replication, automated failover, and a deployment process that never takes the service down. Then I compare that cost with the value of an outage, and offer tiers. For example, 99.9 percent for most traffic, and a higher target for one critical path with its own design. The trade-off is that every extra nine raises cost and complexity, and it moves failures into harder places, such as the failover path itself, which must also be tested.",
+      "followups": [
+        "How would you test a failover?",
+        "Which part of the stack limits availability most often?"
+      ],
+      "redflags": [
+        "Agrees to the number without a design",
+        "Ignores the cost of failover"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "book",
+      "title": "Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "source": "Google",
+      "why": "The reference text behind SLOs, error budgets and overload handling, free to read online."
+    },
+    {
+      "kind": "article",
+      "title": "Timeouts, retries and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "source": "Amazon Builders' Library",
+      "why": "Works through the arithmetic of retry storms and why jitter spreads the load."
+    },
+    {
+      "kind": "article",
+      "title": "Addressing Cascading Failures",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "source": "Google",
+      "why": "Shows how one overloaded service takes its callers down with it."
+    },
+    {
+      "kind": "docs",
+      "title": "RFC 9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF",
+      "why": "Defines which methods are safe and idempotent, and how status codes behave."
+    }
+  ]
+}

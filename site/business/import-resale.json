@@ -1,0 +1,87 @@
+{
+  "id": "import-resale",
+  "title": "Resale or import shop",
+  "line": "Buy goods that exist, sell them where they are hard to find, and earn on the difference you can prove.",
+  "sell": "Goods somebody else made: used machines, spare parts, refurbished devices, or products from a supplier abroad that local shops do not stock. The buyer wants a checked item, a clear delivery date and somebody to blame if it is wrong. You remove the risk of buying from a stranger far away.",
+  "now": "AI reads supplier catalogues in other languages, drafts questions to factories, compares price lists and writes listings for many items. That work once needed a buyer with language skills. It does not inspect goods, find an honest supplier or tell you that a duty code is wrong. Since everyone can now list products quickly, checking them is where you earn.",
+  "fit": {
+    "good": [
+      "You know one category well enough to spot a fake or a worn part.",
+      "You already sell or buy used goods and can judge a fair price.",
+      "You speak the supplier's language, or you can be patient with careful written questions."
+    ],
+    "bad": [
+      "You plan to copy a listing and ship from a supplier you have never tested.",
+      "Your profit depends on a brand you are not allowed to resell or name.",
+      "You cannot afford to lose one full shipment to customs or bad quality."
+    ]
+  },
+  "money": {
+    "how": "You earn the sale price minus purchase, transport, insurance, import duty and tax, platform fees, returns and write-offs. Currency moves and slow goods can remove the margin. Calculate the landed cost of each item before you buy.",
+    "first": "One item or a small lot sold to a buyer who paid you before you bought the next lot."
+  },
+  "test": {
+    "do": [
+      "Choose one category and list twenty sold prices from the last month, not asking prices.",
+      "Ask ten likely buyers which item they waited for or bought badly, and what they would pay.",
+      "Find two suppliers, ask for written specifications and order one sample from each.",
+      "Calculate landed cost for the sample with freight, duty, tax and fees, then check the codes with a customs agent.",
+      "Offer the sample with honest photos and this note: I checked [points], here is what I could not check."
+    ],
+    "pass": "A stranger buys the sample at a price that leaves profit after landed cost and one possible return.",
+    "stop": "Margin disappears once freight and duty are counted, or suppliers will not put specifications in writing."
+  },
+  "steps": [
+    { "title": "First sales by hand", "do": "Sell five checked items in one channel. Write down every question the buyer asked.", "ai": "Drafts listings from your inspection notes and translates supplier messages.", "you": "Inspects each item and states every defect you found." },
+    { "title": "Build a supplier file", "do": "Keep price, lead time, defect rate and messages per supplier on one sheet.", "ai": "Compares offers and lists what each supplier left out.", "you": "Decides whom to trust and tests with a small order first." },
+    { "title": "Make inspection a routine", "do": "Write a checklist per category with photos of pass and fail. Use it on every item.", "ai": "Turns your notes into a checklist and flags missing fields.", "you": "Keeps the standard when a delivery is late and you are tempted to skip." },
+    { "title": "Set up import properly", "do": "Get the trader registration your country requires and hire a customs agent for regular declarations.", "ai": "Prepares the invoice data and a list of documents to ask the supplier for.", "you": "Remains responsible for the goods being legal and safe." },
+    { "title": "Sell to business buyers", "do": "Offer repair shops or small firms a standing order with a delivery date you can keep.", "ai": "Drafts quotes and tracks which clients reorder.", "you": "Negotiates payment terms and says no to a client who never pays on time." },
+    { "title": "Small company", "do": "Add a second person for inspection and packing, and a buying budget with a monthly limit.", "ai": "Forecasts reorder points from your sales history and highlights slow stock.", "you": "Owns the cash plan and the supplier relationship." }
+  ],
+  "trust": [
+    { "title": "Say what you checked", "how": "Publish the inspection list for each item: tested, measured, not tested. Buyers forgive a stated flaw more than a surprise." },
+    { "title": "Give a real return window", "how": "Name the days, the condition and who pays the return. Answer the first complaint the same day." },
+    { "title": "Show the source", "how": "Keep invoices and serial numbers. A business buyer will ask where goods came from and whether you may sell them." }
+  ],
+  "numbers": [
+    { "name": "Landed cost per unit", "how": "Purchase price plus freight, insurance, duty, import tax and fees, divided by sellable units.", "trap": "Dividing by units ordered, not units that survived, makes each one look cheaper." },
+    { "name": "Days in stock", "how": "Days from arrival to sale, taken as the middle value across items.", "trap": "An average hides the few items that sit for a year and lock your cash." },
+    { "name": "Defect rate by supplier", "how": "Faulty units divided by inspected units, per supplier and per lot.", "trap": "Mixing all suppliers into one number hides the one that costs you." },
+    { "name": "Cash tied up", "how": "Money spent on goods not yet sold, at what you paid.", "trap": "Valuing stock at the sale price makes you feel richer than you are." }
+  ],
+  "words": [
+    { "term": "Incoterms", "meaning": "Standard trade terms that say who pays transport and who carries the risk, and until when." },
+    { "term": "HS or commodity code", "meaning": "The number that classifies your goods and sets the duty rate." },
+    { "term": "EORI number", "meaning": "The registration number traders need for customs in the EU or UK." },
+    { "term": "Customs agent", "meaning": "A business that files import declarations for you for a fee." },
+    { "term": "Refurbished", "meaning": "A used item that was tested and repaired, sold with its condition stated." },
+    { "term": "Arbitrage", "meaning": "Buying in one market and selling in another where the price is higher." },
+    { "term": "Parallel import", "meaning": "Genuine goods imported outside the maker's own distributor. The rules differ by region." },
+    { "term": "Sample order", "meaning": "A small paid order used to check quality before a large one." }
+  ],
+  "risks": [
+    { "title": "Goods that do not arrive as described", "how": "A new supplier sends a different material. Early sign: they avoid your written questions or change terms after payment." },
+    { "title": "Customs surprise", "how": "A wrong code or missing document holds the shipment and adds storage fees. Early sign: you guessed the code." },
+    { "title": "Counterfeits or unsafe goods", "how": "A platform bans you and you may be liable. Early sign: a price far below the usual wholesale price." },
+    { "title": "Cash frozen in stock", "how": "You reinvest every sale in goods that move slowly. Early sign: days in stock rise for two months in a row." }
+  ],
+  "ai": {
+    "helps": "It translates supplier messages, drafts clear questions, builds the landed cost sheet, turns inspection notes into listings and spots missing terms in a quote. It can compare two price lists line by line and ask what differs.",
+    "breaks": "It guesses commodity codes and duty rates with confidence. It cannot tell from text if a supplier is real. It writes listings that sound certain about items it never saw, and it may praise a margin that ignores returns.",
+    "prompt": "Act as a sceptical import buyer. Do not tell me the idea is good.\n\nCategory: [category]. Supplier offer: [text]. Purchase price: [price]. Freight quote: [amount]. My country: [country]. Planned sale price: [price].\n\nAsk me what is missing before you calculate. Then: 1. list costs I forgot; 2. show landed cost and profit per unit with one return in ten; 3. list questions that would expose a bad supplier; 4. say which of your statements I must confirm with customs or a lawyer. Do not invent a duty rate.",
+    "check": [
+      "Confirm the commodity code and duty with the official tariff or a customs agent.",
+      "Check the supplier's company record and ask for a sample before any large payment.",
+      "Count every cost in the landed cost sheet against the invoices you actually paid.",
+      "Confirm you are allowed to resell the brand in your region."
+    ]
+  },
+  "law": "The importer is responsible for the goods: in the US and UK, and in the EU, you may need a trader number, correct classification, duty and import tax, and product safety and labelling duties. Buyers have rights to returns and guarantees. Check these with official customs pages or an agent. Study material, not legal advice.",
+  "jobs": ["procurement-manager", "operations-manager", "revenue-operations-manager"],
+  "sources": [
+    { "title": "US Customs and Border Protection: internet purchases", "url": "https://www.cbp.gov/trade/basic-import-export/internet-purchases", "why": "Says plainly who is responsible when goods enter the country.", "evidence": "who is responsible for assuring that the goods comply with a variety of both state and federal government import regulations" },
+    { "title": "GOV.UK: import goods into the UK", "url": "https://www.gov.uk/import-goods-into-uk", "why": "Step by step list of numbers, codes, duty and licences for a UK importer.", "evidence": "Most businesses that import goods use a transporter or customs agent" },
+    { "title": "Your Europe: returns and withdrawal", "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm", "why": "The rule your resale terms must follow when the buyer is in the EU.", "evidence": "For goods this means 14 days from the date of delivery" }
+  ]
+}

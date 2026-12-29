@@ -1,0 +1,342 @@
+{
+  "id": "operations-manager",
+  "title": "Operations Manager",
+  "also": [
+    "Operations Lead",
+    "Head of Operations",
+    "Fulfilment Manager"
+  ],
+  "line": "Finds the one step that limits the whole flow, and changes it before the next hire or the next machine.",
+  "real": "They are not the person who keeps everyone busy. They know that an extra person at the wrong station adds cost and no output, and they can stop a manager buying a machine for a step that is not slow.",
+  "levels": {
+    "junior": "Keeps the shift log and the station counts accurate. Records each stoppage with its cause, checks that the standard work sheet is at the station, and reports a scrap spike the same shift, not at the weekly review.",
+    "mid": "Runs one site area or one line. Measures the constraint every shift, decides where overtime and temporary labour go, and agrees changes to the standard work with the team leads. Tracks scrap by station and cause, and stops a fix that moves the problem to the next station.",
+    "senior": "Owns the operating model for several sites: capacity plan, supplier terms, quality targets and the cost per unit. Decides where capital goes, and accepts a slower ramp for a new product when the line cannot yet run it safely, and says so to sales in writing."
+  },
+  "rounds": [
+    {
+      "name": "Recruiter screen",
+      "tests": "Whether you can name a process you changed, with the numbers before and after, and whether you know your own limits.",
+      "prepare": "Bring one process change with the output, the scrap and the overtime before and after, and one change that failed."
+    },
+    {
+      "name": "Line walk-through",
+      "tests": "How you find the constraint on a line you have never seen, and what you ask the team leader before you touch anything.",
+      "prepare": "Practise with the table on this page. Compute the station rates by hand, name the constraint, then say which change you would not make."
+    },
+    {
+      "name": "Operations case",
+      "tests": "How you calculate capacity and scrap, and whether you can explain why adding people to the wrong station changes nothing.",
+      "prepare": "Write the calculation in steps, aloud, with each assumption said once: linear capacity, scrap removes units, no buffer."
+    },
+    {
+      "name": "Safety and quality conversation",
+      "tests": "How you stop a schedule when a safety or quality risk appears, and how you keep the team's trust while you do it.",
+      "prepare": "Describe one stop-the-line decision: the signal, who you told, what the stop cost and how the fix was checked."
+    },
+    {
+      "name": "Supplier and cost review",
+      "tests": "How you judge a supplier's cost per unit, including its scrap, delay and overtime, not only its unit price.",
+      "prepare": "Prepare the three costs you check before you approve a price cut from a supplier, and what you ask for in writing."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Throughput",
+      "how": "The good units a line finishes per hour, set by its slowest station after scrap is removed.",
+      "trap": "Adding up station capacities, or taking the average, gives a number the line never reaches. Use the slowest station."
+    },
+    {
+      "name": "Constraint",
+      "how": "The station whose capacity is lowest after scrap, measured in units it can accept per hour.",
+      "trap": "The station with the most people is often not the constraint. Overtime often marks the limit, while head count does not."
+    },
+    {
+      "name": "Cost per unit",
+      "how": "All labour, machine, material and overtime cost of a period, divided by good units out of the door.",
+      "trap": "Dividing by units started looks cheap. The scrap was paid for at each station before anyone found it."
+    },
+    {
+      "name": "Scrap rate",
+      "how": "Units scrapped at a station, divided by units that reached that station.",
+      "trap": "Quoting one line-wide scrap rate hides which station causes it, so the fix goes to the wrong place."
+    },
+    {
+      "name": "Utilisation",
+      "how": "Hours a station actually works, divided by the hours it is staffed and available.",
+      "trap": "A station at 100 percent utilisation is often the constraint, but a station at 60 percent can still be waiting for work from a slow station."
+    }
+  ],
+  "words": [
+    {
+      "term": "Constraint",
+      "meaning": "The one step in a flow that limits the output of the whole flow at any given time."
+    },
+    {
+      "term": "Standard work",
+      "meaning": "A written sequence, timing and quality check for each task at a station, which the team can follow and improve."
+    },
+    {
+      "term": "Takt time",
+      "meaning": "The pace of output that customer demand needs: available working time divided by the number of units needed."
+    },
+    {
+      "term": "Buffer",
+      "meaning": "Stock of work kept between two stations, so that a stop at one does not halt the next."
+    },
+    {
+      "term": "Changeover",
+      "meaning": "The time to switch a station from one product to the next, when no good units are made."
+    },
+    {
+      "term": "Overall equipment effectiveness",
+      "meaning": "A score of availability, speed and quality for a machine or line, which shows where time is lost."
+    },
+    {
+      "term": "Root cause analysis",
+      "meaning": "Asking why a problem happens until the answer is a process, a tool or a rule, not a person's error."
+    },
+    {
+      "term": "Kaizen",
+      "meaning": "A small improvement made by the people who do the work, tested for a short time before it becomes standard."
+    },
+    {
+      "term": "Supplier scorecard",
+      "meaning": "A monthly record of a supplier's delivery, quality, price and responsiveness, used in the contract review."
+    },
+    {
+      "term": "Lockout",
+      "meaning": "The safety practice of isolating a machine's energy source and locking it before anyone works inside it."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "A station is running late every afternoon. What do you check before you change anything?",
+      "listening": "Looks at the data by time and by cause, and asks the team leader what changed, before deciding on a fix.",
+      "answer": "I start with the stop log for the last two weeks, split by hour and by cause. If the stops begin at 14:00 every day, the cause is probably a shift event, such as a material delivery, a handover or a late break, and not the station itself. If the stops are spread across the day, I look at the equipment and the people. Then I ask the team leader what changed: a new product, a new starter, a changed label or a different supplier. Many afternoon problems come from a change upstream that nobody linked to the station. Only when I know the cause do I choose a fix, and I test it for a week before it becomes standard. I do not add a person to the station first, because a person adds cost and may not add output.",
+      "followups": [
+        "The team leader says nothing has changed. What do you check next?",
+        "The fix works for a week, then the stops return. What did the test miss?"
+      ],
+      "redflag": "Adds a person or a shift to the station before reading the stop log."
+    },
+    {
+      "level": "junior",
+      "q": "What do you do when scrap rises at one station for three shifts in a row?",
+      "listening": "Stops the bad output from going further, finds which step makes it, and fixes the cause before the line runs faster.",
+      "answer": "First I stop defective units from moving to the next station: I put a hold on the output and sort the stock that is already there. Then I find where the scrap is made, not where it is found. The check at the end of the line sees the problem several stations later. I look at the scrap log by cause and by shift, and I stand at the station for an hour to see what operators actually do, not what the sheet says. Often the standard work has a step that gets skipped because it takes time. When I find the cause, I change the work instruction, train the people who do the task, and check the scrap for two weeks. I do not speed the line up to clear the backlog, because a faster line with the same fault makes more scrap, faster.",
+      "followups": [
+        "The scrap is worst on the night shift. Who do you talk to first?",
+        "The operators say the work instruction is impossible at the target pace. What do you do?"
+      ],
+      "redflag": "Asks the line to run faster to clear the backlog, or passes the scrap to the next station to find it later."
+    },
+    {
+      "level": "junior",
+      "q": "What is the difference between a unit price and a cost per unit, and why does it matter when you choose a supplier?",
+      "listening": "Counts delivery, scrap, delay and handling, not only the price on the quote.",
+      "answer": "A unit price is what the quote says. A cost per unit is what the unit costs us once it is in our hands and good. Two suppliers with the same price can differ a lot. If one delivers two weeks late, we pay for the extra stock we hold, or we pay overtime to catch up. If one has 3 percent defects and the other has 0.5 percent, we pay to sort, rework or scrap the difference at our station, and the customer sees the delay. I put each cost on its own line: unit price, freight, the scrap rate times the cost of the part, the cost of holding stock, and the overtime our delays cause. The cheapest quote is often not the cheapest supplier. I write this comparison before I negotiate, so the supplier sees the same numbers we see.",
+      "followups": [
+        "The cheaper supplier has no quality record yet. What do you ask for?",
+        "Procurement wants the lowest price. How do you show them the total?"
+      ],
+      "redflag": "Chooses the lowest quote without counting delay, scrap or the stock held because of late delivery."
+    },
+    {
+      "level": "mid",
+      "q": "The line makes 300 units an hour, but the customer wants 380. Where do you add capacity first?",
+      "listening": "Finds the constraint from the station rates, adds capacity there first, then checks the next constraint before spending more.",
+      "answer": "I start with the station rates, not with the headline 300. I take each station's capacity, reduce it by the scrap that happens before it, and find the lowest number. Adding a person or a machine anywhere else adds cost and no output. If packing is the constraint, I can often move a person from a station with spare capacity, which costs nothing and tests the idea in a day. If that is not enough, I add a person or a shift at the constraint, then measure again, because the next station becomes the limit at a higher rate. I do not promise 380 until I know the next limit. I also check the overtime: overtime at the constraint is a sign it is the limit, and it should fall after the change, not rise.",
+      "followups": [
+        "The station with spare capacity has people trained only for that station. What do you do?",
+        "Moving a person costs the sending station its output. How do you show that trade-off?"
+      ],
+      "redflag": "Buys a new machine for the busiest-looking station without checking the rates after scrap."
+    },
+    {
+      "level": "mid",
+      "q": "Sales promises a customer a rush order by Friday, and the line has overtime already. What do you say?",
+      "listening": "Gives the real capacity and the cost in plain numbers, and offers a choice, not a refusal or a yes.",
+      "answer": "I do not say no, and I do not say yes on the phone. I give the sales lead the real numbers: the line's good output per hour, the hours left this week, and the overtime already in use. If the order fits, I say so and show the proof: the hours, the people and the stock. If it does not, I offer options with their cost: a partial shipment by Friday and the rest the following week, or a split with a second site. I say what the overtime costs, and what the quality risk is for a rushed batch, because a rushed batch that fails at the customer costs more than a short delay. I write the decision down with the sales lead's name next to it, so the promise to the customer is theirs and the operations risk is visible.",
+      "followups": [
+        "Sales says the customer will cancel if the date slips. What do you do?",
+        "The team lead offers to work Saturday without pay. How do you respond?"
+      ],
+      "redflag": "Agrees to the date in the meeting without checking the hours, or refuses and leaves sales to find the answer alone."
+    },
+    {
+      "level": "mid",
+      "q": "Tell me about a change that improved one station and made the line worse somewhere else.",
+      "listening": "The local fix, the damage it caused downstream, and how you measured the whole line to see it.",
+      "answer": "Build the answer from the flow, with numbers on both sides. Start with the local fix: a station was slow, so the team moved the quality check into it, and its cycle time dropped. Then show what that did to the next station, which now received defects it could not catch in time, and whose scrap rose from 1 to 3 percent. Explain how you saw it: you measured the good output of the whole line, not only the station, and the line had not improved at all. The fix was to move the check back and give the slow station a task it could finish. End with the rule you took from it: every change is measured at the line's output, and at the next station, for two weeks, before it becomes standard.",
+      "followups": [
+        "The team says the change was right, because their station got faster. How do you answer?",
+        "How long do you wait before you judge a change?"
+      ],
+      "redflag": "Tells a story with no line-level number, or measures only the station that was changed."
+    },
+    {
+      "level": "senior",
+      "q": "How do you decide how many sites, lines or shifts to run next year when demand is uncertain?",
+      "listening": "Plans from the cost of idle capacity and the cost of a missed order, and keeps the decision reversible where it can be.",
+      "answer": "I start from two costs that pull in opposite directions: idle capacity, which is paid every week, and a missed order, which is paid once but may lose the customer. I write both for each option, with the lead time to add capacity. Adding a line takes months, a shift takes weeks, and overtime or temporary labour takes days. So I make permanent decisions only for the demand I am sure of, and I buy flexibility for the rest. I plan on a range of demand, not one forecast, and I write a trigger for each step: for example, if orders stay above a set level for three weeks, the second shift starts. I show the board the cost of each path, including the path where we are wrong. The choice is theirs, but it is made with the numbers in front of them.",
+      "followups": [
+        "Sales wants a fixed plan, not a range. How do you answer?",
+        "The trigger is hit, but hiring for the second shift takes ten weeks. What do you do?"
+      ],
+      "redflag": "Plans for the best forecast with no trigger, or buys a line for demand that nobody has yet signed."
+    },
+    {
+      "level": "senior",
+      "q": "A supplier's price is 8 percent lower, but its defect rate doubled last quarter. Procurement wants to sign. What do you say?",
+      "listening": "Asks for the cost of the defects at our station, not the supplier's price alone, and proposes a conditional deal.",
+      "answer": "I ask procurement to price the defects before they sign. Doubling a defect rate from a low base can still matter a lot. If the defects cost us sorting time, rework, a customer complaint or a line stop, the 8 percent saving can disappear, and the net effect may be worse. I propose a conditional deal: sign at the lower price only if the supplier accepts a defect penalty, a recovery plan with a date, and a sample inspection on each delivery for three months. If the supplier refuses, I say the saving is not real, and I show the figure. I also check the cause of the doubling. A one-off batch problem is different from a process change, and the supplier's answer will tell me which it is. Procurement signs the contract, but I state whether the line can carry the risk.",
+      "followups": [
+        "The supplier says the defects were a one-off batch. How do you check?",
+        "Procurement says you are blocking a saving. What do you put in writing?"
+      ],
+      "redflag": "Blocks the contract without a cost figure, or signs the saving without asking what the defects cost at our station."
+    },
+    {
+      "level": "senior",
+      "q": "A safety incident on your site injured a worker last month. The director asks you what happened. What do you say?",
+      "listening": "Reports the facts and the controls, takes responsibility for the system, and says what is not yet known.",
+      "answer": "I say what we know, in order: the time, the task, the person's role, the equipment, and the control that should have prevented the injury. I say what we do not yet know, such as whether a guard was removed on purpose or by accident, and when we will know. I do not start with the worker's error, because the real question is why the system let an error cause an injury. I tell the director that the site owns the controls, and I show the immediate actions: the task stopped, the equipment locked out, the team briefed, and the safe method checked on every shift. Then I report the root cause when it is found, the change, and the date we will check that the change works. I tell the regulator what the law requires, with the help of the safety adviser, and I do not promise that nothing similar can happen.",
+      "followups": [
+        "The worker says the guard was broken, and the report said it was fine. What now?",
+        "The director asks you to keep the report short for the board. What do you say?"
+      ],
+      "redflag": "Blames the worker by default, or promises the incident cannot happen again before the cause is known."
+    }
+  ],
+  "case": {
+    "title": "Who is the bottleneck?",
+    "minutes": 30,
+    "brief": "You manage the fulfilment site for an online retailer. Orders leave the site through five stations in a row. The table shows each station's capacity with the people it has now, the share of units it scraps, and the overtime it runs each week. The site needs 380 good units an hour. Its output is below 300. The site manager wants to hire two people for picking, because picking has the most staff.",
+    "table": {
+      "head": [
+        "Station",
+        "Capacity per hour",
+        "People",
+        "Scrap rate",
+        "Overtime per week"
+      ],
+      "rows": [
+        [
+          "Picking",
+          "420",
+          "6",
+          "1.0%",
+          "4 hours"
+        ],
+        [
+          "Labelling",
+          "380",
+          "3",
+          "0.5%",
+          "0 hours"
+        ],
+        [
+          "Packing",
+          "300",
+          "4",
+          "2.0%",
+          "12 hours"
+        ],
+        [
+          "Quality check",
+          "340",
+          "2",
+          "1.5%",
+          "0 hours"
+        ],
+        [
+          "Dispatch",
+          "360",
+          "2",
+          "0.5%",
+          "2 hours"
+        ]
+      ]
+    },
+    "ask": "What is the site's output in good units per hour, which station limits it, and where do the two hires go? Say what you would check before you hire.",
+    "points": [
+      "Divides each capacity by the share of units that survives to that station: packing limits the start rate to about 305 an hour.",
+      "Computes good output: about 288 units an hour, not 300, because scrap also happens before and after packing.",
+      "Notes that picking has the most people and also the most spare capacity, so two hires there leave output at 288.",
+      "Tests a free move first: one picker to packing lifts output to about 331, and then quality check and picking set the limit.",
+      "Splits the two hires between packing and quality check for about 358, against about 333 when both go to packing.",
+      "Says that 358 still misses 380, because labelling, packing and dispatch then all sit below the start rate of about 402."
+    ],
+    "model": "Packing is the constraint, and its 12 hours of overtime show it. After scrap, the line can start about 305 units an hour and finish about 288 good ones. Two more pickers change nothing, because picking can already do 420. Before I hire, I move one picker to packing. Picking then runs at 350, packing at 375, and the line finishes about 331 good units. That costs nothing, and it tests my numbers in a week. Then I place the two hires, with the picker back in place. If both go to packing, quality check becomes the limit and we get about 333. If one goes to packing and one to quality check, we get about 358. So I split them. I also tell the site manager that two hires do not reach 380. For 380 good units the line must start about 402, and labelling, packing and dispatch would each stop below that. The next steps are less scrap at packing and overtime at those three stations. Before I sign the hires, I check that one more person really adds that much, because a station can be limited by its machine and not by its people.",
+    "trap": "Many candidates find the bottleneck and put both hires there. The second person adds almost nothing, because quality check becomes the next limit."
+  },
+  "proof": [
+    "A one-page line analysis of a real or public process: the stations, the rates after scrap, the constraint, and the change you would test first.",
+    "A supplier comparison of three quotes, costed as cost per good unit delivered rather than unit price, with every assumption written down.",
+    "A standard work sheet for one station with the steps, timings, quality check and safety step, and what you changed after a trial."
+  ],
+  "ai": {
+    "helps": "AI is quick at calculating station rates from a table, drafting a standard work sheet from a video transcript, and listing the questions for a supplier review. It saves hours on the arithmetic and the first drafts.",
+    "breaks": "It assumes capacity grows in a straight line with people, which it often does not, and it invents cycle times nobody measured. It does not know that the machine is serviced every second Tuesday, or that the night shift runs a different product.",
+    "prompt": "You are an experienced operations manager who checks line capacity before any hiring decision.\n\nContext: we run [number] stations in series at [site or product type]. For each station I have: capacity per hour [list], people [list], scrap rate [list], overtime hours per week [list]. Demand is [number] good units per hour.\n\nDo this in order:\n1. Calculate the number of units each station can accept per hour, after the scrap at the stations before it. Show the formula.\n2. Name the constraint and the good output of the line in units per hour.\n3. Say what happens to the output if we add [number] people to [station], and to any other station. State the assumptions this uses.\n4. List the three ways this could mislead us, such as a cycle time we have not measured or a machine that is down.\n\nIf a number is missing, ask me. Do not use a benchmark without a link to its source.",
+    "check": [
+      "Recalculate the constraint and the good output by hand, and compare the two results with the assistant's answer.",
+      "Measure the cycle time at the constraint on the floor for one shift, and compare it with the figure the assistant used.",
+      "Ask whether the answer still holds on a bad shift, with the most scrap and the least trained people."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Which station does the team call the bottleneck, and what numbers did they use to decide?",
+      "why": "Teams often name the busiest station, not the slowest one, and the numbers show which of the two they mean."
+    },
+    {
+      "q": "When did the last capacity change move the constraint, and how did you know?",
+      "why": "A constraint that never moves is either fixed or unmeasured, and the answer tells you which."
+    },
+    {
+      "q": "What do you do when a station's scrap rises on one shift but not on the others?",
+      "why": "Shift differences point to training, standard work or handover, and a good operator can name the one they suspect."
+    }
+  ],
+  "plan": [
+    "Day 1: take one process you use every day, such as a queue at a shop or a checkout, and count its stations, its rate at each one, and where people wait.",
+    "Day 2: solve the case on this page with a timer, then compute the station rates again without looking at the answer.",
+    "Day 3: write two stories from your own work: one change that improved a station and made the line worse, and one fix you measured at line level.",
+    "Day 4: draw a flow of five stations with the scrap at each, and explain to someone outside operations why adding people at the wrong station changes nothing.",
+    "Day 5: answer three questions aloud in 90 seconds each, record yourself, and cut every sentence that does not hold a number, a station or a decision."
+  ],
+  "own": {
+    "line": "You learn to find the real bottleneck before adding people, and to stop a fix that makes another station worse.",
+    "take": [
+      { "skill": "Finding the bottleneck by capacity", "use": "List each station with its capacity per hour, its people and its scrap rate. The lowest effective capacity is the limit, so add people only there." },
+      { "skill": "Scrap trend by shift", "use": "When scrap rises at one station for three shifts in a row, check the tools, the batch and the training before you blame the people." },
+      { "skill": "Overtime as a warning", "use": "Track overtime per station each week. A station that runs twelve hours of overtime every week is telling you the plan is short, not the workers." }
+    ],
+    "gap": "Operations work teaches you to read lines, scrap and shifts. It does not teach you to sell a service, to find the next customer, or to raise money for a new site.",
+    "business": ["food-craft", "import-resale"],
+    "first": "Walk through one process you repeat at home, such as cooking or packing a parcel, and time each step to find the slowest one."
+  },
+  "sources": [
+    {
+      "title": "Toyota Production System, Toyota Motor Corporation",
+      "url": "https://global.toyota/en/company/vision-and-philosophy/production-system/",
+      "evidence": "Just-in-Time, based on the concept of synchronizing production processes",
+      "why": "The company that developed the system describes its two pillars and why it makes only what is needed, when it is needed."
+    },
+    {
+      "title": "ISO 9001 quality management, BSI",
+      "url": "https://www.bsigroup.com/en-GB/iso-9001-quality-management/",
+      "evidence": "process approach, and continuous improvement",
+      "why": "The UK standards body describes the process approach that quality audits test against, which is the basis of any operations review."
+    },
+    {
+      "title": "Five focusing steps, Theory of Constraints Institute",
+      "url": "https://www.tocinstitute.org/five-focusing-steps.html",
+      "evidence": "it is impossible to manage a constraint until you find out what it is",
+      "why": "Describes Goldratt's five steps: find the constraint, use it fully, and only then add capacity to it."
+    }
+  ]
+}

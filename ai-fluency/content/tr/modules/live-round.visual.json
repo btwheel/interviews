@@ -1,0 +1,92 @@
+{
+  "oneLine": "Canlı bir aşamada görevi çerçevelersin, aracı küçük adımlarla yönlendirirsin, çıktısını kontrol edersin ve her kararı sesli anlatırsın.",
+  "know": [
+    "Aşama yalnızca ne ürettiğini değil, nasıl çalıştığını da ölçer.",
+    "Bazı işverenler gerçek zamanlı AI'ı yasaklar, bu yüzden önce sor.",
+    "Zaman yönetimi puanın bir parçasıdır."
+  ],
+  "learn": [
+    "Görevi kendi cümlelerinle yeniden söyle ve hangi araçlara izin verildiğini sor.",
+    "Herhangi bir prompt göndermeden önce materyali oku.",
+    "Her seferinde kontrol edilebilir tek bir adım iste ve onu kontrol et.",
+    "Zaman azalınca bir parçayı sesli olarak kes.",
+    "Neyi doğruladığını ve neyi bıraktığını söyleyerek bitir."
+  ],
+  "why": {
+    "problem": "Bir aday tüm kod tabanını yapıştırır, uzun bir düzeltmeyi kabul eder ve bir satırın neden değiştiğini söyleyemez. Mülakatçı, gerekçesi olmayan bir sonuç görür.",
+    "fix": "Önce sepet kodunu okurlar, aracın indirimin ayarlandığı iki yeri göstermesini isterler, tek bir düzeltme yapar, testi çalıştırır ve ikinci yazmanın neden gerektiğini söylerler.",
+    "useWhen": [
+      "Süreli bir kodlama ya da analiz aşamasına hazırlanırken",
+      "Bir asistanla saate karşı pratik yaparken",
+      "Bir ödünü sesli olarak nasıl açıklayacağına karar verirken",
+      "Bir parça bitirilemediğinde yedek plan yaparken"
+    ]
+  },
+  "flow": {
+    "title": "Altmış dakikalık bir aşama",
+    "steps": [
+      {
+        "label": "Çerçevele",
+        "note": "Görevi yeniden söyle, aracın kurallarını sor, bitmenin ne demek olduğunu sor",
+        "icon": "user"
+      },
+      {
+        "label": "Oku",
+        "note": "Herhangi bir prompt'tan önce kodu ya da brief'i oku",
+        "icon": "doc"
+      },
+      {
+        "label": "Küçük adımlarla çalış",
+        "note": "Bir yönlendirilmiş prompt, bir kontrol, sesli söylenen bir karar",
+        "icon": "ai"
+      },
+      {
+        "label": "Doğrula",
+        "note": "Çalıştır ya da yeniden say, bir uç durumu test et, açıklayamadığın şeyi kes",
+        "icon": "check"
+      },
+      {
+        "label": "Kapat",
+        "note": "Ne yaptığını, neyi bıraktığını ve sırada ne olduğunu söyle.",
+        "icon": "clock"
+      }
+    ]
+  },
+  "remember": "Kabul ettiğin her değişikliğin arkasındaki gerekçeyi göster, çünkü mülakatçı yalnızca son kodu değil, muhakemeni puanlar.",
+  "cheat": [
+    {
+      "q": "Araç sürekli büyük cevaplar sunarken kontrolü nasıl elinde tutarsın?",
+      "a": "Tek seferde bir adım isterim ve küçük kararları kendim veririm. Cevap uzunsa satır satır okurum ve aracın bir parçasını açıklamasını isterim. Bir satırı açıklayamıyorsam keserim, çünkü onu savunamam."
+    },
+    {
+      "q": "Mülakatçı beş parçadan dördünde neden durduğunu soruyor. Ne dersin?",
+      "a": "Ana parçaları düzgünce bitirmeyi seçtiğimi söylerim. Zaman azaldığında beşinciyi sesli olarak keserim ve sonra tam olarak ne yapacağımı sıralarım. Gerekçesi olan dürüst bir boşluk, açıklayamadığım aceleyle yapılmış bir parçadan daha iyi puan alır."
+    },
+    {
+      "q": "Araç var olmayan bir fonksiyon uydurursa ne dersin?",
+      "a": "Bir isim uydurduğunu söylerim, gerçek alıntıyı yapıştırır ve gerçek kod önünde varken yeniden sorarım. Sonra sonucu çalıştırırım. Hata bana prompt'ta gerçek isimlerin eksik olduğunu gösterir, bir dahaki sefere onları eklerim."
+    },
+    {
+      "q": "Cevap açıkken neden o kararı yeniden prompt'a yazmak yerine kendin veriyorsun?",
+      "a": "Cevap netleştikten sonra prompt yazmak zaman kaybettirir ve aşamayı bir araç gösterimine çevirir. Bariz kararı elle verip bunu söylemek muhakeme gösterir ve saati gerçekten araca ihtiyaç duyan kararlara ayırır."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "How to Ace Meta’s AI-Enabled Coding Interview | Sample Question Overview",
+      "url": "https://www.youtube.com/watch?v=WHjBSPISfbI",
+      "source": "Coditioning: Tech Interview Prep & Career Intel",
+      "why": "AI'a izin verilen bir aşama için örnek bir soruyu adım adım anlatır. Kendi adımlarını buna göre zamanlayabilirsin.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Common workflows",
+      "url": "https://code.claude.com/docs/en/common-workflows",
+      "source": "Claude Code docs",
+      "why": "Bir kodlama asistanıyla çalışmanın günlük döngüleri. Bir aşamayı prova etmek için faydalı.",
+      "level": "deeper"
+    }
+  ]
+}

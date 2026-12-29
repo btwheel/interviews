@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can tell what a test proves, write one that fails on the bug, and recognise a test that passes without checking anything.",
+    "know": [
+      "A regression test must fail on the old code before the fix is applied. If it passes on the old code, it does not test the bug, and it proves nothing about the change.",
+      "A test name should state the condition and the behaviour, such as rejects a second hold on the same seat, so a red build says what broke.",
+      "Line coverage counts code that ran, not behaviour that was checked. A test can execute every line and assert nothing useful.",
+      "Binary floating point cannot store 0.1 exactly. Compare money as integer minor units or decimals, and compare floats with a stated tolerance.",
+      "A fake is a working but simple implementation, such as an in-memory store. A stub returns fixed answers, and a mock records calls for assertions. The choice follows the risk the test covers."
+    ],
+    "task": "A pull request fixes a rounding bug in a price function. Coverage stays at 92 percent, and every existing test passes. Show what you add to prove the fix, and show that the new test catches the bug.",
+    "strong": "I reproduce the bug with the exact input that caused it, taken from the report or the log, and write it as a test named for the behaviour. I run that test on the old code first, and it must fail with the wrong amount. Then I apply the fix and watch it pass. I add the boundary cases next to it: zero, the half-cent rounding point and the largest price. Each expected amount comes from the price list in minor units, not from recomputing the formula inside the test. Coverage does not decide this. A test that fails on the bug and passes on the fix does.",
+    "trap": "Adding a test that mocks the function under test, or accepting 92 percent coverage as proof without a test that fails on the bug."
+  },
+  "mid": {
+    "bar": "You pick the test level that can actually fail on the risk, keep the suite deterministic, and check the suite itself with a second signal.",
+    "know": [
+      "Property-based tests generate many inputs and shrink a failure to a minimal case. They find boundary bugs that a hand-written list misses, but they need an invariant you can state.",
+      "Rolling back each test's transaction hides bugs that run at commit, such as deferred constraints and commit-time triggers, because the test never commits.",
+      "Mutation testing changes one operator in the code, such as > to >=, and reruns the tests. A mutant that no test fails on shows a line the tests run but do not check.",
+      "An injected clock makes time-dependent logic deterministic. A test sets 23:30 UTC and asserts the day boundary, instead of depending on when the suite happens to run.",
+      "Parametrised tests run one behaviour over a table of inputs, so zero, one, the maximum and the value just above the maximum sit in one list that a reviewer can read."
+    ],
+    "task": "A nightly report sums paid orders per day in UTC for customers in 40 time zones. The test passes in CI at 23:30 UTC and fails on a developer's laptop at 00:30 local time. Find the cause, fix the test design, and cover the daylight-saving case.",
+    "strong": "The test reads the system clock and a local zone, so its expected day depends on when it runs. I inject the clock and pass the zone explicitly, so each case states its own instant and its expected day. The expected values are table-driven: one row per zone around midnight, plus the daylight-saving transition, such as Europe/Berlin on the last Sunday of March, when the local day has 23 hours. The test asserts the day key in UTC, not a local string. I also run the report with a fixed clock in CI, so a time-based failure cannot appear only at night.",
+    "trap": "Computing the expected day with the same date function as the code under test, so both agree on the wrong day."
+  },
+  "senior": {
+    "bar": "You control a large suite's time and flakiness with budgets, knowing which test catches which risk and where a test that is too cheap or too slow costs the release.",
+    "know": [
+      "Test impact analysis runs only the tests that a change reaches, using a dependency graph. A missing edge in that graph is a bug that reaches main while every test is green.",
+      "Pact's can-i-deploy asks the broker whether each consumer version was verified against the provider version being deployed, so the contract becomes a release gate.",
+      "A query that runs in 3 ms on 10,000 test rows can choose a different plan on production row counts and statistics, so test critical queries on realistic data volumes.",
+      "Fault injection at the database proxy, such as 500 ms of added latency in one test, proves that the timeout and fallback actually run. A test that covers only the happy path never reaches that code.",
+      "Seed every random source and log the seed, so a failure found in CI can be replayed on a laptop with the same inputs."
+    ],
+    "task": "A monorepo runs 1,800 tests in 46 minutes. Nine flaky tests block merges every day, and teams want to merge about 20 times a day. Design the suite's structure, its gates and its flake policy.",
+    "strong": "I split the suite by cost. Unit and contract tests run on every pull request. Integration tests run only for the changed services, selected by test impact analysis, with the full run on main every night. The integration database starts once per shard, and each test uses its own transaction or schema, so containers are not started per test. Shards are balanced by recorded durations, which brings the pull-request path close to the length of the slowest shard. A test that fails on main without a code change is quarantined at once with a named owner. It returns only after a run of consecutive green results, and quarantine has an age limit, so it cannot become a second suite.",
+    "trap": "Retrying every failing test until it goes green, or cutting integration tests entirely to make the pipeline fast."
+  },
+  "questions": [
+    {
+      "q": "When would you use a fake instead of a mock?",
+      "level": "junior",
+      "listening": "The candidate chooses the test double by what the test must prove.",
+      "answer": "I use a fake when the test needs the dependency to behave: store a value, read it back, or enforce a simple rule. A fake is a working in-memory version, so the test checks outcomes rather than calls. A mock is right when the interaction is the behaviour, such as a message that must be sent exactly once. I avoid mocks for stateful things like a repository, because a mock lets the test pass on a call that the real store would reject. I also keep the number of doubles low, so a reader can see what the test really depends on. The real database belongs in integration tests, because a fake cannot prove a constraint.",
+      "followups": ["Where could a fake of a database mislead you?", "What would you assert on a mock of an email sender?"],
+      "redflags": ["Mocks everything by default", "Uses a mock to test a unique constraint"]
+    },
+    {
+      "q": "Why is a test that only asserts that no exception was thrown a weak test?",
+      "level": "junior",
+      "listening": "The candidate knows that a test must check the outcome the requirement names.",
+      "answer": "The code can finish without an exception and still store the wrong value, send the wrong amount, or skip the step entirely. A test that only checks for no exception proves that the code ran, not that it did the right thing. It also keeps passing if someone changes the code to do nothing, which is a dangerous kind of pass. I write the expected outcome from the requirement, such as the balance after a transfer or the row count in a table, and assert that. If the behaviour is an error, I assert the specific error type and its code, not any exception at all.",
+      "followups": ["What would you assert after a function that writes a message to a queue?", "How do you test that an error path leaves the data unchanged?"],
+      "redflags": ["Treats a run without an exception as proof of correctness", "Asserts only the type of the return value"]
+    }
+  ]
+}

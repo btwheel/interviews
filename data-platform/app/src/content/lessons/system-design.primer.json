@@ -1,0 +1,34 @@
+{
+  "oneLine": "Learn a fixed way to design a data pipeline in 45 minutes, with numbers, failure modes and safe delivery.",
+  "know": [
+    "What a database transaction is: a group of writes that all save or none do.",
+    "What Kafka is at a basic level: a log of messages split into topics and partitions.",
+    "Basic SQL: tables, primary keys and simple inserts and updates.",
+    "What a service and a database are, and why two systems can get out of step."
+  ],
+  "learn": [
+    "Run a 45-minute design in the same fixed order every time.",
+    "Estimate events per day, stored bytes and partitions with simple arithmetic.",
+    "Explain at-least-once delivery and why the consumer must be idempotent.",
+    "Choose batch or streaming from the freshness target.",
+    "Describe a safe backfill and a safe schema change with expand and contract.",
+    "Name the alerts that show a pipeline is failing."
+  ],
+  "words": [
+    {"word": "idempotent", "meaning": "Safe to run twice. A repeat of the same event has no extra effect."},
+    {"word": "CDC", "meaning": "Change data capture. It sends each database change as an event."},
+    {"word": "outbox", "meaning": "A table where a service writes the events it wants to send."},
+    {"word": "partition", "meaning": "One ordered part of a Kafka topic. It sets the unit of parallelism."},
+    {"word": "offset", "meaning": "The saved position of a message inside a partition."},
+    {"word": "backfill", "meaning": "A run that reprocesses old data to fix or fill a table."},
+    {"word": "shadow table", "meaning": "A copy of a table that is not live yet. You compare it before you switch."},
+    {"word": "replication slot", "meaning": "A database bookmark for one reader. WAL is kept until that reader moves on."}
+  ],
+  "tips": [
+    "Say the order aloud: requirements, SLOs, scale, flow, deep dive, failures, cost. Interviewers score this structure first.",
+    "Never claim exactly-once across Kafka and PostgreSQL. Name at-least-once and the idempotent write.",
+    "Show the arithmetic step by step, even when the inputs are your own assumptions. Label them as assumptions.",
+    "Practise one number chain until it is automatic: events per second, times 86,400, times event size, times replication.",
+    "Before you finish, name one failure and the alert that would show it, such as a stopped connector and slot lag."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You put each value where its lifetime belongs, in the URL, the cache or the component, and you parse what the URL and the network actually return.",
+    "know": [
+      "A URL gives a string, so `?page=2` is `'2'` until you convert it. `Number()` turns it into a number, and `Number.isInteger` checks it.",
+      "`URLSearchParams.set` replaces every value of a key, while `append` adds another value, so a multi-select filter needs `append` and `getAll`.",
+      "`fetch` rejects only on a network failure. A 404 or 500 response resolves, so the code must check `response.ok` before it reads the body.",
+      "`JSON.stringify` writes a `Date` as an ISO string, and `JSON.parse` returns a string. Convert the value back into a date at the boundary.",
+      "A `GET` request should not change server data, so a cache may repeat it safely. A `POST` response is not cached by default."
+    ],
+    "task": "A product list keeps its category filter in `useState`. Users who refresh the page lose the filter, and a link copied from the page opens the full list. Product wants both fixed.",
+    "strong": "The filter is shared view state, so it belongs in the URL. I read the category from the router's search params and write it back with a replace, so the back button and a refresh keep it. The value is a string, so I check it against the known categories and fall back to all products for anything else. Then I remove the `useState` and key the list request by the category, so each category has its own cache entry. I test three cases: refresh keeps the filter, a copied link opens the same list, and `?category=xyz` shows the full list instead of an error.",
+    "trap": "Moving the filter into a global store, which survives a refresh in one browser only and leaves the copied link showing the full list."
+  },
+  "mid": {
+    "bar": "You choose the cache, the optimistic update and the pagination rule for a feature, and you know what the user sees when each step fails.",
+    "know": [
+      "TanStack Query's `placeholderData: keepPreviousData` keeps the previous page on screen while the next key loads, so a pager does not flash empty between pages.",
+      "In TanStack Query v5, `staleTime` sets how long data counts as fresh, and `gcTime` sets how long an unused query stays in memory. They are separate settings. `cacheTime` was renamed to `gcTime`.",
+      "`queryClient.setQueryData(key, updater)` changes the cache at once. An `onMutate` that returns the previous value gives `onError` what it needs to roll back.",
+      "A keyset query in Postgres, `WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20`, needs the unique `id` as a tie-breaker, or rows with equal timestamps are skipped at a page edge.",
+      "An index on `(created_at DESC, id DESC)` lets that keyset query read one page from the index, so the cost of page twenty stays close to the cost of page one."
+    ],
+    "task": "A header shows 4 unread notifications, and the notification menu lists 3 unread items after one was marked read. Both come from separate queries with different cache keys, and marking read invalidates only the menu's key.",
+    "strong": "I make one set of cache entries the source of truth. The unread list is one query, and the count is either derived from it or has its own key that the same mutation updates. In `onMutate` I write the new value into both keys with `setQueryData` and keep the previous values for rollback. On success I invalidate both keys, so the server decides the final number. The header and the menu read the same entries, so they cannot disagree. I test by marking one item read, which should change both numbers in the same render, then I force a failure and check that both return to 4 and 3.",
+    "trap": "Invalidating only the menu's key, so the header keeps showing 4 until its next refetch."
+  },
+  "senior": {
+    "bar": "You decide which writes may retry, how cache keys stay correct under change, and what a stale or duplicated response costs the user.",
+    "know": [
+      "A mutation that retries after a lost response can run twice. The server must store the first result under an idempotency key, such as an `Idempotency-Key` header, and return it on a repeat.",
+      "A cache key must include every input that changes the response, such as locale, tenant and filters. Otherwise two users with different permissions share one cached entry.",
+      "Each open tab has its own in-memory cache, so an invalidation in one tab does not reach the others unless the app sends a `BroadcastChannel` message or writes to storage that other tabs listen to.",
+      "`staleTime: Infinity` turns server data into a copy that never refreshes on its own. It fits only data that carries a version the client checks.",
+      "`structuredClone` copies `Date`, `Map` and `Set` values, but it throws a `DataCloneError` on a function, so an optimistic snapshot of a store that holds callbacks must copy the data only."
+    ],
+    "task": "An infinite product feed loads 20 items per page with an offset API. During a flash sale 300 items are inserted at the top and sold-out items are removed while users read page 3. Users see one product twice and miss another. The API cannot change to cursors this sprint.",
+    "strong": "This sprint I keep the offset API and remove the duplicates on the client. The feed is stored as a map keyed by product id, so an item that arrives twice is one entry. Missed items cannot be recovered from offsets alone, so when the server reports new items I show a New items banner. The user loads them with one tap, and the list does not change under their scroll position. Then I plan the migration: a keyset endpoint on `(published_at, id)`, behind a flag, which the feed switches to once its first page matches. I record the ids of each page per session to measure duplicates and gaps before and after.",
+    "trap": "Replacing the feed with a full reload on every page, or adding a random delay, without removing the duplicates and gaps that offset paging causes."
+  },
+  "questions": [
+    {
+      "q": "How do you read a numeric page number from the URL, and what should happen when it is missing or says abc?",
+      "level": "junior",
+      "listening": "The candidate knows the URL gives strings, converts and checks the value, and chooses a safe default instead of an error page.",
+      "answer": "The URL gives me a string, so `?page=2` is the text '2', not a number. I read it with `URLSearchParams`, convert it with `Number()`, and check the result with `Number.isInteger` and a minimum of one. A missing parameter becomes page one. A value such as abc gives NaN, which fails the check, so the same default applies. I do not show an error page for a bad number, because a shared link may have been edited by hand, and the user should still see a list. After the count arrives I clamp the page to the last page, so a link to page 900 of 12 shows the last page. I test missing, zero, negative, decimal and abc values.",
+      "followups": [
+        "Should page zero become page one, or show an error?",
+        "What happens to the URL when the clamped page differs from the requested page?"
+      ],
+      "redflags": [
+        "Uses the string '2' as a number without converting it",
+        "Shows an error page for every odd value"
+      ]
+    },
+    {
+      "q": "Your app caches a list with a staleTime of ten minutes, but a deleted item stays visible after the user returns to the tab. What do you check first?",
+      "level": "senior",
+      "listening": "The candidate checks freshness settings and refetch triggers before blaming the server, and then chooses an invalidation path that fits the data.",
+      "answer": "I check the freshness rule and the refetch triggers before I touch the server. A staleTime of ten minutes means the cached list counts as fresh for that time, and by default the library refetches on window focus only when data is stale. So a deleted item can stay visible until the window has been idle long enough. Next I check whether the delete invalidates the list key in the same tab. If another tab deleted the item, nothing in this tab knows. For this data I would either lower the staleTime, or send an invalidation event over a server push channel or BroadcastChannel when a delete happens. I would keep the long staleTime for data that changes rarely, and never for data that other users change.",
+      "followups": [
+        "When is a short staleTime itself a cost?",
+        "How would you test a delete in one tab that should refresh another?"
+      ],
+      "redflags": [
+        "Blames the browser cache without checking the query settings",
+        "Suggests a manual reload button as the fix"
+      ]
+    }
+  ]
+}

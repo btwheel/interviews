@@ -1,0 +1,125 @@
+{
+  "id": "pricing-unit-economics",
+  "summary": "Set a price from value, then check that one customer pays back the cost of winning and serving them.",
+  "signal": "The interviewer listens for correct arithmetic, honest assumptions and the courage to raise a price with a test.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Contribution is price minus the costs that rise with each sale.",
+      "Payback in months is acquisition cost divided by monthly contribution.",
+      "Break-even customers equal fixed costs divided by contribution per customer.",
+      "Lifetime value depends on churn and contribution, so a short history makes it a guess.",
+      "Acquisition cost includes sales time and tools, not only advertising."
+    ],
+    "explain": [
+      "Why a fast payback can matter more than a high lifetime value when cash is short.",
+      "How you decide between cost plus, value and usage pricing.",
+      "How much volume you can lose after a price rise and still earn as much.",
+      "What makes churn hard to read in a young company."
+    ],
+    "lookup": [
+      "Payment processor fees.",
+      "Tax treatment of prices for consumers and businesses.",
+      "Competitor price pages.",
+      "Legal rules on discounts and price changes."
+    ]
+  },
+  "deepen": [
+    { "topic": "Pricing as judgement", "why": "A formula cannot tell you what a buyer feels a problem is worth.", "url": "https://www.sequoiacap.com/article/pricing-your-product/", "source": "Sequoia Capital" },
+    { "topic": "Metrics definitions", "why": "Small errors in definitions make two companies incomparable.", "url": "https://a16z.com/16-startup-metrics/", "source": "Andreessen Horowitz" },
+    { "topic": "SaaS unit economics", "why": "A detailed account of recovering acquisition cost.", "url": "https://www.forentrepreneurs.com/saas-metrics-2/", "source": "For Entrepreneurs" }
+  ],
+  "keywords": [
+    { "term": "unit economics", "meaning": "Profit and loss of one customer or one sale.", "say": "Before we scale, I want unit economics that hold for one segment." },
+    { "term": "contribution margin", "meaning": "What each sale leaves after its variable costs.", "say": "Contribution margin is 80 percent, so fixed costs are our real problem." },
+    { "term": "customer acquisition cost", "meaning": "All sales and marketing cost to win one customer.", "say": "Customer acquisition cost includes my own selling time." },
+    { "term": "lifetime value", "meaning": "Contribution expected from a customer while they stay.", "say": "Lifetime value here is a guess, because we have six months of churn data." },
+    { "term": "payback period", "meaning": "Months until a customer returns the cost of winning them.", "say": "The payback period is eight months, which our cash can carry." },
+    { "term": "churn", "meaning": "The share of customers who leave in a period.", "say": "Monthly churn of 4 percent means an average stay of about two years." },
+    { "term": "value-based pricing", "meaning": "Price set from the value to the buyer.", "say": "With value-based pricing I start from what the problem costs them." },
+    { "term": "price increase", "meaning": "A change that raises what customers pay.", "say": "I would test the price increase on new customers first." },
+    { "term": "break-even", "meaning": "The point where income covers all costs.", "say": "We reach break-even at 300 customers at today's costs." },
+    { "term": "discount", "meaning": "A lower price given for a reason.", "say": "A discount needs a reason and an end date." }
+  ],
+  "ai": {
+    "scenario": "You sell a subscription to shops and want to know if paid ads are worth it.",
+    "context": [
+      "Price and variable costs per customer",
+      "Money and hours spent on each channel and customers won",
+      "How many customers left in each month",
+      "Fixed costs and cash"
+    ],
+    "weak": "Is my customer acquisition cost good?",
+    "strong": "I sell a subscription to small shops at [50] per month. Variable cost per customer is [10]. Here is spend and hours per channel and new customers per month: [paste]. Here are cancellations by start month: [paste].\n\nCalculate contribution, acquisition cost per channel including my time at [rate] per hour, payback, churn per cohort and lifetime value. Show each formula and the inputs. Flag cohorts too small to trust. Do not use industry averages unless you give a link I can open. Then list what would have to be true for ads to be worth it, and one two week test with a budget limit of [amount]. I will recompute two rows.",
+    "why": [
+      "\"Including my time\" stops a fake cheap channel.",
+      "\"Per cohort\" shows whether churn changes by start month.",
+      "\"Flag cohorts too small\" avoids false precision.",
+      "\"A test with a budget limit\" turns a guess into evidence."
+    ],
+    "checks": [
+      "Did you give price and variable cost?",
+      "Did you include your own time?",
+      "Did you give cancellations by start month?",
+      "Did you forbid unsourced averages?",
+      "Did you ask for formulas?",
+      "Did you cap the test budget?"
+    ],
+    "verify": [
+      "Recalculate payback by hand.",
+      "Check churn by counting customers who left.",
+      "Open each linked benchmark.",
+      "Compare the channel totals with your ad bills."
+    ],
+    "human": [
+      "What price feels fair to your buyers and to you.",
+      "How much loss you accept for growth.",
+      "Which customers you do not want."
+    ]
+  },
+  "find": [
+    { "need": "How to think about price", "how": "Read an investor's short guide and then talk to buyers.", "url": "https://www.sequoiacap.com/article/pricing-your-product/", "source": "Sequoia Capital" },
+    { "need": "Metric definitions", "how": "Read the list and note what each leaves out.", "url": "https://a16z.com/16-startup-metrics/", "source": "Andreessen Horowitz" },
+    { "need": "Why investors ask about value to cost ratio", "how": "Read how the ratio is defined and its limits.", "url": "https://a16z.com/why-do-investors-care-so-much-about-ltvcac/", "source": "Andreessen Horowitz" }
+  ],
+  "questions": [
+    {
+      "q": "What is unit economics and why does it matter?",
+      "level": "junior",
+      "listening": "Correct arithmetic for one customer, not totals.",
+      "answer": "Unit economics is the profit and loss of one customer. I take what they pay, remove the costs that come with serving them, and compare the rest with what it cost to win them. In my example the customer pays 50 a month and costs 10 to serve, so I keep 40. If winning them cost 320, I get that back after eight months. It matters because a company can grow sales and lose money on every one. The limit is that it ignores fixed costs like rent, so I also check how many customers I need to cover those. Both numbers together tell me whether to grow.",
+      "followups": ["What if they leave after six months?", "How many customers cover 12,000 fixed costs?"],
+      "redflags": ["Uses revenue instead of what remains", "Ignores serving costs"]
+    },
+    {
+      "q": "Customer acquisition cost doubled this year. What do you do?",
+      "level": "mid",
+      "listening": "You split by channel and check payback against cash.",
+      "answer": "I split it by channel and by month. One channel may have become expensive while others did not. I check whether the lost efficiency is in clicks, sign-ups or closing, because the fix is different for each. Then I compare the new payback with our runway: if payback is longer than we can wait, I slow that channel even if lifetime value still looks good. I test cheaper routes such as referrals and improving how many trials become customers. The trade-off is growth speed. I would rather grow slower with money coming back than faster with a hole that only a raise can fill.",
+      "followups": ["How would you know if it is seasonal?", "What is your payback limit?"],
+      "redflags": ["Cuts all marketing", "Looks only at the average"]
+    },
+    {
+      "q": "How would you raise a price?",
+      "level": "mid",
+      "listening": "A test, a clear message, and care for existing customers.",
+      "answer": "I first work out how many customers I can lose and still earn as much. Going from 50 to 55 with a cost of 10, I can lose about one in nine. I test the new price on new buyers and watch how many say yes and what they object to. For existing customers I give notice, explain what they get, and may keep their old price for a period. I do not promise a value we do not deliver. The trade-off is trust against money. A quiet price change on a bill can cost more in trust than it earns, so I write the message myself and answer the replies.",
+      "followups": ["What would make you roll it back?", "Who gets the old price?"],
+      "redflags": ["Raises it silently", "Has no measure of success"]
+    },
+    {
+      "q": "The sales team wants large discounts to close deals. What do you do?",
+      "level": "senior",
+      "listening": "You protect margin with rules and look for the cause.",
+      "answer": "I look at why they need them: is the price wrong for this segment, is the value unclear, or does the pay plan reward closing at any price? Then I set a rule: the discount levels, who approves, and what the customer gives back, such as a longer term or a reference. I compute contribution after discount and refuse deals below a floor. I review every discounted deal monthly for renewal and support cost. The trade-off is that some deals will be lost. Losing a low margin deal is often better than teaching the market that the list price is not real.",
+      "followups": ["How do you measure if discounts help?", "Would you change the sales pay plan?"],
+      "redflags": ["Approves anything that closes", "Sets a ban without finding the cause"]
+    }
+  ],
+  "resources": [
+    { "kind": "article", "title": "Pricing Your Product", "url": "https://www.sequoiacap.com/article/pricing-your-product/", "source": "Sequoia Capital", "why": "Short guide on price as a judgement based on value." },
+    { "kind": "article", "title": "16 Startup Metrics", "url": "https://a16z.com/16-startup-metrics/", "source": "Andreessen Horowitz", "why": "Definitions and common mistakes with revenue and profit metrics." },
+    { "kind": "article", "title": "SaaS Metrics 2.0", "url": "https://www.forentrepreneurs.com/saas-metrics-2/", "source": "For Entrepreneurs", "why": "Detail on acquisition cost, payback and churn." },
+    { "kind": "video", "title": "Kevin Hale - Startup Pricing 101", "url": "https://www.youtube.com/watch?v=jwXlo9gy_k4", "source": "Y Combinator", "why": "A plain lesson on setting and testing prices." }
+  ]
+}

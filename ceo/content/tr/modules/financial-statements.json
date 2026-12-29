@@ -1,0 +1,242 @@
+{
+  "id": "financial-statements",
+  "summary": "Kârı, bilançoyu ve nakdi birlikte oku ve kârın neden nakit olmadığını açıkla.",
+  "signal": "Mülakatçı, üç tabloyu birbirine bağlayıp kârlı bir yılın içindeki nakit sorununu fark edip edemediğini dinler.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Gelir tablosu bir dönemi kapsar. Bilanço bir günü gösterir. Nakit akış tablosu bir dönemi kapsar.",
+      "Varlıklar, her zaman borçlar artı özkaynağa eşittir.",
+      "Tahakkuk muhasebesinde gelir, para alındığında değil, teslim edildiğinde kaydedilir.",
+      "Nakit akışının üç parçası vardır: işletme faaliyetleri, yatırım faaliyetleri ve finansman faaliyetleri.",
+      "Brüt kâr, satılanı teslim etmenin maliyeti düşülmüş gelirdir."
+    ],
+    "explain": [
+      "Büyüyen bir şirketin neden kârı olup nakdi olmayabilir.",
+      "Peşin ödemeler, ödenmemiş faturalar ve stok nakdi ve kârı farklı şekillerde nasıl değiştirir.",
+      "Gelir artarken brüt kâr marjının düşmesi ne anlama gelebilir.",
+      "Ekipman almak neden kârı hemen azaltmaz."
+    ],
+    "lookup": [
+      "Şirketin uyması gereken muhasebe standardı.",
+      "Vergi için izin verilen amortisman süreleri.",
+      "Uzun sözleşmelerde gelirin kaydı için tam kurallar.",
+      "Vergi oranları ve beyan tarihleri."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Gelir ne zaman kaydedilebilir",
+      "why": "Erken gelir, bir raporun işletmeden daha iyi görünmesinin en yaygın yoludur.",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/",
+      "source": "IFRS Foundation"
+    },
+    {
+      "topic": "Nakit akış tablosu",
+      "why": "Kârın paraya dönüşüp dönüşmediğini kontrol etmenin en hızlı yolu.",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+      "source": "IFRS Foundation"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "income statement",
+      "meaning": "Bir dönemdeki gelir, maliyet ve kâr.",
+      "say": "Gelir tablosu kâr ettiğimizi gösterir, ama parayı aldığımızı göstermez."
+    },
+    {
+      "term": "balance sheet",
+      "meaning": "Şirketin bir tarihte sahip olduğu ve borçlu olduğu şeyler.",
+      "say": "Bilançoda ticari alacaklar satışlardan daha hızlı büyümüş."
+    },
+    {
+      "term": "cash flow statement",
+      "meaning": "İşletme, yatırım ve finansmana ayrılmış nakit girişleri ve çıkışları.",
+      "say": "Nakit akış tablosu, bu yıl işletmenin nakit kullandığını gösteriyor."
+    },
+    {
+      "term": "revenue recognition",
+      "meaning": "Bir satışın gelir sayılması için kural.",
+      "say": "Gelirin kaydedilmesi kapsamında, yıllık peşin ödemeyi ay ay sayarız."
+    },
+    {
+      "term": "gross margin",
+      "meaning": "Gelirin yüzdesi olarak brüt kâr.",
+      "say": "Brüt kâr marjı yüzde 40'tan 34'e düştü, yani teslimat pahalılaştı."
+    },
+    {
+      "term": "operating profit",
+      "meaning": "Faiz ve vergiden önce, işletme giderleri düşüldükten sonraki kâr.",
+      "say": "Faaliyet kârı pozitif, ama faiz bunun büyük kısmını alıyor."
+    },
+    {
+      "term": "accounts receivable",
+      "meaning": "Müşterilerin hâlâ bize borçlu olduğu para.",
+      "say": "Ticari alacaklar iki aylık satış, bu bizim için fazla."
+    },
+    {
+      "term": "working capital",
+      "meaning": "Dönen varlıklar eksi kısa vadeli borçlar, günlük işte bağlı kalan para.",
+      "say": "Daha hızlı büyüme daha fazla işletme sermayesi ister, bu da nakde mal olabilir."
+    },
+    {
+      "term": "depreciation",
+      "meaning": "Bir varlığın maliyetini kullandığın yıllara yaymak.",
+      "say": "Amortisman, bu yıl nakit çıkmadan kârı düşürür."
+    },
+    {
+      "term": "equity",
+      "meaning": "Tüm borçlardan sonra sahiplere ne kalacağı.",
+      "say": "Zararlar, kredi verenlerin takip ettiği özkaynağı azaltır."
+    },
+    {
+      "term": "accrual",
+      "meaning": "Gelir ve giderleri para hareket ettiğinde değil, olduğunda kaydetmek.",
+      "say": "Tahakkuk muhasebesi tuttuğumuz için kâr ile banka bakiyesi farklıdır."
+    }
+  ],
+  "ai": {
+    "scenario": "Muhasebecin geçen yılın üç tablosunu gönderdi ve nakit düşüşünü ekibine açıklaman gerekiyor.",
+    "context": [
+      "Bu yılın ve geçen yılın üç tablosu",
+      "Ne tür bir işletme olduğumuz ve müşterilerin nasıl ödediği",
+      "Yılın tek seferlik olayları",
+      "Hangi kararı vermen gerektiği"
+    ],
+    "weak": "Finansal tablolarımızı analiz et.",
+    "strong": "Bu yıl için [bu yıl] ve [geçen yıl] için gelir tablosu, bilanço ve nakit akış tablosu: [yapıştır]. [Baskı atölyesi] işletiyoruz; müşteriler [30 gün] vadeyle ödüyor. Kâr etmemize rağmen nakdin neden düştüğünü ekibime açıklamam gerekiyor.\n\nÖnce her iki yılda da varlıkların borçlar artı özkaynağa eşit olduğunu ve nakit akışının nakit değişimini açıkladığını kontrol et. Herhangi bir uyumsuzluğu önce bildir.\nSonra en büyük beş hareketi listele, her birinin hangi satırdan geldiğini ve tekrarlayabileceğim bir hesabını yaz. Bu tablolardan neyi söyleyemediğini belirt. Yeni bir yöneticinin anlayacağı bir düzeyde yaz. Vergi ya da hukuki tavsiye verme. İki hesabı elle kontrol edeceğim.",
+    "why": [
+      "\"Tabloların dengelendiğini kontrol et\" analizden önce yanlış yapıştırılmış bir veriyi yakalar.",
+      "\"Tekrarlayabileceğim bir hesap\" her sayıyı kontrol edilebilir tutar.",
+      "\"Neyi söyleyemediğini belirt\" uydurulmuş açıklamaları durdurur.",
+      "\"İki hesabı elle\" sana gerçek bir test verir."
+    ],
+    "checks": [
+      "İki yılı da verdin mi?",
+      "Tablonun dengelendiğini kontrol etmesini istedin mi?",
+      "Müşterilerin nasıl ödediğini söyledin mi?",
+      "Her rakamın kaynak satırını sordun mu?",
+      "Neyin bilinemeyeceğini sordun mu?",
+      "Adları ve banka bilgilerini dışarıda tuttun mu?"
+    ],
+    "verify": [
+      "Varlıkları borçlar artı özkaynakla kendin karşılaştır.",
+      "Nakit değişiminin iki bilançoyla uyuştuğunu kontrol et.",
+      "En büyük iki hareketi yeniden hesapla.",
+      "Net olmayan bir satırı muhasebecine doğrulat."
+    ],
+    "human": [
+      "Şirketin ödeme koşullarında neyi değiştireceği.",
+      "Hangi rakamların şirket dışına çıktığı.",
+      "Bir sonucun sahipler için kabul edilebilir olup olmadığı."
+    ]
+  },
+  "find": [
+    {
+      "need": "Tablolar ve riskler halka açık bir raporda nerede yer alır",
+      "how": "10-K'nın bölümlerini oku.",
+      "url": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k",
+      "source": "Investor.gov"
+    },
+    {
+      "need": "Nakit akış kategorileri",
+      "how": "Standardın özetini oku.",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+      "source": "IFRS Foundation"
+    },
+    {
+      "need": "Küçük bir işletme için muhasebe temelleri",
+      "how": "Bir devlet rehberi kullan, sonra bir muhasebeci.",
+      "url": "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances",
+      "source": "US Small Business Administration"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir şirket nasıl kâr edip nakdi bitirebilir?",
+      "level": "junior",
+      "listening": "Zamanlama etkilerini adlandırır ve bir örnek verirsin.",
+      "answer": "Kâr, teslim ettiğimizde satışı sayar; nakit ise para geldiğinde sayar. Müşteriler 60 gün sonra ödüyorsa, parayı almadan önce personeli ve tedarikçileri öderim. Stok da aynı şeyi yapar: kâğıt ya da parçayı şimdi öder, sonra satarım. Ekipman almak nakdi hemen alır, maliyeti ise yıllar boyunca kâra yansır. Kredi geri ödemeleri de nakit alır ve gider değildir. Yani bir dükkân 50.000 kâr gösterip Ocak'a göre hâlâ daha az nakde sahip olabilir. Bu yüzden yalnızca kâra değil, her hafta işletme faaliyetlerinden nakde ve ödenmemiş faturalara bakarım.",
+      "followups": [
+        "Düzeltmek için önce neyi değiştirirsin?",
+        "Bunu hangi rapor gösterir?"
+      ],
+      "redflags": [
+        "Kâr ile nakdin aynı şey olduğunu söylüyor",
+        "Tek bir neden söyleyemiyor"
+      ]
+    },
+    {
+      "q": "Bir dizi finansal tabloda ilk neye bakarsın?",
+      "level": "mid",
+      "listening": "Bir sırası ve nedenleri var ve yılları karşılaştırıyorsun.",
+      "answer": "Bu yılı geçen yılla karşılaştırırım. Önce işletme faaliyetlerinden nakit ile kâr, çünkü büyük bir fark açıklama ister. İkincisi, ticari alacaklar ve stokla satışları karşılaştırırım, para sıkışıyor mu diye. Üçüncüsü brüt kâr marjı, çünkü düşüş fiyatların düştüğü ya da teslimat maliyetinin arttığı anlamına gelebilir. Dördüncüsü, bir yıl içinde vadesi gelen borçlarla elimizdeki nakit. Sonra tek seferlik kalemler için notları okurum. Ödün: derinlik ile zaman. Bu kontroller bir saat sürer ve çoğu sorunu bulur, ama bir denetimin yerini tutmaz. Bir şey tuhaf görünürse, bir iddiada bulunmadan önce o satırın ayrıntısını isterim.",
+      "followups": [
+        "Brüt kâr marjındaki bir düşüş sana ne söyler?",
+        "Notlar neyi ekliyor?"
+      ],
+      "redflags": [
+        "Yalnızca gelir büyümesine bakıyor",
+        "Tek bir yıldan sonuç çıkarıyor"
+      ]
+    },
+    {
+      "q": "Bir müşteri bir yıllık ücreti peşin öder. Bunu nasıl ele alırsın?",
+      "level": "mid",
+      "listening": "Alınan nakit ile kazanılan geliri ayırt edersin.",
+      "answer": "Para bankada, yani nakit şimdi artıyor. Ama henüz kazanmadık, bu yüzden gelir değil. Bilançoda müşteriye borç olarak durur, genellikle ertelenmiş gelir denir ve teslim ettikçe her ay on ikide birini gelire aktarırız. Bu önemli, çünkü peşin ödemelerle dolu bir ay çok kârlı ve çok güvenli görünebilir, oysa işi hâlâ borçluyuz ve yapmanın maliyeti de var. Nakit planını gerçek tahsilatlara, kârı kazanılan kısma göre planlarım. İade mümkünse, o borç gerçek olduğu için bir rezerv tutarım.",
+      "followups": [
+        "Üç ay sonra iptal ederlerse ne olur?",
+        "Bu, nakit ömrünü nasıl etkiler?"
+      ],
+      "redflags": [
+        "Hepsini ilk gün gelir sayar",
+        "Peşin ödemeleri bedava para sayar"
+      ]
+    },
+    {
+      "q": "Gelir yüzde 30 arttı ama işletme kârı düştü. Neyi kontrol edersin?",
+      "level": "senior",
+      "listening": "Değişimi fiyat, karışım, teslimat maliyeti ve işletme giderine ayırırsın.",
+      "answer": "Değişimi parçalara ayırırım. Brüt kâr marjı düştü mü, düştüyse fiyat indirimi mi, düşük marjlı ürünlere kayma mı, yoksa hacimle birlikte artan teslimat maliyeti mi? Sonra işletme giderlerine bakarım: gelirden önce yapılan yeni işe alımlar, pazarlama ya da tek seferlik kalemler. Her birini plan ve geçen yılla, aylık olarak karşılaştırırım, bunun bir basamak mı yoksa bir eğim mi olduğunu görmek için. Ayrıca gelirin doğru kaydedildiğini kontrol ederim, çünkü erken kayıt büyümeyi olduğundan daha iyi gösterir. Ödün şu: her yeni müşteri geri ödüyorsa büyüme kısa bir kâr düşüşüne değer. Bu yüzden yavaşlamaya karar vermeden önce müşteri grubuna göre geri ödeme süresine bakarım.",
+      "followups": [
+        "Bunu yönetim kuruluna nasıl sunarsın?",
+        "Kârın düşmesi ne zaman kabul edilebilir?"
+      ],
+      "redflags": [
+        "Veri olmadan piyasayı suçluyor",
+        "Brüt kâr marjını yok sayıyor"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "How to Read a 10-K",
+      "url": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k",
+      "source": "Investor.gov",
+      "why": "Halka açık bir şirketin sonuçlarını ve risklerini nerede açıkladığını gösterir."
+    },
+    {
+      "kind": "docs",
+      "title": "IAS 7 Statement of Cash Flows",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+      "source": "IFRS Foundation",
+      "why": "Nakdin üç faaliyete resmi olarak ayrılması."
+    },
+    {
+      "kind": "video",
+      "title": "Understanding & Reading Financial Statements",
+      "url": "https://www.youtube.com/watch?v=mnJDA3YXL9g",
+      "source": "Corporate Finance Institute",
+      "why": "Üç tablonun kısa bir turu."
+    },
+    {
+      "kind": "docs",
+      "title": "Manage your finances",
+      "url": "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances",
+      "source": "US Small Business Administration",
+      "why": "Nakit ve tahakkuk yöntemleri dahil, küçük bir sahip için pratik temeller."
+    }
+  ]
+}

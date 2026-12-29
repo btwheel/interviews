@@ -1,0 +1,344 @@
+{
+  "id": "compliance-manager",
+  "title": "Compliance Manager",
+  "also": [
+    "Compliance Officer",
+    "Head of Compliance",
+    "Risk and Compliance Manager"
+  ],
+  "line": "Finds the controls that fail before a regulator does, and decides which failures the board must hear about.",
+  "real": "They do not hire someone to write policies. They want a person who can test whether a control works, tell the business the truth about a failure, and explain to a regulator what was done and why. Most of the job is evidence: samples, logs, dates and who signed what.",
+  "levels": {
+    "junior": "Runs control tests from a checklist that someone else wrote. Pulls the samples, records each exception with its date, and does not close a finding until the owner has shown the fix.",
+    "mid": "Owns a risk area such as payments or onboarding. Writes the risk assessment with the business owner, decides how often each control is tested, and tells the owner which failures need a plan with a date. Knows which rules apply in each country where the company operates.",
+    "senior": "Owns the compliance program and its budget, and decides which findings go to the board or the regulator. Says no to a product launch when the control design cannot carry its risk, and accepts the lost revenue in writing."
+  },
+  "rounds": [
+    {
+      "name": "Recruiter screen",
+      "tests": "Whether you know the difference between a policy and a control, and can name one control you tested yourself.",
+      "prepare": "Bring one control you designed or tested, with the sample size, the failures and what changed afterwards."
+    },
+    {
+      "name": "Control testing case",
+      "tests": "How you read a table of samples, which rate you trust, and what you report upward.",
+      "prepare": "Practise with a table of six controls. Compute each failure rate, then decide which one goes to the board and why."
+    },
+    {
+      "name": "Regulator meeting",
+      "tests": "How you speak to a regulator when the news is bad, and whether you keep the facts apart from your opinion.",
+      "prepare": "Write the facts of one past incident in five lines: what happened, who knew, when it was fixed, what it cost, what changes."
+    },
+    {
+      "name": "Work with product and engineering",
+      "tests": "How you get a control built into a system that someone else builds, before it goes live.",
+      "prepare": "Prepare one case where a control was added late, what it cost to fix, and how you now bring the control into the design."
+    },
+    {
+      "name": "Executive round",
+      "tests": "Whether you can judge a risk in money and in harm, and say when you would stop a launch.",
+      "prepare": "Know the company's biggest regulated activity, its regulator, and one open finding. Decide what you would say first."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Failure rate",
+      "how": "Control failures found in a sample, divided by the number of items tested in that sample.",
+      "trap": "A rate from a small sample looks precise. Forty tests with no failure still allow a true rate of about 7 percent."
+    },
+    {
+      "name": "Confidence bound",
+      "how": "The range that the true failure rate probably lies in, given the sample size and the failures found.",
+      "trap": "Using the point rate alone hides how much the sample can tell you, so you cannot compare two small samples honestly."
+    },
+    {
+      "name": "Severity weight",
+      "how": "A judgment of harm per failure: a customer's money, a sanctioned party, or a missing record.",
+      "trap": "Ranking by failure count puts a missing gift register above a missed sanctions check, which is the wrong order."
+    },
+    {
+      "name": "Remediation date",
+      "how": "The day by which the owner must show evidence that the fix works, not only that it was done.",
+      "trap": "A date set by the owner's calendar. Set it from the risk, and close a high-impact gap before the next sample is drawn."
+    }
+  ],
+  "words": [
+    {
+      "term": "Control",
+      "meaning": "A specific step that prevents, finds or fixes a risk, with a named owner and a test."
+    },
+    {
+      "term": "Policy",
+      "meaning": "A written rule that says what must happen. It is not evidence that anyone follows it."
+    },
+    {
+      "term": "Risk appetite",
+      "meaning": "The level of risk the board accepts in each area, written down before a loss forces the question."
+    },
+    {
+      "term": "Sample",
+      "meaning": "The items you pick to test, chosen so that they represent the whole population, not only the easy ones."
+    },
+    {
+      "term": "Exception",
+      "meaning": "A tested item that did not meet the control. Each one needs a cause, not only a count."
+    },
+    {
+      "term": "Root cause",
+      "meaning": "The reason the control failed, found by asking why until the answer is a process or a system, not a person."
+    },
+    {
+      "term": "Suspicious activity report",
+      "meaning": "A report a bank or firm files with the national financial intelligence unit when it suspects money laundering."
+    },
+    {
+      "term": "Data subject request",
+      "meaning": "A request from a person who wants to see, correct or delete the personal data a company holds about them."
+    },
+    {
+      "term": "Whistleblowing channel",
+      "meaning": "A route for staff to report a concern outside the normal line, with protection from retaliation."
+    },
+    {
+      "term": "Three lines of defence",
+      "meaning": "The model where the business owns the risk, a compliance function sets rules and tests, and internal audit checks both."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "How would you test whether staff check customer identity before opening an account?",
+      "listening": "A clear population, a random sample, and a test that asks for evidence, not for a yes.",
+      "answer": "I start with the population: every account opened in the period, taken from the system and not from the team's list, because a list leaves out the difficult cases. I draw a random sample of, say, 60 accounts. For each one I ask for the evidence the control promises: the document scan, the check result and the timestamp before the account went live. A yes from the team is not evidence. If the scan is missing, that is an exception, even if the account is good. I record each exception with its date, its cause and the person who opened it. Then I calculate the failure rate for the sample and the range it implies. I do not say the control works after 60 clean tests. I say what the sample can and cannot show.",
+      "followups": [
+        "What if the population comes from a list the team keeps?",
+        "Ten of 60 accounts have no scan, but the checks were done. Exception or not?"
+      ],
+      "redflag": "Tests the control by asking the team whether they follow it, or samples only accounts that are easy to find."
+    },
+    {
+      "level": "junior",
+      "q": "A customer found a sanctions screening failure before we did. What do you do in the first 24 hours?",
+      "listening": "Containment first, scope second, and the regulator decision left to legal with facts in hand.",
+      "answer": "First I stop the cause from happening again today, not next month. I ask payments to hold new transfers to the affected payee, and I check how the screening list was loaded. Second, I find out how far the gap reaches: I search the logs for the same rule and the same period, and count every payment it touched. Third, I write down the facts with times, and I tell my manager and legal before I speak to anyone outside. I do not guess the impact in the first message. Legal decides whether a regulator must hear about it, and how quickly, because that depends on the country and the law. Only then do I look for the root cause, such as a list update that did not load or a name rule that matched too few records.",
+      "followups": [
+        "Two payments already reached a listed party. What changes in your plan?",
+        "The customer who found it is a journalist. Who speaks, and when?"
+      ],
+      "redflag": "Starts with an apology email or a root-cause essay before the payments are stopped."
+    },
+    {
+      "level": "junior",
+      "q": "What is the difference between a policy and a control, and why does it matter in an audit?",
+      "listening": "A policy says what should happen, a control shows that it happens, and an auditor looks for the proof.",
+      "answer": "A policy is a rule on paper, for example: staff must verify the identity of a new customer before an account opens. A control is the step that makes it happen and leaves proof, such as a check the system will not let you skip, with a timestamp and a user name. An auditor rarely asks whether a policy exists, because nearly every company has one. They pick accounts and ask to see the proof. If the proof is missing, the policy does not help that case, however well it reads. When I review a policy, I ask each sentence the same question: who does this, when, and where is the record. A sentence that cannot answer that is a wish, so I rewrite it or remove it.",
+      "followups": [
+        "The policy exists, but the check runs only on Mondays. Is the control effective?",
+        "Which record would you ask for first?"
+      ],
+      "redflag": "Calls a signed policy document or a training slide a control."
+    },
+    {
+      "level": "mid",
+      "q": "Five controls failed testing this quarter. Which one do you report to the board, and why?",
+      "listening": "Uses impact and rate together, and can explain why the rate alone is not enough.",
+      "answer": "I do not report by count or by percentage alone. I rank by the harm if the failure happens. A missed sanctions screen can mean a payment to a listed party, which is a legal breach. A late gift register entry is an internal lapse. Then I look at the rate, because a high-impact control with a low rate still needs a plan when one failure is serious. I check the sample size, because 40 tests with no failure do not prove a working control; they give a range. For the board I write three things: the control, the failure rate with its sample, and the harm. I also state what we do not know, such as whether a failed payment reached a listed party. High-impact failures go to the board, and the rest stay in the monthly report.",
+      "followups": [
+        "The control with the highest rate has no legal duty attached. Do you still report it?",
+        "The owner says the failed items were false alarms. What do you need to see?"
+      ],
+      "redflag": "Sends the highest failure count to the board without asking what the failures mean."
+    },
+    {
+      "level": "mid",
+      "q": "Product wants to launch a feature next month, but your review shows the identity check is not ready. What do you do?",
+      "listening": "Gives the product team a path to yes with conditions, not only a no, and takes the decision to the right person.",
+      "answer": "I talk to the product lead before the review meeting, so nobody learns about the gap in front of executives. I explain the gap in product terms: the launch opens accounts to a group our check cannot yet verify, and an error there is a breach, not a bug. Then I offer options: launch to a limited group with manual review, or delay until the check is ready. I do not decide alone. If the product lead still wants to launch, the decision goes to the risk committee in writing, with my view recorded and the residual risk named. My job is to make the trade-off visible, not to win the meeting. I track the agreed condition, and I check the launch on day ten, when the first real accounts exist.",
+      "followups": [
+        "The product lead says the check is fine because the vendor says so. What is your reply?",
+        "The committee approves the launch. What changes in your work?"
+      ],
+      "redflag": "Blocks the launch by email, or lets it go live without writing down the risk."
+    },
+    {
+      "level": "mid",
+      "q": "Tell me about a control you tested that turned out weaker than its owner said.",
+      "listening": "A concrete failure, the proof that changed the picture, and how the owner was handled afterwards.",
+      "answer": "Build the answer from one real test, with the numbers. Start with the claim, for example that every supplier bank change is confirmed by a call-back to a known number. Then describe the sample you drew and the proof you asked for. A good example: a quarterly sample of 30 supplier changes, where four had no call-back record, while the owner had reported the control as effective. Explain the next step: you showed the four records to the owner, asked for the call logs, and agreed a fix with a date. Then the finding: the control worked for old suppliers and failed for new ones, because the form did not ask the question for them. Close with the change to the test plan and the re-test after the fix.",
+      "followups": [
+        "The owner asks you to drop the four cases. What do you say?",
+        "How do you know the fix works, and not only that it was done?"
+      ],
+      "redflag": "Tells a story with no number, or blames the owner by name."
+    },
+    {
+      "level": "senior",
+      "q": "How would you decide the size of the compliance team and budget for next year?",
+      "listening": "Starts from the risk inventory and the regulator's expectations, not from last year's headcount.",
+      "answer": "I start from the risks, not from last year's budget. I list the regulated activities, the customers and countries in each, and the rules that apply. Then I score each risk by likelihood and harm, and I check which controls exist and which have been tested. Gaps show where people are needed: a control with no owner and no test costs more later than one more analyst now. I compare the plan with what the regulator expects from a firm of our size, read from its own guidance. I present two options to the board: the minimum that keeps us within the rules, and the level that the agreed risk appetite implies. I make the trade-off visible, including what happens if we choose the cheaper option and a control fails in month six.",
+      "followups": [
+        "The board wants the cheaper option. Which risks do you accept in writing?",
+        "How do you show that the headcount is enough?"
+      ],
+      "redflag": "Answers with a fixed share of revenue or a benchmark survey, without a risk inventory behind it."
+    },
+    {
+      "level": "senior",
+      "q": "A product line earns a lot, but it carries a risk you think is too high. How do you handle the conversation with its leader?",
+      "listening": "Separates the business decision from the compliance decision, and puts the residual risk in writing.",
+      "answer": "The product is the business's decision. The compliance risk is not mine to accept alone either, but it must be explicit. I start by asking what the product earns, what its controls cost to run, and what the worst case looks like. Then I check whether the risk can be reduced: fewer countries, lower limits, or manual review for large cases. If a risk remains, I write it down with the owner's name, the limit we accept and the date we review it. I take it to the risk committee rather than deciding with the leader alone. I avoid vague warnings such as the regulator will not like it. I name the rule at stake, how many customers it affects, and the penalty the regulator publishes.",
+      "followups": [
+        "The leader says the regulator has never looked at this product. What is your reply?",
+        "The committee accepts the risk in writing. What do you monitor next?"
+      ],
+      "redflag": "Argues from a feeling about the regulator, or lets the product run with no written owner."
+    },
+    {
+      "level": "senior",
+      "q": "Your program missed a serious failure for a year. The board asks who is responsible. What do you say?",
+      "listening": "Owns the failure without blaming one person, names the system gap, and shows what changed.",
+      "answer": "I say the program missed it, and I am responsible for the program. I do not start with the analyst who ran the test, because the test design let the gap through: we sampled from a list that left out a new product line, so the sample looked clean. I explain what the miss cost, what the regulator knows, and the date we told them. Then I show the change: the sample now comes from the system extract, the new product is in scope, and a second person checks the sample selection each quarter. I report the one-year history honestly, with the number of cases affected. Last, I say what I cannot promise, which is that no other gap exists. I offer a re-test in six months and tell the board what that test will and will not show.",
+      "followups": [
+        "The board asks why you did not see it earlier. What is the honest answer?",
+        "The product line launched without a compliance review. Whose failure is that?"
+      ],
+      "redflag": "Blames one employee, or promises that it cannot happen again."
+    }
+  ],
+  "case": {
+    "title": "Which failure goes to the board?",
+    "minutes": 30,
+    "brief": "You join a bank's compliance team in a country with a strict anti-money-laundering law. The quarterly control test covered six controls. The table shows the sample tested, the failures found and the impact that the control owner recorded. The head of operations says the worst rate is the alerts backlog, and wants to report it to the board first.",
+    "table": {
+      "head": [
+        "Control",
+        "Owner",
+        "Sample",
+        "Failures",
+        "Impact"
+      ],
+      "rows": [
+        [
+          "Identity checks before account opening",
+          "Onboarding lead",
+          "120",
+          "9",
+          "High"
+        ],
+        [
+          "Sanctions screening of new payees",
+          "Payments lead",
+          "400",
+          "6",
+          "High"
+        ],
+        [
+          "Suspicious activity alerts closed within 30 days",
+          "Financial crime team",
+          "200",
+          "22",
+          "Medium"
+        ],
+        [
+          "Gifts and hospitality register",
+          "Sales director",
+          "150",
+          "15",
+          "Low"
+        ],
+        [
+          "Data subject requests answered in 30 days",
+          "Privacy officer",
+          "60",
+          "5",
+          "Medium"
+        ],
+        [
+          "Quarterly access reviews",
+          "IT security",
+          "40",
+          "0",
+          "Medium"
+        ]
+      ]
+    },
+    "ask": "Which failure do you report to the board first, and what do you say about the others? Name the one measure you would track next quarter.",
+    "points": [
+      "Calculates the failure rate for each control: identity checks 7.5 percent, sanctions 1.5 percent, alerts 11 percent, gifts 10 percent, privacy requests 8.3 percent, access reviews 0 percent.",
+      "Ranks by impact first: the two high-impact controls, identity checks and sanctions screening, go to the board, even though sanctions has the second-lowest rate of the six.",
+      "Notices that 0 failures in 40 access reviews still allow a true failure rate of about 7 percent, so zero is not proof.",
+      "Asks what a single sanctions failure means: whether a listed party received funds, which legal duty applies, and who decides on a regulator notice.",
+      "Challenges the medium rating of the 22 late alerts, because the owner set it and a late alert can mean a late report to the authorities.",
+      "Ends with one measure for next quarter, such as sanctions failures per 1,000 payments, and a date for the next sample."
+    ],
+    "model": "I would report the sanctions screening and the identity checks to the board first, because both are high impact. Sanctions failed 6 times in 400 payments, which is 1.5 percent. The rate is low, but each failure can be a payment to a listed party. I find out whether any of the six reached a listed party, and legal decides whether a regulator must hear about it. Identity checks failed 9 times in 120 accounts, which is 7.5 percent, so some accounts may be open for people we have not verified. The alerts backlog has the highest rate, 11 percent, with 22 of 200 closed late. Its owner rated it medium, and I would test that rating before I accept it. A late alert can become a late report to the authorities, which is a breach of its own. So I ask how many of the 22 led to a report, and whether any missed the legal deadline. If one did, this goes to the board too. If none did, the team brings a staffing plan. Gifts and privacy requests stay in the monthly report with an owner and a date. Zero failures in 40 access reviews is good news, but not proof. For next quarter I track sanctions failures per 1,000 payments, sampled the same way, against 15 in this test.",
+    "trap": "The worst rate looks like the biggest problem. A rare sanctions failure can still be a breach, and an impact rating is only the owner's opinion until you test it."
+  },
+  "proof": [
+    "One page on a control you tested: the control, the sample, the failures, the root cause and the fix. Remove client names.",
+    "A short gap analysis of a published standard, such as a clause of ISO 37301, showing which evidence you would ask for and why.",
+    "A written escalation you wrote for a real or hypothetical breach, with the first 48 hours, the decision owners and what you did not know."
+  ],
+  "ai": {
+    "helps": "AI is quick at checking a sample for missing fields, drafting a control narrative, and listing the questions a regulator will ask. It saves hours on the paperwork that surrounds the decision.",
+    "breaks": "It invents regulatory rules, calls a control effective because the policy says so, and gives a generic risk score. It does not know which country's law applies, or that the sanctions list changed last Friday.",
+    "prompt": "You are a compliance reviewer who tests controls for a regulated company.\n\nContext: we are a [type of business] in [country], regulated by [regulator]. The control is [control name]. Owner: [role]. Sample: [number] items drawn [how]. Failures: [number], with these causes: [causes]. Impact if it fails: [description].\n\nDo this in order:\n1. Calculate the failure rate and a 95 percent confidence range for it. Show the formula and the inputs.\n2. Say whether the sample supports a claim that the control works, and what sample size would be needed to show a rate below [number] percent.\n3. List the three ways this result could mislead us.\n4. Write one sentence for the board: the control, the rate, the impact and the decision.\n\nIf a number is missing, ask me. Do not cite a regulation without its name and section.",
+    "check": [
+      "Recalculate the rate and the range in a spreadsheet, and compare the answer with the one the assistant gave.",
+      "Open the regulator's own text for every rule it names, and delete any rule you cannot find there.",
+      "Ask whether the answer changes if one failure is removed as a false alarm, and whether the owner has evidence for that."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Who decides when a control failure is reported to the regulator, and how often has that happened?",
+      "why": "If nobody can name the decision owner, the company will decide late and under pressure."
+    },
+    {
+      "q": "Show me the last control test you ran that found nothing. How did you know it was a real pass?",
+      "why": "A pass from a sample nobody checked is a common failure, and the answer shows whether they test the test."
+    },
+    {
+      "q": "Which of your controls has an owner who has never seen its test result?",
+      "why": "Ownership without feedback is where controls rot, and the question tells you how the team treats compliance."
+    }
+  ],
+  "plan": [
+    "Day 1: read the GDPR text and one national anti-money-laundering guide, then list the three duties that affect a payments team and a customer data team.",
+    "Day 2: solve the case on this page in 30 minutes. Compute every rate again without looking, and compare your answer with the points.",
+    "Day 3: write two stories from your own work: one control you tested that found a real failure, and one that you signed off too early.",
+    "Day 4: write a one-page test plan with a population source, a sample, an exception rule and a decision date. Explain the sample size aloud to someone outside the field.",
+    "Day 5: answer three questions aloud in 90 seconds each, record yourself, and cut every sentence that does not give a fact or a decision."
+  ],
+  "own": {
+    "line": "You learn to test whether a control really works, and to show the evidence: samples, logs, dates and who signed.",
+    "take": [
+      { "skill": "Sample-based control testing", "use": "Pick a sample of new customers and check each identity record against the file, not the owner's word. Write the number that failed, even if small." },
+      { "skill": "Rating failures by impact", "use": "Rate every failed control by impact, not by how many times it failed. A few failures in sanctions screening can matter more than a backlog of alerts." },
+      { "skill": "Policy versus control", "use": "Write the policy as the rule and the control as the check that proves it ran. For your own business, name who keeps the log of that check." }
+    ],
+    "gap": "Compliance work teaches you to test controls and keep evidence. It does not teach you to grow a business, to win a customer, or to decide which risk to take.",
+    "business": ["bookkeeping", "office-automation"],
+    "first": "Pick one rule you already follow at home, such as keeping receipts, and check three real examples against it, with dates."
+  },
+  "sources": [
+    {
+      "title": "Justice Manual 9-28.000, Principles of Federal Prosecution of Business Organizations",
+      "url": "https://www.justice.gov/jm/jm-9-28000-principles-federal-prosecution-business-organizations",
+      "evidence": "is the program adequately resourced and empowered to function effectively",
+      "why": "Shows how a US prosecutor judges whether a compliance program works, by its resources and its results."
+    },
+    {
+      "title": "Art. 5 GDPR, principles of processing personal data",
+      "url": "https://gdpr-info.eu/art-5-gdpr/",
+      "evidence": "be able to demonstrate compliance with, paragraph 1",
+      "why": "Sets the accountability principle: the company must be able to prove it follows the rules, which drives every privacy control test."
+    },
+    {
+      "title": "Money laundering regulations: who needs to register, GOV.UK",
+      "url": "https://www.gov.uk/guidance/money-laundering-regulations-who-needs-to-register",
+      "evidence": "the provision of training and the application of your businesses policies",
+      "why": "Explains which UK businesses must register for anti-money-laundering supervision, so you know which controls apply."
+    }
+  ]
+}

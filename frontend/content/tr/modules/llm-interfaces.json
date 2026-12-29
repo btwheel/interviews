@@ -1,0 +1,249 @@
+{
+  "id": "llm-interfaces",
+  "summary": "Arayüzde model çıktısının akışı, iptal ve yeniden deneme, kısmi Markdown, araç çağrısı durumları, reddetmeler ve güvenilmeyen çıktı.",
+  "signal": "İlk token ile son cevap arasındaki durumları tasarlarsın. Model çıktısını güvenilmeyen girdi sayarsın ve yan etkisi olan her eylemden önce onay adımını adlandırırsın.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "EventSource yalnızca GET isteği gönderir, bu yüzden prompt'unu POST eden bir sohbet, okunabilir bir stream ile fetch ister.",
+      "Bir fetch'i iptal etmek yerel okuyucuyu durdurur, ama sunucunun üretmeyi durdurduğunu tek başına kanıtlamaz.",
+      "Model çıktısı güvenilmeyen girdidir: sanitizer olmadan HTML olarak render etmek, bir prompt'u betik enjeksiyonuna dönüştürür.",
+      "Bir şey oluşturan bir isteğin yeniden denemesi bir idempotency key taşımalıdır, yoksa yeniden deneme onu iki kez oluşturabilir.",
+      "Kesilmiş bir cevap ile bir reddetme farklı sonuçlardır ve arayüz bunları farklı durumlar olarak göstermelidir."
+    ],
+    "explain": [
+      "Bir akış için açık bir state machine, asla bitmeyen bir spinner'ı nasıl önler.",
+      "Artımlı bir Markdown renderer'ı neden açık bir kod çitini tolere etmek zorundadır.",
+      "Bir araç çağrısını ne zaman görünür bir adım olarak, ne zaman gizleyerek göstermeli.",
+      "İnsan onayı bir agent akışında nereye oturur ve onay kullanıcıya neyi göstermeli."
+    ],
+    "lookup": [
+      "Belirli bir sağlayıcının stream ettiği tam olay adları ve alanlar.",
+      "Bir sağlayıcının döndürdüğü durdurma nedenleri ve güncel API sürümündeki anlamları.",
+      "Belirli bir sunucuda yanıt buffering'ini kapatan proxy ayarları.",
+      "Okunabilir stream ve text decoder API'leri için tarayıcı desteği ayrıntıları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Server-sent events",
+      "why": "Çoğu model stream'i server-sent events ya da buna yakın bir biçimdir. Ağ biçimini bilmek, bir stream'i ağ panelinde hata ayıklamanı sağlar.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "source": "MDN"
+    },
+    {
+      "topic": "Claude API'den stream yanıtları",
+      "why": "Somut bir sağlayıcının olay modeli ve durdurma nedenleri; mülakatçının sorabileceği ayrıntılar.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "source": "Anthropic"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "streaming",
+      "meaning": "Modelin cevabını, sonda tek seferde değil, üretilirken parça parça iletmek.",
+      "say": "Cevabı stream ediyoruz; ilk kelimeler hızla görünür ve kullanıcı erkenden durdurabilir."
+    },
+    {
+      "term": "server-sent events",
+      "meaning": "Tek yönlü bir HTTP stream'i: sunucu metin olayları gönderir, tarayıcı bunları boş satırlara göre ayrıştırır.",
+      "say": "Sohbet endpoint'i server-sent events döndürür, istemci bunları teker teker ayrıştırır."
+    },
+    {
+      "term": "abort",
+      "meaning": "Uçuştaki bir isteği AbortController ile iptal etmek; bu, stream'in yerel tarafını kapatır.",
+      "say": "Durdur'a basmak abort çağırır, component unmount olduğunda da abort eder."
+    },
+    {
+      "term": "idempotency key",
+      "meaning": "İstemcinin verdiği, sunucunun tekrarlanan istekleri tek sayabilmesini sağlayan bir anahtar.",
+      "say": "Sipariş isteği bir idempotency key gönderir, bu yüzden timeout sonrası yeniden deneme ikinci bir sipariş oluşturmaz."
+    },
+    {
+      "term": "partial Markdown",
+      "meaning": "Stream sırasında eksik kalan Markdown metni; örneğin kapatılmamış bir kalın işaret ya da kod çiti.",
+      "say": "Renderer, kapanış çiti gelene kadar açık kod çitini düz kod olarak gösterir."
+    },
+    {
+      "term": "tool call",
+      "meaning": "Modelden, adı verilen bir fonksiyonu, uygulamanın doğrulaması gereken argümanlarla çalıştırma yönünde yapılandırılmış bir istek.",
+      "say": "Her araç çağrısı bekleyen bir adım gösterir ve uygulama çalışmadan önce argümanlarını doğrular."
+    },
+    {
+      "term": "human in the loop",
+      "meaning": "Sistem bir eylemi gerçekleştirmeden önce bir kişinin onayladığı tasarım.",
+      "say": "Kullanıcının verisine yapılan her yazma bir insan denetimi ister; asistan yalnızca değişikliği önerir."
+    },
+    {
+      "term": "grounding",
+      "meaning": "Bir cevabı verilen kaynaklara bağlamak; iddialar bu kaynaklara karşı kontrol edilebilsin.",
+      "say": "Cevap, getirilen üç pasaja dayanır ve her atıf bunlardan birine bağlanır."
+    },
+    {
+      "term": "stop reason",
+      "meaning": "Üretimin neden bittiğini söyleyen alan; doğal bitiş, uzunluk sınırı ya da reddetme gibi.",
+      "say": "Durdurma nedeni uzunluk sınırıysa arayüz cevabın eksik olduğunu gösterir."
+    },
+    {
+      "term": "prompt injection",
+      "meaning": "Modelin okuduğu içeriğe gizlenmiş, uygulamanın kendi talimatlarını geçersiz kılmaya çalışan talimatlar.",
+      "say": "Asistanın özetlediği sayfa bir enjeksiyon içeriyordu, bu yüzden e-posta gönderen araç o isteğe açılmadı."
+    },
+    {
+      "term": "feedback capture",
+      "meaning": "Bir kullanıcının cevaba verdiği puanı prompt sürümüyle birlikte kaydetmek; kalite sonradan ölçülebilsin diye.",
+      "say": "Beğenmeme olayları prompt sürümünü saklar, böylece hangi sürümün şikâyet ürettiğini görebiliriz."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir yardım paneli modelden cevapları stream eder ve bir araç aracılığıyla destek talebi oluşturabilir. Elinde component ve talebin bazen iki kez oluşturulduğunu bildiren bir hata raporu var.",
+    "context": [
+      "Sohbet component'i ve stream'i başlatan fetch çağrısı",
+      "Talep oluşturma araç tanımı ve argümanları",
+      "Araç çağrısını işleyen sunucu route'u",
+      "Ağ kopmasını da içeren, çiftin yeniden üretilmesi adımları"
+    ],
+    "weak": "Çift talepleri düzelt.",
+    "strong": "Bir akış AI özelliğinin inceleyicisi gibi davran. Prompt'u ya da modeli değiştirme.\n\nHedef: stream koptuğunda ve kullanıcı yeniden denediğinde çift destek taleplerini durdur.\nBağlam: ChatPanel.tsx, /api/chat adresine bir POST başlatır ve server-sent events okur. Model title ve body ile create_ticket çağırabilir. Sunucu route'u aracı hemen çalıştırır ve sonucu stream'e yazar. Hata, araç çağrısından sonra ağ koptuğunda ve kullanıcı yeniden Gönder'e bastığında oluşuyor.\n\nGörevler:\n1. İki talep oluşturan sırayı açıkla; buna izin veren ChatPanel.tsx'teki satırları ve route'u alıntıla.\n2. Sunucuda bir düzeltme öner: talep yazılmadan önce kontrol edilen, konuşmadan ve araç çağrısı id'sinden türetilmiş bir idempotency key.\n3. Kopmadan sonra panelin göstermesi gereken arayüz durumunu ve kullanıcının mevcut talebi nasıl göreceğini adlandır.\n\nÇıktı: açıklama, sonra sunucu diff'i, sonra kısa bir liste halinde arayüz değişikliği.\nKısıtlar: araç şemasını değiştirme, yeni bağımlılık yok, tek başına istemci tarafı tekilleştirme yok.\nStream bir araç çağrısı id'si açmıyorsa UNKNOWN yaz ve eklenecek alanı söyle.",
+    "why": [
+      "Alıntılı satırlarla sırayı istemek, modeli nedeni kodda bulmaya zorlar.",
+      "Araç çağrısı id'sini anahtar olarak adlandırmak, düzeltmeyi sunucunun gerçekten aldığı veriye bağlar.",
+      "Tek başına istemci tarafı tekilleştirmeyi yasaklamak, yeniden denemenin aşabileceği zayıf düzeltmeyi engeller.",
+      "UNKNOWN çıkışı, stream'in id'yi taşımadığı durumu kapsar."
+    ],
+    "checks": [
+      "Hataya yol açan tam kullanıcı eylemini anlattın mı?",
+      "Bunu işleyen dosyaları ve route'u verdin mi?",
+      "Aracın ne olduğunu ve neyi değiştirdiğini söyledin mi?",
+      "Zayıf düzeltmeyi dışladın mı?",
+      "Hatadan sonra kullanıcının gördüğü durumu istedin mi?",
+      "Modelin UNKNOWN diye cevap vermesine izin verdin mi?"
+    ],
+    "verify": [
+      "Kopmayı yeniden üret: devtools'ta ağı yavaşlat, gönder, araç sonucundan sonra bağlantıyı kes ve yeniden gönder.",
+      "Her çalıştırmadan sonra destek sistemindeki talepleri say; sayı bir olarak kalmalı.",
+      "Aynı anahtarla iki özdeş isteği curl ile route'a gönder ve tek bir yazma olduğunu doğrula.",
+      "Anahtar kontrolü için sunucu logunu oku ve yazmadan önce çalıştığını doğrula."
+    ],
+    "human": [
+      "Hangi araç eylemleri tekrar edilebilir ve güvenli, hangileri her zaman önce sorulmalı?",
+      "Bir talep zaten varsa kullanıcı neyi görmeli.",
+      "Destek ekibi çift koruması mı yoksa farklı bir talep akışı mı istiyor."
+    ]
+  },
+  "find": [
+    {
+      "need": "Stream edilen bir yanıt nasıl çerçevelenir ve ayrıştırılır",
+      "how": "Biçim sayfasını oku, sonra tarayıcı ağ panelinde ham bir yanıtı kontrol et.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "source": "MDN"
+    },
+    {
+      "need": "Tek bir sağlayıcının olay adları ve durdurma nedenleri",
+      "how": "Kullandığın sağlayıcının stream rehberini oku ve anlattığı SDK sürümünü sabitle.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "source": "Anthropic"
+    },
+    {
+      "need": "Bir fetch nasıl iptal edilir ve bir reader nasıl temizlenir",
+      "how": "AbortController rehberini oku, sonra tarayıcıda bir unmount'u test ederek isteğin durduğunu gör.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Stream edilen bir cevap için arayüzü tasarla. Hangi durumlara ihtiyacı var?",
+      "level": "mid",
+      "listening": "Yalnızca mutlu yolu değil, durumları listelersin.",
+      "answer": "Stream'i tek bir state machine olarak modellerim. Boşta başlar, sonra ilk token'ı bekler; bu görünür bir bekleme durumudur. Token'lar geldikçe akıyor olur ve durdur düğmesi aktiftir. Bir araç çağrısı, adı ve argümanlarıyla bekleyen bir adım ekler, adım başarı ya da hatayla sonuçlanır. Stream üç yoldan biriyle biter: tamamlandı, uzunluk sınırı yüzünden kesildi ya da reddedildi. Ağ hatası ayrı bir durumdur ve yeniden deneme yalnızca okumalar için güvenlidir. Kullanıcı istediği anda durdurabilir ve durdurmak kısmi metni net bir etiketle tutar. Ödün, tasarlanacak daha çok durum demektir, ama her biri belirli bir karışıklığı önler: asla bitmeyen bir spinner ya da tam gibi görünen yarım bir cevap.",
+      "followups": [
+        "Stream bir araç çağrısında durduğunda ne gösterirsin?",
+        "Yeniden deneme ne zaman güvenlidir?"
+      ],
+      "redflags": [
+        "Yalnızca başarı durumunu tasarlar",
+        "Her hatayı, neden başarısız olduğuna bakmadan yeniden dener"
+      ]
+    },
+    {
+      "q": "Bir modelin cevabında bir bağlantı ve bir kod bloğu var. Bunu güvenli şekilde nasıl render edersin?",
+      "level": "senior",
+      "listening": "Çıktıyı güvenilmez sayarsın ve stream sırasındaki kısmi durumu düşünürsün.",
+      "answer": "Çıktıyı güvenilmez metin sayarım. Ham HTML'e izin vermeyen bir Markdown parser'ından geçiririm, sonra sonucu etiket ve özniteliklerden oluşan bir izin listesiyle sanitize ederim. Bağlantılar izinli bir şema kullanmak zorundadır, bu yüzden javascript: bağlantıları düşer. Stream sırasında parser açık bir kod çitini tolere etmelidir; bu yüzden kapanış çiti gelene kadar düz kod olarak gösteririm, sayfanın geri kalanının şeklinin değişmesine izin vermem. Kod bloklarında betik çalışmaz ve model çıktısını innerHTML'e vermem. Ödün şu: sıkı bir izin listesi, modelin kullandığı bazı biçimlendirmeleri kaldırır. Bu bir destek paneli için kabul edilebilir, ama bir doküman editörü için olmayabilir.",
+      "followups": [
+        "Model bir img etiketi yazarsa ne olur?",
+        "Renderer'ı nasıl test edersin?"
+      ],
+      "redflags": [
+        "Cevabı innerHTML'e geçirir",
+        "Modelin kötü niyetli çıktıdan kaçınacağına güvenir"
+      ]
+    },
+    {
+      "q": "Asistanın bir yazma eylemi neden bir onay adımı gerektirmeli?",
+      "level": "mid",
+      "listening": "Bir eylemi önermeyi, onu gerçekleştirmekten ayırırsın.",
+      "answer": "Bir model yanlış bir eylem önerebilir, bir argümanı yanlış okuyabilir ya da okuduğu bir belgedeki metinle yönlendirilebilir. Araç veriyi bir anda yazarsa, kullanıcı hata olmadan önce bunu göremez. Bu yüzden yazma, argümanları açık sözlerle yazılmış bir öneri olarak görünmeli ve kullanıcı bunu ayrı bir kontrolle onaylamalıdır. Sunucu da argümanları bir şemaya karşı doğrulamalı ve yetkileri kontrol etmelidir, çünkü arayüz onayı tek başına bir güvenlik sınırı değildir. Yalnızca okuyan araçlar onaysız çalışabilir. Ödün sürtünmedir, bu yüzden yalnızca veriyi değiştiren ya da mesaj gönderen eylemleri onaylatırım ve her onayı gösterilen öneriyle birlikte loglarım.",
+      "followups": [
+        "Onay kontrolü nerede çalışır?",
+        "Çok sayıda kaydı değiştiren bir öneriyi nasıl gösterirsin?"
+      ],
+      "redflags": [
+        "Tek kontrol olarak arayüz düğmesine güvenir",
+        "Her okumada onay ister"
+      ]
+    },
+    {
+      "q": "Kesilmiş bir cevap ile reddedilmiş bir cevap arasındaki fark nedir ve arayüzün bunu bilmesi neden gerekir?",
+      "level": "junior",
+      "listening": "Kullanıcının bir sonraki adımının nedene bağlı olduğunu bilirsin.",
+      "answer": "Kesilmiş bir cevap, uzunluk sınırına ulaştığı için bitti. Eksik, ama model durmaya karar vermedi. Arayüz cevabın eksik olduğunu söylemeli ve devam etmeyi önermeli. Reddetme, modelin reddettiği anlamına gelir; bu yüzden aynı içerikle yeniden sormak genelde başarısız olur. Arayüz isteğin ele alınmadığını açıklamalı ve farklı bir yol önermelidir. İkisi de stream'de bir durdurma nedeni olarak gelir ve uygulama, metnin gelip gelmediğine bakmak yerine bu alanı okumalıdır. Ödün bir durum daha demektir, ama onsuz kullanıcı kısa bir cevap görür ve tam olduğunu varsayar.",
+      "followups": [
+        "Durdurma nedeni stream'de nerede görünür?",
+        "Bir reddetmeden sonra yeniden deneme ne yapmalı?"
+      ],
+      "redflags": [
+        "İkisini de genel bir mesajla hata sayar",
+        "Yalnızca herhangi bir metnin gelip gelmediğine bakar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Using server-sent events",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "source": "MDN",
+      "why": "Biçim ve tarayıcı API'si, parser döngüsünün bir örneğiyle."
+    },
+    {
+      "kind": "docs",
+      "title": "AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN",
+      "why": "İptalin fetch için ve kendi asenkron kodun için nasıl çalıştığı."
+    },
+    {
+      "kind": "docs",
+      "title": "Streaming Messages",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "source": "Anthropic",
+      "why": "Herhangi bir başka ile karşılaştırmak için tek bir sağlayıcının olay modeli, durdurma nedenleri ve araç olayları."
+    },
+    {
+      "kind": "article",
+      "title": "Prompt injection",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "source": "OWASP",
+      "why": "Dil modelleri üzerine kurulu uygulamalar için risk listesi; önce prompt injection."
+    },
+    {
+      "kind": "docs",
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Güvenilmeyen metni render etme kuralları; model çıktısı için de kullanıcı girdisi kadar geçerlidir."
+    }
+  ]
+}

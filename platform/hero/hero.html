@@ -1,0 +1,35 @@
+<section class="hero" id="top" data-art="<!--ART-->" data-labels="Boss|You|Learn|Practise|Interview|Know-how|Work|Network|Trust|Your company">
+  <script>
+    // Before the first paint: only the first text shows, and a reload starts the story clean instead of in the middle of it.
+    (() => {
+      const hero = document.currentScript.parentElement, key = 'hero-left', kind = performance.getEntriesByType('navigation')[0]?.type
+      hero.classList.add('hero-live')
+      if (location.hash) return
+      history.scrollRestoration = 'manual'
+      addEventListener('pagehide', () => { const past = -hero.getBoundingClientRect().bottom; sessionStorage.setItem(key, past > -innerHeight / 2 ? past : '') })
+      const past = kind === 'reload' || kind === 'back_forward' ? sessionStorage.getItem(key) : ''
+      if (!past) return
+      hero.classList.add('hero-done')
+      addEventListener('DOMContentLoaded', () => scrollTo({ top: scrollY + hero.getBoundingClientRect().bottom + Number(past), behavior: 'instant' }))
+    })()
+  </script>
+  <div class="hero-view">
+    <div class="hero-scene" aria-hidden="true"></div>
+    <nav class="hero-rail" aria-label="The way up"><button type="button"><span>Know-how</span></button><button type="button"><span>Work</span></button><button type="button"><span>New jobs</span></button><button type="button"><span>Network</span></button><button type="button"><span>Trust</span></button><button type="button"><span>AI</span></button><button type="button"><span>Bridge</span></button></nav>
+    <div class="hero-beats">
+      <div class="hero-beat on"><h1>Break the wheel.</h1><p>Anyone can learn any job. Here you learn the next one and practise its interview with AI, one job after another, until you can open your own company.</p><div class="hero-actions"><a class="hero-btn hero-btn--main" href="/interviews/">Choose your next job</a><a class="hero-btn" href="#hero-out">See how</a></div></div>
+      <div class="hero-beat"><h2>Look up.</h2><p>In the wheel, work pays you once and the owner every day. Running faster changes nothing. “I cannot do that” is a wall that other people built. Learn what owners know.</p></div>
+      <div class="hero-beat hero-side"><h2>Master the work.</h2><p>Learn one job from the first request to the finished result. This know-how stays yours when you leave.</p><p class="hero-ease"><svg aria-hidden="true"><symbol id="hero-spark" viewBox="0 0 20 20"><path d="M10 1C11 7 13 9 19 10C13 11 11 13 10 19C9 13 7 11 1 10C7 9 9 7 10 1Z"/></symbol><use href="#hero-spark"/></svg>AI explains a job you have never done, and you practise it here on realistic work.</p></div>
+      <div class="hero-beat hero-side"><h2>Let your work speak.</h2><p>Do it right when nobody is watching. Finish what you promised, on time. Clean work recommends you before you say a word.</p><p class="hero-ease"><svg aria-hidden="true"><use href="#hero-spark"/></svg>Ask AI to find the weak spots before your customer does.</p></div>
+      <div class="hero-beat hero-side"><h2>Change jobs, again and again.</h2><p>One company shows you one way to work. Each new job brings new problems and new people. The door between them is an interview.</p><p class="hero-ease"><svg aria-hidden="true"><use href="#hero-spark"/></svg>Practise that interview with AI until it feels familiar.</p></div>
+      <div class="hero-beat hero-side"><h2>Know the people.</h2><p>This matters most. A colleague, a customer or a manager of today can become your partner, your first buyer or your investor.</p><p class="hero-ease"><svg aria-hidden="true"><use href="#hero-spark"/></svg>AI cannot meet people for you. It teaches you the words of their work, so you can talk to them.</p></div>
+      <div class="hero-beat hero-side"><h2>Earn their trust.</h2><p>Be honest about mistakes, money and deadlines. The big jobs go to the person who has never let anyone down.</p><p class="hero-ease"><svg aria-hidden="true"><use href="#hero-spark"/></svg>Only you can earn this one. AI helps you prepare, so you can keep your promise.</p></div>
+      <div class="hero-beat hero-side"><h2>Now the climb gets hard.</h2><p>Each step up is higher than the last one. Alone, you can wait years for a good teacher, a practice partner and the right chance.</p></div>
+      <div class="hero-beat hero-side"><h2>AI builds the missing steps.</h2><p>Your own Claude reads our lessons. It explains the next job, interviews you for it and tells you what to repeat. That is what we built this place for.</p><div class="hero-actions"><a class="hero-btn hero-btn--main" href="/interviews/">Open the interviews</a></div></div>
+      <div class="hero-beat hero-stop"><h2>Be the bridge.</h2><p>You know the people who do the work and the people who have the money. Bring them together, and both sides need you.</p><p class="hero-ease"><svg aria-hidden="true"><use href="#hero-spark"/></svg>AI explains sales, finance and contracts in plain words, so you understand both sides.</p></div>
+      <div class="hero-beat"><h2>Open your own company.</h2><p>You have the trust of people and the skill to deliver. AI helps you build the first version. Being brave is your part.</p><div class="hero-actions"><a class="hero-btn hero-btn--main" href="/interviews/">Choose your next job</a><a class="hero-btn" href="/business/">See what you can start</a></div></div>
+    </div>
+    <button type="button" class="hero-pause" aria-pressed="false" aria-label="Pause the animation" data-pause="Pause the animation" data-play="Play the animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+  </div>
+  <span id="hero-out" class="hero-mark"></span>
+</section>

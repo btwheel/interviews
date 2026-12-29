@@ -1,0 +1,82 @@
+{
+  "why": {
+    "problem": "Without a shared log, the order service calls each team's service directly. If one call fails, the event is lost, so a deposit confirmation may never reach the notifications team.",
+    "fix": "Kafka keeps each event in a log. The producer writes once, each team reads at its own speed, and a new team can replay old events to rebuild its state.",
+    "useWhen": [
+      "Sending order or deposit events to several teams",
+      "Keeping events in order for one customer account",
+      "Rebuilding a service's state from old events",
+      "Spreading event work across consumer pods"
+    ]
+  },
+  "picture": {
+    "title": "How one order event reaches a consumer",
+    "steps": [
+      {
+        "label": "Producer writes event",
+        "note": "The order service sends the event with accountId as the key",
+        "icon": "app"
+      },
+      {
+        "label": "Key picks partition",
+        "note": "Same key, same partition, so the order holds for that account",
+        "icon": "queue"
+      },
+      {
+        "label": "Leader stores record",
+        "note": "With acks=all, the send is confirmed after in-sync replicas store it",
+        "icon": "db"
+      },
+      {
+        "label": "Consumer group reads",
+        "note": "One consumer per partition in the group reads from its committed offset",
+        "icon": "stream"
+      },
+      {
+        "label": "Commit after handling",
+        "note": "The offset is committed only after the handler succeeds",
+        "icon": "check"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A partition is like a numbered ticket roll",
+    "text": "Numbers only go up, and each group keeps its own place on the roll. Many groups can read the same ticket without taking it. The picture breaks here: a deli ticket is torn off once, but a Kafka record stays until retention removes it.",
+    "icon": "queue"
+  },
+  "cheat": [
+    {
+      "q": "Does Kafka keep message order?",
+      "a": "Only inside one partition. Records with the same key go to one partition, so their order holds."
+    },
+    {
+      "q": "How do you keep order for one customer account?",
+      "a": "Give every event for that account the same key. The key picks the partition."
+    },
+    {
+      "q": "What does acks=all mean, and why set min.insync.replicas=2?",
+      "a": "The leader waits for the in-sync replicas. With replication factor 3 and min.insync.replicas 2, an acknowledged record survives one broker loss."
+    },
+    {
+      "q": "Does adding consumers always make processing faster?",
+      "a": "No. In one group, the partition count limits parallelism. Extra consumers above that count sit idle and only add failover."
+    },
+    {
+      "q": "What happens after a crash during processing?",
+      "a": "The partition moves to another consumer, which resumes at the last committed offset. Records after that commit run again, so the handler must be idempotent."
+    },
+    {
+      "q": "Does the idempotent producer stop all duplicates?",
+      "a": "No. It stops retry duplicates within one producer session. A second business send is still a second record, so put an event id in each record."
+    },
+    {
+      "q": "What is consumer lag?",
+      "a": "The number of records not yet committed: log end offset minus committed offset, per partition. It counts records, not seconds."
+    },
+    {
+      "q": "Why does one partition have high lag while the others are fine?",
+      "a": "Usually a hot key or one stuck consumer. More partitions do not fix a hot key, because one key always maps to one partition."
+    }
+  ],
+  "remember": "Kafka orders records only inside one partition, so choose the key for the order you need."
+}

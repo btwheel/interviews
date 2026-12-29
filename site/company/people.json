@@ -1,0 +1,93 @@
+{
+  "id": "people",
+  "sources": [
+    { "title": "Structured interview, Wikipedia", "url": "https://en.wikipedia.org/wiki/Structured_interview", "evidence": "Structured interviews have been advocated for use in the hiring process as well" },
+    { "title": "Vesting, Wikipedia", "url": "https://en.wikipedia.org/wiki/Vesting", "evidence": "The vesting schedule is most often a pro-rata monthly vesting over the period with a six or twelve month cliff" },
+    { "title": "Independent contractor, Wikipedia", "url": "https://en.wikipedia.org/wiki/Independent_contractor", "evidence": "A lot of workers that fulfill gigs are often hired as independent contractors" }
+  ],
+  "links": [
+    { "to": "legal", "en": "Employment contracts, contractors and dismissals carry legal duties. Legal must check each one before it is signed.", "tr": "İş sözleşmeleri, yükleniciler ve fesihler yasal yükümlülük taşır. Hukuk, her birini imzadan önce kontrol etmelidir." },
+    { "to": "finance", "en": "Salaries and equity grants change the cash plan and the future cost of each role. Finance must see them first.", "tr": "Maaşlar ve hisse verme kararları nakit planını ve her rolün gelecekteki maliyetini değiştirir. Finans bunları önce görmelidir." },
+    { "to": "operations", "en": "Hiring is slow when a process has no owner. Operations writes the steps and the handover for each role.", "tr": "Sahibi olmayan bir süreçte işe alma yavaşlar. Operasyon her rol için adımları ve devir teslimi yazar." }
+  ],
+  "en": {
+    "name": "People",
+    "question": "Who do we need, how do we hire them fairly, and how do we part ways well?",
+    "blind": "Other teams see roles on a chart. People sees the person in each role: how they are found, paid, trained, given feedback and let go, and the law that applies at each step.",
+    "own": [
+      "A job description lists results and the first ninety days, not a wish list of every skill you hope to find.",
+      "Ask every candidate the same questions and score each answer on a written scale before you compare candidates.",
+      "Contractors and employees differ in law and tax. The label on the contract does not decide it; the way the work is done does.",
+      "Equity is not a cash bonus. Its vesting, exercise and tax rules differ by country and by contract, so read them before you grant it."
+    ],
+    "words": [
+      { "term": "Job description", "meaning": "The purpose of the role, its main results, who it reports to and the skills it needs, written so a candidate can judge their own fit." },
+      { "term": "Structured interview", "meaning": "The same questions, in the same order, with a scoring guide for every candidate. It is more reliable than an open chat." },
+      { "term": "Onboarding", "meaning": "The first weeks: accounts and tools, first tasks, a named buddy and clear goals for the first ninety days." },
+      { "term": "Probation period", "meaning": "A trial period at the start of employment. Its rules on notice and dismissal depend on the country." },
+      { "term": "Contractor", "meaning": "A person who works for you on their own business terms. Whether someone is a contractor depends on how the work is controlled." },
+      { "term": "Compensation", "meaning": "Salary, bonus, benefits and equity together. Compare offers on the whole package, not on the salary alone." },
+      { "term": "Equity", "meaning": "A share of the company given to staff, often as options. Read the vesting schedule and the exercise terms before accepting." },
+      { "term": "Vesting", "meaning": "The schedule on which granted equity becomes the person's own. A cliff means nothing vests before a set date." },
+      { "term": "Performance feedback", "meaning": "Regular, specific talk about results and behavior, written down, so both sides know what changed and why." },
+      { "term": "Termination", "meaning": "Ending employment for reasons the law accepts. Notice, pay and documents required vary by country." }
+    ],
+    "start": [
+      "Write a one-page job description for your first hire: the three results they must deliver in 90 days, who they report to, and the pay range you can afford.",
+      "Write five questions that test those results, and one scoring scale from 1 to 4 with a note for each score. Use it for every candidate.",
+      "Before you pay anyone, write down what the work is, who sets its hours and tools, and whether the person also works for others. Ask a lawyer or the tax office to confirm."
+    ],
+    "talk": [
+      { "ask": "Which interview question best predicted your good hires, and what did you check before you trusted it?", "listen": "A question tied to a real result, scores compared with later performance, and a note on how they checked for bias." },
+      { "ask": "How did you decide between a contractor and an employee for your first role?", "listen": "Who controls the hours and the method, who supplies the tools, whether the person is exclusive, and what legal check they did, not only the contract label." },
+      { "ask": "Why did the last person leave, and what did you do in their final conversation?", "listen": "An honest reason, a documented process, and what they changed for the next person." }
+    ],
+    "prompt": "You are an employment adviser who has set up hiring and payroll for small companies. My company: [what it does, number of staff, country]. The role I want to fill: [title, main results for the first 90 days, reporting line, pay range I can afford]. Whether the person will work only for me, and how I will control hours and tools: [details].\n1. Write a job description with the results, the first 90 days and the required skills, without a list of wishes.\n2. Write five structured interview questions tied to those results and a 1 to 4 scoring guide for each question.\n3. Decide with me whether this should be an employee or a contractor. List the facts that point each way under the law of [country], with the official source for each rule you name.\nIf a fact or a pay figure is missing, ask me for it. Do not quote a salary survey unless you give its name, year and source. Mark every point a local employment lawyer or the tax office must confirm.",
+    "check": [
+      "Ask for the local rule and its source before any answer on hiring or dismissal. An answer that names no country cannot be used.",
+      "Check each salary figure against public salary surveys you can open yourself, and ask the AI where its numbers come from.",
+      "Read any sample contract the AI writes against your country's law. A generic clause can be void or illegal there."
+    ],
+    "call": "Before a dismissal or a dispute, for equity grants, for union or works council matters, or when you hire someone in another country. Use an employment lawyer and a local payroll provider."
+  },
+  "tr": {
+    "name": "İnsan kaynakları",
+    "question": "Kime ihtiyacımız var, onları adil biçimde nasıl işe alırız ve ayrılığı nasıl iyi yaparız?",
+    "blind": "Diğer ekipler görevleri şemada görür. İnsan kaynakları ise her görevdeki kişiyi görür: nasıl bulunduğunu, ücretini, eğitimini, geri bildirimini ve ayrılışını; her adımda geçerli olan yasayı da.",
+    "own": [
+      "İş tanımı, aradığın her beceri için bir istek listesi değil, sonuçları ve ilk doksan günü yazar.",
+      "Her adaya aynı soruları sor ve adayları karşılaştırmadan önce her cevabı yazılı bir ölçekle puanla.",
+      "Yüklenici ile çalışan, hukuken ve vergi açısından farklıdır. Sözleşmedeki etiket bunu belirlemez; işin nasıl yapıldığı belirler.",
+      "Hisse nakit prim değildir. Hak kazanma, kullanma ve vergi kuralları ülkeye ve sözleşmeye göre değişir; vermeden önce oku."
+    ],
+    "words": [
+      { "term": "Job description (iş tanımı)", "meaning": "Görevin amacı, ana sonuçları, bağlı olduğu kişi ve gerekli beceriler. Adayın kendi uygunluğunu görebileceği biçimde yazılır." },
+      { "term": "Structured interview (yapılandırılmış mülakat)", "meaning": "Her aday için aynı sorular, aynı sırayla ve bir puanlama rehberiyle yapılan görüşme. Serbest sohbetten daha güvenilirdir." },
+      { "term": "Onboarding (işe alıştırma)", "meaning": "İlk haftalar: hesaplar ve araçlar, ilk işler, bir rehber kişi ve ilk doksan gün için net hedefler." },
+      { "term": "Probation period (deneme süresi)", "meaning": "İşe başlangıçtaki deneme dönemi. İhbar ve fesih kuralları ülkeye göre değişir." },
+      { "term": "Contractor (yüklenici)", "meaning": "Kendi işi üzerinden sana çalışan kişi. Yüklenici olup olmadığı, işin nasıl denetlendiğine göre belirlenir." },
+      { "term": "Compensation (ücret paketi)", "meaning": "Maaş, prim, yan haklar ve hisse birlikte. Teklifleri yalnızca maaşa değil, tüm pakete göre karşılaştır." },
+      { "term": "Equity (hisse payı)", "meaning": "Personele verilen şirket payı, çoğu zaman opsiyon olarak. Kabul etmeden hak kazanma takvimini ve kullanma koşullarını oku." },
+      { "term": "Vesting (hak kazanma)", "meaning": "Verilen hisselerin kişiye ait olma takvimi. Uçurum (cliff), belirli bir tarihe kadar hiçbir hakkın kazanılmadığı anlamına gelir." },
+      { "term": "Performance feedback (performans geri bildirimi)", "meaning": "Sonuçlar ve davranış üzerine düzenli, somut ve yazılı konuşma. İki taraf neyin neden değiştiğini bilir." },
+      { "term": "Termination (iş akdinin feshi)", "meaning": "Kanunun kabul ettiği nedenlerle iş ilişkisinin bitirilmesi. İhbar, ödeme ve belge şartları ülkeye göre değişir." }
+    ],
+    "start": [
+      "İlk çalışanın için tek sayfalık bir iş tanımı yaz: doksan günde teslim etmesi gereken üç sonuç, kime bağlı olacağı ve karşılayabileceğin ücret aralığı.",
+      "Bu sonuçları ölçen beş soru yaz, bir de 1 ile 4 arasında her puan için notu olan bir ölçek hazırla. Her aday için aynısını kullan.",
+      "Kimseye ödeme yapmadan önce işin ne olduğunu, saatleri ve araçları kimin belirlediğini, kişinin başkalarına da çalışıp çalışmadığını yaz. Bunu bir avukata ya da vergi dairesine doğrulat."
+    ],
+    "talk": [
+      { "ask": "Hangi mülakat sorusu iyi işe aldıklarını en iyi öngördü ve ona güvenmeden önce neyi kontrol ettin?", "listen": "Gerçek bir sonuçla bağlantılı bir soru, puanların sonraki performansla karşılaştırılması ve önyargıyı nasıl kontrol ettiklerine dair bir not." },
+      { "ask": "İlk rol için yüklenici ile çalışan arasında nasıl karar verdin?", "listen": "Saat ve yöntemi kimin belirlediği, araçları kimin verdiği, kişinin münhasır olup olmadığı ve yapılan hukuki kontrol. Yalnızca sözleşmenin etiketi yetmez." },
+      { "ask": "En son ayrılan kişi neden ayrıldı ve son görüşmede ne yaptın?", "listen": "Dürüst bir neden, belgelenmiş bir süreç ve bir sonraki kişi için neyi değiştirdikleri." }
+    ],
+    "prompt": "Küçük şirketler için işe alım ve bordro kurmuş bir istihdam danışmanısın. Şirketim: [ne yapıyor, çalışan sayısı, ülke]. Doldurmak istediğim görev: [unvan, ilk 90 gün için ana sonuçlar, bağlı olacağı kişi, karşılayabileceğim ücret aralığı]. Kişi yalnızca bana mı çalışacak, saatlerini ve araçlarını nasıl denetleyeceğim: [bilgi].\n1. Sonuçları, ilk 90 günü ve gerekli becerileri içeren, istek listesi olmayan bir iş tanımı yaz.\n2. Bu sonuçlara bağlı beş yapılandırılmış mülakat sorusu ve her soru için 1 ile 4 arası puanlama rehberi yaz.\n3. Bu kişinin çalışan mı yüklenici mi olması gerektiğine benimle birlikte karar ver. [ülke] hukukuna göre her yöne işaret eden gerçekleri listele ve adlandırdığın her kural için resmi kaynağı ver.\nBir bilgi ya da ücret rakamı eksikse bana sor. Adını, yılını ve kaynağını vermeden bir maaş araştırmasından rakam verme. Yerel bir iş hukuku avukatının ya da vergi dairesinin doğrulaması gereken her noktayı işaretle.",
+    "check": [
+      "İşe alma ya da fesih konusunda her cevaptan önce yerel kuralı ve kaynağını iste. Hangi ülke olduğunu söylemeyen cevap kullanılamaz.",
+      "Her maaş rakamını kendin açabileceğin kamuya açık maaş araştırmalarıyla karşılaştır ve AI'a sayıların nereden geldiğini sor.",
+      "AI'ın yazdığı örnek sözleşmeyi ülkenin kanunuyla karşılaştır. Genel bir madde orada geçersiz ya da yasa dışı olabilir."
+    ],
+    "call": "İşten çıkarma ya da uyuşmazlık, hisse verme, sendika konusu veya başka ülkede işe alım olduğunda. Bir iş hukuku avukatına ve yerel bir bordro hizmetine danış."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "office-automation",
+  "title": "Yerel firmalar için ofis otomasyonu",
+  "line": "Yerel bir firmanın sıkıcı, tekrarlayan tek bir ofis işini kontrollerle çalışan bir sisteme dönüştür.",
+  "sell": "Çalışan bir akış, tavsiye değil: gelen teklif taleplerinin sıralanıp taslağa dökülmesi, irsaliyelerin muhasebe sistemine yazılması, randevu hatırlatmalarının gönderilmesi, haftalık stok raporunun hazırlanması. Alıcı, 5 ila 40 kişilik bir firmanın sahibi; bu iş yüzünden akşamlarını kaybediyor. Yeniden yazmayı ve kaçırılan mesajları sen ortadan kaldırırsın.",
+  "now": "E-postayı, formları ve tablo hesaplarını birleştiren araçlar artık düzensiz metni okuyabilen dil modelleriyle çalışıyor. Bir kişi, bir zamanlar bir geliştiriciye ve haftalara ihtiyaç duyan bir akışı kurabiliyor. Anthropic'in raporuna göre işletmelerin API kullanımının çoğu otomasyondur. Zor kısım artık doğru işi seçmek, istisnaları yönetmek ve sonucun doğru olduğunu kanıtlamaktır.",
+  "fit": {
+    "good": [
+      "Ofis, operasyon ya da müşteri destek işi yaptın ve yeniden yazmanın nerede olduğunu biliyorsun.",
+      "Basit betikler yazabiliyor ya da bir akış aracını öğrenip hata mesajlarını okuyabiliyorsun.",
+      "Yerel işletme sahiplerini tanıyorsun ve bir gününü izlemene izin verecek kişiler var."
+    ],
+    "bad": [
+      "Müşterinin sürecini önce öğrenmeden bir sohbet robotu satmak istiyorsun.",
+      "Yoğun bir sabah akış bozulduğunda telefonu açmayacaksın."
+    ]
+  },
+  "money": {
+    "how": "Ücretsiz bir keşif gününden sonra ilk akış için sabit bir fiyat ve akışı çalıştırıp onarmak için aylık bir ücret. Maliyetler araç abonelikleri, model kullanımı, istisnalarda harcadığın zaman ve sigortadır. Müşteri başına model maliyetine bir sınır koy.",
+    "first": "Tek bir sürecin ücretli bir günlük incelemesi; neyin otomatikleştirileceği ve neyin elle kalacağı yazılı bir listeyle."
+  },
+  "test": {
+    "do": [
+      "Bir iş türü seç, örneğin teklif talepleri, ve kasabandaki bir sektör.",
+      "Beş işletme sahibini ziyaret et ya da ara; geçen hafta bu işin nasıl yapıldığını göstermelerini iste.",
+      "Bir sahibiyle birlikte kaç kalem olduğunu, kaç dakika sürdüğünü ve ne sıklıkla hata çıktığını say.",
+      "Uydurma verilerle kaba bir sürüm kur; her çıktıyı bir kişi onaylasın ve bunu göster.",
+      "Şu mesajla teklif et: [iş] yazışmasını azaltabilirim. İki hafta [tutar] karşılığında dene, her sonucu sen onaylarsın."
+    ],
+    "pass": "Bir sahip iki hafta için öder ve akışı sen orada olmadan gerçek işte kullanır.",
+    "stop": "İş çok seyrek olur ve kimse senin erişim ya da kontrol zamanı almana izin vermez."
+  },
+  "steps": [
+    { "title": "Tam izlenen tek akış", "do": "Bir müşteri için tek bir işi otomatikleştir ve her sonucu bir kişi onaylasın.", "ai": "Gelen metni okur ve alanları ya da yanıtı önerir.", "you": "Hataları her gün okur ve her istisnayı yazarsın." },
+    { "title": "Ölç ve yaz", "do": "Dört hafta boyunca işlenen kalemleri, bulunan hataları ve kazanılan dakikaları kaydet. Bir sayfalık bir kılavuz yaz.", "ai": "Kayıtları özetler ve kılavuzun taslağını hazırlar.", "you": "Başarısızlıklar dahil dürüst sayıları raporlarsın." },
+    { "title": "Aynı sektörde tekrarla", "do": "Aynı akışı iki benzer firmaya sat ve ortak bir şablon tut.", "ai": "Alan adlarını ve ifadeleri her firmaya uyarlar.", "you": "Süreçlerinin gerçekten aynı olduğunu kontrol edersin." },
+    { "title": "Güvenliği içine koy", "do": "Uyarılar, elle yapılacak yedek yöntem, erişim sınırları ve bir veri işleme sözleşmesi ekle.", "ai": "Geçmiş istisnalardan kontrol listesi ve test senaryoları çıkarır.", "you": "Sözleşmeyi imzalar ve yedek yöntemi kendin test edersin." },
+    { "title": "Destek sözü ver", "do": "Her müşteriyle yanıt süreleri ve aylık bir inceleme belirle.", "ai": "Kayıtlarından aylık inceleme metnini hazırlar.", "you": "Akış bozulduğunda yanıt verir ve artık ödemeyen bir akışı durdurmayı önerirsin." },
+    { "title": "Küçük şirket", "do": "İkinci bir geliştirici al ve test ile belgeleme için tek bir standart tut.", "ai": "Değişiklikleri test senaryolarına göre inceler.", "you": "Müşterinin güvenine sahip çıkar ve hangi işi reddedeceğine karar verirsin." }
+  ],
+  "trust": [
+    { "title": "Makinenin tek başına ne yaptığını söyle", "how": "Hangi adımların bir kişi olmadan çalıştığını, hangilerinin onay gerektirdiğini ve şüphe olduğunda ne olacağını yazılı olarak göster." },
+    { "title": "Verilerini koru", "how": "En az erişimi kullan, bir veri işleme sözleşmesi imzala ve verinin hangi hizmetlerden geçtiğini adlandır." },
+    { "title": "Hatalarını göster", "how": "Her ay kısa bir hata raporu ve neyi değiştirdiğini gönder. Sessizlik, tek bir hatayı hepsi gibi gösterir." }
+  ],
+  "numbers": [
+    { "name": "Düzeltilmeden kabul edilen pay", "how": "Aynı dönemde değişmeden kabul edilen kalemleri, tüm kalemlere böl.", "trap": "Kolay kalemler baskın olur; zor kalemleri ayrıca kontrol et." },
+    { "name": "Haftada kazanılan dakika", "how": "Kalem başına eski dakikayı kalem sayısıyla çarp ve kontrol süresini düş.", "trap": "Kontrol süresini unutmak, nötr bir akışı başarı hikâyesine çevirir." },
+    { "name": "Kalem başına maliyet", "how": "Bir dönemdeki model ve araç ücretlerini, işlenen kalem sayısına böl.", "trap": "Uzun bir belge ortalamanın birkaç katına mal olabilir; en büyüklerini izle." }
+  ],
+  "words": [
+    { "term": "Workflow (iş akışı)", "meaning": "Yeni bir e-posta gibi bir olaydan başlayan, sabit adımlardan oluşan zincir." },
+    { "term": "Human in the loop (insan onayı)", "meaning": "Sonuç bir etki yaratmadan önce bir kişinin kontrol edip onayladığı düzen." },
+    { "term": "Exception (istisna)", "meaning": "Normal yola uymayan ve bir karar gerektiren durum." },
+    { "term": "Evaluation set (değerlendirme seti)", "meaning": "Doğru yanıtları bilinen gerçek örnekler; her değişikliği bunlara karşı sınarsın." },
+    { "term": "Hallucination (uydurma yanıt)", "meaning": "Modelin güvenle verdiği ama doğru olmayan yanıt." },
+    { "term": "API (uygulama arayüzü)", "meaning": "Bir programın başka bir programdan veri ya da işlem istediği yol." },
+    { "term": "Data processing agreement (veri işleme sözleşmesi)", "meaning": "Bir müşterinin kişisel verisinin nasıl işleneceğini belirleyen sözleşme." },
+    { "term": "Fallback (yedek yöntem)", "meaning": "Akış çalışmadığında elle yapılan iş yöntemi." }
+  ],
+  "risks": [
+    { "title": "Sessiz bir yanlış sonuç", "how": "Yanlış bir tutar haftalarca deftere girer. Erken işaret: artık kimse örneklere bakmıyor." },
+    { "title": "Tek düzeltici sensin", "how": "Her müşteri aynı gün seni arar. Erken işaret: yazılı bir kılavuz ve uyarı yok." },
+    { "title": "Satıcı değişikliği akışları bozar", "how": "Bir araç koşullarını ya da arayüzünü değiştirir. Erken işaret: okumadığın bildirimler." },
+    { "title": "Tekrarı olmayan özel iş", "how": "Her müşteriye farklı bir yapı kurulur. Erken işaret: ikinci satışın da ilki kadar sürüyor." }
+  ],
+  "ai": {
+    "helps": "E-postaları ve taramaları okur, alanları çıkarır, yanıt taslakları yazar, bağlantı betikleri yazar, geçmiş örneklerden test senaryoları üretir ve sen düzeltirken bir hata mesajını açıklar.",
+    "breaks": "Eksik bir alanı makul görünen bir tahminle doldurur. Olağandışı bir düzende davranışını değiştirir. Gelen bir e-postanın içine gizlenmiş talimatlar onu yönlendirebilir. Müşterinin yazılı olmayan kurallarını bilmez; örneğin hangi müşterinin hep geç ödediğini.",
+    "prompt": "Otomasyonun nasıl çöktüğünü görmüş, temkinli bir operasyon danışmanı gibi davran. Planımı sorgula ve övme.\n\nSektör: [sektör]. İş: [iş]. Bugün nasıl yapılıyor: [adımlar]. Hacim: [haftalık kalem]. İlgili sistemler: [sistemler].\n\nÖnce istisnalar, veriler ve sonuçları kimin onayladığı hakkında sor. Sonra: 1. elle kalması gerekenleri söyle; 2. yanlış bir sonucun fark edilmeden geçebileceği yolları listele; 3. olağandışı olanları da içeren on test senaryosu yaz; 4. haftada kontrol için ne kadar süre gerektiğini hesapla ve tasarruf bu süreden sonra da kalıyor mu, söyle. Sistemlerinin nasıl çalıştığını varsayma.",
+    "check": [
+      "Akışı geçen ayın gerçek kalemlerinde çalıştır ve her sonucu bir kişinin yaptığıyla karşılaştır.",
+      "Bozuk ve tuhaf bir girdi gönder, akışın bir kişide durduğunu doğrula.",
+      "Müşterinin verisinin geçtiği her hizmetin veri koşullarını oku.",
+      "Müşterinin akışı kapatıp elle devam edebildiğini doğrula."
+    ]
+  },
+  "law": "Kişisel ve ticari veriyle çalışacaksın. AB ve İngiltere'de müşteri genellikle veri sorumlusu, sen ise veri işleyen olursun ve bunun yazılı bir sözleşmesi gerekir. Otomatik pazarlama mesajları ve işe alım gibi yüksek riskli kullanımların kuralları daha serttir. Bölgeni ve müşterinin sektörünü kontrol et. Çalışma materyalidir, hukuki tavsiye değildir.",
+  "jobs": ["operations-manager", "business-analyst", "ai-engineer", "it-support-specialist"],
+  "sources": [
+    { "title": "Anthropic Economic Index, September 2025", "url": "https://www.anthropic.com/news/anthropic-economic-index-september-2025-report", "why": "İşletmelerin bir modeli API üzerinden çoğunlukla otomasyon için kullandığını gösterir.", "evidence": "77% of business uses involve automation usage patterns" },
+    { "title": "Claude docs: reduce hallucinations", "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations", "why": "İyi bir prompt yazsan bile neden bir kişinin hâlâ kontrol etmesi gerektiğini açıklar.", "evidence": "although these techniques significantly reduce hallucinations, they don't eliminate them entirely" },
+    { "title": "n8n documentation", "url": "https://docs.n8n.io/", "why": "Kendin öğrenip çalıştırabileceğin, yaygın kullanılan bir akış aracı.", "evidence": "workflow automation tool that combines AI features with business process automation" },
+    { "title": "GDPR.eu: data processing agreement template", "url": "https://gdpr.eu/data-processing-agreement/", "why": "Müşteri verisiyle çalışırken ihtiyaç duyacağın sözleşmenin başlangıç metni.", "evidence": "The Company wishes to subcontract certain Services, which imply the processing of personal data" }
+  ]
+}

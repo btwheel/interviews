@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Çıkarılmış tipleri okursun, kullanmadan önce unknown'u daraltırsın ve bir tip annotation'ının çalışma zamanında veriyi kontrol etmediğini bilirsin.",
+    "know": [
+      "`const city = 'Paris'` literal tip `'Paris'`'i çıkarır, `let city = 'Paris'` ise `string`'e genişler; yani aynı değer sadece keyword'e göre farklı bir tip alır.",
+      "`['a', 'b']` `string[]` çıkarır, `['a', 1]` ise `(string | number)[]` çıkarır. `[string, number]` gibi bir tuple tipi ya da `as const`, her konumun tipini korur.",
+      "`exactOptionalPropertyTypes` altında, opsiyonel bir property `{ a?: string }` eksik olabilir, ama bilerek `undefined` atanamaz.",
+      "`as const`, bir object literal'ı ve dizilerini readonly literal tiplere çevirir; böylece bir config tablosu `string` yerine `'GET'` gibi tam değerler alır.",
+      "`strict: true`, `strictNullChecks` ve `noImplicitAny` dahil birkaç kontrolü açar. Her biri tek başına da ayarlanabilir; bu, büyük bir kod tabanının kontrolleri tek tek geçirmesine yardımcı olur."
+    ],
+    "task": "`parseOrder(raw: unknown)` fonksiyonu bir sipariş id'si ya da hiçbir şey döndürmelidir. İlk satırı `const id = (raw as any).id`; sunucu null bir gövde gönderdiğinde çöker.",
+    "strong": "`as any`, değer ve ona dokunan her şey için kontrolü kapatır; bu yüzden derleyici yardımcı olmaz. Parametreyi `unknown` olarak tutar ve adım adım daraltırım: önce `typeof raw === 'object' && raw !== null`, sonra `'id' in raw`, sonra `typeof raw.id === 'string'`. Bu kontrollerden sonra id `string` tipindedir ve fonksiyon `string | undefined` döner; çağıranlar eksik durumu ele almak zorundadır. Üç girdi test ederim: geçerli bir sipariş, null ve id'si sayı olan bir nesne. Her biri doğru değeri, çalışma zamanı hatası olmadan döndürmelidir.",
+    "trap": "`as any`'i `as Order` ile değiştirmek; derleme hatasını kaldırır ama çöküşü çağırana taşır."
+  },
+  "mid": {
+    "bar": "Birimleri ve sabit durumları modelleyerek geçersiz bir değerin ya da karışık bir birimin kullanıcının toplamında değil, derleme zamanında başarısız olmasını sağlarsın.",
+    "know": [
+      "`function isUser(x: unknown): x is User` gibi bir type predicate, fonksiyon true döndüğünde `x`'i daraltır. Derleyici gövdeye güvenir; bu yüzden yanlış bir kontrol bir tip yalanıdır.",
+      "TypeScript 5.5, `x => x !== undefined` gibi bir gövdeden bir type predicate çıkarır; böylece `items.filter(x => x !== undefined)` daraltılmış dizi tipini döndürür.",
+      "`NoInfer<T>` (TypeScript 5.4), bir parametrenin çıkarım noktası olmasını engeller; böylece varsayılan bir değer, başka bir argümandan çıkarılan tipi genişletemez.",
+      "`Parameters<typeof fn>`, bir fonksiyonun argümanlarının tuple'ını, `ReturnType<typeof fn>` ise sonucunu verir. Bir wrapper ikisini de, zamanla sapacak bir kopya olmadan iletebilir.",
+      "`number & { readonly __brand: 'Cents' }` gibi bir branded tip, çalışma zamanında düz bir number'dır; ama `Cents` beklenen yerde sıradan bir number'ı derleyici kabul etmez, bu yüzden yalnızca bir constructor fonksiyonu onu üretebilir."
+    ],
+    "task": "Bir checkout modülü, bir ödeme API'sindeki tutarları kuruş cinsinden, bir görüntüleme component'indekileri dolar cinsinden geçirir. İkisi de `number` alır. Bir refactor, kuruş beklenen yere dolar tutarı geçirdi ve bir sayfa toplamı 100 kat düşük gösterdi.",
+    "strong": "Birimi tipin parçası yapıyorum. `type Cents = number & { readonly __brand: 'Cents' }` tanımlanır, tek bir constructor tamsayı olup olmadığını kontrol eder ve `toCents(dollars: number): Cents` bir kez yuvarlar. Ödeme fonksiyonu `Cents` alır; görüntüleme kendi brand'ıyla dolar alır; böylece düz bir number geçirmek derleme hatasıdır. Dönüşümler yalnızca bu iki fonksiyonda yaşar. API'den ayrıştırılan değerler sınırda constructor'dan geçer, böylece her sayı bir kez kontrol edilir. `toCents(0.1 + 0.2)`'nin 30 verdiğini test eden bir test eklerim, çünkü bu hatayı kayan nokta toplamları üretir.",
+    "trap": "Tip değişmeden, bir sonraki düzenlemenin derleme hatası olmadan dolar geçirebilmesi için tutarın kuruş cinsinde olduğunu söyleyen bir yorum eklemek."
+  },
+  "senior": {
+    "bar": "Büyük bir TypeScript kod tabanını, çalışma zamanıyla eşleşen derleyici flag'leriyle ve ölçülebilir bir geçişle, kontrol edilmesi hızlı ve değiştirilmesi güvenli tutarsın.",
+    "know": [
+      "`verbatimModuleSyntax`, `import` ve `export`'u yazıldığı gibi tutar; bu yüzden yalnızca tip için olan bir import `import type` demek zorundadır. Bundler, yalnızca tipleri için var olan bir modülü tutamaz.",
+      "`erasableSyntaxOnly` (TypeScript 5.8), kod üreten enum ve namespace'leri reddeder; böylece aynı kaynak, Node'un tip ayıklaması gibi yalnızca tipleri sıyıran bir runtime'da çalışır.",
+      "`isolatedDeclarations` (TypeScript 5.5), dışa aktarılan değerlerde açık tipler ister; böylece bir araç tam tip denetleyicisini çalıştırmadan her dosyanın `.d.ts`'ini üretebilir.",
+      "Proje referanslı `tsc -b`, referans verilen her projeyi bir kez kontrol eder ve sonucu saklar. Bir paketteki değişiklik o paketi ve ona bağlı paketleri yeniden derler.",
+      "`skipLibCheck`, `.d.ts` dosyalarının tip kontrolünü atlar; bu yüzden bir bağımlılıktaki bozuk bir tip fark edilmez. Yalnızca başka bir CI işi onsuz kontrol ediyorsa hız için tut."
+    ],
+    "task": "Paylaşılan bir UI kütüphanesinin declaration çıktısı 40 MB'a ulaştı ve 28 pakette `tsc` CI'da dört dakika sürüyor. Bir uygulamada otomatik tamamlama her tuş vuruşunda üç saniye alıyor. Mantık geçen sprintte değişmedi.",
+    "strong": "Herhangi bir flag'i değiştirmeden önce ölçerim. `tsc --extendedDiagnostics`, süreyi parse, bind ve check olarak ve tip instantiation sayısını gösterir. Instantiation sayısında büyük bir sıçrama, geniş bir union üzerinde genişleyen bir generic tipe işaret eder; bu yüzden önce son tip düzeyindeki değişikliği kontrol ederim. Sonra build'i `tsc -b` ile proje referanslarına çeviririm; böylece CI yalnızca değişen paketleri yeniden derler. `isolatedDeclarations` ile açık dışa aktarılan tipler isterim; böylece declaration'lar dosya başına üretilir. Bir CI işi `skipLibCheck`'i kapalı tutar, böylece bozuk bir bağımlılık tipi yine build'i başarısız yapar. Süreleri ve paket başına declaration boyutunu raporlarım ve bir sonraki adım kazandırdığından fazla maliyetliyse dururum.",
+    "trap": "Süre gitsin diye `skipLibCheck`'i açmak, nereye gittiğini ölçmeden; bu da bozuk bağımlılık tiplerini CI'dan gizler."
+  },
+  "questions": [
+    {
+      "q": "Yapısal tiplemenin ne olduğu ve neden fazladan bir alan içeren bir object literal başarısız olurken, o alanı içeren bir değişken geçer?",
+      "level": "junior",
+      "listening": "Adayın uyumluluğun üyelerle ilgili olduğunu ve yeni bir object literal'ın bir değişkenden daha sıkı kontrol edildiğini bilmesi.",
+      "answer": "Yapısal tipleme, bir değerin tipin istediği üyelere sahip olması durumunda o tipe uyduğu anlamına gelir. Tipin adı önemli değildir. Bu yüzden fazladan alanları olan bir değişken, daha küçük bir tip beklenen yere geçirilebilir; çünkü gerekli bütün üyelere hâlâ sahiptir. Çağrının içinde yazılan bir object literal farklıdır. TypeScript yeni bir literal'da fazla property'leri kontrol eder; bu yüzden `discount` gibi fazladan bir alan, tip aynı değeri bir değişkenden kabul edecek olsa bile başarısız olur. Düzeltme, değeri önce bir isme bağlamak ya da alan oraya aitse tipe eklemektir. Bu kuralı, opsiyonel alanları olan bir tipte sessizce geçen seçenek nesnelerindeki yazım hatalarını yakalamak için kullanırım.",
+      "followups": [
+        "Fazla property kontrolü, spread'li bir nesneyle ne yapar?",
+        "Bu kural yanlış yazılmış seçenek adlarına karşı neden koruma sağlar?"
+      ],
+      "redflags": [
+        "Fazla alanların her zaman hata olduğunu söyler",
+        "Uyumluluğa tipin adının karar verdiğini düşünür"
+      ]
+    },
+    {
+      "q": "Bir değeri ikisi de daraltırken bir type predicate ile bir as cast arasındaki fark nedir?",
+      "level": "mid",
+      "listening": "Adayın bir predicate'in kod çalıştırdığını, bir assertion'ın ise yalnızca tipi değiştirdiğini bilmesi.",
+      "answer": "İkisi de derleyicinin kullandığı tipi değiştirir, ama neyin bunu kanıtladığında farklılık gösterirler. Bir `as` cast yalnızca derleyiciye bana güvenmesini söyler ve hiçbir şey çalışmaz. Bir type predicate, gövdesi çalışan bir fonksiyondur; mesela `typeof value === 'string'` ya da bir alan kontrolü. Derleyici sonra fonksiyonun true döndüğü yerde değeri daraltır. Predicate yine de bir iddiadır, çünkü derleyici gövdeme güvenir; ama kontrol çalışma zamanında yapılır, bu yüzden yanlış bir veri şekli oluştuğu yolda yakalanır. Ağdan ya da depolamadan gelen veri için predicate ya da bir schema parser kullanırım, hiçbir zaman cast kullanmam. Cast'leri yalnızca sebebini bir yorumda gösterebildiğim durumlarda tutarım, mesela sayfanın kendisinin oluşturduğu bir DOM elementi.",
+      "followups": [
+        "Derleyicinin kontrol edemediği bir predicate'i nasıl test ederdin?",
+        "Bir schema kütüphanesi, elle yazılmış bir predicate'ten ne zaman daha iyi olur?"
+      ],
+      "redflags": [
+        "İkisinin çalışma zamanında aynı etkiye sahip olduğunu söyler",
+        "API cevaplarında varsayılan olarak as cast kullanır"
+      ]
+    }
+  ]
+}

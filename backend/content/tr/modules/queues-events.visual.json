@@ -1,0 +1,103 @@
+{
+  "oneLine": "Her mesajın en az bir kez geldiğini, bazen sırasız geldiğini varsay ve etkiyi tekrar güvenli yap.",
+  "know": [
+    "Consumer onaylamadan önce ölürse çoğu broker mesajı yeniden teslim eder.",
+    "Bir veritabanı yazması ile yayım, outbox olmadan birlikte commit edilemez.",
+    "Sıralama yalnızca tek bir partition ya da tek bir kuyruk içinde geçerlidir."
+  ],
+  "learn": [
+    "İşlenmiş olay ID'lerini etkiyle aynı transaction içinde kaydet.",
+    "Olayı değişikliğin transaction'ı içinde bir outbox tablosuna yaz.",
+    "Bir entity'nin olaylarını key ile tek bir partition'a gönder.",
+    "Retry'lara jitter'lı ve üst sınırlı üstel backoff ver."
+  ],
+  "why": {
+    "problem": "Bir sipariş ödendi olarak işaretlenir ve commit edilir. Süreç OrderPaid'i yayımlamadan çöker; depo asla sevk etmez, müşteri ise teslimat olmadan ücretlendirilir.",
+    "fix": "Durum değişikliği ve bir outbox satırı tek bir transaction'da commit edilir. Bir relay satırı sonra yayımlar ve yeniden teslim edilen olay, saklanan ID'siyle atlanır.",
+    "useWhen": [
+      "Bir work queue ile log arasında seçim yapmak",
+      "İki kez ücretlendirmemesi gereken bir consumer yazmak",
+      "Veritabanı değişikliğinden sonra olay yayımlamak",
+      "Kusurlu bir partner API için retry tasarlamak"
+    ]
+  },
+  "flow": {
+    "title": "Outbox, sonra relay",
+    "steps": [
+      {
+        "label": "Değişiklik ve outbox",
+        "note": "Sipariş güncellemesi ve olay satırı tek bir transaction'da commit edilir",
+        "icon": "db"
+      },
+      {
+        "label": "Relay okur",
+        "note": "Relay, yayımlanmamış satırları seçer; başka bir relay'in kilitlediği satırları atlar",
+        "icon": "queue"
+      },
+      {
+        "label": "Yayımla",
+        "note": "Olay, sipariş ID'siyle key'lenmiş olarak broker'a gider",
+        "icon": "branch"
+      },
+      {
+        "label": "Yayımlandı olarak işaretle",
+        "note": "Satır, broker olayı kabul ettikten sonra işaretlenir",
+        "icon": "check"
+      },
+      {
+        "label": "Consumer tekilleştirir",
+        "note": "Consumer olay ID'sini etkisiyle birlikte saklar; böylece yeniden teslim hiçbir şey yapmaz",
+        "icon": "lock"
+      }
+    ]
+  },
+  "remember": "Her değişikliği olayını outbox üzerinden yayımlat, her consumer'ı iki kez çalışmaya karşı güvenli yap.",
+  "cheat": [
+    {
+      "q": "Bir broker'dan exactly-once işleme nasıl elde edilir?",
+      "a": "Broker'dan exactly-once teslim iddia etmem. At-least-once teslim alırım ve olay ID'sini değişiklikle aynı transaction'da saklayarak etkiyi idempotent yaparım. Yeniden teslim edilen olay işaretçisini bulur ve hiçbir şey yapmaz. Bu, bir çalıştırmanın etkisini verir."
+    },
+    {
+      "q": "Olayı commit'ten hemen sonra neden yayımlamıyorsun?",
+      "a": "Çünkü süreç commit ile yayım arasında ölebilir. Değişiklik kaydedilmiş olur ama hiçbir olay çıkmaz. Önce yayımlamanın tersi bir hata olur: geri alınmış bir değişiklik için olay. Outbox olayı aynı transaction'da yazar, relay onu sonra yayımlar."
+    },
+    {
+      "q": "Kafka gibi bir log'u ne zaman work queue yerine seçersin?",
+      "a": "Birkaç bağımsız consumer aynı olaylara ihtiyaç duyduğunda ya da yeni bir consumer geçmişi yeniden oynatmalıyken. Work queue her mesajı onaylandığında siler, bu yüzden yeniden oynatma yoktur. Log dizisini tutar ve her grup kendi offset'ini izler. Bedeli, sıralamanın yalnızca bir partition içinde geçerli olması."
+    },
+    {
+      "q": "Zehirli bir mesajın bir partition'ı tıkamasını nasıl durdurursun?",
+      "a": "O mesaj için retry'ları sınırlarım, sonra dead-letter kuyruğuna taşırım; böylece partition'ın geri kalanı akmaya devam eder. Dead-letter kuyruğunda bir alarm çalar ve mesajı yeniden sürmeden önce biri nedeni düzeltir. Sınır yoksa tek bir kötü olay arkasındaki her şeyi durdurur."
+    },
+    {
+      "q": "Retry'lara neden jitter eklersin?",
+      "a": "Jitter olmadan, birlikte başarısız olan her consumer birlikte retry yapar; toparlanan bir bağımlılık aynı patlamayı yeniden alır ve yine çöker. Üstel backoff denemeleri aralıklandırır, rastgele jitter da onları pencereye yayar. Gecikmeyi de sınırlarım ki bir mesaj saatlerce beklemesin."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "\"Turning the database inside out with Apache Samza\" by Martin Kleppmann",
+      "url": "https://www.youtube.com/watch?v=fU9hR3kiOK0",
+      "source": "Strange Loop Conference",
+      "why": "Martin Kleppmann'ın, değişikliklerin paylaşılan bir log'u etrafında sistem kurmayı anlattığı konuşma; bir Kafka topic'in arkasındaki model bu.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Message Delivery Semantics",
+      "url": "https://kafka.apache.org/documentation/#semantics",
+      "source": "Apache Kafka docs",
+      "why": "Broker'ın teslim için ne garanti ettiği ve consumer'ının yine de güvenli olmak için ne yapması gerektiği.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Transactional outbox",
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "source": "microservices.io",
+      "why": "Outbox kalıbı tek sayfada: tablo, relay ve kısa bir gecikmenin ödünü.",
+      "level": "start"
+    }
+  ]
+}

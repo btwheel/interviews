@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You choose what the model sees for one task, leave out what does not belong, and can say where each figure in the answer came from.",
+    "know": [
+      "Put your question after a long pasted source, and name the part that should answer it. A question buried above forty pages is easier for the model to miss.",
+      "A source with a date and a version number lets you say which draft a figure came from. Undated attachments often cause two people to quote different numbers.",
+      "Old drafts left in the same chat keep competing with the final version. Delete them or label them superseded before you ask for the answer.",
+      "A spreadsheet pasted as plain text loses its column alignment when cells hold line breaks. Export it as CSV, check the first and last rows, then paste.",
+      "Say which figures must come only from your paste. Without that rule, a gap is filled from memory and looks like a sourced number."
+    ],
+    "task": "You are a dispatcher. Your manager asks for a summary of why 60 deliveries missed their slot last week. You have the export from the transport system, a notes sheet and two emails. Decide what you paste into the assistant and what you check in the answer.",
+    "strong": "I filter the export to last week and to the missed slots, then paste it as CSV with its header row, so each column keeps its name. I remove driver names and customer addresses, which the summary does not need. I tell the model that the export is the current file and the notes sheet is a draft with no authority. I ask for each reason category with its count and the delivery IDs behind it. Before I send anything, I check three counts against the export myself and confirm that every delivery ID in the answer exists in the file.",
+    "trap": "Pasting the whole export, the notes and both emails, then reporting the model's reasons as the cause because the list looks convincing."
+  },
+  "mid": {
+    "bar": "You set up a context routine that planners share: fixed sources, a rule for what goes in, and a handoff that keeps the decisions already made.",
+    "know": [
+      "Give each shared source a named owner, a date and a status such as current or superseded. A superseded file then cannot reach a planner unnoticed.",
+      "Use a fixed list of sources for each recurring question, so the same kind of answer is built from the same material and can be compared week to week.",
+      "A context that changes shape each time produces answers nobody can compare. Keep the sources and their order identical, and change only the question.",
+      "Log the sources behind each approved answer. When an answer is wrong later, the log shows whether the context or the model caused it.",
+      "Review the shared set whenever a depot changes its process. A source that describes an old process silently misleads every planner who uses it."
+    ],
+    "task": "You lead a planning team of five at a regional distributor. Each week they answer the same ten questions about late shipments, using different files and different pasting habits. Set up a context routine the team can share, and say how you check that it works.",
+    "strong": "I define the ten questions and, for each one, the sources it needs: the current export, the carrier terms and the depot calendar. Each source has an owner, a date and a status, and the routine uses only the files marked current. Every planner pastes the same files in the same order, with a one-line question. The answer must list its source files and the delivery IDs it counted. I keep a log of each approved answer and its sources. Each month I compare two planners' answers to the same question. If they disagree, the source list is wrong, and I fix the list, not the planner.",
+    "trap": "Sending the team a folder of files and a rule to paste what is relevant, then wondering why six people get six different answers."
+  },
+  "senior": {
+    "bar": "You decide how the operation feeds sources to its assistants: which sources count for which question, who maintains the instructions, and what it costs to keep them accurate.",
+    "know": [
+      "A standing instruction file is a production rule. Review it on a schedule, like code, and record who changed it, because one wrong line affects every session that follows.",
+      "Context that works for one team can carry that team's assumptions into another. Keep one instruction file per team or product, and state which one applies to each task.",
+      "Measure context cost: tokens per request, the share of requests that reuse stored context, and how often a handoff is needed. Remove any pattern that adds spend without adding accuracy.",
+      "Rank the authoritative source for each type of question and write the ranking into the instructions. When two sources disagree, the rule says which one wins, and nobody has to guess.",
+      "Count how often a handoff drops a settled decision. A handoff that loses one point per run brings back the same debate, which costs more than the handoff saved."
+    ],
+    "task": "A logistics company with four depots wants its planners and customer service staff to use the assistant on the same shipment questions. Each depot has its own instruction file and its own sources, and the answers disagree. Decide the shared setup and how you will show that it works.",
+    "strong": "I would keep one shared instruction file for the rules common to all depots, and one local file per depot for its sources. Each file names an owner and a review date, and each change is logged with its reason. Each source gets a rank for each question type, so when a depot's data and the central system disagree, the rule says which one wins. I measure three things: how often the depots give different answers to the same ten test questions, the tokens per request, and how many handoffs lose a decision. If disagreement does not fall after one month, the local sources are the problem, so I fix the sources, not the staff.",
+    "trap": "Copying one depot's instruction file to all four and reporting consistency, when the four still use different data and nobody owns the rules."
+  },
+  "questions": [
+    {
+      "q": "How do you tell whether a figure in the answer came from your pasted file or from the model's general knowledge?",
+      "level": "junior",
+      "listening": "The candidate asks for evidence that ties each number to its source, and does not simply trust the number.",
+      "answer": "I ask the model to give the location of every figure, such as the row, the cell or the paragraph where it found it. Then I open the source and check that the location holds the number. If a figure has no location, I treat it as unverified, however sensible it looks. I also tell the model in advance that figures must come only from the paste, and that a missing figure must be written as missing. That rule matters because a gap that the model fills from memory looks exactly like a sourced number. The check takes a few minutes, and it protects me from quoting a figure that the file never contained.",
+      "followups": [
+        "What would you do if the source does not contain the figure at all?",
+        "How would you check a long table quickly?"
+      ],
+      "redflags": [
+        "Accepts a figure because it sounds plausible",
+        "Does not know that a model can fill a gap from memory"
+      ]
+    },
+    {
+      "q": "A colleague pastes a 40-tab workbook into the chat and asks for a summary. What do you do first?",
+      "level": "junior",
+      "listening": "The candidate narrows the material before the request, and knows which tabs can mislead.",
+      "answer": "I stop the paste and decide which tabs answer the question. Most workbooks contain drafts, test tabs and old versions of the same table, and each one can mislead the summary. I keep only the tabs the question needs, and I name them in the message, so the model knows where to look. I also check for hidden tabs, because they are easy to miss and they may hold an earlier version of a figure. If two tabs show the same measure with different numbers, I tell the model which one is current before I ask for the summary. Then I check the summary's figures against those tabs, not against the copy in the chat.",
+      "followups": [
+        "How do you find hidden tabs quickly?",
+        "What do you do when two tabs disagree and you do not know which is right?"
+      ],
+      "redflags": [
+        "Pastes every tab because more material looks safer",
+        "Summarises without knowing which tab is current"
+      ]
+    }
+  ]
+}

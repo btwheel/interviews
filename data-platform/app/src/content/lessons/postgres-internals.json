@@ -1,0 +1,128 @@
+{
+  "quiz": [
+    {
+      "id": "postgres-internals-q1",
+      "q": "Queries always filter with WHERE user_id = $1 AND created_at >= $2, and sort by created_at. Which index fits best?",
+      "options": ["An index on (created_at) alone", "An index on (created_at, user_id)", "An index on (user_id, created_at)", "An index on (status)"],
+      "answer": 2,
+      "explain": "The equal-match column user_id comes first, so the index seeks to one user. Then created_at gives the range and the sort order for that user. An index that starts with created_at cannot seek on the user. An index on status does not match this query at all.",
+      "concept": "composite index column order"
+    },
+    {
+      "id": "postgres-internals-q2",
+      "q": "A query runs SELECT id FROM orders WHERE status = 'open' AND user_id = 42. Most orders are filled. Which index is small and still serves the query?",
+      "options": ["CREATE INDEX ON orders (user_id) WHERE status = 'open'", "CREATE INDEX ON orders (status, user_id, qty, price)", "CREATE INDEX ON orders (id)", "CREATE INDEX ON orders (user_id) WHERE status <> 'filled'"],
+      "answer": 0,
+      "explain": "A partial index on the open rows is small. The query's condition matches the index's condition exactly, so the planner can use it. The condition status <> 'filled' does not prove status = 'open'. So the planner cannot match it and ignores that index.",
+      "concept": "covering partial index"
+    },
+    {
+      "id": "postgres-internals-q3",
+      "q": "EXPLAIN ANALYZE shows a node with estimated rows 1 and actual rows 50000. What is the most likely cause, and the first fix?",
+      "options": ["The index is corrupted, so run REINDEX", "The connection pool is too small, so raise max_connections", "The transaction runs at SERIALIZABLE, so switch to READ COMMITTED", "The statistics are stale, so run ANALYZE on the table"],
+      "answer": 3,
+      "explain": "A big gap between estimated and actual rows means the statistics do not match the data. ANALYZE refreshes the statistics. Then the plan may change. The other options do not affect the row estimate.",
+      "concept": "explain analyze plan nodes"
+    },
+    {
+      "id": "postgres-internals-q4",
+      "q": "A list endpoint pages with OFFSET 500000 LIMIT 100, and each later page is slower. Which change keeps each page's cost about the same?",
+      "options": ["LIMIT 100 OFFSET 0 with a larger page size", "Keyset pagination with WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 100", "Adding DISTINCT to the select list", "Replacing the index with a sequential scan"],
+      "answer": 1,
+      "explain": "Keyset pagination seeks to the cursor through the index. So each page reads about the page size. OFFSET must make and throw away all earlier rows. So its cost grows with the page number. DISTINCT and a sequential scan do not fix that growth.",
+      "concept": "keyset pagination offset cost"
+    },
+    {
+      "id": "postgres-internals-q5",
+      "q": "A report transaction on the orders table has been open for three hours. What does it do to VACUUM and to the table?",
+      "options": ["It makes VACUUM faster by locking the table", "It deletes the dead tuples, so the table shrinks", "It keeps old row versions visible to its snapshot, so VACUUM cannot reclaim them and the table bloats", "It turns every UPDATE into an INSERT"],
+      "answer": 2,
+      "explain": "The old snapshot may still need the old versions. So VACUUM must keep them, and the table grows. A transaction does not delete dead tuples. It does not lock the table for VACUUM. It does not change how UPDATE runs.",
+      "concept": "mvcc tuple visibility"
+    },
+    {
+      "id": "postgres-internals-q6",
+      "q": "Two transactions each count the on-call doctors, see two, and then each removes a different doctor. Which isolation approach prevents this write skew?",
+      "options": ["SERIALIZABLE, or explicit row locks on the rows the rule reads", "READ COMMITTED with a larger connection pool", "READ UNCOMMITTED, because it sees the other writes", "REPEATABLE READ, because it takes one snapshot per transaction"],
+      "answer": 0,
+      "explain": "Write skew happens when each transaction reads the rule's data and writes different rows. So neither sees a conflict. SERIALIZABLE finds this pattern and aborts one side. Explicit locks on the rule's rows also stop it. REPEATABLE READ takes one snapshot, but it does not prevent write skew.",
+      "concept": "isolation level anomalies"
+    },
+    {
+      "id": "postgres-internals-q7",
+      "q": "Two outbox pollers run at the same time. Which clause stops them from claiming the same rows, without making the second one wait?",
+      "options": ["NOWAIT alone, which makes the second poller fail", "FOR SHARE, which lets readers share the rows", "ORDER BY id with no lock clause", "FOR UPDATE SKIP LOCKED"],
+      "answer": 3,
+      "explain": "FOR UPDATE locks the claimed rows. SKIP LOCKED makes the second poller skip them and take the next free batch, without waiting. NOWAIT makes it fail, which is not the queue behaviour. FOR SHARE and a plain ORDER BY do not stop two writers from claiming the same rows.",
+      "concept": "skip locked queue"
+    },
+    {
+      "id": "postgres-internals-q8",
+      "q": "A Debezium connector has been stopped for a day, but its replication slot still exists. What is the risk, and what limits it?",
+      "options": ["No risk, because PostgreSQL drops an idle slot after one hour", "WAL accumulates behind the slot until the disk fills, and max_slot_wal_keep_size caps the retention", "Kafka loses events because the slot is idle", "The primary switches to statement-based logging for every table"],
+      "answer": 1,
+      "explain": "The slot keeps every WAL segment it still needs. So retained WAL grows while the connector is down. Since PostgreSQL 13, max_slot_wal_keep_size caps that retention. It also makes the slot invalid past the cap. PostgreSQL does not drop idle slots on a timer. The logging mode is unrelated.",
+      "concept": "replication slot retention"
+    }
+  ],
+  "interview": [
+    {
+      "id": "postgres-internals-i1",
+      "level": "warm-up",
+      "q": "Explain what a B-tree index is, and what happens when you look up a row through one.",
+      "keyPoints": ["A balanced tree of sorted keys, with pointers to heap rows", "A lookup needs a few page reads. The number grows slowly as rows grow", "Leaf pages (the bottom pages of the tree) link to each other, so range scans are cheap", "An index speeds up reads. It costs writes and storage", "The planner decides whether to use it, based on estimated rows"],
+      "strongAnswer": "A B-tree is a balanced tree of sorted keys. Each leaf entry has a key and a pointer to the heap row that has it. A lookup walks from the root down a few levels to the leaf. So the number of page reads grows with the logarithm of the row count, not with the row count itself. The leaves are linked, so a range scan reads neighbouring pages in order. An ORDER BY on the indexed column can skip a sort. The cost is writes and storage. Every insert, update of an indexed column and delete also changes the index. The planner decides whether to use the index, based on its estimate of how many rows match. For a query that matches most of the table, a sequential scan is often faster. The planner will choose it then.",
+      "followUps": ["When would the planner skip an index that exists?", "What does the index cost you on a write-heavy table?"],
+      "mistakes": ["Describing an index as a hash map", "Saying an index is always faster than a sequential scan", "Forgetting that every write also updates the index"]
+    },
+    {
+      "id": "postgres-internals-i2",
+      "level": "core",
+      "q": "A query on the orders table has become slow. How would you diagnose it?",
+      "keyPoints": ["Runs EXPLAIN (ANALYZE, BUFFERS) on the real query with real parameters", "Finds the expensive node by actual time and buffer reads", "Compares estimated and actual row counts to find out-of-date statistics", "Checks whether an index matches the filter and the sort order", "Checks for lock waits and long transactions before blaming the plan"],
+      "strongAnswer": "I would start with EXPLAIN ANALYZE with BUFFERS on the exact query and real parameters. The plan alone, without actual timing, can mislead. I look for the node with the largest actual time and the largest buffer count. I also compare the estimated rows with the actual rows at each node. A big gap means out-of-date statistics. So I run ANALYZE and look again. If the expensive node is a sequential scan on a large table, I check whether a composite index has the equality columns first and the sort column second. If the plan looks fine but the query is still slow, I check pg_stat_activity for lock waits and for a long transaction holding an old snapshot. The slowness is often a lock, not a plan. A lock would not show in the plan at all.",
+      "followUps": ["How would you find the slow query in production without running it yourself?", "What would make you add an index, and what would make you not add one?"],
+      "mistakes": ["Adding an index before reading the plan", "Running EXPLAIN without ANALYZE and trusting the estimate", "Ignoring lock waits when the plan looks fine"]
+    },
+    {
+      "id": "postgres-internals-i3",
+      "level": "core",
+      "q": "How does PostgreSQL decide what a transaction can see? Compare READ COMMITTED and REPEATABLE READ.",
+      "keyPoints": ["MVCC keeps several row versions, with xmin and xmax recording who created and removed each", "READ COMMITTED takes a new snapshot for each statement", "REPEATABLE READ takes one snapshot for the whole transaction", "REPEATABLE READ prevents non-repeatable and phantom reads but not write skew", "A concurrent update to the same row in REPEATABLE READ raises a serialization error"],
+      "strongAnswer": "PostgreSQL keeps several versions of a row. Each version records the transaction that created it and the one that removed it. A transaction reads the version that was committed and visible to its snapshot. Under READ COMMITTED, each statement takes a fresh snapshot. So a second read in the same transaction can see a row that another transaction committed in between. Under REPEATABLE READ, the snapshot is taken once, at the first statement. The transaction keeps seeing the same data, so phantom reads do not happen. The trade-off: if a concurrent update changes a row this transaction also changes, it fails with a serialization error. The application must retry. REPEATABLE READ still allows write skew. In write skew, two transactions read overlapping data and write different rows. Only SERIALIZABLE or explicit locks prevent that.",
+      "followUps": ["Give an example of write skew and the fix.", "Why does a long-running transaction hurt the table even when it only reads?"],
+      "mistakes": ["Saying READ COMMITTED can show dirty reads", "Claiming REPEATABLE READ prevents every anomaly", "Forgetting that the snapshot, not the lock, decides what is visible"]
+    },
+    {
+      "id": "postgres-internals-i4",
+      "level": "core",
+      "q": "How would you paginate a large users table for a nightly export without using OFFSET?",
+      "keyPoints": ["Keyset pagination using the last key of the previous page as the cursor", "A unique tiebreaker column in the sort, so the boundary is unambiguous", "A row-value comparison such as (created_at, id) with a matching index", "The cursor is kept as the database value, not converted to a language date", "Each page costs about the same, unlike OFFSET which grows with the page number"],
+      "strongAnswer": "I would use keyset pagination. The export remembers the last row of the previous page. Then it asks for the rows after that one. For a sort on created_at, I add id as a tiebreaker. Rows with the same timestamp would otherwise make the page edge unclear. The query uses a row-value comparison. So the database seeks to the cursor through an index on the same columns, in the same order. Each page then costs about the same. OFFSET reads and throws away every earlier row, so its cost grows with the page number. I would keep the cursor as the text value the database returned, not as a language date. A JavaScript Date drops microseconds, and the boundary moves. I would also run it on a replica, if one exists. Then the export does not hold a long snapshot on the primary.",
+      "followUps": ["What happens if rows are inserted while the export runs?", "How would you resume the export after a crash?"],
+      "mistakes": ["Using OFFSET because it is simpler", "Sorting by a non-unique column alone", "Passing the cursor through a language date type"]
+    },
+    {
+      "id": "postgres-internals-i5",
+      "level": "deep",
+      "q": "Explain how logical replication works in PostgreSQL, and what can go wrong with a replication slot.",
+      "keyPoints": ["wal_level=logical adds the detail needed to decode row changes", "A publication selects the tables and operations to expose", "Logical decoding turns WAL records into row changes through an output plugin such as pgoutput", "A replication slot records the consumer's position and keeps WAL it still needs", "An idle slot keeps WAL growing until the disk fills, so monitor retained WAL and cap it", "Slot retention is the main operational risk of CDC"],
+      "strongAnswer": "The write-ahead log records every change. With wal_level set to logical, the records carry enough detail to decode row changes. A publication says which tables and operations are exposed. Logical decoding uses an output plugin, pgoutput in the Debezium case. The plugin turns WAL records into row events. A replication slot is the server-side record of how far the consumer has read. PostgreSQL keeps every WAL segment after that position. So the consumer does not lose changes while it is down. The risk is the other side of that guarantee. If the connector stops and the slot stays, WAL builds up until the disk is full. Then the primary database stops writing. I would monitor retained WAL per slot, and alert on an inactive logical slot. Since PostgreSQL 13, max_slot_wal_keep_size caps the retention. But then the slot is invalidated, and the connector must take a new snapshot. The team has to decide that trade-off, with a number.",
+      "followUps": ["How would you size max_slot_wal_keep_size for an outage you need to survive?", "What does the connector need after its slot is invalidated?"],
+      "mistakes": ["Describing logical replication without mentioning the slot", "Saying the slot costs nothing while the connector is down", "Missing that retention, not throughput, is the usual CDC outage"]
+    }
+  ],
+  "task": {
+    "title": "Repeat the index, pagination, isolation and slot checks on your machine",
+    "steps": [
+      "Start a local PostgreSQL 16 with wal_level=logical. Generate 500000 rows in orders, with random user ids and timestamps.",
+      "Run the order history query before and after you create the composite index on (user_id, created_at). Record the plan node that changed.",
+      "Compare OFFSET pagination at page 5000 with the keyset function. Record the rows each one reads.",
+      "Create the partial index on open orders. Check which of two queries uses it.",
+      "Show the difference between READ COMMITTED and REPEATABLE READ in two psql sessions.",
+      "Run the outbox poller in two processes with FOR UPDATE SKIP LOCKED. Confirm that no event is published twice in one run.",
+      "Create a logical replication slot. Stop reading it. Insert 10000 rows. Record the retained WAL from the monitoring query. Then drop the slot."
+    ],
+    "evidence": "Paste these: the two EXPLAIN plans from the index step, the OFFSET and keyset plans, and the isolation output for both levels. Also paste the monitoring output with retained WAL. Add one sentence per check, naming what changed. Lab reference: lab-sql."
+  }
+}

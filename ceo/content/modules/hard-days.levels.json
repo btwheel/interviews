@@ -1,0 +1,56 @@
+{
+  "junior": {
+    "bar": "You have the basic protections in place and know whom to call when something fails.",
+    "know": [
+      "Turn on two-step sign-in for bank, email and hosting, and keep recovery codes somewhere safe.",
+      "Keep backups apart from the main system and try restoring one.",
+      "Write the phone numbers of your bank, host, accountant and lawyer where you can reach them offline.",
+      "Keep some months of essential costs as a reserve if you can."
+    ],
+    "task": "Your laptop with all client files is stolen. What do you do today and what should already exist?",
+    "strong": "Today I change passwords from another device, end sessions, lock or wipe the laptop if I set that up, report it to police and tell my insurer. I check whether client data was on it and whether I must notify anyone. I tell affected clients plainly. It should already have had disk encryption, a backup elsewhere and a password manager with two-step sign-in.",
+    "trap": "Saying nothing and hoping the thief only wants the hardware."
+  },
+  "mid": {
+    "bar": "You run an incident with clear roles, meet deadlines and learn from it without blame.",
+    "know": [
+      "Start a timeline at once; it is needed for regulators, insurers and the review.",
+      "Decide in advance who may take a system down without asking.",
+      "Give one person the customer messages and another the fix.",
+      "Turn review findings into owned tasks with dates, or nothing changes."
+    ],
+    "task": "Payments fail for two hours on a sale day. Run the response and the review.",
+    "strong": "I name a commander and a communicator, check the payment provider status, stop new sales if money may be lost and post an update with the next time. We test the fix with a small payment, then contact customers who were charged twice or failed. The review asks how we noticed late, what made it hard and adds an alert and a manual way to take orders.",
+    "trap": "Treating the review as a search for who touched it last."
+  },
+  "senior": {
+    "bar": "You prepare the company for large shocks, hold the board and authorities informed and protect the people doing the work.",
+    "know": [
+      "Run a rehearsal with the board for a severe scenario such as a breach or loss of a major customer.",
+      "Insurance may require notice within a set time and can refuse late claims.",
+      "Fatigue causes bad decisions; rotate people and send some home.",
+      "Keep a list of decisions made under emergency powers and review them after."
+    ],
+    "task": "A supplier holding your customer data announces a breach. You have contracts with 200 companies. Act.",
+    "strong": "I check what the supplier knows and what our contracts require of them and of us, with counsel. We map which customers and data are affected and the notification clocks in each country. I send customers a factual note with next update time, and support a single channel for questions. I inform the board, review the supplier and decide later whether to keep them, after we have the facts.",
+    "trap": "Waiting for the supplier's final report while our own deadlines run."
+  },
+  "questions": [
+    {
+      "q": "What is the most important thing to protect in your business?",
+      "level": "junior",
+      "listening": "A specific answer and one step taken.",
+      "answer": "I would name one or two things that stop the business if lost, such as the customer list and access to the bank and website. Then I would say what I do about each: two-step sign-in, a backup I have restored once, a second person or written steps for tasks only I know. For a small business, access to accounts is often the weakest point, because one lost phone can lock everything. The limit is that I cannot protect everything equally, so I start with what would take longest to rebuild and what would hurt customers most.",
+      "followups": ["Have you restored that backup?", "Who else can sign in?"],
+      "redflags": ["Names nothing specific", "Trusts memory and one device"]
+    },
+    {
+      "q": "The crisis is over. How do you stop it happening again?",
+      "level": "senior",
+      "listening": "Causes, systems, owners and checking the fixes.",
+      "answer": "I run a review soon, while memory is fresh, and ask what happened, when we could have known and what made the right action hard. I look for causes in systems and pressure rather than one careless person, because people make errors and good systems catch them. Each finding gets an owner and date, and I check them at the monthly review. I share the outcome with staff, and with customers if they were affected. I also ask what we decided to accept as risk, and say it to the board. Fixing everything would cost more than it saves, so I choose openly.",
+      "followups": ["What did you decide not to fix?", "How do you know the fix works?"],
+      "redflags": ["Fires a person and closes it", "Writes a report nobody acts on"]
+    }
+  ]
+}

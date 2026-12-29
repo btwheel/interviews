@@ -1,0 +1,117 @@
+{
+  "id": "duplicate-events", "kind": "debug", "title": "Two emails and double points", "level": "mid", "minutes": 20,
+  "from": "Yusuf, payments and loyalty", "modules": ["queues-events", "distributed-systems"],
+  "brief": "Some customers get the points email twice, and a few have double points. The logs show one message id delivered twice, after a processing timeout and a rebalance. Find the code path that lets this happen, then fix it.",
+  "files": [
+    {
+      "path": "consumer.ts", "lang": "ts",
+      "code": [
+        "type Event = { id: string; customerId: string; points: number }",
+        "",
+        "export async function handle(event: Event, db: Db, mail: Mail) {",
+        "  const seen = await db.processed.findOne({ id: event.id })",
+        "  if (seen) return",
+        "  await db.customers.update(event.customerId, { points: { increment: event.points } })",
+        "  await mail.send(event.customerId, 'Your points were updated')",
+        "  await db.processed.insert({ id: event.id })",
+        "}",
+        "",
+        "export async function consume(queue: Queue, db: Db, mail: Mail) {",
+        "  for await (const message of queue.messages()) {",
+        "    await handle(message.body, db, mail)",
+        "    await message.ack()",
+        "  }",
+        "}"
+      ]
+    }
+  ],
+  "logs": [
+    "09:14:02 INFO  consumer  claimed msg-7f3a from partition 4, attempt 1",
+    "09:14:32 WARN  consumer  processing timeout on msg-7f3a after 30 s, handler still running",
+    "09:14:33 INFO  consumer  rebalance: partition 4 moved to worker-b",
+    "09:14:33 INFO  consumer  claimed msg-7f3a from partition 4, attempt 2",
+    "09:14:35 INFO  points    cus_1042 balance 1200 -> 1450 (event msg-7f3a)",
+    "09:14:35 INFO  mail      sent 'Your points were updated' to cus_1042",
+    "09:14:36 INFO  points    cus_1042 balance 1450 -> 1700 (event msg-7f3a)",
+    "09:14:36 INFO  mail      sent 'Your points were updated' to cus_1042",
+    "09:14:36 INFO  consumer  ack msg-7f3a",
+    "09:20:05 INFO  consumer  ack msg-91c1",
+    "09:20:11 ERROR consumer  msg-91c2 failed, attempt 57: customer cus_9999 not found",
+    "09:20:12 WARN  consumer  partition 4 lag 380, no message acked since 09:20:05"
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read the consumer and the logs. Which lines let one event do its work twice, and which lines turn one bad message into a stuck queue?",
+      "issues": [
+        { "file": "consumer.ts", "at": "await db.processed.insert({ id: event.id })", "severity": "blocker", "title": "The event is recorded last, in a separate step", "why": "The points and the email are done before the id is saved. If the worker is slow or stops in between, the broker delivers the event again, no record exists yet, and the work runs a second time.", "fix": "Save the event id and the points in one database transaction, so that both exist or neither does." },
+        { "file": "consumer.ts", "at": "const seen = await db.processed.findOne({ id: event.id })", "severity": "blocker", "title": "Check, then insert, is not atomic", "why": "After a rebalance two deliveries can run at the same time. Both read seen as empty, and both add the points. The log shows two balance changes for msg-7f3a.", "fix": "Make the insert the check: a unique insert of the event id succeeds for one delivery only." },
+        { "file": "consumer.ts", "at": "await db.customers.update(event.customerId, { points: { increment: event.points } })", "severity": "major", "title": "The balance is changed in place, with no record per event", "why": "A replay adds the points again, and nothing shows which events made the balance. Support cannot tell a real double from a replay.", "fix": "Write one ledger row per event id, and compute the balance from the ledger or update it in the same transaction as that row." },
+        { "file": "consumer.ts", "at": "await handle(message.body, db, mail)", "severity": "major", "title": "A message that always fails blocks its partition", "why": "When handle throws, the loop stops without an ack, and the broker sends the same message again at once. A message for a deleted customer fails every time and holds back every event behind it on partition 4.", "fix": "Count the attempts, and after a few send the message to a dead-letter queue so the partition moves on." }
+      ],
+      "clean": [
+        { "file": "consumer.ts", "at": "await message.ack()", "why": "Acknowledging after the work is right. An early ack would lose the event when the worker stops. A repeat is the price, so the handler must survive one." },
+        { "file": "consumer.ts", "at": "for await (const message of queue.messages()) {", "why": "One consumer reads a partition in order. That part is right. The problems are in what happens after a failure or a repeat." }
+      ]
+    },
+    {
+      "type": "choose", "say": "Support wants the duplicates gone before the next promotion. The broker vendor offers a switch. What do you do?",
+      "options": [
+        { "text": "Turn on exactly-once delivery in the broker and keep the handler as it is", "verdict": "bad", "why": "The handler also calls the mail service and writes to the database. The broker cannot make those calls run once, so the duplicates stay." },
+        { "text": "Insert the event id under a unique constraint, in the same transaction as the points", "verdict": "best", "why": "Only one delivery can win the insert, and a crash rolls back the id together with the points. It holds whatever the broker does." },
+        { "text": "Keep a list of processed ids in memory, so a repeat in the same process is skipped", "verdict": "ok", "why": "It stops some repeats, but the list is lost on restart and not shared across workers. The rebalance case still gets through." },
+        { "text": "Acknowledge each message first, then do the work, so a crash cannot repeat it", "verdict": "bad", "why": "A crash after the ack loses the work for good. That trades duplicates for lost points and lost emails." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Write createHandler. Apply each event once even when two copies run together, and release the id when the work fails so a retry can run.", "file": "handler.ts", "exports": ["createHandler"],
+      "starter": [
+        "type Store = {",
+        "  insertIfAbsent(id: string): Promise<boolean>",
+        "  remove(id: string): Promise<void>",
+        "}",
+        "",
+        "export function createHandler<E extends { id: string }>(store: Store, apply: (event: E) => Promise<void>) {",
+        "  return async function handle(event: E): Promise<void> {",
+        "    await apply(event)",
+        "    await store.insertIfAbsent(event.id)",
+        "  }",
+        "}"
+      ],
+      "solution": [
+        "type Store = {",
+        "  insertIfAbsent(id: string): Promise<boolean>",
+        "  remove(id: string): Promise<void>",
+        "}",
+        "",
+        "export function createHandler<E extends { id: string }>(store: Store, apply: (event: E) => Promise<void>) {",
+        "  return async function handle(event: E): Promise<void> {",
+        "    if (!(await store.insertIfAbsent(event.id))) return",
+        "    try {",
+        "      await apply(event)",
+        "    } catch (error) {",
+        "      await store.remove(event.id)",
+        "      throw error",
+        "    }",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        { "name": "Two parallel deliveries apply once", "code": "const ids = new Set(); const store = { async insertIfAbsent(id) { await sleep(1); if (ids.has(id)) return false; ids.add(id); return true }, async remove(id) { ids.delete(id) } }; const applied = []; const h = createHandler(store, async (e) => { applied.push(e.id); await sleep(5) }); await Promise.all([h({ id: 'e1' }), h({ id: 'e1' })]); eq(applied, ['e1'])" },
+        { "name": "A failed apply can be retried", "code": "const ids = new Set(); const store = { async insertIfAbsent(id) { await sleep(1); if (ids.has(id)) return false; ids.add(id); return true }, async remove(id) { ids.delete(id) } }; let calls = 0; const h = createHandler(store, async () => { calls++; if (calls === 1) throw new Error('db down') }); await h({ id: 'e2' }).catch(() => {}); await h({ id: 'e2' }); eq(calls, 2)" },
+        { "name": "A replay after success does nothing", "code": "const ids = new Set(); const store = { async insertIfAbsent(id) { await sleep(1); if (ids.has(id)) return false; ids.add(id); return true }, async remove(id) { ids.delete(id) } }; let calls = 0; const h = createHandler(store, async () => { calls++ }); await h({ id: 'e3' }); await h({ id: 'e3' }); eq(calls, 1)" },
+        { "name": "A failure reaches the caller", "code": "const ids = new Set(); const store = { async insertIfAbsent(id) { await sleep(1); if (ids.has(id)) return false; ids.add(id); return true }, async remove(id) { ids.delete(id) } }; const h = createHandler(store, async () => { throw new Error('boom') }); let message = ''; try { await h({ id: 'e4' }) } catch (e) { message = e.message } eq(message, 'boom')" }
+      ],
+      "hints": ["Which step has to happen once, and which step may be tried again?", "Insert first, so that a second delivery cannot pass. What has to be undone when the work fails?"],
+      "note": "This sketch has one gap to name in the interview. If the process stops after the insert and before the work ends, the id stays and the event is lost. In production the insert and the points share one database transaction, and the email goes out from an outbox."
+    },
+    {
+      "type": "answer", "say": "Support asks why a customer got the points email twice. Write the answer they can give the customer.",
+      "points": ["The broker promises at-least-once delivery, not exactly-once", "Why a repeat happens: a timeout or a rebalance before the ack", "What we changed: each event is applied once on our side", "What the customer may still see, and what support does next"],
+      "model": "Our message broker delivers every event at least once. That means a message can arrive twice, for example when a worker is slow and the broker gives the message to another worker. We did not check for that case before, so one customer could get the points twice and the email twice. We now record each event id with a unique insert, and only the first delivery does the work. If you were credited twice, we will remove the extra points today and leave the points you earned."
+    }
+  ],
+  "debrief": {
+    "strong": "Reads the logs as a timeline, sees that two deliveries can pass the same check at once, and fixes the lock instead of the symptom. Explains the broker guarantee in plain words.",
+    "weak": "Turns on a broker setting and calls it fixed, or adds a sleep before the handler, or refunds points by hand without finding the path that doubled them."
+  }
+}

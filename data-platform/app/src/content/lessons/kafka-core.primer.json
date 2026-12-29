@@ -1,0 +1,32 @@
+{
+  "oneLine": "This lesson explains how Kafka orders, copies and reads records. It decides when data can be lost or repeated.",
+  "know": [
+    "What a message queue or event log does in a system",
+    "What a database replica is, in simple terms",
+    "What a consumer is: code that reads messages"
+  ],
+  "learn": [
+    "Explain why Kafka keeps order only inside one partition",
+    "Explain how acks=all and min.insync.replicas protect acknowledged records",
+    "Explain committed offsets, rebalances and consumer lag",
+    "Write a producer and a consumer that commit offsets by hand",
+    "Say which duplicates an idempotent producer prevents, and which it does not"
+  ],
+  "words": [
+    { "word": "partition", "meaning": "A part of a topic that holds an ordered list of records." },
+    { "word": "offset", "meaning": "The position number of a record inside one partition." },
+    { "word": "ISR", "meaning": "The copies of a partition that have kept up with the leader." },
+    { "word": "committed offset", "meaning": "The next offset a consumer group will read." },
+    { "word": "rebalance", "meaning": "A change in which consumer owns which partition." },
+    { "word": "consumer lag", "meaning": "How many records a group has not yet committed." },
+    { "word": "idempotent", "meaning": "Safe to run twice, with the same result as running once." },
+    { "word": "key", "meaning": "A value that decides which partition a record goes to." }
+  ],
+  "tips": [
+    "Say the ordering scope first: order holds only inside one partition, for one key.",
+    "Explain acks=all together with min.insync.replicas. Never mention acks=all alone.",
+    "Say that the committed offset is the next offset to read, not the last one processed.",
+    "Name the trap: a crash between processing and commit replays records. Show the idempotent handler.",
+    "Say that lag counts records, not seconds, and watch lag per partition."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "eval-hiring", "kind": "ai-review", "title": "92% accurate, and what the number hides", "level": "senior", "minutes": 20,
+  "from": "Mehmet, recruiting team lead", "modules": ["evals-and-iteration", "verification"],
+  "brief": "The screening team says its new prompt is 92% accurate and wants automatic rejections from Monday. Before I agree, check the test results against the announcement.",
+  "files": [
+    {
+      "path": "results.txt", "lang": "text",
+      "code": [
+        "SCREENING PROMPT v3: TEST RESULTS",
+        "Test set: 50 applications, labelled by hand.",
+        "  invite    5 cases   (move to interview)",
+        "  reject   45 cases   (do not move)",
+        "",
+        "RESULT",
+        "  Correct: 46 of 50 (92%)",
+        "  Wrong:    4 of 50",
+        "",
+        "BY LABEL",
+        "  reject   45 cases   correct 45",
+        "  invite    5 cases   correct  1",
+        "",
+        "WRONG ANSWERS (all four are invite cases)",
+        "  case 07   predicted reject",
+        "  case 19   predicted reject",
+        "  case 33   predicted reject",
+        "  case 41   predicted reject",
+        "",
+        "TEST SET NOTES",
+        "  Worked examples in prompt v3 (cases 02, 11, 28) are in this test set.",
+        "  Labels set by one reviewer (M. Osei). No second reviewer. No agreement check."
+      ]
+    },
+    {
+      "path": "announcement.md", "lang": "markdown",
+      "code": [
+        "# Screening prompt v3: 92% accurate",
+        "",
+        "Prompt v3 is 92% accurate on our test set of 50 applications.",
+        "That is 46 right answers out of 50.",
+        "The three worked examples in the prompt came from applications outside the test set.",
+        "The labels were checked by the whole team.",
+        "",
+        "From Monday, applications the prompt rejects are closed automatically. The team reviews only the rest.",
+        "",
+        "We recommend it for every new application."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Check every number in the announcement against results.txt. Comment on each claim you would not accept.",
+      "issues": [
+        { "file": "announcement.md", "at": "is 92% accurate on our test set", "severity": "blocker", "title": "The headline number hides the rare class", "why": "45 of the 50 cases are reject. Answering reject to everyone scores 90%. On the 5 invite cases the prompt found 1, so the number says little about the candidates it misses.", "fix": "Report results per label: how many invite cases were found, and how many reject cases were right." },
+        { "file": "announcement.md", "at": "came from applications outside the test set", "severity": "major", "title": "Test cases are also in the prompt", "why": "results.txt lists cases 02, 11 and 28 as worked examples in prompt v3 and as part of the test set. The prompt has seen those answers, so they are not a fair test.", "fix": "Write: three examples are in the test set, so we count results without them, and give both numbers." },
+        { "file": "announcement.md", "at": "The labels were checked by the whole team.", "severity": "major", "title": "One reviewer, no agreement check", "why": "results.txt names one reviewer, M. Osei, and says there was no second reviewer and no agreement check. The whole team did not check the labels.", "fix": "Write: the labels were set by one reviewer. A second reviewer will label a sample to measure agreement." },
+        { "file": "announcement.md", "at": "applications the prompt rejects are closed automatically", "severity": "blocker", "title": "A people decision with no human review", "why": "All four wrong answers were invite cases, which the prompt would have rejected. Four of the five good candidates in the test set would be closed with no one reading them.", "fix": "Rejections go to a person before they close. Automation may suggest, but a person decides." }
+      ],
+      "clean": [
+        { "file": "announcement.md", "at": "That is 46 right answers out of 50.", "why": "46 of 50 is 92%, and the count matches results.txt. The arithmetic is right. What the number hides is the problem." }
+      ]
+    },
+    {
+      "type": "choose", "say": "The team wants automatic rejections on Monday. What do you decide?",
+      "options": [
+        { "text": "Approve it as planned. 92% is a strong result and the team has worked hard on it.", "verdict": "bad", "why": "It accepts the headline number. The same number hides four missed invite cases." },
+        { "text": "Keep the automatic rejections, but have a person check a sample of them each week.", "verdict": "ok", "why": "Better than nothing, but the prompt still closes every candidate first, and a sample catches only some of the misses." },
+        { "text": "Pause the automatic rejections. Build a new test set with more invite cases and two reviewers, then report results per label.", "verdict": "best", "why": "It stops candidates being closed by mistake and tests the cases that the current number hides." },
+        { "text": "Ask the team to make the prompt stricter about invite cases, then run the same 50 cases again to confirm.", "verdict": "bad", "why": "Tuning on a test set and testing on it again proves little. The worked examples are already in that set." }
+      ]
+    },
+    {
+      "type": "answer", "say": "What do you tell the team lead? Three or four sentences, plain and direct.",
+      "points": ["Says the 92% hides the 4 missed invite cases", "States the overlap between examples and test set, and the single reviewer", "Asks to pause automatic rejections", "Names the next test: new cases, two reviewers, results per label", "Says what would change the decision"],
+      "model": "Please do not switch on automatic rejections on Monday. The 92% is mostly the 45 easy reject cases. The prompt found only 1 of 5 invite cases, so four good candidates would have been closed. Three test examples are also in the prompt, and one person set every label. Let's build a new test set with more invite cases and two reviewers, and report results per label. If it then finds most invite cases, we can talk about automation again."
+    }
+  ],
+  "debrief": {
+    "strong": "Reads the rare class under the headline, checks whether the test is fair, and keeps a person between the model and the rejection.",
+    "weak": "Accepts 92% as a result, trusts the labels, and approves the automation because the team is confident."
+  }
+}

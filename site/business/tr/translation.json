@@ -1,0 +1,83 @@
+{
+  "id": "translation",
+  "title": "Çeviri ve yerelleştirme",
+  "line": "Metinleri ve ürünleri başka bir dilde çalışır hâle getirir, söylediklerinin sorumluluğunu alırsın.",
+  "sell": "İncelemeli çeviri ya da bir dükkânın, uygulamanın ya da kılavuzun yerelleştirilmesi: kelimeler, birimler, tarihler, ödeme koşulları ve ton. Alıcı, yurt dışına satış yapan ve makine çevirisinin alıcılarını kafası karıştıran bir şirket. Sen sipariş kaybettiren ya da zarar veren hataları ortadan kaldırırsın.",
+  "now": "Makine çevirisi, sıradan metnin çoğunun ilk taslağını çıkarır ve bir insan bunu düzeltir. Ham çıktı bedava olduğu için ücretli olan kısım anlamı, terimleri ve pazara uygunluğu kontrol etmek ve biçimleri yönetmek. Sertifikalı, hukuki ya da tıbbi çeviri ise nitelik gerektirebilir.",
+  "fit": {
+    "good": [
+      "Hedef dilinde çok iyi yazıyorsun ve kaynak metni derinlemesine okuyabiliyorsun.",
+      "Yazılım, turizm ya da makine gibi bir alanı biliyorsun.",
+      "Terimleri tutarlı tutuyor ve yavaş, dikkatli okumayı kabul ediyorsun."
+    ],
+    "bad": [
+      "Zayıf yazdığın bir dile çeviri yapıyorsun.",
+      "Makine çıktısını okumadan teslim ediyorsun."
+    ]
+  },
+  "money": {
+    "how": "Kelime başına, düzeltme işi için saat başına ya da yerelleştirme için proje başına ücret alırsın. Giderler araçlar, senin inceleme süren, ikinci bir okuyucu ve sigorta. Hafif inceleme ile tam incelemeyi ayrı fiyatlandır ve hangisini yaptığını söyle.",
+    "first": "Bir ürün kataloğu sayfası ya da yardım makalesi gibi, yayın kalitesine kadar incelenmiş ücretli bir örnek."
+  },
+  "test": {
+    "do": [
+      "Bir alan ve dil çifti seç, çevrilmiş sayfalarında açık hatalar olan on şirket bul.",
+      "Bir sayfada üç hatayı not et ve bir alıcının neden kafasının karışacağını yaz.",
+      "Onlara düzeltilmiş sayfayla birlikte şunu gönder: İşte üç düzeltme. [fiyat] karşılığında bir sonraki on sayfanızı inceleyebilirim.",
+      "Seçtiğin terimlerin bir sözlüğüyle birlikte ücretli bir örnek teslim et."
+    ],
+    "pass": "Bir şirket örneği öder ve bir sonraki partiyi ya da aylık bir hacmi ister.",
+    "stop": "Yalnızca ücretsiz makine çıktısıyla karşılaştırır ve inceleme için ödeme yapmaz."
+  },
+  "steps": [
+    { "title": "İlk ücretli örnek", "do": "Küçük bir metin setini çevir ve terimlerle ilgili her kararı listele.", "ai": "Bir taslak verir ve tekrar eden terimleri işaretler.", "you": "Kaynakla karşılaştırır, katı kalan cümleleri yeniden yazarsın." },
+    { "title": "Terim listesini oluştur", "do": "Müşteriyle bir sözlük ve kısa bir üslup notu üzerinde anlaş.", "ai": "Belgelerinden aday terimleri çıkarır.", "you": "Her terime karar verir ve onay alırsın." },
+    { "title": "İnceleme rutini", "do": "Her teslimatta sayıları, isimleri, birimleri ve bağlantıları kontrol et.", "ai": "Eksik rakamlar için kaynak ve hedef metni karşılaştırır.", "you": "Son metni gerçek sayfa düzeninde okursun." },
+    { "title": "Ürünü yerelleştir", "do": "Biçimleri, para birimini, tarih kurallarını ve ekran metinlerinin testlerini ekle.", "ai": "Metin dizgilerini çıkarır ve bir taslak çevirir.", "you": "Uygulamada ya da dükkânda bir alıcı gibi test edersin." },
+    { "title": "İkinci bir çevirmen ekle", "do": "Önemli ya da tanımadığın bir dil için ikinci bir gözden geçiriciyle çalış.", "ai": "Senin versiyonunla onunkini arasındaki farkları vurgular.", "you": "Adil bir ücret seçip ödersin." },
+    { "title": "Küçük bir ajans", "do": "Onaylı çevirmenleri, her müşteri için bir sözlük ve bir teslim takvimi tut.", "ai": "Taslakları hazırlar ve tutarlılık kontrollerini yürütür.", "you": "Kaliteden ve gizlilikten sorumlu olursun." }
+  ],
+  "trust": [
+    { "title": "Hangi düzeyi teslim ettiğini söyle", "how": "Metnin hafif düzeltilip düzeltilmediğini ya da tamamen incelenip incelenmediğini ve kimin incelediğini belirt." },
+    { "title": "Kararlarını göster", "how": "Zor terimler ve açık sorular hakkında kısa bir not gönder. Şüpheni gizleme." },
+    { "title": "Metinlerini koru", "how": "Metnin hangi çeviri araçlarına gittiğini ve orada saklanıp saklanmadığını ya da eğitimde kullanılıp kullanılmadığını söyle." }
+  ],
+  "numbers": [
+    { "name": "Saatte kelime", "how": "Teslim edilen kelime sayısı bölü bunlar üzerindeki tüm çalışma saatleri.", "trap": "Hafif incelemeyle bu sayıyı yükseltmek, müşterinin sonra bulduğu hataları artırır." },
+    { "name": "Hata bildirimleri", "how": "Müşterinin ya da okuyucunun bin kelime başına yaptığı düzeltmeler.", "trap": "Sessizlik, metnin doğru olduğu değil, kimsenin okumadığı anlamına gelebilir." },
+    { "name": "Tekrar eden iş hacmi", "how": "Geri dönen müşterilerden gelen kelimeler bölü tüm kelimeler.", "trap": "Tek bir dev müşteri, başka müşterinin olmadığını gizleyebilir." }
+  ],
+  "words": [
+    { "term": "Post-editing (makine çevirisi düzeltmesi)", "meaning": "Makine çevirisini gerekli kaliteye gelene kadar düzeltmek." },
+    { "term": "Glossary (sözlük)", "meaning": "Her önemli terimin üzerinde anlaşılan çevirisi." },
+    { "term": "Translation memory (çeviri belleği)", "meaning": "Daha önce çevrilen cümlelerin yeniden kullanılmak üzere saklandığı alan." },
+    { "term": "Localisation (yerelleştirme)", "meaning": "İçeriği bir pazara uyarlamak: dil, birimler, ödeme ve alışkanlıklar." },
+    { "term": "Source and target (kaynak ve hedef dil)", "meaning": "Çevirdiğin dil ve çevrildiği dil." },
+    { "term": "Sworn translation (yeminli çeviri)", "meaning": "Resmî kullanım için yetkili bir çevirmen tarafından onaylanmış çeviri." },
+    { "term": "Back translation (geri çeviri)", "meaning": "Sonucu anlamı karşılaştırmak için yeniden kaynak dile çevirmek." },
+    { "term": "String (metin dizgisi)", "meaning": "Yazılımın içinde ayrı ayrı çevrilen bir metin parçası." }
+  ],
+  "risks": [
+    { "title": "Fiyat makine seviyesine düşer", "how": "Genel kelimeler satıyorsun. Erken işaret: müşterilerin yalnızca en ucuz fiyatı sorması." },
+    { "title": "Ciddi bir anlam hatası", "how": "Bir doz ya da uyarı yanlış çevrilir. Erken işaret: kaynakta sayılara bakmamış olman." },
+    { "title": "Gizli metnin sızması", "how": "Ücretsiz bir araç bir sözleşmeyi sakladı. Erken işaret: veri koşullarını hiç okumamış olman." },
+    { "title": "Bir dil çiftinde işler kurur", "how": "Senin çiftine talep azalır. Erken işaret: üç aydır daha az istek gelmesi." }
+  ],
+  "ai": {
+    "helps": "Taslak çıkarır, sert bir kaynak cümlesini açıklamak için birkaç ifade önerir, terimleri çıkarır ve dosyalar arasında sayıları ve tutarlılığı kontrol eder.",
+    "breaks": "Bir olumsuzlamayı düşürür, kaynaktaki bir hatayı gizler, resmî ve samimi hitabı karıştırır ve bir terim uydurur. Müşterinin kendi üslubunu ya da yerel hukuk ifadelerini bilmez.",
+    "prompt": "[hedef dil] dilinde, [alan] için katı bir incelemeci gibi davran. Övme.\n\nKaynak: [metin]. Çevirim: [metin]. Okuyucu kitle: [kim]. Sözlük: [terimler].\n\nÖnce belirsiz anlamı sor. Sonra şunları yap: 1. kaynak ifadeyle birlikte anlam hatalarını listele; 2. eksik rakam, isim ya da olumsuzlamayı listele; 3. doğal olmayan ifadeleri işaretle ve her biri için bir alternatif ver; 4. hangi cümlelerin bir uzman tarafından onaylanması gerektiğini söyle. Her şeyi yeniden yazma. Bir anlamdan emin değilsen bunu söyle, bana sor ve tahmin etme.",
+    "check": [
+      "Her sayıyı, birimi, tarihi ve olumsuzlamayı kaynakla kendin karşılaştır.",
+      "Son metni telefonda gerçek düzeninde oku.",
+      "Aracın veri koşullarının bu müşterinin metnine izin verdiğini doğrula."
+    ]
+  },
+  "law": "Bazı belgeler sertifikalı ya da yeminli bir çevirmen gerektirir ve kurallar ülkeye ve mahkemeye göre değişir. Müşteri metinleri kişisel ya da gizli veri içerebilir, bu yüzden araçlar ve gizlilik konusunu yazılı olarak kararlaştır. Yüksek riskli alanlar için mesleki sigorta yaptır. Bu bir çalışma notudur, hukuki tavsiye değildir.",
+  "jobs": ["content-designer", "content-marketer", "customer-support-specialist"],
+  "sources": [
+    { "title": "US Bureau of Labor Statistics: interpreters and translators", "url": "https://www.bls.gov/ooh/media-and-communication/interpreters-and-translators.htm", "why": "Makine çevirisinin ardından bir çevirmenin yaptığı düzeltmeyi ve dürüst, yavaş bir iş görünümünü anlatır.", "evidence": "which translators then review in a process called post-editing" },
+    { "title": "DeepL docs: glossaries", "url": "https://developers.deepl.com/docs/customize/managing-glossaries", "why": "Anlaşılan terimlerin bir makine taslağında nasıl zorlanabileceğini gösterir.", "evidence": "Glossaries let you specify exact translations for words and short phrases" },
+    { "title": "DeepL: data security", "url": "https://www.deepl.com/en/pro-data-security", "why": "Bir müşterinin metnini yapıştırmadan önce okunması gereken veri koşullarının türünü gösterir.", "evidence": "DeepL adheres to the GDPR" }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "security",
+  "summary": "XSS by sink, CSP, CSRF and SameSite, token storage trade-offs, OAuth with PKCE in a browser, and supply chain risk.",
+  "signal": "You name the attack and the sink before you name the control. You know what a token in localStorage exposes, and you say which trade-off you accept.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Cross-site scripting depends on the sink: text, attribute, script and URL contexts need different escaping.",
+      "A script that can run on an origin can read anything that origin keeps in localStorage.",
+      "A Content-Security-Policy with frame-ancestors controls which sites may frame your page, and it replaces X-Frame-Options for that purpose.",
+      "Chrome treats a cookie without a SameSite attribute as Lax, which blocks most cross-site POST requests.",
+      "Browser OAuth clients use the authorisation code flow with PKCE, and the OAuth security best practice retires the implicit grant."
+    ],
+    "explain": [
+      "Why escaping by default is not enough when a feature needs HTML from users, and what a sanitiser must do.",
+      "The trade-off between a token readable by JavaScript and a cookie that JavaScript cannot read.",
+      "Why a CSP without unsafe-inline is hard to adopt on old code, and how nonces or hashes solve it.",
+      "How a dependency update can run code at install time, and which controls limit that."
+    ],
+    "lookup": [
+      "The exact syntax of CSP source expressions and their inheritance rules.",
+      "The full list of SameSite behaviours across browsers.",
+      "How to compute a subresource integrity hash for a file.",
+      "The payload list that a sanitiser's test suite uses."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Content Security Policy",
+      "why": "A CSP is the strongest control a frontend team owns, and interviewers ask how to roll one out without breaking the page.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
+      "source": "MDN"
+    },
+    {
+      "topic": "OAuth 2.0 security best current practice",
+      "why": "It defines which flows a browser app must avoid, and why. Most candidates know PKCE by name only.",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9700",
+      "source": "IETF"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "XSS",
+      "meaning": "Cross-site scripting: attacker-supplied data runs as script in the victim's origin.",
+      "say": "The bug was reflected XSS, because the search term went into the page without escaping."
+    },
+    {
+      "term": "CSP",
+      "meaning": "Content Security Policy, a response header that limits which scripts, styles and frames the browser will load or allow.",
+      "say": "We ship the CSP in report-only mode first, so we see the violations before enforcement breaks a page."
+    },
+    {
+      "term": "nonce",
+      "meaning": "A random value, new for each response, that marks a script as trusted by the CSP.",
+      "say": "The server adds a nonce to each inline script, so the policy can drop unsafe-inline."
+    },
+    {
+      "term": "CSRF",
+      "meaning": "Cross-site request forgery: a site makes the victim's browser send a state-changing request to another site.",
+      "say": "The cookie is SameSite Lax, which blocks the cross-site form post that would have done the transfer."
+    },
+    {
+      "term": "SameSite",
+      "meaning": "A cookie attribute that controls whether the cookie is sent on cross-site requests.",
+      "say": "I set SameSite to Strict for the session cookie, since the app never needs it on a cross-site link."
+    },
+    {
+      "term": "PKCE",
+      "meaning": "Proof Key for Code Exchange, which binds an authorisation code to the client that requested it.",
+      "say": "The single-page app uses PKCE, because it cannot keep a client secret."
+    },
+    {
+      "term": "clickjacking",
+      "meaning": "Tricking a user into clicking a page that is hidden inside a frame they did not choose.",
+      "say": "frame-ancestors none stops clickjacking on the payment page, because no other site can frame it."
+    },
+    {
+      "term": "subresource integrity",
+      "meaning": "An attribute that makes the browser check a file's hash before it runs the file.",
+      "say": "The CDN script carries an integrity hash, so a changed file will not load."
+    },
+    {
+      "term": "supply chain attack",
+      "meaning": "An attack that enters through a dependency, a build tool or a package maintainer's account rather than through your code.",
+      "say": "We commit the lockfile and install with npm ci, which limits what a changed dependency can pull in."
+    },
+    {
+      "term": "postMessage",
+      "meaning": "A browser API that sends a message between windows or frames, which the receiver must validate by origin.",
+      "say": "The listener checks event.origin before it acts on the message."
+    },
+    {
+      "term": "DOM sink",
+      "meaning": "A DOM API that interprets its input as markup, code or a URL, such as innerHTML or a script's src.",
+      "say": "Every value that reaches a DOM sink is checked, because the sink decides what the input means."
+    }
+  ],
+  "ai": {
+    "scenario": "A single-page app shows user comments and signs users in with a third-party identity provider. You have to propose the token storage and a CSP for the release.",
+    "context": [
+      "The framework and where the page renders user content",
+      "The authentication flow in use, and the API's origin",
+      "Any third-party scripts the page loads today",
+      "The current response headers and whether a CSP exists"
+    ],
+    "weak": "Make my login secure.",
+    "strong": "Act as a web security reviewer. Assume an attacker can inject one script into a comment.\n\nGoal: propose the token storage and a CSP for the comment page and sign-in.\nContext: React single-page app on app.example.test. The API is on api.example.test, same site. Comments are plain text. Sign-in uses the OpenID Connect authorisation code flow. Current code stores the access token in localStorage. The page loads an analytics script from a third-party host.\n\nTasks:\n1. Explain what an injected script could read in the current design, quoting the storage line.\n2. Propose a token design with a cookie option and an in-memory option, with the trade-off of each.\n3. Write a Content-Security-Policy for the page that does not use unsafe-inline, and list the script the analytics tag would need.\n\nOutput: a table of findings, then the header value, then the code change.\nConstraints: no new dependency, sign-in stays on the identity provider, no change to the API contract.\nIf a fact is not in the context, write UNKNOWN instead of guessing.",
+    "why": [
+      "Stating the attacker's position makes the model reason about what a script can reach.",
+      "Quoting the storage line keeps the answer tied to the real code.",
+      "Asking for two token options makes the trade-off visible instead of a single answer.",
+      "The no unsafe-inline rule and the UNKNOWN exit stop it from weakening the policy or guessing."
+    ],
+    "checks": [
+      "Did you say what the attacker can already do?",
+      "Did you give the origins of the page and the API?",
+      "Did you name the current storage or code you want reviewed?",
+      "Did you forbid the shortcuts that would weaken the control?",
+      "Did you ask for each trade-off, not only the answer?",
+      "Did you allow the model to answer UNKNOWN?"
+    ],
+    "verify": [
+      "Inject a test payload in a staging comment and confirm the CSP blocks it in the browser console.",
+      "Read the response headers with devtools or curl and confirm the policy string is the one you reviewed.",
+      "Run the report-only policy for a day in staging and read every violation.",
+      "Check the token in the storage panel and confirm the cookie flags: HttpOnly, Secure and SameSite."
+    ],
+    "human": [
+      "Which token design the business accepts, given the risk and the support load.",
+      "Whether the third-party analytics tag is worth the policy exception it needs.",
+      "Who approves a change to the policy, and how fast it can be rolled back."
+    ]
+  },
+  "find": [
+    {
+      "need": "The current rules for a browser OAuth client",
+      "how": "Read the best current practice document and check its flow table before you write the client.",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9700",
+      "source": "IETF"
+    },
+    {
+      "need": "The directives and syntax of a CSP",
+      "how": "Read the reference page for each directive, then test the policy in report-only mode.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
+      "source": "MDN"
+    },
+    {
+      "need": "The top risk categories for web applications",
+      "how": "Read the current list and map each category to a control in your app.",
+      "url": "https://owasp.org/Top10/",
+      "source": "OWASP"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A reviewer finds a token in localStorage. What is the risk, and what do you change?",
+      "level": "mid",
+      "listening": "You say which attack reads the token, and you know the cookie option is not free.",
+      "answer": "Any script that runs on the origin can read localStorage. So a single XSS bug can copy the token and use it from another machine until it expires. The fix depends on the architecture. If the API shares a site with the app, I would move the session to an HttpOnly cookie with Secure and SameSite set, and protect state-changing requests against CSRF. If the API is separate, I would keep the access token in memory and refresh it through a cookie on the auth domain. Both options have costs. A cookie needs CSRF handling, and an in-memory token is lost on reload. I would not claim that either option stops XSS. Both only limit what an XSS bug can take.",
+      "followups": [
+        "What does SameSite Lax protect against?",
+        "How would you refresh an in-memory token after a reload?"
+      ],
+      "redflags": [
+        "Says localStorage is safe because it is not a cookie",
+        "Moves the token to a variable and calls it fixed"
+      ]
+    },
+    {
+      "q": "How do you add a Content-Security-Policy to a large existing site without breaking it?",
+      "level": "senior",
+      "listening": "You plan the rollout, the inventory of scripts, and the exceptions.",
+      "answer": "I start with an inventory. Every inline script, every third-party tag and every eval-style call is a violation waiting to happen, so I find them first. Then I deploy the policy in report-only mode with a reporting endpoint, and I read the violations for a full release cycle. For inline code I add nonces that the server generates per response. For third parties I either load them from an allowed origin or remove them. I enforce the policy only when the reports are clean for the critical pages. The trade-off is time, and an enforcing policy that has not been trialled will break checkout. So the rollout order matters more than the header itself.",
+      "followups": [
+        "How do nonces interact with caching?",
+        "Who owns the exceptions list?"
+      ],
+      "redflags": [
+        "Adds unsafe-inline to make the report quiet",
+        "Enforces first and fixes later"
+      ]
+    },
+    {
+      "q": "Your team wants to render Markdown from users. What do you check?",
+      "level": "mid",
+      "listening": "You name the sink and the sanitiser, and you test with a payload.",
+      "answer": "Markdown becomes HTML, so it is a DOM sink. I would render it with a parser that does not pass raw HTML through, and I would sanitise the output with an allowlist of tags and attributes before it reaches the DOM. Links need a scheme check, so javascript: and data: URLs are rejected. Images should not load from arbitrary hosts without a policy decision. Then I test the pipeline with a short set of known payloads, in the unit tests and in the browser. The trade-off is that a strict allowlist removes some formatting users expect, and that is a product decision, not only a security one.",
+      "followups": [
+        "Why is an allowlist better than a blocklist?",
+        "Where would you run the sanitiser, on the server or in the browser?"
+      ],
+      "redflags": [
+        "Trusts the parser to be safe by default",
+        "Uses a regular expression to strip script tags"
+      ]
+    },
+    {
+      "q": "What is the difference between XSS and CSRF, and why do the defences differ?",
+      "level": "junior",
+      "listening": "You separate who runs the code from who makes the request.",
+      "answer": "In XSS, the attacker's script runs inside my site, so it can read the page, the storage and the DOM. The defence is to keep data out of script: escape output, avoid unsafe sinks, and limit what scripts may run with a policy. In CSRF, the attacker cannot read my page. The attacker only makes the victim's browser send a request, and the browser attaches the cookies. The defence is to stop the browser from attaching cookies to cross-site requests, with SameSite, and to require a value the attacker cannot forge, such as a token in the request. The two defences differ because one stops hostile code and the other stops hostile requests. A strong CSP does not help against CSRF, and SameSite does not help against XSS.",
+      "followups": [
+        "Does a SameSite cookie protect a request from a sibling subdomain?",
+        "Why does a CSRF token not help against XSS?"
+      ],
+      "redflags": [
+        "Treats the two as the same bug",
+        "Says a CSP alone prevents CSRF"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "OWASP Top 10",
+      "url": "https://owasp.org/Top10/",
+      "source": "OWASP",
+      "why": "The risk categories that interviewers and auditors use as a shared vocabulary."
+    },
+    {
+      "kind": "docs",
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Escaping rules by context, with the sinks that need care."
+    },
+    {
+      "kind": "docs",
+      "title": "Content Security Policy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
+      "source": "MDN",
+      "why": "The reference for each directive and its behaviour in report-only mode."
+    },
+    {
+      "kind": "article",
+      "title": "OAuth 2.0 Security Best Current Practice",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9700",
+      "source": "IETF",
+      "why": "The rules for browser and native clients, written by the working group that owns the protocol."
+    },
+    {
+      "kind": "docs",
+      "title": "Clickjacking Defense Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Frame controls and their limits, in one page."
+    }
+  ]
+}

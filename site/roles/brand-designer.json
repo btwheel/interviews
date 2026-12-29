@@ -1,0 +1,120 @@
+{
+  "id": "brand-designer",
+  "title": "Brand Designer",
+  "also": ["Identity Designer", "Visual Designer", "Brand Identity Lead"],
+  "line": "Turns a brand idea into colours, type and logos that work in every place people see them.",
+  "real": "They do not hire someone to make a pretty logo. They want a person who can defend every colour with a reason, and who notices the 12 px caption that fails before the client prints a thousand copies.",
+  "levels": {
+    "junior": "Builds the assets from a system someone else made. Checks each file at its real size, exports the right formats and reports the contrast of any colour it did not choose.",
+    "mid": "Owns one part of the system, such as the type scale or the colour tokens. Writes the rule for each use, and defends it when a stakeholder wants the brand colour on the small print.",
+    "senior": "Owns the look of the whole brand across print, product and social. Decides when the system changes, says no to a campaign that breaks the logo rules, and keeps the palette stable for years."
+  },
+  "rounds": [
+    { "name": "Portfolio review", "tests": "How you explain a decision, and whether the work survives a question about why this colour.", "prepare": "Bring three pieces where you can name the problem, the constraint and what you cut." },
+    { "name": "Palette case", "tests": "How you check a palette against the real uses before you defend it, not after.", "prepare": "Practise a palette with ten uses: a button, a caption, a logo on dark, a badge. Measure every pair." },
+    { "name": "Critique round", "tests": "Whether you judge work by its job, not by taste, and take a critique of your own work.", "prepare": "Prepare to walk through one piece you would change now, and why, in two minutes." },
+    { "name": "Work with developers and printers", "tests": "How you hand over tokens and specs so the product matches the file, and what you do when it does not.", "prepare": "Know one case where a screen or a press rendered your colour differently, and what you changed in the spec." },
+    { "name": "Founder or head of brand", "tests": "Whether you connect the identity to what the company sells and to the cost of a wrong choice.", "prepare": "Know the audience and one place where the current identity fails them." }
+  ],
+  "numbers": [
+    { "name": "Contrast ratio", "how": "Lighter relative luminance plus 0.05, divided by darker relative luminance plus 0.05.", "trap": "Checking the swatch on white in the design tool, while the card behind the text is cream. The ratio changes with the real background." },
+    { "name": "Minimum for normal text", "how": "The ratio that normal text needs under WCAG 2.2 level AA: 4.5 to 1.", "trap": "Calling 4.45 to 1 a pass because it rounds up to 4.5 on the slide." },
+    { "name": "Minimum for large text", "how": "The ratio for text at 24 px or larger, or 18.66 px bold: 3 to 1.", "trap": "Using the 3 to 1 rule for a 14 px caption because it looks big on the poster." },
+    { "name": "Dark background pairs", "how": "Each colour pair tested on the background it really sits on, including photos and dark mode.", "trap": "A logo that passes on a dark mock-up can fail the tagline set in the same green at 12 px." }
+  ],
+  "words": [
+    { "term": "Contrast ratio", "meaning": "The ratio between the lighter and darker colour, from 1 to 1 up to 21 to 1." },
+    { "term": "Relative luminance", "meaning": "The brightness of a colour on a scale from 0 to 1, after the gamma curve is removed." },
+    { "term": "WCAG 2.2", "meaning": "The current W3C guideline for web accessibility, with success criteria at levels A, AA and AAA." },
+    { "term": "Normal text", "meaning": "Text smaller than 24 px, or smaller than 18.66 px when bold. It needs 4.5 to 1." },
+    { "term": "Large text", "meaning": "At least 24 px, or 18.66 px bold. It needs only 3 to 1." },
+    { "term": "Non-text contrast", "meaning": "Icons, borders and graphics that carry meaning need 3 to 1 against the background." },
+    { "term": "Colour token", "meaning": "A named value, such as text-primary, that a product reads from one file instead of a hex code." },
+    { "term": "Use table", "meaning": "A list of every place a colour is used, with its size, background and tested ratio." },
+    { "term": "Logo lockup", "meaning": "The logo with its wordmark and tagline as one fixed unit, with rules for each size." },
+    { "term": "Clear space", "meaning": "The empty margin around a logo that no other element may enter." }
+  ],
+  "questions": [
+    { "level": "junior", "q": "How do you check that a text colour is readable?", "listening": "The ratio formula, the size rule, and the real background, not the design tool default.", "answer": "I start with the background the text really sits on, not the one in the file. Then I measure the ratio with a tool that uses the WCAG formula, and compare it with 4.5 to 1 for normal text. If the text is large, at 24 px or 18.66 px bold, 3 to 1 is enough. A 12 px caption in light grey often fails even when it looks fine on my screen. I also check the other states of the same element: hover, disabled and error. Last, I look at the result in a bright room and on a cheap phone, because a passing ratio is a minimum and not a guarantee that people will read it comfortably. If it fails, I darken the colour a little, measure again and keep the hue, so the brand still looks like the brand.", "followups": ["What about text on a photo?", "Why do you measure again after a small darkening?"], "redflag": "Judges contrast by eye or uses a random online tool without the WCAG formula." },
+    { "level": "junior", "q": "A client wants the logo green on a printed brochure. On screen it looks right, but the proof is duller. What do you do?", "listening": "Checks the colour profile and the proof before changing the file, and explains the gap.", "answer": "I would not change the file first. I ask which profile the print shop uses and how the colour was specified. Screens use RGB light, and presses use inks, so some bright greens and oranges cannot be printed at all. I ask for a proof on the paper they will use, and I compare it with an old printed item, not with the screen. If the printer uses spot inks, I specify the colour by its ink reference as well as by its values. If the proof is still duller, I explain the gap in one sentence: the screen shows more light than the paper can. I do not change the brand colour to hide a printer's limit. The printer has to match the brand, and the brand does not have to match the screen.", "followups": ["What if the client insists on the screen colour?", "Who pays for a second proof?"], "redflag": "Adjusts the RGB value until the screen looks right, without asking about the print process." },
+    { "level": "junior", "q": "How do you choose a typeface for a brand that has to work on a phone and on a poster?", "listening": "Separates the licence and the size range from taste, and tests the face at the sizes it will really be used.", "answer": "I start with the use, not the look. A phone needs a face that stays clear at 14 px and in a long paragraph. A poster needs the same family at a size where small details of the letters are visible from a distance. I check the licence for each use: app, web, print and any embedding in a video are often separate. Then I set the type scale, which means a few fixed sizes, not one size per screen. I put the real headline, the real body text and a real caption side by side on the phone and in the print proof. If the caption at the smallest size loses its character, I choose a face with a larger x-height or drop the caption to a size the users can read. The face is chosen by what happens at 14 px, not in the specimen sheet.", "followups": ["How many sizes would you allow in a type scale?", "What do you do if the licence costs too much?"], "redflag": "Picks the typeface from a specimen sheet and never looks at it at the smallest size." },
+    { "level": "mid", "q": "How do you build a colour system that works in the product, in print and in dark mode?", "listening": "Tokens with roles, not names, and one test per pair on each surface.", "answer": "I start from roles, not names. A token called text-primary means the main text colour on the main background, and I do not call it dark green. Each role gets a value for each surface: light, dark and print. Then I test every pair that a role can make, but only the pairs the product really uses. Pairs that never appear are not in the matrix. Developers get the tokens as one file, so the product and the logo use the same numbers. The main risk is a state nobody designed, such as a dark badge on a dark card in dark mode. The matrix catches that before release. When a role has no value that passes on one surface, I change the role or the surface, not the rule.", "followups": ["How many pairs does a matrix like this usually have?", "Who approves a new token?"], "redflag": "Lists colours with names like blue-2 and dark-green, and no rule for where each one goes." },
+    { "level": "mid", "q": "A marketing lead wants white headline text on a photo. The brand green is the background of the banner. What do you say?", "listening": "Tests the real pixels behind the text and offers a fix that keeps the look.", "answer": "I ask for the exact photo and the place where the text sits, because a photo is not one colour. I sample the darkest and the brightest area behind the text, since the lowest ratio decides the result. White text often passes on the dark part and fails on a bright sky. I offer three options: a dark overlay with a known opacity, a move of the text to a darker area, or a larger text size that uses the 3 to 1 rule. A soft shadow is the weakest option, because it is hard to measure and it changes the look. I put the measured ratio beside the photo, so the lead can see the number. If an overlay is needed, I show it at two strengths, so the lead chooses the look and the rule does not change.", "followups": ["What if the photo changes every week?", "How do you measure a gradient behind the text?"], "redflag": "Says white works on any photo, or guesses the contrast by looking at the image." },
+    { "level": "mid", "q": "A stakeholder says the grey caption is fine because it is meant to be subtle. How do you respond?", "listening": "Separates subtle from unreadable, and offers a grey that is both.", "answer": "Subtle and unreadable are different things. A caption can be quiet through its size, weight and position, and still pass 4.5 to 1. I show the stakeholder the grey from the design, which gives 3.66 to 1 on the cream background, next to a darker grey that gives 5.48 to 1. Both are printed at the real size on a phone. The difference is small, and most readers will not notice it, which is the point: the darker grey still looks quiet, but it is readable. Then I ask who the caption is for. If it carries a price, a date or a legal line, the rule is not a matter of taste. We agree in advance which text counts as small print, so the argument is about the rule, not about my opinion.", "followups": ["What if the stakeholder is the founder?", "How do you show the difference without a long meeting?"], "redflag": "Argues only about taste, with no ratio and no real-size example." },
+    { "level": "senior", "q": "Your brand colours fail in three places. How do you decide what to change first?", "listening": "Ranks by reach and by who is excluded, not by the designer's favourite.", "answer": "I count where each failure appears. A failing headline on the home page reaches more people than a failing line in a rarely opened footer, but a failure in the checkout text matters most, because a person who cannot read the price cannot finish the task. So I rank by how many people meet the text and how much the task depends on it. Then I look for the smallest fix. Often one role value changes, such as the caption grey, and it fixes every place that uses that role. A failure that needs a brand decision, such as the rule for amber text, goes to the brand owner with the numbers, not as a surprise in a review. I also write down what I will not change, so the team knows the logo itself is safe.", "followups": ["What if the checkout team wants all three fixed this week?", "How do you tell the brand owner the cost of waiting?"], "redflag": "Fixes the most visible element first, without asking who reads it or what the task needs." },
+    { "level": "senior", "q": "How do you keep a palette stable for years when marketing wants a new colour every quarter?", "listening": "Keeps a few rules that do not move, and lets the rest change inside them.", "answer": "I keep a small core: one ink, one paper, one primary colour, and a tested partner for each. Everything else is an accent that belongs to a campaign. A campaign may use the accent for a background shape, but never for small text unless the pair has passed the use table. I ask for the campaign message before the colour, because the question is what the campaign must say, not which colour is new. Every new colour goes through the same test as the old ones. If it fails, the answer is no, or the colour is used only where it passes. This takes a little longer for the team, and in return the logo stays recognisable, the print runs stay consistent and the next designer does not have to rebuild the palette.", "followups": ["What do you do when a campaign colour becomes the brand colour?", "How do you retire an old colour?"], "redflag": "Says the brand should follow the trend each quarter, with no fixed core and no test." },
+    { "level": "senior", "q": "You join a company whose founder designed the logo. How do you handle a disagreement about the identity?", "listening": "Accepts the history of the logo, and moves the argument from taste to the job the logo must do.", "answer": "I start by asking what the logo was for when the founder made it, and what has changed since. Founders often know a reason that no document records, and I want that reason before I propose a change. Then I bring the same use table, with real places where the logo appears: the app icon, an invoice, a sales deck, a 16 px favicon. If the mark is unclear at 16 px, that is evidence, not an opinion. I propose the smallest change that solves the problem and keep the founder's core shape. If the founder still says no, I accept it in writing with the failing places listed, so the cost is visible when someone raises it later.", "followups": ["What if the founder asks you to redraw the whole logo?", "When do you walk away from a project?"], "redflag": "Treats the founder's logo as wrong without asking what it was designed to do." }
+  ],
+  "case": {
+    "title": "The colour that looks fine",
+    "minutes": 25,
+    "brief": "You join a company that sells a bike repair app to city riders. The logo is green, the text is ink on cream, and the team wants one colour system before the next release. The table lists where each colour is used. Check every pair against WCAG 2.2: 4.5 to 1 for normal text, 3 to 1 for large text and for graphics. Decide what to change.",
+    "table": {
+      "head": ["Use", "Size", "Background", "Contrast ratio", "Result"],
+      "rows": [
+        ["Body text, ink", "16 px", "Cream #FAF7F2", "13.85", "Passes"],
+        ["Caption, grey #7A8288", "12 px", "Cream #FAF7F2", "3.66", "Fails 4.5 to 1"],
+        ["Badge text, amber #E0A526", "14 px", "Cream #FAF7F2", "2.05", "Fails 3 to 1"],
+        ["Button label, white on green", "16 px bold", "Green #2F7D5B", "4.99", "Passes"],
+        ["Link, green", "14 px", "Cream #FAF7F2", "4.67", "Passes"],
+        ["Logo tagline, green", "12 px", "Dark #0F1B1E", "3.52", "Fails 4.5 to 1"],
+        ["Logo mark, green", "48 px", "Dark #0F1B1E", "3.52", "Passes 3 to 1"]
+      ]
+    },
+    "ask": "Which rows fail, what is the first thing you change, and how will you know that the fix works?",
+    "points": [
+      "Reads 13.85, 4.99 and 4.67 as passes, and the 3.66 caption as a fail, using the 4.5 to 1 rule.",
+      "Notices that the amber text at 2.05 fails even the 3 to 1 rule for graphics, so amber cannot carry text on cream.",
+      "Sees that the logo mark passes 3 to 1 at 3.52, but the 12 px tagline in the same green fails 4.5 to 1.",
+      "Changes the caption grey to #5E666B, which reaches 5.48 to 1 on cream and still looks quiet.",
+      "Uses ink on amber at 6.75 to 1 for badges, and a lighter green #5FB58A at 7.08 to 1 for text on dark.",
+      "Measures every changed pair again, not only the three that failed, and reports the count of failing pairs."
+    ],
+    "model": "The logo passes, and the three failures are in the small print. The caption grey #7A8288 gives 3.66 to 1 on cream. Normal text needs 4.5 to 1, so the caption fails, even though it looks light and fine. Amber text #E0A526 on cream gives 2.05 to 1. That fails the 3 to 1 rule for large text and graphics too, so amber cannot be a text colour on cream. The green tagline on the dark logo background gives 3.52 to 1. That passes for the mark, which is a graphic, but not for 12 px text in the same colour. I would change three things, and only three. First, the caption grey becomes #5E666B, which gives 5.48 to 1 on cream and still looks quiet. Second, amber stays a fill: ink text on amber gives 6.75 to 1 for badges. Third, the tagline on dark uses a lighter green, #5FB58A, which gives 7.08 to 1. I measure every pair again after the change, not only the three failures, and I recheck the button, which passes at 4.99 to 1 with little margin. The measure of success is the number of failing pairs in the use table, with a target of zero.",
+    "trap": "Many candidates say the logo is fine and move on. The mark passes the graphics rule, so it looks correct on the page, but the small tagline in the same colour fails the text rule."
+  },
+  "proof": [
+    "A colour palette with a use table: every pair, its ratio, and the change you made, shown as a before and after. Remove any client colour you are not allowed to show.",
+    "A logo or identity you adapted for a small size: show the 16 px version next to the original, and say where the small version stops being clear.",
+    "A one-page brand rule sheet for a small brand: colour roles, one forbidden pairing with the reason for it, and a real layout that shows the rule in use."
+  ],
+  "ai": {
+    "helps": "AI is quick at computing contrast ratios for a list of pairs, writing a use table, and listing the states a button can be in. Ask it to show each formula step, then check the numbers with a second tool.",
+    "breaks": "It gives colour names and hex codes that look plausible but fail the ratio. It quotes a WCAG number from memory, mixes the 2.0 and 2.2 wording, and calls a logo accessible without ever seeing the real background behind it.",
+    "prompt": "You are a brand designer reviewing a colour system for a [product type] aimed at [audience]. Brand colours: [list each hex value with its role]. Surfaces where they appear: [list each surface, its background hex, and the text size and weight].\n\nDo this in order:\n1. For each text and graphic pair, compute the WCAG 2.2 contrast ratio with the formula, and show the two relative luminances.\n2. Mark each pair as a pass or a fail: 4.5 to 1 for normal text, 3 to 1 for large text and for graphics.\n3. For each failure, propose one value change that keeps the hue, and recompute the ratio.\n4. List three places where the real background differs from the one in the file.\n5. Say which numbers you are unsure of, and why.\n\nCite a guideline only with its section number. If a value is missing, ask me before you compute.",
+    "check": [
+      "Recompute each ratio with an independent contrast tool and compare the two values to two decimal places.",
+      "Check that the large-text rule is not used for a small size: 24 px, or 18.66 px bold, is the limit.",
+      "Look at the design on the real background behind the text, not on the white artboard the file opens on."
+    ]
+  },
+  "ask": [
+    { "q": "Which logo or colour decision did you defend, and what did you lose?", "why": "If nobody can name a loss, the decisions were taste, not reasoning." },
+    { "q": "What do you check before a brand colour goes into print?", "why": "A clear list shows that the designer has met the printer's limits. A vague answer means the colours were never tested beyond the screen." },
+    { "q": "Who signs off a brand change, and what happens when they disagree with you?", "why": "The answer shows whether you can work through approval steps, or whether the decision lives in one person's head." }
+  ],
+  "plan": [
+    "Day 1: take the brand guides of two companies you like, and list every colour with its use. Note where the guide gives a rule and where it only gives a mood.",
+    "Day 2: open a bank's web page and measure its text colours with a contrast tool. Record each pair, its size and the ratio, and check it against 4.5 to 1.",
+    "Day 3: take one logo you know well and place it at 16 px, at 48 px and on a dark photo. Write down the size where it stops being clear.",
+    "Day 4: write a one-page colour rule for a small brand, with a use table, two failures and one fix for each. Keep it short enough to read in a minute.",
+    "Day 5: explain the palette case aloud in 90 seconds to someone outside design, then ask them which number they remember. Fix the sentence they missed."
+  ],
+  "own": {
+    "line": "Turns a brand idea into colours, type and logos that work on a phone, a receipt and a poster.",
+    "take": [
+      { "skill": "Contrast check on every text pair", "use": "Before your own shop prints a label or a menu, check each text colour against its background, at least 4.5 to 1 for small text." },
+      { "skill": "One palette for web and print", "use": "Choose five colours for your own product, write one hex value and one CMYK value for each, and use only those on the site and packaging." },
+      { "skill": "Test type at the smallest size", "use": "Print your own price tags or receipts at the real size, and read them from a metre away, before you order a thousand." }
+    ],
+    "gap": "This job works with a client's brand and the company's rules. It does not teach you to find a paying client, set a fee, or sell a whole identity to a stranger.",
+    "business": ["design-studio", "online-shop"],
+    "first": "Pick a product you own, list every colour and font it uses in a single page, and check the lowest contrast pair with a free contrast checker."
+  },
+  "sources": [
+    { "title": "Understanding SC 1.4.3: Contrast (Minimum), W3C WCAG 2.2", "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html", "evidence": "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1", "why": "The rule behind 4.5 to 1 for text and 3 to 1 for large text, the thresholds used in the case." },
+    { "title": "Understanding SC 1.4.11: Non-text Contrast, W3C WCAG 2.2", "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html", "evidence": "The visual presentation of the following have a contrast ratio of at least 3:1", "why": "Why logos, icons and borders that carry meaning need 3 to 1, not 4.5 to 1." },
+    { "title": "Understanding SC 1.4.1: Use of Color, W3C WCAG 2.2", "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html", "evidence": "Color is not used as the only visual means of conveying information", "why": "Why a colour alone cannot carry a status, such as an error or a warning badge." },
+    { "title": "GOV.UK Design System: Colour", "url": "https://design-system.service.gov.uk/styles/colour/", "evidence": "You must make sure that the contrast ratio of text and interactive elements in your service meets", "why": "A public design system that treats contrast as a rule to meet, not a suggestion." }
+  ]
+}

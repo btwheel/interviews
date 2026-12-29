@@ -1,0 +1,81 @@
+{
+  "why": {
+    "problem": "The service saves an order, then sends an event to Kafka. The save can work while the send fails. Then risk never reserves the funds, and the warehouse misses the trade.",
+    "fix": "The order row and its event row save in one database transaction. Both save together, or neither does. A relay sends the event to Kafka later, so the event is not lost.",
+    "useWhen": [
+      "Order or payment events that must match a database change",
+      "Sending events to Kafka after a database write",
+      "Keeping services in sync without a two-phase commit"
+    ]
+  },
+  "picture": {
+    "title": "One transaction, then a relay to Kafka",
+    "steps": [
+      {
+        "label": "Save order and event",
+        "note": "One transaction writes the orders row and an outbox row.",
+        "icon": "db"
+      },
+      {
+        "label": "Commit",
+        "note": "Both rows save together, or neither does.",
+        "icon": "check"
+      },
+      {
+        "label": "Relay reads the outbox",
+        "note": "Debezium reads the WAL, or a poller queries the table.",
+        "icon": "stream"
+      },
+      {
+        "label": "Send to Kafka",
+        "note": "Each outbox row becomes one event on a topic.",
+        "icon": "queue"
+      },
+      {
+        "label": "Consumer skips repeats",
+        "note": "Consumers dedup on idempotency-key, since delivery is at-least-once.",
+        "icon": "search"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "The outbox is like a shop's sales ledger",
+    "text": "A shop writes each sale in its ledger first. The order to the warehouse is sent later, from that same ledger page. If the call fails, the sale is still in the ledger, so nothing is forgotten. The analogy stops working here: a relay can send the same event twice after a crash.",
+    "icon": "file"
+  },
+  "cheat": [
+    {
+      "q": "Why not send to Kafka right after saving the row?",
+      "a": "The two writes cannot commit together. The send can succeed while the commit fails, or the commit can succeed while the process dies before the send. Save an outbox row instead."
+    },
+    {
+      "q": "What is the transactional outbox?",
+      "a": "An outbox table in the same database. The business row and an event row commit in one transaction. A relay then sends the event row to Kafka."
+    },
+    {
+      "q": "Polling publisher or log tailing with Debezium?",
+      "a": "Polling queries the outbox table. Debezium reads the WAL with pgoutput. Both are at-least-once. Run only one relay, or each event is published twice."
+    },
+    {
+      "q": "Is Kafka delivery exactly-once?",
+      "a": "No. Restarts and retries can send an event again. The outbox prevents loss after commit, so every consumer must skip duplicates using the idempotency key."
+    },
+    {
+      "q": "How do you deduplicate safely in a consumer?",
+      "a": "Insert the idempotency key into a processed table in the same database transaction as the side effect. A separate Redis check can lose the second step."
+    },
+    {
+      "q": "How do you keep event order?",
+      "a": "Use the business id as the Kafka key, for example the order id. Events of one aggregate share a partition and keep their order. Order is not kept across aggregates."
+    },
+    {
+      "q": "What is the risk of a replication slot?",
+      "a": "If the connector stops, PostgreSQL keeps all WAL since the slot's confirmed position. The disk can fill and the primary database can stop. Alert on retained WAL and inactive slots."
+    },
+    {
+      "q": "Does deleting outbox rows free WAL?",
+      "a": "No. Deletes keep the table small, but the WAL the slot still needs stays until the connector moves on. Delete in batches, and check the slot lag."
+    }
+  ],
+  "remember": "The database and Kafka cannot commit together. Save the event with the data, and send it later."
+}

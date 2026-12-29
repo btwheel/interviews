@@ -1,0 +1,82 @@
+{
+  "why": {
+    "problem": "Without a readiness check, Kubernetes sends traffic to a new Pod that is still starting. A customer placing an order then sees a 502 error.",
+    "fix": "A readiness probe tells Kubernetes when a Pod can take traffic. Orders go only to Pods that are ready, so customers do not see errors while Pods start.",
+    "useWhen": [
+      "Rolling out a new version of an API without errors",
+      "Setting health checks for a service that uses a database",
+      "Debugging a Pod that is Running but gets no traffic",
+      "Scaling a service before the peak hour"
+    ]
+  },
+  "picture": {
+    "title": "How a new Pod starts taking traffic",
+    "steps": [
+      {
+        "label": "Deployment",
+        "note": "Holds the desired number of Pods",
+        "icon": "gear"
+      },
+      {
+        "label": "ReplicaSet",
+        "note": "Creates Pods and keeps the count right",
+        "icon": "server"
+      },
+      {
+        "label": "Startup probe",
+        "note": "Waits until the app has finished booting",
+        "icon": "clock"
+      },
+      {
+        "label": "Readiness probe",
+        "note": "Passes only when the Pod can serve traffic",
+        "icon": "check"
+      },
+      {
+        "label": "Service",
+        "note": "Sends traffic only to ready Pods",
+        "icon": "app"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "Readiness is like a closed sign on a shop door",
+    "text": "The sign stops new customers, while the staff stay inside. Nobody restarts the whole shop because the till is slow. The analogy stops working because a person sets the sign by hand, while a readiness probe runs every few seconds and changes by itself.",
+    "icon": "user"
+  },
+  "cheat": [
+    {
+      "q": "What is the difference between readiness and liveness probes?",
+      "a": "Readiness decides if a Pod gets traffic. If it fails, the Pod leaves the Service endpoints but keeps running. Liveness restarts the container when the process is stuck."
+    },
+    {
+      "q": "Why does a Deployment not run Pods directly?",
+      "a": "A Deployment owns a ReplicaSet, and the ReplicaSet keeps the desired number of Pods running. The controller loop fixes any drift from the desired state."
+    },
+    {
+      "q": "What do maxSurge and maxUnavailable control?",
+      "a": "The speed and safety of a rolling update. With maxUnavailable 0, the ready count never drops below the desired count. maxSurge allows extra Pods during the rollout."
+    },
+    {
+      "q": "Why should a liveness probe not check the database?",
+      "a": "A short database outage would make every Pod restart at once. Caches start empty and the outage gets longer. Put dependency checks in readiness."
+    },
+    {
+      "q": "What is a QoS class and when does it matter?",
+      "a": "The QoS class sets the eviction order under node pressure. Guaranteed Pods, with requests equal to limits, are evicted last. BestEffort Pods are evicted first."
+    },
+    {
+      "q": "Why does a CPU autoscaler fail for a queueing service?",
+      "a": "CPU stays low while requests wait in a queue, so no Pods are added. Scale on in-flight requests or request rate per Pod instead."
+    },
+    {
+      "q": "What does a PodDisruptionBudget protect against?",
+      "a": "Voluntary evictions, such as node drains and upgrades. It does not stop a node crash. A budget with minAvailable equal to the replica count makes a drain hang."
+    },
+    {
+      "q": "Is a Kubernetes Secret secure by default?",
+      "a": "No. Values are only base64-encoded, not encrypted, so anyone who can read the Secret can decode it. RBAC on get and list is the real control."
+    }
+  ],
+  "remember": "Readiness controls traffic. Liveness controls restarts. Never mix them."
+}

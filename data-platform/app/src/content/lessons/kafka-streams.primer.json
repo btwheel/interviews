@@ -1,0 +1,32 @@
+{
+  "oneLine": "Learn how Kafka Streams processes events inside your app, and why joins, time and state can fail quietly.",
+  "know": [
+    "What a Kafka topic and a partition are",
+    "Basic Java, including records and lambdas",
+    "What a key is: the field that decides where a record goes"
+  ],
+  "learn": [
+    "Choose a KStream or a KTable for a given kind of data",
+    "Explain why a stream-table join can return null",
+    "Explain stream time and why a quiet key can stay buffered",
+    "Describe how a state store is restored after a crash",
+    "Count tasks per sub-topology for a topology"
+  ],
+  "words": [
+    {"word": "partition", "meaning": "One part of a topic. Records with the same key go to the same partition."},
+    {"word": "KStream", "meaning": "A stream of separate events. Each record is one fact."},
+    {"word": "KTable", "meaning": "The latest value for each key, like a current state."},
+    {"word": "repartition", "meaning": "Moving records to new partitions, because their key has changed."},
+    {"word": "grace", "meaning": "Extra time after a window ends, when late records are still accepted."},
+    {"word": "stream time", "meaning": "The largest event time seen so far. It moves only when records arrive."},
+    {"word": "changelog", "meaning": "A topic that stores every change to a state store, used to rebuild it."},
+    {"word": "idempotent", "meaning": "Doing the same write twice gives the same result as doing it once."}
+  ],
+  "tips": [
+    "Start with the difference between KStream and KTable. Most questions in this lesson depend on it.",
+    "For each join, ask whether the keys match and whether the partitions match.",
+    "Interviewers often ask why a result is missing. Check stream time, grace and null joins first.",
+    "Do not count tasks as topics times partitions. Count them per sub-topology with topology.describe.",
+    "Run the lab. Remove the dedup line once and watch the test fail. This shows what the test protects."
+  ]
+}

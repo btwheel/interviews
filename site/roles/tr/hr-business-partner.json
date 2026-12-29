@@ -1,0 +1,246 @@
+{
+  "id": "hr-business-partner",
+  "title": "HR Business Partner",
+  "also": ["People Partner", "İK İş Ortağı", "İK Generalist"],
+  "line": "Bir ekibin insan sorununu bir yöneticinin yürütebileceği bir plana çevirir ve nedenin sistem olduğunu ne zaman söylemesi gerektiğini bilir.",
+  "real": "Şirketin polisi ya da çalışanların avukatı olacak birini aramıyorlar. Aynı yöneticinin, aynı ücret farkının ve aynı ayrılma nedeninin üç ekipte tekrarlandığını görebilen ve istifalar birikmeden bir lideri harekete geçirebilen birini istiyorlar.",
+  "levels": {
+    "junior": "Bir vakanın idari işini yürütür: her görüşmeyi kaydeder, geçerli politikayı kontrol eder ve yazıları zamanında gönderir. İşe alım, izin ve uyarı kayıtlarının nerede tutulduğunu bilir ve yöneticinin görüşü alınmadan görüş bildirmez.",
+    "mid": "İki ya da üç ekibin İK desteğini üstlenir. Performans ve devamsızlık vakalarında yöneticilere koçluk yapar, her çeyrek çıkış görüşmesi analizi yapar ve bir örüntüyü hikâyelerle değil sayılarla liderlere taşır. Ücret kararlarını teklif edilmeden önce ücret bandına göre kontrol eder.",
+    "senior": "Bir iş birimi için personel planını şekillendirir: organizasyon tasarımı, ücret stratejisi ve ardıllık planı. Hangi sorunun politika değişikliği, hangisinin bir konuşma gerektirdiğine karar verir ve her değişikliğin maliyetini ve riskini yönetim ekibinin önünde üstlenir."
+  },
+  "rounds": [
+    { "name": "İK lideriyle ön görüşme", "tests": "Adil biçimde kapattığın bir vakayı anlatıp anlatamadığın ve çalıştığın yerdeki yasayı bilip bilmediğin.", "prepare": "Baştan sona bir vaka getir: şikâyet, adımlar, sonuç ve politikada neyi değiştireceğin." },
+    { "name": "Çalışan ilişkileri vakası", "tests": "İki tarafı nasıl dinlediğin, iddiayı olgulardan ayırdığın ve süreç bitmeden yöneticinin karar vermesini nasıl engellediğin.", "prepare": "Yöneticinin çoktan karar verdiği bir şikâyeti çalış. Şikâyet edene ve yöneticiye soracağın ilk üç soruyu yaz." },
+    { "name": "Ayrılma analizi", "tests": "Ekiplere göre ayrılanlar tablosunu nasıl okuduğun, hangi oranı güvendiğin ve küçük bir ekibin sayısı alarm verdiğinde ne yaptığın.", "prepare": "Bu sayfadaki vakayla çalış. Her ekibin oranını ve şirketin oranını hesapla, sonra önce hangi ekibe gideceğini ve nedenini söyle." },
+    { "name": "Lider görüşmesi", "tests": "Kıdemli bir lidere, ekibinin örüntüsünün onun sorunu olduğunu, lideri kaybetmeden nasıl söylediğin.", "prepare": "Bir örüntüyü adlandıran, sayısını veren ve liderin bu ay atabileceği bir adımı öneren üç cümle hazırla." },
+    { "name": "Ücret ve ödül", "tests": "Ücret eşitliğini ve bantları anlayıp anlamadığın ve tek seferlik bir istisnanın şirkete nasıl yayıldığı.", "prepare": "Bir ekip, bandın izin vermediği bir zam istediğinde nasıl yanıt vereceğini ve bunu kimin onaylaması gerektiğini anlat." }
+  ],
+  "numbers": [
+    {
+      "name": "Gönüllü işten ayrılma",
+      "how": "Dönemde kendi isteğiyle ayrılan çalışanların, aynı dönemin ortalama çalışan sayısına bölünüp 100 ile çarpılması.",
+      "trap": "Tüm ayrılanları saymak, iyi insanları başka işverenlere kaptıran bir ekibi gizler. Emeklilikler ve sözleşme bitişleri ise tabloyu olduğundan iyi gösterir."
+    },
+    {
+      "name": "İşten ayrılma oranı",
+      "how": "12 aylık dönemdeki tüm ayrılanların, aynı dönemin ortalama çalışan sayısına bölünüp 100 ile çarpılması.",
+      "trap": "Ortalama yerine yılın tek bir gününün çalışan sayısını kullanmak, yıl içinde büyüyen bir ekibi olduğundan daha istikrarlı gösterir."
+    },
+    {
+      "name": "Küçük ekip tabanı",
+      "how": "Ekibin ayrılanları ve çalışan sayısı birlikte gösterilir, böylece oran hiçbir zaman tabanı olmadan okunmaz.",
+      "trap": "Dört kişilik bir ekipten bir kişinin ayrılması oranı 25 puan değiştirir. Bunu asla bir eğilim gibi ele alıp harekete geçme."
+    },
+    {
+      "name": "Ayrılış anındaki kıdem",
+      "how": "Dönemde ayrılanlar için işe giriş ile çıkış arasındaki medyan ay sayısı, ayrılma nedenine göre ayrılmış olarak.",
+      "trap": "Kısa bir medyan kıdem, kötü bir işe alım profilini, kötü bir ilk yılı ya da kötü bir yöneticiyi gösterebilir. Ayrılma nedeni hangisi olduğunu söyler."
+    },
+    {
+      "name": "Ücret konumu",
+      "how": "Bir pozisyonun ücretinin, bandı içindeki ya da piyasa medyanına göre konumu, yüzde olarak.",
+      "trap": "Piyasa medyanında olmak adil görünür. Ama yeni işe girenler uzun süredir çalışanların üstünde başlıyorsa, medyanın hiç göstermediği bir ücret sıkışması vardır."
+    }
+  ],
+  "words": [
+    {
+      "term": "Employee relations (çalışan ilişkileri)",
+      "meaning": "İK'nın çatışmalar, şikâyetler, disiplin ve bunlar ortaya çıktığında geçerli olan koşullarla ilgilenen kısmı."
+    },
+    {
+      "term": "Grievance (resmî şikâyet)",
+      "meaning": "Bir çalışanın işteki bir sorun hakkında, ücret, muamele ya da çalışma koşulları gibi konularda yaptığı resmî şikâyet."
+    },
+    {
+      "term": "Disciplinary procedure (disiplin süreci)",
+      "meaning": "Davranış ya da performans beklentinin altında kaldığında işverenin attığı resmî adımlar. Uyarılar ve cevap verme hakkı dahildir."
+    },
+    {
+      "term": "Organisation design (organizasyon tasarımı)",
+      "meaning": "Şirketin rolleri, raporlama hatlarını ve karar yetkilerini gruplaması. Böylece iş doğru seviyede yapılır."
+    },
+    {
+      "term": "Pay structure (ücret yapısı)",
+      "meaning": "Her iş seviyesi için ücret bantları kümesi. Her birinde piyasa medyanı ve üzerinde anlaşılan aralık yer alır."
+    },
+    {
+      "term": "Succession plan (ardıllık planı)",
+      "meaning": "Kilit bir role geçebilecek kişilerin adlarıyla listesi ve her birinin kapatması gereken açık."
+    },
+    {
+      "term": "Regretted leaver (kaybetmekten üzüntü duyulan ayrılan)",
+      "meaning": "Şirketin tutmak istediği, ama ayrılmayı seçen kişi. Bu sayı okunacak ilk ölçüdür."
+    },
+    {
+      "term": "Stay interview (kalma görüşmesi)",
+      "meaning": "Henüz iş aramaya başlamadan, mevcut bir çalışanla onu neyin tuttuğu ve neyin ayrılmasına yol açacağı hakkında yapılan görüşme."
+    },
+    {
+      "term": "Change management (değişim yönetimi)",
+      "meaning": "İşin bugünkü yapılışından yeni bir yapılışa, iletişim, eğitim ve destekle planlı biçimde geçiş."
+    },
+    {
+      "term": "Exit interview (çıkış görüşmesi)",
+      "meaning": "Ayrılan biriyle yapılan, neden gittiğini ve neyin onu tutabileceğini soran görüşme. İK cevapları sayabilsin diye kayda geçirilir."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Bir yönetici, bu ay üç kez geç kaldığı için birini işten çıkarmanı istiyor. Önce neyi kontrol edersin?",
+      "listening": "Herhangi bir karardan önce politikayı, kayıtları ve süreci kontrol eder, ilk anlatımı olgu saymaz.",
+      "answer": "Önce politikaya bakarım: disiplin sürecinin geç kalmayla ilgili ne dediğine, yazılı bir standart olup olmadığına ve daha önce uyarı verilip verilmediğine. Sonra kayıtlara bakarım: puantaj kayıtlarına, üç geç gelişin aynı günlere denk gelip gelmediğine ve çalışanın bildirdiği bir doktor randevusu gibi bir nedenin kaydedilip kaydedilmediğine. Yöneticiye çalışana şimdiye kadar ne söylediğini ve çalışanın açıklama fırsatı olup olmadığını sorarım. Dosyada bir uyarı yoksa, sonraki adım işten çıkarma değil, bir görüşmedir. Geç kalma bir sağlık sorunundan ya da bakım yükünden de kaynaklanabilir. Bu yüzden bir şeye kötü davranış demeden önce sorarım. Olguları elde edip yöneticinin de görüşünü almadan sonuç hakkında bir görüş bildirmem.",
+      "followups": ["Çalışan geç kalmanın bir tıbbi teşhisten sonra başladığını söylüyor. Ne değişir?", "Yönetici, çalışana cuma günü işten çıkarılacağını zaten söylediğini söylüyor. Ne yaparsın?"],
+      "redflag": "İlk görüşmede işten çıkarmayı kabul etmek ya da politikayı kontrol etmeden üç geç kalmayı ağır kusur saymak."
+    },
+    {
+      "level": "junior",
+      "q": "Bir şikâyet görüşmesinin notunu, konu iş mahkemesine (tribunal) giderse geçerli kalacak şekilde nasıl yazarsın?",
+      "listening": "Olguları, tarihleri ve kimin ne dediğini kaydeder ve notun dışında görüşleri tutar.",
+      "answer": "Notu aynı gün, ayrıntılar tazeyken yazarım. Tarihi, kimlerin katıldığını, çalışanın kendi sözleriyle şikâyetini ve sorulan soruları içerir. Herkesin ne dediğini mümkün olduğunca sözlerine yakın kaydederim. Bir şey benim kendi görüşümse, bunu görüş olarak işaretlerim ya da çıkarırım. Birinin yalan söylediğini asla yazmam. Bana verilen belgeleri ve istediğim ama alamadığım belgeleri not ederim. Sonunda bir tarihle ne olacağını yazarım ve notu belirli bir sürede hata kontrolü için çalışana gönderirim. Çalışanın düzeltebileceği bir not, göremediği bir nottan daha güçlüdür. Odada olmayan biri notu aylar sonra okuyacak, bu yüzden her satır kendi başına anlaşılır olmalı.",
+      "followups": ["Çalışan notu itiraz ediyor ve sözlerini değiştirdiğini söylüyor. Ne yaparsın?", "Yönetici, çalışandan önce senin notlarını okumak istiyor. Evet mi hayır mı?"],
+      "redflag": "Notlara kişi hakkında görüş yazmak ya da sorulanı ve cevaplananı kaydetmemek."
+    },
+    {
+      "level": "junior",
+      "q": "Bir işten ayrılma sayısını anlamlı kılan nedir?",
+      "listening": "Sabit bir tanım, gösterilen bir taban ve nedene göre ayrım.",
+      "answer": "Formül her seferinde aynı olmalı. İşten ayrılma oranı, on iki ayda ayrılanların aynı dönemdeki ortalama çalışan sayısına bölünüp 100 ile çarpılmasıdır. Tanım değişirse eğilim yanıltıcı olur. Sonra taban görünür olmalı. 40 kişilik bir ekipte on ayrılan yüzde 25 eder, ama 200 kişilik bir ekipte beş ayrılan yüzde 2,5. Yalnızca oranı gören bir kurul hangisine baktığını bilemez. Sonra nedene ve hizmet süresine göre ayırırım. İlk yılındaki gönüllü ayrılanlar genelde işe alıma ya da oryantasyona işaret eder. Birkaç yıl sonra gönüllü ayrılanlar genelde ücrete, terfiye ya da yöneticiye işaret eder. Fazla personel nedeniyle çıkarmalar ve sözleşme bitişleri farklıdır, bunları ayrı gösteririm. Bir şey sunmadan önce verinin eksiksiz olduğunu kontrol ederim: eksik bir ayrılma nedeni tarafsız bir cevap değil, bir boşluktur.",
+      "followups": ["Şirket, kardeş bir şirkete geçen kişiyi ayrılan olarak sayıyor. Bu doğru mu?", "Ayrılanların yüzde 40'ında ayrılma nedeni boş. Ne raporlarsın?"],
+      "redflag": "Tüm şirket için tek bir yıllık oran raporlamak, taban, tanım ya da ayrım olmadan."
+    },
+    {
+      "level": "mid",
+      "q": "Çıkış görüşmelerinde ücret deniyor, ama bizim ücretlerimiz piyasa medyanında. Sonraki adımın ne?",
+      "listening": "Ücret değiştirmeden önce belirtilen nedeni veriyle test eder ve ücret sorununun hangi düzeyde olduğunu arar.",
+      "answer": "Ücret, ayrılan biri için verilebilecek en kolay nedendir ve piyasa medyanı kimin mutsuz olduğunu göstermez. Ücret konumunu seviye, ekip ve kıdeme göre ayırırım. Medyan sıkışmayı gizleyebilir: yeni işe girenler bandın üst kısmından başlar, üç yıldır kalan insanlar ise aynı işi yapan yeni gelenlerden daha az kazanır. Durum buysa şikâyet adaletle ilgilidir ve piyasa medyanını yükseltmek bunu düzeltmez. Ayrılanların nereye gittiğine de bakarım: başka yerde daha yüksek bir banda geçmek bir ücret hikâyesidir, ama başka bir yöneticiye ya da farklı bir işe geçmek değildir. Herhangi bir değişiklikten önce liderlere ayrımı, düzeltmenin maliyetini ve neyi çözmeyeceğini sunarım. Ancak o zaman, ayrılma oranını yeniden kontrol edeceğimiz bir tarihle ücret önerisi getiririm.",
+      "followups": ["Liderler ücret gözden geçirmesinin çok pahalı olduğunu söylüyor. Bunun yerine ne önerirsin?", "İki ayrılan, daha fazla ücret için ayrıldıklarını söylüyor. Bunu nasıl doğrularsın?"],
+      "redflag": "Veriyi önce ayırmadan, çıkış anketi 'ücret' dediği için genel bir ücret artışı önermek."
+    },
+    {
+      "level": "mid",
+      "q": "Kıdemli bir yönetici, bu çeyrek ekip kimseyi kaybedemediği için düşük performanslı birini kilit bir ekipte tutmak istiyor. Ne yaparsın?",
+      "listening": "Performans sürecini ilerletir ve beklemenin maliyetini yöneticiye ve onun üstündeki lidere görünür kılar.",
+      "answer": "Yönetici yerine karar vermem ve vakanın kendi kendine dağılmasına izin vermem. Önce performansa dair kanıtın ne olduğunu sorarım, çünkü kilit bir ekip, harekete geçmeyi hızlandıracak bir nedendir, kaçınmak için bir neden değil. Sonra tarihli bir plan öneririm: net bir hedef, destek ve dört hafta sonra bir değerlendirme, sonucu yazılı olarak. Beklemenin maliyetini anlatırım: ekipteki diğerleri sorunu görür ve ekstra iş yapan insanlar başka yerlere bakmaya başlar. Kıdemli yönetici yine de ertelemek isterse, seçimi adıyla yazılı olarak üstündeki lidere bildiririm. Bir erteleme doğru olabilir, ama o zaman adı ve tarihi belli bir karar olur. Ayrıca kişinin aynı durumdaki herhangi biri gibi davrandığını kontrol ederim.",
+      "followups": ["Düşük performanslı çalışan bu yıl iki kez hastalık izni aldı. Bu tavsiyeni değiştirir mi?", "Kıdemli yönetici, vakayı kayda geçirmeden tutmanı istiyor. Ne dersin?"],
+      "redflag": "Tarihi olmayan bir duraklatmayı kabul etmek ya da yöneticinin sadece sevmediği birini çıkarmak için performans vakası başlatmak."
+    },
+    {
+      "level": "mid",
+      "q": "Sorunu kişiyi değil, sistemi değiştirerek çözdüğün bir insan sorununu anlat.",
+      "listening": "Bir örüntü, bir sayı, sistem değişikliği ve tuttuğunun kanıtı.",
+      "answer": "Önce örüntüyü ver. Örneğin: bir ekipte bir yıl içinde üç yönetici personel kaybetti ve ayrılma nedenlerinin hepsi iş yükünün fazla olduğunu söyledi. Sayıyı göster: 25 kişilik bir ekipten altı ayrılan ve dördünün fazla mesaiyi gerekçe gösterdiği. Sistemde neyi değiştirdiğini anlat: Ekibin iş planını, kapasiteye bakılmadan tek bir kişi belirliyordu ve planlanan iş ekibin yapabileceğinin yaklaşık iki katıydı. Değişiklik, planlama sırasında ekip liderinin sahiplendiği bir kapasite kontrolü ve bir sürüm döneminde yeni iş için sınır oldu. Sonra kanıtı anlat: sonraki iki çeyrekte o ekipte gönüllü ayrılan olmadı ve fazla mesai düştü. Son olarak düzeltemediğin şeyi söyle, örneğin değişikliğe hâlâ katılmayan bir yönetici ve onunla nasıl başa çıktığın.",
+      "followups": ["Yönetici, değişikliğin verinin değil senin görüşün olduğunu söylüyor. Ne cevap verirsin?", "Düzeltmenin tuttuğunu, şans olmadığını nereden biliyorsun?"],
+      "redflag": "Sayı olmadan anlatmak ya da bir nedene dayanmadan saklama bonusunu çözüm olarak göstermek."
+    },
+    {
+      "level": "senior",
+      "q": "Ücret yapısını değiştirmek mi, yoksa istisnalara izin vermek mi gerektiğine nasıl karar verirsin?",
+      "listening": "İstisnaların maliyetinden ve kuralın adaletinden başlar ve politikayı bir yöneticinin açıklayabileceği bir şey yapar.",
+      "answer": "İstisnaları saymakla başlarım. Beş yöneticiden biri iki yıldır bandın üstünde ödeme yapıyorsa, bant kimsenin izlediği kural değildir ve gerçek politika istisnalardır. Kimin bunu aldığına, nedenine ve nedenin piyasa mı yoksa yöneticinin tercihi mi olduğuna bakarım. Sonra iki yol arasında seçim yaparım. Piyasa değiştiyse bandı, bir maliyet ve tarihle değiştiririm ve değişikliğin kaldırdığı istisnalardan daha pahalıya geldiğini kabul ederim. Bant doğruysa, istisnaları net bir yolla sınırlarım: belgelenmiş bir piyasa gerekçesi, adı belli bir onaylayıcı ve yıllık bir bütçe. Her kuralın bir testten geçmesi gerekir: Bir yönetici, zammı almayan birine, uydurmadan bunu açıklayabilmeli.",
+      "followups": ["Finans, istisnaların bant değişikliğinden daha ucuz olduğunu söylüyor. Haklı mı?", "Uzun süredir çalışan bir personel, neden yeni işe girenin daha fazla kazandığını soruyor. Ona ne dersin?"],
+      "redflag": "Kaç kişinin bandın üstünde olduğunu bilmeden herkese düz bir yüzde zam önermek."
+    },
+    {
+      "level": "senior",
+      "q": "Bir iş birimi 15 işi kesmek istiyor ve buna fazla personel değil, yeniden yapılandırma diyor. Nasıl yanıt verirsin?",
+      "listening": "Şirketin faaliyet gösterdiği yerdeki yasayı bilir ve etiketin süreci belirlemesine izin vermez.",
+      "answer": "Etiket süreci belirlemez. Birleşik Krallık'ta fazla personel nedeniyle işten çıkarmanın kendi yasal adımları vardır: adil seçim ve yasanın istediği danışma süreci. Şirket değişikliğe ne ad verirse versin, bu adımları izlemek zorundadır. Bu yüzden önce üç soru sorarım: Kaç iş risk altında, roller mi gidiyor yoksa sadece o rollerdeki insanlar mı, ve faaliyet gösterdiğimiz yerde yasa hangi danışmayı istiyor? Liderlere, zaman çizelgesinin planlarına değil bu cevaplara bağlı olduğunu söylerim. Sonra birinin kontrol edebileceği bir seçim kriteri kurmalarına yardım ederim ve iş gerekçesini kelimelerle değil, sayılarla isterim. Aceleyle yürütülen bir süreç iş mahkemesinde itiraz edilebilir, bu yüzden maliyeti kazandırdığı zamandan fazla olabilir. Seçenekleri ve zaman çizelgesini veririm ve atlamayı seçtikleri her adımı yazarım.",
+      "followups": ["Lider, rollerin fazla olmadığını, sadece insanların fazla olduğunu söylüyor. Neyi kontrol edersin?", "Lider danışmanın çok uzun sürdüğünü söylüyor. Cevabın ne?"],
+      "redflag": "Yeniden yapılandırma etiketini kabul edip, şirketin faaliyet gösterdiği yerdeki yasayı kontrol etmeden seçime başlamak."
+    },
+    {
+      "level": "senior",
+      "q": "Onayladığın bir İK kararını iş mahkemesi haksız buldu. Ne yaparsın ve liderlik ekibine ne söylersin?",
+      "listening": "Kararın sahibi olur, tam kararı okur ve aynı boşluğun bir sonraki kişiye ulaşmaması için süreci düzeltir.",
+      "answer": "Kararın sahibiyim ve liderlere aynı hafta söylerim. Sonra özeti değil, tam yazılı kararı okurum, çünkü gerekçeler sonuçtan daha önemlidir. Hangi adımın başarısız olduğunu kontrol ederim: soruşturma, kanıt, karar vericinin notları ya da itiraz. Liderlere vakanın paraya ve yönetim zamanına mal olduğunu ve aynı adımın başka vakalarda da kullanılıp kullanılmadığını söylerim. Sonra süreci düzeltirim: başarısız olan adım için bir kontrol listesi, bu süreci kullanan yöneticilere eğitim ve buna dayanan açık vakaların gözden geçirilmesi. Yöneticiyi tek başına suçlamam, çünkü boşluğun geçmesine izin veren bir süreci o izledi. Değişikliği ve tarihini liderlik ekibine bildiririm ve söz veremeyeceğim şeyi de söylerim: başka hiçbir vakaya itiraz edilmeyeceğini.",
+      "followups": ["Kararı veren yönetici artık şirketten ayrıldı. Düzeltme yine de önemli mi?", "Liderlik ekibi, duruşmadan önce sessizce uzlaşmanı istiyor. Ne öneriyorsun?"],
+      "redflag": "Sadece yöneticiyi suçlamak ya da sonucu kötü şans sayıp hiçbir şeyi değiştirmemek."
+    }
+  ],
+  "case": {
+    "title": "Hangi ekip ayrılıyor?",
+    "minutes": 30,
+    "brief": "277 kişilik, beş ekipli bir şirketin İK iş ortağısın. Tablo, son 12 ayda ekiplere göre ayrılanları gösteriyor. Çalışan sayısı yıl boyunca ortalama alınmış. Gönüllü ayrılanlar kendi istekleriyle gitti. Şirketin başkanı kurul için tek bir işten ayrılma oranı istiyor ve sana önce hangi ekibi ziyaret etmen gerektiğini soruyor.",
+    "table": {
+      "head": ["Ekip", "Çalışan sayısı", "Ayrılan", "Gönüllü ayrılan", "Yönetici değişti mi", "Ücret konumu"],
+      "rows": [
+        ["Müşteri desteği", "120", "36", "27", "Evet", "Medyanın altında"],
+        ["Mühendislik", "85", "9", "6", "Hayır", "Medyanın üstünde"],
+        ["Satış", "60", "15", "12", "Evet", "Medyanda"],
+        ["Finans", "8", "2", "2", "Hayır", "Medyanda"],
+        ["Veri", "4", "2", "1", "Evet", "Medyanın altında"]
+      ]
+    },
+    "ask": "Önce hangi ekibi ziyaret edersin ve şirket başkanına tek sayı hakkında ne dersin? Ziyaretten önce istediğin tek veri noktasını söyle.",
+    "points": [
+      "Her ekip için oranı hesaplar: ortalama çalışan sayısına göre ayrılanlar. Destek yüzde 30, satış yüzde 25, veri yüzde 50, mühendislik yüzde 10,6.",
+      "Şirketin yüzde 23,1 olan oranının destek ekibini gizlediğini görür: 120 kişiden 36'sı ayrıldı ve bunların 27'si gitmeyi seçti.",
+      "Veri ekibinin yüzde 50'sinin dört kişiden iki kişi olduğunu fark eder. Yani bir ayrılan daha oranı 25 puan değiştirir.",
+      "Yöneticisi değişen ve değişmeyen ekipleri karşılaştırır: yüzde 22 gönüllü işten ayrılmaya karşı yüzde 9. Ama finans ekibi bu örüntüyü bozar.",
+      "Destek ekibinin ücretinin neden medyanın altında olduğunu ve 27 gönüllü ayrılanın yönetici değişikliğinden önce mi sonra mı ayrıldığını sorar.",
+      "Kurul için, tabanı, tanımı ve gönüllü ile toplam ayrılanlar arasındaki ayrımı taşıyan tek bir sayıyla bitirir."
+    ],
+    "model": "Önce müşteri desteği ekibini ziyaret ederdim. Bu ekibin işten ayrılma oranı yüzde 30: 120 kişiden 36 ayrılan ve bunların 27'si gitmeyi seçmiş. Şirketin yüzde 23,1'lik oranı bunu gizliyor. Veri ekibinin yüzde 50'si dört kişiden iki kişi, finansın yüzde 25'i ise sekiz kişiden iki kişi. Yani ikisi de henüz bir eğilim sayılmaz. Kurul için tek bir sayı veririm: toplam işten ayrılma yüzde 23,1, bunun yüzde 17,3'ü gönüllü ayrılma. Tabanı ve tanımı da gösteririm. Ekipler arasında yönetici değişikliği olan üç ekipte gönüllü işten ayrılma yüzde 22, değişmeyen iki ekipte ise yüzde 9. İlk ihtiyacım olan veri, destek ekibindeki 27 gönüllü ayrılanın, yöneticinin değişmesinden önce mi sonra mı ayrıldığına göre ayrılma nedenleridir.",
+    "trap": "Yüzde 50'lik veri ekibi acil durum gibi görünür. Oysa orada dört kişiden iki kişi var. Gerçek örüntü, 36 ayrılanıyla destek ekibidir."
+  },
+  "proof": [
+    "Gerçek ya da herkese açık bir örnekten tek sayfalık bir ayrılma analizi: tanım, taban, neden ve kıdeme göre ayrım ve alınan aksiyon.",
+    "Kısa bir çalışan ilişkileri vakası, isimsiz: atılan adımlar, tutulan notlar, sonuç ve politikada neyi değiştirirdin.",
+    "Bir iş ailesi için yazılı bir ücret konumu analizi: her rolün bandındaki yeri ve üç seçenek ile maliyetleri."
+  ],
+  "ai": {
+    "helps": "AI, ekibe göre işten ayrılma oranını hesaplamakta, bir şablondan tarafsız bir mektup taslağı yazmakta ve bir vakaya uygulanan politika maddelerini listelemekte hızlıdır. Veri ayıklama ve ilk taslaklarda saat kazandırır.",
+    "breaks": "İş hukukunu ülkesini belirtmeden alıntılar, bir iş mahkemesi kararı uydurur ve politikanın istediği bir adımı atlayan bir fesih mektubu yazar. Yerel kuralı, toplu iş sözleşmesini ya da bir gözden geçirme sözü veren yöneticiyi bilmez.",
+    "prompt": "Politikamıza ve yasaya uygunluğunu kontrol eden kıdemli bir İK iş ortağısın.\n\nBağlam: Biz [ülke]'de [çalışan sayısı] çalışanı olan bir [şirket türü] şirketiyiz. Vaka: [kısa açıklama]. Geçerli politika: [politika adı ve bölümü]. Şimdiye kadarki olgular: [tarihlerle olgular]. Yöneticinin önerdiği işlem: [işlem].\n\nŞunları sırayla yap:\n1. Bu işlemden önce politikanın istediği adımları listele ve bunlardan hangilerinin olgularda eksik olduğunu söyle.\n2. [ülke]'de geçerli yasayı adlandır ve bunun hangi kısmının söz konusu olduğunu belirt. Emin değilsen bunu söyle.\n3. Vakanın itiraz edilebileceği üç yolu ve her birine cevap veren kanıtı listele.\n4. Yönetici için bir sonraki adımı üç cümleyle, bir tarihle yaz.\n\nEksik bir olgu varsa bana sor. Bir yasal kuralı adını ve bölümünü vermeden alıntılama.",
+    "check": [
+      "Asistanın adını verdiği politika bölümünü oku ve söylediği zorunlu adımın orada kelimesi kelimesine yer aldığını kontrol et.",
+      "Her yasal kuralı, asistanın özeti yerine ülkenin resmî metniyle karşılaştır.",
+      "Çalışan hastalık izninde olsaydı ya da son üç ayda bir şikâyette bulunmuş olsaydı cevabın ne olacağını sor."
+    ]
+  },
+  "ask": [
+    { "q": "İlk istifa gelmeden önce bir insan sorununu nasıl öğrenirsin?", "why": "Cevap yıllık bir anketse, şirket sorunu insanlar gittikten sonra duyar." },
+    { "q": "Son bir yılda yöneticisi değişen ekiplerinden hangisi var ve bundan sonra işten ayrılma oranına ne oldu?", "why": "Cevap, şirketin yönetici değişikliğini bir risk sayıp saymadığını ve sonucu ölçüp ölçmediğini gösterir." },
+    { "q": "Bir liderine en son ne zaman ekibinin örüntüsünün bir sorunun nedeni olduğunu söyledin?", "why": "Bunu hiç yapmayan bir İK iş ortağı bir not tutucudur. Soru, liderin tavsiyeye güvenip güvenmediğini gösterir." }
+  ],
+  "plan": [
+    "1. gün: Acas'ın disiplin ve şikâyet süreçleri uygulama kurallarını oku ve bir yöneticinin fesihten önce atması gereken adımları listele.",
+    "2. gün: Bu sayfadaki vakayı süre tutarak çöz, sonra cevaba bakmadan her ekibin oranını yeniden hesapla.",
+    "3. gün: Kendi işinden iki hikâye yaz: sistemi değiştirerek çözdüğün bir insan sorunu ve geç kaldığın bir durum.",
+    "4. gün: Tanıdığın bir ekip için tanımı, tabanı ve nedene göre ayrımı olan tek sayfalık bir ayrılma analizi yaz ve İK'da çalışmayan birine anlat.",
+    "5. gün: Üç soruyu her biri 90 saniye sürecek şekilde sesli cevapla, kendini kaydet ve bir olgu, sayı ya da sonraki adım içermeyen her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Kendi küçük ekibindeki bir insan sorununu uygulayabileceğin bir plana çevirir ve sorunun kişiden değil sistemden kaynaklandığını ne zaman anlayacağını bilir.",
+    "take": [
+      { "skill": "İşe almadan önce yazılı rol", "use": "İlk çalışanını almadan önce işin ne kadar ödediğini, neleri kapsadığını ve nasıl değerlendireceğini yaz, böylece kimse sonra şaşırmaz." },
+      { "skill": "Ayrılış notlarında örüntü", "use": "Kendi ekibinden ayrılan her kişiye kısa ve yazılı bir not sor, nedenleri aya göre say, böylece tekrar eden bir neden erken görünsün." },
+      { "skill": "Düşük performansta adil adım", "use": "Bir yardımcı ya da dışarıdan çalışan anlaştığın işi yapmadığında, işi, tarihi, verdiğin yardımı ve bir sonraki kontrolü yaz, dosyada tut." }
+    ],
+    "gap": "Bu iş bir şirketin ücret kuralları ve politikaları içinde çalışır. Bordro çalıştırmayı ya da bir işi tek başına adil biçimde bitirmeyi öğretmez.",
+    "business": ["office-automation", "recruiting"],
+    "first": "Son üç ayda seninle çalışmayı bırakan ya da ayrılan bir yardımcının ya da dışarıdan çalışanın verdiği nedeni yaz ve tekrar eden nedeni bul."
+  },
+  "sources": [
+    {
+      "title": "Employee turnover and retention factsheet, CIPD",
+      "url": "https://www.cipd.org/uk/knowledge/factsheets/turnover-retention-factsheet/",
+      "evidence": "Employee turnover can have a negative impact on an organisation",
+      "why": "Birleşik Krallık'taki İK meslek kuruluşu, personel devrinin neden önemli olduğunu ve işverenlerin insanların neden ayrıldığını bilmesi gerektiğini anlatır."
+    },
+    {
+      "title": "Acas Code of Practice on disciplinary and grievance procedures",
+      "url": "https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures",
+      "evidence": "is the minimum an employer should follow for handling these issues at work",
+      "why": "İş mahkemelerinin bir fesih ya da şikâyeti değerlendirirken dikkate alabileceği Birleşik Krallık uygulama kuralıdır."
+    },
+    {
+      "title": "Equality Act 2010, section 39, employers",
+      "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/39",
+      "evidence": "by subjecting B to any other detriment",
+      "why": "Birleşik Krallık yasasında hangi istihdam kararlarının kapsamda olduğunu, fesih ve zarar dahil, gösterir. Böylece bir İK kararı bunun karşısında test edilebilir."
+    }
+  ]
+}

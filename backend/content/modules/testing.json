@@ -1,0 +1,251 @@
+{
+  "id": "testing",
+  "summary": "Choosing the cheapest test that can fail, integration tests with real dependencies, contracts, load tests and flaky-test control.",
+  "signal": "You name the risk first and choose the test that could actually fail on it, and you can say how you keep the suite trustworthy.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "A test is worth what it could fail on; a mock that is only called proves nothing about the database.",
+      "Testcontainers starts a real database in a container for the test run, so SQL, constraints and transactions behave as in production.",
+      "A consumer-driven contract is checked on both sides, so a provider cannot drop a field that a consumer still reads.",
+      "A flaky test passes and fails on the same code, usually because of shared state, time, test order or the network.",
+      "Retrying a failing test until it passes hides the failure instead of fixing it.",
+      "A load test needs a stated pass condition on latency and error rate, not only a count of requests."
+    ],
+    "explain": [
+      "Which test type proves which risk, and why a unit test cannot prove that a unique index works.",
+      "When a mock is the right tool, and when it hides the behaviour you need to see.",
+      "How contract tests reduce coordination between teams, and what they still leave untested.",
+      "How you would control flakiness across a large suite without slowing down releases."
+    ],
+    "lookup": [
+      "The API and wait strategies of your chosen Testcontainers module.",
+      "The default isolation level and connection limits of your test database.",
+      "The configuration of your contract testing broker.",
+      "The scripting API and the metric names of your load testing tool."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "The practical test pyramid",
+      "why": "Explains why the layers of a test suite cost different amounts, and how to balance them against each other.",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "source": "Martin Fowler"
+    },
+    {
+      "topic": "Consumer-driven contracts",
+      "why": "The contract model, with the broker workflow that lets two teams release without a shared environment.",
+      "url": "https://docs.pact.io/",
+      "source": "Pact"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "unit test",
+      "meaning": "A test of one piece of logic in isolation, with no I/O.",
+      "say": "The price rules are pure functions, so their unit tests run in milliseconds on every save."
+    },
+    {
+      "term": "integration test",
+      "meaning": "A test that runs code together with a real dependency such as a database or a queue.",
+      "say": "The duplicate-order rule is proven by an integration test against PostgreSQL, because the unique index is what enforces it."
+    },
+    {
+      "term": "Testcontainers",
+      "meaning": "A library that starts disposable containers with real services for a test run.",
+      "say": "Testcontainers starts a fresh PostgreSQL for each run, so the test sees the same engine as production."
+    },
+    {
+      "term": "contract test",
+      "meaning": "A test that checks the requests and responses agreed between a consumer and a provider.",
+      "say": "A contract test caught the removed field before the provider shipped."
+    },
+    {
+      "term": "consumer-driven contract",
+      "meaning": "A contract written by the consumer, which the provider verifies in its own build.",
+      "say": "The billing team publishes its contract, and the orders team verifies it in every build."
+    },
+    {
+      "term": "load test",
+      "meaning": "A test that applies realistic traffic to a system and measures latency and errors.",
+      "say": "The load test ran at the peak rate, and the pass condition was p95 latency under 400 ms."
+    },
+    {
+      "term": "flaky test",
+      "meaning": "A test that gives different results on the same code.",
+      "say": "That test is flaky, because it depends on the order in which the other tests ran."
+    },
+    {
+      "term": "quarantine",
+      "meaning": "Taking a flaky test out of the blocking run while it is fixed, with an owner and a date.",
+      "say": "We quarantined the checkout test this week, and it has an owner and a fix due Friday."
+    },
+    {
+      "term": "test double",
+      "meaning": "A stand-in for a dependency, such as a mock, a stub or a fake.",
+      "say": "I used a fake clock as a test double, so the expiry logic can be checked without waiting."
+    },
+    {
+      "term": "mutation testing",
+      "meaning": "Changing the code in small ways and checking that some test fails for each change.",
+      "say": "The mutation report shows three lines that no test would notice if they changed."
+    },
+    {
+      "term": "test fixture",
+      "meaning": "The data and setup a test needs before it runs.",
+      "say": "Each test builds its own fixture, so no test relies on rows that another test created."
+    }
+  ],
+  "ai": {
+    "scenario": "An assistant wrote a service method and twelve unit tests for it in one pass. The repository is mocked in every test, and the suite is green. You must decide whether the tests protect the release.",
+    "context": [
+      "The requirement the method implements, written before the code",
+      "The database engine, its version and the migrations that run",
+      "The public behaviour you care about, such as uniqueness and totals",
+      "Which dependencies are real in your test environment, and which are mocked",
+      "Your CI time budget for the suite"
+    ],
+    "weak": "Review these tests and tell me if they are good.",
+    "strong": "Act as a test reviewer. Judge each test by the real failure it would catch.\n\nMethod: OrderService.placeOrder in the orders service. Requirement: an order key is unique per customer. A second request with the same key returns the first order and charges nothing again.\nStack: Java 21, PostgreSQL 16 with the Flyway migrations in db/migrations, Testcontainers for integration tests.\nCurrent tests: 12 unit tests with a mocked OrderRepository. All green.\n\nFor each test, answer in one line:\n1. Which production change would make it fail? If none, say so.\n2. Does the mock hide a real behaviour, such as a unique index or a transaction?\n\nThen:\n3. List the behaviours that need an integration test against real PostgreSQL, one line each.\n4. Write the first of those tests: the setup, the call and the assertion.\n\nDo not add a test for a behaviour you cannot tie to the requirement. Ask me if the requirement is unclear.",
+    "why": [
+      "The requirement is stated before the code, so the reviewer judges the tests against the behaviour, not the implementation.",
+      "Asking which production change would make each test fail exposes mocks that only check calls.",
+      "Naming the real database and its migrations points at the unique index and the transaction, where a mock hides the truth.",
+      "Asking for one written test, and forbidding untied tests, keeps the output small and checkable."
+    ],
+    "checks": [
+      "Did you state the requirement the code must meet?",
+      "Did you say which dependencies are mocked, and why?",
+      "Did you ask what production change each test would catch?",
+      "Did you name the real engine and its version?",
+      "Did you limit the output to a list the team can check?",
+      "Did you tell the model to ask when the requirement is unclear?"
+    ],
+    "verify": [
+      "Break the code on purpose, for example by removing the duplicate check, and confirm that a test fails.",
+      "Run mutation testing on the service class, and read every surviving mutant.",
+      "Run the integration tests against a fresh container, then again, to confirm they clean up after themselves.",
+      "Run the whole suite in random order three times and watch for new failures.",
+      "Check that the duplicate-key test sends two real requests and counts the rows in the table."
+    ],
+    "human": [
+      "Which behaviours justify a slower integration test, given the CI budget.",
+      "How much mocking is acceptable for payment calls, which need a stable provider sandbox.",
+      "Whether a generated test may be merged when nobody on the team can explain its assertion."
+    ]
+  },
+  "find": [
+    {
+      "need": "Where a test belongs in the pyramid",
+      "how": "Read the pyramid article, then map each of your tests to one layer.",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "source": "Martin Fowler"
+    },
+    {
+      "need": "How to start a real database for tests",
+      "how": "Read the module list, and pick the image that matches the engine and version you run in production.",
+      "url": "https://testcontainers.com/",
+      "source": "Testcontainers"
+    },
+    {
+      "need": "Which mutants a Java tool generates",
+      "how": "Read the mutator list and the report format, then run it on one class before the whole module.",
+      "url": "https://pitest.org/",
+      "source": "PIT (pitest)"
+    },
+    {
+      "need": "How to write and verify a contract",
+      "how": "Read the consumer test and provider verification guides, and follow the broker setup.",
+      "url": "https://docs.pact.io/",
+      "source": "Pact"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What does a unit test prove, and what does it not prove?",
+      "level": "mid",
+      "listening": "You know the strength of a unit test and where it stops.",
+      "answer": "A unit test proves that one piece of logic produces the expected result for the inputs it was given. It is fast, deterministic and precise, so I use it for rules with many cases, such as pricing or state transitions. What it does not prove is that the pieces work together. A unit test that mocks the repository says nothing about the SQL, the constraints, the transaction boundary or the serialisation. A unique index, for example, can only be proven against a real database. So I keep unit tests for logic, and I add integration tests for the places where the real dependency decides the result. The trade-off is that integration tests are slower, so I write them for the behaviours that matter most and not for every branch.",
+      "followups": [
+        "How do you decide which behaviours need an integration test?",
+        "When is a mock the right choice?"
+      ],
+      "redflags": [
+        "Says a green unit suite means the feature works",
+        "Mocks the database in every test"
+      ]
+    },
+    {
+      "q": "How do you keep a large integration suite fast and reliable?",
+      "level": "senior",
+      "listening": "You manage isolation, parallelism and the cost of each test, not just the tests themselves.",
+      "answer": "I start with isolation, because most slowness and flakiness come from tests that share state. Each test builds its own data with unique identifiers and runs inside a transaction that rolls back, so the order of the tests does not matter. Expensive containers are started once per run and reused, not once per test. The suite runs in parallel, with each worker on its own schema or database. Tests that need the real network are kept out of the default run, and external providers are replaced with sandbox doubles. I track the slowest tests each week, because a suite that takes an hour gets skipped. The trade-off is that a shared container makes some tests less independent, so the isolation rules must be enforced in review and by running the suite in random order.",
+      "followups": [
+        "How do you run tests in parallel against one database?",
+        "What do you do with a test that is slow but valuable?"
+      ],
+      "redflags": [
+        "Says the fix is a bigger CI machine",
+        "Leaves shared data between tests"
+      ]
+    },
+    {
+      "q": "What makes a test flaky, and what do you do about one?",
+      "level": "mid",
+      "listening": "You look for the cause in the test's assumptions before you blame the environment.",
+      "answer": "A test is flaky when it gives different results on the same code. The usual causes are shared state left by another test, reliance on the real clock, random values without a seed, dependence on the order of execution, and waits that are guessed with a sleep. My first step is to reproduce it: run the test alone, then in random order, then many times in a loop. Most flakiness shows up that way. Then I remove the assumption, for example by injecting a fake clock or waiting for a real event. If the cause is not clear this week, I quarantine the test with an owner and a date, so it stops blocking releases but stays visible. Retrying until green is the one thing I refuse, because it removes the signal the suite exists to give.",
+      "followups": [
+        "How would you find the test that leaves shared state behind?",
+        "Who owns a quarantined test?"
+      ],
+      "redflags": [
+        "Adds a sleep and moves on",
+        "Says the CI machine is unreliable without evidence"
+      ]
+    },
+    {
+      "q": "A service and its consumer are owned by different teams. How do you test their interface?",
+      "level": "senior",
+      "listening": "You reduce coordination with a contract, and you know what a contract still misses.",
+      "answer": "I use consumer-driven contracts. The consumer team writes the requests it sends and the fields it reads, and publishes that contract to a shared broker. The provider team runs the contract in its own build and fails if a change would break it. Neither team needs the other's service running, and the provider learns about a breaking change before it deploys. The contract does not prove that the provider's behaviour is right for every case, so each team still tests its own logic, and a small set of end-to-end checks covers the most important flow. The trade-off is process: someone must own the broker, and contracts must be kept small, or every change becomes a negotiation.",
+      "followups": [
+        "What changes when a consumer needs a new field?",
+        "Why keep any end-to-end tests at all?"
+      ],
+      "redflags": [
+        "Tests the integration only in a shared staging environment",
+        "Says contracts replace all other tests"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "JUnit 5 User Guide",
+      "url": "https://junit.org/junit5/docs/current/user-guide/",
+      "source": "JUnit",
+      "why": "How tests are structured and ordered, which is the source of many order-dependent failures."
+    },
+    {
+      "kind": "docs",
+      "title": "Pact documentation",
+      "url": "https://docs.pact.io/",
+      "source": "Pact",
+      "why": "The contract model, the broker and the verification steps for both sides."
+    },
+    {
+      "kind": "docs",
+      "title": "k6 documentation",
+      "url": "https://k6.io/docs/",
+      "source": "Grafana k6",
+      "why": "Load test scripts, thresholds and the metrics a pass condition uses."
+    },
+    {
+      "kind": "repo",
+      "title": "Stryker mutator",
+      "url": "https://stryker-mutator.io/",
+      "source": "Stryker",
+      "why": "A mutation testing tool that shows the code no test checks, for several languages."
+    }
+  ]
+}

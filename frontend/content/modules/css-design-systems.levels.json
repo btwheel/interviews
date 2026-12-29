@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You write layout and token rules that behave the same in each browser, and you can explain why a computed value came out the way it did.",
+    "know": [
+      "`var(--name, fallback)` uses the fallback only when the property is not set on the element or an ancestor. A fallback can therefore hide a missing token, so check tokens in the computed panel.",
+      "A custom property inherits, so a value on `:root` reaches every element, and a value on a container overrides it for that container's descendants only.",
+      "If `var(--color-action)` names an undefined token and there is no fallback, the declaration is invalid at computed time. The property then acts as `unset`: `color` inherits, and `background` takes its initial value.",
+      "`rem` follows the root font size that users change in browser settings, while `px` does not. A layout that sizes text in `px` ignores that preference.",
+      "Vertical margins collapse between adjacent block siblings in normal flow, but they do not collapse inside flex or grid containers, so the same vertical spacing can grow when a component moves into a flex row."
+    ],
+    "task": "After a release, three buttons show transparent text. The token file renamed `--color-action` to `--color-accent`. The CSS compiles without errors, and the buttons still refer to the old name.",
+    "strong": "Transparent text means the custom property is undefined at that point, so the declaration is invalid and the browser falls back to `unset`. I search the repository for `--color-action` and find the three buttons and one leftover in a vendor override. I update each one to `--color-accent`. Then I add a CI check that fails when a `var()` name is missing from the token file. In the browser's computed panel I confirm the text colour now resolves to the token value. Finally I check the light and dark themes, because both scopes must define the new name.",
+    "trap": "Adding a hard-coded hex value to each button, which hides the missing token and breaks the dark theme."
+  },
+  "mid": {
+    "bar": "You choose selectors and layers so a component's style wins where it should, and you use containers and tokens so one component works in two places.",
+    "know": [
+      "`:where()` has zero specificity, so a reset written as `:where(button)` never beats a component rule. `:is()` takes the specificity of its most specific argument.",
+      "`color-mix(in oklch, var(--brand) 80%, white)` derives a tint from a token at runtime, so a theme change updates the tint with no second token to keep in sync.",
+      "`@property --accent { syntax: '<color>'; inherits: false; initial-value: #0a7; }` types a custom property. An invalid value then falls back to the initial value, and the property can be animated.",
+      "`container-type: inline-size` applies inline-size containment, so the container's width no longer depends on its children. Container units such as `cqi` then measure that width.",
+      "`text-wrap: balance` asks the browser to balance the line lengths of a heading, which helps short headings in narrow cards, with no change to the markup."
+    ],
+    "task": "A product card is used in a 320 px sidebar and in a 960 px grid. Its layout uses a viewport media query at 768 px. On a desktop window the sidebar copy of the card shows two columns, and the price is cropped.",
+    "strong": "The card depends on its box, not on the page, so its layout belongs on a container query. I set `container-type: inline-size` on the wrapper and write `@container (min-width: 30rem)` on the card's rules. The sidebar keeps one column and the grid gets two. I remove the viewport media query for this card. The price gets `white-space: nowrap` inside a fixed column, and the title gets `text-wrap: balance`. I test on one page that renders the card at 320 px and at 960 px, in light and dark, and I resize the window to check that the card changes at the container's breakpoint.",
+    "trap": "Adding a second viewport media query for the sidebar's width, which fails the moment the same card appears in a narrow column on a wide screen."
+  },
+  "senior": {
+    "bar": "You design a token and layer system that a dozen teams can change, and you judge each change by which consumers it breaks.",
+    "know": [
+      "A `!important` declaration in an earlier cascade layer beats a normal declaration in a later layer. Between two `!important` declarations the layer order is reversed, so the earlier layer wins. An important override in a later layer therefore loses.",
+      "A style query, such as `@container style(--density: compact)`, reads a custom property on the container. A parent can then choose a variant without a class name, and the feature needs a support check for each browser you target.",
+      "A registered property with `inherits: false` does not pass to child elements. A token set on a card cannot then change a nested button by accident.",
+      "`:has()` selects a parent by its children, so `.form:has(:user-invalid)` can style a form from its invalid fields. On a large subtree, the selector makes the browser recheck styles each time a field changes.",
+      "Before a migration to layers, count every `!important` and every unlayered rule per file. Each one is a rule that the layer order does not control, so the count sets the real scope of the work."
+    ],
+    "task": "Twelve product teams import a shared `Card`. The design team raises the default `--space-3` from `0.75rem` to `1rem` to match a new brand. Two teams hard-code `12px` padding beside the token, and a sidebar card overflows in one product after the change.",
+    "strong": "This is a breaking change even though no token name changed, because the consumers depend on the layout. I start with usage. I search the twelve repositories for `--space-3`, for the hard-coded `12px` values and for fixed sidebar widths, so I know who gets the new value and where the fixed numbers sit. Visual regression tests for `Card` cover its three container widths and both colour schemes. The two teams with fixed values fix their code first. I announce the change with a date, and I keep the old value for one release behind a theme scope, so a team can opt out.",
+    "trap": "Calling it a patch because no token was renamed, and shipping it to twelve teams without a list of the layouts that depend on the old value."
+  },
+  "questions": [
+    {
+      "q": "A card is set to width 300px with 16px padding, and it renders 332 px wide. What causes that, and what does the gap property do in a row of buttons?",
+      "level": "junior",
+      "listening": "The candidate knows the box model default and can describe gap as spacing between items, not as edge spacing.",
+      "answer": "The default box model adds padding and border on top of the declared width, so 300 px of content plus 16 px on each side gives 332 px. The usual fix is `box-sizing: border-box`, which makes the width include padding. For a row of buttons, I use `gap` on the flex or grid container. Gap adds space only between items, so the first and the last button stay at the container edge. Before gap was widely supported, teams used margins on every item except the last, and that rule broke when items wrapped onto a new line. With gap, the spacing stays correct when the row wraps, and I avoid the last-child selectors entirely.",
+      "followups": [
+        "Why would you ever keep content-box sizing?",
+        "How does gap behave when the flex items wrap onto a second line?"
+      ],
+      "redflags": [
+        "Adds margins to the card to compensate for the width",
+        "Expects gap to add space at both edges of the row"
+      ]
+    },
+    {
+      "q": "What does :focus-visible do, and why is it usually better than :focus for a button style?",
+      "level": "junior",
+      "listening": "The candidate knows the focus ring is a keyboard aid, and does not remove it for every user.",
+      "answer": "`:focus` matches whenever an element receives focus, including a mouse click. `:focus-visible` matches when the browser decides that a focus ring should show, which is usually after keyboard input. So a button styled with `:focus-visible` shows a ring for a keyboard user and stays clean for a mouse user. The common mistake is `outline: none` on `:focus`, which removes the ring for keyboard users too. I keep a visible indicator with enough contrast, using `:focus-visible`, and I test it by tabbing through the page, since the ring must appear on each control I reach by keyboard.",
+      "followups": [
+        "Why does WCAG care about the contrast of a focus ring?",
+        "What should a custom input show when it is focused by a mouse?"
+      ],
+      "redflags": [
+        "Says focus styles are only a design detail",
+        "Removes the outline with outline none and adds no replacement"
+      ]
+    }
+  ]
+}

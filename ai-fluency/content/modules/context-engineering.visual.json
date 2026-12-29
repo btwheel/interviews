@@ -1,0 +1,72 @@
+{
+  "oneLine": "A model can only use what reaches its context, so choose what goes in, in what order, and what stays out.",
+  "know": [
+    "Context is the instructions, the chat so far, and the pasted material.",
+    "Crowded or contradictory text is weighed poorly.",
+    "Old drafts and superseded rules do harm when left in."
+  ],
+  "learn": [
+    "Label each source with its status and date.",
+    "Remove superseded material by name, not just by hope.",
+    "Restart a long chat with a short handoff.",
+    "Check which retrieved passages came back before you rely on them.",
+    "Strip personal data before anything leaves approved tools."
+  ],
+  "why": {
+    "problem": "Notes for a pricing answer hold last year's approved price and this year's draft, side by side. The answer quotes the old figure with full confidence, and nobody notices.",
+    "fix": "Each source gets a date and a status, the old draft is named and removed, and only the current table goes in. The answer then quotes today's figure with its source.",
+    "useWhen": [
+      "Working on a long document or dataset",
+      "Setting up a project's standing instructions",
+      "Handing work to a new chat or tool",
+      "Deciding what must not be pasted"
+    ]
+  },
+  "flow": {
+    "title": "What reaches the model",
+    "steps": [
+      { "label": "Standing rules", "note": "Project file and system instructions load first", "icon": "doc" },
+      { "label": "Chat so far", "note": "Earlier turns and summaries of past work", "icon": "user" },
+      { "label": "Source material", "note": "Pasted documents or passages a search returned", "icon": "db" },
+      { "label": "Your request", "note": "The task, the output shape and the check", "icon": "search" },
+      { "label": "Fit or drop", "note": "Whatever does not fit the window is lost or weighed less", "icon": "cache" }
+    ]
+  },
+  "remember": "Put in only the current, labelled sources that answer the question, and check which ones the model actually used.",
+  "cheat": [
+    {
+      "q": "How do you stop an old policy from leaking into an answer?",
+      "a": "I label every source with its date and status, and I name the superseded version in the prompt so the model is told to ignore it. Then I ask which clauses it relied on, and I check those against the current document myself."
+    },
+    {
+      "q": "What is a handoff, and what goes in it?",
+      "a": "A short note with the goal, the decisions already made, the open questions, and the current source of truth. I start the new chat with that note and the source, not the whole history, so the old noise does not crowd out the work."
+    },
+    {
+      "q": "How does retrieval differ from pasting a file?",
+      "a": "Retrieval splits documents into chunks, finds those closest in meaning to the question, and places only those in the window. That scales to large collections, but the search can return general passages, so I print the chunks and confirm the key one is among them."
+    },
+    {
+      "q": "Is a project instruction file worth the trouble?",
+      "a": "Yes, for stable facts that apply to every session in a folder, such as the build command or the house style. I keep it short and leave out anything that changes weekly, because a long file gets partly ignored and stale facts mislead the model."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Context Engineering for AI Agents: 4 Failure Modes to Avoid",
+      "url": "https://www.youtube.com/watch?v=BwXremQ-i6I",
+      "source": "IBM Technology",
+      "why": "Four ways more context can make an agent worse, with the fixes. It shows why selection matters more than volume.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "source": "Anthropic Engineering",
+      "why": "Anthropic's write-up on keeping context small and current. Read it after the video.",
+      "level": "deeper"
+    }
+  ]
+}

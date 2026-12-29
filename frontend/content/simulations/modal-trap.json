@@ -1,0 +1,87 @@
+{
+  "id": "modal-trap", "kind": "review", "title": "The settings dialog that mouse users love", "level": "junior", "minutes": 15,
+  "from": "Sofia, accessibility lead", "modules": ["accessibility", "css-design-systems"],
+  "brief": "An assistant built a custom dialog for the settings screen. It works with a mouse. Review it before we ship, because keyboard and screen reader users need it too.",
+  "files": [
+    {
+      "path": "Dialog.tsx", "lang": "tsx",
+      "code": [
+        "import type { ReactNode } from 'react'",
+        "",
+        "type Props = {",
+        "  open: boolean",
+        "  onClose: () => void",
+        "  children: ReactNode",
+        "}",
+        "",
+        "export function Dialog({ open, onClose, children }: Props) {",
+        "  if (!open) return null",
+        "  return (",
+        "    <div className=\"backdrop\">",
+        "      <div className=\"close\" onClick={onClose}>Close</div>",
+        "      <div role=\"dialog\" aria-modal=\"true\" className=\"panel\">",
+        "        {children}",
+        "        <button style={{ outline: 'none' }} onClick={onClose}>Done</button>",
+        "      </div>",
+        "    </div>",
+        "  )",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read the component as a keyboard user would meet it. Which lines block a user, and what does that user lose?",
+      "issues": [
+        { "file": "Dialog.tsx", "at": "className=\"close\"", "severity": "blocker", "title": "The close control is a div", "why": "A div with an onClick handler is not focusable and has no role. Keyboard users cannot reach it with Tab, and screen reader users hear plain text, not a button.", "fix": "Use a real `<button>` with the visible text `Close`, placed where it can be reached with Tab." },
+        { "file": "Dialog.tsx", "at": "{children}", "severity": "major", "title": "Focus does not move into the dialog or back", "why": "Nothing moves focus into the dialog when it opens, so Tab walks the page behind it. When the dialog closes, nothing puts focus back on the button that opened it, and the user is lost.", "fix": "Move focus to the first control or the heading on open, and return it to the trigger on close." },
+        { "file": "Dialog.tsx", "at": "style={{ outline: 'none' }}", "severity": "major", "title": "The focus ring is removed", "why": "`outline: none` hides the only visible sign of focus. A keyboard user cannot tell which button is selected.", "fix": "Remove the style, or replace it with a visible `:focus-visible` style that has enough contrast." },
+        { "file": "Dialog.tsx", "at": "className=\"panel\">", "severity": "major", "title": "The dialog has no name", "why": "A dialog without a name is announced only as a dialog. A screen reader user does not hear what it is for before the content starts.", "fix": "Give the dialog a heading and point to it with `aria-labelledby`." }
+      ],
+      "clean": [
+        { "file": "Dialog.tsx", "at": "aria-modal=\"true\"", "why": "It tells assistive technology that the content behind the dialog is not in play. That is right, keep it." }
+      ]
+    },
+    {
+      "type": "choose", "say": "The settings screen is the only dialog we have. Rewrite it by hand, use a library, or use the browser? Pick one.",
+      "options": [
+        { "text": "Write our own focus trap and key handling, and reuse it in every dialog", "verdict": "bad", "why": "Every edge case becomes our code to maintain. A trap that works in one browser can fail in another." },
+        { "text": "Keep the div markup and add more ARIA roles and labels", "verdict": "bad", "why": "Roles describe an element. They do not give it keyboard behaviour, so the div is still not a button." },
+        { "text": "Add a well-tested dialog library and check its focus and labels", "verdict": "ok", "why": "A good library solves most of this. You still need to check it, and it adds a dependency to maintain." },
+        { "text": "Use the native dialog element and call showModal() when it opens", "verdict": "best", "why": "The browser makes the page behind it inert, moves focus in, closes on Escape, and returns focus when it closes." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Write the focus step for Tab inside the dialog. It returns the next index and wraps at both ends.", "file": "focus.ts", "exports": ["nextFocus"],
+      "starter": [
+        "export function nextFocus(count: number, current: number, backwards: boolean): number {",
+        "  return backwards ? current - 1 : current + 1",
+        "}"
+      ],
+      "solution": [
+        "export function nextFocus(count: number, current: number, backwards: boolean): number {",
+        "  if (count === 0) return -1",
+        "  return backwards ? (current - 1 + count) % count : (current + 1) % count",
+        "}"
+      ],
+      "tests": [
+        { "name": "Moves forward one item", "code": "eq(nextFocus(3, 0, false), 1)" },
+        { "name": "Wraps from the last item to the first", "code": "eq(nextFocus(3, 2, false), 0)" },
+        { "name": "Wraps from the first item to the last", "code": "eq(nextFocus(3, 0, true), 2)" },
+        { "name": "Moves backwards one item", "code": "eq(nextFocus(3, 2, true), 1)" },
+        { "name": "No items gives minus one", "code": "eq(nextFocus(0, 0, false), -1)" }
+      ],
+      "hints": ["Use the remainder operator. For a step backwards, add the count before you take the remainder.", "Decide what a count of zero means before you do any arithmetic."],
+      "note": "A custom dialog has to wrap focus itself. A native dialog opened with showModal() makes the page behind it inert, so it needs no trap of its own."
+    },
+    {
+      "type": "answer", "say": "A teammate asks how we check this dialog without an accessibility expert. What do you tell them?",
+      "points": ["A keyboard walk: open, Tab, Shift+Tab, Escape", "An automated check covers only part of it", "One pass with a screen reader on each main platform", "Focus returns to the trigger after close", "Says the same checks apply to every new dialog"],
+      "model": "Start with a keyboard walk. Open the dialog, Tab and Shift+Tab through it, and close it with Escape. Focus must stay inside while it is open, and it must return to the button that opened it. Then run an automated checker, which finds missing names and contrast problems but not focus order. Last, one pass with VoiceOver on a Mac and NVDA on Windows, listening to the dialog title and its buttons. We do not need an expert for this, but every new dialog gets the same three checks."
+    }
+  ],
+  "debrief": {
+    "strong": "Walks the dialog with the keyboard in the review, names each missing behaviour, and picks the platform element before writing custom focus code.",
+    "weak": "Checks only the colours, adds ARIA roles to the div, or calls the dialog accessible because a mouse works."
+  }
+}

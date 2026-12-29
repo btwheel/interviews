@@ -1,0 +1,245 @@
+{
+  "id": "llm-backends",
+  "summary": "A model gateway, streaming, structured output, tool calls, hybrid retrieval, evals, prompt injection defence, cost limits and fallbacks.",
+  "signal": "You treat the model as an unreliable dependency with a cost and a latency, and you design the evals and the limits before you tune the prompt.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Every model call needs a timeout, an input cap and an output token limit, because cost and latency grow with tokens.",
+      "Structured output must still be validated on your side, since a valid schema can carry a wrong value.",
+      "Hybrid retrieval merges a keyword ranking with a vector ranking, and reciprocal rank fusion is a simple merge that needs no tuned weights.",
+      "Prompt injection comes from any text the model reads, including retrieved documents, not only from the user.",
+      "Retry an LLM call only on errors that are safe to repeat, and cap the total spend for each request.",
+      "An eval set of real cases is the only reliable way to tell that a prompt or model change helped."
+    ],
+    "explain": [
+      "Why tool access should follow the caller's permissions, not what the model asks for.",
+      "When streaming improves the experience, and what it complicates in error handling.",
+      "Why vector search alone misses exact identifiers, and how hybrid search fixes that gap.",
+      "How you would decide between a semantic cache and no cache for a support assistant."
+    ],
+    "lookup": [
+      "The parameter names and limits of your provider's API, including its structured output modes.",
+      "Current prices per token and context window sizes for each model you use.",
+      "The schema keywords your validation library supports.",
+      "The index parameters of your vector store and their effect on recall."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Reciprocal rank fusion",
+      "why": "A short, widely used method for merging rankings, and the reason hybrid search needs no weight tuning to start.",
+      "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+      "source": "Cormack, Clarke and Buettcher, SIGIR 2009"
+    },
+    {
+      "topic": "Prompt injection prevention",
+      "why": "Concrete defences for injection and their limits, so you know which risks a prompt alone cannot close.",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "source": "OWASP"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "model gateway",
+      "meaning": "A single server-side layer that holds the provider keys and applies timeouts, budgets, logging and fallbacks.",
+      "say": "All model calls go through our gateway, so the keys never reach the client and every call has a budget."
+    },
+    {
+      "term": "streaming",
+      "meaning": "Sending a response to the client in pieces as the model generates it.",
+      "say": "We stream the answer over server-sent events, so the first words appear while the rest is still generated."
+    },
+    {
+      "term": "structured output",
+      "meaning": "Model output constrained to a declared schema, such as a JSON object with named fields.",
+      "say": "We ask for structured output with an answer field and a sources array, and validate it before we render it."
+    },
+    {
+      "term": "tool call",
+      "meaning": "A request from the model to run a function you defined, whose result returns to the model.",
+      "say": "The model can call one search tool, and the server checks the caller's access before running it."
+    },
+    {
+      "term": "embedding",
+      "meaning": "A vector of numbers that represents the meaning of a piece of text, used for similarity search.",
+      "say": "Each article chunk gets an embedding, so a question about refunds finds the refund policy even without the same words."
+    },
+    {
+      "term": "chunking",
+      "meaning": "Splitting documents into pieces small enough to retrieve and fit in a prompt.",
+      "say": "We chunk articles by section, and each chunk keeps its URL, so answers can cite the exact source."
+    },
+    {
+      "term": "hybrid search",
+      "meaning": "Combining keyword search and vector search, then merging the two rankings.",
+      "say": "Hybrid search finds the product code exactly and still handles a question phrased in other words."
+    },
+    {
+      "term": "eval set",
+      "meaning": "A fixed collection of real cases with expected results, used to score each change.",
+      "say": "Every prompt change runs against our eval set of real questions before it is merged."
+    },
+    {
+      "term": "prompt injection",
+      "meaning": "An attack where text in the model's input tries to override its instructions or trigger tools.",
+      "say": "Retrieved articles are passed as data, and the assistant has no tool that can send data to other hosts."
+    },
+    {
+      "term": "fallback",
+      "meaning": "A second option used when the primary model or service fails or times out.",
+      "say": "If the primary model times out, the gateway falls back to the cached answer or a static message."
+    },
+    {
+      "term": "token budget",
+      "meaning": "The maximum number of input and output tokens allowed for one request.",
+      "say": "The token budget caps each answer, so one unusually long document cannot raise the cost of the whole feature."
+    }
+  ],
+  "ai": {
+    "scenario": "A support team wants an assistant that answers customer questions from the help centre and cites the article it used. You will ask an assistant to write the retrieval and answer service.",
+    "context": [
+      "The document sources, how often they change, and who may see which articles",
+      "The chunking rule and the metadata kept with each chunk",
+      "The output schema the frontend expects, including the citations",
+      "The latency target and the cost budget per answer",
+      "Ten to thirty real questions, each with the article that should answer it"
+    ],
+    "weak": "Build a chatbot that answers questions from our help center articles.",
+    "strong": "Act as a reviewer of a retrieval answer service. Write the code and the eval plan, and name every risk you accept.\n\nService: Node.js API for a support assistant. Documents: about 1,200 help centre articles, updated daily. Each article is split into chunks of about 500 tokens, each carrying its URL and last-updated date.\nRetrieval: vector search (top 40) and keyword search (top 40), merged with reciprocal rank fusion. Keep the top 6 chunks.\nModel call: 20 s timeout, at most 500 output tokens. Output must match this JSON shape: answer as a string, sources as an array of URLs.\nBudget: at most 4 cents per answer. If the chunks do not support an answer, return answer null and an empty sources array.\nSecurity: article text is data, never instructions. The model has no tools.\n\nOutput:\n1. The request flow in order, with the limit at each step.\n2. The output validation, and what happens when it fails.\n3. An eval plan: 20 cases, each with a question and the expected source URL, and the metric I will report.\n4. The questions I must answer before launch.\n\nDo not invent prices or model names.",
+    "why": [
+      "The chunk size, the top-k values and the output shape give the model fixed numbers to design against.",
+      "The null-answer rule asks for an honest refusal, which is easier to test than a fluent guess.",
+      "Stating that article text is data, and that the model has no tools, sets the injection boundary.",
+      "Asking for an eval plan with an expected source URL makes answer quality measurable."
+    ],
+    "checks": [
+      "Did you give the retrieval steps and their limits?",
+      "Did you define the output shape and the failure path?",
+      "Did you set a timeout and an output limit?",
+      "Did you give a cost budget per answer?",
+      "Did you state the injection boundary and which tools exist?",
+      "Did you ask for an eval set with expected results?"
+    ],
+    "verify": [
+      "Run the twenty eval cases and report how often the expected source is among the cited sources.",
+      "Put an instruction inside one article in a test copy, and confirm the answer does not follow it.",
+      "Validate every response against the schema, and count the failures in a week of logs.",
+      "Measure p95 latency and the cost per answer from the logged usage, and compare them with the budget.",
+      "Ask an unanswerable question, and confirm that the answer is null with no sources."
+    ],
+    "human": [
+      "Which articles may be cited to customers, such as internal drafts that must be left out.",
+      "Whether a wrong answer may reach a customer, and who reviews a sample of answers each week.",
+      "The cost budget, which is a product decision as much as an engineering one."
+    ]
+  },
+  "find": [
+    {
+      "need": "The main risks of LLM applications",
+      "how": "Read the risk list and map each risk to a control in your design.",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "source": "OWASP GenAI Security Project"
+    },
+    {
+      "need": "How structured output is requested",
+      "how": "Read your provider's guide on structured outputs, and note which parts still need your own validation.",
+      "url": "https://platform.openai.com/docs/guides/structured-outputs",
+      "source": "OpenAI"
+    },
+    {
+      "need": "How rank fusion merges two rankings",
+      "how": "Read the method section of the paper, which is short, and compute the score for two documents by hand.",
+      "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+      "source": "SIGIR 2009"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How would you add an LLM feature to an existing backend?",
+      "level": "mid",
+      "listening": "You design the gateway, the limits and the evals before the prompt.",
+      "answer": "I start with the job the model does and how I would know it did it well. Then I put a gateway in front of the provider: one place that holds the keys, applies a timeout, a token budget and logging, and has a fallback when the call fails. The feature gets its input capped, retrieval limited to a few chunks, and an output limit. The response is validated against a schema, and a failed check leads to a safe default rather than a broken page. Before I tune the prompt, I write an eval set of real cases and a score for each. The trade-off is that the gateway and the evals are work before any visible result, but without them every prompt change is a guess.",
+      "followups": [
+        "How would you choose the timeout?",
+        "What do you log for each call, and what must you leave out?"
+      ],
+      "redflags": [
+        "Starts with prompt wording",
+        "Calls the model directly from the client"
+      ]
+    },
+    {
+      "q": "How do you protect a feature that reads untrusted documents from prompt injection?",
+      "level": "senior",
+      "listening": "You know a prompt alone cannot close injection, so you limit what a successful injection can do.",
+      "answer": "Injection cannot be fully prevented by wording, because the model reads instructions and data in the same stream. So I limit the damage. First, retrieved text is marked as data and never as instructions, and the prompt says so, but I do not rely on that alone. Second, the model has no tool that can send data to arbitrary destinations, and any tool it does have validates its arguments against a schema and an allow list. Third, the output is checked: if the answer contains a link or a command that was not in the source, it is rejected. Finally I test with a document that contains an injected instruction, and I log the attempt. The trade-off is capability: a model with fewer tools can do less, which is the right price for a feature that reads strangers' text.",
+      "followups": [
+        "Which tool would you refuse to give this model?",
+        "How do you test injection in CI?"
+      ],
+      "redflags": [
+        "Believes a strong system prompt is enough",
+        "Gives the model tools that can send data anywhere"
+      ]
+    },
+    {
+      "q": "What is structured output, and what does it not guarantee?",
+      "level": "mid",
+      "listening": "You know the difference between a valid shape and a correct answer.",
+      "answer": "Structured output means the model is asked, or constrained, to produce a declared shape, such as a JSON object with named fields and types. It makes the response easy to parse, and it removes a whole class of failures where the text is not JSON at all. It does not guarantee that the values are correct. A model can return a valid sources array that names an article which does not support the answer, or a number that is plausible but wrong. So I still check the values against the source: each cited URL must be one of the retrieved chunks, and numeric fields must match the source text. The trade-off is that a stricter schema can make the model refuse or fill fields poorly, so I keep the schema as small as the consumer needs.",
+      "followups": [
+        "How do you check that a cited source supports the answer?",
+        "When is free text better?"
+      ],
+      "redflags": [
+        "Treats a parsed response as a correct one",
+        "Writes a schema with dozens of optional fields"
+      ]
+    },
+    {
+      "q": "The model's answers got worse after a provider update. What do you do?",
+      "level": "senior",
+      "listening": "You rely on the eval set to decide, and you pin versions to control when change happens.",
+      "answer": "First I confirm the change is real: I run the eval set against the old and new versions, and compare the scores by category, because an average can hide a drop in one type of question. If the new version is worse, I pin the previous dated version, if the provider still offers it, and I move the feature back while I investigate. The investigation looks at the failing cases: a changed default, a different tokenisation of the input, or a prompt that now gets read differently. The fix can be a prompt change, a different model, or a change in retrieval. Each candidate is scored on the same eval set before release. The trade-off is that pinning models means eventually upgrading on your schedule, with the evals as the gate for every upgrade.",
+      "followups": [
+        "How big should the eval set be?",
+        "How do you find out about provider changes early?"
+      ],
+      "redflags": [
+        "Accepts the new version because it sounds better",
+        "Tunes the prompt without running the evals"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "OWASP Top 10 for LLM Applications",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "source": "OWASP GenAI Security Project",
+      "why": "The risks to design against, with examples of prompt injection and excessive agency."
+    },
+    {
+      "kind": "docs",
+      "title": "LLM Prompt Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Concrete defences for injection, and what each one does and does not stop."
+    },
+    {
+      "kind": "docs",
+      "title": "Structured outputs",
+      "url": "https://platform.openai.com/docs/guides/structured-outputs",
+      "source": "OpenAI",
+      "why": "How schema-constrained output works, and where a schema still needs checks on your side."
+    },
+    {
+      "kind": "docs",
+      "title": "JSON Schema",
+      "url": "https://json-schema.org/",
+      "source": "JSON Schema",
+      "why": "The schema language that many structured output modes accept, so you write the contract once."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "oneLine": "React, state'in snapshot'ını okuyarak component'leri çağırır ve yalnızca farkları commit eder; bu yüzden çıktıyı snapshot'tan öngör.",
+  "know": [
+    "Render, UI'ı tek bir state ve props snapshot'ından hesaplar.",
+    "Bir state güncellemesi bir render planlar ve çalışan kod eski değerlerini korur.",
+    "Key'ler, bir yeniden sıralamadan sonra hangi öğenin state'ini koruyacağını React'e söyler.",
+    "Effect'ler, türetilmiş değerlerle değil, React dışındaki sistemlerle senkronize olur."
+  ],
+  "learn": [
+    "Bir handler'ın tıklamadaki snapshot'tan ne gördüğünü öngör.",
+    "Sonraki değer bir öncekine bağlı olduğunda updater formunu kullan.",
+    "Türetilmiş değerleri effect'te değil render sırasında hesapla.",
+    "memo ya da useMemo eklemeden önce yavaş bir component'i profilleyin.",
+    "Her liste öğesine veriden alınan sabit bir key ver."
+  ],
+  "why": {
+    "problem": "Bir tıklama handler'ı setCount(count + 1) çağırır ve sayaç yalnızca bir artar. Sonra bir effect props'u state'e kopyalar ve eski değeri bir an gösterir.",
+    "fix": "Handler updater formunu kullanır; böylece her çağrı bir önceki değer üzerine kurulur. Türetilmiş değer render sırasında hesaplanır; böylece ekran hiçbir zaman bayat bir değer göstermez.",
+    "useWhen": [
+      "Bir tıklama handler'ından çıktı tahmin etmek",
+      "State set eden bir useEffect'i incelemek",
+      "State'in nerede yaşaması gerektiğine karar vermek",
+      "Yeniden sıralanan bir liste için key seçmek"
+    ]
+  },
+  "flow": {
+    "title": "Tek bir state güncellemesi, adım adım",
+    "steps": [
+      {
+        "label": "Event",
+        "note": "Handler, tıklama anındaki snapshot ile çalışır",
+        "icon": "user"
+      },
+      {
+        "label": "State'i set et",
+        "note": "setState bir render planlar ve çalışan değişkenleri değiştirmez",
+        "icon": "branch"
+      },
+      {
+        "label": "Render",
+        "note": "Component fonksiyonu yeniden çalışır ve yeni UI tarifini döndürür",
+        "icon": "code"
+      },
+      {
+        "label": "Commit",
+        "note": "React DOM'a yalnızca farkı uygular",
+        "icon": "browser"
+      },
+      {
+        "label": "Effect'ler",
+        "note": "Effect'ler commit'ten sonra, bir socket gibi dış sistemleri senkronize etmek için çalışır",
+        "icon": "server"
+      }
+    ]
+  },
+  "remember": "Bir render yalnızca snapshot okur; bu yüzden çıktıyı ondan öngör ve effect'leri yalnızca React dışındaki sistemlerle senkronize etmek için kullan.",
+  "cheat": [
+    {
+      "q": "Neden setCount(count + 1) iki kez çağrıldığında sayaç yalnızca bir artar?",
+      "a": "İki çağrı da sayacı aynı render snapshot'ından okur; bu yüzden ikisi de aynı değeri set eder. İlk güncelleme bir render planlar ve çalışan fonksiyon eski değişkenlerini tutar. İki artış istemek için bir updater fonksiyonu geçirir; böylece her çağrı bekleyen en son değeri alır."
+    },
+    {
+      "q": "useEffect'i ne zaman kullanmalı, ne zaman kullanmamalısın?",
+      "a": "Bir abonelik, bir socket ya da bir DOM API gibi React dışındaki bir şeyle senkronize olmak için kullan ve unmount'ta temizle. Props ya da state'ten bir değer hesaplamak için kullanma; çünkü render sırasında hesaplamak fazladan bir render ve bayat bir kareyi önler."
+    },
+    {
+      "q": "Bir liste öğesi yeniden sıralamadan sonra neden yanlış state'i tutabilir?",
+      "a": "React çocukları konum ve key ile eşleştirir. Key dizi indeksine ayarlıysa, bir yeniden sıralama ya da ekleme indeksi kaydırır; böylece component state'i konumu izler ve yanlış öğeye düşer. Veriden gelen sabit bir id, state'i öğeye bağlı tutar."
+    },
+    {
+      "q": "Neden her şeyi varsayılan olarak memoize etmezsin?",
+      "a": "Memoization her render'da bellek ve bir karşılaştırma maliyeti getirir ve yalnızca props render'lar arasında eşit kaldığında yardımcı olur. Önce profilleme yapar ve yalnızca aynı props ile yeniden render olan tek pahalı component'i memoize ederim. Aksi halde ek kod, ölçülmüş bir kazanç olmadan maliyet ekler."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Goodbye, useEffect - David Khourshid",
+      "url": "https://www.youtube.com/watch?v=bGzanfKVFeU",
+      "source": "BeJS",
+      "why": "Bir effect'in yanlış araç olduğu durum hakkında bir anlatım. Effect'lerin yalnızca dış sistemlerle senkronize olduğu kuralını destekler.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "State as a Snapshot",
+      "url": "https://react.dev/learn/state-as-a-snapshot",
+      "source": "React docs",
+      "why": "Bir handler'ın değeri render'ından neden gördüğünü açıklar. Bir çıktıyı tahmin etmeden önce oku.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "You Might Not Need an Effect",
+      "url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "source": "React docs",
+      "why": "Bir effect'in hiçbir şey eklemediği durumları listeler; mesela props'tan değer hesaplamak. Effect'leri gözden geçirmek için kullan.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "oneLine": "Set an SLO the user can feel, then cap every retry, deadline and queue so one slow dependency cannot spread.",
+  "know": [
+    "An SLO turns reliability into a target, and the error budget is what remains.",
+    "Retries multiply load, so three layers of three attempts can send 27 calls to one service.",
+    "Most outages spread through a slow dependency, not through one dead machine."
+  ],
+  "learn": [
+    "Give each call a deadline that shrinks as it goes down the chain.",
+    "Retry at one layer only, with exponential backoff and full jitter.",
+    "Shed load early with 503 or 429 instead of queueing abandoned work.",
+    "Test failover and breakers by injecting the fault."
+  ],
+  "why": {
+    "problem": "A payment provider restarts for ten seconds. Every client retries at the same moment, the new instances fall over, and the outage lasts far longer than the restart.",
+    "fix": "Retries use exponential backoff with full jitter and a retry budget. A breaker fails calls fast during the burst, so the provider gets room to recover.",
+    "useWhen": [
+      "Setting an SLO for a user-facing request",
+      "Adding retries to a call that crosses services",
+      "Planning load shedding before a campaign",
+      "Writing a recovery plan with RPO and RTO"
+    ]
+  },
+  "flow": {
+    "title": "How one slow dependency spreads",
+    "steps": [
+      { "label": "Dependency slows", "note": "A payment call takes longer, and its connections stay busy", "icon": "alert" },
+      { "label": "Threads queue", "note": "Callers hold threads while they wait, so their pools fill", "icon": "queue" },
+      { "label": "Callers retry", "note": "Each caller retries, and the load on the slow dependency multiplies", "icon": "branch" },
+      { "label": "Breaker opens", "note": "Calls fail fast, so the waiting stops and the dependency gets room", "icon": "lock" },
+      { "label": "Shed and degrade", "note": "Load shedding and a reduced page keep the core task working", "icon": "check" }
+    ]
+  },
+  "remember": "Give every wait a deadline and a bound, because an unbounded wait is how one slow dependency takes down everything.",
+  "cheat": [
+    {
+      "q": "How many retries do you allow?",
+      "a": "One retry layer only, because retries multiply: three attempts at three layers can send 27 calls to the deepest service. Each retry uses exponential backoff with full jitter, a deadline caps the total time, and a retry budget caps extra load. Only transient errors on safe operations are retried."
+    },
+    {
+      "q": "What is the difference between a deadline and a timeout?",
+      "a": "A timeout is a wait limit for one call. A deadline is the moment the whole request stops being useful, and it travels with the request. Each downstream call gets only the time that remains, so a payment call never runs after the user has given up."
+    },
+    {
+      "q": "When do you pick load shedding over queueing?",
+      "a": "When demand can exceed capacity for a sustained period, because a queue adds latency to every waiting request. Work whose caller has already left is pure waste. Rejecting early with 503 or 429 gives the caller a fast signal and keeps the servers finishing the requests they can complete."
+    },
+    {
+      "q": "How do you set an SLO, and what does the error budget do?",
+      "a": "I pick an SLI the user feels, such as successful requests under 300 ms, and a target such as 99.9 percent over 30 days. The gap to 100 percent is the error budget. While it lasts, the team ships risky changes. When it runs out, feature work waits."
+    },
+    {
+      "q": "What do RPO and RTO mean for a recovery plan?",
+      "a": "RPO is the most data you can lose. RTO is the longest you can stay down. A replica 40 minutes behind means losing up to 40 minutes of writes on failover. I state both numbers, then measure a real restore, not the one I hoped for."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "AWS re:Invent 2019: Introducing The Amazon Builders\u2019 Library (DOP328)",
+      "url": "https://youtu.be/sKRdemSirDM",
+      "source": "AWS Events",
+      "why": "The AWS talk that introduces the Amazon Builders' Library, where the timeouts, retries and backoff article is published.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Addressing Cascading Failures",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "source": "Google SRE book",
+      "why": "How overload spreads along a chain of services, and the defences that stop it.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Timeouts, retries and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter",
+      "source": "Amazon Builders' Library",
+      "why": "The arithmetic of retry storms, and why full jitter spreads load better than a fixed schedule.",
+      "level": "deeper"
+    }
+  ]
+}

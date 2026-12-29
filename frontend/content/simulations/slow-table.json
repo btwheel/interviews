@@ -1,0 +1,181 @@
+{
+  "id": "slow-table", "kind": "performance", "title": "The orders table that lags on every key", "level": "mid", "minutes": 20,
+  "from": "Ines, frontend lead", "modules": ["performance", "react-model"],
+  "brief": "Support says the orders table lags on every key press in the filter box. It has 2,000 rows. Review the table and the row component, find what makes typing slow, and fix the windowing math.",
+  "files": [
+    {
+      "path": "OrdersTable.tsx", "lang": "tsx",
+      "code": [
+        "import { useDeferredValue, useState } from 'react'",
+        "import { Row } from './Row'",
+        "",
+        "export type Order = {",
+        "  id: string",
+        "  customer: string",
+        "  total: number",
+        "  createdAt: string",
+        "  status: 'paid' | 'refunded' | 'pending'",
+        "}",
+        "",
+        "export function OrdersTable({ orders }: { orders: Order[] }) {",
+        "  const [filter, setFilter] = useState('')",
+        "  const [sortKey, setSortKey] = useState<'createdAt' | 'customer'>('createdAt')",
+        "  const [hovered, setHovered] = useState<string | null>(null)",
+        "  const deferredFilter = useDeferredValue(filter)",
+        "",
+        "  const sorted = orders.sort((a, b) =>",
+        "    a[sortKey] < b[sortKey] ? -1 : a[sortKey] > b[sortKey] ? 1 : 0)",
+        "  const visible = sorted.filter((order) =>",
+        "    order.customer.toLowerCase().includes(deferredFilter.toLowerCase()))",
+        "",
+        "  return (",
+        "    <div>",
+        "      <label htmlFor=\"filter\">Filter by customer</label>",
+        "      <input id=\"filter\" value={filter} onChange={(e) => setFilter(e.target.value)} />",
+        "      <select value={sortKey} onChange={(e) => setSortKey(e.target.value as typeof sortKey)}>",
+        "        <option value=\"createdAt\">Date</option>",
+        "        <option value=\"customer\">Customer</option>",
+        "      </select>",
+        "      <table>",
+        "        <thead>",
+        "          <tr>",
+        "            <th scope=\"col\">Select</th>",
+        "            <th scope=\"col\">Customer</th>",
+        "            <th scope=\"col\">Total</th>",
+        "            <th scope=\"col\">Status</th>",
+        "            <th scope=\"col\">Actions</th>",
+        "          </tr>",
+        "        </thead>",
+        "        <tbody>",
+        "          {visible.map((order, index) => (",
+        "            <Row",
+        "              key={index}",
+        "              order={order}",
+        "              hovered={hovered === order.id}",
+        "              onHover={() => setHovered(order.id)}",
+        "              onLeave={() => setHovered(null)}",
+        "            />",
+        "          ))}",
+        "        </tbody>",
+        "      </table>",
+        "    </div>",
+        "  )",
+        "}"
+      ]
+    },
+    {
+      "path": "Row.tsx", "lang": "tsx",
+      "code": [
+        "import { useState } from 'react'",
+        "import { OrderMenu } from './OrderMenu'",
+        "import type { Order } from './OrdersTable'",
+        "",
+        "type Props = {",
+        "  order: Order",
+        "  hovered: boolean",
+        "  onHover: () => void",
+        "  onLeave: () => void",
+        "}",
+        "",
+        "export function Row({ order, hovered, onHover, onLeave }: Props) {",
+        "  const [checked, setChecked] = useState(false)",
+        "  const [menuOpen, setMenuOpen] = useState(false)",
+        "  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })",
+        "",
+        "  return (",
+        "    <tr className={hovered ? 'row hovered' : 'row'} onMouseEnter={onHover} onMouseLeave={onLeave}>",
+        "      <td>",
+        "        <input",
+        "          type=\"checkbox\"",
+        "          aria-label={`Select order for ${order.customer}`}",
+        "          checked={checked}",
+        "          onChange={(e) => setChecked(e.target.checked)}",
+        "        />",
+        "      </td>",
+        "      <td>{order.customer}</td>",
+        "      <td>{money.format(order.total)}</td>",
+        "      <td>{order.status}</td>",
+        "      <td>",
+        "        <button aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>",
+        "          Actions",
+        "        </button>",
+        "        {menuOpen && <OrderMenu orderId={order.id} />}",
+        "      </td>",
+        "    </tr>",
+        "  )",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read both files before you run anything. Mark every line you would block or question, and say what the person using the table sees.",
+      "issues": [
+        { "file": "OrdersTable.tsx", "at": "const sorted = orders.sort((a, b) =>", "severity": "major", "title": "Sorting changes the array the parent passed in", "why": "`sort` reorders `orders` in place. The parent's array changes order without React being told, and any other view that reads it sees the new order. The sort also runs again on every render.", "fix": "Sort a copy with `[...orders].sort(...)`, and compute it with `useMemo` keyed on `orders` and `sortKey`." },
+        { "file": "OrdersTable.tsx", "at": "const visible = sorted.filter((order) =>", "severity": "major", "title": "Filter and sort run on every render", "why": "Hovering a row sets `hovered` in this component, which filters and sorts all 2,000 orders again. Every key press repeats that work too, and the whole table renders again with it.", "fix": "Compute `visible` with `useMemo` on the orders, the sort key and `deferredFilter`, so a hover does not repeat it." },
+        { "file": "OrdersTable.tsx", "at": "key={index}", "severity": "major", "title": "Row state follows the position, not the order", "why": "Each row keeps its checkbox and its menu in its own state. The key is the position, so after a sort or a filter that state stays in the slot and now belongs to a different order. A row ticked for one order shows as ticked for another.", "fix": "Use the order id as the key: `key={order.id}`." },
+        { "file": "OrdersTable.tsx", "at": "{visible.map((order, index) => (", "severity": "major", "title": "All 2,000 rows are mounted", "why": "Only about 15 rows fit in the viewport, but all 2,000 are in the DOM. Every render and every layout pays for all of them, not for the 15 on screen.", "fix": "Window the list: render the rows in view plus a few above and below, and keep the full scroll height with padding." },
+        { "file": "Row.tsx", "at": "const money = new Intl.NumberFormat(", "severity": "minor", "title": "A number formatter is built for every row", "why": "Creating an `Intl.NumberFormat` is much slower than calling `format` on one that exists. This component builds one for each row that renders, on every render.", "fix": "Create the formatter once at module scope, and call `format` inside the row." }
+      ],
+      "clean": [
+        { "file": "OrdersTable.tsx", "at": "const deferredFilter = useDeferredValue(filter)", "why": "Deferring the filter is a good idea, so keep it. It starts to pay off only when the list and its rows are memoised, because until then the urgent render still draws every row." }
+      ]
+    },
+    {
+      "type": "choose", "say": "Before you change any code, what do you do first?",
+      "options": [
+        { "text": "Profile one key press in the browser and read where the scripting time goes", "verdict": "best", "why": "A profile shows whether the rows, the sort or the formatter costs most, and the first change follows that." },
+        { "text": "Wrap every row in React.memo and wrap the whole table in useMemo", "verdict": "bad", "why": "Each row gets a new onHover function on every render, so memo skips little. You would be guessing where the time goes." },
+        { "text": "Show a loading spinner while the filter runs, so the wait feels intentional", "verdict": "bad", "why": "The spinner hides the delay and leaves the same work in place. The key press still waits for it." },
+        { "text": "Limit the table to the first 100 orders and add a Load more button", "verdict": "ok", "why": "It cuts the work at once. But the filter then searches only the rows already loaded, so it is a stop-gap." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Write the range of rows to render. Clamp it at both ends, and add the overscan rows above and below the viewport.", "file": "virtual.ts", "exports": ["visibleRange"],
+      "starter": [
+        "export function visibleRange(",
+        "  scrollTop: number,",
+        "  rowHeight: number,",
+        "  viewportHeight: number,",
+        "  total: number,",
+        "  overscan: number,",
+        "): [number, number] {",
+        "  return [Math.floor(scrollTop / rowHeight), Math.ceil((scrollTop + viewportHeight) / rowHeight)]",
+        "}"
+      ],
+      "solution": [
+        "export function visibleRange(",
+        "  scrollTop: number,",
+        "  rowHeight: number,",
+        "  viewportHeight: number,",
+        "  total: number,",
+        "  overscan: number,",
+        "): [number, number] {",
+        "  if (total <= 0) return [0, 0]",
+        "  const top = Math.max(0, scrollTop)",
+        "  const first = Math.min(total, Math.max(0, Math.floor(top / rowHeight) - overscan))",
+        "  const last = Math.min(total, Math.ceil((top + viewportHeight) / rowHeight) + overscan)",
+        "  return [first, last]",
+        "}"
+      ],
+      "tests": [
+        { "name": "The first screen with no overscan", "code": "eq(visibleRange(0, 40, 400, 2000, 0), [0, 10])" },
+        { "name": "Overscan adds rows above and below", "code": "eq(visibleRange(0, 40, 400, 2000, 2), [0, 12])" },
+        { "name": "A scroll position in the middle", "code": "eq(visibleRange(40000, 40, 400, 2000, 3), [997, 1013])" },
+        { "name": "The end of the list is clamped", "code": "eq(visibleRange(79960, 40, 400, 2000, 5), [1994, 2000])" },
+        { "name": "A short list and an empty list", "code": "eq(visibleRange(0, 40, 400, 3, 2), [0, 3]); eq(visibleRange(0, 40, 400, 0, 2), [0, 0])" }
+      ],
+      "hints": ["Find the first row from scrollTop, then the last row from the bottom edge of the viewport.", "Overscan moves both ends. Clamp each end to the list, not only the last one."],
+      "note": "Windowing renders about 25 rows instead of 2,000. Keep the full scroll height with padding, so the scrollbar still matches the whole list."
+    },
+    {
+      "type": "answer", "say": "Your product manager asks why we do not just add a spinner. What do you tell her?",
+      "points": ["Says the spinner hides the delay and leaves the work in place", "Names the work behind each key press, not the feeling", "Gives the first change and when it ships", "Says what the user will notice after the change", "Stays on the code and does not blame the author"],
+      "model": "A spinner tells people they are waiting, but each key press still does the same work, so the delay stays. On each key press the page draws all 2,000 rows, sorts the list again and builds a formatter for every row. I will record one key press first, to see which of these costs most. This week we fix the row keys, sort a copy, and render only the rows on screen. You should feel the filter respond at once. I will confirm it with the same recording before we release."
+    }
+  ],
+  "debrief": {
+    "strong": "Profiles before changing code, names each cost in the render path, and fixes the list so only the rows on screen are rendered.",
+    "weak": "Wraps everything in memo, adds a spinner, or limits the list to 100 rows without checking what the filter searches."
+  }
+}

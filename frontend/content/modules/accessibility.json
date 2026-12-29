@@ -1,0 +1,249 @@
+{
+  "id": "accessibility",
+  "summary": "Semantic HTML, the accessibility tree, focus and live regions, and how to test a flow without trusting an automated scan alone.",
+  "signal": "You start from the native element and the accessibility tree. You name the keyboard and screen reader checks you run, and you know what automated tools cannot see.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "A native button has the role, focus and keyboard behaviour that a div with a click handler lacks.",
+      "The accessible name comes from content, aria-label, aria-labelledby or an associated label, in that order of use.",
+      "WCAG 2.2 level AA asks for at least 4.5:1 contrast for normal text and 3:1 for large text and UI components.",
+      "WCAG 2.2 AA asks for a target size of at least 24 by 24 CSS pixels, with exceptions, and many teams choose 44 pixels.",
+      "A live region must exist in the page before its content changes, or many screen readers stay silent."
+    ],
+    "explain": [
+      "Why ARIA is a promise that you must keep, and why the first rule is to use the native element.",
+      "How focus should move after a route change, a dialog opens, or an item is deleted.",
+      "The difference between a label that describes a control and a name that a voice user speaks.",
+      "Why an automated scan finds only part of the problems, and which checks it cannot replace."
+    ],
+    "lookup": [
+      "The full list of ARIA roles and the states each one supports.",
+      "The exact WCAG success criteria numbers for focus appearance and target size.",
+      "The keyboard pattern for each ARIA widget, such as tabs or a tree.",
+      "Which screen reader and browser pairs are the most used by your audience."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "The WAI-ARIA Authoring Practices",
+      "why": "It gives keyboard and focus patterns for complex widgets. Interviewers expect you to name it when a custom widget is needed.",
+      "url": "https://www.w3.org/WAI/ARIA/apg/",
+      "source": "W3C"
+    },
+    {
+      "topic": "WCAG 2.2 Understanding documents",
+      "why": "The success criteria are short. The understanding pages explain what a passing implementation looks like.",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/",
+      "source": "W3C"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "accessibility tree",
+      "meaning": "The structure that the browser builds from the DOM and passes to assistive technology, with roles, names and states.",
+      "say": "I check the accessibility tree in devtools, because the DOM can look right while the tree is wrong."
+    },
+    {
+      "term": "accessible name",
+      "meaning": "The text a screen reader announces for a control, computed from its content or its labelling attributes.",
+      "say": "The button had an accessible name of Close, but its visible text was an icon with no label."
+    },
+    {
+      "term": "ARIA",
+      "meaning": "Attributes that add roles, names and states to elements where HTML has no native equivalent.",
+      "say": "I use ARIA only after a native element does not fit, and then I add the keyboard behaviour myself."
+    },
+    {
+      "term": "focus management",
+      "meaning": "Moving keyboard focus to the place where the user's next action makes sense.",
+      "say": "After the dialog closes I return focus to the button that opened it, so the keyboard user does not start again."
+    },
+    {
+      "term": "focus-visible",
+      "meaning": "A CSS pseudo-class that shows a focus ring for keyboard focus and usually hides it for mouse clicks.",
+      "say": "The design removes the default outline only when focus-visible gives a clear replacement."
+    },
+    {
+      "term": "live region",
+      "meaning": "An area that tells assistive technology to announce changes to its content, politely or assertively.",
+      "say": "Saving shows a status message in a live region, so the user hears it without losing their place."
+    },
+    {
+      "term": "contrast ratio",
+      "meaning": "The relative luminance difference between a foreground colour and its background, expressed as a number from 1 to 21.",
+      "say": "The grey hint text fails at 3.2 to 1, so I darken it until it passes 4.5 to 1."
+    },
+    {
+      "term": "target size",
+      "meaning": "The area a pointer or touch can activate, which the WCAG 2.2 AA criterion sets a minimum for.",
+      "say": "The close icon is small, so I extend its hit area to meet the target size."
+    },
+    {
+      "term": "focus trap",
+      "meaning": "A pattern that keeps keyboard focus inside a modal until it closes.",
+      "say": "The modal uses a focus trap, so Tab cycles through its controls and never reaches the page behind."
+    },
+    {
+      "term": "screen reader testing",
+      "meaning": "Checking a flow with a real screen reader and its usual keys, not only with a scan.",
+      "say": "I ran the checkout with VoiceOver, because the error message was silent in a scan but not on device."
+    },
+    {
+      "term": "reduced motion",
+      "meaning": "A user setting that asks for less animation, exposed to CSS through a media query.",
+      "say": "The carousel stops autoplay when prefers-reduced-motion is set."
+    }
+  ],
+  "ai": {
+    "scenario": "A team has an accessible-looking modal that opens a settings panel. You have the component and a bug report that keyboard users get lost after it closes.",
+    "context": [
+      "The component code, with its markup and handlers",
+      "The trigger button and where it sits in the page",
+      "The reproduction steps from the bug report, with the keys pressed",
+      "The browser and screen reader the reporter used"
+    ],
+    "weak": "Make this modal accessible.",
+    "strong": "Act as an accessibility reviewer. Do not add new features.\n\nGoal: fix the focus loss that keyboard users report after the Settings dialog closes.\nContext: Settings is a div with role=\"dialog\" opened by a button in the header. Escape closes it. After closing, focus goes to the top of the body. The reporter uses Chrome with NVDA and tabs from the header.\n\nTasks:\n1. Explain in two sentences why focus is lost, quoting the line of code that causes it.\n2. Propose the smallest change that returns focus to the trigger on close. Show the diff.\n3. List any other keyboard issues the code shows: focus trapping, labels, aria-hidden on focusable elements.\n\nOutput: the diff first, then a table with issue, line, and the keyboard test that proves the fix.\nConstraints: use the native dialog element if it removes code; keep the visual design; no new dependency.\nIf the code does not show the cause, write UNKNOWN and say what to run in devtools.",
+    "why": [
+      "Asking for the line of code that causes the bug makes the model point at evidence.",
+      "The reporter's browser and screen reader are given, so the model reasons about a real combination.",
+      "The constraint to keep the design stops a restyle that hides the problem.",
+      "The UNKNOWN rule gives the model an honest exit when the code does not explain the bug."
+    ],
+    "checks": [
+      "Did you say what the user does and what they expect?",
+      "Did you give the element, its role and its trigger?",
+      "Did you name the assistive technology and browser?",
+      "Did you say what must not change?",
+      "Did you ask for the proof, a key sequence to test?",
+      "Did you allow the model to answer that it does not know?"
+    ],
+    "verify": [
+      "Tab through the page with the keyboard only, before and after the change, and note where focus lands.",
+      "Run VoiceOver or NVDA through the same flow and listen for the dialog title and the close announcement.",
+      "Inspect the accessibility tree for the dialog and the trigger, and check the names.",
+      "Run an automated scan and read every finding, then mark which ones it missed."
+    ],
+    "human": [
+      "Which screen reader and browser combinations your users use, because that choice sets the test matrix.",
+      "Whether a design change to the focus ring is acceptable to the brand.",
+      "When the fix is good enough to release, given the remaining risk."
+    ]
+  },
+  "find": [
+    {
+      "need": "The exact wording of a WCAG success criterion",
+      "how": "Search the quick reference by number, then read the understanding page for the intent.",
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "source": "W3C"
+    },
+    {
+      "need": "The keyboard pattern for a standard widget",
+      "how": "Open the matching pattern in the authoring practices and copy its keys, not your memory.",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+      "source": "W3C"
+    },
+    {
+      "need": "Which HTML element to use for a control",
+      "how": "Read the element's page, including its accessibility notes and its states.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+      "source": "MDN"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A teammate adds role=\"button\" to a div and says the component is accessible. What do you say?",
+      "level": "mid",
+      "listening": "You know the native element is the first answer, and you can test the claim.",
+      "answer": "I would ask them to replace the div with a button. A div with role button still needs focus, Enter and Space handling, and a disabled state. Those are easy to forget, and a role without behaviour is a lie to the assistive technology. So I would check by tabbing to the control and pressing Enter. If it does not work, the role is misleading. If the native button cannot style the way the design needs, I would keep it as a button and change its appearance with CSS. A custom widget is justified only when no native element fits, and then I would follow the authoring practices pattern for its keys. The trade-off is that a native element needs styling work, but that work is much smaller than rebuilding focus behaviour.",
+      "followups": [
+        "What about a toggle switch?",
+        "How would you test the keyboard behaviour?"
+      ],
+      "redflags": [
+        "Says ARIA alone makes a component accessible",
+        "Has never tested with a keyboard"
+      ]
+    },
+    {
+      "q": "Your organisation must reach WCAG 2.2 AA on a large product. How do you plan it?",
+      "level": "senior",
+      "listening": "You plan by risk and by flow, and you do not promise a score.",
+      "answer": "I start with the critical user flows: sign-in, search, checkout, and the settings the users change most. For each flow I run a keyboard pass and a screen reader pass, and I record every failure against a specific criterion. Automated scanning runs in CI on every page, as a regression guard, not as the proof. Then I set a rule for new work: a component must pass its keyboard pattern before it merges. Design tokens for contrast and target size stop many failures at the source. The trade-off is that a full audit of everything is slow, so I order the work by user impact and say which parts are not yet covered. An honest partial plan is better than a claim of full compliance.",
+      "followups": [
+        "How do you handle a third-party widget you cannot change?",
+        "How do you keep the result from decaying?"
+      ],
+      "redflags": [
+        "Promises a scan score as the goal",
+        "Does not mention testing with real assistive technology"
+      ]
+    },
+    {
+      "q": "A form shows an error after submit, and screen reader users do not hear it. What do you check?",
+      "level": "mid",
+      "listening": "You think about timing and the link between the field and its error.",
+      "answer": "I check three things. First, the error is in the DOM before the user submits, or it is inserted into a live region that already exists. Adding both in one update is often silent. Second, each field's error is linked with aria-describedby, and the invalid field has aria-invalid set. Third, focus moves to the first field with an error, or to a summary that links to each field. Without that, a user may hear nothing and stay on the button. I would test the exact sequence with VoiceOver, because a scan cannot hear the announcement. The trade-off is that moving focus can surprise sighted users, so the summary must be visible and clear.",
+      "followups": [
+        "Why not use role alert for everything?",
+        "What if the error comes from the server?"
+      ],
+      "redflags": [
+        "Says the error is visible, so it is accessible",
+        "Does not know what aria-describedby does"
+      ]
+    },
+    {
+      "q": "How do you make an icon-only button understandable to a screen reader?",
+      "level": "junior",
+      "listening": "You know the name comes from the control, and you do not add labels to everything.",
+      "answer": "The button needs an accessible name, and the simplest source is visible text. If the design shows only an icon, I give the button an aria-label that says what it does, such as Delete message, not the icon's file name. I mark the icon itself as decorative, so it is not read twice. A tooltip helps sighted mouse users, but it does not replace the name. I also check that the name matches the action in context. If the same icon appears in many rows, each button needs its own name that says which row it affects. The trade-off is that over-labelling creates noise, so I label the control and leave the rest of the markup alone.",
+      "followups": [
+        "When do you use aria-labelledby instead?",
+        "Should a tooltip be the accessible name?"
+      ],
+      "redflags": [
+        "Adds aria-label to every element",
+        "Does not know that a tooltip is not a reliable name"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "WCAG 2.2 Quick Reference",
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "source": "W3C",
+      "why": "Every success criterion with its level, filterable, so you cite the right one."
+    },
+    {
+      "kind": "docs",
+      "title": "WAI-ARIA Authoring Practices Guide",
+      "url": "https://www.w3.org/WAI/ARIA/apg/",
+      "source": "W3C",
+      "why": "The keyboard and focus patterns for the common widgets, written for implementers."
+    },
+    {
+      "kind": "docs",
+      "title": "Accessibility on MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+      "source": "MDN",
+      "why": "A short guide to the basics, with links to each element's accessibility notes."
+    },
+    {
+      "kind": "article",
+      "title": "Using ARIA",
+      "url": "https://www.w3.org/TR/using-aria/",
+      "source": "W3C",
+      "why": "The first rule of ARIA and the rules that follow it, in a few pages."
+    },
+    {
+      "kind": "repo",
+      "title": "axe-core",
+      "url": "https://github.com/dequelabs/axe-core",
+      "source": "GitHub",
+      "why": "The engine behind many automated checks. Read its rule list to learn what it cannot judge."
+    }
+  ]
+}

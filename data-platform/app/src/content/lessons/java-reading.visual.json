@@ -1,0 +1,77 @@
+{
+  "why": {
+    "problem": "A deposit service saves a ledger row, then sends a Kafka event. If the process crashes between the two, the ledger has a deposit with no event, or an event for a deposit that was rolled back.",
+    "fix": "Save the ledger row and an outbox row in one transaction. A separate relay sends the outbox rows to Kafka later. Consumers ignore repeated events.",
+    "useWhen": [
+      "Reading a Spring listener or a @Transactional service in a code review",
+      "Designing a write that must also publish an event",
+      "Debugging missing or repeated Kafka events after a crash"
+    ]
+  },
+  "picture": {
+    "title": "Outbox relay: write once, send later",
+    "steps": [
+      {
+        "label": "POST /messages",
+        "note": "Controller saves the message and an outbox row in one transaction.",
+        "icon": "server"
+      },
+      {
+        "label": "PostgreSQL",
+        "note": "Both rows commit together, or neither does.",
+        "icon": "db"
+      },
+      {
+        "label": "Scheduler",
+        "note": "Runs every 10 seconds and reads the outbox rows.",
+        "icon": "clock"
+      },
+      {
+        "label": "Kafka topic",
+        "note": "The relay sends each row to messages-topic.",
+        "icon": "queue"
+      },
+      {
+        "label": "Listener",
+        "note": "Processes the event. A repeat must be safe.",
+        "icon": "check"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A bank teller window is like a @Transactional proxy",
+    "text": "Every customer goes through the window, which opens the account, does the work and closes it. The analogy stops working with self-invocation. A customer can walk past the window into the back office, and that call gets no transaction.",
+    "icon": "lock"
+  },
+  "cheat": [
+    {
+      "q": "What is the default rollback rule for @Transactional?",
+      "a": "Spring rolls back on RuntimeException and Error. A checked exception commits, unless rollbackFor = Exception.class is set."
+    },
+    {
+      "q": "Why does a @Transactional method called from its own class run without a transaction?",
+      "a": "The call skips the proxy, which is what opens the transaction. Fix it by moving the method into another bean, or use TransactionTemplate."
+    },
+    {
+      "q": "Can a database commit and a Kafka send be made atomic?",
+      "a": "No. They are two systems. Write an outbox row in the same transaction, publish it later, and make consumers idempotent."
+    },
+    {
+      "q": "Why does Spring commit the Kafka offset after the listener returns?",
+      "a": "If the listener crashes first, the record is delivered again. So the handler must be idempotent, keyed on a stable event id."
+    },
+    {
+      "q": "Why can a blocking call on a Netty event loop cause problems even with virtual threads?",
+      "a": "The event loop is a platform thread. Blocking it stops other connections. Move the outbound call to a virtual thread or an executor."
+    },
+    {
+      "q": "What is the risk of calling findAll() on an outbox table?",
+      "a": "Memory use and lock time grow with the backlog. Read in batches with ORDER BY id LIMIT n."
+    },
+    {
+      "q": "Why should money use BigDecimal, not double?",
+      "a": "Binary floating point cannot represent 0.10 exactly, so rounding errors build up. Use BigDecimal with an explicit scale."
+    }
+  ],
+  "remember": "A call that skips the proxy runs without its transaction, and an event sent after a commit can arrive twice."
+}

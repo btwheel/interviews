@@ -1,0 +1,84 @@
+{
+  "id": "recruiting",
+  "title": "Small recruiting service",
+  "line": "Find a few good people for companies that have no recruiter, and treat every candidate fairly.",
+  "sell": "A shortlist of people who fit a hard-to-fill role at a small firm: a technician, a bookkeeper, a sales person for one language. The buyer is an owner who posted an ad and got 200 useless replies. You save reading time and keep candidates from being ignored.",
+  "now": "AI drafts job ads, outreach and interview questions, and turns notes into a clean candidate summary. A single person can run a search that once needed a team for admin. Ranking or filtering people with software is different: the EU treats AI tools used in employment as high risk, and a wrong filter harms people.",
+  "fit": {
+    "good": [
+      "You know one trade or language market and people in it take your call.",
+      "You have hired, managed or interviewed and can tell skill from polish.",
+      "You accept that most searches end without a placement."
+    ],
+    "bad": [
+      "You want to scrape profiles and send thousands of messages.",
+      "You will let software reject people you never looked at."
+    ]
+  },
+  "money": {
+    "how": "A fee paid by the employer, often a share of the first year pay, sometimes a smaller fee at the start. Costs are job board ads, tools, your time and refunds under a guarantee. Do not charge the candidate; many places forbid it.",
+    "first": "A paid start fee for one search, or a success fee when a candidate accepts."
+  },
+  "test": {
+    "do": [
+      "Check the licence, fee and data rules for recruiting in your country.",
+      "Pick one role type in one area and talk to five employers about their last failed hire.",
+      "Agree with one employer on five must-have facts and write them down.",
+      "Contact twenty people with a personal message about pay, place and why you chose them.",
+      "Send three candidates with written evidence for each must-have, and say what is unknown."
+    ],
+    "pass": "An employer interviews two of them and pays the agreed start fee or signs a success fee.",
+    "stop": "Employers will not share pay, or your replies are mostly silence after a second message."
+  },
+  "steps": [
+    { "title": "One search done well", "do": "Run one search from brief to hire or honest closing. Answer every applicant.", "ai": "Drafts the ad, messages and interview notes.", "you": "Calls candidates and reads every application yourself." },
+    { "title": "Define your niche", "do": "Choose the role and region where you placed or nearly placed, and say no to the rest.", "ai": "Summarizes which briefs took longest and why.", "you": "Chooses the niche from your real results." },
+    { "title": "Keep a consented talent file", "do": "Store only needed data, with consent and a delete date.", "ai": "Tags each person's skills from your own notes.", "you": "Deletes data on request and on schedule." },
+    { "title": "Set a fair process", "do": "Use the same questions and scorecard for all candidates of a role.", "ai": "Turns the brief into structured questions and checks the ad for biased wording.", "you": "Makes each decision and records the reason." },
+    { "title": "Earn repeat employers", "do": "Call each client after three and six months about the hire.", "ai": "Reminds you and drafts the follow-up.", "you": "Hears bad news and honours the guarantee." },
+    { "title": "Small agency", "do": "Add a second recruiter with the same rules and review samples of rejected files.", "ai": "Helps compare outcomes across groups to spot unfair filtering.", "you": "Answers for every decision your agency makes." }
+  ],
+  "trust": [
+    { "title": "Be straight with candidates", "how": "Name the pay range and employer early, and tell people when they are rejected." },
+    { "title": "Never send a CV without consent", "how": "Ask before each submission. Candidates remember who sent their file around." },
+    { "title": "Show employers your evidence", "how": "For each must-have, write what the person did and what you could not verify." }
+  ],
+  "numbers": [
+    { "name": "Interviews per shortlist", "how": "Candidates the client interviews, divided by candidates you send.", "trap": "Sending many candidates raises the count and lowers client confidence." },
+    { "name": "Hires still there at six months", "how": "Placed people still employed after six months, divided by placements.", "trap": "Counting placements only hides bad matches that cost you the guarantee." },
+    { "name": "Reply rate to outreach", "how": "Real answers divided by messages sent.", "trap": "Higher volume with vague text lowers the rate and damages your name." }
+  ],
+  "words": [
+    { "term": "Sourcing", "meaning": "Finding people who did not apply but might fit." },
+    { "term": "Shortlist", "meaning": "The few candidates you recommend, with reasons." },
+    { "term": "Contingency fee", "meaning": "A fee paid only when your candidate is hired." },
+    { "term": "Retained search", "meaning": "A fee paid in stages for a search, hired or not." },
+    { "term": "Guarantee period", "meaning": "Time after hiring in which you replace or refund if the person leaves." },
+    { "term": "Scorecard", "meaning": "The same criteria and ratings used for every candidate of one role." },
+    { "term": "Adverse impact", "meaning": "A selection rule that excludes one group far more than another." },
+    { "term": "Candidate consent", "meaning": "The person's agreement to store and share their data for a stated purpose." }
+  ],
+  "risks": [
+    { "title": "Unfair filtering", "how": "A tool or habit rejects a group and you do not see it. Early sign: nobody reads the rejected files." },
+    { "title": "Data mishandled", "how": "A candidate complains that you kept or shared their file. Early sign: no delete date." },
+    { "title": "Weeks of unpaid searching", "how": "Employers change the brief or hire elsewhere. Early sign: no written agreement or start fee." },
+    { "title": "One client sector stops hiring", "how": "Fees disappear together. Early sign: all your searches are in one industry." }
+  ],
+  "ai": {
+    "helps": "It drafts job ads in plain words, personalises an outreach draft from your notes, writes structured interview questions and turns a call into a tidy summary that you correct.",
+    "breaks": "It can favour familiar schools, names and wording. It writes confident summaries of skills the candidate never showed. It suggests criteria that exclude people without being needed for the work. Never let it decide who is rejected.",
+    "prompt": "Act as a fair hiring reviewer and a sceptical employer. Point out problems, do not praise.\n\nRole: [role]. Employer brief: [brief]. Must-haves: [list]. My draft ad: [text]. My screening notes without names, age, gender or photo: [notes].\n\nAsk about unclear requirements first. Then: 1. say which must-haves are not needed for the work; 2. find wording that may discourage applicants; 3. write six structured questions with what a strong answer shows; 4. list claims in my notes without evidence. Do not rank people.",
+    "check": [
+      "Read the whole application before any rejection, without relying on a summary.",
+      "Confirm each claim in a shortlist with the candidate or a reference.",
+      "Compare who gets rejected with who applies and ask why they differ."
+    ]
+  },
+  "law": "Recruitment is regulated: licences, fees from candidates, equal treatment and personal data differ by country. The EU AI Act treats AI tools used in employment as high risk. In Britain, charging work seekers for finding work is restricted. Check rules before your first search. Study material, not legal advice.",
+  "jobs": ["recruiter", "hr-business-partner", "account-executive"],
+  "sources": [
+    { "title": "European Commission: AI Act overview", "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", "why": "Names AI in hiring as a high-risk use.", "evidence": "AI tools for employment, management of workers and access to self-employment" },
+    { "title": "GOV.UK: agency workers and fees", "url": "https://www.gov.uk/agency-workers-your-rights/fees", "why": "Shows that agencies may charge only for optional extras, not for work itself.", "evidence": "They can charge you for certain services, for example CV writing, training or transport" },
+    { "title": "GDPR.eu: data processing agreement template", "url": "https://gdpr.eu/data-processing-agreement/", "why": "Candidate files are personal data; this is a contract starting point.", "evidence": "The Company wishes to subcontract certain Services, which imply the processing of personal data" }
+  ]
+}

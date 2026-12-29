@@ -1,0 +1,242 @@
+{
+  "id": "role-and-loop",
+  "summary": "What backend loops ask now, how to read a job post line by line, and how to answer the AI question before the round.",
+  "signal": "You map each repeated requirement in a post to evidence you can show, and you ask about AI rules before you use a tool. You speak in decisions and numbers, not in a list of technologies.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "In a sample of 268 backend posts from 55 companies, collected 2026-12-28, 86% mention ownership and 80% mention reliability.",
+      "Scalability appears in 75% of those posts, system design or architecture in 67%, and security in 62%.",
+      "Distributed systems appears in 50% of posts and on-call or incidents in 49%.",
+      "Python appears in 47% of posts, Go in 41%, PostgreSQL in 22% and Java in 21%.",
+      "AI tools in daily work appear in 32% of posts, and Canva expects candidates to use AI tools in technical interviews."
+    ],
+    "explain": [
+      "Why ownership decides more loops than any single language, and how a decision you made shows it.",
+      "How to turn one line such as reliability into a story with an alert, a change and a number.",
+      "Why a long keyword list is a shortlist to read, not a set of hard requirements.",
+      "How to choose between leading with an incident story and leading with a design story."
+    ],
+    "lookup": [
+      "The exact AI policy of each company you apply to; read it on the company's own page.",
+      "Current level names and salary bands for each company.",
+      "The full interview loop and round lengths of each employer.",
+      "The individual wording of the 268 posts; use the sample numbers in the summary, not the raw text."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Turning reliability into numbers",
+      "why": "An SLO gives the word reliability a measurable form, and the strongest answers use one.",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "source": "Google SRE"
+    },
+    {
+      "topic": "AI rules in technical interviews",
+      "why": "Policies differ between companies. A company's own engineering statement beats any forum post.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "ownership",
+      "meaning": "Responsibility for a service from its design to its behaviour in production, including its failures.",
+      "say": "I owned the retry service from design to on-call, so I also wrote its alerts."
+    },
+    {
+      "term": "reliability",
+      "meaning": "How well a service works as users expect over time.",
+      "say": "We made reliability measurable by setting an SLO on checkout errors."
+    },
+    {
+      "term": "SLO",
+      "meaning": "A target for a service level indicator over a stated time window.",
+      "say": "Our SLO is that 99.9 percent of checkout requests succeed over thirty days."
+    },
+    {
+      "term": "error budget",
+      "meaning": "The amount of unreliability an SLO still allows before it is breached.",
+      "say": "When the error budget runs out, we stop risky releases until it recovers."
+    },
+    {
+      "term": "on-call",
+      "meaning": "A rotation in which one engineer answers pages for a service outside working hours.",
+      "say": "The on-call rotation pages the owner of a service at night, so alerts must be actionable."
+    },
+    {
+      "term": "incident",
+      "meaning": "An unplanned event that lowers service quality and needs a response.",
+      "say": "We declared an incident when checkout errors passed five percent for ten minutes."
+    },
+    {
+      "term": "postmortem",
+      "meaning": "A written review of an incident that finds causes and fixes without blaming a person.",
+      "say": "The postmortem produced two action items, each with an owner and a date."
+    },
+    {
+      "term": "system design",
+      "meaning": "Choosing components, data flow and trade-offs for a system at a stated scale.",
+      "say": "In the design round I start with requirements and rough load numbers before I draw any boxes."
+    },
+    {
+      "term": "scalability",
+      "meaning": "The ability to handle more load by adding resources, with a known cost as load grows.",
+      "say": "We could add workers, but the database was the real limit, so the design changed there."
+    },
+    {
+      "term": "distributed systems",
+      "meaning": "Systems whose parts run on separate machines and can fail independently.",
+      "say": "Most distributed systems questions come down to what happens during a partial failure."
+    },
+    {
+      "term": "job post",
+      "meaning": "The employer's written list of responsibilities and requirements, which signals what the team worries about.",
+      "say": "The post repeats ownership and on-call, so I will prepare two stories about operating a service."
+    }
+  ],
+  "ai": {
+    "scenario": "You have a backend job post and two weeks. You want a preparation plan built from stories you actually have, without invented experience.",
+    "context": [
+      "The full job post as text, not a summary of it",
+      "Your background as a list of facts, each with its evidence",
+      "Any rounds the company has named",
+      "Whether the recruiter has stated an AI policy"
+    ],
+    "weak": "Here is a job post. Help me prepare for it.",
+    "strong": "Act as an interview coach who checks every claim. I am preparing for a backend role. The job post is below.\n\nGoal: turn the post into a preparation plan that uses only my experience.\nMy background, with evidence for each fact: paste it here, one fact per line.\n\nTasks:\n1. List every requirement the post repeats, in the post's own words. Do not add requirements it does not state.\n2. For each requirement, give a verdict: shown, partly shown, or no evidence. Quote the line of my background that supports the verdict, or write 'no evidence'.\n3. For each requirement with evidence, write a story outline: context in one sentence, my decision, the number before and after, and what I would change next. Mark every number as 'from my records' or 'needs my records'.\n4. Name the interview round where each story fits.\n5. Write one question I should ask the recruiter about AI tool rules.\n\nConstraints: do not invent metrics, employers, tools or incidents. Do not suggest a skill I have no evidence for. Keep the answer under 600 words.\n\nOutput: a table with the columns requirement, verdict, evidence and round, then the story outlines, then the question.\n\nHow I will check it: I will open each quoted line in my background and confirm that it supports the verdict in the table.",
+    "why": [
+      "The required table keeps the model from drifting into general career advice.",
+      "Quoting the line of my background ties every verdict to a source I can open.",
+      "Marking each number as from my records or needs my records stops invented metrics.",
+      "The rule against new requirements keeps the list tied to the post and not to the model's taste."
+    ],
+    "checks": [
+      "Did you paste the full post, not a summary of it?",
+      "Did you list facts about your background with evidence, not impressions?",
+      "Did you tell the model which numbers are yours and which must be confirmed?",
+      "Did you ask for a verdict per requirement, including no evidence?",
+      "Did you name the round each story belongs to?",
+      "Did you forbid invented employers, tools and incidents?"
+    ],
+    "verify": [
+      "Open each quoted line in your background file and confirm it supports the verdict.",
+      "Search your own records for every number in the story outlines.",
+      "Ask someone who knows your work to press one story with a follow-up question.",
+      "Compare the requirement list with the post line by line, and remove any item the post does not contain."
+    ],
+    "human": [
+      "Which experiences you share, and how you present them fairly. Only you know what is true and what is yours to tell.",
+      "Whether to apply when a repeated requirement is missing. That is a career decision.",
+      "How to act when the policy on AI is unclear. Ask the recruiter, and decide from the written reply."
+    ]
+  },
+  "find": [
+    {
+      "need": "What a company says about AI in its interviews",
+      "how": "Read its engineering blog or candidate guide. When neither covers it, ask the recruiter in writing.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "need": "What an SLO and an error budget mean in practice",
+      "how": "Read the chapter on service level objectives, then write one example for a service you know.",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "source": "Google SRE"
+    },
+    {
+      "need": "What on-call and a blameless postmortem involve",
+      "how": "Read the chapters on being on-call and on postmortem culture, and note the vocabulary they use.",
+      "url": "https://sre.google/sre-book/being-on-call/",
+      "source": "Google SRE"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What does a backend interviewer listen for when you describe a past incident?",
+      "level": "mid",
+      "listening": "You talk about your decision and its follow-up, not about the drama of the outage.",
+      "answer": "I listen for three things. First, whether I can state the impact in numbers: how many users, for how long, and what the error rate reached. Second, what I did in the first ten minutes, because that shows whether I can keep a calm head. Third, what changed afterwards, and how we know the change worked. An answer that ends with a new alert, a test that now fails before release, or a budget that stops risky changes shows ownership. An answer that ends with the team being under pressure does not show anything about me. So I keep the story short, name my part, and finish with the measured result.",
+      "followups": [
+        "What did you do in the first ten minutes?",
+        "How did you know the fix worked?"
+      ],
+      "redflags": [
+        "Blames a named colleague",
+        "Cannot give any number for the impact"
+      ]
+    },
+    {
+      "q": "A post asks for Kubernetes, Go and distributed systems, and you know only one well. Do you apply, and how do you prepare?",
+      "level": "senior",
+      "listening": "You judge which gaps matter and you have a plan that uses your real experience.",
+      "answer": "I would read the post and count how many repeated lines I can show with evidence. If distributed systems is the one I know well, and it is the most repeated of the three, I would apply and lead with stories about partial failure, retries and consistency. For Go, I would not claim depth I lack. I would say I have read the runtime and the concurrency model, and I would show a small service I built to learn it, if I have one. For Kubernetes, I would name the parts I have used and ask what the team runs. The trade-off is honesty: a gap stated early costs less than a gap found in a follow-up.",
+      "followups": [
+        "Which of the three would you learn first, and why?",
+        "How do you describe a gap without sounding unsure?"
+      ],
+      "redflags": [
+        "Claims expertise in all three",
+        "Refuses to apply in any situation"
+      ]
+    },
+    {
+      "q": "Is it acceptable to use an AI assistant in a technical interview?",
+      "level": "mid",
+      "listening": "You know that the answer depends on the company and the round, and you ask before you act.",
+      "answer": "It depends on the round and the company. Some employers now expect it. Canva says it expects candidates to use AI tools in technical interviews, and Meta runs an AI-enabled coding round. Others still forbid real-time AI. So I ask the recruiter in writing before the round and follow the answer. If a tool is allowed, I narrate what I ask and why, and I check each output before I rely on it. The trade-off is that the interviewer scores my judgement, so my reasoning must stay visible even when the code comes from a tool.",
+      "followups": [
+        "What would you do if the policy said no but the interviewer suggested a tool?",
+        "How would you show verification of an AI answer?"
+      ],
+      "redflags": [
+        "Uses a tool without asking",
+        "Treats every company as the same"
+      ]
+    },
+    {
+      "q": "How do you describe a design result when you cannot share your employer's data?",
+      "level": "senior",
+      "listening": "You protect confidential data and still show the reasoning and the size of the effect.",
+      "answer": "I describe the result in ratios and ranges, and I never share raw figures or customer data. For example, I would say that a queue cut the peak load on the database by roughly half, if my records show that, and name the latency change in relative terms. I would name the shape of the load and the design choice, and I would describe what I would change now. I do not invent numbers to make the story stronger, and I check that any range I quote is one I can defend from my own records. The trade-off is precision: a ratio is less exciting than a raw number, but it is honest and survives a follow-up.",
+      "followups": [
+        "What if the interviewer asks for the exact figure?",
+        "How do you check the range against your records?"
+      ],
+      "redflags": [
+        "Shares confidential numbers from a past employer",
+        "Gives a precise figure with no source"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "why": "A company stating in public that it expects AI use in technical interviews."
+    },
+    {
+      "kind": "article",
+      "title": "Meta AI-enabled coding round",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "why": "A description of an AI-enabled coding round and what the interviewers look for."
+    },
+    {
+      "kind": "book",
+      "title": "Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "source": "Google SRE",
+      "why": "Explains SLOs, on-call and postmortems in the vocabulary interviewers use."
+    },
+    {
+      "kind": "book",
+      "title": "The Site Reliability Workbook",
+      "url": "https://sre.google/workbook/table-of-contents/",
+      "source": "Google SRE",
+      "why": "Worked examples of setting SLOs, which help turn reliability into numbers."
+    }
+  ]
+}

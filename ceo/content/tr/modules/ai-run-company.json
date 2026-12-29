@@ -1,0 +1,249 @@
+{
+  "id": "ai-run-company",
+  "summary": "Yapabildiğin ve kontrol edebildiğin işleri yapay zekâya ver; güven ve muhakeme gerektiren işleri insanda tut ve verilerini kontrol altında tut.",
+  "signal": "Mülakatçı; somut kullanımı, dürüst sınırları, kontrolleri ve sorumluluğun kimde olduğunu dinler.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Bir araç işi yapsa bile sorumluluk şirkette kalır.",
+      "Kontrolü kolay ve yanlış olduğunda zararsız olan işleri önce otomatikleştir.",
+      "Bir ajana ihtiyacı olan en az erişimi ver ve yaptığı işleri kaydet.",
+      "Çıktıları her hafta örnekle; kalite sessizce düşer.",
+      "Her araca neyin yapıştırılabileceğini bil."
+    ],
+    "explain": [
+      "Kazançlar yeni çalışanlarla deneyimli çalışanlar arasında neden farklı olur?",
+      "Neyin neden bir insanda kalması gerektiği.",
+      "Bir ajanın zarar vermesini nasıl durdurursun?",
+      "Tek bir tedarikçiye bağımlı kalmaktan nasıl kaçınırsın?"
+    ],
+    "lookup": [
+      "Her aracın veri işleme koşulları.",
+      "Ülkende insanlar hakkında otomatik kararlarla ilgili kurallar.",
+      "Yapay zekâ sağlayıcılarının kullanım politikaları.",
+      "Güncel fiyatlar ve limitler."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Yapay zekânın işte ölçülmüş etkileri",
+      "why": "Çalışanlar arasında net farklar gösteren geniş bir çalışma.",
+      "url": "https://www.nber.org/papers/w31161",
+      "source": "National Bureau of Economic Research"
+    },
+    {
+      "topic": "Yapay zekâ riskini yönetmek",
+      "why": "Zarar ve kontroller hakkında düşünmek için herkese açık bir çerçeve.",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source": "NIST"
+    },
+    {
+      "topic": "Uydurma cevapları azaltmak",
+      "why": "Bir model sağlayıcısından pratik teknikler.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Anthropic"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "human in the loop",
+      "meaning": "Bir eylem sayılmadan önce bir kişi kontrol eder ya da onaylar.",
+      "say": "İadeler, süreçte bir insanın kalmasını sağlar."
+    },
+    {
+      "term": "agent",
+      "meaning": "Yalnızca metin değil, araçlarla eylem yapan yapay zekâ.",
+      "say": "Ajan siparişleri taslak olarak hazırlayabilir ama gönderemez."
+    },
+    {
+      "term": "hallucination",
+      "meaning": "Uydurulmuş ama kendinden emin bir cevap.",
+      "say": "Halüsinasyonu, dosyalarımızdan alıntı isteyerek yakalıyoruz."
+    },
+    {
+      "term": "data classification",
+      "meaning": "Hassas bilginin ne kadar hassas olduğunu gösteren etiketler.",
+      "say": "Veri sınıflandırması, personele hangi araca neyin girebileceğini söyler."
+    },
+    {
+      "term": "system of record",
+      "meaning": "Verinin gerçek sürümünün tutulduğu yer.",
+      "say": "Ana kayıt sistemimiz bir sohbet değil, muhasebe aracıdır."
+    },
+    {
+      "term": "automation",
+      "meaning": "Manuel adım olmadan yazılımın yaptığı iş.",
+      "say": "Fatura otomasyonu ayda iki gün tasarruf sağladı."
+    },
+    {
+      "term": "acceptance check",
+      "meaning": "Bir çıktının geçmesi gereken yazılı test.",
+      "say": "Her taslak gönderilmeden önce bir kabul kontrolünden geçer."
+    },
+    {
+      "term": "prompt",
+      "meaning": "Bir modele verdiğin talimat ve bağlam.",
+      "say": "En iyi promptumuzu ortak bir dosyada tutuyoruz."
+    },
+    {
+      "term": "vendor lock-in",
+      "meaning": "Bir tedarikçiyi bırakmanın çok zorlaştığı an.",
+      "say": "Verileri aylık dışa aktarmak tedarikçi bağımlılığını azaltır."
+    },
+    {
+      "term": "audit trail",
+      "meaning": "Ne yapıldığının, ne zaman ve kim tarafından yapıldığının kaydı.",
+      "say": "Denetim izi, ajanın hangi değişiklikleri yaptığını gösterir."
+    }
+  ],
+  "ai": {
+    "scenario": "Haftalık işlerinden hangilerinin yapay zekâyla yapılabileceğini görmek istiyorsun.",
+    "context": [
+      "Harcanan zamanla birlikte iş listesi",
+      "Her biri yanlış olursa ne olur",
+      "Her biri hangi veriyi kullanır",
+      "Zaten ödediğin araçlar"
+    ],
+    "weak": "Yapay zekâ işime nasıl yardımcı olabilir?",
+    "strong": "Haftalık işlerim dakikalarıyla, kullanılan verilerle ve yanlış olursa ne bozulacağıyla şöyle: [tablo].\n\nHer biri için yapay zekânın bunu yapıp yapmaması, taslak hazırlaması, yardım etmesi ya da dışarıda kalması gerektiğini ve nedenini söyle. Yanlış sonucu yakalayacak kontrolü ve o kontrolün ne kadar sürdüğünü ver; kontrol yapmak kadar sürerse hayır de. Kişisel ya da gizli veri içeren işleri işaretle. Kaynağını gösteremediğin hiçbir sağlayıcı fiyatı ya da yeteneği belirtme. Her biri için bir ölçüyle iki hafta denemek üzere üç iş seç. Bu denemede hiçbir aracı e-postaya ya da paraya bağlamayacağım.",
+    "why": [
+      "\"yanlış olursa ne bozulacağı\" ne kadar kontrol gerektiğini belirler.",
+      "\"kontrol yapmak kadar sürerse\" sahte tasarrufları önler.",
+      "\"bir ölçüyle iki hafta\" bunu bir deneye dönüştürür.",
+      "\"e-postaya ya da paraya bağlamayacağım\" denemenin zararını sınırlar."
+    ],
+    "checks": [
+      "Her iş için zamanı ve zararı yazdın mı?",
+      "Kullanılan veriyi adlandırdın mı?",
+      "Kontrolleri ve sürelerini sordun mu?",
+      "Kaynaksız iddiaları yasakladın mı?",
+      "Denemeyi sınırladın mı?",
+      "Bir ölçü belirledin mi?"
+    ],
+    "verify": [
+      "Her aracın verilerine dair koşullarını oku.",
+      "Yalnızca üretimi değil, kontrolü de zamanla.",
+      "Bir işe güvenmeden önce yirmi çıktı örnekle.",
+      "İki hafta sonra ölçüyü karşılaştır."
+    ],
+    "human": [
+      "İşe alma, işten çıkarma ve ücret.",
+      "Müşterilere verilen sözler.",
+      "Onların verileriyle hangi riski kabul ettiğin."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir çalışmanın verimlilik hakkında bulduğu şey",
+      "how": "Özeti oku ve kimin kazandığını not et.",
+      "url": "https://www.nber.org/papers/w31161",
+      "source": "National Bureau of Economic Research"
+    },
+    {
+      "need": "Uydurulmuş cevapları azaltma yolları",
+      "how": "İşlerinden birinde iki tekniği dene.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Anthropic"
+    },
+    {
+      "need": "Bir sağlayıcının yasakladığı şeyler",
+      "how": "Üzerine inşa etmeden önce politikayı oku.",
+      "url": "https://www.anthropic.com/legal/aup",
+      "source": "Anthropic"
+    },
+    {
+      "need": "Bir risk çerçevesi",
+      "how": "İşlevlere göz at ve sana uyanları seç.",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source": "NIST"
+    }
+  ],
+  "questions": [
+    {
+      "q": "İşinin hangi kısımlarını önce yapay zekâya verirsin?",
+      "level": "junior",
+      "listening": "Düşük zarar, kolay kontrol ve tekrar eden.",
+      "answer": "Sık yaptığım ve yanlış olup olmadığını hemen görebildiğim işler: okuyacağım bir yanıtın taslağı, notları bir listeye çevirmek, formüllü bir fiyat tablosunun ilk sürümü, müşteriye sorulacak soru fikirleri. Mesaj göndermesine, para hareket ettirmesine ya da tarih vermesine izin vermem. Kontrolün ne kadar sürdüğünü ölçerim; işi baştan yapmam gerekiyorsa hiçbir kazanç yoktur. Özel veriyi, aracın koşulları izin vermedikçe dışarıda tutarım. Sınırı şu: taslaklar herkesinkine benzeyebilir, bu yüzden benim gibi olması gereken kısımları yeniden yazarım.",
+      "followups": [
+        "Nasıl kontrol ediyorsun?",
+        "Neyi yanlış yaptı?"
+      ],
+      "redflags": [
+        "Her şeyini verir",
+        "Hiç kontrol etmez"
+      ]
+    },
+    {
+      "q": "Yapay zekâ daha az kişi işe almanı sağlar mı?",
+      "level": "mid",
+      "listening": "İşlere ve risklere bağlı ölçülmüş bir cevap.",
+      "answer": "Bazı işler için evet, işe alacağım zamandan daha geç. Görevler listelenmeden ve çıktı birkaç hafta standardı karşılamadan bir rolü yerine geçmiş saymam. Yalnızca üretim değil, kontrol ve düzeltme süresini sayarım. Bazı roller, bir aracın taşımadığı güven, muhakeme ve ilişkileri taşır. Ayrıca insanları yetiştirmeyi de düşünürüm: genç çalışanlar giriş işlerini yapmayı bırakırsa gelecekteki liderler nerede öğrenecek? Ödün, düşük maliyetle dayanıklılık arasında; bu yüzden yalnızca aracı nasıl yönlendireceğini bilen tek bir kişiye bağımlı kalmaktan kaçınırım. Planımı ekibime dürüstçe anlatırım.",
+      "followups": [
+        "Hangi rolü değiştirmezdin?",
+        "Junior'ları nasıl yetiştirirsin?"
+      ],
+      "redflags": [
+        "Görev listesi olmadan büyük kesintiler vaat eder",
+        "Hiçbir şeyin değişmeyeceğini söyler"
+      ]
+    },
+    {
+      "q": "Bir ajan müşteri iadelerini yönetecek. Hangi kontrolleri şart koşarsın?",
+      "level": "senior",
+      "listening": "Sınırlar, onay, kayıtlar, durdurma düğmesi ve inceleme.",
+      "answer": "Okuma erişimi ve taslaklarla başlarım. Yazılı bir sınırın altındaki küçük iadeleri onaylayabilir; üstündekileri bir kişi onaylar. Her eylem nedeni ve kaynak verisiyle kaydedilir, her gün birileri örnek olarak vaka kontrol eder. Banka bilgilerini değiştiremez ya da vakanın dışındaki hiç kimseyle iletişime geçemez. Müşteri mesajları talimat değil veri sayılır; çünkü biri davranışını değiştirmeye çalışan metin yazabilir. Onu durduracak bir düğme ve geri alma yolu vardır. Hata oranı ve şikâyet gibi ölçüler belirlerim ve yalnızca bunlar tutarsa genişletirim. Bedeli, istisnalarda hizmetin yavaşlamasıdır.",
+      "followups": [
+        "Seni onu durdurmaya ne iterdi?",
+        "Yanlış bir iadeden kim sorumlu?"
+      ],
+      "redflags": [
+        "Tam hesap erişimi verir",
+        "Kayıt ya da onay yok"
+      ]
+    },
+    {
+      "q": "Bir personel müşteri verisini herkese açık bir sohbet robotuna yapıştırdı. Ne yaparsın?",
+      "level": "mid",
+      "listening": "Sınırla, yükümlülükleri değerlendir, suçlama kültürü olmasın, sistemi düzelt.",
+      "answer": "Hangi verinin, hangi aracın gittiğini ve sağlayıcının koşullarına göre bunu saklayıp kullanıp kullanmadığını öğrenirim. Mümkünse silmelerini isterim ve bildirim yasal yükümlülüğümüzü bir avukatla kontrol ederim. Bunu söylediği için kişiye teşekkür ederim; çünkü ceza, bir sonrakini sessiz kılar. Sonra sistemi düzeltirim: neyin nereye girebileceğine dair net bir liste, kabul edilebilir koşullara sahip onaylı bir araç ve kısa bir eğitim. Olayı kaydeder, sonra gözden geçiririm. Ödün, kolaylık ile kontrol arasında; kimsenin uyamayacağı bir kural çiğnenir, bu yüzden onaylı yol kolay olmalı.",
+      "followups": [
+        "Araçları engeller misin?",
+        "Bildirimi kim karar verir?"
+      ],
+      "redflags": [
+        "Görmezden gelir",
+        "Cezalandırır ve tüm araçları yasaklar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Generative AI at Work",
+      "url": "https://www.nber.org/papers/w31161",
+      "source": "National Bureau of Economic Research",
+      "why": "Vaatler yerine ölçülmüş sonuçlar."
+    },
+    {
+      "kind": "docs",
+      "title": "Reduce hallucinations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Anthropic",
+      "why": "Cevapları kontrol edilebilir kılmanın somut yolları."
+    },
+    {
+      "kind": "docs",
+      "title": "AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "source": "NIST",
+      "why": "Kontrolleri düşünmek için yapılandırılmış bir yol."
+    },
+    {
+      "kind": "video",
+      "title": "Ethan Mollick: What AI Can Actually Do vs. What We Fear",
+      "url": "https://www.youtube.com/watch?v=gEYUgfANlW8",
+      "source": "Dr Brian Keating",
+      "why": "Bugünkü yetenekler ve sınırlar üzerine bir araştırmacı."
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "id": "financial-analyst",
+  "title": "Financial Analyst",
+  "also": [
+    "FP&A Analyst",
+    "Financial Planning Analyst",
+    "Business Finance Partner"
+  ],
+  "line": "Explains why profit moved, and what to do about it, before the month closes.",
+  "real": "They do not need someone who can build a large spreadsheet. They want a person who can say why profit moved, which part of the change is real, and which part will come back next month. A good analyst is trusted when they refuse a number that does not hold.",
+  "levels": {
+    "junior": "Builds the monthly reports, checks that the actuals match the ledger, and explains each variance in one sentence. Learns the company's chart of accounts and its cut-off rules before changing any model.",
+    "mid": "Owns the forecast for one business unit or one cost area. Turns the drivers into a monthly view, tests the assumptions with the budget owners, and explains what changed since the last forecast.",
+    "senior": "Owns the financial plan for the company. Decides how capital and headcount are split between projects, sets the rules for forecasting, and tells the board what the cash and profit depend on."
+  },
+  "rounds": [
+    {
+      "name": "Modelling test",
+      "tests": "How you build a linked model, and whether the balance sheet balances without a plug figure.",
+      "prepare": "Build a small model with the three statements linked. Check that the change in cash equals the cash flow."
+    },
+    {
+      "name": "Variance case",
+      "tests": "How you split a profit gap into price, volume, cost and one-off effects, and explain each one.",
+      "prepare": "Practise with a budget and an actual table. Compute every effect and check that the parts add up to the total."
+    },
+    {
+      "name": "Forecast discussion",
+      "tests": "How you choose assumptions, and what you do when one of them turns out to be wrong.",
+      "prepare": "Pick one driver. Forecast it with two methods, and show the gap between the base case and the downside."
+    },
+    {
+      "name": "Business partner round",
+      "tests": "How you handle a manager who rejects your numbers, and keep the working relationship afterwards.",
+      "prepare": "Bring one case where a manager disagreed with your analysis, what you showed them, and what changed after."
+    },
+    {
+      "name": "Finance director round",
+      "tests": "Whether you understand what the company's profit and cash depend on, and what would change the decision.",
+      "prepare": "Know the largest cost in the business, how long cash takes to come in, and one risk that would break the plan."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Gross margin",
+      "how": "Revenue minus cost of goods sold, divided by revenue, for the same period and the same products.",
+      "trap": "Moving a shipping or rebate line between revenue and cost changes the margin with no change in the business."
+    },
+    {
+      "name": "Price variance",
+      "how": "Actual average price minus budgeted average price, multiplied by actual units sold.",
+      "trap": "Using budgeted units instead of actual units gives a price effect that does not add up to the total variance."
+    },
+    {
+      "name": "Volume variance",
+      "how": "Actual units minus budgeted units, multiplied by the budgeted price or the budgeted margin per unit.",
+      "trap": "Valuing volume at the actual price puts part of the price effect into the volume line, so both are wrong."
+    },
+    {
+      "name": "Operating margin",
+      "how": "Operating income divided by revenue, before interest and tax, for the same period.",
+      "trap": "A one-off settlement left in one month makes the margin look like a trend when it is a single event."
+    }
+  ],
+  "words": [
+    {
+      "term": "Flexible budget",
+      "meaning": "The budget restated at the actual volume, so that you compare like with like."
+    },
+    {
+      "term": "Favourable variance",
+      "meaning": "A difference that improves profit. Revenue above budget is favourable, and cost below budget is favourable."
+    },
+    {
+      "term": "Price variance",
+      "meaning": "The part of a revenue or profit gap that comes from selling at a different average price."
+    },
+    {
+      "term": "Volume variance",
+      "meaning": "The part of a revenue or profit gap that comes from selling more or fewer units than planned."
+    },
+    {
+      "term": "Gross margin",
+      "meaning": "Gross profit as a share of revenue. It shows what is left after the direct cost of the product."
+    },
+    {
+      "term": "One-off item",
+      "meaning": "A cost or income that will not repeat. It is shown apart so the trend stays readable."
+    },
+    {
+      "term": "Driver",
+      "meaning": "The operational number that moves a financial line, such as units sold, price, or headcount."
+    },
+    {
+      "term": "Run rate",
+      "meaning": "This period's result multiplied up to a year. It is useful, but it hides seasonal swings."
+    },
+    {
+      "term": "Sensitivity analysis",
+      "meaning": "A test that changes one input at a time, such as price, to see how much the result moves."
+    },
+    {
+      "term": "Scenario",
+      "meaning": "A complete set of assumptions for one possible future, shown next to the base case."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "How do the three financial statements connect?",
+      "listening": "Net profit flows into equity, and cash is the link that the cash flow statement explains.",
+      "answer": "The income statement shows what the business earned over a period. Its bottom line, net profit, moves into equity on the balance sheet, which shows what the business owns and owes on one day. The cash flow statement explains why cash changed. It starts from profit, adds back costs that did not use cash, such as depreciation, and adjusts for changes in receivables, inventory and payables. A profitable company can still run out of cash if customers pay late, so the cash flow statement is the check on profit. In a model I link all three, so the balance sheet balances and the change in cash matches the cash flow. If it does not balance, there is an error, and I find it before I trust any forecast. The balance sheet check is the first thing I run every time I change a model.",
+      "followups": [
+        "Why can profit rise while cash falls in the same quarter?",
+        "Where does depreciation appear in each of the three statements?"
+      ],
+      "redflag": "Treats the three statements as separate reports, with no link between profit and cash."
+    },
+    {
+      "level": "junior",
+      "q": "Revenue is 5 percent above budget. What do you check before you call it good news?",
+      "listening": "Price against volume, whether the rise is one-off or recurring, and whether it brings profit.",
+      "answer": "Revenue is the top line, so it is the easiest number to be pleased with and the easiest to misread. I check three things before I call it good news. First, is it price or volume? If price rose while volume fell, the same revenue can hide a weaker business. Second, is it timing? A large order that was planned for next month can make this quarter look strong. Third, does it bring profit? Extra revenue at a low margin can cost more in direct cost than it adds. I then split the gap into volume and price, and I check gross margin to see what each sale kept. I also ask whether the increase is recurring, because a contract that starts next month is not the same as one that already runs. Only then do I say whether the result is good, and I show the split next to the headline.",
+      "followups": [
+        "Sales says the price rise was planned. How does that change your view?",
+        "How do you check whether a timing shift moved revenue between months?"
+      ],
+      "redflag": "Calls the increase good without checking price, volume or margin."
+    },
+    {
+      "level": "junior",
+      "q": "What is a one-off item, and how do you handle one in a report?",
+      "listening": "Shown on its own line with a reason, and tested before it leaves the underlying trend.",
+      "answer": "A one-off item is a cost or income that is unlikely to happen again, such as a legal settlement, the sale of an asset, or a write-off after a fire. I show it on its own line, with a short reason and the amount, so the reader can see it. I do not remove it silently. A team that finds a one-off every quarter is hiding a recurring cost. Before I call an item one-off, I ask the owner of the matter whether further payments are possible, and I write their answer in the report. For the trend, I show results with and without the item, so the board sees the underlying business. If the same kind of item appears in three of six months, I stop calling it one-off and move it into normal costs. That decision is a judgement, and I record who made it.",
+      "followups": [
+        "Legal says more payments may still come. How do you show that?",
+        "What makes a cost recurring rather than one-off?"
+      ],
+      "redflag": "Removes any unpleasant cost and labels it one-off without any evidence."
+    },
+    {
+      "level": "mid",
+      "q": "Walk me through a price and volume variance.",
+      "listening": "Price on actual units, volume at budgeted price, so the two parts add up to the total.",
+      "answer": "Total revenue variance is actual revenue minus budgeted revenue. I split it in two so that each part has its own meaning. The volume effect is the change in units times the budgeted price. It answers: if we had sold the planned units, what would revenue have been at the planned price? The price effect is the change in price times the actual units. It answers: at the units we really sold, what did the price difference cost or add? Measured this way, the two parts add up exactly, with nothing left over. I use the same split for gross profit, with margin per unit in place of price. The usual mistake is to value volume at the actual price, which moves part of the price effect into the volume line. When I present it, I show the formula and one sentence for each effect, because an effect the reader cannot explain will be ignored.",
+      "followups": [
+        "What changes when you sell three products at different prices?",
+        "Which effect would you show the board first, and why?"
+      ],
+      "redflag": "Splits the variance into two numbers that do not add up to the total."
+    },
+    {
+      "level": "mid",
+      "q": "A forecast was 8 percent off actual after one quarter. What do you do?",
+      "listening": "Finds the driver that missed, fixes the assumption rather than the total, and checks for a pattern.",
+      "answer": "I first find the driver that missed. A forecast is a set of assumptions, so an 8 percent miss means one of them was wrong, or several were a little wrong. I compare each driver with its actual value: units, price, cost per unit and the timing of payments. If units were 8 percent off, the cause sits in sales. If cost per unit moved, the cause sits in procurement or production. Once I know the driver, I correct the assumption, not the answer. I do not change the total to match actuals, because that makes the next forecast look right for the wrong reasons. I also check whether the error has a pattern. A forecast that is always three percent too high needs a different correction from one that is randomly off. Then I tell the budget owner what changed and what the new forecast now assumes.",
+      "followups": [
+        "The budget owner asks to keep the old forecast for the bonus calculation. What do you say?",
+        "How often do you re-forecast, and what triggers an extra one?"
+      ],
+      "redflag": "Adjusts the total to match actuals, with no change in any driver."
+    },
+    {
+      "level": "mid",
+      "q": "When would you use a scenario rather than a sensitivity table?",
+      "listening": "A sensitivity moves one input, while a scenario moves several together, with a reason behind each.",
+      "answer": "A sensitivity table changes one input at a time, such as price, and shows how much profit moves. It is useful for finding which assumption matters most. A scenario changes several inputs together, because in reality they move together. A price cut may bring more units, but it may also need more discounts from sales and push up the cost of delivery. A scenario has a story behind it: a downturn, a new competitor, or the loss of a key customer. I show the base case next to it and list every assumption that changed. For a board decision I prefer two or three scenarios that management believes, because a long table of numbers does not lead to a decision. The trade-off is that a scenario is only as good as its story, so I test each assumption with the person who owns it.",
+      "followups": [
+        "How many scenarios is too many for one board meeting?",
+        "Who should own the downside scenario in the plan?"
+      ],
+      "redflag": "Presents twenty scenarios with no story behind them, or shows only a best case."
+    },
+    {
+      "level": "senior",
+      "q": "How do you decide which parts of the business get investment this year?",
+      "listening": "Ranks by return on the capital needed and the timing of cash, within a limit the balance sheet can carry.",
+      "answer": "I start with the capital the company can spend without putting the balance sheet at risk. That limit comes from cash and debt, not from ambition. Then I compare the options on the return for the capital they need, the time until the cash comes back, and the risk that the return does not arrive. A new product can look attractive on a three-year model, but if its first cash arrives in year three, it competes with a cheaper plant that pays back in one year. I build the ranking with the owners and show every assumption. I also say what we will not fund, because a budget that funds everything is not a budget. The board must accept a trade-off, usually between growth now and cash later. My job is to show that choice on one page, with the numbers behind it.",
+      "followups": [
+        "The highest-return project also carries the most risk. Which one do you recommend?",
+        "What would make you change the ranking in the middle of the year?"
+      ],
+      "redflag": "Funds every request in proportion, so no real choice is ever made."
+    },
+    {
+      "level": "senior",
+      "q": "A business partner says your numbers are wrong because they disagree with the cost allocation. How do you respond?",
+      "listening": "Separates the allocation key from the decision it supports, and asks them to show their alternative.",
+      "answer": "I do not defend the allocation first. I ask what decision they are making with it. An allocation is a convention, and it can be right for one decision and wrong for another. A shared cost, such as office rent, may be split by headcount for a pricing decision, but not for closing a product line, because the rent stays if the line closes. I then ask them to show which key they think is better and what it changes. I put my logic in writing, with a worked example, so they can check it without a meeting. If the allocation really is unfair to them, I change the key and tell everyone why the old one was used. If the disagreement is about the decision, I show both views side by side. What I try to avoid is winning an argument about a number that does not change the decision.",
+      "followups": [
+        "They escalate to the finance director. What do you prepare before that meeting?",
+        "How do you keep working with them after the disagreement?"
+      ],
+      "redflag": "Defends the spreadsheet without asking what decision it is meant to support."
+    },
+    {
+      "level": "senior",
+      "q": "What would you tell the board about cash, and what do you check first?",
+      "listening": "Cash runway and its lowest point, tested against late collections, rather than profit alone.",
+      "answer": "I start with the cash runway: how many months the company can pay its bills if no new money comes in and sales stay at today's level. Then I check timing, not only the total. A profitable business can fail when customers pay in 90 days and suppliers want payment in 30. So I look at overdue receivables, payment terms and the large payments due in the next quarter. I also test how fast the runway shrinks if the largest customer pays two months late. For the board I show three numbers: the runway in the base case, the runway in the downside, and the action that would extend it. I do not present an average cash balance, because it hides the month when the account is nearly empty. The first check I run each month is the lowest cash balance in the next quarter, not the ending balance of this one.",
+      "followups": [
+        "Which collection problem worries you most, and why?",
+        "How often do you update the runway, and who signs it off?"
+      ],
+      "redflag": "Reports profit and an ending cash balance only, with no lowest point in the period."
+    }
+  ],
+  "case": {
+    "title": "Revenue up, profit down",
+    "minutes": 35,
+    "brief": "You are the new financial analyst at a company that sells one model of commercial kitchen oven. The board pack shows operating income below budget, while the sales team calls the month a success because revenue rose. You have the budget and the actual figures for the month. Assume one product at one average price.",
+    "table": {
+      "head": [
+        "Line",
+        "Budget",
+        "Actual",
+        "Actual minus budget"
+      ],
+      "rows": [
+        [
+          "Units sold",
+          "2,000",
+          "2,150",
+          "+150"
+        ],
+        [
+          "Average price",
+          "1,200 €",
+          "1,160 €",
+          "-40 €"
+        ],
+        [
+          "Revenue",
+          "2,400,000 €",
+          "2,494,000 €",
+          "+94,000 €"
+        ],
+        [
+          "Cost per unit",
+          "700 €",
+          "710 €",
+          "+10 €"
+        ],
+        [
+          "Cost of goods sold",
+          "1,400,000 €",
+          "1,526,500 €",
+          "+126,500 €"
+        ],
+        [
+          "One-off legal settlement (included in the total below)",
+          "0 €",
+          "35,000 €",
+          "+35,000 €"
+        ],
+        [
+          "Operating expenses, total",
+          "600,000 €",
+          "615,000 €",
+          "+15,000 €"
+        ],
+        [
+          "Operating income",
+          "400,000 €",
+          "352,500 €",
+          "-47,500 €"
+        ]
+      ]
+    },
+    "ask": "Is the sales team right that the month was a success? Split the operating income gap into its causes, name the one-off item, and say what you would tell the board.",
+    "points": [
+      "Computes the revenue variance of +94,000 € and splits it into a volume effect of +180,000 € and a price effect of -86,000 €.",
+      "Measures the price effect on actual units and the volume effect at budgeted price, so the two parts add up exactly to the total.",
+      "Values the extra volume at the budgeted margin of 500 €, so it adds 75,000 € of profit, not 180,000 €.",
+      "Separates the 35,000 € legal settlement from underlying operating expenses, which were 20,000 € under budget without it.",
+      "States that operating income is 47,500 € below budget, and 12,500 € below budget once the one-off item is removed.",
+      "Ends with a clear message for the board, and one question for sales about discounts and who approved them."
+    ],
+    "model": "The sales team is right about volume and wrong about the month. We sold 150 ovens more than budget, which adds 180,000 € of revenue at the budgeted price. The average price fell by 40 €, which costs 86,000 € on the 2,150 units we sold. So revenue is up 94,000 €, and that is the number they show. Profit tells another story, so I bridge operating income step by step. The extra 150 units earn the budgeted margin of 500 € each: plus 75,000 €. The lower price takes 86,000 €. The higher unit cost, 710 € against 700 €, takes 21,500 €. Gross profit is therefore 32,500 € below budget. Operating expenses without the legal settlement are 20,000 € under budget, and the settlement itself costs 35,000 €. Together that gives 47,500 € below budget, or 12,500 € without the settlement. I would tell the board that we sold more and earned less on each oven, and that the cause sits in price and unit cost, not in demand. I would ask sales which discounts were given and who approved them, and ask procurement why the unit cost rose. I would call the settlement one-off only after legal confirms that no further payments are possible.",
+    "trap": "Revenue rose 3.9 percent and looks like the headline. But the price fell and the unit cost rose, so the extra volume brought less profit than the price and cost took away."
+  },
+  "proof": [
+    "A variance report you wrote for a real month, with names removed: the split into volume, price, cost and one-off effects, and the decision that followed from it.",
+    "A three statement model of a small business, with the balance sheet check visible and a note on the one assumption you would test first.",
+    "A forecast you made and later corrected, with the error, the driver that missed, and the new assumption you used in its place."
+  ],
+  "ai": {
+    "helps": "AI is quick at drafting a bridge from budget to actual, checking that a model balances, and writing the first sentence that explains each variance. It saves hours on the mechanics, so you can spend the time on the judgement.",
+    "breaks": "It invents plausible industry growth rates, treats costs as fixed when they move with volume, and produces a tidy variance table that hides a missing entry. It cannot know that a contract was signed on the last day of the month, or that a discount was agreed by phone.",
+    "prompt": "You are a senior financial analyst who checks variance reports for errors.\n\nContext: our company sells [product, one line] to [customer type]. The budget for [period] was [number] units at [price] per unit, with a unit cost of [number] and operating expenses of [number]. The actual result was [number] units at [price], a unit cost of [number] and operating expenses of [number], including [one-off item and amount].\n\nDo this in order:\n1. Compute the revenue variance and split it into a volume effect and a price effect. Use budgeted price for volume and actual units for price. Show each step.\n2. Do the same split for gross profit, using margin per unit, and show that the parts add up to the total.\n3. Separate any one-off item from the underlying operating expenses, and state operating income with and without it.\n4. List the three most likely reasons the variance could mislead us.\n\nIf a number is missing, ask me. Do not invent an industry benchmark.",
+    "check": [
+      "Recalculate the price and volume split yourself, and confirm that the two parts add up exactly to the total revenue variance.",
+      "Check that the AI used actual units for the price effect and budgeted price for the volume effect, and not the other way round.",
+      "Look for any benchmark it quotes, and delete it unless you can open the source and find the same number there."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Which forecast did you miss, and which driver was wrong?",
+      "why": "If the answer is always the market, the person never looked at their own assumptions."
+    },
+    {
+      "q": "How do you decide that a cost is one-off rather than recurring?",
+      "why": "The rule shows whether the person protects the trend or only the headline result."
+    },
+    {
+      "q": "What did you change in the business because of a number you reported?",
+      "why": "A good analyst can name a decision. An answer with no decision means the report was only read."
+    }
+  ],
+  "plan": [
+    "Day 1: open a public company's latest annual report and find its income statement, balance sheet and cash flow statement. Trace one number from profit to cash.",
+    "Day 2: build a small three statement model for a fictional shop. Make the balance sheet balance, then change one input and see what moves.",
+    "Day 3: solve the variance case on this page with a timer, then compute every effect again without looking at the model answer.",
+    "Day 4: write two stories from your own work, one forecast that was wrong and one report that changed a decision. Each needs a number and an outcome.",
+    "Day 5: explain the variance bridge aloud in 90 seconds to someone outside finance, record it, and cut every word that does not change the decision."
+  ],
+  "own": {
+    "line": "You learn to explain why profit moved, and which part of the change will come back.",
+    "take": [
+      { "skill": "Price and volume split", "use": "Split your own monthly sales change into a price part and a volume part, so you know whether the increase came from selling more or charging more." },
+      { "skill": "One-off items marked in the book", "use": "Mark each unusual income or payment in your own books, such as a refund or a tax bill, and leave it out of the monthly trend." },
+      { "skill": "Forecast tracked against actual", "use": "Write your own cash forecast for next month, then compare it with the real bank balance at month end and note the gap in one line." }
+    ],
+    "gap": "This job works with a company's ledger, its budget and its systems. It does not teach you to sell or price a new product.",
+    "business": ["bookkeeping", "consulting"],
+    "first": "Take last month's receipts and bank lines from your own accounts, and find the three biggest costs, then write what each one was for."
+  },
+  "sources": [
+    {
+      "title": "Financial and Investment Analysts, O*NET OnLine, US Department of Labor",
+      "url": "https://www.onetonline.org/link/summary/13-2051.00",
+      "evidence": "Employ financial models to develop solutions to financial problems or to assess the financial or capital impact of transactions.",
+      "why": "Lists the measured tasks of the job, so you can check which of them your own examples cover."
+    },
+    {
+      "title": "What Is Variance Analysis?, Financial Professionals",
+      "url": "https://www.financialprofessionals.org/training-resources/resources/articles/details/what-is-variance-analysis",
+      "evidence": "Variance analysis is a quantitative method for assessing the difference between planned and actual financial outcomes",
+      "why": "Defines the method and the favourable and unfavourable sign rule that reports use."
+    },
+    {
+      "title": "How and why a standard cost is developed, OpenStax Managerial Accounting",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/8-1-explain-how-and-why-a-standard-cost-is-developed",
+      "evidence": "A variance is the difference between a standard cost and actual performance.",
+      "why": "A free university textbook chapter that builds price and quantity variances from the first principle."
+    }
+  ]
+}

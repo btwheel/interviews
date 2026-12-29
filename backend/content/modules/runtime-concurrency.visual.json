@@ -1,0 +1,111 @@
+{
+  "oneLine": "Decide whether work waits or computes, then pick a model whose stall you can bound with a timeout and a limit.",
+  "know": [
+    "Most backend time goes to waiting on I/O, not to computing.",
+    "A blocking call inside an event loop stalls every task on that loop.",
+    "Little's law sizes a pool: work in flight equals throughput times latency."
+  ],
+  "learn": [
+    "Ask whether the slow work waits or computes before choosing a tool.",
+    "Put a timeout on every outbound call, and let it cancel the work.",
+    "Make a check and its write one atomic operation.",
+    "Take locks in one fixed order."
+  ],
+  "why": {
+    "problem": "Two requests read a balance of 100, each withdraws 80, and both pass the check. Together they withdraw 160 from 100, and no error is raised.",
+    "fix": "One atomic conditional update subtracts 80 only while the balance still covers it. The second withdrawal then changes no rows and is refused.",
+    "useWhen": [
+      "Writing a handler that calls a slow service",
+      "Choosing between threads, async and processes",
+      "Sizing a worker pool or a connection pool",
+      "Investigating a hang that logs no error"
+    ]
+  },
+  "flow": {
+    "title": "How one blocking call stalls a service",
+    "steps": [
+      {
+        "label": "Request arrives",
+        "note": "An async handler starts and calls the database",
+        "icon": "server"
+      },
+      {
+        "label": "Call blocks",
+        "note": "A synchronous client holds the event loop while it waits",
+        "icon": "alert"
+      },
+      {
+        "label": "Work queues",
+        "note": "Other requests on the same loop cannot run, though CPU stays low",
+        "icon": "queue"
+      },
+      {
+        "label": "Free the loop",
+        "note": "An async client or a worker thread takes the wait, so a timeout can fire",
+        "icon": "clock"
+      },
+      {
+        "label": "Bound the queue",
+        "note": "A full queue rejects new work fast, instead of growing until memory fails",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Ask whether the work waits or computes, and bound every wait so one call cannot stall the rest.",
+  "cheat": [
+    {
+      "q": "I/O-bound or CPU-bound: why does it matter?",
+      "a": "I/O-bound work spends its time waiting, so async or threads let other work run meanwhile. CPU-bound Python work needs processes, because the standard CPython build has a GIL, so one thread runs Python bytecode at a time. I decide with a profile before I pick the tool."
+    },
+    {
+      "q": "Why does a timeout have to cancel the work?",
+      "a": "A timeout that only stops the caller leaves the work running, holding sockets, memory and a database connection after nobody needs the answer. Cancellation stops the awaited call and releases what it holds. In asyncio that is asyncio.timeout, and in Go it is a context passed down the call chain."
+    },
+    {
+      "q": "How do you size a worker pool?",
+      "a": "Little's law gives a starting point: work in flight equals throughput times latency. At 200 requests per second and 0.5 seconds average latency, about 100 are in flight, so the pool needs that capacity plus headroom. A load test confirms it by tracking wait time in the pool."
+    },
+    {
+      "q": "Why do check-then-act steps race, and what fixes them?",
+      "a": "Between the check and the write, another request can change the same row. Both requests pass the check on the old value. The fix is one atomic operation, such as a conditional update that changes the row only while the condition still holds."
+    },
+    {
+      "q": "What are the conditions for a deadlock, and how do you break one?",
+      "a": "Mutual exclusion, hold and wait, no preemption, and circular wait must all hold at once. In practice I break circular wait by taking locks in one fixed global order, and I use timed acquisition where the library allows it, so a lock attempt fails instead of hanging."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Demystifying AsyncIO: Building Your Own Event Loop in Python — Arthur Pastel",
+      "url": "https://www.youtube.com/watch?v=Ww2HBNpu98g",
+      "source": "EuroPython Conference",
+      "why": "A conference talk that builds an event loop, so you see what a blocking call holds up.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Coroutines and Tasks",
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "source": "Python docs",
+      "why": "How asyncio tasks are cancelled and how timeouts work, which is where most async bugs start.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Data Race Detector",
+      "url": "https://go.dev/doc/articles/race_detector",
+      "source": "go.dev",
+      "why": "How to find data races in Go with the race detector, and what its reports mean.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Little's law",
+      "url": "https://en.wikipedia.org/wiki/Little%27s_law",
+      "source": "Wikipedia",
+      "why": "The formula behind the sizing rule, with the assumptions it needs to hold.",
+      "level": "start"
+    }
+  ]
+}

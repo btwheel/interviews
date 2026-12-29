@@ -1,0 +1,32 @@
+{
+  "oneLine": "Learn how an orchestrator runs batch jobs safely, so reruns and retries do not break data or overload the source.",
+  "know": [
+    "What a batch job is: it reads a fixed input, writes an output and stops",
+    "What a database index and a primary key are",
+    "What a retry is: running a failed step again"
+  ],
+  "learn": [
+    "Explain a DAG, its dependencies and what one run means",
+    "Make a task safe to retry by overwriting a partition or upserting by key",
+    "Plan a backfill that does not double count or overload the source",
+    "Choose between a sensor and an event trigger for a dependency",
+    "Use keyset pagination and checkpoints to resume a large job"
+  ],
+  "words": [
+    { "word": "DAG", "meaning": "A graph of tasks with dependencies, and no loops." },
+    { "word": "Idempotent", "meaning": "Running a task twice leaves the same final result as running it once." },
+    { "word": "Backfill", "meaning": "Running a job again for past dates to fill in missing or wrong results." },
+    { "word": "Upsert", "meaning": "Insert a row, or update it when its key already exists." },
+    { "word": "Checkpoint", "meaning": "A saved position, so a job can resume after a crash." },
+    { "word": "Keyset pagination", "meaning": "Reading the next page of rows after the last id seen." },
+    { "word": "Snapshot diff", "meaning": "Comparing this run's fingerprints with the last run, to process only changes." },
+    { "word": "Sensor", "meaning": "A task that waits until a condition, such as a file, is true." }
+  ],
+  "tips": [
+    "Read the idempotency section first. Every other idea in this lesson depends on it.",
+    "For each example, ask: what happens if this step runs twice?",
+    "Interviewers check whether you name the cost of a waiting slot or a backlog, not only the happy path.",
+    "Trap: adding retries to a task that appends rows creates duplicate rows on every retry.",
+    "Practise the lab. A crash test shows more than any definition."
+  ]
+}

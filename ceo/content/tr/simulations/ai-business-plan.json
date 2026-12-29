@@ -1,0 +1,127 @@
+{
+  "id": "ai-business-plan",
+  "kind": "ai-review",
+  "title": "Fazla iyimser bir iş planı",
+  "level": "junior",
+  "minutes": 15,
+  "from": "Kerem, yan fikri olan çalışan",
+  "modules": [
+    "owner",
+    "pricing-unit-economics",
+    "ai-run-company"
+  ],
+  "brief": "Ofislere öğle yemeği kutuları satmak istiyorum ama işimi bırakmadan. Bir asistan bu planı bir dakikada yazdı ve kulağa harika geliyor. Gerçekten öyle mi?",
+  "files": [
+    {
+      "path": "plan.md",
+      "lang": "markdown",
+      "code": [
+        "Lunch box business plan",
+        "",
+        "Studies show that 80% of office workers want healthier lunch.",
+        "Each box sells for 12 euros and costs 5 euros to make.",
+        "Monthly fixed costs are 1,400 euros, so you break even at 120 boxes.",
+        "You can cook 40 boxes a week, so you are profitable from month one.",
+        "A home kitchen needs no registration for small volumes.",
+        "Start with your current employer's client list to find your first offices."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Üzerinde hareket etmeyeceğin her satıra yorum yaz.",
+      "issues": [
+        {
+          "file": "plan.md",
+          "at": "80% of office workers",
+          "severity": "major",
+          "title": "Kaynağı olmayan bir rakam",
+          "why": "Hiçbir araştırma adı verilmemiş. Kontrol edilemez ve uydurulmuş olabilir.",
+          "fix": "Kendi hedef ofislerine sor ya da gerçek bir kaynak göster."
+        },
+        {
+          "file": "plan.md",
+          "at": "break even at 120 boxes",
+          "severity": "blocker",
+          "title": "Başabaş noktası yanlış",
+          "why": "Her kutu 7 euro bırakır. 1.400 / 7 eder 200 kutu, 120 değil.",
+          "fix": "200'ü kullan."
+        },
+        {
+          "file": "plan.md",
+          "at": "profitable from month one",
+          "severity": "blocker",
+          "title": "Kapasite başabaşın altında kalıyor",
+          "why": "Haftada 40 kutu, ayda yaklaşık 170 eder; bu 200'ün altında.",
+          "fix": "Fiyatı artır, sabit maliyetleri kıs ya da kapasiteyi planla."
+        },
+        {
+          "file": "plan.md",
+          "at": "needs no registration",
+          "severity": "blocker",
+          "title": "Resmî kaynağı olmayan bir yasal iddia",
+          "why": "Gıda kuralları ülkeye göre değişir ve çoğu zaman sıkıdır.",
+          "fix": "Satış yapmadan önce resmî gıda kurumunu kontrol et."
+        },
+        {
+          "file": "plan.md",
+          "at": "current employer's client list",
+          "severity": "blocker",
+          "title": "Sana ait olmayan veriyi kullanmak",
+          "why": "Büyük olasılıkla sözleşmeni ve yasayı ihlal eder ve güveni bitirir.",
+          "fix": "Kendi ofis listeni oluştur."
+        }
+      ],
+      "clean": [
+        {
+          "file": "plan.md",
+          "at": "sells for 12 euros",
+          "why": "12 eksi 5, kutu başına 7 kalır. Girdiler tahmin olarak test edilebilir düzeyde."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Bir sonraki adımın ne?",
+      "options": [
+        {
+          "text": "200 kutuyu baştan ayda pişirebilmek için ekipmanı şimdi satın al.",
+          "verdict": "bad",
+          "why": "Kimse ödeme yapmadan ve kurallar kontrol edilmeden para harcar."
+        },
+        {
+          "text": "Gıda kurallarını ve sözleşmeni kontrol et, sonra kendi bulduğun iki ofise küçük ve ücretli bir parti sat.",
+          "verdict": "best",
+          "why": "En büyük riskleri kaldırır ve gerçek talebi ucuza test eder."
+        },
+        {
+          "text": "Planı arkadaşlarına gönder, beğenirlerse gelecek hafta pişirmeye başla.",
+          "verdict": "bad",
+          "why": "Övgü talep değildir ve planda hatalar var."
+        },
+        {
+          "text": "Asistandan planı daha ayrıntılı pazar rakamlarıyla uzatmasını iste.",
+          "verdict": "ok",
+          "why": "Daha fazla ayrıntı rakamları doğru yapmaz. Kaynak istemek daha çok yardımcı olur."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Sayılar bölümünü birkaç cümleyle dürüstçe yeniden yaz.",
+      "points": [
+        "Kutu başına 7 euro verir",
+        "Başabaş için 200 kutu gerektiğini belirtir",
+        "Yaklaşık 170 kapasiteyi not eder",
+        "Neyin kontrol edilmesi gerektiğini listeler",
+        "Tarihli bir test koyar"
+      ],
+      "model": "Maliyetten sonra her kutu 7 euro bırakır; bu yüzden 1.400 euroluk sabit gider ayda 200 kutu, haftada yaklaşık 46 kutu gerektirir. Haftada yaklaşık 40 pişirebiliyorum, yani bugün maliyeti karşılamam. Herhangi bir şeyden önce gıda kaydımı ve sözleşmemi kontrol ederim. Sonra dört hafta içinde iki ofise 30 ücretli kutu satıp fiyat ya da kapasite kararını olanlara göre veririm."
+    }
+  ],
+  "debrief": {
+    "strong": "Yeniden hesaplar, kaynak ister ve harcama yapmadan önce yasal ve sözleşme konularında kendini korur.",
+    "weak": "Kendinden emin tona kanar ve rakamları olduğu gibi kabul ederek başlar."
+  }
+}

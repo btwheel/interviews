@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "İşin beklediğini mi yoksa hesap yaptığını ayırt edersin; race condition'ı ve bloklanmış bir loop'u tanıyabilirsin ve hangi aracın uyduğunu sınırıyla birlikte söyleyebilirsin.",
+    "know": [
+      "Bir async fonksiyonu çağırmak yalnızca bir coroutine oluşturur. await ya da zamanlanmış bir task olmadan gövdesi hiç çalışmaz ve Python, coroutine'in hiç beklenmediğini uyarır.",
+      "Bir Python ThreadPoolExecutor, döndürdüğü Future'da bir istisna saklar. Kod hiç result() ya da exception() çağırmazsa hata iz bırakmadan kaybolur.",
+      "threading.Lock yeniden girilebilir değildir, bu yüzden aynı thread onu iki kez alırsa deadlock olur. threading.RLock, sahibinin onu yeniden almasına izin verir.",
+      "Kimsenin göndermediği bir channel'da bloklanmış bir Go goroutine'i sonsuza dek bekler ve belleğini tutar. Program boşta görünse de sızdırıyor olabilir.",
+      "Go'da kapalı bir channel'a gönderme panic yaratır ve bir channel'ı iki kez kapatmak da panic yaratır; bu yüzden channel'ı yalnızca gönderen kapatmalıdır."
+    ],
+    "task": "Bir Python toplu işi, 200 HTTP isteğini göndermek için bir thread pool kullanıyor. Bazı istekler timeout ile başarısız oluyor, ama log hiç hata göstermiyor ve iş daha az sonuçla başarılı olarak raporlanıyor. Hataların neden kaybolduğunu bul ve kodu düzelt.",
+    "strong": "Kod, submit'in döndürdüğü Future'ları tutuyor ama hiç okumuyor; bu yüzden bir worker'da fırlatılan istisna saklanıyor ve hiç gösterilmiyor. Döngüyü concurrent.futures.as_completed üzerinden yineleyecek ve her future'da bir try bloğu içinde result() çağıracak şekilde değiştiriyorum. Beklediğim hataları yakalıyor, başarısızlıkları sayıyor ve başarısız olan girdiyi logluyorum. İş artık başarısızlık sayısını raporluyor ve bu sayı sıfırdan büyükse sıfır olmayan bir çıkış koduyla bitiyor; başarı raporlamıyor. Bir girdi için zaman aşımına uğrayan bir sahte sunucuyla test ediyorum; başarısızlığın sayıldığını ve loglandığını, diğer sonuçların yine döndüğünü kontrol ediyorum.",
+    "trap": "İstisnanın nerede saklandığına bakmadan bir sleep eklemek ya da tüm toplu işi yeniden denemek."
+  },
+  "mid": {
+    "bar": "Async ve goroutine kodunda eşzamanlılığı ve zamanı sınırlarsın; neyin iptal ettiğini ya da beklediğini bilirsin ve paylaşılan değerlerin yük altında doğru kaldığını kontrol edersin.",
+    "know": [
+      "asyncio.gather, biri hata verdiğinde diğer awaitable'ları iptal etmez; asyncio.TaskGroup ise bunlardan biri başarısız olur olmaz kalan task'lerini iptal eder.",
+      "20'lik bir asyncio.Semaphore, aynı anda en fazla 20 çağrının çalışmasına izin verir. Diğerleri sırayla bekler; bu, bekleyen her çağrı için bir thread başlatmaktan daha ucuzdur.",
+      "sync.WaitGroup'ta Add, goroutine başlamadan önce çağrılmalıdır. Add'i goroutine'in içinde çağırmak Wait ile yarışır ve erken dönebilir.",
+      "Bir ProcessPoolExecutor her argümanı ve sonucu serileştirir; bu yüzden her göreve büyük bir nesne geçirmek, hesaplamanın kazandırdığından fazla zaman alabilir.",
+      "loop.set_default_executor, asyncio.to_thread'in kullandığı thread sayısını sınırlamana izin verir; böylece bloklayan çağrıların ani artışı sınırsız sayıda thread başlatamaz."
+    ],
+    "task": "Async bir Python API'si, her biri 400 ms süren eski bir senkron SOAP istemcisini çağırıyor. Yük altında 300 istek uçuşta ve SOAP çağırmayan endpoint'ler bile timeout'a uğruyor. Bloklayan işi sınırla ve sınıra ulaşıldığında bir isteğe ne olacağını belirt.",
+    "strong": "SOAP çağrıları event loop'u bloklar, bu yüzden her task onların arkasında bekler. Her çağrıyı 32 worker'lı ayrı bir ThreadPoolExecutor'a taşıyorum, bu executor loop'un varsayılan executor'ı olarak ayarlanıyor ve asyncio.to_thread ile çağrılıyor. Çağrı başına 0,4 saniyede 32 worker saniyede yaklaşık 80 çağrıya hizmet eder. Bunun üstündeki istekler, bir saniyelik bekleme sınırı olan bir asyncio.Semaphore üzerinde bekler; sonra Retry-After ile 503 dönerek hızlıca başarısız olur. SOAP çağırmayan endpoint'ler bu pool'u hiç beklemez. Sınırı, event loop gecikmesini ve pool'un kuyruk uzunluğunu izleyerek doğrularım.",
+    "trap": "Eski çağrıyı bir async def içine sarıp doğrudan çağırmak; loop yine bloklanır, ama sorun düzeltilmiş sayılır."
+  },
+  "senior": {
+    "bar": "Kuyruklama, sızıntı ve deadlock sinyallerini kullanarak bir eşzamanlılık arızasını belirtisinden teşhis edersin ve pool'ları gelen oran ve çağrı süresinden boyutlandırırsın.",
+    "know": [
+      "Bir Go veri yarışı, derleyici düz bir bool'u bir register'da tuttuğu için bir döngüyü sonsuza dek eski bir değeri okutabilir. sync/atomic ya da bir channel, düz bir bayrağın sağlamadığı sıralamayı sağlar.",
+      "Context iptali yalnızca sinyal verir. ctx.Done() üzerinde bir select olmadan, çıplak bir channel gönderiminde bloklanmış bir goroutine, çağıranı vazgeçtikten sonra da çalışmaya devam eder.",
+      "Bir Python CancelledError bir BaseException'dır; bu yüzden bir worker'daki çıplak except ya da except BaseException iptali yutar ve task'i canlı tutar.",
+      "Birbirinin asyncio lock'unu bekleyen iki coroutine çökmez. Loop diğer task'lere hizmet etmeye devam eder; bu yüzden deadlock'u yalnızca lock alımındaki bir timeout ya da takılmış task metriği ortaya çıkarır.",
+      "Python 3.13, GIL'siz, isteğe bağlı bir free-threaded derleme ekledi. Bir C uzantısı bunu desteklediğini açıkça belirtmelidir; bu yüzden thread'lerin Python'u paralel çalıştırıp çalıştıramayacağına bağımlılık listesi karar verir."
+    ],
+    "task": "Bir Go fan-out servisi, 8 servisi çağırmak için istek başına 8 goroutine başlatıyor. Saniyede 5.000 istekte goroutine sayısı 300.000'e ulaşıyor ve bellek artmaya devam ediyor. Sağlıklı gecikme p50'de yaklaşık 40 ms, p99'da 900 ms. Nedeni bul, sınırı belirt ve düzelt.",
+    "strong": "Little yasası cevabı verir. Her biri 8 çağrılık 300.000 goroutine, uçuştaki 37.500 istek demektir; saniyede 5.000 istekte bu, her isteğin yaklaşık 7,5 saniye yaşadığı anlamına gelir. Sağlıklı p99 900 ms olduğuna göre goroutine'ler, deadline'ı olmayan bir şeyi bekliyor, çalışmıyor. Düzeltmenin üç parçası var. Her isteğe context'inde bir saniyelik deadline verilir; bu, SLO'nun izin verdiği bütçedir, ve her çağrı ctx.Done() üzerinde select yapar, böylece çağıran ayrıldığında iş durur. Uçuştaki isteklere bir sınır, fazlayı reddeder; böylece yavaş bir servis goroutine sayısını sınırsız artıramaz. Sonra goroutine sayısını ve uçuştaki gösterge değerini Little yasası tahminiyle karşılaştırırım.",
+    "trap": "Daha fazla instance ya da daha büyük bir bellek sınırı eklemek; bu, isteklerin uçuşta geçirdiği süreyle büyüyen sızıntıyı gizler."
+  },
+  "questions": [
+    {
+      "q": "Bir Python thread pool, sonucu toplamadığın sürece hatayı neden gizler?",
+      "level": "junior",
+      "listening": "Aday, istisnanın nerede saklandığını ve nasıl ortaya çıkarılacağını bilir.",
+      "answer": "submit bir Future döndürür ve bu Future, worker'ın döndürdüğü değeri ya da fırlattığı istisnayı tutar. Bu istisnayı senin yerine hiçbir şey yazdırmaz. Kod hiç result() ya da exception() çağırmazsa hata kaybolur ve program eksik işle başarılı raporlayabilir. Future'ları toplayıp as_completed ile yineleyerek ve her hatayı sayıp loglayan bir try bloğunda result() çağırarak düzeltirim. Sonuç beklemeyen işler için, istisnayı loglayan bir done callback eklerim. Bir thread pool, hata kanalını kendiliğinden vermez; kodun sonucu istemesi gerekir.",
+      "followups": [
+        "Toplu işi ilk hatada nasıl durdururdun?",
+        "as_completed, düz bir future listesinin vermediği neyi sağlar?"
+      ],
+      "redflags": [
+        "Bir worker thread'in istisnasının otomatik olarak yazdırıldığına inanır",
+        "Tüm döngüyü çıplak bir except ile sarar ve hataları hiç saymaz"
+      ]
+    },
+    {
+      "q": "Race condition nedir ve deadlock'tan nasıl farklıdır?",
+      "level": "junior",
+      "listening": "Aday, yanlış sonuçlarla durmuş ilerlemeyi birbirinden ayırır.",
+      "answer": "Race condition, zamanlamadan kaynaklanan yanlış bir sonuçtur. İki thread ya da task bir değeri okur, bir karar verir ve yazar; sonuç hangisinin önce çalıştığına bağlıdır. Program çalışır ve yanlış bir cevap verir, çoğu zaman nadiren. Deadlock ise bir durmadır: her taraf diğerinin tuttuğu bir lock'u bekler, bu yüzden hiçbiri devam edemez. Program takılır ve hiçbir şey bildirmez. Düzeltmeleri de farklıdır. Race için tek bir atomik adım gerekir, örneğin koşullu bir güncelleme ya da kontrol ile yazma arasında tutulan bir lock. Deadlock için sabit bir lock sırası ya da alımda bir timeout gerekir. Race bir stres testiyle, deadlock ise bir stack dump ile bulunur.",
+      "followups": [
+        "Bir race'i ortaya çıkaran bir testi nasıl yazardın?",
+        "Takılmış bir Python sürecinden stack dump'ı nasıl alırsın?"
+      ],
+      "redflags": [
+        "İkisini de aynı hata olarak adlandırır",
+        "Tek bir test geçtiği için race'in düzeldiğini söyler"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "id": "tools-and-agents",
+  "summary": "Chat, assistants with tools and agents: what each one does, how the agent loop runs, and when a fixed workflow is the better choice.",
+  "signal": "You separate a model that answers from one that acts. You name the permissions a loop needs, and you know when not to build an agent at all.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "A chat model answers from the text in the conversation. It cannot read your files or send messages unless a tool is connected.",
+      "A tool call is a structured request the model writes. The application receives it, decides whether to run it, and returns the result.",
+      "An agent repeats that cycle, feeding each result back into the context, until the goal is met or a step limit stops it.",
+      "Every result stays in the context window, so a long run gets slower and more expensive as it goes.",
+      "The Model Context Protocol is an open standard that lets one tool server serve several AI clients."
+    ],
+    "explain": [
+      "Why a fixed workflow is often safer than an open agent, and what the open agent buys you in return.",
+      "Why the description of each tool decides whether the model calls it correctly.",
+      "What a sandbox stops, such as writes outside a folder, and what it cannot judge, such as whether a sent message is correct.",
+      "How to split a task between parallel agents so their outputs can be merged without conflict."
+    ],
+    "lookup": [
+      "The exact request and response fields of one vendor's tool-use API.",
+      "Current rate limits and per-run costs for a given agent product.",
+      "Which MCP servers exist and which clients support them today.",
+      "The default permission mode of each coding or office assistant."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Tool use, step by step",
+      "why": "The request and result cycle is the base of every tool-using assistant. Explaining it plainly is a strong signal.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "source": "Claude API docs"
+    },
+    {
+      "topic": "Model Context Protocol concepts",
+      "why": "A server offers tools, resources and prompts. Interviewers test whether you know which one fits a task.",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "source": "Model Context Protocol"
+    },
+    {
+      "topic": "Subagents and their scope",
+      "why": "A parent hands a bounded task to a child with its own context. That is the basis of safe parallel work.",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "source": "Claude Code docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "agent loop",
+      "meaning": "The cycle in which a model proposes an action, a harness runs it, and the result returns to the model.",
+      "say": "The agent loop has no natural end, so I set a step limit and a goal check."
+    },
+    {
+      "term": "tool call",
+      "meaning": "A structured request by the model to run one named function with given arguments.",
+      "say": "The model made a tool call to read the export, and our application ran it, not the model."
+    },
+    {
+      "term": "harness",
+      "meaning": "The application code that sends requests, runs tools and enforces the limits.",
+      "say": "Most of the safety sits in the harness, not in the prompt."
+    },
+    {
+      "term": "MCP",
+      "meaning": "An open protocol through which a tool server offers tools, resources and prompts to AI clients.",
+      "say": "We wrapped the warehouse in an MCP server, so two different assistants can use it."
+    },
+    {
+      "term": "tool description",
+      "meaning": "The name and text that tell the model when a tool is the right choice.",
+      "say": "The assistant picked the wrong tool, so I rewrote its description with one clear use."
+    },
+    {
+      "term": "permission",
+      "meaning": "A rule that decides whether a tool may run without asking a person.",
+      "say": "Reads are allowed by default, and every send needs an explicit permission."
+    },
+    {
+      "term": "sandbox",
+      "meaning": "An environment that limits what a run can touch, such as certain folders or the network.",
+      "say": "The sandbox stops writes outside the project, but it does not check the content of a message."
+    },
+    {
+      "term": "human checkpoint",
+      "meaning": "A point where the run pauses until a person reviews the result.",
+      "say": "The drafts stop at a checkpoint, and nothing is sent until I approve the list."
+    },
+    {
+      "term": "subagent",
+      "meaning": "A helper agent that a parent agent starts with its own context and a narrow task.",
+      "say": "I gave the research subagent only the sources folder, so it cannot edit the summary."
+    },
+    {
+      "term": "context window",
+      "meaning": "The amount of text a model can read in one request, including tool results.",
+      "say": "The run hit the context limit, so I summarised the findings and started a new session."
+    }
+  ],
+  "ai": {
+    "scenario": "A logistics coordinator needs the shipments that missed their delivery window last week, a draft notice for each affected customer, and nothing sent until she has checked the list. The assistant can read the shared drive and the carrier export, but it cannot send email.",
+    "context": [
+      "The export file, its columns and the rule that defines a late row",
+      "Which tools are connected and what each one may do",
+      "Which actions need a person first, such as sending or deleting",
+      "The notice template and the tone the company uses",
+      "What done looks like, including what to report when a row does not match"
+    ],
+    "weak": "Find the late shipments and email the customers.",
+    "strong": "Goal: list every shipment that missed its promised delivery window last week, and draft one notice per affected customer. Send nothing.\n\nContext:\n- The carrier export is in the shared drive as shipments_week.csv. A row is late when delivered_at is later than promised_by. A row with an empty delivered_at is still in transit and is not late.\n- You may read the drive and the spreadsheet. You may not send email, edit the export or delete files.\n- Use the notice in templates/late-notice.md. Keep its tone: one apology, one sentence on the cause as the export states it, one sentence on the next step.\n\nWork in steps and stop after each one:\n1. Read the export and tell me how many rows are late and how many are in transit.\n2. Show the late rows as a table with order_id, customer, promised_by and delivered_at.\n3. Wait for my confirmation before writing anything.\n4. After I confirm, write one draft per row into a new folder called drafts-week.\n\nIf a customer name matches more than one account, flag the row and do not guess. Do not invent a cause that the export does not state.\nReport at the end: the counts, the number of drafts and the rows you flagged.",
+    "why": [
+      "Reading the export and stopping after step 1 gives a count you can check with a filter in your own spreadsheet.",
+      "The permissions line says what the assistant may not do, so the sending step is never assumed.",
+      "'Do not invent a cause' stops a common invention in delay notices.",
+      "Flagging ambiguous customers replaces a guess with a list that a person can decide on."
+    ],
+    "checks": [
+      "Did you say which tools may be used and which may not, especially sending?",
+      "Did you define a late row, so the model does not choose its own rule?",
+      "Did you ask for a checkpoint before the drafts are written?",
+      "Did you name the file and the template the work uses?",
+      "Did you say what to do with rows that do not match?",
+      "Did you ask for output you can check with a filter in your own spreadsheet?"
+    ],
+    "verify": [
+      "Filter the export yourself for delivered_at later than promised_by, and compare the count with the assistant's count.",
+      "Open two drafts and check the order id and the date against the table row.",
+      "Look in the sent folder: no new message should exist after the run.",
+      "Search the drafts for every cause sentence and confirm that the export states that cause."
+    ],
+    "human": [
+      "Whether a particular customer gets a notice at all, since some late orders are known exceptions that a person handles.",
+      "What the apology promises. Only the delivery team can commit to a refund or a new date.",
+      "The first send. Read each draft yourself before the batch goes out."
+    ]
+  },
+  "find": [
+    {
+      "need": "What a server, a client and a tool are in the protocol",
+      "how": "Read the introduction and the concepts page before you connect any server.",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "source": "Model Context Protocol"
+    },
+    {
+      "need": "How a model requests a tool and how the result comes back",
+      "how": "Read the tool-use overview and follow one request and one result from start to end.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "source": "Claude API docs"
+    },
+    {
+      "need": "How permissions and sandboxing work in a coding assistant",
+      "how": "Read the permissions page and set allow and deny rules before the first run.",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "What an agent is, compared with a fixed workflow",
+      "how": "Read the vendor's guide to agents, then decide whether a set of fixed steps would do the job.",
+      "url": "https://platform.openai.com/docs/guides/agents",
+      "source": "OpenAI API docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is the difference between a chatbot, an assistant with tools and an agent?",
+      "level": "mid",
+      "listening": "You separate the three levels by what the loop does, not by the names in marketing.",
+      "answer": "A chatbot answers from the text in front of it. An assistant with tools can also call a named function, such as a search or a read of a spreadsheet, and use the result in its answer. An agent goes further. It chooses the next action, runs it, reads the result and repeats until the goal is met or a limit stops it. The mechanism that separates them is the loop. The trade-off is control. Each step up gives the model more reach and more ways to go wrong, so I pick the lowest level that does the job, and I add a checkpoint before anything that cannot be undone.",
+      "followups": [
+        "When would you refuse to build an agent at all?",
+        "What does a step limit protect against?"
+      ],
+      "redflags": [
+        "Calls every AI feature an agent",
+        "Says the model runs the tool itself"
+      ]
+    },
+    {
+      "q": "A customer support team wants an agent that handles refunds from start to finish. How do you scope it?",
+      "level": "senior",
+      "listening": "You split rules from judgement and put the human where an error is expensive.",
+      "answer": "I would start by asking which part is judgement and which part is rules. Looking up an order, checking the refund policy and calculating the amount are rule-based, so a tool can do them. Approving an exception or paying out money is a decision with consequences, so a person keeps that step. I would give the agent read access to orders and the policy, a draft action for refunds, and a checkpoint that a support lead approves. Then I would measure how often the drafts needed a change before I widened anything. The trade-off is speed. Each checkpoint costs time, but a wrong refund is expensive and hard to reverse, so I accept that cost until the error rate on drafts is known.",
+      "followups": [
+        "Which measure would tell you the checkpoint can go?",
+        "How would you handle a refund the policy does not cover?"
+      ],
+      "redflags": [
+        "Gives the agent payment rights on the first day",
+        "Cannot say what the agent is allowed to do"
+      ]
+    },
+    {
+      "q": "What is a tool call?",
+      "level": "junior",
+      "listening": "You know where the action happens, which tells you where the control belongs.",
+      "answer": "A tool call is a structured request from the model. It names a function and gives the arguments, for example the name of a file to read. The model does not run the function itself. The application receives the request, checks whether the tool is allowed, runs it and sends the result back into the conversation. The model then uses that result in its next step. This matters in practice, because the application is where you enforce permissions, log what happened and stop a run that goes wrong. If you know this, you can say where a safety control belongs.",
+      "followups": [
+        "Where would you log each call?",
+        "What happens when the tool returns an error?"
+      ],
+      "redflags": [
+        "Believes the model executes code on its own machine",
+        "Cannot name where permissions are enforced"
+      ]
+    },
+    {
+      "q": "What does the Model Context Protocol add, compared with one custom integration per assistant?",
+      "level": "mid",
+      "listening": "You name the reuse benefit and the new risk that comes with it.",
+      "answer": "MCP is a common protocol between clients, the assistants, and servers, which expose tools, resources and prompts. The benefit is reuse. A team writes one server for its order system, and any client that speaks the protocol can use it, instead of a separate integration for each app. It does not make the tools safer by itself. A server can expose a delete action, so permissions still need design. I would also check who wrote the server, what it can reach, and whether its tool descriptions are accurate, because the model relies on those descriptions when it chooses a tool. The trade-off is one more component to run and secure.",
+      "followups": [
+        "What is the difference between a tool and a resource in MCP?",
+        "Who should be allowed to publish a server in your company?"
+      ],
+      "redflags": [
+        "Says MCP makes every action safe",
+        "Confuses the protocol with a model or a vendor product"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Model Context Protocol introduction",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "source": "Model Context Protocol",
+      "why": "The official explanation of servers, clients and what they exchange."
+    },
+    {
+      "kind": "docs",
+      "title": "Tool use overview",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "source": "Claude API docs",
+      "why": "The request and result cycle that tool-using assistants share."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude Code permissions",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "source": "Claude Code docs",
+      "why": "How allow and deny rules control which actions run without asking."
+    },
+    {
+      "kind": "repo",
+      "title": "Claude Cookbooks",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "source": "GitHub",
+      "why": "Working examples of tool use and agent patterns that you can read and run."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "oneLine": "Build the form people finish: visible labels, errors at the right moment, one safe submit and a server-confirmed order.",
+  "know": [
+    "A placeholder is not a label, and a label must stay visible.",
+    "A retry after a lost connection can charge twice unless the request carries an idempotency key.",
+    "The success page is not proof of payment. The webhook is."
+  ],
+  "learn": [
+    "Tie every label to its input and use the right autocomplete token.",
+    "Show each error in text, beside its field, and say how to fix it.",
+    "Send an idempotency key with each order attempt.",
+    "Confirm the order from a webhook, not from the success page."
+  ],
+  "why": {
+    "problem": "A customer taps Pay twice on a slow phone, and the card is charged twice. Another customer's success page never loaded, so their order was never made.",
+    "fix": "The button is disabled while sending, one idempotency key covers the attempt, and a webhook creates the order even when the page never loads.",
+    "useWhen": [
+      "Building a checkout or signup form",
+      "Adding card payment to a site",
+      "Reviewing a form for accessibility",
+      "Explaining a payment failure to a product team"
+    ]
+  },
+  "flow": {
+    "title": "From field to paid order",
+    "steps": [
+      {
+        "label": "Label",
+        "note": "Visible text tied to each input, with autocomplete tokens",
+        "icon": "doc"
+      },
+      {
+        "label": "Validate",
+        "note": "Browser checks first, then the error in text beside the field",
+        "icon": "check"
+      },
+      {
+        "label": "Submit once",
+        "note": "Disable the button and send one idempotency key",
+        "icon": "lock"
+      },
+      {
+        "label": "Pay",
+        "note": "The customer pays on the hosted page, so card data stays with Stripe",
+        "icon": "browser"
+      },
+      {
+        "label": "Confirm",
+        "note": "A webhook marks the order paid and fulfils it once",
+        "icon": "server"
+      }
+    ]
+  },
+  "remember": "A form is finished when the person knows what to enter, what went wrong, and that they were charged once.",
+  "cheat": [
+    {
+      "q": "Why is a placeholder not enough for a label?",
+      "a": "A placeholder disappears when the person types, is often low in contrast, and is not a reliable name for the field. A visible label stays on screen and is tied to the input, so everyone sees the same question."
+    },
+    {
+      "q": "When should validation run?",
+      "a": "Always check on submit, and check a field after the person leaves it. Avoid errors on the first key press, because a half-typed value looks wrong before it is finished."
+    },
+    {
+      "q": "How do you stop a double charge?",
+      "a": "Disable the button while the request is sent, and send an idempotency key with each attempt. A retry with the same key receives the saved response, so Stripe does not create a second charge."
+    },
+    {
+      "q": "How do you know an order is paid?",
+      "a": "From the checkout.session.completed webhook, checked by its signature and by payment status. The success page can be closed or never load, so it cannot be the only trigger."
+    },
+    {
+      "q": "Why use a hosted payment page?",
+      "a": "Card details are entered on a page the provider hosts, so your code never handles the card number. The cost is less design control, and you still own the rest of the form."
+    }
+  ],
+  "media": [
+    {
+      "kind": "interactive",
+      "title": "Form validation",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "source": "MDN Web Docs",
+      "why": "Live examples of the browser's own checks. Try each rule before you write a validation function.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Fulfill orders",
+      "url": "https://docs.stripe.com/checkout/fulfillment",
+      "source": "Stripe",
+      "why": "The webhook handler and its local test with the Stripe CLI. Use it to check the order flow end to end.",
+      "level": "deeper"
+    }
+  ]
+}

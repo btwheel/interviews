@@ -1,0 +1,72 @@
+{
+  "junior": {
+    "bar": "You write a prompt with a goal, delimited source text, a stated limit and a check, and you never send output that you have not compared with its source.",
+    "know": [
+      "Conflicting instructions are resolved unpredictably. Name the rule that wins when two of them clash, so the model does not choose for you.",
+      "Quote the exact words of a source instead of summarising it in the prompt. Your paraphrase becomes the rule the model follows, including any error in it.",
+      "Ask for the short answer first when a reader needs the result quickly. Ask for the reasoning first when you must audit the logic, because the order decides what the model commits to first.",
+      "Words such as short or professional mean different things to each reader. State a word count, or show one example of the output you want.",
+      "Keep each prompt in a file with a date and a version. A prompt that worked last month cannot be recovered if nobody saved it."
+    ],
+    "task": "You are a paralegal. An associate asks you to compare two supplier NDAs on the confidentiality period, the permitted disclosures, the liability cap and the governing law. Write the prompt you will run, and the check you run before the table goes to the associate.",
+    "strong": "I give the model a role and a task: a comparison table for an associate. I paste each NDA between separate tags and name the four clauses to compare. I ask for a table with one row per clause and one column per agreement, and every cell must quote its clause number. I state what the model must not do: give legal opinion, or fill a cell it cannot find. I name the rule that wins if the agreements contradict each other, which is the agreement the client signed last. Before the table leaves my desk, I check each clause number against the original PDF and each figure against the text.",
+    "trap": "Asking for an NDA comparison in one line and sending the associate a table that nobody checked against the source."
+  },
+  "mid": {
+    "bar": "You turn a prompt that works once into a routine a team reuses, with a written test set and a rule for who may change it.",
+    "know": [
+      "A test set of six to ten real cases catches most regressions. Include one case where the correct answer is to flag a gap, because a prompt that never flags anything is often a prompt that never checks.",
+      "Store the expected output next to each case as a checklist of the rows a correct answer must contain. A reviewer can then judge a new output in seconds.",
+      "When a teammate edits a shared prompt, require a note of what changed and the test result. Undocumented edits cause most of the surprises a team reports.",
+      "Measure rework: the share of outputs that a reviewer had to change before use. It shows the prompt's real quality better than a pass on one run.",
+      "Separate the fixed rules from the input part of the prompt. Colleagues then edit only the input, and nobody quietly changes the rules."
+    ],
+    "task": "Your team of six paralegals uses one prompt to draft clause comparison tables. Results vary, and a colleague changed the prompt last week without telling anyone. Turn the prompt into a routine the team can rely on.",
+    "strong": "I split the prompt into a fixed part with the rules and an input part where each paralegal pastes the agreements. I write a test set of eight past comparisons, one of them a pair whose clauses do not match, so the prompt must say so. Each expected output is a checklist of the rows a correct table must contain. The prompt goes in a shared folder with a version number and a changelog. Any edit needs a note and a test run before it is used. I track rework, meaning how many cells the associate changes. If rework stays high after two versions, I change the prompt, not the habits of the reviewer.",
+    "trap": "Letting each paralegal improve the prompt for their own matter, so six versions exist and nobody can say which one produced an approved table."
+  },
+  "senior": {
+    "bar": "You decide which prompts a company standardises, who owns each one, how they are retested when a source or a model changes, and where a team must not use a shared prompt.",
+    "know": [
+      "A shared prompt becomes an internal rule as soon as many teams use it. Name an owner, a review date and the source document it implements.",
+      "A change to the source policy must trigger a prompt review. A prompt that quotes last year's terms keeps applying them until someone notices.",
+      "Standard prompts make results comparable across teams, but they also copy any bias in the wording into every team's output. Review each one for that before you publish it.",
+      "Track which prompts are reused as written and which are edited heavily. Heavy local editing signals that the standard does not fit the work.",
+      "Decide which material must never enter a shared prompt, such as client names or live strategy. A library with that rule written into it is safer than one that relies on each user's care.",
+      "A prompt that works on one model can fail on another. Keep its test set with the prompt, so a model change is tested before the prompt is kept or retired."
+    ],
+    "task": "A law firm with 300 lawyers wants one shared library of drafting prompts for NDAs, client letters and clause summaries. Three practice groups already keep their own versions. Decide what goes in the shared library, who owns it, and what stays out.",
+    "strong": "I would publish only the prompts that several groups use for the same job. Each one names its source document and an owner in a practice group, and it carries its test set, so a change in the policy or the model triggers a retest before anyone is told to use the new version. Groups keep their own variants for work the standard does not fit, but each variant is registered, so we can see where local editing is heavy. Client names, live matters and strategy notes are excluded by written rule, so no lawyer has to remember them. I measure use per prompt and rework rate. I retire any prompt whose rework stays high for two quarters.",
+    "trap": "Merging the three groups' prompts into one document with no owner, no source and no test set, then calling it the firm's standard."
+  },
+  "questions": [
+    {
+      "q": "You asked for a comparison table and the model returned a paragraph. What do you change first, and why?",
+      "level": "junior",
+      "listening": "The candidate finds the instruction that was weak before adding more instructions.",
+      "answer": "First I check whether the format was stated as a requirement, or only implied. If my prompt said compare the two agreements, the model had no reason to build a table. So I state the output shape as a rule: a table with named columns, one row per clause. I also move that requirement to the end of the prompt, next to the check, so it is not buried in the background. If the paragraph still comes back, I look for conflicting instructions, such as a request for a short summary, and I remove or rank it. I run the prompt again on the same input and compare the two outputs. I change one thing at a time, so I know which change fixed the problem.",
+      "followups": [
+        "How would you check whether moving the requirement changed the result?",
+        "When would a paragraph be the right output?"
+      ],
+      "redflags": [
+        "Adds ten more rules at once",
+        "Blames the model without rereading its own prompt"
+      ]
+    },
+    {
+      "q": "A vendor updates its model, and a standard prompt starts giving shorter, less accurate summaries. What do you do in the next 48 hours?",
+      "level": "senior",
+      "listening": "The candidate contains the damage first, then finds the cause with the test set, and assigns the decision.",
+      "answer": "In the first hours I tell the teams that use the prompt to check outputs by hand and to flag any summary that looks short. If the tool lets us pin the earlier model version, I pin it while we investigate. Then I run the prompt's test set on both versions and compare rework and missed clauses, not style. If the drop is real, the owner decides between a prompt change, a different model or a manual step for this task. I would not rewrite the prompt for a single bad output. The trade-off is that pinning an old model can leave us on an unsupported version, so the decision needs a date when we move on. I record what changed so the next vendor update has a baseline.",
+      "followups": [
+        "What would you put in the message to the teams?",
+        "What evidence would make you keep the new model despite the drop?"
+      ],
+      "redflags": [
+        "Rewrites the prompt before measuring the drop",
+        "Keeps using the prompt with no manual check while it is investigated"
+      ]
+    }
+  ]
+}

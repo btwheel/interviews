@@ -1,0 +1,579 @@
+{
+  "slug": "ai-fluency",
+  "title": "AI Fluency",
+  "role": "Herhangi bir meslek için AI ile çalışmak",
+  "tagline": "AI'ı yönlendirebildiğini, çıktısını kontrol ettiğini ve sonucun sorumluluğunu üstlendiğini göster.",
+  "intro": "Artık daha çok mülakat, AI ile nasıl çalıştığını soruyor ve bazıları odada AI kullanmana izin veriyor. Sihirli prompt aramıyorlar. İşi çerçeveleyen, doğru bağlamı veren, yanlış bir cevabı fark eden ve iyi bir cevabı kanıtlayabilen biri arıyorlar. Bu yol ürün, pazarlama, analiz, hukuk, operasyon, tasarım ve yazılım mühendisliği için işe yarar.",
+  "accent": {
+    "light": "oklch(54% 0.19 24)",
+    "dark": "oklch(78% 0.13 24)"
+  },
+  "phases": [
+    {
+      "n": 1,
+      "title": "Anla",
+      "note": "Ne değişti ve araç nasıl davranıyor."
+    },
+    {
+      "n": 2,
+      "title": "Yönlendir",
+      "note": "Prompt'lar, bağlam, planlar ve araştırma: istediğin işi almak."
+    },
+    {
+      "n": 3,
+      "title": "Ölçekle",
+      "note": "Agent'lar ve skill'ler: tek bir cevaptan tekrarlanabilir bir çalışma biçimine."
+    },
+    {
+      "n": 4,
+      "title": "Kanıtla",
+      "note": "Doğrulama, eval'ler, güvenlik ve canlı aşama."
+    }
+  ],
+  "modules": [
+    {
+      "id": "what-changed",
+      "title": "Mülakatlarda neler değişti",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "how-models-work",
+      "title": "Modeller nasıl davranır",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "prompt-anatomy",
+      "title": "Bir prompt'un anatomisi",
+      "phase": 2,
+      "prereqs": [
+        "how-models-work"
+      ]
+    },
+    {
+      "id": "context-engineering",
+      "title": "Bağlam mühendisliği",
+      "phase": 2,
+      "prereqs": [
+        "prompt-anatomy"
+      ]
+    },
+    {
+      "id": "plan-and-decompose",
+      "title": "Planla ve parçala",
+      "phase": 2,
+      "prereqs": [
+        "prompt-anatomy"
+      ]
+    },
+    {
+      "id": "research-and-sources",
+      "title": "Araştırma ve kaynaklar",
+      "phase": 2,
+      "prereqs": [
+        "prompt-anatomy"
+      ]
+    },
+    {
+      "id": "tools-and-agents",
+      "title": "Araçlar ve agent'lar",
+      "phase": 3,
+      "prereqs": [
+        "context-engineering",
+        "plan-and-decompose"
+      ]
+    },
+    {
+      "id": "skills-and-playbooks",
+      "title": "Skill'ler ve playbook'lar",
+      "phase": 3,
+      "prereqs": [
+        "tools-and-agents"
+      ]
+    },
+    {
+      "id": "own-claude",
+      "title": "Claude'u kendi amacına göre ayarla",
+      "phase": 3,
+      "prereqs": [
+        "skills-and-playbooks"
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "Doğrulama",
+      "phase": 4,
+      "prereqs": [
+        "how-models-work"
+      ]
+    },
+    {
+      "id": "evals-and-iteration",
+      "title": "Eval'ler ve iterasyon",
+      "phase": 4,
+      "prereqs": [
+        "verification"
+      ]
+    },
+    {
+      "id": "safety-and-policy",
+      "title": "Güvenlik ve politika",
+      "phase": 4,
+      "prereqs": [
+        "context-engineering"
+      ]
+    },
+    {
+      "id": "business-in-a-week",
+      "title": "Bir iş fikrini bir haftada dene",
+      "phase": 4,
+      "prereqs": [
+        "own-claude"
+      ]
+    },
+    {
+      "id": "live-round",
+      "title": "Canlı aşama",
+      "phase": 4,
+      "prereqs": [
+        "what-changed",
+        "plan-and-decompose",
+        "verification"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "name": "\"AI'ı nasıl kullanıyorsun?\"",
+      "tests": "Kullanımın gerçek, somut ve kontrol edilmişse.",
+      "prepare": "Üç örnek getir: zaman kazandıran bir tane, başarısız olan bir tane ve kullanmamayı seçtiğin bir tane.",
+      "ai": "Gerçek prompt'unu ve yaptığın düzeltmeyi getir. Muğlak bir heyecan deneyimsiz gibi duyulur.",
+      "modules": [
+        "what-changed",
+        "verification"
+      ]
+    },
+    {
+      "name": "AI ile canlı görev",
+      "tests": "Biri izlerken işi nasıl çerçevelediğin, prompt'u nasıl yazdığın, kontrol edip nasıl toparladığın.",
+      "prepare": "Süreli 30 dakikalık görevleri yap ve sesli anlat. Birini kaydet ve dinle.",
+      "ai": "Cevabı okumadan önce ne beklediğini söyle. Bu, yalnızca kabul etmediğini, yargıda bulunduğunu da gösterir.",
+      "modules": [
+        "live-round",
+        "plan-and-decompose",
+        "prompt-anatomy"
+      ]
+    },
+    {
+      "name": "AI'a izin verilen ev ödevi",
+      "tests": "Sonucun kalitesi ve nasıl ürettiğin konusundaki dürüstlük.",
+      "prepare": "Kısa bir kayıt tut: ne sordun, neyi değiştirdin, neyi kontrol ettin.",
+      "ai": "İzin varsa kaydı gönder. Her cümleyi, araç olmadan savunabileceğini varsay.",
+      "modules": [
+        "research-and-sources",
+        "verification"
+      ]
+    },
+    {
+      "name": "İş akışı ya da vaka sorusu",
+      "tests": "Bir süreci yeniden tasarlayabiliyorsan ve bir insanın nerede kalması gerektiğini biliyorsan.",
+      "prepare": "Kendi alanından haftalık bir görev seç ve çiz: girdi, AI adımı, kontrol, karar, çıktı.",
+      "ai": "Her adımda yanlış bir cevabın maliyetini söyle. Bu, ne kadar kontrol gerektiğini belirler.",
+      "modules": [
+        "tools-and-agents",
+        "skills-and-playbooks",
+        "evals-and-iteration"
+      ]
+    },
+    {
+      "name": "Risk ve politika",
+      "tests": "Veri işleme, adillik, telif ve ne zaman duracağını bilmek.",
+      "prepare": "İşverenin AI kuralları herkese açıksa oku. Veriyi yapıştırmayı reddettiğin bir vakayı hazırla.",
+      "ai": "Mülakatın kendisinde hangi araçlara izin verildiğini her zaman sor.",
+      "modules": [
+        "safety-and-policy"
+      ]
+    }
+  ],
+  "method": [
+    {
+      "step": "Çerçevele",
+      "you": "Sonucun kimin için olduğunu, iyi sonucun nasıl görüneceğini ve bir hatanın neye mal olacağını söyle.",
+      "ai": "Cevap vermeden önce soru sorar.",
+      "evidence": "Başka birinin üzerinde çalışabileceği tek paragraf."
+    },
+    {
+      "step": "Besle",
+      "you": "Önemli olan belgeleri, verileri ve örnekleri seç. Gerisini bırak.",
+      "ai": "Neyin eksik olduğunu ya da kendiyle çeliştiğini söyler.",
+      "evidence": "Kısa bir kaynak listesi."
+    },
+    {
+      "step": "Planla",
+      "you": "İşi, her parçası kontrol edilebilsin diye böl.",
+      "ai": "Sırayı önerir ve riskli adımı işaretler.",
+      "evidence": "En az bir kez değiştirdiğin bir plan."
+    },
+    {
+      "step": "Taslak",
+      "you": "Bir isteği tek bir işe indir.",
+      "ai": "Tek bir nihai cevap değil, seçenekler üretir.",
+      "evidence": "Başka biriyle karşılaştırabileceğin bir sürüm."
+    },
+    {
+      "step": "Kontrol et",
+      "you": "İddiaları kaynağa, sayıları elle, tonu bir okura karşı test et.",
+      "ai": "Yeni bir oturumda hataları arar.",
+      "evidence": "Neyi kontrol ettiğinin ve neyi etmediğinin listesi."
+    },
+    {
+      "step": "Kaydet",
+      "you": "İşe yarayanı, bir örnekle birlikte şablona çevir.",
+      "ai": "Playbook'un ilk sürümünü yazar.",
+      "evidence": "İkinci bir kişi ondan aynı kaliteyi alır."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "brief-from-vague",
+      "title": "Belirsiz bir isteği net bir brief'e çevir",
+      "when": "Biri \"satışlar neden düştü, bir bakar mısın?\" diye yazar, ilk prompt da aynı derecede belirsiz olur.",
+      "youDecide": "Sorunun gerçekte ne olduğunu ve cevaba göre kimin harekete geçeceğini.",
+      "steps": [
+        {
+          "title": "Bana sorular sor",
+          "detail": "Tek seferde bir soru, on soruluk bir formdan daha iyi cevap verir."
+        },
+        {
+          "title": "Bitiş çizgisini belirle",
+          "detail": "İşin destekleyeceği kararı adlandır."
+        },
+        {
+          "title": "Sınırları yaz",
+          "detail": "Süre, kullanabileceğin veri, değişmemesi gerekenler."
+        },
+        {
+          "title": "Onay al",
+          "detail": "İş başlamadan önce brief'i soran kişiye geri gönder."
+        }
+      ],
+      "prompt": "Bu isteği aldım: [\"Satışlar neden düştü, bir bakabilir misin?\"]. İsteği [satış direktörü] yaptı. Elimde [iki gün] ve [CRM dışa aktarımına ve fiyat sayfası geçmişine] erişim var.\n\nBunu bir brief'e çevirmek için bana röportaj yap. Her seferinde tek soru sor, en fazla yedi tane. İşi en çok değiştirecek cevabı olan soruyla başla. Bilmiyorsam, bunu nasıl öğreneceğime karar vermeme yardım et.\n\nSonra brief'i 200 kelimeyi geçmeyecek şekilde yaz:\n- Desteklediği karar ve onu kimin verdiği\n- Soru, tek cümlede\n- Kapsamda olan ve olmayanlar\n- Kullanacağımız veriler ve bilinen eksikleri\n- Sonucun nasıl görüneceği\n- İlk varsayımımızın yanlış olduğunu neyin kanıtlayacağı\n\nVarsaydığın her şeyi [ASSUMPTION] ile işaretle. Analize başlama.",
+      "proof": [
+        "Soruyu soran kişi brief'e onay verdi",
+        "Başka biri işe bundan başlayabilir",
+        "Her varsayım doğrulandı ya da listelendi"
+      ],
+      "traps": [
+        "Model boşlukları özgüvenli tahminlerle doldurur.",
+        "Etkinlikleri sayan, karar içermeyen bir brief.",
+        "Taslak iyi göründü diye soruları atlamak."
+      ],
+      "skill": "grill-me"
+    },
+    {
+      "id": "research-with-sources",
+      "title": "Bir konuyu araştır ve sonucuna güven",
+      "when": "Bir pazar, hukuk ya da teknik özete ihtiyacın var ve kaynaksız bir cevabın değeri yok.",
+      "youDecide": "Hangi kaynakların sayıldığı ve neyin açık kaldığı.",
+      "steps": [
+        {
+          "title": "Kabul edilebilir kaynakları tanımla",
+          "detail": "Önce birincil kaynaklar: kanun, resmi başvuru, dokümantasyon, veri seti."
+        },
+        {
+          "title": "Makale değil, iddia iste",
+          "detail": "İddia, kaynak, tarih ve alıntıdan oluşan bir tablo kolay kontrol edilir."
+        },
+        {
+          "title": "Bağlantıları aç",
+          "detail": "Sayfanın var olduğunu ve satırın dediğini söylediğini kontrol et."
+        },
+        {
+          "title": "Tersini ara",
+          "detail": "Sonucuna karşı en güçlü kanıtı iste."
+        }
+      ],
+      "prompt": "[Dört en büyük rakibin ekip planlarını nasıl fiyatlandırdığını] araştır. Bunu [gelecek hafta kendi fiyatımıza karar vermek] için kullanacağım. Web aramasını kullan.\n\nKaynaklar: önce resmi sayfalar ve belgeler. Haberler yalnızca birincil bir kaynağa bağlıysa kullanılsın. [12 ay] öncesine ait hiçbir şey, bunu açıkça belirtmediğin sürece.\n\nBir satırda tek bir iddia olacak şekilde bir tablo döndür: iddia, tam kaynak URL'si, kaynağın tarihi, iddiayı destekleyen kısa bir alıntı ve güven düzeyi (yüksek, orta, düşük) ile nedeni.\n\nSonra:\n- Neye baktığını ve bulamadıklarını listele.\n- Kaynakların birbiriyle çeliştiği iddiaları listele ve iki tarafı da göster.\n- [herkesin koltuk başına ücret aldığı fikri] için en güçlü karşıt kanıtı ver.\n\nBir sayfayı açamıyorsan bunu söyle. Bir hücreyi asla hafızandan doldurma. Tabloyu kontrol etmeden önce özet yazma.",
+      "proof": [
+        "Tekrar edeceğin her iddianın arkasındaki her bağlantıyı açtın",
+        "Temel sayıların iki bağımsız kaynağı var",
+        "Boşluklar son belgede görünür"
+      ],
+      "traps": [
+        "İddiayı desteklemeyen gerçek bir bağlantı.",
+        "Hepsi aynı kaynağı kopyalayan on makale.",
+        "Sayfa altbilgisindeki bir tarihin olgunun tarihi sayılması."
+      ]
+    },
+    {
+      "id": "data-analysis",
+      "title": "Bir elektronik tabloyu kendini kandırmadan analiz et",
+      "when": "Bir dosyayı sohbete bırakırsın, bir dakika içinde temiz bir grafik ve bir hikâye alırsın.",
+      "youDecide": "Her sütunun ne anlama geldiğini ve hangi farkın önemli olacak kadar büyük olduğunu.",
+      "steps": [
+        {
+          "title": "Analizden önce profil çıkar",
+          "detail": "Satır sayısı, eksik değerler, yinelenenler, tarih aralığı ve birimler."
+        },
+        {
+          "title": "Hesaplattır",
+          "detail": "Kod ya da formül iste. Bir dil modelinin kafadan yaptığı aritmetik güvenilir değildir."
+        },
+        {
+          "title": "Küçük bir örneği elle kontrol et",
+          "detail": "Bir grup, bir ay, kendi hesap makinen."
+        },
+        {
+          "title": "Hikâyeyi kırmaya çalış",
+          "detail": "Başka bir dönem, başka bir bölüm, en büyük müşteri çıkarılmış hâlde."
+        }
+      ],
+      "prompt": "Ekteki [orders.csv] dosyasını analiz et. Soru: [mart ayındaki fiyat değişikliği tekrar satın almaları azalttı mı?]\n\nSütun anlamları: [customer_id, order_date UTC'de, net_amount vergi hariç EUR cinsinden, channel].\n\nAdım 1, profil. Satır sayısını, tarih aralığını, eksik değerleri, yinelenenleri, imkânsız değerleri ve seni şaşırtan her şeyi raporla. Dur ve benden onay iste.\n\nAdım 2, analiz. Her sayı için kod kullan ve göster. Kullanmadan önce \"tekrar satın alma\"yı tek cümleyle tanımla. Mevsimsellik bizi yanıltmasın diye [geçen yılın aynı aylarıyla] karşılaştır.\n\nAdım 3, sorgulama. Sonuç için iki başka açıklama ver ve her birini veriyle test et ya da hangi verinin gerekeceğini söyle.\n\nEtkinin büyüklüğünü ve arkasındaki müşteri sayısını raporla. Veri soruyu yanıtlamıyorsa bunu açıkça söyle. Öneri yazma.",
+      "proof": [
+        "Toplamlar, dosyanın geldiği sistemle eşleşir",
+        "Bir sayıyı elle yeniden hesapladın",
+        "Sonuç başka bir dönemde ya da bölümde de ayakta kalır"
+      ],
+      "traps": [
+        "Temizlik sırasında hiçbir açıklama yapılmadan düşen satırlar.",
+        "Arkasındaki sayı olmadan bir yüzde.",
+        "İki birlikte hareket eden satırdan çıkarılan neden."
+      ],
+      "skill": "xlsx"
+    },
+    {
+      "id": "document-review",
+      "title": "Bir sözleşmeyi, politikayı ya da uzun bir belgeyi incele",
+      "when": "40 sayfayı anlaman gerekiyor ve risk tek bir cümlenin içinde saklı.",
+      "youDecide": "Neyin kabul edilebilir olduğu ve ne zaman yetkin bir uzmanın bakması gerektiği.",
+      "steps": [
+        {
+          "title": "Yükleyebileceğini kontrol et",
+          "detail": "Gizli belgeler onaylı bir araç gerektirir."
+        },
+        {
+          "title": "Standardını ver",
+          "detail": "Bir kontrol listesi ya da daha önce kabul edilmiş bir sürüm, okumayı karşılaştırmaya çevirir."
+        },
+        {
+          "title": "Alıntı iste",
+          "detail": "Her bulgunun madde numarası ve tam ifadesi olsun."
+        },
+        {
+          "title": "Eksik olanı ara",
+          "detail": "Eksik maddeler kolayca gözden kaçar ve çoğu zaman en çok önem taşıyanlardır."
+        }
+      ],
+      "prompt": "[Alıcı] adına ekteki [tedarikçi sözleşmesini] incele. Kontrol listemizle karşılaştır: [ekte].\n\nHer kontrol listesi maddesi için şunları döndür: durum (karşılıyor, farklı, eksik, belirsiz), madde numarası, tam alıntı, sade bir dille ne anlama geldiği ve bizim için ne kadar ciddi olduğu ile nedeni.\n\nKurallar\n- Önce alıntıla, sonra yorumla. Alıntı bulamıyorsan \"bulunamadı\" yaz.\n- Bir kelimenin olağan anlamını değiştiren tanımları not et.\n- Birbiriyle çelişen maddeleri listele.\n- Kontrol listesinin kapsamadığı olağandışı şeyleri listele.\n\nSona, önce ele alınacak beş noktayı sırayla ve avukatımıza soracağımız soruları ekle. Bu bir insan için hazırlıktır, hukuki tavsiye değildir. Maddeleri yeniden yazma.",
+      "proof": [
+        "Her alıntıyı orijinalinde buldun",
+        "Tanımları ve sorumluluk bölümünü kendin okudun",
+        "Ciddi maddeleri yetkin biri inceledi"
+      ],
+      "traps": [
+        "İstisnayı atlayan pürüzsüz bir özet.",
+        "Bir tabloyu ya da dipnotu kaybeden metin çıkarma.",
+        "AI'a yönelik talimatlar içeren bir belge."
+      ]
+    },
+    {
+      "id": "writing-in-your-voice",
+      "title": "AI ile yaz, ama yine kendin gibi konuş",
+      "when": "Taslak doğru, kibar ve herkesten gelebilecek kadar sıradan.",
+      "youDecide": "Asıl nokta, kanıt ve herkese açıkça söyleyebileceğin şey.",
+      "steps": [
+        {
+          "title": "Önce konuş",
+          "detail": "Kaba fikri sesli anlat. Pozisyonunu kendi sözlerin taşır."
+        },
+        {
+          "title": "Gerçek örnekler ver",
+          "detail": "Yazdığın iki metin, \"samimi ama profesyonel\" demekten daha çok şey öğretir."
+        },
+        {
+          "title": "Cilalamadan önce kısalt",
+          "detail": "Okurun neyi kaçırmayacağını sor."
+        },
+        {
+          "title": "Sesli oku",
+          "detail": "Kendi ağzından çıkmayacak her cümleyi değiştir."
+        }
+      ],
+      "prompt": "[Fiyat artışı hakkında müşterilere yazılacak bir mesaj] yazmama yardım et. Okur: [son bir yılda katılmış küçük işletme sahipleri]. Okuduktan sonra [yeni fiyatı, tarihi ve eski planı nasıl koruyabileceklerini] bilmeliler.\n\nKaba notlarım, kendi sözlerimle: [yapıştır ya da sesli anlat].\nSesim için daha önce yazdığım iki metin: [yapıştır].\n\nÖnce bana üç satırda söyle: notlarımda gördüğün ana nokta, şüpheci bir okurun ilk soracağı soru ve belirsiz olan her şey. Cevabımı bekle.\n\nSonra en fazla [150] kelimelik bir taslak yaz.\n- Teşekkürle değil, değişiklikle başla.\n- Yalnızca notlarımdaki gerçekleri kullan. Bir gerçek eksikse [CHECK] yaz.\n- Cümle uzunluğumu ve işe yarayan kelimelerimi koru.\n- \"Heyecanlıyız\" ya da \"günümüz dünyasında\" gibi dolgu cümleler kullanma.\n\nTaslaktan sonra, silinebilecek her cümleyi ve silinirse neyi kaybedeceğimizi listele.",
+      "proof": [
+        "Her gerçek notlarından gelir",
+        "Bir meslektaş senin sesini tanır",
+        "Okur bir kez okuyunca ne yapacağını söyleyebilir"
+      ],
+      "traps": [
+        "Haberden önce beş kibar cümle.",
+        "Kimsenin onaylamadığı bir sayı ya da söz.",
+        "Yorgun olduğun için üçüncü yeniden yazımı kabul etmek."
+      ],
+      "skill": "doc-coauthoring"
+    },
+    {
+      "id": "repeatable-workflow",
+      "title": "İyi bir prompt'u playbook'a çevir",
+      "when": "Aynı görevi her hafta tekrarlıyorsun ve kalitesi o gün nasıl yazdığına bağlı.",
+      "youDecide": "Bir insanın nerede onaylaması gerektiğini ve hangi kalitenin yeterli olduğunu.",
+      "steps": [
+        {
+          "title": "Örnek topla",
+          "detail": "Memnun kaldığın çıktılarla birlikte beş geçmiş girdi ve bir kötü örnek."
+        },
+        {
+          "title": "Skill'i yaz",
+          "detail": "Ne zaman kullanılacağı, adımlar, format, kontroller. Bir sayfayla sınırlı tut."
+        },
+        {
+          "title": "Görmediği durumlarda test et",
+          "detail": "Onu şekillendirmemiş girdilerle çalıştır ve her seferinde aynı şekilde puanla."
+        },
+        {
+          "title": "Bir sahip ver",
+          "detail": "Sahibi olmayan bir playbook birkaç ay içinde yanlış hâle gelir."
+        }
+      ],
+      "prompt": "Bu görevi yeniden kullanılabilir bir skill'e çevirmeme yardım et: [ürün ekibi için müşteri görüşmelerinin haftalık özeti].\n\nMalzeme: [beğendiğim özetlerle birlikte beş geçmiş transkript ve reddettiğim bir özet, nedeniyle birlikte].\n\n1. Beğendiğim özetleri reddettiğimle karşılaştır. Uyduklarını kurallar olarak listele, bunların arasında hiç yazmadığım kurallar da olsun. Onaylamam için bana sor.\n2. Bir SKILL.md yaz: ad, ne zaman kullanılıp ne zaman kullanılmayacağını söyleyen bir açıklama, girdiler, adımlar, çıktı formatı, kısa bir örnek ve bitirmeden önceki kontroller.\n3. Muhakemeyi bende tut: skill'in durup bana sorması gereken adımları işaretle.\n4. İki kişinin aynı şekilde cevaplayacağı, evet ya da hayır diye sorulan beş soruluk bir puan kartı öner.\n5. Muhtemelen onu bozacak üç girdi adlandır ki test edebilelim.\n\nSkill'i bir sayfanın altında tut. İyi bir meslektaşın söylenmeden yapacağı şeyleri dahil etme.",
+      "proof": [
+        "Görmediği girdilerde de işe yarar",
+        "Bir meslektaş senin yardımın olmadan aynı kaliteyi aldı",
+        "Hatalar kaydedilir ve playbook'u değiştirir"
+      ],
+      "traps": [
+        "Kimsenin okumadığı on sayfalık kurallar, model de dahil.",
+        "Kuralları şekillendiren örneklerle yapılan testler.",
+        "Hatalarını kimsenin fark etmeyeceği bir adımı otomatikleştirmek."
+      ],
+      "skill": "skill-creator"
+    }
+  ],
+  "skills": [
+    {
+      "name": "skill-creator",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+      "use": "Yeni bir skill kurar ve test eder. Set, belgeleri ve elektronik tabloları da kapsar."
+    },
+    {
+      "name": "doc-coauthoring",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+      "use": "AI ile birlikte bir belgeyi yazmanın yapılandırılmış bir yolu."
+    },
+    {
+      "name": "xlsx",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+      "use": "Gerçek hesaplamalarla elektronik tabloları okur ve yazar."
+    },
+    {
+      "name": "grill-me",
+      "repo": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "use": "Plan netleşene kadar planın hakkında sana sorular sorar."
+    },
+    {
+      "name": "brainstorming",
+      "repo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "use": "Herhangi bir iş başlamadan önce niyeti ve seçenekleri keşfeder."
+    },
+    {
+      "name": "spec-kit",
+      "repo": "github/spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "use": "Belirtimden plana, plandan görevlere ilerler."
+    },
+    {
+      "name": "skills",
+      "repo": "openai/skills",
+      "url": "https://github.com/openai/skills",
+      "use": "Codex için bir skill kataloğu."
+    }
+  ],
+  "repos": [
+    {
+      "name": "prompt-eng-interactive-tutorial",
+      "repo": "anthropics/prompt-eng-interactive-tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "use": "Cevaplarıyla birlikte sırayla prompt alıştırmaları."
+    },
+    {
+      "name": "Prompt-Engineering-Guide",
+      "repo": "dair-ai/Prompt-Engineering-Guide",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "use": "Teknikler ve makaleler için geniş bir kaynak."
+    },
+    {
+      "name": "agents.md",
+      "repo": "agentsmd/agents.md",
+      "url": "https://github.com/agentsmd/agents.md",
+      "use": "Agent'lara proje talimatları için açık format."
+    },
+    {
+      "name": "MCP servers",
+      "repo": "modelcontextprotocol/servers",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "use": "Araçların bir modele nasıl bağlandığını gösteren referans sunucular."
+    },
+    {
+      "name": "awesome-copilot",
+      "repo": "github/awesome-copilot",
+      "url": "https://github.com/github/awesome-copilot",
+      "use": "Okuyup uyarlayabileceğin topluluk talimatları, prompt'lar ve agent'lar."
+    },
+    {
+      "name": "promptfoo",
+      "repo": "promptfoo/promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "use": "Prompt'ları ve modelleri kendi vakalarında karşılaştırır."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "used": "AI'a izin verildiğinde mülakatçıların neye baktığı."
+    },
+    {
+      "title": "Meta AI-enabled coding interview",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "used": "Aşamanın formatı ve aday raporları."
+    },
+    {
+      "title": "Google AI coding interview",
+      "url": "https://www.tryexponent.com/blog/google-ai-coding-interview",
+      "source": "Exponent",
+      "used": "Anlama aşaması hakkında ikinci elden bir rapor."
+    },
+    {
+      "title": "Prompt engineering roadmap",
+      "url": "https://roadmap.sh/prompt-engineering",
+      "source": "roadmap.sh",
+      "used": "Konu listemizi topluluk yol haritasıyla karşılaştırdı."
+    },
+    {
+      "title": "Prompting Guide",
+      "url": "https://www.promptingguide.ai",
+      "source": "DAIR.AI",
+      "used": "Yaygın tekniklerin adları."
+    },
+    {
+      "title": "Agent Skills",
+      "url": "https://agentskills.io",
+      "source": "agentskills.io",
+      "used": "Bir skill'in formatı."
+    },
+    {
+      "title": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io",
+      "source": "MCP",
+      "used": "Araçların bir modele nasıl bağlandığı."
+    }
+  ]
+}

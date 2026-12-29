@@ -1,0 +1,40 @@
+/* Hallmark custom, on the tokens of company.css and roles.css: the same town by day, one shop per business. Signature: the awning of a shop opens when you come near. */
+.own { --sun: oklch(94% .08 95); --sky-day: oklch(92.5% .032 262); --leaf: oklch(91% .055 165); }
+.own .site-head { --head: var(--sun); --head-ink: var(--ink); } .own .site-head nav { color: var(--ink); }
+.wide { width: min(var(--page), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.own a.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 10px 26px; border-radius: 27px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; transition: transform .25s var(--spring); } .own a.btn:hover { transform: translateY(-2px); } .own a.btn:active { transform: scale(.97); }
+
+.shop { display: block; width: 100%; height: auto; overflow: visible; }
+
+.open { background: var(--sun); } .open-in { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: end; padding: clamp(48px, 10vh, 120px) 0 clamp(56px, 10vh, 110px); }
+.open h1, .front h1 { font-size: clamp(3rem, 1.4rem + 5.6vw, 6.4rem); line-height: .92; } .open p { font-size: 1.2rem; }
+.front-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 30px; } .front-go a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: .3em; }
+
+.pillars { padding: clamp(72px, 9vw, 130px) 0; } .pillars > h2, .same h2, .choose h2, .honest h2 { font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4.2rem); max-width: 16ch; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: clamp(32px, 4vw, 56px); } .two > div { padding: clamp(26px, 3vw, 44px); border-radius: 30px; background: var(--sky-day); } .two > div + div { background: var(--leaf); }
+.two h3 { font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.6rem); margin-bottom: 16px; } .two dl, .climbs dl { display: grid; gap: 14px; margin-top: 26px; } .two dl div, .climbs dl div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; } .two dt, .climbs dt { font-weight: 600; }
+
+.row { padding-bottom: clamp(56px, 7vw, 96px); } .row > h2 { margin-bottom: 26px; }
+.row ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 40px clamp(18px, 2.4vw, 34px); list-style: none; }
+.row li a { display: grid; grid-template-rows: auto auto 1fr; gap: 10px; text-decoration: none; } .row li .shop { padding: 26px 34px 0; margin-bottom: 8px; border-radius: 26px; background: var(--c); }
+.row li b { font: 800 1.55rem/1.08 var(--display); letter-spacing: -.03em; text-decoration: underline transparent 3px; text-underline-offset: .2em; transition: text-decoration-color .2s; } .row li a:hover b { text-decoration-color: var(--s); } .row li span { color: var(--ink-2); }
+.js-awn .s-awning { transform: scaleY(.45); } a:is(:hover, :focus-visible) .s-awning, .front .s-awning { transform: none; }
+
+.same { padding: clamp(72px, 9vw, 130px) 0; background: var(--night); color: var(--on-night); } .same h2 { max-width: 20ch; }
+.same ol { counter-reset: d; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 44px); margin-top: clamp(36px, 4vw, 64px); list-style: none; } .same li { counter-increment: d; } .same li::before { content: counter(d); display: block; margin-bottom: 14px; font: 800 3.4rem/.9 var(--display); color: var(--light); } .same h3 { font-size: 1.7rem; margin-bottom: 8px; } .same p { color: var(--on-night-2); }
+.choose { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 36px clamp(32px, 5vw, 80px); align-items: start; padding: clamp(72px, 9vw, 130px) 0; } .choose p { margin-top: 20px; font-size: 1.15rem; max-width: 40ch; }
+.honest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px clamp(32px, 5vw, 80px); padding-bottom: clamp(56px, 7vw, 96px); } .honest h2 { font-size: clamp(2rem, 1.4rem + 1.9vw, 3.1rem); } .honest p { font-size: 1.15rem; }
+
+.front { background: var(--c); } .front-in { width: min(var(--page), 100% - 2 * var(--gutter)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: end; } .front-in > div { padding: clamp(40px, 9vh, 96px) 0 clamp(44px, 8vh, 80px); }
+.front h1 { font-size: clamp(2.7rem, 1.3rem + 4.6vw, 5.4rem); } .front .lead { margin-top: 22px; max-width: 36ch; font-size: clamp(1.2rem, 1rem + .7vw, 1.55rem); line-height: 1.35; } .front .shop { max-width: 400px; justify-self: end; }
+.own #sell > h3, .own #money > h3 { margin: 40px 0 14px; } .fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 44px; } .fit h3 { margin-bottom: 16px; }
+.week { display: grid; list-style: none; margin-top: 22px; border-radius: 30px; background: var(--c); } .week li + li { border-top: 2px solid var(--paper); } .week label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 16px; padding: 18px 26px; cursor: pointer; } .week input { width: 26px; height: 26px; margin: 0; accent-color: var(--ink); } .week :checked + span { color: var(--ink-2); }
+.verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 44px; margin-top: 30px; } .verdict dt { font: 800 1.35rem/1.15 var(--display); letter-spacing: -.02em; margin-bottom: 8px; }
+.climbs { list-style: none; display: grid; gap: 0; } .climbs li { margin-left: calc(var(--i) * clamp(0px, 2.2vw, 30px)); padding: 24px 0 30px 22px; border-left: 6px solid var(--c); border-top: 6px solid var(--c); border-top-left-radius: 22px; } .climbs h3 { font-size: 1.6rem; margin-bottom: 8px; } .climbs dl { margin-top: 14px; gap: 8px; } .climbs dd { color: var(--ink-2); }
+.first { margin-top: 22px; padding: 26px 28px; border-radius: 6px 28px 28px 28px; background: var(--c); font-size: 1.1rem; } .first b { display: block; margin-bottom: 6px; }
+.near > h2 + p { margin-bottom: 20px; } .next-doors ul { padding: 0 !important; display: grid !important; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 24px !important; list-style: none; } .next-doors li a { display: grid; gap: 12px; text-decoration: none; } .next-doors b { font: 800 1.2rem/1.12 var(--display); } .next-doors a:hover b { text-decoration: underline; } .next-doors p { margin-top: 26px; }
+
+@media (max-width: 1000px) { .open-in, .choose, .honest { grid-template-columns: minmax(0, 1fr); } .same ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .front-in { grid-template-columns: minmax(0, 1fr); gap: 0; } .front-in > div { padding-bottom: 28px; } .front .shop { width: 190px; justify-self: start; } }
+@media (max-width: 680px) { .two, .fit, .verdict { grid-template-columns: minmax(0, 1fr); } .row li a { grid-template: auto 1fr / 108px minmax(0, 1fr); gap: 6px 18px; } .row li .shop { grid-row: 1 / span 2; align-self: start; padding: 14px 12px 0; margin: 0; border-radius: 18px; } .row li b { font-size: 1.35rem; } .row ul { gap: 26px; } .week label { padding: 16px 18px; } }
+@media (max-width: 420px) { .same ol { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .s-awning, .own a.btn { transition: none; } }

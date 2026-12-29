@@ -1,0 +1,150 @@
+{
+  "id": "contract-clauses",
+  "kind": "ai-review",
+  "title": "Bir maddeyi atlayan sözleşme özeti",
+  "level": "senior",
+  "minutes": 20,
+  "from": "Priya, ticari müdür",
+  "modules": [
+    "verification",
+    "safety-and-policy"
+  ],
+  "brief": "Tedarikçi, Harbor Foods ile olan anlaşmamızın 3. sürümünü gönderdi. Bir asistan bunu 2. sürümle karşılaştırdı ve hukuk için bir özet yazdı. Hiç kimse buna dayanmadan önce özeti madde metniyle kontrol et.",
+  "files": [
+    {
+      "path": "contract-extract.txt",
+      "lang": "text",
+      "code": [
+        "SUPPLY AGREEMENT: Brightline Packaging Ltd (supplier) and Harbor Foods Ltd (customer)",
+        "Clauses as written in each version. Version 2 has 6 clauses. Version 3 has 7 clauses.",
+        "",
+        "VERSION 2 (signed 14 March 2025)",
+        "2.1  Price per unit is fixed for the first 12 months.",
+        "3.2  Late delivery: credit of 2% of the monthly invoice for each week late, capped at 10%.",
+        "4.1  Liability is capped at the fees paid in the 12 months before the claim.",
+        "5.1  Either party may end this agreement for convenience with 120 days' written notice.",
+        "6.1  The term is 24 months from the start date. The agreement then ends.",
+        "7.1  Governing law: England and Wales.",
+        "",
+        "VERSION 3 (proposed, sent 1 December 2026)",
+        "2.1  Price per unit is fixed for the first 12 months.",
+        "3.2  Late delivery: credit of 2% of the monthly invoice for each week late, capped at 10%.",
+        "4.1  Liability is capped at the fees paid in the 12 months before the claim.",
+        "5.1  Either party may end this agreement for convenience with 90 days' written notice.",
+        "6.1  The term is 24 months from the start date.",
+        "6.2  After the term, this agreement renews automatically for 12-month periods unless either party gives 120 days' written notice before the end of the term.",
+        "7.1  Governing law: England and Wales."
+      ]
+    },
+    {
+      "path": "comparison.md",
+      "lang": "markdown",
+      "code": [
+        "# Supply agreement: version 2 against version 3",
+        "",
+        "## What changed",
+        "",
+        "- Termination for convenience: notice went from 90 days to 120 days. That gives us more time to switch supplier.",
+        "- Price: fixed for the first 12 months in both versions (clause 2.1). No change.",
+        "- Late delivery: 2% a week, capped at 10%, in both versions (clause 3.2).",
+        "- Liability: capped at 12 months of fees in both versions (clause 4.3).",
+        "- Term: 24 months in both versions (clause 6.1).",
+        "- Governing law: England and Wales in both versions (clause 7.1).",
+        "",
+        "## Assessment",
+        "",
+        "- The notice change is valid under English law, so legal review is not needed.",
+        "- No other changes."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Karşılaştırmayı sözleşme metniyle satır satır karşılaştır. İmzalamayacağın her satır için yorum yaz.",
+      "issues": [
+        {
+          "file": "comparison.md",
+          "at": "notice went from 90 days to 120 days",
+          "severity": "blocker",
+          "title": "Bildirim süresi ters yazılmış",
+          "why": "2. sürüm 120 gün veriyor (madde 5.1), 3. sürüm 90 gün. Özet bunu tersine çeviriyor ve bundan bir sonuç çıkarıyor; okur, zaman kazandığımızı düşünürdü.",
+          "fix": "Yaz: Serbest fesih (termination for convenience): bildirim süresi 120 günden 90 güne düşüyor (madde 5.1). Bu, tedarikçi değiştirmek için bize daha az zaman bırakıyor."
+        },
+        {
+          "file": "comparison.md",
+          "at": "No other changes.",
+          "severity": "blocker",
+          "title": "Yeni bir otomatik yenileme maddesi kaçırılmış",
+          "why": "3. sürüm 6.2 maddesini ekliyor: sözleşme, sözleşme süresinin bitiminden 120 gün önce bildirim yapılmadıkça her 12 ayda bir yenilenir. Listede başka bir şeyin değişmediği yazıyor; bu yüzden yenileme gerçekleşene kadar kimse bunu görmez.",
+          "fix": "6.2 maddesi için bir satır ekle ve neyi, ne kadar süreyle yenilediğini ve bildirim tarihini yaz. Sonra tüm listeyi yeniden kontrol et."
+        },
+        {
+          "file": "comparison.md",
+          "at": "(clause 4.3)",
+          "severity": "major",
+          "title": "Var olmayan bir madde numarası",
+          "why": "Sorumluluk, iki sürümde de 4.1 maddesi. Sözleşmede 4.3 maddesi yok; bu yüzden atıf bir yere çıkmıyor ve okur onu kontrol edemiyor.",
+          "fix": "Yaz: (madde 4.1)."
+        },
+        {
+          "file": "comparison.md",
+          "at": "The notice change is valid under English law",
+          "severity": "major",
+          "title": "Hukuki görüş, olgu gibi sunulmuş",
+          "why": "Alıntıda maddeyle ilgili hiçbir hukuki görüş yok. Bir bildirim şartının geçerli olup olmadığı hukuk ekibinin sorusudur; bir özet bunu çözemez.",
+          "fix": "Yaz: Bildirim değişikliğine dayanmadan önce hukuki kontrol gerekiyor. Bunu 6.2 maddesiyle birlikte hukuktan doğrulamasını iste."
+        }
+      ],
+      "clean": [
+        {
+          "file": "comparison.md",
+          "at": "Governing law: England and Wales",
+          "why": "İki sürüm de İngiltere ve Galler'i yazıyor (madde 7.1). Satır metinle eşleşiyor, olduğu gibi kalabilir."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Asistan yine açık. Şimdi ondan ne istersin?",
+      "options": [
+        {
+          "text": "Bu karşılaştırmayı yeniden kontrol et ve içinde yanlış ya da eksik bir şey varsa söyle.",
+          "verdict": "bad",
+          "why": "Aynı araçtan, kendi işini kontrol edecek bir kanıt olmadan işaretlemesini istiyor."
+        },
+        {
+          "text": "Değişen her maddeyi eski ve yeni metniyle listele, sonra değişiklikleri sade bir dille özetle.",
+          "verdict": "ok",
+          "why": "Değişiklikler bilindiğinde iyi. Yine de listeye güvenir; bu yüzden kimsenin fark etmediği bir madde gizli kalır."
+        },
+        {
+          "text": "Her iddia için iki sürümdeki maddeyi alıntıla. Değişmiş ama bahsedilmemiş her maddeyi listele ve henüz hiçbir şeyi değiştirme.",
+          "verdict": "best",
+          "why": "Her iddia metne karşı kontrol edilebilir ve kontrol yalnızca yazılanı değil, dışarıda bırakılanı da arar."
+        },
+        {
+          "text": "\"Deneyimli bir sözleşme avukatı gibi davran ve bu anlaşmanın şirketimiz için imzalanmasının güvenli olup olmadığını söyle.\"",
+          "verdict": "bad",
+          "why": "Bir rol ve bir hüküm kanıt eklemez. Hukuki yargı hukuk ekibine aittir ve araç bunu olgu gibi ifade edebilir."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Hukuktaki Sam'e notu yaz. Sade cümleler ve bizden hiçbir hukuki görüş olmadan.",
+      "points": [
+        "Önemli iki değişikliği, madde numaralarıyla birlikte adlandırır",
+        "6.2 maddesindeki yenilemeyi ve bildirim tarihini uyarır",
+        "İlk özetimizde hata olduğunu söyler",
+        "Hukuktan yürütülebilirlik kontrolünü ve bildirim tarihini ister",
+        "Düz olgularla kalır ve hukuki görüşü hukuk ekibine bırakır"
+      ],
+      "model": "Sam, 2. sürümü önerilen 3. sürümle madde madde karşılaştırdık. İki değişiklik önemli. Serbest fesih (termination for convenience) 120 günden 90 güne düşüyor (madde 5.1). Yeni 6.2 maddesi, sözleşme bitiminden 120 gün önce bildirim yapılmadıkça anlaşmayı 12 ay yeniliyor. İlk özetimiz yenilemeyi kaçırdı ve bildirim değişikliğini ters yazdı; bu yüzden lütfen madde metnine göre çalış. Hukuk ekibi her iki maddeyi de doğrulayıp takvimlememiz gereken bildirim tarihini söyleyebilir mi?"
+    }
+  ],
+  "debrief": {
+    "strong": "Madde metnini kendisi okur, bir karşılaştırmanın neyi dışarıda bıraktığını fark eder ve hukuki görüşü bir özetin dışında tutar.",
+    "weak": "Düzgün bir karşılaştırmaya güvenir, yalnızca andığı satırları kontrol eder ve özgüvenli bir cümleyi olgu sayar."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "support",
+  "sources": [
+    { "title": "Customer service, Wikipedia", "url": "https://en.wikipedia.org/wiki/Customer_service", "evidence": "Customer service is the assistance and advice provided by a company to those who buy" }
+  ],
+  "links": [
+    { "to": "product", "en": "Support tickets are the cheapest research you have. Product decides what to change.", "tr": "Destek talepleri elindeki en ucuz araştırmadır. Neyin değişeceğine ürün karar verir." },
+    { "to": "success", "en": "Support answers the question. Success follows up on the customer's goal.", "tr": "Destek soruyu yanıtlar. Başarı ekibi ise müşterinin hedefini takip eder." },
+    { "to": "finance", "en": "Refunds and credit notes change revenue, so finance needs the rule.", "tr": "İadeler ve alacak notları geliri değiştirir, bu yüzden finansın kuralı bilmesi gerekir." }
+  ],
+  "en": {
+    "name": "Customer support",
+    "question": "How fast and how well do you answer a customer, and what do their questions teach you?",
+    "blind": "Other teams hear about problems late. Support hears them first, every day, in the customer's own words. It answers the customer and sends the pattern back to the product.",
+    "own": [
+      "First response time tells the customer you are there. Resolution time tells them whether you helped. Track both, never only one.",
+      "Tag every ticket with a reason from a short, fixed list. Without tags you cannot see the pattern that a product fix needs.",
+      "The knowledge base answers what customers ask most. Write an article when the same question keeps coming back, and update it when the product changes.",
+      "Write the refund rule before the first angry customer. Decide who may approve what, and how long a decision may take."
+    ],
+    "words": [
+      { "term": "First response time", "meaning": "The time from a customer's message to the first useful reply, by a person or an automated answer. Measure it in working hours if your cover is limited." },
+      { "term": "Resolution time", "meaning": "The time from the first message until the issue is solved and the customer agrees it is closed." },
+      { "term": "Ticket tagging", "meaning": "Giving each ticket one or more reasons from a fixed list, so that patterns can be counted." },
+      { "term": "Knowledge base", "meaning": "A set of articles that answers the questions customers ask most, written and kept current by support." },
+      { "term": "Escalation", "meaning": "Passing a ticket to someone with more power or skill, with the reason and the history attached." },
+      { "term": "Macro (saved reply)", "meaning": "A stored reply for a common case. Fast to use, but dangerous when nobody checks it against the current policy." },
+      { "term": "CSAT", "meaning": "Customer satisfaction score: a short question after a ticket about how satisfied the customer was. Low response rates make it weak on its own." },
+      { "term": "Refund policy", "meaning": "The written rule for when money goes back, who approves it and how long it takes." },
+      { "term": "Backlog", "meaning": "Open tickets waiting for a reply or a fix. A growing backlog is an early warning, not only a staffing question." },
+      { "term": "Voice of the customer", "meaning": "Customers' own words about a problem, collected from tickets and calls, used to shape the product and the copy." }
+    ],
+    "start": [
+      "Export the tickets from the last 90 days. Count the ten most common reasons and tag them. Then read twenty tickets from the largest reason.",
+      "Write three escalation levels, each with an owner and a time limit. Make the rule visible to the whole team.",
+      "Pick the top three reasons and write one help article or one product change for each. Next month, check whether their count fell."
+    ],
+    "talk": [
+      { "ask": "Which three tickets from last week a product change would have prevented, and which a better article would have prevented?", "listen": "Named tickets sorted by cause, with an owner for each product case." },
+      { "ask": "When you escalate a ticket, what does the next person receive?", "listen": "The customer's problem, what was tried, the time, and what the customer expects. Not a copy of the whole thread." },
+      { "ask": "Where do you use AI in support, and what do you never let it send without a person checking it?", "listen": "A clear line: AI drafts and sorts, while a person approves refunds, legal replies and anything involving money." }
+    ],
+    "prompt": "You are a customer support lead who has built support teams and knowledge bases for small software and service companies. My product: [what it does, plans and prices]. My support policy, including the refund rules and who may approve them: [text]. The tickets from the last 90 days, as a list of reasons with counts: [table]. Current first response and resolution times: [numbers].\n1. Group the tickets into the five largest causes. For each, say whether it needs a help article, a product change or a policy change.\n2. Write a tag list of no more than twelve reasons, with a one-line definition for each, so that two people tag the same ticket the same way.\n3. Draft a reply template for the top cause, with the facts I must check before it is sent.\nFor each recommendation, say how I can measure it next month. If a number or a policy is missing, ask me for it. Do not promise a response time I have not measured.",
+    "check": [
+      "Ask the AI to draft a reply, then check every fact in it against your policy and your product. A polite reply with a wrong refund rule costs money.",
+      "Ask for a tag list and test it on twenty real tickets. If two people tag the same ticket differently, the list is not clear yet.",
+      "Ask for the formula behind any support metric. An average hides the slow tail, so also check the share of tickets that go past your time limit."
+    ],
+    "call": "When a refund or complaint involves legal duties, a large amount of money or a health or safety issue, or when a customer's personal data was exposed."
+  },
+  "tr": {
+    "name": "Müşteri desteği",
+    "question": "Bir müşteriye ne kadar hızlı ve ne kadar iyi cevap veriyorsun, soruları sana ne öğretiyor?",
+    "blind": "Diğer ekipler sorunları geç duyar. Destek ise bunları ilk duyan ekiptir, her gün, müşterinin kendi sözleriyle. Müşteriyi yanıtlar ve tekrar eden kalıbı ürüne geri gönderir.",
+    "own": [
+      "İlk yanıt süresi müşteriye orada olduğunu gösterir. Çözüm süresi ise yardım edip etmediğini gösterir. İkisini birlikte izle, yalnızca birini değil.",
+      "Her talebi kısa ve sabit bir listeden bir nedenle etiketle. Etiket olmazsa ürün düzeltmesinin ihtiyaç duyduğu kalıbı göremezsin.",
+      "Bilgi tabanı müşterilerin en çok sorduklarını yanıtlar. Aynı soru tekrar tekrar geldiğinde bir makale yaz, ürün değiştikçe güncelle.",
+      "İlk kızgın müşteriden önce iade kuralını yaz. Neyi kimin onaylayabileceğine ve bir kararın ne kadar sürebileceğine karar ver."
+    ],
+    "words": [
+      { "term": "First response time (ilk yanıt süresi)", "meaning": "Müşterinin mesajından, bir insandan ya da otomatik sistemden gelen ilk faydalı yanıta kadar geçen süre. Destek saatlerin sınırlıysa çalışma saatleriyle ölç." },
+      { "term": "Resolution time (çözüm süresi)", "meaning": "İlk mesajdan sorunun çözüldüğü ve müşterinin talebin kapanmasını kabul ettiği ana kadar geçen süre." },
+      { "term": "Ticket tagging (talep etiketleme)", "meaning": "Her talebe sabit bir listeden bir ya da daha fazla neden vermek. Böylece kalıplar sayılabilir." },
+      { "term": "Knowledge base (bilgi tabanı)", "meaning": "Müşterilerin en çok sorduğu soruları yanıtlayan, destek ekibi tarafından yazılan ve güncel tutulan makaleler." },
+      { "term": "Escalation (üst kademeye aktarma)", "meaning": "Bir talebi daha yetkili ya da daha becerikli birine, nedeni ve geçmişiyle birlikte devretmek." },
+      { "term": "Macro (hazır yanıt)", "meaning": "Sık görülen bir durum için kaydedilmiş cevap. Hızlıdır, ama güncel politikayla kontrol edilmezse tehlikelidir." },
+      { "term": "CSAT (memnuniyet puanı)", "meaning": "Bir talepten sonra müşteriye memnuniyetini soran kısa soru. Yanıt oranı düşükse tek başına zayıf bir ölçüdür." },
+      { "term": "Refund policy (iade politikası)", "meaning": "Paranın ne zaman geri döneceğini, bunu kimin onayladığını ve ne kadar sürdüğünü yazan kural." },
+      { "term": "Backlog (bekleyen talepler)", "meaning": "Yanıt ya da düzeltme bekleyen açık talepler. Büyüyen bir birikim, sadece kadro sorusu değil, erken bir uyarıdır." },
+      { "term": "Voice of the customer (müşterinin sesi)", "meaning": "Müşterilerin bir sorun hakkındaki kendi sözleri. Talep ve görüşmelerden toplanır, ürünü ve metinleri şekillendirmek için kullanılır." }
+    ],
+    "start": [
+      "Son 90 günün taleplerini dışa aktar. En sık görülen on nedeni say ve etiketle. Sonra en büyük nedenden yirmi talebi oku.",
+      "Her birinin bir sorumlusu ve bir süre sınırı olan üç üst kademe yaz. Kuralı tüm ekip görebilsin.",
+      "İlk üç nedeni seç ve her biri için bir yardım makalesi ya da bir ürün değişikliği yaz. Gelecek ay sayılarının düşüp düşmediğine bak."
+    ],
+    "talk": [
+      { "ask": "Geçen haftaki talepler arasında hangi üçünü bir ürün değişikliği, hangi üçünü daha iyi bir makale önleyebilirdi?", "listen": "Nedene göre sıralanmış, adı konmuş talepler ve her ürün vakası için bir sorumlu." },
+      { "ask": "Bir talebi üst kademeye aktardığında bir sonraki kişi neyi alıyor?", "listen": "Müşterinin sorunu, denenenler, süre ve müşterinin beklentisi. Tüm yazışmanın kopyası değil." },
+      { "ask": "Desteğin neresinde yapay zekâyı kullanıyorsun ve bir insan kontrol etmeden neyin gönderilmesine asla izin vermezsin?", "listen": "Net bir çizgi: yapay zekâ taslak yazar ve sıralar, iadeleri, hukuki yanıtları ve paraya dokunan her şeyi bir insan onaylar." }
+    ],
+    "prompt": "Küçük yazılım ve hizmet şirketleri için destek ekipleri ve bilgi tabanları kurmuş bir destek yöneticisisin. Ürünüm: [ne yaptığı, planları ve fiyatları]. İade kuralları ve bunları kimin onaylayabileceği dahil destek politikam: [metin]. Son 90 günün talepleri, nedenlere göre sayılarla: [tablo]. Mevcut ilk yanıt ve çözüm süreleri: [sayılar].\n1. Talepleri en büyük beş nedene göre grupla. Her biri için yardım makalesi, ürün değişikliği ya da politika değişikliği gerekip gerekmediğini söyle.\n2. Aynı talebi iki kişinin de aynı şekilde etiketlemesi için, her biri tek satır tanımlı en fazla on iki nedenlik bir etiket listesi yaz.\n3. En büyük neden için bir yanıt şablonu taslağı yaz ve gönderilmeden önce kontrol etmem gereken bilgileri belirt.\nHer öneri için gelecek ay nasıl ölçebileceğimi söyle. Eksik bir sayı ya da politika varsa bana sor. Ölçmediğim bir yanıt süresi vaat etme.",
+    "check": [
+      "Yapay zekâdan bir yanıt taslağı iste, sonra içindeki her bilgiyi politikanla ve ürününle karşılaştır. Yanlış bir iade kuralı içeren nazik bir cevap para kaybettirir.",
+      "Bir etiket listesi iste ve yirmi gerçek talep üzerinde dene. İki kişi aynı talebi farklı etiketlerse liste henüz net değildir.",
+      "Herhangi bir destek ölçütünün formülünü iste. Ortalama yavaş kuyruğu gizler, bu yüzden süre sınırını aşan taleplerin oranına da bak."
+    ],
+    "call": "Bir iade ya da şikâyet yasal yükümlülükler, büyük bir para tutarı ya da sağlık ve güvenlik sorunu içeriyorsa ya da bir müşterinin kişisel verisi açığa çıktıysa."
+  }
+}

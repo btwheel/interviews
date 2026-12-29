@@ -1,0 +1,195 @@
+{
+  "id": "mobile-app",
+  "title": "Your own mobile app",
+  "line": "Make one small app that does one thing very well, sell it in a store and keep improving it.",
+  "sell": "A paid or subscription app for a habit, a hobby or a narrow tool: a pruning diary, a tuner for a rare instrument, shift planning for one job. The buyer is a person searching the store with a clear need. You remove clutter and give them something reliable on their phone.",
+  "now": "Coding assistants help one person write and test an app and draft store text. The store itself became more crowded and reviewers reject apps that add little. Discovery, not code, is now the hard part: an app that nobody finds earns nothing, however clean it is.",
+  "fit": {
+    "good": [
+      "You use the problem yourself or know people who do and will test builds.",
+      "You can learn a platform and handle crashes, updates and reviews.",
+      "You can live with slow growth while you learn what people search for."
+    ],
+    "bad": [
+      "You plan to clone a popular app with a new icon.",
+      "You expect money from the first release without any way to be found."
+    ]
+  },
+  "money": {
+    "how": "A one-time price or subscription sold through the store, which keeps a share. Apple lists a reduced 15% commission for small developers. Costs include the yearly developer fee, devices, servers and any ads.",
+    "first": "A first purchase from a person you do not know."
+  },
+  "test": {
+    "do": [
+      "Read one hundred recent reviews of the closest apps and write the repeated complaints.",
+      "Interview five people who use them and ask what they would pay for.",
+      "Make a simple page with a screenshot sketch, price and a waiting list, and share it where those people meet.",
+      "Build the one feature and send test builds to ten of them for a week."
+    ],
+    "pass": "At least five testers open it again on their own and two say they would pay.",
+    "stop": "No one opens it a second time, or nobody searches for what it does."
+  },
+  "steps": [
+    {
+      "title": "Ship a narrow first version",
+      "do": "Release one feature that works offline where possible, with a clear price.",
+      "ai": "Writes code, tests and first store text.",
+      "you": "Tests on real devices and writes what the app will not do."
+    },
+    {
+      "title": "Listen to the first users",
+      "do": "Read every review and crash report, and fix the worst within a week.",
+      "ai": "Groups feedback and suggests causes of crashes.",
+      "you": "Replies and decides what to change."
+    },
+    {
+      "title": "Be findable",
+      "do": "Choose words people search, make honest screenshots and a small web page.",
+      "ai": "Drafts several keyword and caption options to compare.",
+      "you": "Checks real search results and picks claims you can prove."
+    },
+    {
+      "title": "Test the price",
+      "do": "Try a price or trial for a set period and compare payments per download.",
+      "ai": "Calculates the results and sample needed.",
+      "you": "Keeps the offer honest and easy to cancel."
+    },
+    {
+      "title": "Keep it healthy",
+      "do": "Update for new system versions and watch refunds and crash rate.",
+      "ai": "Reads release notes and finds code to change.",
+      "you": "Decides which old feature to remove."
+    },
+    {
+      "title": "Small studio",
+      "do": "Add a second app or person only when the first pays for the time.",
+      "ai": "Prepares localisation files and first support reply drafts.",
+      "you": "Owns quality and users' trust."
+    }
+  ],
+  "trust": [
+    {
+      "title": "Ask for little data",
+      "how": "Collect only what the app needs and say so in plain words before asking for a permission."
+    },
+    {
+      "title": "Make cancelling clear",
+      "how": "Show the price, renewal and cancel path before payment. Hidden terms bring refunds and bad reviews."
+    },
+    {
+      "title": "Answer reviews",
+      "how": "Reply to each problem with what you fixed and when."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Downloads to payment",
+      "how": "Paying users divided by downloads from the same period.",
+      "trap": "Paid promotion can raise downloads while this share falls."
+    },
+    {
+      "name": "Day 7 return",
+      "how": "Users who open again on day seven, divided by users who started that week.",
+      "trap": "An app used only once a month needs a different measure."
+    },
+    {
+      "name": "Crash-free users",
+      "how": "Users without a crash divided by all users.",
+      "trap": "A high average can hide one device that always crashes."
+    },
+    {
+      "name": "Refund rate",
+      "how": "Refunded purchases divided by all purchases.",
+      "trap": "Counting refunds only in the same month hides later ones."
+    }
+  ],
+  "words": [
+    {
+      "term": "ASO",
+      "meaning": "Work on store title, keywords and screenshots so people find the app."
+    },
+    {
+      "term": "Product page",
+      "meaning": "The store page with screenshots, description and price."
+    },
+    {
+      "term": "Trial",
+      "meaning": "A free period before a subscription starts charging."
+    },
+    {
+      "term": "Commission",
+      "meaning": "The share a store keeps from a sale."
+    },
+    {
+      "term": "App review",
+      "meaning": "The store's check before an app or update is published."
+    },
+    {
+      "term": "Retention",
+      "meaning": "The share of users who come back after some days."
+    },
+    {
+      "term": "In-app purchase",
+      "meaning": "A payment made inside the app through the store."
+    },
+    {
+      "term": "Beta test",
+      "meaning": "Giving early builds to a few people before release."
+    }
+  ],
+  "risks": [
+    {
+      "title": "Rejected for minimum functionality",
+      "how": "The store sees a repackaged website. Early sign: your app has no reason to be an app."
+    },
+    {
+      "title": "Invisible in the store",
+      "how": "No searches lead to it. Early sign: nearly all downloads come from friends."
+    },
+    {
+      "title": "A platform change",
+      "how": "A system update or new rule breaks it. Early sign: you skip test releases."
+    },
+    {
+      "title": "Subscriptions that feel like a trap",
+      "how": "Refunds and one star reviews. Early sign: users ask how to cancel."
+    }
+  ],
+  "ai": {
+    "helps": "It writes and explains code, tests edge cases, drafts store text, reads review themes and prepares translations for a native reader.",
+    "breaks": "It produces code with old or invented APIs, designs screens that look generic and claims features are ready when they are not. It cannot tell you whether people search for your idea.",
+    "prompt": "Act as a strict app reviewer and a user who deletes apps fast. Do not praise me.\n\nApp idea: [idea]. Who uses it: [who]. The one job: [job]. Competitors and their complaints: [notes]. Price: [price].\n\nAsk me about what is missing first. Then: 1. why would someone delete it on day one; 2. what would the store reject; 3. what is the smallest version; 4. how will anyone find it, with a test for this week. Do not invent search volumes or competitor facts.",
+    "check": [
+      "Test on the oldest phone you support and with large text and a screen reader.",
+      "Open the current store review guidelines and check each rule your app touches.",
+      "Confirm search demand with a real keyword tool, not the model's guess."
+    ]
+  },
+  "law": "Stores require a privacy policy and honest data use, and consumer and tax rules apply to purchases. Apps for children, health or money have extra rules. Check current store guidelines and your country's law. Study material, not legal advice.",
+  "jobs": [
+    "mobile-engineer",
+    "product-designer",
+    "qa-engineer",
+    "growth-manager"
+  ],
+  "sources": [
+    {
+      "title": "Apple App Review Guidelines",
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "why": "The rules that decide whether your app is published.",
+      "evidence": "Your app should include features, content, and UI that elevate it beyond a repackaged website"
+    },
+    {
+      "title": "Apple: App Store Small Business Program",
+      "url": "https://developer.apple.com/app-store/small-business-program/",
+      "why": "Shows who can pay the lower store commission.",
+      "evidence": "reduced commission rate of 15% on paid apps and Apple In-App Purchases"
+    },
+    {
+      "title": "Apple: product page",
+      "url": "https://developer.apple.com/app-store/product-page/",
+      "why": "What a person sees before they download.",
+      "evidence": "the first one to three images will appear in search results when no app preview is available"
+    }
+  ]
+}

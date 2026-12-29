@@ -1,0 +1,75 @@
+{
+  "id": "cart-total", "kind": "algorithm", "title": "The cart that is one cent off", "level": "junior", "minutes": 15,
+  "from": "Daniel, tech lead", "modules": ["typescript", "testing"],
+  "brief": "Customers with a discount code pay too little, and some other totals are one cent off. The function came from an assistant and passed one example. Find the rules it breaks, then fix the function so the total is right.",
+  "files": [
+    {
+      "path": "total.ts", "lang": "ts",
+      "code": [
+        "export type Line = { price: number; qty: number }",
+        "",
+        "export function lineTotal(line: Line, percentOff: number) {",
+        "  return Number((line.price * line.qty * (1 - percentOff / 100)).toFixed(2))",
+        "}",
+        "",
+        "export function total(lines: Line[], percentOff: number) {",
+        "  const parts = lines.map((line) => lineTotal(line, percentOff))",
+        "  const subtotal = parts.reduce((sum, part) => sum + part)",
+        "  return Number((subtotal * (1 - percentOff / 100)).toFixed(2))",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read it before you run it. Which lines break a money rule, and which input shows it?",
+      "issues": [
+        { "file": "total.ts", "at": "return Number((line.price * line.qty", "severity": "major", "title": "Money is held in binary floats", "why": "0.1 + 0.2 is 0.30000000000000004 in JavaScript. Each line multiplies floats, so the small errors reach the total. `toFixed` then rounds those errors instead of the price.", "fix": "Convert each price to whole cents once, multiply in cents, and round only at the end." },
+        { "file": "total.ts", "at": "const parts = lines.map((line) => lineTotal(line, percentOff))", "severity": "major", "title": "Each line is rounded before the total", "why": "Every line is rounded to cents first, and then the rounded lines are added. The cart can therefore differ by a cent from the total that one rounding of the whole cart would give.", "fix": "Keep full precision until the end, then round the total once." },
+        { "file": "total.ts", "at": "return Number((subtotal * (1 - percentOff / 100)).toFixed(2))", "severity": "blocker", "title": "The percent discount is taken twice", "why": "`lineTotal` already takes the discount, and then `total` takes it again. Ten percent off two lines of 10.00 should be 18.00, but this code returns 16.20.", "fix": "Apply the discount once, to the subtotal, and do not discount the lines." },
+        { "file": "total.ts", "at": "const subtotal = parts.reduce((sum, part) => sum + part)", "severity": "major", "title": "An empty cart throws", "why": "`reduce` without a start value throws a TypeError on an empty array. A cart with no items cannot show a total at all.", "fix": "Pass 0 as the start value, so an empty cart sums to 0." }
+      ],
+      "clean": [
+        { "file": "total.ts", "at": "export type Line = { price: number; qty: number }", "why": "A line holds a unit price and a quantity, and nothing else. That is the right input for this function." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Make total return whole cents. Prices come in as dollars, the discount applies once, and an empty cart is 0.", "file": "total.ts", "exports": ["total"],
+      "starter": [
+        "export type Line = { price: number; qty: number }",
+        "",
+        "export function total(lines: Line[], percentOff: number): number {",
+        "  const parts = lines.map((line) => Number((line.price * line.qty * (1 - percentOff / 100)).toFixed(2)))",
+        "  const subtotal = parts.reduce((sum, part) => sum + part)",
+        "  return Number((subtotal * (1 - percentOff / 100)).toFixed(2)) * 100",
+        "}"
+      ],
+      "solution": [
+        "export type Line = { price: number; qty: number }",
+        "",
+        "export function total(lines: Line[], percentOff: number): number {",
+        "  const subtotal = lines.reduce((sum, line) => sum + Math.round(line.price * 100) * line.qty, 0)",
+        "  return Math.round((subtotal * (100 - percentOff)) / 100)",
+        "}"
+      ],
+      "tests": [
+        { "name": "Prices add in cents, not in floats", "code": "eq(total([{ price: 0.1, qty: 1 }, { price: 0.2, qty: 1 }], 0), 30)" },
+        { "name": "The discount applies once, to the subtotal", "code": "eq(total([{ price: 10, qty: 1 }, { price: 10, qty: 1 }], 10), 1800)" },
+        { "name": "Half a cent rounds up", "code": "eq(total([{ price: 0.05, qty: 1 }], 50), 3)" },
+        { "name": "Quantity multiplies the price", "code": "eq(total([{ price: 2.5, qty: 3 }], 0), 750)" },
+        { "name": "An empty cart is zero", "code": "eq(total([], 10), 0)" }
+      ],
+      "hints": ["Work in whole cents from the first multiplication.", "Apply the percentage once, to the subtotal, and round once at the end."],
+      "note": "Round once, at the end. The cart page and the checkout should both call this one function, so they cannot disagree by a cent."
+    },
+    {
+      "type": "answer", "say": "A tester says the cart is a cent off. What do you change so this class of bug stops, not only this bug?",
+      "points": ["Money held in whole cents, not floats", "One function owns the discount and the rounding", "Tests for an empty cart, a half cent and a single discount", "The server computes the amount that is charged", "Says the cart and the checkout share one rule"],
+      "model": "I would hold money as whole cents from the first step, so no float ever adds up. One function owns the discount and the rounding, and the cart and the checkout both call it. I would add tests for an empty cart, a half cent and a discount applied once. The server should compute the amount that is charged, and the page only displays it, so the two cannot disagree. Then the next bug in this family has one place to look."
+    }
+  ],
+  "debrief": {
+    "strong": "Names each broken rule from the code, proves each with an input, and fixes the cause by moving money to cents and the discount to one place.",
+    "weak": "Pastes the function into an assistant until the one example passes, or adds a toFixed call and calls it fixed."
+  }
+}

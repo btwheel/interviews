@@ -1,0 +1,256 @@
+{
+  "id": "cloud-delivery",
+  "summary": "Konteynerler, Kubernetes probe'ları ve kaynak limitleri, pipeline'lar, canary ve blue-green sürümler, feature flag'ler ve rollback.",
+  "signal": "Build, deploy ve release'i birbirinden ayırırsın; hangi Kubernetes ayarının konteyneri yeniden başlattığını, hangisinin yalnızca trafikten çıkardığını bilirsin.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Liveness konteyneri yeniden başlatır; readiness Pod'u Service endpoint'lerinden çıkarır; startup probe ise uygulama başlayana kadar diğer ikisini bekletir.",
+      "Scheduler kapasiteyi limit'lere göre değil, request'lere göre ayırır.",
+      "Bellek limitini aşan bir konteyner öldürülür (OOMKilled); CPU limitini aşan bir konteyner ise throttle edilir.",
+      "Aynı image digest'ini her ortama deploy et; her ortam için yeniden build etmek, testten elde edilen kanıtı bozar.",
+      "Twelve-factor uygulamalar yapılandırmayı ortam değişkenlerinden okur ve gizli bilgileri image'ın dışında tutar.",
+      "Canary, trafik artmadan önce yeni ve eski sürümün hata oranını ve gecikmesini karşılaştırır."
+    ],
+    "explain": [
+      "Bir bağımlılığı kontrol eden liveness probe'u neden restart fırtınasına yol açabilir.",
+      "Blue-green ile canary: her biri neyi kanıtlar ve her biri neye mal olur.",
+      "Bir feature flag, deploy ile release'i nasıl ayırır ve flag borcu zamanla neye mal olur.",
+      "Rollback neden veritabanı şemasına bağlıdır ve expand ve contract bunu nasıl mümkün kılar."
+    ],
+    "lookup": [
+      "Bir Pod spec'inde her probe tipinin tam alanları.",
+      "Cluster'ınızın autoscaling ayarları ve varsayılanları.",
+      "CI sağlayıcınızın pipeline dosyasının sözdizimi; environment'lar ve onaylar dahil.",
+      "Ingress controller'ınızın trafik bölme için kabul ettiği değerler."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Liveness, readiness ve startup probe'larını yapılandır",
+      "why": "Her probe için resmi kurallar ve gerçek manifest'lerde en sık görülen hatalar.",
+      "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+      "source": "Kubernetes"
+    },
+    {
+      "topic": "Konteynerler için kaynak yönetimi",
+      "why": "Request'lerin ve limit'lerin scheduling, throttling ve eviction'ı nasıl belirlediğini açıklar.",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "source": "Kubernetes"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "container image",
+      "meaning": "Bir kez build edilen, runtime'ın çalışabildiği her yerde çalışan, paketlenmiş bir dosya sistemi ve başlatma komutu.",
+      "say": "Image'ı CI'da bir kez build ederiz ve aynı image'ı staging'e ve production'a taşırız."
+    },
+    {
+      "term": "digest",
+      "meaning": "Taşınabilen bir tag'in aksine, tam bir image'ı tanımlayan içerik hash'i.",
+      "say": "Digest ile deploy ederiz; böylece production'da çalışan image, test ettiğimizin aynısıdır."
+    },
+    {
+      "term": "Pod",
+      "meaning": "Kubernetes'te deploy edilebilen en küçük birim; aynı ağı paylaşan bir veya daha fazla konteyner.",
+      "say": "Her Pod bir API konteyneri çalıştırır; Deployment da doğru sayıda Pod'un çalışmasını sağlar."
+    },
+    {
+      "term": "liveness probe",
+      "meaning": "Bir konteynerin yeniden başlatılıp başlatılmayacağına karar veren bir kontrol.",
+      "say": "Liveness probe'umuz yalnızca process'i kontrol eder; böylece yavaş bir veritabanı yeniden başlatmalara yol açmaz."
+    },
+    {
+      "term": "readiness probe",
+      "meaning": "Bir Pod'un trafik alıp almayacağına karar veren bir kontrol.",
+      "say": "Başarısız bir readiness kontrolü Pod'u rotasyon dışına çıkarır; veritabanı geri gelince Pod tekrar döner."
+    },
+    {
+      "term": "requests and limits",
+      "meaning": "Request'ler scheduler'ın ayırdığı kapasitedir; limit'ler ise konteynerin kullanabileceği tavandır.",
+      "say": "Bellek request'ini yük testinden belirledik; böylece scheduler node'u aşırı taahhütle doldurmaz."
+    },
+    {
+      "term": "OOMKilled",
+      "meaning": "Bellek limitini aştığı için öldürülen bir konteynerin durumu.",
+      "say": "Yeniden başlatmalar OOMKilled'dı; yani zirede cache bellek limitini aşıyordu."
+    },
+    {
+      "term": "canary release",
+      "meaning": "Yeni sürüme küçük bir trafik payı gönderip tam yayından önce eski sürümle karşılaştırmak.",
+      "say": "Canary, on beş dakika boyunca trafiğin yüzde 5'ini alır; hata oranı eşiğin altında kalırsa terfi ettiririz."
+    },
+    {
+      "term": "blue-green deployment",
+      "meaning": "İki tam ortam çalıştırıp trafiği birinden diğerine geçirmek.",
+      "say": "Bu şema değişikliği için blue-green kullanırız; çünkü eski ve yeni sürüm trafiği paylaşamaz."
+    },
+    {
+      "term": "feature flag",
+      "meaning": "Deploy yapmadan bir kod yolunu açıp kapatan bir runtime anahtarı.",
+      "say": "Yeni checkout bir flag'in arkasında duruyor; böylece pazartesi kullanıcıların yüzde 10'una yayınlayabiliriz."
+    },
+    {
+      "term": "infrastructure as code",
+      "meaning": "Altyapıyı, her seferinde aynı şekilde gözden geçirilen ve uygulanan, versiyonlanmış dosyalarda tanımlamak.",
+      "say": "Ortamlarımız Terraform'da tanımlı; böylece staging ve production birlikte ilerler."
+    },
+    {
+      "term": "rollback",
+      "meaning": "Servisi bilinen iyi önceki sürüme geri döndürmek.",
+      "say": "Rollback çalışır, çünkü önceki sürüm yeni şemayı hâlâ okuyabilir."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir ekip orders servisini sanal makinelerden Kubernetes'e taşıyor ve her sürüm için canary yayını istiyor. Bir asistandan deployment manifest'ini ve yayın adımlarını isteyeceksin.",
+    "context": [
+      "Servisin yük testinden gelen tipik ve tepe bellek ile CPU değerleri",
+      "Başlatma süresi ve uygulamanın sunduğu health endpoint'leri",
+      "Servisin ihtiyaç duyduğu bağımlılıklar, örneğin veritabanı ve kuyruk",
+      "Yayın aracı ve karşılaştırdığı metrik",
+      "Sürümle birlikte giden her şema değişikliğinin migration planı"
+    ],
+    "weak": "Orders servisimiz için canary yayınlı bir Kubernetes deployment yaz.",
+    "strong": "Bir delivery kurulumumun denetçisi gibi davran. Yalnızca istediğimi yaz ve eksik olanı işaretle.\n\nServis: orders, bir Go HTTP API. Cache soğukken başlatma yaklaşık 20 sn sürüyor. Endpoint'ler: /healthz (yalnızca process) ve /ready (veritabanı ve kuyruğa erişilebiliyor mu).\nGeçen ayki yük testi: p95 trafiğinde 300 MB bellek, tepe noktada 1,2 GB. p95'te CPU yaklaşık 0,3 core.\nYayın: yüzde 5'lik bir canary 15 dakika, sonra yüzde 50, sonra yüzde 100. Yalnızca yeni sürümün 5xx oranı en fazla yüzde 0,5 ise ve p95 gecikmesi eskisinin yüzde 10'u içindeyse terfi ettir.\nŞema: yayın, null olabilen bir kolon ekliyor. Hiçbir şey silinmiyor.\n\nÇıktı:\n1. Deployment; image digest ile, request ve limit'ler yukarıdaki sayılardan alınmış ve üç probe endpoint'lere bağlı.\n2. Canary adımları, pipeline'ın kontrol edebileceği bir liste olarak.\n3. Kötü bir canary için rollback adımı.\n4. Bu yayının çıkabilmesi için benden gereken her şey, bir soru listesi olarak.\n\nVermediğim bir sayıyı uydurma.",
+    "why": [
+      "Yük testi sayıları, modelin request ve limit'leri tahmin yerine kanıttan belirlemesini sağlar.",
+      "Her endpoint'i adlandırmak, modele hangi probe'un hangi koşulu kontrol ettiğini söyler.",
+      "Açık terfi kuralı canary'yi ölçülebilir kılar.",
+      "Soru istemek ve uydurma sayıları yasaklamak çıktıyı kontrol edilebilir tutar."
+    ],
+    "checks": [
+      "Kaynak sayılarını ve nereden geldiklerini verdin mi?",
+      "Her probe'u endpoint'i ve görevi ile adlandırdın mı?",
+      "Canary adımlarını bir metrik, bir eşik ve bir pencere ile verdin mi?",
+      "Şema değişikliğini belirttin mi ve eski kod ona karşı çalışabilir mi?",
+      "Rollback yolunu istedin mi?",
+      "Eksik bir sayıyla ne yapması gerektiğini söyledin mi?"
+    ],
+    "verify": [
+      "Manifest'i bir dry run'dan ve latest tag'lerini ya da limitsiz konteynerleri reddeden bir policy kontrolünden geçir.",
+      "Staging'de kuyruğu durdur ve Pod yeniden başlatılmadan readiness probe'un başarısız olduğunu doğrula.",
+      "Canary'nin hata ve gecikme panellerini yalnızca ilk dakikada değil, tam on beş dakika boyunca izle.",
+      "Staging'de bir rollback tetikle ve eski sürümün tüm trafiğe hizmet vermesinin ne kadar sürdüğünü ölç.",
+      "Canary başlamadan önce eski sürümün yeni şemaya karşı hâlâ çalıştığını doğrula."
+    ],
+    "human": [
+      "5xx eşiği; bunu ürün sahibinin onaylaması gerekir.",
+      "On beş dakikanın sipariş akışını görmek için yeterli olup olmadığı; bu iş döngüsüne bağlı.",
+      "Geceleyin bir rollback'i kimin onaylayabileceği."
+    ]
+  },
+  "find": [
+    {
+      "need": "Her probe'un ne yaptığı ve ne zaman çalıştığı",
+      "how": "Probe sayfasını oku ve manifest'indeki her probe'un adının söylediği işi yapıp yapmadığını kontrol et.",
+      "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+      "source": "Kubernetes"
+    },
+    {
+      "need": "Request'ler ve limit'ler scheduling'i nasıl etkiler",
+      "how": "Kaynak yönetimi sayfasını oku ve bir node'da boş istenen kapasite kalmadığında ne olduğunu not et.",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "source": "Kubernetes"
+    },
+    {
+      "need": "Yapılandırmaya ne girer, ne girmez",
+      "how": "Config faktörünü oku ve image'a gömülü bir gizli bilgi olmadığını kontrol et.",
+      "url": "https://12factor.net/config",
+      "source": "12factor.net"
+    },
+    {
+      "need": "Terraform plan'ı ve state'i nasıl çalışır",
+      "how": "Dile genel bakışı oku ve apply'dan önce her zaman bir plan çalıştır.",
+      "url": "https://developer.hashicorp.com/terraform/language",
+      "source": "HashiCorp"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Readiness probe'un liveness probe'un yapmadığı neyi yapar?",
+      "level": "mid",
+      "listening": "İki probe'un farklı sonuçları olduğunu bilirsin ve kontrolü buna uygun seçersin.",
+      "answer": "Liveness probe başarısız olunca kubelet konteyneri yeniden başlatır; bu yüzden yalnızca process'in takılı kalıp kalmadığını kontrol etmeli. Readiness probe başarısız olunca daha yumuşak bir şey olur: Pod, Service'in endpoint'lerinden çıkarılır, trafik almayı bırakır ama çalışmaya devam eder. Pod sağlıklıyken bir bağımlılık erişilemezse doğru tepki budur. Yani readiness veritabanını ya da kuyruğu kontrol edebilir, liveness etmemeli. Liveness kontrolü veritabanına bağlı olsaydı, bir veritabanı kesintisi her Pod'u aynı anda yeniden başlatırdı; yeniden başlatmalar da zaten zorlanan bir sisteme başlatma yükü eklerdi. Ödün şu: fazla sıkı bir readiness kontrolü kısa bir aksamada her Pod'u rotasyondan çıkarabilir; bu yüzden kısa süreli hataları tolere eden eşikler koyarım.",
+      "followups": [
+        "Startup probe neyi korumalı?",
+        "Readiness için hata eşiğini nasıl belirlersin?"
+      ],
+      "redflags": [
+        "İki probe için aynı endpoint'i düşünmeden kullanır",
+        "Başarısız bir readiness probe'un konteyneri yeniden başlattığını düşünür"
+      ]
+    },
+    {
+      "q": "Veritabanına dokunan riskli bir değişikliği nasıl yayınlarsın?",
+      "level": "senior",
+      "listening": "Şema değişikliğini kod değişikliğinden ayırırsın ve rollback'i mümkün tutarsın.",
+      "answer": "Değişikliği fazlara bölerim. Önce expand: yeni kolonu ya da tabloyu null olabilir ya da varsayılan değerle ekleyerek eski kodun çalışmaya devam etmesini sağlarım. Sonra hem eski hem yeni şekle yazan kodu, gerekirse bir flag'in arkasında, deploy ederim. Ardından veriyi küçük parçalar halinde backfill eder ve kontrol ederim. Yeni kod bir süre çalıştıktan ve rollback yolu test edildikten sonra okumaları yeni şekle geçiririm. Eski yapı en son, ayrı bir release'te kaldırılır; bu contract adımıdır. Bu süre boyunca canary sürümler arasında hataları ve gecikmeyi karşılaştırır. Ödün zaman ve ekstra kod demektir, çünkü iki release bir release'in işini görür. Bu maliyet, her adımda çalışan bir rollback satın alır.",
+      "followups": [
+        "500 milyon satırlık bir tabloyu nasıl backfill edersin?",
+        "Eski kodun hâlâ çalıştığını nasıl test edersin?"
+      ],
+      "redflags": [
+        "Migration'ı ve kodu tek adımda yayınlar",
+        "Veri silen bir rollback planlar"
+      ]
+    },
+    {
+      "q": "Bir konteyner bellek limitini aşınca ne olur?",
+      "level": "mid",
+      "listening": "Bellek ve CPU limitleri arasındaki farkı ve her birinin kullanıcıya ne yaptığını bilirsin.",
+      "answer": "Konteynerin içindeki process kernel tarafından öldürülür ve platform OOMKilled bildirir. Konteyner yeniden başlar; kullanıcılar düşen istekler görür ve sızıntı sabitse yeniden başlatma döngüsü oluşur. CPU farklı davranır: konteyner throttle edilir, yani daha az CPU zamanı alır ve daha yavaş yanıt verir ama çalışmaya devam eder. Bu yüzden bellek limitini ölçülen tepe değerin biraz üstüne koyarım ve trafikle büyüyen cache'leri sınırlarım. Birçok ekip CPU limitini koymaz, çünkü throttle yükü gecikmenin arkasına gizler; ama bu bir yargıdır ve platforma bağlıdır. Ödün şu: cömert bir bellek limiti, bir sızıntının bir şey görünmeden önce daha uzun büyümesine izin verir.",
+      "followups": [
+        "Sızıntıyı nasıl bulurdun?",
+        "Dashboard'ınızda throttling neden gecikme gibi görünür?"
+      ],
+      "redflags": [
+        "Belleğin CPU gibi throttle edildiğini söyler",
+        "Hiçbir ölçüm olmadan limit koyar"
+      ]
+    },
+    {
+      "q": "Bir sürüm çıktı ve hata oranı yükseldi. Rollback'i adım adım anlat.",
+      "level": "senior",
+      "listening": "Önce kullanıcı etkisine göre hareket edersin ve rollback'in güvenli olduğuna karar vermeden önce veriyi kontrol edersin.",
+      "answer": "Önce yükselişin sürümden kaynaklanıp kaynaklanmadığına bakarım; canary'ye ya da metriklerdeki sürüm etiketine bakarak. Öyleyse yayını durdurur ve trafiği eski sürüme geri alırım; çünkü zararı en hızlı azaltan adım budur. Kodu geri almak yalnızca eski sürüm mevcut veritabanı şemasıyla hâlâ çalışıyorsa güvenlidir. Bu yüzden yayındaki migration'ları kontrol ederim: eklemeli bir değişiklik güvenlidir, ama silinmiş bir kolon ya da değişmiş bir anlam güvenli değildir. Rollback güvenli değilse bunun yerine flag ile özelliği kapatırım. Sonrasında kötü sürümün loglarını ve trace'lerini saklarım ve başka bir şeyi değiştirmeden önce zaman çizelgesini yazarım. Ödün şu: flag hız kazandırır, ama kod yerinde kalır; bu yüzden temizlik yine yapılmalıdır.",
+      "followups": [
+        "Rollback'in kendisi başarısız olursa ne olur?",
+        "Rollback ile flag arasında nasıl karar verirsin?"
+      ],
+      "redflags": [
+        "Yayını durdurmadan önce hatayı inceler",
+        "Şemayı kontrol etmeden rollback yapar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Kubernetes: Pods",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+      "source": "Kubernetes",
+      "why": "Probe'ların ve restart'ların etkilediği temel birim ve yaşam döngüsü."
+    },
+    {
+      "kind": "docs",
+      "title": "Kubernetes: Deployments",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "source": "Kubernetes",
+      "why": "Rolling update'ler, rollback ve revizyon geçmişi."
+    },
+    {
+      "kind": "docs",
+      "title": "The Twelve-Factor App",
+      "url": "https://12factor.net/",
+      "source": "12factor.net",
+      "why": "Yapılandırma, build ve çalıştırma üzerine on iki kısa kural; çoğu delivery tavsiyesi hâlâ bunlara dayanır."
+    },
+    {
+      "kind": "docs",
+      "title": "Terraform documentation",
+      "url": "https://developer.hashicorp.com/terraform/docs",
+      "source": "HashiCorp",
+      "why": "State, plan'lar ve modüller; altyapı değişikliklerinin güvenli olup olmadığını belirleyen parçalar."
+    }
+  ]
+}

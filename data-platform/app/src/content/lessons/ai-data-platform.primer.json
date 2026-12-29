@@ -1,0 +1,31 @@
+{
+  "oneLine": "This lesson shows how to build the platform around an AI data agent, which matters because the model call is the easy part.",
+  "know": [
+    "What a data warehouse and a table are",
+    "What SQL SELECT does and what a database role is",
+    "What an embedding is: a list of numbers that stands for text",
+    "Why a prompt alone is not a security control"
+  ],
+  "learn": [
+    "Draw a data agent architecture from memory",
+    "Explain why safety rules belong in the database role, not the prompt",
+    "Refresh a vector index with content hashes instead of re-embedding everything",
+    "Merge keyword and vector search with reciprocal rank fusion",
+    "Score an agent on execution, results, retrieval and answer grounding"
+  ],
+  "words": [
+    {"word": "catalog", "meaning": "A list of tables and columns with their meaning, owner and lineage."},
+    {"word": "embedding", "meaning": "A list of numbers that represents the meaning of a piece of text."},
+    {"word": "content hash", "meaning": "A short fingerprint of text. It changes when the text changes."},
+    {"word": "hybrid search", "meaning": "Keyword search and vector search run together, and their results are merged."},
+    {"word": "read-only role", "meaning": "A database user that can read data but cannot change it."},
+    {"word": "golden question", "meaning": "A test question with a known correct answer, run on every change."},
+    {"word": "lineage", "meaning": "A record of which upstream tables and columns feed a downstream table."}
+  ],
+  "tips": [
+    "Read the guardrails table first. Each layer catches what the layer before missed.",
+    "Practise saying why a prompt rule is not a boundary. Interviewers check this often.",
+    "Learn the four evaluation scores separately. One accuracy number hides failures.",
+    "Do the lab steps yourself. Be ready to paste the permission error and the timeout."
+  ]
+}

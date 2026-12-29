@@ -1,0 +1,117 @@
+{
+  "id": "first-hire",
+  "kind": "review",
+  "title": "A hiring plan with traps",
+  "level": "junior",
+  "minutes": 15,
+  "from": "Nadia, shop owner",
+  "modules": [
+    "team",
+    "trust-and-communication"
+  ],
+  "brief": "I am hiring my first employee. Here is my plan for the advert and interview. Tell me what would hurt me or them.",
+  "files": [
+    {
+      "path": "hiring-plan.md",
+      "lang": "markdown",
+      "code": [
+        "Advert: We need a rockstar who can do everything and is available any time.",
+        "Interview: ask if they plan to have children soon.",
+        "Interview: chat freely, then pick the one you like best.",
+        "Task: one unpaid week of normal work before deciding.",
+        "Offer: pay details after the first month."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Comment on each line that you would change before posting.",
+      "issues": [
+        {
+          "file": "hiring-plan.md",
+          "at": "a rockstar who can do everything",
+          "severity": "major",
+          "title": "No outcomes and unclear hours",
+          "why": "Candidates cannot tell what the job is, and \"any time\" may break working time rules.",
+          "fix": "Write three outcomes and the real hours."
+        },
+        {
+          "file": "hiring-plan.md",
+          "at": "plan to have children",
+          "severity": "blocker",
+          "title": "A question you must not ask",
+          "why": "It is private and can be unlawful discrimination.",
+          "fix": "Ask only about the work and availability for the stated hours."
+        },
+        {
+          "file": "hiring-plan.md",
+          "at": "pick the one you like best",
+          "severity": "major",
+          "title": "No shared standard",
+          "why": "Likeability replaces the skills the job needs.",
+          "fix": "Use the same questions and score each answer."
+        },
+        {
+          "file": "hiring-plan.md",
+          "at": "unpaid week",
+          "severity": "blocker",
+          "title": "Unpaid work",
+          "why": "Normal work usually must be paid, and it can break wage law.",
+          "fix": "Offer a short paid task or a paid trial period allowed by law."
+        },
+        {
+          "file": "hiring-plan.md",
+          "at": "after the first month",
+          "severity": "blocker",
+          "title": "Pay agreed too late",
+          "why": "People need pay and terms before they start.",
+          "fix": "Agree pay, hours and terms in writing first."
+        }
+      ],
+      "clean": []
+    },
+    {
+      "type": "choose",
+      "say": "A candidate you like asks why pay is not in the advert. What do you say?",
+      "options": [
+        {
+          "text": "Say that pay depends on how they do in the first month and leave it open.",
+          "verdict": "bad",
+          "why": "It keeps all the power with you and will lose the good candidates."
+        },
+        {
+          "text": "Give the real range now, how it was set and when it is reviewed.",
+          "verdict": "best",
+          "why": "It is honest, saves both of you time and shows how you work."
+        },
+        {
+          "text": "Say that you will match whatever they earn today, if they tell you the figure.",
+          "verdict": "ok",
+          "why": "It may be fair in one case but it ties pay to the past, not the job."
+        },
+        {
+          "text": "Ask them to name a figure first and then offer a little less than that.",
+          "verdict": "bad",
+          "why": "It starts the relationship with a game."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Write the three outcomes for the first three months of this shop assistant.",
+      "points": [
+        "Each outcome can be observed",
+        "Includes customers or sales",
+        "Includes a routine task done without help",
+        "States a date",
+        "Says how you will check"
+      ],
+      "model": "By week four they open and close the shop alone using the checklist. By week eight they handle returns and the till without help, with no unexplained cash differences. By week twelve they keep the shelves stocked so that our ten best sellers are never missing. I check the list together with them every Friday."
+    }
+  ],
+  "debrief": {
+    "strong": "Removes unlawful and unpaid practices, sets outcomes and agrees terms before the start.",
+    "weak": "Fixes the wording and keeps the unfair process."
+  }
+}

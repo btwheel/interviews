@@ -1,0 +1,72 @@
+{
+  "junior": {
+    "bar": "You can name the interview format you face, ask its rules in writing, and show one AI output you checked before you relied on it.",
+    "know": [
+      "The rule that allows a tool and the scoring that rewards how you used it are separate. A round can permit AI and still score only the final answer.",
+      "A fluent answer is weak evidence. Assistants state wrong facts in the same tone as right ones, so judge each output by a check you can name.",
+      "Keep a three-column record: what you asked, what you accepted or changed, and the check that passed. It lets you explain any line you hand in.",
+      "A draft that looks complete hides its unsupported claims. Check each number and name against its source before you improve the wording.",
+      "Interviewers score what they can observe. A check you run silently earns nothing, so say it aloud as you run it."
+    ],
+    "task": "You apply for an accounts payable clerk role. The take-home asks you to sort 40 invoice lines with an assistant. The invitation says AI is allowed but not how the work is scored. You have one evening. What do you do, and what do you hand in?",
+    "strong": "I ask the recruiter in writing whether the scoring covers my process or only the categories. While I work, I keep a log: each prompt, what I accepted or changed, and the check I ran. I test every category against the vendor name and the amount, not against the assistant's label. For lines the assistant marks as uncertain, I write my own reason. In the hand-in I include the log, the sorted lines and a note on the five lines I changed and why. I also list what I did not check, because a named gap is easier to trust than a hidden one.",
+    "trap": "Accepting the assistant's 40 labels because they look tidy, then submitting without a check and without saying that AI was used."
+  },
+  "mid": {
+    "bar": "You run a repeatable interview practice that the team depends on, so reviewers score the same answer the same way and candidates know the rules.",
+    "know": [
+      "A practice works only when each candidate gets the same prompt, the same time limit and the same rubric. Otherwise two candidates are scored on different tasks.",
+      "A rubric with named levels, and one written example per level, makes reviewer disagreement visible. A score out of ten hides it behind a number.",
+      "Score ten past answers with three reviewers before the first live round. Disagreements show which level descriptions are vague, so rewrite those first.",
+      "Ask the assistant for the weakest point of each mock answer before any praise. Otherwise the feedback tends to confirm what the candidate already believes.",
+      "Compare reviewer agreement and later job performance each quarter. A rubric that predicts nothing should change, whatever the team prefers."
+    ],
+    "task": "You own mock interview practice for a team that hires eight analysts a quarter. Candidates prepare with an assistant. The same answer gets scores from 2 to 5 depending on who marks it. Redesign the practice so the scores agree, and state what you measure.",
+    "strong": "I start with the scores. I take ten past answers, have three reviewers score them with the same written rubric, and list every case where they differ by more than one level. Those cases show which descriptions are vague, so I rewrite them with one example per level. For the practice, every candidate gets the same two prompts and the same time limit. The assistant gives the weakest point of each answer first, then what works. I measure reviewer agreement on the next cohort and the change in scores after practice. If agreement has not improved after one quarter, the rubric is the problem and I change it again.",
+    "trap": "Letting each interviewer write their own questions and feedback style, then calling the practice flexible when the scores disagree."
+  },
+  "senior": {
+    "bar": "You decide where the company uses AI in hiring, what it must never do, how fairness and quality are measured, and who signs for each decision.",
+    "know": [
+      "An AI step in a hiring round changes what the round measures. Decide whether it tests unaided judgement, assisted work or both, and tell candidates before they start.",
+      "Any automated screen needs a named person who can override it and a record of each override. Without the record, bias from the tool cannot be audited.",
+      "Compare pass rates and score spread by group after each change. A new format can shift who passes without changing who does the job well.",
+      "Surprise rules fall hardest on candidates with the least time to ask. Publish the tools allowed and the scoring before the invitation goes out.",
+      "Put a cost on each format: reviewer hours, appeals, a second round for disputes and tool licences. Set that cost against the quality you expect to gain.",
+      "A policy with no review date drifts into a different rule in each team. Name the policy owner and set a review every six months."
+    ],
+    "task": "Your company hires 120 people a year in eleven teams. Two teams want AI-allowed rounds, the legal team wants AI banned from all interviews, and reviewer scores differ by team. Write the policy, state what it must not allow, and say how you will know it works.",
+    "strong": "I would set one company policy and leave the format to teams inside it. Every round states whether AI is allowed and what is scored. Every round keeps the same record: tools used, prompts where allowed, and every human override of an automated step. Before any change, I measure current pass rates and score spread by team and by group, using the last year's records. The policy forbids any rejection made by a tool without a named human and a written reason. Legal and HR each name an owner. After six months I check two numbers: reviewer agreement and candidate complaints. If the AI-allowed teams hire no better, I withdraw the format there and tell the teams why.",
+    "trap": "Picking AI or no AI by whichever team argues best, with no baseline, no fairness check and no named owner."
+  },
+  "questions": [
+    {
+      "q": "A junior colleague wants an assistant to draft feedback for candidates who were rejected. What checks do you ask them to run first?",
+      "level": "junior",
+      "listening": "The candidate protects the people in the process before the speed of the draft.",
+      "answer": "I would ask them to check three things before anything leaves the team. First, every claim in the feedback must point to something the interviewer wrote down during the round. If the draft mentions a skill nobody scored, it goes. Second, the draft must not mention personal circumstances or anything the candidate did not say in the interview. An assistant may add such details without warning, so I would search the text for them. Third, a person who ran the round reads it and signs it off. I would also ask them to keep the original notes beside the draft, so the feedback can be traced if the candidate asks why. The trade-off is time, but a feedback letter with an unsupported claim costs the company more than a slow send.",
+      "followups": [
+        "What would you do if the interviewer's notes are thin?",
+        "Which claim in a draft would make you stop it entirely?"
+      ],
+      "redflags": [
+        "Sends the draft after a quick read",
+        "Does not check that each claim traces back to the notes"
+      ]
+    },
+    {
+      "q": "How would you decide whether to allow AI in a hiring round at your company, and what would prove the decision wrong?",
+      "level": "senior",
+      "listening": "The candidate sets a measure and a condition for reversal, not a belief about the tool.",
+      "answer": "I would start with the question the round must answer. If it measures how someone frames a problem and checks a result, an assisted round can test that well, provided the candidate has to show the checks. If it measures recall of a method, an unaided round is the honest test. I would run both formats for one cohort in two teams, with the same rubric and the same reviewers, then compare reviewer agreement, pass rates by group and the job performance of hires after three months. The decision would be wrong if the assisted round showed no gain in agreement, or if its hires performed no better. I would accept a higher review cost for a clear gain, and I would drop the format if the numbers stayed flat, even if candidates liked it.",
+      "followups": [
+        "How do you handle a team that already uses AI in every round?",
+        "Why three months and not one?"
+      ],
+      "redflags": [
+        "Decides from the tool's reputation",
+        "Names no measure that could show the decision failed"
+      ]
+    }
+  ]
+}

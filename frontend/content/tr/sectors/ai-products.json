@@ -1,0 +1,331 @@
+{
+  "id": "ai-products",
+  "title": "Yapay zeka ürünleri",
+  "summary": "Üründe sohbet, asistanlar ve üretilen içerik. Model metin yazar ve eylem önerir; arayüz ise kullanıcının neye güvenip neyi onaylayacağına karar verir.",
+  "different": [
+    {
+      "what": "Çıktı parça parça gelir ve yarıda durabilir",
+      "code": "Akışla gelen bir yanıt parçalar dizisidir. Metni geldikçe göster, bir akış kimliği tut ve durdurulduğunda o ana kadar gelenleri gösteren bir durum sun. Bağlantı yeniden kurulduğunda son alınan konumdan devam et; böylece kullanıcı aynı metni iki kez okumaz."
+    },
+    {
+      "what": "Model önerir, kullanıcı onaylar",
+      "code": "Araç çağrısı bir eylem değil, bir istektir. Çalışmadan önce aracın adını, tam argümanlarını ve etkisini göster. Onayı bu argümanların bir özetine (hash) bağla; böylece değişen bir argüman onayı geçersiz kılar ve yeniden sorulur."
+    },
+    {
+      "what": "Alıntılar getirilen metne işaret etmeli",
+      "code": "Bir alıntı, getirmenin döndürdüğü bir kaynak kimliği ve karakter aralığı taşır. Eşleşen aralığı olmayan alıntı, kaynak olarak değil, doğrulanmamış olarak gösterilir. Kullanıcı aralığı açıp neye işaret ettiğini tam cümleyle okuyabilir."
+    },
+    {
+      "what": "Model çıktısı güvenilmeyen girdidir",
+      "code": "Model metnini asla HTML olarak eklemeyin ve eval'e vermeyin. Markdown'ı bir sanitizer'dan geçirin, bilinmeyen şemalı bağlantıları çıkarın ve modelin yazdığı URL'yi bir yabancının yazdığı gibi görün. Kullanıcı açılmadan önce onaylasın."
+    },
+    {
+      "what": "Beklemek de ürünün parçasıdır",
+      "code": "İlk token'a kadar geçen süre, toplam süreden daha önemlidir. Hemen bir durum satırı göster, girdi alanını kullanılabilir tut ve kullanıcı ayrıldığında isteği iptal et. Model ve bölge başına ilk token süresinin p95 değerini izle; ortalama yavaş kuyruğu gizler."
+    },
+    {
+      "what": "Geri bildirimin bağlamı gerekir",
+      "code": "Beğenmeme tepkisi mesaj kimliğini, prompt sürümünü, modeli, getirilen kaynakları ve gösterilen alıntıları saklar. Bunlar olmadan bir ekip yanlış cevapla yanlış getirmeyi ayıramaz. Mesaj metnini yalnızca ürünün istediği açık rıza kapsamında sakla."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Artificial Intelligence Act, Regulation (EU) 2024/1689, Article 50",
+      "region": "Avrupa Birliği",
+      "changes": "2 Ağustos 2026'dan itibaren bir sohbet botu, bağlamdan açıkça anlaşılmadığı sürece karşısındakine bir yapay zekayla konuştuğunu söylemek zorundadır. Gerçek insanları, nesneleri ya da yerleri taklit eden ses, görsel ya da video için bir açıklama gerekir. Üretilen içerik ayrıca makine tarafından okunabilir bir işarete sahip olmalıdır; piyasada zaten bulunan sistemler için bu tarih 2 Aralık 2026. Regulation (EU) 2026/1744, Temmuz 2026'da AI Act'i değiştirdi, bu yüzden birleştirilmiş metni oku.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "General Data Protection Regulation, Regulation (EU) 2016/679, Article 22",
+      "region": "Avrupa Birliği",
+      "changes": "Bir kişi, bir istisna uygulanmadıkça, yalnızca otomatik işlemeye dayanan ve hukuki ya da benzer ölçüde önemli sonuçları olan bir karara tabi olmama hakkına sahiptir. Başvuruyu ya da talebi reddeden bir AI ekranında bir insana ulaşma yolu ve sonuca itiraz imkânı olmalıdır.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "streaming",
+      "meaning": "Modelin çıktısını tek bir son yanıt yerine, üretildiği anda parça parça gönderme.",
+      "say": "Yanıt akar; ilk kelimeler bir saniye içinde görünür ve kullanıcı yanıtı erkenden durdurabilir."
+    },
+    {
+      "term": "time to first token",
+      "meaning": "İsteği gönderip ilk üretilmiş token'ı almak arasındaki gecikme.",
+      "say": "İlk token süresini p95 ile izlerim, çünkü kullanıcının hiçbir şey olmadan önce hissettiği bekleme budur."
+    },
+    {
+      "term": "tool call",
+      "meaning": "Modelin, adı verilen bir fonksiyonu argümanlarla çalıştırması için yaptığı yapılandırılmış istek.",
+      "say": "Araç çağrısı yalnızca bir öneri gösterir; arayüz, kullanıcı tam bu argümanları onayladıktan sonra çalıştırır."
+    },
+    {
+      "term": "human-in-the-loop approval",
+      "meaning": "Önerilen bir eylemin çalışmadan önce bir kişi tarafından onaylandığı adım.",
+      "say": "Onay kartı alıcıları ve tutarı listeler; onay bu değerlere bağlıdır."
+    },
+    {
+      "term": "grounding",
+      "meaning": "Bir yanıtı bilinen bir kaynaktan getirilmiş metne dayandırmak.",
+      "say": "Kaynağa dayalı bir yanıt kullandığı aralıkları taşır; böylece inceleyen her iddiayı kontrol edebilir."
+    },
+    {
+      "term": "citation span",
+      "meaning": "Bir iddiayı destekleyen, kaynak belgedeki tam karakter aralığı.",
+      "say": "Alıntı bir karakter aralığına işaret eder; kullanıcı iddiayı destekleyen cümleyi açabilir."
+    },
+    {
+      "term": "prompt injection",
+      "meaning": "Getirilen ya da kullanıcı içeriğinde bulunan, modelin talimatlarını değiştirmeye çalışan metin.",
+      "say": "Bir belge talimat içerebilir; bu yüzden arayüz, getirilen metnin bir aracı tetiklemesine asla izin vermez."
+    },
+    {
+      "term": "sanitised Markdown",
+      "meaning": "Script, ham HTML ve güvensiz bağlantılar çıkarılmış, biçimlendirilmiş olarak gösterilen model metni.",
+      "say": "Model çıktısı bir sanitizer'dan geçer; böylece üretilen bir bağlantı kendi kaynağımızda script çalıştıramaz."
+    },
+    {
+      "term": "partial message",
+      "meaning": "Hâlâ akmakta olan ve henüz tamamlanmamış mesaj.",
+      "say": "Yarım mesaj bir durumla saklanır; sayfa yenilendiğinde tamamlanmış değil, kesilmiş olarak görünür."
+    },
+    {
+      "term": "feedback event",
+      "meaning": "Kullanıcının bir yanıtı puanladığını, bu puana göre işlem yapmak için gereken bağlamla birlikte tutan kayıt.",
+      "say": "Geri bildirim olayı puanı prompt sürümüne ve kaynaklara bağlar; ekip buna göre harekete geçebilir."
+    },
+    {
+      "term": "evaluation set",
+      "meaning": "Sürümleri karşılaştırmak için kullanılan, beklenen özellikleri olan sabit girdi kümesi.",
+      "say": "Her prompt değişikliği değerlendirme setine karşı çalışır; alıntı doğruluğundaki bir düşüş sürümü durdurur."
+    },
+    {
+      "term": "graceful degradation",
+      "meaning": "Model yavaş ya da kullanılamaz olduğunda daha basit bir yanıta ya da arama sonucuna dönmek.",
+      "say": "Model zaman aşımına uğradığında panel, en üstteki arama sonuçlarını bu şekilde etiketlenmiş olarak gösterir."
+    }
+  ],
+  "modules": [
+    {
+      "id": "llm-interfaces",
+      "twist": "Ana tasarım nesnesi, şu durumları olan bir mesajdır: akıyor, tamamlandı, durduruldu, başarısız ve onaylandı. Her durumun bir ekranı, bir sonraki eylemi ve saklanan bir kaydı vardır; böylece sayfa yenilense bile yarım yazılmış bir yanıt son gibi görünmez."
+    },
+    {
+      "id": "security",
+      "twist": "Model çıktısı ve getirilen metin güvenilmezdir. Göstermeden önce temizle, getirilen metnin hiçbir aracı tetiklemesine izin verme ve her onayı tam argümanlara bağla. Modelin yazdığı bağlantı, bir yabancının yazdığı bağlantıdır."
+    },
+    {
+      "id": "state-data",
+      "twist": "Bir konuşma, değiştirilebilir bir kayıt değil, bir olay günlüğüdür. Bir araç sonucu olay olarak geri döner ve sayfa yenilendikten sonra durum olaylardan yeniden kurulur; böylece ekran ile sunucu aynı şeyi söyler."
+    },
+    {
+      "id": "performance",
+      "twist": "İlk token süresini, token hızını ve uzun bir akan mesajı yeniden çizmenin maliyetini ölç. Her parçada tüm listeyi yeniden çizmek yerine metni tek bir düğüme ekle."
+    },
+    {
+      "id": "accessibility",
+      "twist": "Her token'ı duyuran bir akış ekran okuyucuyu bunaltır. Mesaj tamamlandığında bir kez duyur, etiketli bir durdurma denetimi sun ve herhangi bir eylem çalışmadan önce onay kartının klavyeyle erişilebilir olmasını sağla."
+    },
+    {
+      "id": "testing",
+      "twist": "Yanıtın yarısından sonra kopan bir akışı, argümanları değişen bir araç onayını, eşleşen aralığı olmayan bir alıntıyı ve akış sırasında yapılan bir yenilemeyi test et. Kullanıcılara ulaşan durumlar bunlardır."
+    },
+    {
+      "id": "design-judgment",
+      "twist": "Asistanın neyi yapmayacağına karar ver. Her zaman emin görünen bir düğme ya da belirsiz bir yanıtta kendinden emin bir ton kullanıcıyı yanıltır. Kaynakları ve belirsizliği yalnızca modelin sözlerinde değil, yerleşimde de göster."
+    },
+    {
+      "id": "system-design",
+      "twist": "Önce istek yolunu çiz: istemci, ağ geçidi, getirme, model, araç servisi ve olay günlüğü. Sonra hangi hataların yedek bir yanıt, hangilerinin yeniden deneme gösterdiğine, hangilerinin eylemi tamamen durdurduğuna karar ver."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir sohbet yanıtı, sorudan yaklaşık on iki saniye sonra tek bir blok olarak görünüyor. İlerlemeyi nasıl daha erken gösterebileceğini ve yayınlamadan önce neyi test etmen gerektiğini anlat.",
+      "strong": "İstemci tam yanıtı bekliyor, bu yüzden kullanıcı sonuna kadar hiçbir şey görmüyor. Akışa geçerdim: istek bir akış ister, istemci parçaları bir reader ile okur ve her parçayı tek bir mesaj düğümüne ekler. İlk token geldiği anda ilk kelimeler görünür; kullanıcının gerçekten hissettiği süre budur. Hemen bir durum satırı gösterir, girdi alanını kullanılabilir tutardım. Yayınlamadan önce yarıda kalan bir akışı, akış sırasında yapılan bir yenilemeyi ve istemcinin tamamlandı değil kesildi diye bildirmesi gereken bir ağ kopmasını test ederdim. Yalnızca toplam süreyi değil, ilk token süresini p95 ile ölçerdim; kullanıcının fark ettiği sayı budur.",
+      "followups": [
+        "Uzun bir yanıtın her parçada tüm listeyi yeniden çizmesini nasıl önlersin?",
+        "Akış yanıtın yarısından sonra durursa kullanıcı ne görür?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Asistan, araçları çağırarak fatura oluşturabilir ve gönderebilir. Herhangi bir eylem çalışmadan önce kullanıcının göreceği onay arayüzünü tasarla.",
+      "strong": "Araç çağrısı bir öneridir, bu yüzden arayüz hiçbir şey çalışmadan önce bir onay kartı gösterir. Kart eylemi sade bir dille, alıcıyı, tutarı ve vade tarihini listeler; hepsi aracın alacağı tam argümanlardan alınır. Onay bu argümanların bir özetine bağlıdır; model bir yeniden denemede bir değeri değiştirirse eski onay artık geçerli olmaz ve kart yeniden görünür. Onayla ve reddet yan yana durur, etiketleri nettir ve varsayılan eylem yoktur. Araç sonuçları olay olarak geri gelir, kart da sonucu, başarısızlıkta nedeniyle birlikte gösterir. Belge göndermek geri alınamaz, bu yüzden kendi ayrı onayı olmalı. Yeniden denemeden sonra değişen bir onayı, gönderimden sonraki bir zaman aşımını ve yalnızca klavyeyle yapılan bir onayı test ederdim.",
+      "followups": [
+        "Fatura gönderildikten sonra araç zaman aşımına uğrarsa ne olur?",
+        "Hangi eylemler asla tek tıklamayla onaylanmamalı?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Bir destek asistanı yardım merkezinden ve her müşterinin sipariş geçmişinden yanıt verir. Ön yüz güven modelini tasarla: alıntılar, kişisel veriler ve model yanıldığında ne olacağı.",
+      "strong": "Kimin neyi gördüğünden başlarım. Yardım merkezi metni herkese açıktır, sipariş verisi ise tek bir müşteriye özeldir; bu yüzden model veriyi görmeden önce yanıt ve alıntılar oturum açmış müşteriye göre süzülmeli ve arayüz hiçbir zaman başka bir müşterinin aralığını göstermemelidir. Siparişle ilgili her iddia, geldiği sipariş alanına bağlanır; böylece destek temsilcisi kontrol edebilir. Eşleşen aralığı olmayan bir alıntı varsa iddia doğrulanmamış olarak gösterilir ve cümle gerçekmiş gibi sunulmaz. Ürün, örneğin bir iade talebinden sonra, bir insan yanıtına ihtiyaç olduğunu açıkça söylemeli ve bu yol tek dokunuşla ulaşılabilir olmalıdır. Destek ekibinin incelediği bir örneklemden yanlış iddiaları ölçerdim ve bu oran bilinmeden asistanı iadelere açmazdım. Tasarımı değiştirecek kanıt, getirme düzeltildikten sonra bile doğrulanmamış iddia oranının yüksek kalmasıdır.",
+      "followups": [
+        "Bir müşterinin sipariş verisini paylaşılan bir önbellekten nasıl uzak tutarsın?",
+        "Asistanı yalnızca yardım merkezi içeriğiyle sınırlamanı ne gerektirirdi?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Bir belge editörünün içinde çalışan bir AI yazma asistanının sohbet panelini tasarla: akışla gelen öneriler, belgeyi düzenleyen araç eylemleri, kullanıcının kendi dosyalarına alıntılar ve geri bildirim.",
+    "requirements": [
+      "Bir önerinin ilk kelimeleri p95 ile bir saniye içinde görünür",
+      "Hiçbir araç, argümanlarına bağlı bir onay olmadan belgeyi değiştirmez",
+      "Her alıntı, kullanıcının kendi dosyasındaki tam aralığı açar",
+      "Akış sırasında yapılan bir yenileme mesajı doğru durumda geri getirir",
+      "Geri bildirim, hatanın modelden mi yoksa getirmeden mi kaynaklandığını bulmaya yetecek bağlamı kaydeder"
+    ],
+    "decisions": [
+      "Akış kimliği, son konumdan devam ve durdurulmuş durumu olan sunucu gönderimli akış",
+      "Mesaj bir olay günlüğü olarak saklanır; durumları: akıyor, tamamlandı, durduruldu, başarısız ve onaylandı",
+      "Araç çağrıları argüman özetiyle birlikte onay kartı olarak gösterilir ve yalnızca belge servisi tarafından çalıştırılır",
+      "Alıntılar bir dosya kimliği ve karakter aralığı taşır; gösterilmeden önce getirme sonucuyla kontrol edilir",
+      "Geri bildirim olayı mesaj kimliğini, prompt sürümünü, modeli, kaynakları ve kullanıcının açık rıza ayarını saklar"
+    ],
+    "failures": [
+      "Model zaman aşımına uğrayınca akış durur: panel yarım metni tutar, kesildi diye etiketler ve yeniden deneme sunar",
+      "Onaylanmış bir araç çağrısı farklı argümanlarla yeniden denenir: özet değişir ve kart yeniden görünür",
+      "Getirilen bir belge veri göndermek için talimat içerir: araç kapısı getirilen metni yok sayar ve onay her argümanı gösterir",
+      "Çıktıdaki bir bağlantı editöre benzeyen bir sayfaya işaret eder: bağlantı açılmadan önce tam adresini gösterir"
+    ],
+    "tradeoffs": [
+      "Akış ilerlemeyi erken gösterir, ama saklanan mesajı tamamlamayı zorlaştırır",
+      "Onay kartları bir adım ekler, ama her değişikliği yazarın görmesini sağlar",
+      "Tam aralıklara yapılan alıntılar dosya adlarından daha fazla getirme işi gerektirir; ama inceleyenin her iddiayı kontrol etmesini sağlar"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Kopan, devam eden ya da iptal edilen bir akış için test senaryoları taslağı yazmak",
+      "Güvensiz Markdown gösterimi ve doğrulanmamış bağlantılar için bir bileşeni incelemek",
+      "Her alıntı aralığının iddiayı destekleyip desteklemediğini kontrol eden bir puanlama ölçütü yazmak"
+    ],
+    "never": [
+      "Müşteri belgeleri, kullanıcının kişisel verileri ya da diğer yazarların verileri",
+      "Ürünün sistem prompt'ları, araç tanımları ya da güvenlik kuralları",
+      "API anahtarları, oturum token'ları ya da başka bir kiracının getirme indeksinin içeriği"
+    ],
+    "prompt": "Bir AI yazma asistanı için React'te yazılmış bir akış sohbet bileşenini inceliyorsun. Bağlam: sunucu, bir kimlik ve konum (offset) ile sunucu gönderimli olaylar (server-sent events) üzerinden metin parçaları gönderir. Bileşen parçaları bir mesaja ekler, kullanıcının akışı durdurmasına izin verir ve son mesajı temizlenmiş Markdown olarak gösterir. Araç çağrıları ayrı olaylar olarak gelir ve bir onay kartı gösterir. Alıntılar bir dosya kimliği ve bir karakter aralığı taşır. Aşağıdaki tüm isimler, belgeler ve sayılar uydurmadır.\n\n[bileşeni, akış istemcisini ve alıntı gösterimini yapıştır]\n\nÖnce mesajın ulaşabileceği durumları listele: akıyor, durduruldu, bağlantı kopmasıyla kesildi, akış sırasında yenilendi, tamamlandı ve onaylandı ya da reddedildi. Sonra kısmi metnin son metin gibi gösterilebildiği, argümanlarına bağlı bir onay olmadan bir aracın çalıştığı, bir model bağlantısının kontrol edilmeden gösterildiği, her token'ın ekran okuyucuya duyurulduğu ya da aralığı getirilen metinle eşleşmeyen bir alıntının gösterildiği her yolu bul. Her bulgu için tam satırı, yeniden üretme adımlarını ve en küçük düzeltmeyi ver. Bileşeni yeniden yazma. Kod sana gerekli bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Akışın yarısında bağlantıyı kes ve mesajın kesildi olarak göründüğünü kontrol et",
+      "Bekleyen bir araç çağrısının bir argümanını değiştir ve onay kartının yeniden göründüğünü kontrol et",
+      "Bir script etiketi ve javascript bağlantısı içeren bir Markdown örneği ver ve temizlenmiş çıktıyı kontrol et",
+      "Bir yanıt örneğinde her alıntı aralığını getirilen metinle karşılaştır ve uyuşmayanları say"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Modelin yanıtını tam yanıtı beklemek yerine neden akışla gösterirsin?",
+      "level": "junior",
+      "listening": "Aday akışı ilk token süresine ve kullanıcının ilerleme hissine bağlar.",
+      "answer": "Model uzun bir yanıt üretmek için zaman alır. İstemci tam yanıtı beklerse kullanıcı üretimin tamamı boyunca hiçbir şey görmez ve bekleme bir hata gibi hissettirir. Akış, token'ları üretildikleri anda gönderir; böylece ilk kelimeler hızla görünür. Bu noktada en çok önem taşıyan sayı ilk token süresi olur ve onu p95 ile izlerim. Akış ayrıca kullanıcının erkenden durdurmasına izin verir; bu da zamandan ve maliyetten tasarruf sağlar. Bir iş yükü de getirir: istemci parçaları tek bir düğüme eklemeli, kopan bir akışı yönetmeli ve kısmi mesajı bir durumla saklamalıdır. Akış sırasında yapılan bir yenileme mesajı tamamlanmış değil, kesilmiş olarak göstermeli. Hem ilk token'ı hem toplam süreyi ölçerdim, çünkü hızlı başlayıp yavaş biten bir yanıt yine yavaş hissettirir.",
+      "followups": [
+        "Kopan bir bağlantıdan sonra akışı nasıl devam ettirirsin?",
+        "Neden ortalama yerine 95. yüzdelik dilimi izlersin?"
+      ],
+      "redflags": [
+        "Akışın yalnızca toplam süreyi kısalttığını söyler",
+        "Kopan bir akışı ele almaz"
+      ]
+    },
+    {
+      "q": "Model bir bağlantı içeren bir Markdown yanıtı döndürüyor. Arayüz bağlantıyı göstermeden önce ne yapmalı?",
+      "level": "junior",
+      "listening": "Aday model çıktısını güvenilmeyen girdi sayar ve gösterim ile temizlemenin farkını bilir.",
+      "answer": "Model çıktısı güvenilmeyen girdidir; çünkü getirilen metin ya da bir prompt injection onu şekillendirebilir. Onu asla HTML olarak eklemem ve eval'e vermem. Markdown, script'leri ve ham HTML'i kaldıran bir sanitizer'dan geçer. Bir bağlantı için şemayı kontrol eder, yalnızca http ve https'e izin veririm ve kullanıcının nereye gittiğini görebilmesi için tam adresi bağlantının yanında gösteririm. Modelin yazdığı bağlantı, bir yabancının yazdığı bağlantı gibi ele alınır: yeni bir bağlamda açılmadan önce kullanıcı onaylar. Bir script etiketini, javascript şemalı bir bağlantıyı ve yüklendiğinde veri sızdıran uzak adresli bir resmi test ederdim. Sanitizer'ın düzenli bir test paketi olmalı, çünkü tek bir kaçırılan durum bir injection demektir.",
+      "followups": [
+        "Bir sohbette uzak bir resim neden bir gizlilik sorunudur?",
+        "Şema kontrolünü nerede uygularsın, sunucuda mı istemcide mi?"
+      ],
+      "redflags": [
+        "Model Markdown'ını ham HTML olarak gösterir",
+        "Bir bağlantıya yalnızca modelin üretmiş olması nedeniyle güvenir"
+      ]
+    },
+    {
+      "q": "Asistan kullanıcı adına bir mesaj gönderebilir. Onay adımını nasıl tasarlarsın?",
+      "level": "mid",
+      "listening": "Tam argümanlara bağlı onay, güvenli bir varsayılan ve eylemden sonra net bir sonuç.",
+      "answer": "Araç çağrısı bir öneridir. Arayüz, eylemi sade bir dille ve aracın alacağı tam değerlerle, örneğin alıcı ve metinle, gösteren bir onay kartı sunar. Onayı bu argümanların bir özetine bağlarım; argüman değişirse eski onay geçerli sayılmaz. Varsayılan eylem yoktur, onayla ve reddet net etiketlere sahiptir. Gönderme geri alınamaz olduğu için kendi ayrı onay adımı gerekir. Eylem çalıştıktan sonra sonuç günlükte bir olay olur ve kart başarıyı ya da hata nedenini gösterir. İstek zaman aşımına uğrarsa kart durumun belirsiz olduğunu söyler ve yeniden göndermek yerine kontrol seçeneği sunar; çünkü yeniden gönderim mesajı iki kez gönderebilir. Yeniden denemeden sonra değişen bir argümanı, gönderimden sonraki bir zaman aşımını ve kart üzerinden klavye yolunu test ederim.",
+      "followups": [
+        "Gönderim zaman aşımına uğradığında ne gösterirsin?",
+        "Bir onayın varsayılanını kim değiştirebilmeli?"
+      ],
+      "redflags": [
+        "Model istediği anda aracı çalıştırır",
+        "Zaman aşımından sonra kontrol etmeden yeniden göndermeyi sunar"
+      ]
+    },
+    {
+      "q": "Model bazı sorulara yanlış cevap veriyor. Hatanın modelden mi yoksa getirmeden mi kaynaklandığını nasıl anlarsın?",
+      "level": "mid",
+      "listening": "Bağlamlı geri bildirim ve nedenleri ayıran bir değerlendirme seti.",
+      "answer": "Tek başına bir beğenmeme tepkisi bana nedeni söylemez. Bu yüzden geri bildirim olayı mesaj kimliğini, prompt sürümünü, modeli, getirmenin döndürdüğü kaynakları ve arayüzün gösterdiği alıntıları saklar. Bu bağlamla hataları ayırabilirim. Doğru kaynak getirilmediyse neden getirmedir. Kaynak getirildi ama yanıt onu yok saydıysa neden üretim ya da prompt'tur. Alıntı aralığı iddiayı desteklemiyorsa neden alıntı adımıdır. En sık hataları değerlendirme setinde vakalara dönüştürürdüm ve her prompt ya da getirme değişikliği yayından önce bu sete karşı çalışmalı. Mesaj metnini yalnızca ürünün istediği açık rıza kapsamında saklar, geri bildirim deposunu analitik deposundan ayrı tutardım.",
+      "followups": [
+        "Bir değerlendirme seti faydalı olmak için ne kadar büyük olmalı?",
+        "Bu üç nedenden hangisini önce kontrol ederdin ve neden?"
+      ],
+      "redflags": [
+        "Yalnızca beğenmeme sayılarına bakarak modeli yeniden eğitir ya da prompt'u değiştirir",
+        "Geri bildirimi kaynaklar olmadan saklar"
+      ]
+    },
+    {
+      "q": "Model sağlayıcında yirmi dakikalık bir kesinti var. Üründe yedek çözümü nasıl tasarlarsın ve kullanıcı neyi görmeli?",
+      "level": "senior",
+      "listening": "Görünür model değişikliği, kotalar ve test edilmiş bir yedeğe geçişle birlikte bir ürün kararı olan yedek çözüm.",
+      "answer": "Başka bir modele geçmek yalnızca bir altyapı değişikliği değil, bir ürün değişikliğidir. Farklı bir model farklı yanıtlar verir, farklı reddeder ve farklı maliyeti vardır. Bu yüzden ağ geçidi yedeği, ürünün sahip olduğu bir listeden seçmeli ve o modelin kesintiden önce bir kalite kontrolünden geçmiş olması gerekir. Arayüz geçişi gizlememeli. Mesaj gerçekten yanıtlayan modeli taşır ve yedek devredeyken panel kısa bir not gösterir. Yedek model araç çağrısı ya da uzun bağlam gibi bir özelliğe sahip değilse, özellik bozuk bırakılmak yerine nedeniyle birlikte kapatılır. Yeniden denemeler kiracının kotasına uyar; böylece bir yedeğe geçiş bir müşterinin bütçesini dakikalar içinde tüketemez. Yedeğe geçişi her ay bir hazırlık kiracısında prova ederdim, çünkü hiç çalışmamış bir yedek ikinci bir kesinti demektir. Yedek modelin değerlendirme setimizdeki puanı, varsayılan olarak hizmet verip veremeyeceğine karar verir.",
+      "followups": [
+        "Yedek modelin yeterince iyi olduğuna nasıl karar verirsin?",
+        "Geçiş sırasında bekleyen bir araç onayına ne olur?"
+      ],
+      "redflags": [
+        "Modeli sessizce değiştirir",
+        "Test edilmiş bir yedeği yoktur"
+      ]
+    },
+    {
+      "q": "Asistanın özel müşteri verisinden yanıt veriyor ve bazı yanıtlar kendinden emin görünürken yanlış. Tasarım cevabın ne olur?",
+      "level": "senior",
+      "listening": "Modelden önce erişim kontrolü, doğrulanabilir iddialar, insan yolu ve genişlemeden önce ölçülmüş bir hata oranı.",
+      "answer": "Erişimle başlarım. Model, prompt oluşturulmadan önce süzülmüş, oturum açmış müşterinin okuyabileceği veriyi görmelidir. Aksi halde bir alıntı başka bir müşterinin verisini sızdırabilir ve hiçbir arayüz numarası bunu düzeltemez. Sonra iddiaların kontrol edilebilir olmasını sağlarım. Her olgusal cümle geldiği alana ya da aralığa bağlanır; bağlanmayan iddia doğrulanmamış olarak gösterilir. Yerleşim belirsizliğe bir yer verir, böylece kendinden emin bir ton tek sinyal olmaz. İadeler gibi yüksek riskli niyetlerde ürün, tek dokunuşla bir kişiye yönlendirir. Destek personelinin incelediği bir örneklemde doğrulanmamış ve yanlış iddia oranını ölçerdim; bu oran bilinip kabul edilebilir olana kadar asistanı yeni bir niyete açmazdım. Tasarımı değiştirecek kanıt, getirme düzeltildikten sonra oranın yüksek kalması ve bunun modele ya da veriye işaret etmesidir.",
+      "followups": [
+        "Süzülmüş bir prompt'un başka bir müşterinin verisini hiçbir zaman içermediğini nasıl kanıtlarsın?",
+        "Hata oranına güvenmek için ne büyüklükte bir örneğe ihtiyacın olur?"
+      ],
+      "redflags": [
+        "Başka müşterilerin verisini gizlemek için modele güvenir",
+        "Ölçülmüş bir hata oranı olmadan asistanı iadelere açar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Using server-sent events",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "source": "MDN",
+      "why": "Tarayıcının bir olay akışını, kopmadan sonra devam etmeyi sağlayan kimliklerle birlikte nasıl okuduğunu."
+    },
+    {
+      "title": "Using readable streams",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams",
+      "source": "MDN",
+      "why": "Bir fetch yanıtını parça parça nasıl okuyup abort ile nasıl durduracağını."
+    },
+    {
+      "title": "OWASP Top 10 for Large Language Model Applications",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "source": "OWASP",
+      "why": "Model çıktısının başlıca riskleri; injection ve güvensiz çıktı işleme dahil."
+    },
+    {
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Güvenilmeyen metni güvenle göstermenin kuralları; her model yanıtı için geçerlidir."
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "id": "operations-manager",
+  "title": "Operations Manager",
+  "also": [
+    "Operasyon Lideri",
+    "Operasyon Direktörü",
+    "Sipariş Karşılama Yöneticisi"
+  ],
+  "line": "Tüm akışı sınırlayan tek adımı bulur ve bir sonraki işe alımdan ya da makineden önce onu değiştirir.",
+  "real": "Herkesi meşgul tutan birini aramıyorlar. Yanlış istasyona eklenen bir kişinin maliyeti artırdığını, çıktıyı artırmadığını bilen ve yavaş olmayan bir adım için makine almak isteyen yöneticiyi durdurabilen birini istiyorlar.",
+  "levels": {
+    "junior": "Vardiya kaydını ve istasyon sayımlarını doğru tutar. Her duruşu nedeniyle kaydeder, standart iş föyünün istasyonda olduğunu kontrol eder ve fire artışını haftalık toplantıyı beklemeden aynı vardiyada bildirir.",
+    "mid": "Bir üretim alanını ya da bir hattı yönetir. Darboğazı her vardiyada ölçer, fazla mesai ve geçici işgücünün nereye gideceğine karar verir ve standart işte yapılacak değişiklikleri ekip liderleriyle kararlaştırır. Fireyi istasyon ve nedene göre takip eder, sorunu bir sonraki istasyona taşıyan bir düzeltmeyi durdurur.",
+    "senior": "Birkaç tesisin işletme modelinden sorumludur: kapasite planı, tedarikçi koşulları, kalite hedefleri ve birim maliyet. Sermayenin nereye gideceğine karar verir. Hat yeni bir ürünü güvenle çalıştıramıyorsa, yeni ürünün devreye alınmasının yavaşlamasını kabul eder ve bunu satışa yazılı olarak bildirir."
+  },
+  "rounds": [
+    {
+      "name": "İşe alım uzmanıyla ön görüşme",
+      "tests": "Değiştirdiğin bir süreci, öncesi ve sonrası sayılarıyla anlatıp anlatamadığın ve kendi sınırlarını bilip bilmediğin.",
+      "prepare": "Bir süreç değişikliğini çıktı, fire ve fazla mesai öncesi ve sonrasıyla getir. Bir de başarısız olan bir değişikliği anlat."
+    },
+    {
+      "name": "Hatta yürüyüş",
+      "tests": "Hiç görmediğin bir hatta darboğazı nasıl bulduğun ve bir şeye dokunmadan önce hat lideriyle ne konuştuğun.",
+      "prepare": "Bu sayfadaki tabloyla çalış. İstasyon hızlarını elle hesapla, darboğazı adlandır, sonra yapmayacağın değişikliği söyle."
+    },
+    {
+      "name": "Operasyon vakası",
+      "tests": "Kapasiteyi ve fireyi nasıl hesapladığın ve yanlış istasyona kişi eklemenin neden hiçbir şeyi değiştirmediğini açıklayabilip açıklayamadığın.",
+      "prepare": "Hesabı adım adım, yüksek sesle yaz. Her varsayımı bir kez söyle: doğrusal kapasite, fire birimleri eksiltir, tampon yok."
+    },
+    {
+      "name": "Güvenlik ve kalite görüşmesi",
+      "tests": "Bir güvenlik ya da kalite riski ortaya çıktığında üretimi nasıl durdurduğun ve bunu yaparken ekibin güvenini nasıl koruduğun.",
+      "prepare": "Hattı durdurduğun bir kararı anlat: sinyali, kime haber verdiğini, durdurmanın maliyetini ve düzeltmenin nasıl kontrol edildiğini."
+    },
+    {
+      "name": "Tedarikçi ve maliyet incelemesi",
+      "tests": "Bir tedarikçinin birim maliyetini, sadece birim fiyatına bakmadan, firesi, gecikmesi ve fazla mesaisiyle birlikte nasıl değerlendirdiğin.",
+      "prepare": "Tedarikçiden bir fiyat indirimini onaylamadan önce kontrol ettiğin üç maliyeti ve yazılı olarak ne istediğini hazırla."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Çıktı (throughput)",
+      "how": "Fire çıkarıldıktan sonra, en yavaş istasyonun belirlediği, bir hattın saatte bitirdiği iyi birim sayısı.",
+      "trap": "İstasyon kapasitelerini toplamak ya da ortalamasını almak, hattın asla ulaşamayacağı bir sayı verir. En yavaş istasyonu kullan."
+    },
+    {
+      "name": "Darboğaz (constraint)",
+      "how": "Fireden sonra kapasitesi en düşük olan istasyon. Kapasitesi saatte kabul edebildiği birim sayısıyla ölçülür.",
+      "trap": "En çok kişinin olduğu istasyon çoğu zaman darboğaz değildir. Fazla mesai sınırı gösterir, kişi sayısı ise göstermez."
+    },
+    {
+      "name": "Birim maliyeti",
+      "how": "Bir dönemin tüm işçilik, makine, malzeme ve fazla mesai maliyetinin, kapıdan çıkan iyi birim sayısına bölünmesi.",
+      "trap": "Başlatılan birim sayısına bölmek ucuz görünür. Fire, kimse fark etmeden önce her istasyonda zaten ödenmiştir."
+    },
+    {
+      "name": "Fire oranı",
+      "how": "Bir istasyonda hurdaya ayrılan birim sayısının, o istasyona ulaşan birim sayısına bölünmesi.",
+      "trap": "Tüm hat için tek bir fire oranı vermek, bunu hangi istasyonun yaptığını gizler. Bu yüzden düzeltme yanlış yere gider."
+    },
+    {
+      "name": "Kullanım oranı",
+      "how": "Bir istasyonun gerçekten çalıştığı saatlerin, o istasyonda personel bulunan ve kullanılabilir saatlere bölünmesi.",
+      "trap": "Yüzde 100 kullanılan bir istasyon çoğu zaman darboğazdır. Ama yüzde 60 kullanılan bir istasyon da yavaş bir istasyondan iş gelmesini bekliyor olabilir."
+    }
+  ],
+  "words": [
+    {
+      "term": "Constraint (darboğaz)",
+      "meaning": "Bir akışta, o an tüm akışın çıktısını sınırlayan tek adım."
+    },
+    {
+      "term": "Standard work (standart iş)",
+      "meaning": "Bir istasyondaki her görev için yazılı sıra, süre ve kalite kontrolü. Ekip bunu uygular ve geliştirebilir."
+    },
+    {
+      "term": "Takt time (takt süresi)",
+      "meaning": "Müşteri talebinin gerektirdiği üretim hızı: kullanılabilir çalışma süresinin, ihtiyaç duyulan birim sayısına bölünmesi."
+    },
+    {
+      "term": "Buffer (tampon)",
+      "meaning": "İki istasyon arasında tutulan iş stoku. Böylece bir istasyonda duruş olduğunda sonraki istasyon durmaz."
+    },
+    {
+      "term": "Changeover (ürün geçişi)",
+      "meaning": "Bir istasyonu bir üründen diğerine geçirmek için geçen süre. Bu sürede iyi birim üretilmez."
+    },
+    {
+      "term": "Overall equipment effectiveness (OEE, genel ekipman etkinliği)",
+      "meaning": "Bir makine ya da hat için erişilebilirlik, hız ve kalite puanı. Zamanın nerede kaybedildiğini gösterir."
+    },
+    {
+      "term": "Root cause analysis (kök neden analizi)",
+      "meaning": "Bir sorunun neden olduğunu, cevap bir süreç, bir araç ya da bir kural çıkana kadar sormak. Cevap bir kişinin hatası olmamalı."
+    },
+    {
+      "term": "Kaizen (kaizen)",
+      "meaning": "İşi yapan insanların yaptığı küçük bir iyileştirme. Standart olmadan önce kısa bir süre denenir."
+    },
+    {
+      "term": "Supplier scorecard (tedarikçi karnesi)",
+      "meaning": "Bir tedarikçinin teslimat, kalite, fiyat ve yanıt verme hızının aylık kaydı. Sözleşme gözden geçirmesinde kullanılır."
+    },
+    {
+      "term": "Lockout (kilitleme-etiketleme)",
+      "meaning": "Bir makinenin enerji kaynağını ayırıp kilitlemek. Kimse makinenin içinde çalışmadan önce yapılır."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Bir istasyon her öğleden sonra geç kalıyor. Bir şeyi değiştirmeden önce neyi kontrol edersin?",
+      "listening": "Veriye saat ve nedene göre bakar, bir düzeltmeye karar vermeden önce ekip liderine neyin değiştiğini sorar.",
+      "answer": "Son iki haftanın duruş kaydına saat ve nedene göre ayırarak bakarım. Duruşlar her gün 14.00'te başlıyorsa, nedeni büyük olasılıkla istasyonun kendisi değil bir vardiya olayıdır: bir malzeme teslimatı, vardiya devri ya da geç verilen bir mola gibi. Duruşlar gün boyunca dağılıyorsa ekipmana ve insanlara bakarım. Sonra ekip liderine neyin değiştiğini sorarım: yeni bir ürün, yeni bir çalışan, değişen bir etiket ya da farklı bir tedarikçi. Öğleden sonra sorunlarının çoğu, kimsenin istasyonla bağlamadığı bir üst adımdaki değişiklikten gelir. Nedeni bilmeden bir düzeltme seçmem. Düzeltmeyi seçtiğimde, standart olmadan önce bir hafta deneriz. Önce istasyona kişi eklemem, çünkü kişi maliyet ekler ama çıktı eklemeyebilir.",
+      "followups": [
+        "Ekip lideri hiçbir şeyin değişmediğini söylüyor. Sonra neyi kontrol edersin?",
+        "Düzeltme bir hafta işe yarıyor, sonra duruşlar geri dönüyor. Test neyi kaçırdı?"
+      ],
+      "redflag": "Duruş kaydını okumadan istasyona kişi ya da vardiya eklemek."
+    },
+    {
+      "level": "junior",
+      "q": "Bir istasyonda fire üst üste üç vardiya artarsa ne yaparsın?",
+      "listening": "Kötü çıktının daha ileri gitmesini durdurur, bunu hangi adımın ürettiğini bulur ve hat hızlanmadan nedeni düzeltir.",
+      "answer": "Önce hatalı birimlerin bir sonraki istasyona geçmesini durdururum: çıktıya bekletme koyar ve zaten orada duran stoku ayırırım. Sonra firenin nerede üretildiğini bulurum, nerede bulunduğunu değil. Hattın sonundaki kontrol sorunu birkaç istasyon sonra görür. Fire kaydına neden ve vardiyaya göre bakarım. Bir saat istasyonda durup operatörlerin gerçekte ne yaptığını izlerim, standart iş föyünün ne dediğini değil. Çoğu zaman standart işte zaman aldığı için atlanan bir adım çıkar. Nedeni bulduğumda iş talimatını değiştiririm, işi yapan insanları eğitirim ve iki hafta fireyi kontrol ederim. Birikmiş işi eritmek için hattı hızlandırmam. Aynı hatası olan hızlı bir hat, daha hızlı fire üretir.",
+      "followups": [
+        "Fire gece vardiyasında en yüksek. Önce kiminle konuşursun?",
+        "Operatörler, iş talimatının hedef hızda imkânsız olduğunu söylüyor. Ne yaparsın?"
+      ],
+      "redflag": "Birikmiş işi eritmek için hattın hızlanmasını istemek ya da fireyi daha sonra bulunsun diye bir sonraki istasyona devretmek."
+    },
+    {
+      "level": "junior",
+      "q": "Birim fiyatı ile birim maliyeti arasındaki fark nedir ve tedarikçi seçerken neden önemlidir?",
+      "listening": "Teklifteki fiyatın yanında teslimatı, fireyi, gecikmeyi ve elleçlemeyi de sayar.",
+      "answer": "Birim fiyatı teklifin yazdığıdır. Birim maliyeti ise birimin elimize ulaştığında, iyi durumdayken bize ne kadara mal olduğudur. Aynı fiyattaki iki tedarikçi çok farklı olabilir. Biri iki hafta geç teslim ediyorsa, fazladan tuttuğumuz stok için ya da yetişmek için fazla mesai için ödeme yaparız. Biri yüzde 3 hatalı, diğeri yüzde 0,5 hatalı ürün veriyorsa, farkı kendi istasyonumuzda ayıklamak, yeniden işlemek ya da hurdaya ayırmak için öderiz ve müşteri gecikmeyi görür. Her maliyeti ayrı bir satıra yazarım: birim fiyatı, nakliye, fire oranı çarpı parçanın maliyeti, stok tutma maliyeti ve gecikmelerimizin doğurduğu fazla mesai. En ucuz teklif çoğu zaman en ucuz tedarikçi değildir. Pazarlığa başlamadan bu karşılaştırmayı yazarım, böylece tedarikçi de bizim gördüğümüz sayıları görür.",
+      "followups": [
+        "Daha ucuz tedarikçinin henüz kalite kaydı yok. Ne isterim?",
+        "Satın alma en düşük fiyatı istiyor. Toplamı onlara nasıl gösterirsin?"
+      ],
+      "redflag": "Gecikmeyi, fireyi ve geç teslimat yüzünden tutulan stoku saymadan en düşük teklifi seçmek."
+    },
+    {
+      "level": "mid",
+      "q": "Hat saatte 300 birim üretiyor ama müşteri 380 istiyor. Kapasiteyi önce nereye eklersin?",
+      "listening": "İstasyon hızlarından darboğazı bulur, önce orayı büyütür, sonra daha fazla harcamadan önce bir sonraki darboğazı kontrol eder.",
+      "answer": "Manşetteki 300 sayısıyla değil, istasyon hızlarıyla başlarım. Her istasyonun kapasitesini, önündeki adımlarda oluşan fireyle azaltırım ve en düşük sayıyı bulurum. Başka bir yere kişi ya da makine eklemek maliyet getirir ama çıktı getirmez. Paketleme darboğazsa, boşta kapasitesi olan bir istasyondan bir kişiyi çoğu zaman bir günde taşıyabilirim. Bu bedava olur ve fikri bir günde test eder. Bu yetmezse darboğaza bir kişi ya da bir vardiya eklerim, sonra yeniden ölçerim. Çünkü bir sonraki istasyon daha yüksek bir hızda darboğaz olur. Bir sonraki sınırı bilmeden 380 sözü vermem. Fazla mesaiyi de kontrol ederim: darboğazdaki fazla mesai, orasının sınır olduğunun işaretidir. Değişiklikten sonra artmamalı, düşmelidir.",
+      "followups": [
+        "Boşta kapasitesi olan istasyonun insanları sadece o istasyonda çalışacak şekilde eğitilmiş. Ne yaparsın?",
+        "Bir kişiyi taşımak, onu gönderen istasyonun çıktısından vazgeçmesi demek. Bu takası nasıl gösterirsin?"
+      ],
+      "redflag": "Fireden sonra hız kontrolü yapmadan en meşgul görünen istasyona yeni bir makine almak."
+    },
+    {
+      "level": "mid",
+      "q": "Satış, bir müşteriye cuma gününe kadar acil bir sipariş sözü verdi ve hatta fazla mesai zaten var. Ne dersin?",
+      "listening": "Gerçek kapasiteyi ve maliyeti açık sayılarla verir, bir red ya da kabul yerine bir seçenek sunar.",
+      "answer": "Hayır da demem, telefonda evet de demem. Satış liderine gerçek sayıları veririm: hattın saatlik iyi çıktısını, bu hafta kalan saatleri ve zaten kullanılan fazla mesaiyi. Sipariş sığıyorsa bunu söylerim ve kanıtı gösteririm: saatler, kişiler ve stok. Sığmıyorsa maliyetiyle birlikte seçenekler sunarım: cuma günü kısmi sevkiyat ve kalanı gelecek hafta ya da ikinci bir tesisle bölme. Fazla mesainin maliyetini ve acele edilmiş bir partinin kalite riskini söylerim. Müşteride başarısız olan acele bir parti, kısa bir gecikmeden daha pahalıdır. Kararı, satış liderinin adını yanına yazarak kaydederim. Böylece müşteriye verilen söz onun olur ve operasyon riski görünür kalır.",
+      "followups": [
+        "Satış, tarih kayarsa müşterinin iptal edeceğini söylüyor. Ne yaparsın?",
+        "Ekip lideri cumartesi ücretsiz çalışmayı öneriyor. Nasıl yanıt verirsin?"
+      ],
+      "redflag": "Toplantıda saatleri kontrol etmeden tarihi kabul etmek ya da cevabı tek başına bulması için satışı bırakıp reddetmek."
+    },
+    {
+      "level": "mid",
+      "q": "Bir istasyonu iyileştirirken hattın başka bir yerde kötüleştiği bir değişikliği anlat.",
+      "listening": "Yerel düzeltmeyi, aşağı akışta yaptığı zararı ve bunu görmek için tüm hattı nasıl ölçtüğünü anlatır.",
+      "answer": "Cevabı akıştan, iki tarafta da sayılarla kur. Yerel düzeltmeyle başla: bir istasyon yavaştı, ekip kalite kontrolünü o istasyona taşıdı ve çevrim süresi düştü. Sonra bunun bir sonraki istasyonda ne yaptığını göster: o istasyon artık zamanında yakalayamadığı hatalı ürünleri alıyordu ve firesi yüzde 1'den yüzde 3'e çıktı. Bunu nasıl gördüğünü anlat: sadece istasyonu değil, tüm hattın iyi çıktısını ölçtün ve hattın hiç iyileşmediğini gördün. Düzeltme, kontrolü geri taşımak ve yavaş istasyona bitirebileceği bir görev vermekti. Sonunda bundan çıkardığın kuralı söyle: her değişiklik, standart olmadan önce iki hafta boyunca hattın çıktısında ve bir sonraki istasyonda ölçülür.",
+      "followups": [
+        "Ekip, değişikliğin doğru olduğunu söylüyor çünkü kendi istasyonları hızlandı. Nasıl yanıt verirsin?",
+        "Bir değişikliği yargılamadan önce ne kadar beklersin?"
+      ],
+      "redflag": "Hat düzeyinde bir sayı olmadan anlatmak ya da sadece değiştirilen istasyonu ölçmek."
+    },
+    {
+      "level": "senior",
+      "q": "Talep belirsizken gelecek yıl kaç tesis, hat ya da vardiya çalıştıracağına nasıl karar verirsin?",
+      "listening": "Boş kapasitenin maliyetinden ve kaçırılan siparişin maliyetinden yola çıkar, mümkün olduğunda kararı geri alınabilir tutar.",
+      "answer": "Birbirine ters yönde çeken iki maliyetle başlarım: her hafta ödenen boş kapasite ve bir kez ödenen ama müşteriyi kaybettirebilen kaçırılmış sipariş. Her seçenek için ikisini, kapasite eklemenin tedarik süresiyle birlikte yazarım. Yeni bir hat kurmak aylar, bir vardiya haftalar, fazla mesai ya da geçici işgücü günler alır. Bu yüzden kalıcı kararları yalnızca emin olduğum talep için veririm, geri kalanı için esneklik satın alırım. Tek bir tahmine değil, bir talep aralığına göre planlarım ve her adım için bir tetikleyici yazarım: örneğin siparişler üç hafta belirli bir düzeyin üstünde kalırsa ikinci vardiya başlar. Kurula, her yolun maliyetini gösteririm. Yanılma durumu da dahil olmak üzere. Seçim onların olur, ama sayılar önlerinde durduğu için alınır.",
+      "followups": [
+        "Satış, aralık yerine sabit bir plan istiyor. Nasıl yanıt verirsin?",
+        "Tetikleyici gerçekleşti ama ikinci vardiya için işe alım on hafta sürüyor. Ne yaparsın?"
+      ],
+      "redflag": "Tetikleyici olmadan en iyi tahmine göre plan yapmak ya da henüz kimsenin imzalamadığı bir talep için hat satın almak."
+    },
+    {
+      "level": "senior",
+      "q": "Bir tedarikçinin fiyatı yüzde 8 düşük ama hatalı ürün oranı geçen çeyrekte iki katına çıktı. Satın alma imzalamak istiyor. Ne dersin?",
+      "listening": "Sadece tedarikçinin fiyatını değil, bizim istasyonumuzdaki hata maliyetini sorar ve koşullu bir anlaşma önerir.",
+      "answer": "Satın almadan imzalamadan önce hataların fiyatını çıkarmasını isterim. Düşük bir tabandan hata oranını iki katına çıkarmak yine de çok şey ifade edebilir. Hatalar bizim ayıklama zamanımıza, yeniden işlememize, bir müşteri şikâyetine ya da bir hat duruşuna mal oluyorsa, yüzde 8'lik tasarruf kaybolabilir ve net sonuç daha kötü olabilir. Koşullu bir anlaşma öneririm: düşük fiyattan yalnızca tedarikçi bir hata cezasını, tarihli bir iyileştirme planını ve üç ay boyunca her teslimatta numune muayenesini kabul ederse imzalanır. Tedarikçi reddederse tasarrufun gerçek olmadığını söylerim ve rakamı gösteririm. Ayrıca iki katına çıkmanın nedenine bakarım. Tek seferlik bir parti sorunu ile bir süreç değişikliği farklıdır. Tedarikçinin cevabı hangisi olduğunu gösterir. Sözleşmeyi satın alma imzalar, ama hattın bu riski taşıyıp taşıyamayacağını ben belirtirim.",
+      "followups": [
+        "Tedarikçi hataların tek seferlik bir parti olduğunu söylüyor. Bunu nasıl doğrularsın?",
+        "Satın alma bir tasarrufu engellediğini söylüyor. Yazılı olarak ne koyarsın?"
+      ],
+      "redflag": "Maliyet rakamı olmadan sözleşmeyi engellemek ya da bizim istasyonda hataların ne kadara mal olduğunu sormadan tasarrufu imzalamak."
+    },
+    {
+      "level": "senior",
+      "q": "Geçen ay sahanızda bir iş kazası oldu ve bir çalışan yaralandı. Direktör ne olduğunu soruyor. Ne dersin?",
+      "listening": "Olguları ve kontrolleri bildirir, sistemin sorumluluğunu üstlenir ve henüz bilinmeyenin ne olduğunu söyler.",
+      "answer": "Bildiklerimizi sırayla söylerim: saat, görev, çalışanın rolü, ekipman ve yaralanmayı önlemesi gereken kontrol. Henüz bilmediğimizi de söylerim, örneğin bir koruyucunun kasten mi yoksa yanlışlıkla mı çıkarıldığını ve bunu ne zaman öğreneceğimizi. Çalışanın hatasıyla başlamam, çünkü asıl soru, sistemin bir hatanın nasıl yaralanmaya yol açabildiğidir. Direktöre, sahanın kontrollerden sorumlu olduğunu söylerim ve acil adımları gösteririm: görevin durdurulması, ekipmanın kilitlenmesi, ekibin bilgilendirilmesi ve güvenli yöntemin her vardiyada kontrol edilmesi. Sonra kök neden bulunduğunda, yapılan değişikliği ve değişikliğin işe yaradığını kontrol edeceğimiz tarihi bildiririm. Güvenlik danışmanının yardımıyla düzenleyiciye yasanın gerektirdiğini bildiririm. Benzer bir şeyin bir daha olmayacağını da söz vermem.",
+      "followups": [
+        "Çalışan koruyucunun bozuk olduğunu söylüyor, ama raporda sağlam yazıyor. Şimdi ne olur?",
+        "Direktör, raporu kurul için kısa tutmanı istiyor. Ne dersin?"
+      ],
+      "redflag": "Varsayılan olarak çalışanı suçlamak ya da nedeni bilinmeden kazanın bir daha olmayacağını söz vermek."
+    }
+  ],
+  "case": {
+    "title": "Darboğaz hangisi?",
+    "minutes": 30,
+    "brief": "Bir çevrimiçi perakendecinin sipariş karşılama sahasını yönetiyorsun. Siparişler sahadan art arda beş istasyondan geçerek çıkıyor. Tablo, her istasyonun şu anki personeliyle kapasitesini, birimlerinin ne kadarını hurdaya ayırdığını ve her hafta yaptığı fazla mesaiyi gösteriyor. Saha saatte 380 iyi birime ihtiyaç duyuyor. Çıktısı 300'ün altında. Saha yöneticisi toplama için iki kişi almak istiyor, çünkü toplamada en çok personel var.",
+    "table": {
+      "head": [
+        "İstasyon",
+        "Saatlik kapasite",
+        "Personel",
+        "Fire oranı",
+        "Haftalık fazla mesai"
+      ],
+      "rows": [
+        [
+          "Toplama",
+          "420",
+          "6",
+          "%1,0",
+          "4 saat"
+        ],
+        [
+          "Etiketleme",
+          "380",
+          "3",
+          "%0,5",
+          "0 saat"
+        ],
+        [
+          "Paketleme",
+          "300",
+          "4",
+          "%2,0",
+          "12 saat"
+        ],
+        [
+          "Kalite kontrol",
+          "340",
+          "2",
+          "%1,5",
+          "0 saat"
+        ],
+        [
+          "Sevkiyat",
+          "360",
+          "2",
+          "%0,5",
+          "2 saat"
+        ]
+      ]
+    },
+    "ask": "Sahanın saatlik iyi birim çıktısı nedir, hangi istasyon bunu sınırlıyor ve iki işe alım nereye gitmeli? İşe almadan önce ne kontrol edeceğini söyle.",
+    "points": [
+      "Her kapasiteyi, birimlerin o istasyona kadar sağ kalan oranına böler: paketleme, başlangıç hızını saatte yaklaşık 305 ile sınırlar.",
+      "İyi çıktıyı hesaplar: saatte yaklaşık 288 birim, 300 değil, çünkü fire paketlemeden önce ve sonra da oluşur.",
+      "Toplamada en çok personel olduğunu ve en fazla boş kapasiteye de sahip olduğunu görür. Orada iki işe alım çıktıyı 288'de bırakır.",
+      "Önce maliyetsiz bir değişikliği dener: bir toplamacıyı paketlemeye almak çıktıyı yaklaşık 331'e çıkarır, sonra kalite kontrol ve toplama sınırı belirler.",
+      "İki işe almayı paketleme ve kalite kontrol arasında böler: yaklaşık 358. İkisini de paketlemeye verirse yaklaşık 333 olur.",
+      "358'in hâlâ 380'e ulaşmadığını söyler. Çünkü etiketleme, paketleme ve sevkiyat o zaman yaklaşık 402'lik başlangıç hızının altında kalır."
+    ],
+    "model": "Darboğaz paketleme ve 12 saatlik fazla mesai bunu gösteriyor. Fireden sonra hat saatte yaklaşık 305 birim başlatabilir ve yaklaşık 288 iyi birim bitirebilir. İki toplamacı daha eklemek hiçbir şeyi değiştirmez, çünkü toplama zaten saatte 420 yapabiliyor. İşe almadan önce bir toplamacıyı paketlemeye taşırım. Toplama o zaman 350'de, paketleme 375'te çalışır ve hat yaklaşık 331 iyi birim bitirir. Bunun maliyeti yok ve hesabımı bir haftada sınar. Sonra iki işe almayı, toplamacı yerinde kalacak şekilde yerleştiririm. İkisi de paketlemeye giderse darboğaz kalite kontrol olur ve yaklaşık 333 elde ederiz. Biri paketlemeye, biri kalite kontrole giderse yaklaşık 358 elde ederiz. Bu yüzden onları bölerim. Saha yöneticisine de iki işe almanın 380'e ulaşmadığını söylerim. 380 iyi birim için hattın yaklaşık 402 başlatması gerekir ve etiketleme, paketleme ile sevkiyat her biri bunun altında kalır. Sonraki adımlar, paketlemede fireyi azaltmak ve bu üç istasyonda fazla mesai yapmak. İşe almayı imzalamadan önce, bir kişinin gerçekten bu kadar ekleyip eklemediğini kontrol ederim. Çünkü bir istasyon insanlarından değil, makinesinden dolayı sınırlanıyor olabilir.",
+    "trap": "Birçok aday darboğazı bulur ama iki işe almayı da oraya koyar. İkinci kişi neredeyse hiçbir şey eklemez, çünkü kalite kontrol bir sonraki sınır olur."
+  },
+  "proof": [
+    "Gerçek ya da herkese açık bir sürecin tek sayfalık hat analizi: istasyonlar, fireden sonraki hızlar, darboğaz ve önce test edeceğin değişiklik.",
+    "Üç teklifin tedarikçi karşılaştırması. Birim fiyatı yerine teslim edilen iyi birim başına maliyetle hesaplanmış ve her varsayım yazılı.",
+    "Bir istasyon için standart iş föyü: adımlar, süreler, kalite kontrolü ve güvenlik adımı, bir deneme sonrası ne değiştirdiğinle birlikte."
+  ],
+  "ai": {
+    "helps": "Yapay zekâ, bir tablodan istasyon hızlarını hesaplamada, bir video dökümünden standart iş föyü taslağı yazmada ve bir tedarikçi incelemesi için soruları listelemede hızlıdır. Aritmetikte ve ilk taslaklarda saat kazandırır.",
+    "breaks": "Kapasitenin kişi sayısıyla doğrusal arttığını varsayar, ama bu çoğu zaman doğru değildir. Kimsenin ölçmediği çevrim sürelerini uydurur. Makinenin her iki salı bir bakımdan geçtiğini ya da gece vardiyasının farklı bir ürün çalıştırdığını bilmez.",
+    "prompt": "Herhangi bir işe alım kararından önce hat kapasitesini kontrol eden deneyimli bir operasyon yöneticisisin.\n\nBağlam: [yer ya da ürün türü] için seri çalışan [sayı] istasyonumuz var. Her istasyon için elimde şunlar var: saatlik kapasite [liste], personel [liste], fire oranı [liste], haftalık fazla mesai saati [liste]. Talep saatte [sayı] iyi birim.\n\nBunu sırayla yap:\n1. Her istasyonun önündeki istasyonlardaki fireden sonra, saatte kabul edebileceği birim sayısını hesapla. Formülü göster.\n2. Darboğazı ve hattın saatlik iyi çıktısını adlandır.\n3. [sayı] kişi [istasyon]'a eklersek çıktıya ne olur, diğer istasyonlara eklersek ne olur? Bunun dayandığı varsayımları belirt.\n4. Bu hesabın bizi yanıltabileceği üç yolu listele, örneğin ölçülmemiş bir çevrim süresi ya da arızalı bir makine.\n\nBir sayı eksikse bana sor. Kaynağına bağlantısı olmayan bir kıyaslama kullanma.",
+    "check": [
+      "Darboğazı ve iyi çıktıyı elle yeniden hesapla, iki sonucu yapay zekânın cevabıyla karşılaştır.",
+      "Darboğazdaki çevrim süresini bir vardiya boyunca sahada ölç ve yapay zekânın kullandığı rakamla karşılaştır.",
+      "Cevabın kötü bir vardiyada da geçerli olup olmadığını sor: en çok firenin ve en az eğitimli personelin olduğu vardiya."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Ekip hangi istasyona darboğaz diyor ve bunu karar vermek için hangi sayıları kullandı?",
+      "why": "Ekipler çoğu zaman en yavaş istasyonu değil, en meşgul görünen istasyonu darboğaz sayar. Sayılar, ikisinden hangisini kastettiklerini gösterir."
+    },
+    {
+      "q": "Son kapasite değişikliği darboğazı ne zaman taşıdı ve bunu nereden bildin?",
+      "why": "Hiç taşınmayan bir darboğaz ya ya sabittir ya da ölçülmemiştir. Cevap hangisi olduğunu gösterir."
+    },
+    {
+      "q": "Bir istasyonda fire yalnızca bir vardiyada artarsa ne yaparsın?",
+      "why": "Vardiyalar arasındaki fark eğitime, standart işe ya da devire işaret eder. İyi bir operatör şüphelendiği şeyi adlandırabilir."
+    }
+  ],
+  "plan": [
+    "1. gün: Her gün kullandığın bir süreci seç, bir dükkânın kuyruğu ya da kasa gibi. İstasyonlarını, her birindeki hızı ve insanların nerede beklediğini say.",
+    "2. gün: Bu sayfadaki vakayı bir zamanlayıcıyla çöz, sonra cevaba bakmadan istasyon hızlarını yeniden hesapla.",
+    "3. gün: Kendi işinden iki hikâye yaz: bir istasyonu iyileştirirken hattı kötüleştiren bir değişiklik ve hat düzeyinde ölçtüğün bir düzeltme.",
+    "4. gün: Her birinde fire olan beş istasyonluk bir akış çiz ve operasyon dışında biriyle, yanlış istasyona kişi eklemenin neden hiçbir şeyi değiştirmediğini anlat.",
+    "5. gün: Üç soruyu her biri 90 saniye sürecek şekilde sesli cevapla, kendini kaydet ve bir sayı, bir istasyon ya da bir karar içermeyen her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "İnsan eklemeden önce gerçek darboğazı bulmayı ve bir istasyonu iyileştirirken başka bir istasyonu kötüleştiren değişikliği durdurmayı öğrenirsin.",
+    "take": [
+      { "skill": "İstasyon kapasitesini bulmak", "use": "Her istasyonu saatlik kapasitesi, çalışan sayısı ve fire oranıyla yaz. Etkin kapasitesi en düşük olan istasyon sınırdır; insanı yalnız orada artır." },
+      { "skill": "Vardiyalar arası fire takibi", "use": "Bir istasyonda fire üst üste üç vardiya artarsa, insanı suçlamadan önce araçlara, partiye ve eğitime bak. Yaptığın değişikliği de yaz." },
+      { "skill": "Fazla mesainin anlamı", "use": "Her istasyonun haftalık fazla mesaisini takip et. Her hafta on iki saat fazla mesai yapan istasyon, işçilerin değil planın kısa olduğunu söyler." }
+    ],
+    "gap": "Bu iş sana hat, fire ve vardiyaları okumayı öğretir. Bir müşteriye hizmet satmayı, yeni müşteri bulmayı ya da yeni bir tesis için para toplamayı öğretmez.",
+    "business": ["food-craft", "import-resale"],
+    "first": "Evde her gün tekrarladığın bir işi, örneğin yemek yapmayı ya da kargo paketlemeyi seç ve her adımın süresini ölçerek en yavaşını bul."
+  },
+  "sources": [
+    {
+      "title": "Toyota Production System, Toyota Motor Corporation",
+      "url": "https://global.toyota/en/company/vision-and-philosophy/production-system/",
+      "evidence": "Just-in-Time, based on the concept of synchronizing production processes",
+      "why": "Sistemi geliştiren şirket, iki sütununu ve neden yalnızca ihtiyaç duyulanı, ihtiyaç duyulduğunda ürettiğini anlatır."
+    },
+    {
+      "title": "ISO 9001 quality management, BSI",
+      "url": "https://www.bsigroup.com/en-GB/iso-9001-quality-management/",
+      "evidence": "process approach, and continuous improvement",
+      "why": "Birleşik Krallık standart kuruluşu, kalite denetimlerinin karşılaştığı süreç yaklaşımını anlatır. Her operasyon incelemesinin temelidir."
+    },
+    {
+      "title": "Five focusing steps, Theory of Constraints Institute",
+      "url": "https://www.tocinstitute.org/five-focusing-steps.html",
+      "evidence": "it is impossible to manage a constraint until you find out what it is",
+      "why": "Goldratt'ın beş adımını anlatır: darboğazı bul, ondan tam olarak yararlan, ancak sonra ona kapasite ekle."
+    }
+  ]
+}

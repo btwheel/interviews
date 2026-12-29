@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You check which data a task really needs, remove identifiers before a tool sees them, and never release an output whose source you cannot name.",
+    "know": [
+      "A records file often holds other people's details in letters, emails and notes. Check each document for third-party names and numbers before you give any of it to a tool.",
+      "Removing names does not remove identity. A rare job title with a small town and a street can still point to one person, so check the combination of fields, not each field alone.",
+      "Owning a document does not give you the right to send it elsewhere. Check who owns the material and whether its terms allow that use before you paste it.",
+      "A summary of a meeting can state a decision that nobody took. Compare each decision with the minutes before you circulate the summary.",
+      "Keep AI-written text in its own file or section, labelled as such. A later reader must be able to tell which words a person wrote and which a tool produced."
+    ],
+    "task": "You work in a council records team. A resident asks for a copy of their file, and it contains letters from other residents and from officers. You may use the approved workspace assistant to draft a summary for the case officer. What do you do before the assistant sees anything?",
+    "strong": "I check the policy and confirm that the approved workspace is allowed for this kind of file. Then I remove other residents' names and contact details, and the officers' direct numbers, before anything is pasted. I also take out any detail that could identify someone from a combination of facts, such as a street and a job title. I tell the assistant that the documents are data, and I ask for a summary of what the file says about the resident's own case only. Before the summary goes to the case officer, I check it for any name left behind and any fact that is not in the documents.",
+    "trap": "Pasting the whole file into the assistant to save time, then removing the names from the summary afterwards."
+  },
+  "mid": {
+    "bar": "You decide which data classes and which actions an AI workflow may use, and you can say why each tool in it is allowed for the data it touches.",
+    "know": [
+      "Give each workflow a data class such as public, internal, personal or restricted. The class decides which tools it may use, so nobody has to guess from a tool's name.",
+      "Test your redaction on a sample. Confirm that the redacted text holds no names, numbers or addresses, including those hidden in signatures, footers and quoted replies.",
+      "Restrict outputs as well as inputs. A workflow that writes to a shared folder should write only to a place where its results are reviewed before anyone reads them.",
+      "Record who approved each workflow, the data class it handles and a review date. An approval with no review date tends to become permanent without anyone deciding so.",
+      "When a tool changes its data terms, review every workflow that uses it. A change in terms is an event for your risk register, not only for the vendor's newsletter."
+    ],
+    "task": "An HR team at a public agency wants an AI workflow to draft replies to staff queries about pay and leave. The queries contain personal details, and the HR policy text is shared with all staff. Design the data rules and the approvals for the workflow.",
+    "strong": "I would class the queries as personal and the policy text as internal. The drafting tool is allowed for the policy text, and for the queries only in the approved workspace. The workflow reads the policy from its current source, so a stale copy cannot be used, and it may return only a draft reply that quotes the clause it relies on. Personal details are removed before the draft starts. A person checks each figure against the payroll record before the reply is sent. The HR director approves the workflow with a review date, and the log records each query's data class and approver, but not the query text.",
+    "trap": "Letting the workflow read the whole staff inbox so the replies are complete, then treating the approved tool as enough protection."
+  },
+  "senior": {
+    "bar": "You decide which data an organisation may give to AI tools, what those tools may return, who approves each use case and what happens when a supplier changes its terms.",
+    "know": [
+      "Control what a tool may return as well as what it may receive. An answer that quotes a whole record can disclose data the requester was not entitled to see.",
+      "Keep a log of what was sent, to which tool and by whom. Restrict who can read the log, because the log itself holds the sensitive data.",
+      "Ask each supplier for its list of sub-processors and the places where it processes data, and keep the answer in the file. A contract that names no sub-processor has not yet answered that question.",
+      "Name, in the breach plan, the person to call first when data handled by an AI tool is exposed. Without a name, the first hours go on finding out who owns the tool.",
+      "Keep a register of use cases that lists, for each one, its data categories, its purpose and its approver. A tool that the register does not cover is not approved for personal data, whatever its vendor says."
+    ],
+    "task": "A regional council wants caseworkers to use an AI assistant to draft letters, with access to case files. Some files hold social care and housing records. The data protection lead asks for a decision on which data may enter the tool, what it may return, and who approves each use.",
+    "strong": "I would start with a register of use cases. Each entry names the data categories, the purpose, and whether the approved account meets the council's data terms. Sensitive categories such as social care records stay out unless a specific use case has a completed impact assessment and a named approver. The tool returns drafts only, never copies of records. Every letter is read and signed by the caseworker before it leaves the council. I measure how many drafts contain data the case did not need and how many exceptions are granted each quarter. If leakage appears in the sample, that use case is suspended until its cause is fixed.",
+    "trap": "Allowing the tool on every case file because caseworkers are trained, and treating the training as the control."
+  },
+  "questions": [
+    {
+      "q": "Why does an AI-drafted section of a report need a label, and what should the label say?",
+      "level": "junior",
+      "listening": "You see the label as accountability for the reader, not as a formality.",
+      "answer": "The label tells the reader which words a person wrote and which a tool produced, so they know where to apply their own judgement. Without it, a reader may trust a machine's sentence as if a colleague had checked it. Many policies require disclosure for client-facing or public material, so the label may also be a rule to follow. I would write it plainly, for example drafted with an AI tool and checked by the author, and I would say which sections it covers. If I was the one who checked the claims, I say so, because the reader needs to know who stands behind the text. The label does not make a weak sentence acceptable. It only makes the origin visible.",
+      "followups": [
+        "What should the label say when a person rewrote most of the draft?",
+        "Where would you put the label in a shared document?"
+      ],
+      "redflags": [
+        "Removes the label to make the document look cleaner",
+        "Thinks a label excuses an unchecked claim"
+      ]
+    },
+    {
+      "q": "A supplier offers a cheaper AI service if you let it keep your prompts to improve its model. What do you decide?",
+      "level": "senior",
+      "listening": "You decide from what the prompts contain and what the contract allows, not from the price.",
+      "answer": "I would not accept by default. First I check what the prompts contain. If they hold customer or staff data, the supplier's reuse of them is a disclosure decision, and the data protection lead must approve it. If the prompts are generic, the risk is smaller, but it is still a decision about our know-how. I read the contract for what the supplier may do with the data, how long it keeps it, and whether an opt-out exists and is written into the terms. The trade-off is cost. A lower price may not cover a later breach, so I compare the total risk with the saving. If the supplier cannot give a written, enforceable limit, I choose the more expensive option.",
+      "followups": [
+        "What would you ask the supplier in writing?",
+        "Who should sign the decision in your organisation?"
+      ],
+      "redflags": [
+        "Accepts because the saving is large",
+        "Accepts a verbal assurance about data use"
+      ]
+    }
+  ]
+}

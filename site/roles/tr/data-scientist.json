@@ -1,0 +1,330 @@
+{
+  "id": "data-scientist",
+  "title": "Data Scientist",
+  "also": [
+    "Makine Öğrenmesi Bilimcisi",
+    "Applied Scientist",
+    "Quantitative Analyst, Data"
+  ],
+  "line": "Bir kararı değiştiren modeller kurar ve ekibin bu modellere ne kadar güvenebileceğini söyler.",
+  "real": "En çok algoritmayı bilen birini aramıyorlar. Önce basit bir referans modeli geçen, test verisini temiz tutan ve bir ürün sahibine 0,7 skorunun yüzde 70 olasılık anlamına gelmediğini anlatabilen birini istiyorlar.",
+  "levels": {
+    "junior": "Birinin hazırladığı temiz bir veri setinden modeller kurar. Bir referansla karşılaştırır, sızıntı olup olmadığına bakar ve yalnızca en iyi skoru değil, hatayı örneklem büyüklüğüyle birlikte raporlar.",
+    "mid": "Tek bir karar için üretimde çalışan bir modelden sorumludur, örneğin kredi limitleri ya da churn (müşteri kaybı) teklifleri. Eşiği işletmeyle birlikte seçer, veri kaymasını izler ve modelin adil ve kararlı olması için hangi özelliklere ihtiyaç duyduğunu bilir.",
+    "senior": "Hangi problemlerin bir modele değer olduğuna karar verir. Ölçüm planını koyar, bir sonucun harekete geçmek için yeterince güçlü ne zaman olduğuna karar verir ve bir kuralın ya da basit bir tablonun işi gördüğü projeleri durdurur."
+  },
+  "rounds": [
+    {
+      "name": "Deney tasarımı",
+      "tests": "Bir testi nasıl planladığın, ana metriği ve koruma metriğini nasıl seçtiğin ve sonuçlara bakmadan örneklem büyüklüğüne nasıl karar verdiğin.",
+      "prepare": "Bir sayfalık bir test planı yaz ve istatistiksel gücü formülü bilmeyen birine anlat."
+    },
+    {
+      "name": "Modelleme ev ödevi",
+      "tests": "Veriyi nasıl böldüğün, bir referans model seçtiğin ve özelliklerde ile çapraz doğrulamada veri sızıntısından nasıl kaçındığın.",
+      "prepare": "Herkese açık bir churn (müşteri kaybı) veri setiyle çalış. Önce bir referans model yaz ve gelecek veriyi kullanan her özelliği listele."
+    },
+    {
+      "name": "Karar vakası",
+      "tests": "Bir eşiği tek bir skora göre değil, paraya göre seçip seçemediğin ve sayıların neyi varsaydığını söyleyip söyleyemediğin.",
+      "prepare": "Kendi kurduğun bir modelin karışıklık matrisini al ve üç eşik için net değeri hesapla."
+    },
+    {
+      "name": "Paydaş görüşmesi",
+      "tests": "Belirsizliği bir ürün yöneticisine nasıl anlattığın ve bir evet ya da hayır istediklerinde ne yaptığın.",
+      "prepare": "Nokta tahmin yerine aralık verdiğin ve ekibin bunu nasıl kullandığını anlattığın bir hikâye hazırla."
+    },
+    {
+      "name": "Kıdemli görüşme",
+      "tests": "Hangi problemi çözeceğine karar verip veremediğin ve bir model projesinin ne zaman durması gerektiğini bilip bilmediğin.",
+      "prepare": "Durdurduğun ya da hiç başlamadığın bir proje getir ve onun yerine koyduğun basit kuralı söyle."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Kesinlik (precision)",
+      "how": "İşaretlenen vakalardan gerçekten sonucu olanların sayısı, işaretlenen tüm vakalara bölünür.",
+      "trap": "Küçük bir işaretli grupta yüksek kesinlik, gerçek vakaların çoğunun hiç bulunmadığını gizleyebilir."
+    },
+    {
+      "name": "Duyarlılık (recall)",
+      "how": "Model tarafından işaretlenen gerçek vakalar, aynı dönemdeki tüm gerçek vakalara bölünür.",
+      "trap": "Herkesi işaretlemek mükemmel duyarlılık verir ama işe yaramaz bir kampanya. Bu yüzden duyarlılık her zaman yanında bir maliyetle durmalı."
+    },
+    {
+      "name": "Lift",
+      "how": "En yüksek skorlu onda birdeki sonuç oranı, tüm vakalardaki sonuç oranına bölünür.",
+      "trap": "Küçük bir üst grupta lift güçlü görünür, ama para, üst grubun kaç vaka tuttuğuna bağlıdır."
+    },
+    {
+      "name": "İşaretlenen vaka başına net değer",
+      "how": "İşaretlenen grupta kurtarılan değerden, bu gruba aksiyon almanın maliyeti çıkarılır. Sonuç işaretlenen sayıya bölünür.",
+      "trap": "Aksiyonun maliyeti yerine modeli çalıştırmanın maliyetini kullanırsan her eşik ucuz görünür."
+    }
+  ],
+  "words": [
+    {
+      "term": "Baseline (referans model)",
+      "meaning": "Yeni bir modelin geçmesi gereken basit bir referans. Örneğin her zaman en sık görülen sonucu tahmin etmek."
+    },
+    {
+      "term": "Data leakage (veri sızıntısı)",
+      "meaning": "Model, sonuç zaten olduktan sonra ancak bilinen bir bilgiden öğrendiğinde ortaya çıkar."
+    },
+    {
+      "term": "Confusion matrix (karışıklık matrisi)",
+      "meaning": "Doğru ve yanlış tahminlerin tablosu. Gerçek sonuca ve tahmin edilen sonuca göre ayrılır."
+    },
+    {
+      "term": "Class imbalance (sınıf dengesizliği)",
+      "meaning": "Bir sonucun nadir olduğu durum. Bu yüzden doğruluk zayıf bir model için bile yüksek görünür."
+    },
+    {
+      "term": "Holdout set (ayrılmış test seti)",
+      "meaning": "Eğitimde hiç kullanılmayan, bir kenara ayrılmış veri. Model böylece daha önce görmediği vakalarda test edilir."
+    },
+    {
+      "term": "Calibration (kalibrasyon)",
+      "meaning": "Bir 0,7 skorunun gerçekten, benzer on vakanın yaklaşık yedisinde sonucun görüleceği anlamına gelip gelmediği."
+    },
+    {
+      "term": "Decision threshold (karar eşiği)",
+      "meaning": "İşletmenin harekete geçtiği skor. Örneğin indirim göndermek ya da bir müşteriyi aramak."
+    },
+    {
+      "term": "Confidence interval (güven aralığı)",
+      "meaning": "Örneklemin büyüklüğü ve verideki gürültü göz önüne alındığında, gerçek değerin makul şekilde alabileceği aralık."
+    },
+    {
+      "term": "Uplift (artımsal etki)",
+      "meaning": "Bir aksiyonun ek etkisi. Hiçbir aksiyon almayan aynı grupla karşılaştırılarak ölçülür."
+    },
+    {
+      "term": "Drift (veri kayması)",
+      "meaning": "Eğitimden sonra verinin değişmesi. Model, kendisi için tasarlanmamış girdilerle karşılaşır."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Doğruluk (accuracy) ile kesinlik (precision) arasındaki fark nedir? Bir örnek ver.",
+      "listening": "Dengesiz bir örnek ve hangi ölçünün hangi karara uyduğuna dair bir cümle.",
+      "answer": "Doğruluk, tüm tahminlerin ne kadarının doğru olduğudur. Kesinlik ise işaretlenen vakaların ne kadarının gerçekten pozitif olduğudur. 1.000 ödemelik bir dolandırıcılık kontrolü düşünün, bunların 10'u dolandırıcılık. Hiçbir şeyi işaretlemeyen bir model yüzde 99 doğru olur ve kesinliği tanımsızdır, çünkü hiçbir şey işaretlemiyor. Yani doğruluk sorunu gizler. Ölçüyü karara göre seçerim. Yanlış bir işaret müşterinin kartının bloke olmasına yol açıyorsa kesinlik en önemlisidir, çünkü her işaret bu zahmete değmelidir. Kaçırılan bir dolandırıcılık para kaybettiriyorsa duyarlılık daha önemli olur. İki sayıyı her zaman yan yana yazarım, arkalarındaki vaka sayısıyla birlikte, böylece okuyan temel oranı (base rate) görebilir.",
+      "followups": [
+        "Bunu bir müşteri hizmetleri müdürüne hangisiyle raporlarsın?",
+        "Örneğindeki temel oran nedir?"
+      ],
+      "redflag": "İki tanımı verir ama hangisinin ne zaman ters düştüğüne dair bir örnek vermez."
+    },
+    {
+      "level": "junior",
+      "q": "Veri satırları zamana bağlıysa veriyi nasıl bölersin?",
+      "listening": "Geçmişte eğit, sonraki döneme göre test et. Zaman serisini asla karıştırma.",
+      "answer": "Rastgele değil, zamana göre bölerim. Satırları karıştırırsam model Ocak'ta eğitilir ve Şubat'ta test edilir, ama Şubat'ta da eğitilir ve Ocak'ta test edilir. Model geleceği görmüş olduğu için bu daha iyi bir skor gibi görünür. Bir churn modeli için kesim tarihine kadarki aylarla eğitirim ve bir sonraki ayda test ederim. Yalnızca kesim tarihinde var olan özellikleri kullanırım. Sonra birkaç kesim tarihi için bu bölmeyi tekrar ederim, böylece skorun tek bir şanslı ayda değil zaman içinde tutup tutmadığını görürüm. Ortalamayı değil, skorların dağılımını raporlarım.",
+      "followups": [
+        "Yalnızca on iki aylık verin var. Ne yaparsın?",
+        "Bir özellik tüm yılın verisinden hesaplanıyor. Bunda ne yanlış?"
+      ],
+      "redflag": "Eğitimin varsayılanı olduğu için rastgele eğitim ve test bölmesi kullanmak."
+    },
+    {
+      "level": "junior",
+      "q": "İstatistik bilmeyen bir ürün yöneticisine p-değerini nasıl anlatırsın?",
+      "listening": "Sade bir dil: hiçbir şey değişmediyse bu sonucun görülme olasılığı ve neyi söylemediği.",
+      "answer": "Şöyle derim: Değişikliğin gerçek bir etkisi yoksa, bu kadar büyük ya da daha büyük bir sonuç şans eseri, bu tür testlerin yaklaşık bu kadarında çıkar. Bu p-değeridir. Ne söylemediğini de eklerim: Etkinin ne kadar büyük olduğunu söylemez ve değişikliğin işe yarama olasılığını da söylemez. Sonra etki büyüklüğünü ve gerçek etkinin alabileceği aralığı veririm. Anlamlı çıkmasa bile küçük bir aralık ve küçük bir etki faydalıdır. Büyük bir aralık ve büyük bir etki, yayına almak değil, daha fazla veri gerektiğini gösterir. Sayıyı göstermeden önce bunu tek cümleyle söylemeye çalışırım ki yönetici neye bakacağını bilsin.",
+      "followups": [
+        "Yönetici soruyor: Yani işe yarama olasılığı yüzde 95 mi?",
+        "Bir kez baktıktan sonra p-değeri 0,04. Yayına almak güvenli mi?"
+      ],
+      "redflag": "P-değerini hipotezin doğru olma olasılığı diye adlandırmak."
+    },
+    {
+      "level": "mid",
+      "q": "Modelinin eğitimde AUC'si 0,91, üretimde 0,62. Neyi kontrol edersin?",
+      "listening": "Eğitimde sızıntı, üretimde farklı bir popülasyon ve girdilerde kayma.",
+      "answer": "Bu kadar büyük bir fark genelde üç şeyden birini gösterir. Birincisi, sızıntı: eğitimde kullanılan bir özellik, tahmin anında bilinmeyen bir bilgiyi kullanıyordur. Örneğin müşteri iptal ettikten sonra doldurulan bir alan gibi. Her özelliğin zaman damgasını tahmin zamanıyla karşılaştırırım. İkincisi, farklı bir popülasyon: Eğitim seti tek bir bölgeden ya da tek bir plandan gelmiş olabilir, üretimde ise herkes var. İki grubun özellik dağılımlarını karşılaştırırım. Üçüncüsü, kayma: eğitimden sonra bir girdi değişmiş olabilir, örneğin yeni bir form alanı ya da bir fiyat değişikliği. Özellik ortalamalarını haftaya göre çizerim. Üçünden hangisi olduğunu bilmeden yeniden eğitmem, çünkü sızıntılı veriyle yeniden eğitmek farkı yalnızca küçültür.",
+      "followups": [
+        "En az zaman alan ve sorunu sık bulan kontrol hangisi?",
+        "Sızıntıyı ekibe kimseyi suçlamadan nasıl gösterirsin?"
+      ],
+      "redflag": "İlk adım olarak daha fazla veriyle yeniden eğitmeyi önermek."
+    },
+    {
+      "level": "mid",
+      "q": "Bir model için karar eşiğini nasıl seçersin?",
+      "listening": "Varsayılan 0,5 yerine her sonucun getirdiği paraya göre seçer.",
+      "answer": "0,5'i kullanmam, çünkü o varsayılan. Her sonucun maliyetiyle başlarım. Yanlış bir işaretin maliyeti aksiyonun bedelidir, örneğin bir indirim ya da bir telefon. Kaçırılan bir vakanın maliyeti ise o aksiyonun kurtarabileceği değerdir. Net değeri birkaç eşikte, eğitimde kullanılan veride değil ayrılmış bir test setinde hesaplarım. Sonra eşiklerin sıralamasının ikinci bir ayda da tutup tutmadığına bakarım, çünkü küçük bir farkla kazanan bir eşik genelde bir sonraki dönemde kaybeder. Ayrıca her eşiğin kaç vaka işaretlediğine bakarım, çünkü ekibin o kadar vakaya gerçekten aksiyon alabilmesi gerekir. Eşik bir iş kararıdır. Varsayımları yanına yazarım ki maliyet değişince karar da değişebilsin.",
+      "followups": [
+        "Ekip haftada yalnızca 500 müşteriyi arayabiliyor. Ne değişir?",
+        "Sen ayrıldıktan sonra eşiğin sahibi kim olmalı?"
+      ],
+      "redflag": "Yanlış işaretin maliyetini sormadan en iyi F1 skorunu veren eşiği seçmek."
+    },
+    {
+      "level": "mid",
+      "q": "Bir özelliğin gerçekten churn'e yol açıp açmadığını bilmek istiyorsun. Nasıl kontrol edersin?",
+      "listening": "Korelasyon ile etkiyi ayırır. Bir deney ya da doğal bir değişiklik adlandırır.",
+      "answer": "Önce özelliğin müşteri ayrılmaya karar vermeden önce mi sonra mı değiştiğini sorarım. Destek çağrısı sayısı, müşteri zaten memnunsuzken yükselebilir. Bu bir işarettir, bir neden değil. Bir etkiyi test etmek için özelliği bazı müşteriler için değiştirip diğerleri için değiştirmemem gerekir. Bu mümkün değilse doğal bir değişiklik ararım, örneğin önce tek bir bölgeye uygulanan bir politika, ve bölgeleri öncesi ve sonrasıyla karşılaştırırım. Ayrıca olağan faktörleri kontrol ettikten sonra özelliğin hâlâ churn'ü tahmin edip etmediğine bakarım. Ama bunu tek başına bir neden iddiası olarak sunmam. Raporda buna güçlü bir sinyal derim ve etkiyi kanıtlayacak deneyin ne olduğunu yazarım.",
+      "followups": [
+        "Verinde destek çağrıları churn'ü azaltıyor. Yine de bir sorun olabilir mi?",
+        "Deneyi çalıştırmana ne karar verdirir?"
+      ],
+      "redflag": "Modelin özellik önemini nedenin kanıtı olarak raporlamak."
+    },
+    {
+      "level": "senior",
+      "q": "Bir paydaş tek bir sayı istiyor: Bu müşteri churn edecek mi? Nasıl cevap verirsin?",
+      "listening": "Aralıklı bir olasılık, harekete geçmek için bir neden ve dürüst bir sınır verir.",
+      "answer": "Karar olarak tek bir sayı vermem. Bir nedenle birlikte bir olasılık veririm. Örneğin: Bu müşterinin önümüzdeki ay ayrılma ihtimali yüzde 30, bu da bu örüntüye sahip müşteriler için ortalamanın yaklaşık üç katı. Modelin bu müşteri gibi olanlarda ne kadar iyi çalıştığını ve daha emin olmak için neyin gerekeceğini eklerim. Sonra işletmenin ne yapması gerektiğini söylerim. Aksiyon ucuzsa ve risk yüksekse sayı harekete geçmek için yeterlidir. Aksiyon pahalıysa aralık önemlidir ve önce test etmeliyiz. Benim işim, paydaşın bir skoru olgu gibi görmemesini sağlamaktır. Çünkü küçük bir grup için yanlış olan bir skor, bütün grup için yine de faydalı olabilir.",
+      "followups": [
+        "Her müşteri için evet ya da hayır istiyorlar. Ne dersin?",
+        "Belirsizliği bir dashboard'da nasıl gösterirsin?"
+      ],
+      "redflag": "Paydaş tek bir cevap istediği için aralık vermeden evet ya da hayır demek."
+    },
+    {
+      "level": "senior",
+      "q": "Bir modelin hiç yapılmaya değer olup olmadığına nasıl karar verirsin?",
+      "listening": "En iyi basit kuralın değerini bir modelin değeriyle karşılaştırır ve modeli çalıştırmanın maliyetini sayar.",
+      "answer": "Önce işletmenin kullanacağı en basit kuralı kurarım, örneğin iptal etmek isteyen müşterilerin listesini, ve onun değerini ölçerim. Sonra aynı para rakamlarıyla mükemmel bir modelin en fazla ne ekleyebileceğini tahmin ederim. Fark küçükse, bir model veri hatlarının, izlemenin ve yeniden eğitimin maliyetine değmez. Fark büyükse önce küçük bir model kurar ve aynı holdout setinde kuralla karşılaştırırım. Ayrıca skora kimin, ne kadar hızlı aksiyon alacağını sorarım. Kimsenin aksiyon almadığı bir model, maliyeti olan bir dashboard'dur. Bunu koda başlamadan önce bir sayfada yazarım ve çoğu zaman proje bununla hızlıca biter.",
+      "followups": [
+        "Kural modele neredeyse yetişiyor. Ne önerirsin?",
+        "Bir proje başladıktan sonra onu durdurmanı sağlayacak şey ne olurdu?"
+      ],
+      "redflag": "En gelişmiş yöntemle başlamak ve onu hiçbir şeyle karşılaştırmamak."
+    },
+    {
+      "level": "senior",
+      "q": "Ekibe bir sonucun harekete geçmek için yeterince iyi olmadığını ne zaman söylersin?",
+      "listening": "Sonuçtan önce çıtayı koyar, gürültüye göre hareket etmenin maliyetini adlandırır ve açıkça söyler.",
+      "answer": "Çıtayı sonuç gelmeden önce koyarım. Değişikliğin maliyetini haklı çıkaracak en küçük etkiyi ve onu tespit edebilecek örneklem büyüklüğünü birlikte kararlaştırırız. Test bittiğinde aralığı bu çıtayla karşılaştırırım. Aralık değişikliğe değmeyecek etkileri de içeriyorsa, ortalama çekici görünse bile sonucun yeterli olmadığını söylerim. Bunu raporun son paragrafında değil, ilk cümlesinde söylerim. Gürültüye göre hareket etmenin maliyeti gerçektir: Ekip, orada olmayan bir etkiye dayanarak bir sonraki yol haritasını çizer ve her yanlış kazançta veriye güven azalır. Cevabı netleştirecek şeyi de öneririm, örneğin daha uzun bir test ya da daha dar bir segment. Ne zaman bileceğimizin tarihini de veririm.",
+      "followups": [
+        "Ürün direktörü yine de yayına almak istiyor. Ne yaparsın?",
+        "Aralık geniş çünkü örneklem küçük. Dürüst bir sonraki adım ne?"
+      ],
+      "redflag": "Sonucun umut verici olduğunu söyleyip kararı açık bırakmak, çünkü ekip bir kazanç istiyor."
+    }
+  ],
+  "case": {
+    "title": "Hangi aboneler indirim alacak",
+    "minutes": 35,
+    "brief": "Bir yayın servisinin 10.000 abonesi var ve bunların 1.000'i gelecek ay iptal edecek. Churn modeli her aboneye bir skor veriyor. Eşiğin üstündeki her aboneye 15 euro indirim verilecek. Bir teklif, ulaştığı iptal edenlerin dörtte birini kurtarıyor ve kurtarılan bir abone 200 euro marj değerinde. Tablo dört eşiği gösteriyor.",
+    "table": {
+      "head": [
+        "Eşik",
+        "İşaretlenen",
+        "Yakalanan iptal eden",
+        "Teklif maliyeti",
+        "Kurtarılan değer"
+      ],
+      "rows": [
+        [
+          "0,2",
+          "3.000",
+          "850",
+          "45.000 €",
+          "42.500 €"
+        ],
+        [
+          "0,4",
+          "1.600",
+          "700",
+          "24.000 €",
+          "35.000 €"
+        ],
+        [
+          "0,6",
+          "700",
+          "450",
+          "10.500 €",
+          "22.500 €"
+        ],
+        [
+          "0,8",
+          "200",
+          "150",
+          "3.000 €",
+          "7.500 €"
+        ]
+      ]
+    },
+    "ask": "Hangi eşiği seçersin ve indirimi göndermeden önce yaptığın ilk kontrol ne?",
+    "points": [
+      "Her eşiğin net değerini hesaplar: kurtarılan değer eksi teklif maliyeti. Sonuçlar eksi 2.500, artı 11.000, artı 12.000 ve artı 4.500 euro.",
+      "En çok iptal edeni 0,2 yakalasa da 0,6'yı seçer, çünkü 0,2 2.500 euro kaybettirir, 0,6 en çok kazandırır.",
+      "Temel oranı not eder: 10.000 abonede 1.000 iptal var, yani hiçbir şey işaretlemeyen bir model yüzde 90 doğru olur.",
+      "Varsayımları test eder: Kurtarma oranı yarıya inerse 0,2 23.750 euro kaybeder, 0,6 yine 750 euro kazandırır.",
+      "Skorun yalnızca iptal talebinden sonra var olan bir sinyal kullanıp kullanmadığını sorar. Bu, sızıntı olur.",
+      "Tam yayından önce, işaretlenen grubun rastgele seçilmiş küçük bir bölümüne indirim göndermeyi ve hiçbir şey almayan ayrılmış bir grup tutmayı önerir. Böylece gerçek kurtarma oranını ölçer."
+    ],
+    "model": "0,6 eşiğini seçerdim, en çok iptal edeni yakalayanı değil. 0,2'de model 1.000 iptal edenin 850'sini yakalıyor, bu en iyi gibi görünüyor. Ama 3.000 aboneyi işaretliyor. Her indirim 15 euro tutuyor, bu yüzden teklifler 45.000 euro tutuyor. Kurtarılan marj ise 42.500 euro. Net eksi 2.500 euro. 0,4'te net artı 11.000 euro. 0,6'da artı 12.000 euro: 700 işaretli, 450 yakalı. 0,8'de net 4.500 euroya düşüyor, çünkü yalnızca 150 iptal edeni yakalıyor. Seçim varsayımlarıma bağlı: Ulaşılan iptal edenlerin dörtte biri kurtarılıyor ve kurtarılan abone 200 euro değerinde. Kurtarma oranı bunun yarısıysa 0,6 yine 750 euro kazandırır, ama 0,2 23.750 euro kaybettirir. Bu yüzden tam yayından önce indirimi eşiğin üstündeki grubun rastgele bir bölümüne gönderirdim. Ayrıca ayrılmış bir kontrol grubu tutar, hiçbir şey almayan kişileri yanına koyar ve gerçek kurtarma oranını ölçerdim. Son olarak skorun iptal talebinden sonraki hiçbir bilgiyi kullanmadığını kontrol ederim.",
+    "trap": "Birçok aday en iyi doğruluğu ya da F1 skorunu veren eşiği seçer. İptal oranı yüzde 10 olduğunda hiçbir şey işaretlememek bile yüzde 90 doğruluk verir. F1 ise her teklifin euro cinsinden maliyetini yok sayar."
+  },
+  "proof": [
+    "Bir sayfalık bir test planı: hipotez, ana metrik, koruma metriği, örneklem büyüklüğü ve testi bitiren kural. Şirket adlarını çıkar.",
+    "Kendi kurduğun bir model: referans modeli, ayrılmış test skoru ve fikrini değiştiren tek özellik kontrolüyle birlikte.",
+    "Tek bir sayı yerine aralık verdiğin ve ekibin o aralıkla ne yaptığını anlattığın kısa bir yazı."
+  ],
+  "ai": {
+    "helps": "AI bir çapraz doğrulama döngüsünün ilk sürümünü yazmakta, bir not defterinde bariz bir sızıntıyı aramakta ve test planının metnini taslak olarak çıkarmakta hızlıdır. Kodda ve ilk taslaklarda saat kazandırır, sorunun seçiminde kazandırmaz.",
+    "breaks": "Senin verin için uydurma bir benchmark skoru verir, bir korelasyona neden der ve verinin zamanı izleyip izlemediğini sormadan standart bir bölme seçer. Özelliğin müşteri ayrıldıktan sonra doldurulduğunu bilmez, çünkü bu senin veri hattındaki bir gerçektir.",
+    "prompt": "Sen, modelleme çalışmalarını hata açısından inceleyen kıdemli bir veri bilimcisisin. Sana planımı ve sonuçlarımı vereceğim.\n\nBağlam: Model, [tahmin zamanında] [popülasyon] için [sonuç] tahmin ediyor. Referans model [referans model] ve skoru [sayı]. Benim modelim ayrılmış test setinde [sayı] skor alıyor. Bu test seti [bölme yöntemi] kullanıyor.\n\nŞunları sırayla yap:\n1. Her özelliği listele ve tahmin zamanında bilinip bilinmediğini söyle. Bilinmeyenleri işaretle.\n2. Bölme yöntemini verinin zaman sırasıyla karşılaştır ve satırlar karıştırılırsa neyin değişeceğini söyle.\n3. Verdiğim sayımlardan [sayı] eşiği için karışıklık matrisini hesapla ve aritmetiği göster.\n4. Skorun olduğundan iyi görünmesinin olası olma sırasına göre üç nedenini listele.\n5. Sonuca varmadan önce eksik bir sayım varsa bana sor.",
+    "check": [
+      "Karışıklık matrisini cevaptaki özete bakmadan, ham sayımlardan kendin yeniden hesapla.",
+      "Her özelliğin zaman damgasını yalnızca dokümantasyonda değil, veri hattında tahmin zamanıyla karşılaştır.",
+      "Eşiklerin sıralamasının bir sonraki ayın verisinde de tutup tutmadığını sor."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Hangi modeli durdurdun ve durdurulmasına hangi kanıt karar verdi?",
+      "why": "İyi bir bilimci durdurduğu bir projeyi adlandırıp nedenini söyleyebilir. Uzun bir sessizlik, modelin hiç basit bir kuralla sınanmadığı anlamına gelir."
+    },
+    {
+      "q": "Skorlarını kim kullanıyor ve 0,6 skoruyla ne yapıyorlar?",
+      "why": "Cevap, modelin bir aksiyonla bağlı olup olmadığını gösterir. Kimsenin aksiyon almadığı bir model, skoru ne kadar iyi olursa olsun değersizdir."
+    },
+    {
+      "q": "Üretimde bir modelin kaydığını nasıl anlarsın?",
+      "why": "Cevap, bir olay yaşanmadan önce izlemenin var olup olmadığını gösterir. Belirsiz bir cevap, ekibin kaymayı bir şikâyetten öğrendiği anlamına gelir."
+    }
+  ],
+  "plan": [
+    "1. gün: Herkese açık bir churn ya da dolandırıcılık veri seti al ve her zaman çoğunluk sınıfını tahmin eden bir referans model kur. Skorunu yaz.",
+    "2. gün: Bu sayfadaki indirim vakasını süre tutarak çöz, sonra net değerleri cevaba bakmadan yeniden hesapla.",
+    "3. gün: İşinden iki hikâye yaz: biri bir kararı değiştiren bir model ya da test, biri seni yanıltan bir model ya da test. Her birinde bir sayı ve bir sonuç olsun.",
+    "4. gün: Bir sayfalık bir test planı yaz, sonra örneklem büyüklüğünü ve gücünü veri bilimi dışından birine sesli anlat.",
+    "5. gün: Üç soruyu her biri 90 saniye sürecek şekilde sesli cevapla, kendini kaydet ve hiçbir şey söylemeyen cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Basit bir referans modeli yenmeyi, test verisini temiz tutmayı ve bir modelin puanının ne anlama geldiğini uzman olmayana anlatmayı öğrenirsin.",
+    "take": [
+      { "skill": "Basit referansı geçmek", "use": "Kendi dükkanının satışları için model eğitmeden önce 'stok on adetin altına düşünce sipariş ver' gibi basit bir kural yaz; model ancak onu geçerse kullan." },
+      { "skill": "Veriyi zamana göre ayırmak", "use": "Kendi satış verinin son ayını eğitimin dışında tut ve modeli orada dene; rastgele bölme geleceği geçmişe karıştırır." },
+      { "skill": "Puanı sade anlatmak", "use": "Alıcıya 0,7'lik AUC (eğri altında alan, ayırt etme puanı) puanının modelin iyi sıraladığını anlat, yüzde 70 olasılık demek olmadığını söyle ve bir yanlış tahmini göster." }
+    ],
+    "gap": "Şirkette veriyi başkası toplar, soruyu da başkası sorar. Bu iş sana doğru soruyu bulmayı, veriyi kendin toplamayı ya da yanlış bir kararın maliyetini görmeyi öğretmez.",
+    "business": ["consulting", "niche-software"],
+    "first": "Kendi harcama ya da satış tablonu al, son ayı ayır ve basit bir ortalamanın denediğin her formülü geçip geçmediğine bak."
+  },
+  "sources": [
+    {
+      "title": "Common pitfalls and recommended practices, scikit-learn",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "evidence": "Data leakage occurs when information that would not be available at prediction time is used when building the model.",
+      "why": "Veri sızıntısının tam tanımını verir. Modelin olduğundan daha iyi görünmesinin en yaygın yoludur."
+    },
+    {
+      "title": "Accuracy, recall, precision and related metrics, Google Machine Learning Crash Course",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "evidence": "the cost of different misclassifications, and whether the dataset is balanced or imbalanced",
+      "why": "Bir sonuç nadir olduğunda, churn ya da dolandırıcılıkta olduğu gibi, doğruluğun tek başına neden yanıltıcı olduğunu açıklar."
+    },
+    {
+      "title": "Thresholds and the confusion matrix, Google Machine Learning Crash Course",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "evidence": "A spam email correctly classified as a spam email.",
+      "why": "Her eşik seçiminin başladığı tabloyu tanımlar."
+    }
+  ]
+}

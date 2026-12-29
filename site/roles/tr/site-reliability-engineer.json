@@ -1,0 +1,336 @@
+{
+  "id": "site-reliability-engineer",
+  "title": "Site Reliability Engineer",
+  "also": [
+    "Site reliability engineer",
+    "SRE",
+    "Güvenilirlik mühendisi"
+  ],
+  "line": "Bir servisi üzerinde anlaşılan güvenilirlik hedefinde tutar ve her kesintiyi, bir daha sessizce geri gelmeyen bir düzeltmeye çevirir.",
+  "real": "Canlı bir olayı sakinleştirebilen, önce hasarı durduran, sonra aynı arızanın sessizce geri gelmediğinden emin olan birini istiyorlar. Riskli bir yayını sayılarla reddedebilen birini de istiyorlar.",
+  "levels": {
+    "junior": "Nöbette runbook'ları takip eder, page'leri onaylar ve açık durum güncellemeleri yazar. Kendi servisi için alarm ve dashboard ekler, başka ekiplerin production konfigürasyonunu değiştirmeden önce sorar.",
+    "mid": "Bir grup servisin SLO'larını ve alarmlarını sahiplenir. Olayları komutan olarak yönetir, gerçek aksiyonları olan postmortem'ler yazar ve nöbet çizelgesindeki toil'i azaltır.",
+    "senior": "Birçok ekibin güvenilirliğini sahiplenir. Hata bütçesi politikasını ürün liderleriyle birlikte koyar, bir ekibin değişikliği ne zaman donduracağına karar verir ve her postmortem aksiyonunun bir sahibi ve tarihi olmasını sağlar."
+  },
+  "rounds": [
+    {
+      "name": "Olay yönetimi",
+      "tests": "Canlı bir olayın ilk 15 dakikasını nasıl yönettiğin, ilk neyi sorduğun ve ne zaman araştırmayı bıraktığın.",
+      "prepare": "Bir arkadaşınla masa başı bir tatbikat yap: bir deploy'dan sonra yüzde 6 hata oranı. Göndereceğin ilk beş mesajı yaz."
+    },
+    {
+      "name": "Postmortem incelemesi",
+      "tests": "Nedenleri bir kişiyi suçlamadan nasıl bulduğun ve aksiyon maddelerinin olayı önleyip önleyemeyeceği.",
+      "prepare": "Büyük bir servisin herkese açık bir postmortem'ini oku. Katkıda bulunan nedenleri, sonra aksiyonları yaz ve olayı durdurabilecek aksiyonu işaretle."
+    },
+    {
+      "name": "Güvenilirlik tasarımı",
+      "tests": "Bir SLO'yu nasıl seçtiğin, neye alarm kurduğun ve başarısız bir bağımlılığı nasıl ele aldığın.",
+      "prepare": "Bildiğin bir servis için bir SLO yaz, onu ölçen sorguyu ve hızlı burn rate'te tetiklenen alarmı yaz."
+    },
+    {
+      "name": "Ürün ekipleriyle çalışma",
+      "tests": "Hata bütçesini bir özelliğe hayır demek için nasıl kullandığın ve bunu ekibi kaybetmeden nasıl söylediğin.",
+      "prepare": "Bütçenin harcandığı, ürün ekibinin neyi istediği ve sana karşılık önerdiğin takası içeren bir durum hazırla."
+    },
+    {
+      "name": "Yönetici turu",
+      "tests": "Güvenilirliği, para, müşteri ve güveni tek bir cümlede bağlayarak bir iş riski olarak anlatıp anlatamadığın.",
+      "prepare": "Son ürününde bir saatlik kesintinin kaybettiği siparişlerin maliyetini bil. Bu sayıyı nasıl bulduğunu ve ne kadar yanlış olabileceğini söyle."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Hata bütçesi tüketimi (error budget burn)",
+      "how": "Şimdiye kadarki kötü dakikalar, pencere için izin verilen kötü dakikalara bölünür. 30 günde yüzde 99,9 için pencere 43,2 dakika izin verir.",
+      "trap": "İlk günde sağlıklı görünen bir bütçe, onuncu günde bitmiş olabilir. Bu yüzden toplam yerine burn rate önemlidir."
+    },
+    {
+      "name": "Erişilebilirlik SLO'su",
+      "how": "Pencere boyunca iyi isteklerin ya da iyi dakikaların payı. Yüzde 99,9, isteklerin yüzde 0,1'inin başarısız olmasına izin verir.",
+      "trap": "Tüm endpoint'lerin ortalaması üzerindeki bir SLO, yirmi kullanıcıdan birinin başarısız olduğu bir ödeme ekranını gizler."
+    },
+    {
+      "name": "Hafifletmeye kadar geçen süre (time to mitigate)",
+      "how": "İlk alarmdan servisin SLO'su içine geri dönmesine kadar geçen dakikalar. Kök nedenin bilinmesine kadar değil.",
+      "trap": "Düzeltme süresini ölçen ekipler kök nedeni de sayar. Bu yüzden hızlı bir rollback yavaş görünür ve kimse geri almaz."
+    },
+    {
+      "name": "Toil payı",
+      "how": "Bir mühendisin haftasının, servisi çalıştırmaya bağlı, elle yapılan, tekrarlanan ve kesintiyle gelen işe harcanan payı. Ekip başına izlenir.",
+      "trap": "Proje işi olarak kaydedilen toil bu sayıya hiç yansımaz, bu yüzden ekip yol haritasını suçlar."
+    }
+  ],
+  "words": [
+    {
+      "term": "Error budget (hata bütçesi)",
+      "meaning": "SLO'nun belirlediği, izin verilen güvenilmezlik miktarı. Bütçeyi değişikliğe harcarsın ve bittiğinde değişikliği durdurursun."
+    },
+    {
+      "term": "SLI (servis seviyesi göstergesi)",
+      "meaning": "Service level indicator. Başarılı isteklerin payı gibi, SLO'nun dayandığı ölçülmüş bir sayı."
+    },
+    {
+      "term": "SLO (servis seviyesi hedefi)",
+      "meaning": "Service level objective. Bir SLI için bir pencere boyunca hedef, örneğin 30 günde yüzde 99,9."
+    },
+    {
+      "term": "Burn rate (tüketim hızı)",
+      "meaning": "Hata bütçesinin ne kadar hızlı harcandığı. Pencere sonunda tam olarak bitecek hızla karşılaştırılır."
+    },
+    {
+      "term": "Mitigation (hafifletme)",
+      "meaning": "Kullanıcı etkisini şimdi durduran bir aksiyon, örneğin bir rollback ya da trafik kaydırma. Nedenini açıklamaz."
+    },
+    {
+      "term": "Incident commander (olay komutanı)",
+      "meaning": "Müdahaleyi koordine eden, kararları veren ve durum güncellemelerini sürdüren tek kişi."
+    },
+    {
+      "term": "Postmortem (olay sonrası incelemesi)",
+      "meaning": "Bir olayın yazılı incelemesi: zaman çizelgesi, etki, nedenler ve aksiyonlar. Suçlamasızdır, bu yüzden kimin değil, nasılın sorusunu sorar."
+    },
+    {
+      "term": "Toil (tekrarlayan, elle yapılan iş)",
+      "meaning": "Servisi çalıştırmaya bağlı, yükle birlikte büyüyen, elle ve tekrar tekrar yapılan iş. Otomatikleştir, yoksa ekip bedelini ödemeye devam eder."
+    },
+    {
+      "term": "Page (çağrı)",
+      "meaning": "Bir kişiyi hemen uyandıran alarm. Her çağrının bir insan aksiyonu gerektirmesi ya da bir ticket olması gerekir."
+    },
+    {
+      "term": "Runbook",
+      "meaning": "Bilinen bir alarm için yazılı adımlar: ilk kontrol ve aksiyon. İhtiyaç duyulmadan önce test edilir."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Gece, iyi tanımadığın bir servis için bir alarm çalıyor. İlk on dakikada ne yaparsın?",
+      "listening": "Runbook'u açar, nedenden önce kullanıcı etkisine bakar ve bir sonraki adımı yazılı olarak söyler.",
+      "answer": "Alarm için bir runbook varsa açarım ve sayfanın tamamını değil, ilk kontrolü okurum. İlk sorum kullanıcılarla ilgili: hata oranı yüksek mi, sayfalar yavaş mı, yoksa yalnızca bir iç iş mi başarısız oldu? Servisin dashboard'u bunu bir dakikada söyler. Kullanıcılar etkileniyorsa olay kanalına saatle, belirtiyle ve sıradaki kontrolümle birlikte kısa bir durum satırı yazarım. Servisi tanımıyorsam sahip ekibin nöbetçisine sorarım, anlamadığım ayarları değiştirmeye başlamam. Runbook bir şeyi yeniden başlatmamı söylüyorsa, aynen takip eder ve sonucu on dakika izledikten sonra tamam derim. Runbook yanlış ya da eksikse, unutmadan bunu bir sonraki kişi için yazarım.",
+      "followups": [
+        "Runbook adımı başarısız oluyor. Sıradaki hamlen ne?",
+        "Gece sahip ekibi ne zaman uyandırırsın?"
+      ],
+      "redflag": "Hakkında hiç okumadığı bir servisin konfigürasyonunu değiştirmeye başlamak."
+    },
+    {
+      "level": "junior",
+      "q": "Alarm ile page arasındaki fark nedir ve neden önemli?",
+      "listening": "Page şimdi bir insan ister, ticket bekleyebilir. Çok fazla page, insanların onları görmezden gelmesine yol açar.",
+      "answer": "Page bir kişiyi hemen uyandırır. Ticket ise daha sonra, mesai saatlerinde yapılacak iştir. Her küçük sorun bir page olursa, insanlar telefonu sessize almayı öğrenir ve sabah üçteki gerçek page görmezden gelinir. Bu yüzden bir page, önümüzdeki dakikalarda bir insan aksiyonu gerektiren bir şey olmalı, örneğin kullanıcıların ücretini ödedikleri bir servise erişimi kaybetmesi. İki günde dolacak yavaş bir disk ise bir ticket'tır. Geçen haftanın page'lerine bakar ve kaçının aksiyon gerektirdiğini sorarım. Cevap az sayıdaysa bir gürültü sorunu var demektir ve yenileri eklemeden önce alarmı düzeltirim. Ayrıca her page'in ilk adımı olan bir runbook'u olup olmadığına bakarım. Net bir ilk adımı olmayan page bir alarm değil, bir kaygıdır.",
+      "followups": [
+        "Yeni bir alarm için eşiği nasıl belirlersin?",
+        "Her gece aynı saatte çalan bir alarmla ne yaparsın?"
+      ],
+      "redflag": "Hiçbir şey kaçmasın diye her alarmın page atması gerektiğini söylemek."
+    },
+    {
+      "level": "junior",
+      "q": "Olay sırasında durum güncellemesi nedir ve neler içermeli?",
+      "listening": "Zaman, etki, ne yapıldığı ve haber olmasa bile bir sonraki güncellemenin ne zaman geleceği.",
+      "answer": "Durum güncellemesi, ekibin ne yaptığını değil, insanların şimdi neler yapabileceğini söyler. Saat, kullanıcı etkisi düz bir dille, ne yaptığımız ve bir sonraki güncellemenin ne zaman geleceği olmalı. Son kısım en önemli olanıdır. Bir saat sessiz kalırsan destek ikinci bir talep açar ve iş birimi her kanalda aynı soruyu sorar. Bu yüzden haber olmasa bile bir sonraki güncelleme saatini yazarım ve ona sadık kalırım. Kamuya açık kanalda nedene dair tahminlerden kaçınırım, çünkü durum sayfasında tekrarlanan bir tahmin müşterinin aklında gerçeğe dönüşür. Olayı kapatmadan önce son güncellemeyi, servisin hedefine döndüğü saatle yazarım ki postmortem'deki zaman çizelgesi müşterilerin gördüğüyle aynı olsun.",
+      "followups": [
+        "Sorunu çözmekle meşgulken güncellemeyi kim gönderir?",
+        "Müşteri bir neden istiyor ama sen bilmiyorsun. Ne yazarsın?"
+      ],
+      "redflag": "Nedeni tahmin olarak yayınlar ve durum sayfasını yalnızca sonunda günceller."
+    },
+    {
+      "level": "mid",
+      "q": "Bir servis için bir SLO'yu nasıl seçersin ve hedef tutturulamadığında ne yaparsın?",
+      "listening": "Kullanıcıların fark ettiğinden başlar, sınırda ölçer ve kaçan bir hedefe verilecek tepkiyi önceden belirler.",
+      "answer": "Sunucunun raporladığından değil, kullanıcıların fark ettiğinden başlarım. Bir ödeme ekranı için bu, ödemenin birkaç saniye içinde tamamlanıp tamamlanmadığıdır. Sistemin sınırında ölçülür, böylece yavaş bir load balancer da sayılır. Ekibin kahramanlık yapmadan koruyabileceği bir hedef seçerim ve son üç aya bakarak gerçekçi olup olmadığını kontrol ederim. Yalnızca bir kez tutturduğumuz yüzde 99,99 bir hedef değil, bir dilektir. Hedef kaçtığında hata bütçesi politikası ne olacağını söyler: riskli değişikliğin dondurulması, güvenilirliğe daha çok iş ayrılması ya da kaçış küçükse ve ürün daha değerliyse hiçbir şey. Bu politika kaçıştan önce ürün sahibiyle üzerinde anlaşılır. Yoksa her kaçış bir pazarlığa dönüşür. SLO'yu her çeyrek sonunda gözden geçiririm, çünkü hiç kaçmaya yaklaşmayan bir hedef muhtemelen yanlış şeyi ölçüyordur.",
+      "followups": [
+        "Ekip SLO'nun adil olmadığını söylerse ne olur?",
+        "Bir servisin kaç SLI'ya ihtiyacı vardır?"
+      ],
+      "redflag": "Geçmişe bakmadan profesyonel göründüğü için yüzde 99,99 koyar."
+    },
+    {
+      "level": "mid",
+      "q": "Olay komutanısın ve ekip kök nedeni araştırmak istiyor. Ne dersin?",
+      "listening": "Önce hafifletme, bir kişinin karar vermesi ve araştırma için ayrı bir yer.",
+      "answer": "Önce hasarı durdurmamız gerektiğini söylerim. Kök neden çalışması değerlidir, ama kullanıcılar hâlâ hata alıyor ve her dakika bütçeye mal oluyor. Son değişikliği bilen insanlara geri alınıp alınamayacağını ya da kapatılıp kapatılamayacağını sorarım ve karar için bir süre koyarım. Bir rollback ucuz ve güvenliyse, nedeni anlamadan bile yaparım. Araştırmayı ayrı bir kanalda iki kişiye veririm, ana kanal durum ve kararlar için temiz kalır. Bir kişinin karar verdiğinden emin olurum ve her kararı saatiyle birlikte yazarım. Servis hedefine döndüğünde bunu duyururum ve araştırmanın sürdüğünü söylerim. Neden çoğu zaman sıkıcı bir konfigürasyon ya da release değişikliğidir, ama ekip zekice bir hata olmasını ister. Zekice bir hata da nadiren tekrar eden hatadır.",
+      "followups": [
+        "Rollback bir veritabanı değişikliği yüzünden riskliyse ne olur?",
+        "Ekip bir saat sürecek logları beklemek istiyor. Şimdi ne?"
+      ],
+      "redflag": "Kullanıcılar hata alırken tüm ekibi bir saat boyunca tek kanalda hata ayıklarken tutar."
+    },
+    {
+      "level": "mid",
+      "q": "Yönettiğin ya da içinde olduğun bir olayı anlat. Sonrasında neyi değiştirdin?",
+      "listening": "Dakikalar ve etkisi olan gerçek bir olay, başarısız olan süreç ve sahibi ile tarihi olan bir aksiyon.",
+      "answer": "Cevabı kendi işinden, şu sırayla kur. Önce etkiyi sayılarla söyle: kaç kullanıcı, kaç dakika, servisin hangi kısmı. Sonra zaman çizelgesi: ilk alarmın saati, servisin geri döndüğü saat ve rollback geciktiyse neyin geciktirdiği. Sonra neden ve süreç sorunu. Çoğu zaman neden, incelemeyi geçmiş bir değişiklik ve kimsenin izlemediği bir alarmdır. Olay sırasında ne yaptığını ve ilk beş dakikada neyi farklı yapacağını anlat. Aksiyonlarla bitir: her birinin bir sahibi ve bir tarihi var, en az biri yalnızca bu olayı değil, aynı sınıftaki arızayı önlüyor. 'Daha dikkatli olacağız' diyen bir cevaptan kaçın. Görüşmeci bir sözü değil, bir sistemi değiştiren tek aksiyonu arar.",
+      "followups": [
+        "Postmortem'deki hangi aksiyonu bitirdin, hangisini bıraktın?",
+        "Müşterilere ne olduğunu nasıl anlattın?"
+      ],
+      "redflag": "Aksiyon 'daha dikkatli olalım' idi ve kimse onun sahibi değildi."
+    },
+    {
+      "level": "senior",
+      "q": "Ekip hata bütçesini harcadığında, değişiklik göndermeyi ne zaman durdurması gerektiğine nasıl karar verirsin?",
+      "listening": "Kuralı kaçıştan önce kabul ettirir, dondurmanın kapsamını belirler ve nedene yönelik düzeltmeleri devam ettirir.",
+      "answer": "Kural, kimsenin ihtiyaç duymadan önce kabul edilmiş olur. Bütçe harcandığında ekip servisi değiştiren yeni özellikleri yayınlamayı durdurur ve zamanını kaçışların nedenlerine harcar. Riski azaltan değişikliklere izin veririm, örneğin başarısız yolun düzeltilmesi ya da bir rollback planı. Düzeltmeyi engelleyen bir dondurma sorunu daha da kötüleştirir. Dondurmanın bir kapsamı ve bir bitişi olur: bütçeyi harcayan ekip ve pencere toparlanana ya da düzeltme yayına girene kadar geçen süre. Ürün liderine dondurmanın neye mal olduğunu ilkelerle değil, tarihlerle söylerim ki takas net olsun. Ayrıca bütçenin tek büyük bir olayla mı yoksa birçok küçük olayla mı harcandığını sorarım, çünkü cevap işi değiştirir. Tek olay belirli bir düzeltme demektir. Birçok küçük olay tasarımın yanlış olduğunu gösterir ve yalnızca dondurma yardım etmez.",
+      "followups": [
+        "Ürün lideri büyük bir müşteri için dondurmayı geçersiz kılarsa ne yaparsın?",
+        "Pencerenin ilk haftasında harcanan bir bütçeyi nasıl ele alırsın?"
+      ],
+      "redflag": "Ayın kalanı boyunca tüm şirket için her değişikliği durdurur."
+    },
+    {
+      "level": "senior",
+      "q": "Büyümüş ve hâlâ elle iş yapan bir nöbet ekibinde toil'i nasıl azaltırsın?",
+      "listening": "Toil'i ölçer, en sık nedeni önce kaldırır ve otomasyona bir sahip ve bir test verir.",
+      "answer": "Önce ölçerim. Nöbetteki mühendislerden iki hafta boyunca her elle yapılan görevi, süresi ve tetikleyicisiyle birlikte kaydetmelerini isterim. Sonra sıklığa ve süreye göre sıralarım, ilk üç çoğu zaman yükün büyük kısmını kapsar. Her biri için neden hiç olduğunu sorarım. Bir disk her hafta doluyorsa çözüm daha hızlı bir temizlik scripti değil, bir saklama kuralıdır. Otomasyonun doğru olduğu yerde, bir dry run, başarısız olduğunda bir alarm ve neyi değiştirebileceğine dair bir sınır ile yazarım. Henüz doğru olmadığı yerde bir runbook yazar ve adımı kısaltırım. Daha önce iki kez yapılmamış nadir ve riskli bir adımı otomatikleştirmem, çünkü otomasyon yalnızca olay anında test edilmiş olur. Her ay ekip başına toil payını izlerim ve yazılan script sayısını değil, page sayısındaki düşüşü kutlarım.",
+      "followups": [
+        "Bir yıl kimse çalıştırmazsa bir otomasyonu nasıl çalışır tutarsın?",
+        "İki ekip aynı servisi paylaşıyorsa nöbet çizelgesinin sahibi kim?"
+      ],
+      "redflag": "Elle yapılan her adım için bir script yazar ve yazılan script'leri ilerleme sayar."
+    },
+    {
+      "level": "senior",
+      "q": "Ürün liderlerini bir sonraki kesintiden önce güvenilirliğe nasıl önem verdirirsin?",
+      "listening": "Güvenilirliği, liderlerin karşılaştırabileceği para, müşteri güveni ve tarihli takaslara çevirir.",
+      "answer": "Güvenilirliğin önemli olduğunu tartışmam. Her lider bunu zaten kabul eder ve hiçbir şey değişmez. Zaten izledikleri bir sayıyı getiririm, örneğin saatteki sipariş ya da kayıt tamamlama oranı, ve son kesintinin bu sayıya ne mal olduğunu gösteririm. Sonra hata bütçesini yol haritasının yanında gösteririm: pencerenin ne kadarı kaldı ve bu, mart ayındaki lansman için ne anlama gelir. Onlardan bir ilkeyi kabul etmelerini değil, takası kararlaştırmalarını isterim. Örneğin: yeni akışı martta yayınlayabiliriz ya da önce tekrar deneme yolunu düzeltip mayısta yayınlayabiliriz. İkisi de geçerli. Seçimi lider yapar ve her seçeneğin maliyetinin yazılı olmasını sağlarım. Bütçeyi harcamayı seçtiklerinde bu seçimi de kayda yazarım, böylece bir sonraki kesintide karar bilinen bir şey olur, sürpriz olmaz.",
+      "followups": [
+        "Bir lider neden daha önce uyarmadığını soruyor. Ne dersin?",
+        "Görünür bir şeyi önlemeyen bir güvenilirlik projesinin değerini nasıl gösterirsin?"
+      ],
+      "redflag": "Ürün ekibinin güvenilirliği anlamadığını ve bir eğitime ihtiyacı olduğunu söylemek."
+    }
+  ],
+  "case": {
+    "title": "17 dakikalık kesinti",
+    "minutes": 35,
+    "brief": "Bir online seyahat şirketinin ödeme servisinde nöbetçi mühendissin. SLO, 30 günlük pencerede yüzde 99,9 erişilebilirlik, bu da yaklaşık 43,2 dakika tam kesintiye denk gelir. Bu pencerede daha önce servis 9 dakikalık tam bir kesinti yaşamıştı. Aşağıdaki olay, 30 günün 18. gününde oldu. Saatler UTC, tablo ise olay kanalının kaydettiği zaman çizelgesi.",
+    "table": {
+      "head": [
+        "Saat",
+        "Sinyal",
+        "Aksiyon"
+      ],
+      "rows": [
+        [
+          "14.02",
+          "Ödeme API'sinde yüzde 60 hata. SLO yüzde 0,1'e izin veriyor.",
+          "Page gönderildi. Nöbetçi 14.03'te onayladı."
+        ],
+        [
+          "14.06",
+          "13.55 deploy'undan hemen sonra cache isabet oranı yüzde 92'den yüzde 40'a düştü.",
+          "Nöbetçi deploy farkını okudu ve tek bir durum satırı yazdı."
+        ],
+        [
+          "14.09",
+          "İki mühendis kök neden için cache key kodunu izlemeye başladı.",
+          "Olay komutanı onlardan durmalarını ve önce rollback yapmalarını istedi."
+        ],
+        [
+          "14.12",
+          "Pipeline'da 13.40 sürümüne rollback başladı.",
+          "Rollback çalışıyor. Sonraki güncelleme 14.20'de."
+        ],
+        [
+          "14.19",
+          "Hata oranı yüzde 0,2'ye geri döndü.",
+          "Olay hafifletildi olarak işaretlendi. Araştırma ayrı bir kanala taşındı."
+        ],
+        [
+          "14.45",
+          "Kök neden: 13.55 değişikliği cache key'i yeni bir formatta yazdı, bu yüzden neredeyse her okuma cache'i ıskaladı.",
+          "Düzeltme yazıldı ve test edildi. Postmortem açıldı."
+        ]
+      ]
+    },
+    "ask": "İlk ne yaparsın ve iş birimine hata bütçesi hakkında ne söylersin? İlk aksiyonunu ve vereceğin tek sayıyı söyle.",
+    "points": [
+      "İlk adımın, kök neden çalışmasından önce hasarı durdurmak, burada bir rollback olduğunu söyler.",
+      "13.55 deploy'unu 14.06'daki cache isabet oranı düşüşüyle eşleştirir ve bu kanıta dayanarak rollback yapar.",
+      "Kesintiyi hatalara göre tartar: yüzde 60 hatayla 17 dakika, yaklaşık 10,2 dakika tam kesintiye denk gelir.",
+      "Daha önceki 9 dakikayı ekler: 43,2 dakikanın 19,2'si kullanıldı, yaklaşık yüzde 44, kalan 24 dakika.",
+      "Bütçeyi takvimle karşılaştırır: 30 günün 18. gününde yüzde 44 kullanıldı, bu yüzden tam bir release dondurması gerekmez.",
+      "Postmortem'i, değişikliği gönderen kişi yerine eksik inceleme ve eksik alarm üzerine yazar."
+    ],
+    "model": "Önce nedene bakmazdım. 14.02'de ödeme API'si isteklerin yüzde 60'ını başarısız ediyor ve SLO yüzde 0,1'e izin veriyor. İlk iş hasarı durdurmak. Cache isabet oranı 13.55 deploy'undan hemen sonra düştü, bu yüzden o release'i şimdi geri alırım ve neden ayrı bir kanala gider. Rollback olayı 17 dakika sonra, 14.19'da bitirdi. Yalnızca isteklerin yüzde 60'ı başarısız oldu, yani bu yaklaşık 10,2 dakikalık tam kesintiye denk geliyor, 17 değil. Daha önceki kesinti 9 dakika tuttu. Bu da 30 günün 18. gününde 43,2 dakikanın 19,2'si, yani yaklaşık yüzde 44 eder. İş birimine verdiğim sayı, 24 dakika kalmış olması. Tam bir dondurma istemem, çünkü pencerenin yüzde 60'ı geçti ve bütçenin yarısından azı gitti. Ama bu türden bir kesinti daha 14 dakikanın altında bir bütçe bırakır, bu yüzden cache değişiklikleri artık önce trafiğin küçük bir kısmına gider. Postmortem'de değişikliğin neden incelemeyi geçtiğini ve cache isabet oranını neden hiçbir alarmın izlemediğini sorarım, kimin gönderdiğini değil.",
+    "trap": "İyi mühendisler, rollback tahmin yürütmek gibi hissettirdiği için önce kök nedeni isterler. Burada rollback ucuz ve geri alınabilir, onun öncesindeki her dakika ise bütçeye mal olur."
+  },
+  "proof": [
+    "Yazdığın ya da yazılmasına yardım ettiğin bir postmortem: zaman çizelgesi, dakika cinsinden etki ve sahipleri ve tarihleri olan aksiyon maddeleri.",
+    "Bir servis için bir SLO ve onun alarmı: onu ölçen sorgu ve page'i tetikleyen burn rate.",
+    "Bir alarm için runbook, yazmamış biri tarafından test edilmiş, ilk kontrol ve rollback adımıyla."
+  ],
+  "ai": {
+    "helps": "AI alarmları servise göre gruplayabilir, zaman çizelgesinden bir durum güncellemesi taslağı çıkarabilir ve sohbet logundan bir postmortem'in ilk sürümünü yazabilir. Taslakları yazmaktan çok kontrol etmek daha hızlıdır.",
+    "breaks": "Diff'i okumadan son deploy'a bir neden atar ve geri alınamayan bir veritabanı değişikliği için rollback'in güvenli olduğunu söyler. Hangi müşterilerin eski yolda olduğunu bilmez.",
+    "prompt": "Sen canlı bir olayı inceleyen bir olay komutanısın.\n\nBağlam: servis [ad], SLO [hedef] üzerinde [pencere]. Şimdiye kadarki zaman çizelgesi, UTC: [saat, sinyal ve aksiyon satırlarını yapıştır]. Son deploy'lar: [saatleriyle liste]. Bu olaydan önce kullanılan bütçe: [dakika].\n\nBunu sırayla yap:\n1. Kullanıcı etkisini durduran ilk aksiyonu adlandır ve bunun kullanıcılar için ne değiştireceğini söyle.\n2. Bu olayın kullandığı bütçe dakikasını ve pencerede kalan dakikayı hesapla.\n3. Hafifletmenin işe yaradığını gösterecek sinyali ve onu beklemek için süreyi söyle.\n4. Zaman çizelgesine uyan üç nedeni ve bunları ayıran kontrolü listele.\n5. İş birimi için durum güncellemesini üç cümleyle taslak olarak yaz.\n\nBir saati tahmin etme. Bir değer eksikse bana sor.",
+    "check": [
+      "Bütçe dakikalarını zaman çizelgesindeki başlangıç ve bitiş saatlerinden kendin yeniden hesapla.",
+      "Her aksiyonun saatini logla karşılaştır. Sohbetteki bir rollback saati, rollback'in bittiği saat değildir.",
+      "Durum güncellemesinin müşterilerin şimdi neler yapabileceğini mi, yoksa yalnızca ekibin ne yaptığını mı söylediğini sor."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Komutan olarak yönettiğin son kesinti neydi? İlk beş dakikada ne yaptın?",
+      "why": "Cevap, önce hasarı durdurup durdurmadıklarını ya da doğrudan nedene gidip dakikaları kaybedip kaybetmediklerini gösterir."
+    },
+    {
+      "q": "Ana kullanıcı yolculuğu için SLO'nuz nedir ve bunu kim kabul etti?",
+      "why": "SLO'su olmayan bir ekibin harcayacağı bütçesi yoktur, bu yüzden her kesinti öncelik üzerine bir tartışmaya dönüşür."
+    },
+    {
+      "q": "Nöbetçi mühendisiniz geçen hafta kaç page aldı ve kaçı aksiyon gerektirdi?",
+      "why": "İki sayı arasındaki fark gürültüdür. Bunu ölçmeyen bir ekip de onu düzeltemez."
+    }
+  ],
+  "plan": [
+    "1. gün: SRE kitabındaki postmortem bölümünü ve hata bütçesi bölümünü oku. Bir hata bütçesinin sana karar verdirdiği üç şeyi yaz.",
+    "2. gün: Bu sayfadaki vakayı süre tutarak çöz. Sonra bütçe dakikalarını zaman çizelgesinden, model cevabına bakmadan yeniden hesapla.",
+    "3. gün: Dahil olduğun bir olayı yaz. Zaman, sinyal ve aksiyonla zaman çizelgesini oluştur ve etkiyi durduran ilk aksiyonu işaretle.",
+    "4. gün: Bir SLO'yu ve burn rate'i bir ürün yöneticisine iki dakikada anlat. Kendi servisinden ya da bir örnekten tek bir sayı kullan.",
+    "5. gün: Üç soruyu 90'ar saniyede sesli cevapla. Kaydet ve hiçbir sayı, sahip ya da karar adlandırmayan her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Bir servisi anlaşılan güvenilirlik hedefinin içinde tutar, her kesintiyi bir daha olmayacak bir düzeltmeye çevirir.",
+    "take": [
+      { "skill": "Hata bütçesiyle yayın kararı", "use": "Kendi uygulamanı güncellemeden önce geçen ay kaç başarısız ödeme ya da çökme yaşadığını say, bütçe bittiyse yayını durdur." },
+      { "skill": "Az ve anlamlı uyarılar", "use": "Kendi projenin ödeme ya da giriş gibi birkaç kritik sayısına uyarı koy, gerisini gündüz kontrol et." },
+      { "skill": "Suçsuz olay notu", "use": "Kendi sitende her kesintiden sonra ne olduğunu, zaman çizelgesini ve bir daha olmaması için tek değişikliği yaz, sonra çalıştığını kontrol et." }
+    ],
+    "gap": "Bu iş, sistemleri zaten çalıştıran insanlar ve başkalarının koyduğu bütçelerle çalışır. İlk müşterini bulmayı öğretmez.",
+    "business": ["niche-software", "online-shop"],
+    "first": "Kendi projenin web sitesini ya da uygulamasını bir hafta boyunca kontrol eden ücretsiz bir servis bul, ödeme ya da giriş sayfası için uyarı kur."
+  },
+  "sources": [
+    {
+      "title": "Managing Incidents, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/managing-incidents/",
+      "evidence": "Stop the bleeding, restore service, and preserve the evidence for root-causing.",
+      "why": "Olayda iş sırasını verir: önce hasarı durdur, sonra nedeni bulmak için kanıtı koru."
+    },
+    {
+      "title": "Embracing Risk, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/embracing-risk/",
+      "evidence": "The error budget provides a clear, objective metric",
+      "why": "İki ekibin SLO'dan bir hata bütçesi üzerinde nasıl anlaştığını ve bunun bir servisin ne kadar risk alabileceğini nasıl belirlediğini gösterir."
+    },
+    {
+      "title": "Postmortem Culture: Learning from Failure, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "evidence": "Blameless postmortems are a tenet of SRE culture.",
+      "why": "Postmortem'in neden hangi kişiyi suçlamak yerine hangi katkıda bulunan nedenlerin olayı mümkün kıldığını sorduğunu açıklar."
+    },
+    {
+      "title": "Eliminating Toil, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/eliminating-toil/",
+      "evidence": "Toil is work you do over and over.",
+      "why": "Toil'i özellikleriyle tanımlar: elle yapılan, tekrarlayan, otomatikleştirilebilen ve servisle birlikte büyüyen."
+    }
+  ]
+}

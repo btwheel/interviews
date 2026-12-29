@@ -1,0 +1,91 @@
+{
+  "oneLine": "Bir sohbet botu cevap verir, araç kullanan bir asistan bir aracı bir kez çağırır, bir agent ise hedefe ya da bir sınıra ulaşana kadar döngüye girer.",
+  "know": [
+    "Model bir eylem önerir; uygulama onu çalıştırıp çalıştırmayacağına karar verir.",
+    "Her araç sonucu bağlamda kalır, bu yüzden uzun çalıştırmalar pahalılaşır.",
+    "İzinler modelin istekleriyle değil, araç katmanına aittir."
+  ],
+  "learn": [
+    "İşi yapan en az özerk seçeneği seç.",
+    "Okuma araçlarına serbestçe izin ver; her yazma ya da gönderme için bir insan iste.",
+    "Bir adım sınırı ve agent'ın belirtmek zorunda olduğu bir hedef kontrolü koy.",
+    "Her paralel agent'a kendi dosyalarını ver, sonra tek adımda birleştir."
+  ],
+  "why": {
+    "problem": "Bir destek ekibi bir agent'a iadeleri baştan sona yönetmesine izin veriyor. Bir müşteriye iki kez iade yapılıyor ve bunu aylık toplamlar kontrol edilene kadar kimse görmüyor.",
+    "fix": "Agent her iadeyi taslak olarak hazırlar, sabit bir kontrol onu siparişle karşılaştırır ve her ödemeyi bir kişi onaylar. Agent siparişleri serbestçe okur ama ödeme yapamaz.",
+    "useWhen": [
+      "Sohbet, araçlar, bir iş akışı ya da agent arasında seçim yaparken",
+      "Bir asistan için izinleri ayarlarken",
+      "Döngüye giren ya da bir aramayı tekrar eden bir çalıştırmayı gözden geçirirken",
+      "Paralel agent'lar arasında işi bölerken"
+    ]
+  },
+  "flow": {
+    "title": "Agent döngüsünün tek bir turu",
+    "steps": [
+      {
+        "label": "Hedef ve bağlam",
+        "note": "Model hedefi ve elindekileri okur",
+        "icon": "user"
+      },
+      {
+        "label": "Önerilen eylem",
+        "note": "Tek bir araç için yapılandırılmış bir istek yazar",
+        "icon": "ai"
+      },
+      {
+        "label": "İzin kontrolü",
+        "note": "Uygulama, çağrının çalışıp çalışamayacağına karar verir",
+        "icon": "lock"
+      },
+      {
+        "label": "Araç çalışır",
+        "note": "Araç okur ya da yazar ve bir sonuç döndürür",
+        "icon": "server"
+      },
+      {
+        "label": "Sonuç eklenir",
+        "note": "Sonuç bağlama katılır; döngü hedefte ya da bir sınırda biter",
+        "icon": "branch"
+      }
+    ]
+  },
+  "remember": "Bir agent'ın bir hedef kontrolüne, bir adım sınırına ve herhangi bir yazma, gönderme ya da silme öncesinde bir insana ihtiyacı vardır.",
+  "cheat": [
+    {
+      "q": "Bir araç sunucusunu bağlarken neye karar veriyorsun?",
+      "a": "Bir araç sunucusu, her biri kendi izinlerine sahip bir eylem paketi sunar. Bağlandıktan sonra asistan sunduğu her şeye erişebilir; bu yüzden her aracın haklarını ve açıklamalarını kontrol ederim ve yalnızca dokunabileceği veriyle ilgili güvendiğim sunucuları bağlarım."
+    },
+    {
+      "q": "Bir agent bir dosyayı gerçekten kontrol ettiğini nasıl anlarsın?",
+      "a": "Hangi araç çağrısını yaptığını söylemesini ve okuduğu satırları alıntılamasını isterim, sonra bu satırları dosyayla kendim karşılaştırırım. Agent, hiç açmadığı bir şeyi kontrol ettiğini söyleyebilir; çağrı günlüğü bunu netleştiren kanıttır."
+    },
+    {
+      "q": "Hiç agent kurmayı ne zaman reddedersin?",
+      "a": "Tek bir model çağrısı ve bir kontrol işi çözebiliyorsa. Sabit bir iş akışı test etmesi, açıklaması ve çalıştırması daha kolaydır. Açık bir döngü, yolu bilinmediğinde ve adımlar gerçekten değiştiğinde maliyetini hak eder."
+    },
+    {
+      "q": "İki aracın açıklamaları birbirine benziyor ve agent sürekli yanlış olanı seçiyor. Ne yapmalı?",
+      "a": "Açıklamaları, her aracın tek ve net bir kullanımı olacak ve ne zaman kullanılmayacağını söyleyecek şekilde yeniden yazarım. Sonra aynı görevi yeniden çalıştırır ve doğru aracın her seferinde seçildiğini doğrulamak için çağrı günlüğünü okurum."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Skills vs MCP vs RAG vs Memory: What AI Agents Need to Know",
+      "url": "https://www.youtube.com/watch?v=X4FVEEegCbk",
+      "source": "IBM Technology",
+      "why": "Bir agent'ın bilgi ve eylem edinme yollarını sıralar; böylece bir iş için doğru olanı seçebilirsin.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Tool use overview",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "source": "Claude API docs",
+      "why": "Araç kullanan asistanların izlediği istek ve sonuç döngüsü; sağlayıcının kendi örnekleriyle gösterilmiştir.",
+      "level": "deeper"
+    }
+  ]
+}

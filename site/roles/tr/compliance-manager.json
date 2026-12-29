@@ -1,0 +1,344 @@
+{
+  "id": "compliance-manager",
+  "title": "Compliance Manager",
+  "also": [
+    "Compliance Officer",
+    "Head of Compliance",
+    "Risk ve Uyum Yöneticisi"
+  ],
+  "line": "Düzenleyici fark etmeden önce çalışmayan kontrolleri bulur ve yönetim kurulunun hangi hataları duyması gerektiğine karar verir.",
+  "real": "Politika yazacak birini aramıyorlar. Bir kontrolün çalışıp çalışmadığını test edebilecek, işletmeye bir hatanın gerçeğini dürüstçe söyleyebilecek ve bir düzenleyiciye ne yapıldığını ve neden yapıldığını anlatabilecek birini istiyorlar. İşin büyük kısmı kanıttır: örnekler, kayıtlar, tarihler ve kimin neyi imzaladığı.",
+  "levels": {
+    "junior": "Başkasının yazdığı bir kontrol listesiyle kontrol testleri yapar. Örnekleri çeker, her istisnayı tarihiyle kaydeder ve sahibi düzeltmeyi göstermeden bulguyu kapatmaz.",
+    "mid": "Ödemeler ya da müşteri katılımı gibi bir risk alanına sahiptir. Risk değerlendirmesini iş sahibiyle birlikte yazar, her kontrolün ne sıklıkla test edileceğine karar verir ve hangi hataların tarihli bir plan gerektirdiğini sahibine söyler. Şirketin faaliyet gösterdiği her ülkede hangi kuralların geçerli olduğunu bilir.",
+    "senior": "Uyum programına ve bütçesine sahiptir, hangi bulguların yönetim kuruluna ya da düzenleyiciye gideceğine karar verir. Kontrol tasarımı riski taşıyamıyorsa bir ürün lansmanına hayır der ve kaybedilen geliri yazılı olarak kabul eder."
+  },
+  "rounds": [
+    {
+      "name": "İşe alım uzmanı görüşmesi",
+      "tests": "Politika ile kontrol arasındaki farkı bilip bilmediğin ve kendi test ettiğin bir kontrolü adıyla anıp anamadığın.",
+      "prepare": "Tasarladığın ya da test ettiğin bir kontrolü getir: örnek büyüklüğünü, hataları ve sonradan neyin değiştiğini."
+    },
+    {
+      "name": "Kontrol testi vakası",
+      "tests": "Bir örnek tablosunu nasıl okuduğun, hangi oranı güvenilir bulduğun ve yukarıya ne raporladığın.",
+      "prepare": "Altı kontrollük bir tabloyla çalış. Her hata oranını hesapla, sonra hangisinin yönetim kuruluna gideceğine ve nedenine karar ver."
+    },
+    {
+      "name": "Düzenleyici toplantısı",
+      "tests": "Haber kötü olduğunda bir düzenleyiciyle nasıl konuştuğun ve olguları kendi görüşünden ayırıp ayıramadığın.",
+      "prepare": "Geçmişteki bir olayın olgularını beş satırda yaz: ne oldu, kim biliyordu, ne zaman düzeltildi, ne maliyet getirdi ve neyi değiştirdiniz."
+    },
+    {
+      "name": "Ürün ve mühendislikle çalışma",
+      "tests": "Başkalarının kurduğu bir sistemde, canlıya çıkmadan önce bir kontrolü nasıl devreye aldığın.",
+      "prepare": "Bir kontrolün geç eklendiği, düzeltmesinin ne maliyet getirdiği ve artık kontrolü tasarıma nasıl dahil ettiğin bir vakayı hazırla."
+    },
+    {
+      "name": "Yönetici görüşmesi",
+      "tests": "Bir riski para ve zarar üzerinden değerlendirip değerlendiremediğin ve ne zaman bir lansmanı durduracağını söyleyip söyleyemediğin.",
+      "prepare": "Şirketin en büyük düzenlenmiş faaliyetini, düzenleyicisini ve açık bir bulgusunu bil. Önce ne diyeceğine karar ver."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Hata oranı",
+      "how": "Bir örnekte bulunan kontrol hatalarının, o örnekte test edilen kalem sayısına bölünmesi.",
+      "trap": "Küçük bir örneğin oranı kesin görünür. 40 testte hiç hata olmaması yine de gerçek oranın yaklaşık yüzde 7 olabileceğine izin verir."
+    },
+    {
+      "name": "Güven aralığı",
+      "how": "Örnek büyüklüğü ve bulunan hatalara göre, gerçek hata oranının büyük olasılıkla içinde olduğu aralık.",
+      "trap": "Yalnızca nokta oranını kullanmak, örneğin ne kadar şey söyleyebildiğini gizler. Bu yüzden iki küçük örneği dürüstçe karşılaştıramazsın."
+    },
+    {
+      "name": "Zarar ağırlığı",
+      "how": "Hata başına zararın bir değerlendirmesi: müşterinin parası, yaptırım listesindeki bir taraf ya da eksik bir kayıt.",
+      "trap": "Hata sayısına göre sıralamak, eksik bir hediye kaydını kaçırılan bir yaptırım taramasının üstüne koyar. Bu yanlış sıradır."
+    },
+    {
+      "name": "Düzeltme tarihi",
+      "how": "Sahibinin düzeltmenin yalnızca yapıldığını değil, işe yaradığını gösteren kanıtı sunması gereken gün.",
+      "trap": "Sahibinin takvimine göre belirlenen bir tarih. Tarihi riske göre belirle ve yüksek etkili boşluğu bir sonraki örnek çekilmeden kapat."
+    }
+  ],
+  "words": [
+    {
+      "term": "Control (kontrol)",
+      "meaning": "Bir riski önleyen, tespit eden ya da düzelten belirli bir adım. Adını taşıyan bir sahibi ve bir testi vardır."
+    },
+    {
+      "term": "Policy (politika)",
+      "meaning": "Ne olması gerektiğini söyleyen yazılı bir kural. Kuralın uygulandığına dair kanıt değildir."
+    },
+    {
+      "term": "Risk appetite (risk iştahı)",
+      "meaning": "Yönetim kurulunun her alanda kabul ettiği risk düzeyi. Bir zarar bu soruyu sormaya zorlamadan önce yazılı olur."
+    },
+    {
+      "term": "Sample (örnek)",
+      "meaning": "Test etmek için seçilen kalemler. Yalnızca kolay olanlar değil, tüm popülasyonu temsil edecek şekilde seçilir."
+    },
+    {
+      "term": "Exception (istisna)",
+      "meaning": "Kontrolü karşılamayan, test edilmiş bir kalem. Her istisnanın yalnızca bir sayı değil, bir nedeni olmalı."
+    },
+    {
+      "term": "Root cause (kök neden)",
+      "meaning": "Kontrolün neden başarısız olduğu. Neden sorusunu, cevap bir süreç ya da sistem olana kadar sorarak bulursun, bir kişi olarak değil."
+    },
+    {
+      "term": "Suspicious activity report (şüpheli işlem bildirimi)",
+      "meaning": "Bir banka ya da firmanın kara para aklama şüphesi duyduğunda ulusal finansal istihbarat birimine gönderdiği bildirim."
+    },
+    {
+      "term": "Data subject request (veri sahibi talebi)",
+      "meaning": "Bir kişinin, şirketin hakkında tuttuğu kişisel verileri görmek, düzelttirmek ya da sildirmek için yaptığı talep."
+    },
+    {
+      "term": "Whistleblowing channel (ihbar kanalı)",
+      "meaning": "Personelin olağan hiyerarşinin dışında bir kaygıyı bildirebildiği yol. Bildirenler misilleme karşısında korunur."
+    },
+    {
+      "term": "Three lines of defence (üç savunma hattı)",
+      "meaning": "Riski işletmenin sahiplendiği, uyum biriminin kuralları koyup test ettiği ve iç denetimin ikisini de kontrol ettiği model."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Personel hesap açmadan önce müşterinin kimliğini kontrol ediyor mu, bunu nasıl test ederdin?",
+      "listening": "Net bir popülasyon, rastgele bir örnek ve evet demesini değil, kanıt istemeyi sağlayan bir test.",
+      "answer": "Popülasyonla başlarım: dönemde açılan her hesap. Bunu ekibin listesinden değil, sistemden alırım, çünkü liste zor vakaları dışarıda bırakır. Diyelim 60 hesaplık rastgele bir örnek çekerim. Her biri için kontrolün vaat ettiği kanıtı isterim: belge taraması, kontrol sonucu ve hesap canlıya çıkmadan önceki zaman damgası. Ekibin 'evet' demesi kanıt değildir. Tarama eksikse, hesap iyi olsa bile bu bir istisnadır. Her istisnayı tarihiyle, nedeniyle ve açan kişiyle kaydederim. Sonra örnek için hata oranını ve bunun ima ettiği aralığı hesaplarım. 60 temiz testten sonra kontrolün çalıştığını söylemem. Örneğin neyi gösterebildiğini ve neyi gösteremediğini söylerim.",
+      "followups": [
+        "Popülasyon ekibin tuttuğu bir listeden geliyorsa ne olur?",
+        "60 hesabın 10'unda tarama yok, ama kontroller yapılmış. İstisna mı, değil mi?"
+      ],
+      "redflag": "Kontrolü, ekibe uyup uymadıklarını sorarak test etmek ya da yalnızca bulması kolay hesapları örneklemek."
+    },
+    {
+      "level": "junior",
+      "q": "Bir müşteri yaptırım taraması hatasını bizden önce buldu. İlk 24 saatte ne yaparsın?",
+      "listening": "Önce durdurma, sonra kapsam ve düzenleyici kararını elinde olgularla hukuka bırakma.",
+      "answer": "Önce aynı şeyin bugün tekrar olmasını engellerim, gelecek ay değil. Ödemeler ekibinden, etkilenen alıcıya yapılacak yeni transferleri tutmalarını isterim ve yaptırım listesinin nasıl yüklendiğine bakarım. İkincisi, boşluğun ne kadar uzandığını bulurum. Aynı kural ve aynı dönem için logları ararım ve buna takılan her ödemeyi sayarım. Üçüncüsü, olguları saatleriyle yazarım. Yöneticimi ve hukuk ekibini, dışarıdan kimseyle konuşmadan önce bilgilendiririm. İlk mesajda etkiyi tahmin etmem. Bir düzenleyicinin bilgilendirilip bilgilendirilmeyeceğine ve ne kadar hızlı bildirilmesi gerektiğine hukuk karar verir, çünkü bu ülkeye ve yasaya bağlıdır. Ancak ondan sonra kök nedene bakarım: yüklenmeyen bir liste güncellemesi ya da çok az kaydı eşleştiren bir isim kuralı gibi.",
+      "followups": [
+        "İki ödeme zaten listedeki bir tarafa ulaşmış. Planında ne değişir?",
+        "Hatayı bulan müşteri bir gazeteci. Kim konuşur ve ne zaman?"
+      ],
+      "redflag": "Ödemeler durdurulmadan önce bir özür e-postası ya da kök neden raporu yazmaya başlamak."
+    },
+    {
+      "level": "junior",
+      "q": "Politika ile kontrol arasındaki fark nedir ve denetimde neden önemlidir?",
+      "listening": "Politika ne olması gerektiğini söyler, kontrol bunun gerçekleştiğini gösterir ve denetçi kanıtı arar.",
+      "answer": "Politika kâğıt üzerindeki bir kuraldır. Örneğin: personel yeni bir müşterinin kimliğini hesap açılmadan önce doğrulamalıdır. Kontrol, bunun gerçekleştiğini ve kanıt bıraktığını gösteren adımdır. Sistemin atlanmasına izin vermediği, zaman damgası ve kullanıcı adı olan bir kontrol gibi. Denetçi neredeyse hiç politikanın var olup olmadığını sormaz, çünkü neredeyse her şirketin bir politikası vardır. Hesapları seçer ve kanıtı görmek ister. Kanıt yoksa, politika ne kadar iyi yazılmış olursa olsun o vakada işe yaramaz. Bir politikayı gözden geçirirken her cümleye aynı soruyu sorarım: Bunu kim yapar, ne zaman yapar ve kaydı nerede? Bu soruya cevap veremeyen cümle bir dilektir. Onu yeniden yazar ya da çıkarırım.",
+      "followups": [
+        "Politika var, ama kontrol yalnızca pazartesileri çalışıyor. Kontrol etkili mi?",
+        "Önce hangi kaydı isterdin?"
+      ],
+      "redflag": "İmzalı bir politika belgesini ya da bir eğitim sunumunu kontrol saymak."
+    },
+    {
+      "level": "mid",
+      "q": "Bu çeyrekte beş kontrol testte başarısız oldu. Hangisini yönetim kuruluna bildirirsin ve neden?",
+      "listening": "Etki ile oranı birlikte kullanır ve oranın tek başına neden yetmediğini açıklayabilir.",
+      "answer": "Hata sayısına ya da yüzdeye tek başına bakarak bildirmem. Hata olursa doğuracağı zarara göre sıralarım. Kaçırılan bir yaptırım taraması, listedeki bir tarafa ödeme yapılması anlamına gelebilir ve bu yasal bir ihlaldir. Geç işlenen bir hediye kaydı ise iç bir gevşekliktir. Sonra orana bakarım, çünkü düşük oranlı ama etkisi yüksek bir kontrol, tek bir hatası ciddi olduğunda yine de bir plan ister. Örneklem büyüklüğünü kontrol ederim, çünkü hiç hatası olmayan 40 test çalışan bir kontrolü kanıtlamaz; yalnızca bir aralık verir. Yönetim kuruluna üç şey yazarım: kontrol, örneğiyle birlikte hata oranı ve zarar. Bilmediğimiz şeyleri de söylerim. Örneğin başarısız bir ödemenin listedeki bir tarafa ulaşıp ulaşmadığı gibi. Yüksek etkili hatalar yönetim kuruluna gider, geri kalanı aylık raporda kalır.",
+      "followups": [
+        "En yüksek oranlı kontrolün yasal bir yükümlülüğü yok. Yine de bildirir misin?",
+        "Sahibi, başarısız kalemlerin yanlış alarm olduğunu söylüyor. Ne görmen gerekir?"
+      ],
+      "redflag": "Hataların ne anlama geldiğini sormadan en yüksek hata sayısını yönetim kuruluna göndermek."
+    },
+    {
+      "level": "mid",
+      "q": "Ürün gelecek ay bir özelliği yayına almak istiyor, ama senin incelemen kimlik kontrolünün hazır olmadığını gösteriyor. Ne yaparsın?",
+      "listening": "Ekibe koşullu bir evet yolu sunar, yalnızca hayır demez ve kararı doğru kişiye taşır.",
+      "answer": "İnceleme toplantısından önce ürün lideriyle konuşurum. Böylece kimse boşluğu yöneticilerin önünde ilk kez öğrenmez. Boşluğu ürünün dilinde anlatırım: Lansman, kontrolümüzün henüz doğrulayamadığı bir gruba hesap açtırır ve burada bir hata bir yazılım hatası değil, bir ihlaldir. Sonra seçenekler sunarım: sınırlı bir grupla ve manuel incelemeyle lansman, ya da kontrol hazır olana kadar erteleme. Tek başıma karar vermem. Ürün lideri yine de yayınlamak isterse karar, görüşümü kayda geçirerek ve kalan riski adıyla yazarak risk komitesine gider. Görevim toplantıyı kazanmak değil, ödünleşmeyi görünür kılmaktır. Üzerinde anlaşılan koşulu takip ederim ve lansmanı onuncu günde, ilk gerçek hesaplar açıldığında kontrol ederim.",
+      "followups": [
+        "Ürün lideri, sağlayıcı öyle dediği için kontrolün sorunsuz olduğunu söylüyor. Cevabın ne?",
+        "Komite lansmanı onaylıyor. İşinde ne değişir?"
+      ],
+      "redflag": "E-postayla lansmanı engellemek ya da riski yazmadan canlıya çıkmasına izin vermek."
+    },
+    {
+      "level": "mid",
+      "q": "Testinin, sahibinin söylediğinden daha zayıf çıktığı bir kontrolü anlat.",
+      "listening": "Somut bir hata, tabloyu değiştiren kanıt ve sonrasında sahibin nasıl ele alındığı.",
+      "answer": "Cevabı gerçek bir testten, sayılarla kur. İddiayla başla, örneğin her tedarikçi banka değişikliğinin bilinen bir numaraya geri aramayla doğrulandığı. Sonra çektiğin örneği ve istediğin kanıtı anlat. İyi bir örnek: Üç aylık 30 tedarikçi değişikliğini örnekledin, dördünde geri arama kaydı yoktu, oysa sahibi kontrolün etkili olduğunu bildirmişti. Sonraki adım: dört kaydı sahibe gösterdin, çağrı kayıtlarını istedin ve bir tarihle düzeltme üzerinde anlaştınız. Sonra bulguyu anlat: Kontrol eski tedarikçiler için çalışıyordu, yeniler için çalışmıyordu, çünkü form yeniler için soruyu sormuyordu. Son olarak test planındaki değişikliği ve düzeltmeden sonraki yeniden testi anlat.",
+      "followups": [
+        "Sahibin senden dört vakayı çıkarmanı istiyor. Ne dersin?",
+        "Düzeltmenin işe yaradığını, yalnızca yapıldığını değil, nereden bilirsin?"
+      ],
+      "redflag": "Rakamsız bir hikâye anlatmak ya da sahibini adıyla suçlamak."
+    },
+    {
+      "level": "senior",
+      "q": "Gelecek yıl için uyum ekibinin büyüklüğüne ve bütçesine nasıl karar verirsin?",
+      "listening": "Geçen yılın kadro sayısından değil, risk envanterinden ve düzenleyicinin beklentilerinden başlar.",
+      "answer": "Geçen yılın bütçesinden değil, risklerden başlarım. Düzenlenmiş faaliyetleri, her birindeki müşterileri ve ülkeleri, geçerli kuralları listelerim. Sonra her riski olasılık ve zarara göre puanlarım, hangi kontrollerin var olduğuna ve hangilerinin test edildiğine bakarım. Boşluklar insan ihtiyacını gösterir. Sahibi ve testi olmayan bir kontrol, bugün bir analist eklemenin maliyetinden daha fazlasına sonra mal olur. Planı, düzenleyicinin bizim büyüklükteki bir firmadan beklediğini kendi rehberinden okuyarak karşılaştırırım. Yönetim kuruluna iki seçenek sunarım: kurallar içinde kalmamızı sağlayan asgari düzey ve kabul edilen risk iştahının gerektirdiği düzey. Ödünleşmeyi görünür kılarım. Daha ucuz seçeneği seçersek ve altıncı ayda bir kontrol başarısız olursa ne olacağını da dahil ederim.",
+      "followups": [
+        "Yönetim kurulu daha ucuz seçeneği istiyor. Hangi riskleri yazılı olarak kabul edersin?",
+        "Kadronun yeterli olduğunu nasıl gösterirsin?"
+      ],
+      "redflag": "Arkasında bir risk envanteri olmadan gelirin sabit bir yüzdesini ya da bir benchmark anketini cevap olarak vermek."
+    },
+    {
+      "level": "senior",
+      "q": "Bir ürün hattı çok kazandırıyor ama senin çok yüksek bulduğun bir riski var. Lideriyle bu konuşmayı nasıl yaparsın?",
+      "listening": "İş kararını uyum kararından ayırır ve kalan riski yazılı hâle getirir.",
+      "answer": "Ürün, işin kararıdır. Uyum riski de yalnızca benim kabul edeceğim bir şey değildir, ama açıkça yazılmalıdır. Önce ürünün ne kazandırdığını, kontrollerinin işletme maliyetinin ne olduğunu ve en kötü senaryonun nasıl göründüğünü sorarım. Sonra riskin azaltılıp azaltılamayacağına bakarım: daha az ülke, daha düşük limitler ya da büyük vakalarda manuel inceleme. Risk kalırsa, sahibinin adıyla, kabul ettiğimiz limitle ve gözden geçirme tarihiyle yazılı olarak kaydederim. Kararı liderle tek başıma vermek yerine risk komitesine taşırım. 'Düzenleyici bunu sevmez' gibi belirsiz uyarılardan kaçınırım. Hangi kuralın söz konusu olduğunu, kaç müşteriyi etkilediğini ve düzenleyicinin yayımladığı cezayı söylerim.",
+      "followups": [
+        "Lider, düzenleyicinin bu ürüne hiç bakmadığını söylüyor. Cevabın ne?",
+        "Komite riski yazılı olarak kabul ediyor. Bundan sonra neyi izlersin?"
+      ],
+      "redflag": "Düzenleyici hakkında bir his üzerinden tartışmak ya da ürünün yazılı bir sahibi olmadan çalışmasına izin vermek."
+    },
+    {
+      "level": "senior",
+      "q": "Programın bir yıl boyunca ciddi bir hatayı kaçırdı. Yönetim kurulu kimin sorumlu olduğunu soruyor. Ne dersin?",
+      "listening": "Hatayı, tek bir kişiyi suçlamadan üstlenir, sistemdeki boşluğu adlandırır ve neyin değiştiğini gösterir.",
+      "answer": "Programın bunu kaçırdığını ve programdan sorumlu olanın ben olduğumu söylerim. Testi yapan analistle başlamam, çünkü testin tasarımı boşluğun geçmesine izin verdi: Yeni bir ürün hattını dışarıda bırakan bir listeden örnek almıştık, bu yüzden örnek temiz görünüyordu. Hatanın ne maliyet getirdiğini, düzenleyicinin neyi bildiğini ve onlara ne zaman haber verdiğimizi açıklarım. Sonra değişikliği gösteririm: örnek artık sistem çıktısından geliyor, yeni ürün kapsamda ve her çeyrek örnek seçimini ikinci bir kişi kontrol ediyor. Bir yıllık geçmişi, etkilenen vaka sayısıyla birlikte dürüstçe raporlarım. Son olarak söz veremeyeceğimi söylerim: başka bir boşluk olmadığını garanti edemem. Altı ay sonra yeniden test önerir ve yönetim kuruluna o testin neyi gösterip neyi göstermeyeceğini söylerim.",
+      "followups": [
+        "Yönetim kurulu neden daha önce görmediğini soruyor. Dürüst cevap ne?",
+        "Ürün hattı uyum incelemesi olmadan lanse edildi. Bu kimin hatası?"
+      ],
+      "redflag": "Tek bir çalışanı suçlamak ya da bunun bir daha olmayacağına söz vermek."
+    }
+  ],
+  "case": {
+    "title": "Hangi hata yönetim kuruluna gider?",
+    "minutes": 30,
+    "brief": "Katı bir kara para aklamayı önleme (AML) yasası olan bir ülkede bir bankanın uyum ekibine katılıyorsun. Üç aylık kontrol testi altı kontrolü kapsadı. Tablo test edilen örneği, bulunan hataları ve kontrol sahibinin kaydettiği etkiyi gösteriyor. Operasyon başkanı en kötü oranın uyarı birikimi olduğunu söylüyor ve bunu önce yönetim kuruluna raporlamak istiyor.",
+    "table": {
+      "head": [
+        "Kontrol",
+        "Sorumlu",
+        "Örnek",
+        "Hata",
+        "Etki"
+      ],
+      "rows": [
+        [
+          "Hesap açmadan önce kimlik kontrolleri",
+          "Onboarding lideri",
+          "120",
+          "9",
+          "Yüksek"
+        ],
+        [
+          "Yeni alıcılar için yaptırım taraması",
+          "Ödemeler lideri",
+          "400",
+          "6",
+          "Yüksek"
+        ],
+        [
+          "30 gün içinde kapatılan şüpheli işlem uyarıları",
+          "Finansal suç ekibi",
+          "200",
+          "22",
+          "Orta"
+        ],
+        [
+          "Hediye ve ağırlama kaydı",
+          "Satış direktörü",
+          "150",
+          "15",
+          "Düşük"
+        ],
+        [
+          "30 gün içinde yanıtlanan veri sahibi talepleri",
+          "Gizlilik sorumlusu",
+          "60",
+          "5",
+          "Orta"
+        ],
+        [
+          "Üç aylık erişim incelemeleri",
+          "BT güvenliği",
+          "40",
+          "0",
+          "Orta"
+        ]
+      ]
+    },
+    "ask": "Hangi hatayı önce yönetim kuruluna bildirirsin, diğerleri için ne dersin? Gelecek çeyrek takip edeceğin tek ölçüyü söyle.",
+    "points": [
+      "Her kontrolün hata oranını hesaplar: kimlik kontrolleri yüzde 7,5, yaptırım taraması yüzde 1,5, uyarılar yüzde 11, hediye kaydı yüzde 10, veri talepleri yüzde 8,3, erişim incelemeleri yüzde 0.",
+      "Önce etkiye göre sıralar: yüksek etkili iki kontrol, kimlik kontrolleri ve yaptırım taraması yönetim kuruluna gider. Yaptırım taraması altı kontrol arasında ikinci en düşük orana sahip olsa da.",
+      "40 erişim incelemesinde 0 hatanın, gerçek hata oranının yaklaşık yüzde 7 olabileceğine yine de izin verdiğini fark eder. Yani sıfır, kanıt değildir.",
+      "Tek bir yaptırım hatasının ne anlama geldiğini sorar: listedeki bir tarafa fon gidip gitmediğini, hangi yasal yükümlülüğün geçerli olduğunu ve düzenleyiciye bildirimi kimin kararlaştıracağını.",
+      "22 geç uyarının orta olarak derecelendirilmesini sorgular, çünkü bunu sahibi belirlemiştir ve geç bir uyarı, yetkililere geç bir bildirim anlamına gelebilir.",
+      "Gelecek çeyrek için tek bir ölçüyle bitirir: örneğin 1.000 ödemedeki yaptırım hatası sayısı. Bir de sonraki örneğin tarihini verir."
+    ],
+    "model": "Yaptırım taraması ile kimlik kontrollerini önce yönetim kuruluna bildirirdim, çünkü ikisi de yüksek etkili. Yaptırım taraması 400 ödemede 6 kez hata verdi, bu yüzde 1,5 eder. Oran düşük, ama her hata listedeki bir tarafa yapılmış bir ödeme olabilir. Altı hatadan herhangi birinin listedeki bir tarafa ulaşıp ulaşmadığını öğrenirim ve düzenleyiciye bildirilip bildirilmemesine hukuk karar verir. Kimlik kontrolleri 120 hesapta 9 kez başarısız oldu, bu yüzde 7,5. Yani bazı hesaplar, doğrulamadığımız kişiler için açık olabilir. Uyarı birikimi en yüksek orana sahip: 200 uyarıdan 22'si geç kapatıldı, yani yüzde 11. Sahibi bunu orta olarak derecelendirmiş ve bu dereceyi kabul etmeden önce test ederim. Geç bir uyarı, kendi başına bir ihlal olan geç bir bildirime dönüşebilir. Bu yüzden 22 vakanın kaçının bildirime yol açtığını ve herhangi birinin yasal süreyi kaçırıp kaçırmadığını sorarım. Biri kaçırdıysa bu da yönetim kuruluna gider. Hiçbiri kaçırmadıysa ekip bir kadro planı getirir. Hediyeler ve veri talepleri, bir sahip ve tarihle aylık raporda kalır. 40 erişim incelemesinde sıfır hata iyi bir haber, ama bir kanıt değil. Gelecek çeyrek, yaptırım hatalarını 1.000 ödemede aynı yöntemle örneklenmiş olarak takip ederim. Bu testte bu oran 15'tir.",
+    "trap": "En kötü oran en büyük sorun gibi görünür. Nadir bir yaptırım hatası yine de bir ihlal olabilir ve etki derecesi, test edilene kadar yalnızca sahibinin görüşüdür."
+  },
+  "proof": [
+    "Test ettiğin bir kontrolü anlatan tek sayfa: kontrol, örnek, hatalar, kök neden ve düzeltme. Müşteri adlarını çıkar.",
+    "Yayımlanmış bir standardın, örneğin ISO 37301'in bir maddesi üzerine kısa bir boşluk analizi. Hangi kanıtı ve neden isteyeceğini göster.",
+    "Gerçek ya da varsayımsal bir ihlal için yazdığın yazılı bir eskalasyon: ilk 48 saat, karar sahipleri ve bilmediğin şeyler."
+  ],
+  "ai": {
+    "helps": "AI, bir örnekte eksik alanları kontrol etmekte, bir kontrol açıklaması taslağı yazmakta ve bir düzenleyicinin soracağı soruları listelemekte hızlıdır. Kararın etrafındaki kâğıt işinde saatler kazandırır.",
+    "breaks": "Düzenleyici kurallar uydurur, bir politika var diye bir kontrolü etkili sayar ve genel bir risk puanı verir. Hangi ülkenin yasasının geçerli olduğunu ya da yaptırım listesinin geçen cuma değiştiğini bilmez.",
+    "prompt": "Düzenlenmiş bir şirket için kontrolleri test eden bir uyum denetçisisin.\n\nBağlam: Biz [ülke]'de [işletme türü] olarak faaliyet gösteriyoruz ve [düzenleyici] tarafından denetleniyoruz. Kontrol: [kontrol adı]. Sorumlu: [rol]. Örnek: [yöntem] ile çekilmiş [sayı] kalem. Hata: [sayı], şu nedenlerle: [nedenler]. Başarısızlığın etkisi: [açıklama].\n\nŞunları sırayla yap:\n1. Hata oranını ve bunun için yüzde 95 güven aralığını hesapla. Formülü ve girdileri göster.\n2. Örneğin kontrolün çalıştığı iddiasını destekleyip desteklemediğini ve oranın yüzde [sayı]'in altında olduğunu göstermek için hangi örneklem büyüklüğünün gerektiğini söyle.\n3. Bu sonucun bizi yanıltabileceği üç yolu listele.\n4. Yönetim kurulu için tek cümle yaz: kontrol, oran, etki ve karar.\n\nEksik bir sayı varsa bana sor. Bir düzenlemeyi adını ve maddesini vermeden alıntılama.",
+    "check": [
+      "Oranı ve aralığı bir tabloda yeniden hesapla, sonucu asistanın verdiğiyle karşılaştır.",
+      "Adını verdiği her kural için düzenleyicinin kendi metnini aç. Orada bulamadığın kuralı sil.",
+      "Bir hata yanlış alarm olarak çıkarılırsa cevabın değişip değişmediğini sor ve sahibin bunun için kanıtı olup olmadığına bak."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Bir kontrol hatası düzenleyiciye ne zaman bildirilir, bu kararı kim verir ve bu daha önce kaç kez oldu?",
+      "why": "Karar sahibini kimse söyleyemiyorsa şirket geç ve baskı altında karar verir."
+    },
+    {
+      "q": "Hiçbir şey bulmayan son kontrol testini göster. Gerçek bir geçiş olduğunu nereden biliyordun?",
+      "why": "Kimsenin kontrol etmediği bir örnekten gelen geçiş yaygın bir hatadır. Cevap, ekibin testi de test edip etmediğini gösterir."
+    },
+    {
+      "q": "Kontrollerinden hangisinin sahibi, test sonucunu hiç görmedi?",
+      "why": "Geri bildirimsiz sahiplik, kontrollerin çürüdüğü yerdir. Soru, ekibin uyumu nasıl ele aldığını söyler."
+    }
+  ],
+  "plan": [
+    "1. gün: GDPR metnini ve bir ulusal kara para aklamayı önleme rehberini oku. Sonra ödeme ekibini ve müşteri veri ekibini etkileyen üç yükümlülüğü listele.",
+    "2. gün: Bu sayfadaki vakayı 30 dakikada çöz. Her oranı bakmadan yeniden hesapla ve cevabını maddelerle karşılaştır.",
+    "3. gün: Kendi işinden iki hikâye yaz: gerçek bir hata bulan test ettiğin bir kontrol ve çok erken onayladığın bir kontrol.",
+    "4. gün: Bir sayfalık test planı yaz: popülasyon kaynağı, örnek, istisna kuralı ve karar tarihi. Örneklem büyüklüğünü alan dışından birine sesli anlat.",
+    "5. gün: Üç soruyu her biri 90 saniye sürecek şekilde sesli cevapla, kendini kaydet ve bir olgu ya da karar vermeyen her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Bir kontrolün gerçekten çalışıp çalışmadığını test etmeyi ve kanıtı göstermeyi öğrenirsin: örnekler, kayıtlar, tarihler ve kimin imzaladığı.",
+    "take": [
+      { "skill": "Örnekle kontrol testi", "use": "Yeni müşterilerden bir örnek seç ve her kimlik kaydını dosyayla karşılaştır; sahibinin sözüne değil. Başarısız olan sayıyı, az da olsa, yaz." },
+      { "skill": "Etkiye göre risk derecelendirme", "use": "Her başarısız kontrolü kaç kez hata verdiğine değil, etkisine göre derecelendir. Yaptırım taraması (sanctions screening) gibi birkaç hata, uyarı birikiminden daha ağır olabilir." },
+      { "skill": "Politika ile kontrol farkı", "use": "Politikayı kural, kontrolü ise kuralın çalıştığını gösteren adım olarak yaz. Kendi işin için bu kontrolün kaydını kimin tuttuğunu yaz." }
+    ],
+    "gap": "Bu iş sana kontrolleri test etmeyi ve kanıt tutmayı öğretir. Bir işi büyütmeyi, müşteri kazanmayı ya da hangi riski alacağına karar vermeyi öğretmez.",
+    "business": ["bookkeeping", "office-automation"],
+    "first": "Evinde zaten uyduğun bir kuralı seç, örneğin fişleri saklamayı; üç gerçek örneği bu kurala göre tarihleriyle kontrol et."
+  },
+  "sources": [
+    {
+      "title": "Justice Manual 9-28.000, Principles of Federal Prosecution of Business Organizations",
+      "url": "https://www.justice.gov/jm/jm-9-28000-principles-federal-prosecution-business-organizations",
+      "evidence": "is the program adequately resourced and empowered to function effectively",
+      "why": "ABD savcısının bir uyum programının etkili çalışıp çalışmadığını kaynaklarına ve sonuçlarına bakarak nasıl değerlendirdiğini gösterir."
+    },
+    {
+      "title": "Art. 5 GDPR, principles of processing personal data",
+      "url": "https://gdpr-info.eu/art-5-gdpr/",
+      "evidence": "be able to demonstrate compliance with, paragraph 1",
+      "why": "Hesap verebilirlik ilkesini koyar: şirket kurallara uyduğunu kanıtlayabilmelidir. Bu ilke her gizlilik kontrolü testini yönlendirir."
+    },
+    {
+      "title": "Money laundering regulations: who needs to register, GOV.UK",
+      "url": "https://www.gov.uk/guidance/money-laundering-regulations-who-needs-to-register",
+      "evidence": "the provision of training and the application of your businesses policies",
+      "why": "Birleşik Krallık'ta hangi işletmelerin kara para aklamayı önleme denetimine kayıt olması gerektiğini anlatır, böylece hangi kontrollerin geçerli olduğunu bilirsin."
+    }
+  ]
+}

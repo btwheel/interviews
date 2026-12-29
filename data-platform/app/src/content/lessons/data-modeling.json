@@ -1,0 +1,223 @@
+{
+  "quiz": [
+    {
+      "id": "data-modeling-q1",
+      "q": "A team wants to keep the source event rows exactly as received. Then a transformation bug can be fixed later by rebuilding the curated tables. Which layer does this?",
+      "options": [
+        "The curated mart, because it holds the final numbers",
+        "The staging view, because it is rebuilt on every run",
+        "The raw layer, append-only with load metadata",
+        "The BI cache, because it stores the last query result"
+      ],
+      "answer": 2,
+      "explain": "Raw keeps every source event unchanged. That makes replay possible. The curated mart is built from raw, so it can be rebuilt. Staging is a temporary view of the latest versions, so it cannot restore the history. A BI cache is not a data layer.",
+      "concept": "raw and staging layers"
+    },
+    {
+      "id": "data-modeling-q2",
+      "q": "Which grain statement describes the fact_trades table correctly for an order that was filled in three pieces?",
+      "options": [
+        "One row per order, with the total quantity",
+        "One row per execution (fill), so the order produces three rows",
+        "One row per user per day, with the sum of notional",
+        "One row per instrument per day, with the count of users"
+      ],
+      "answer": 1,
+      "explain": "The grain is one execution. A fill made in three pieces has three execution rows. Each row has its own quantity and price. A per-order or per-day grain would merge the fills. That loses the detail needed for notional and audit.",
+      "concept": "grain statement"
+    },
+    {
+      "id": "data-modeling-q3",
+      "q": "Why should dim_user use a surrogate user_key as the primary key when it stores history with SCD type 2?",
+      "options": [
+        "Surrogate keys are required by the SQL standard for all tables",
+        "Surrogate keys make the table smaller than a text key in every case",
+        "The warehouse cannot store the user_id as a bigint",
+        "The natural user_id repeats for every version of the user, so it cannot identify one version alone"
+      ],
+      "answer": 3,
+      "explain": "Every version of a user has the same natural user_id. So the natural key cannot be the primary key of a version table. The surrogate user_key identifies one version. The fact table stores that key. The other options are either not required or not the reason.",
+      "concept": "surrogate keys"
+    },
+    {
+      "id": "data-modeling-q4",
+      "q": "A user changes tier on 10 March. A trade executed on 5 March must keep the old tier in reports. Which join achieves this?",
+      "options": [
+        "Join the fact to the current dim_user row only, with is_current = true",
+        "Join on user_id and the validity interval, where executed_at is at or after valid_from and before valid_to",
+        "Join on user_id and order by valid_to descending, taking the first row",
+        "Join on user_id and take the row with the highest user_key"
+      ],
+      "answer": 1,
+      "explain": "A point-in-time join uses the interval that was valid at the event time. The current-row join gives the new tier to old trades. Ordering by valid_to or taking the highest key does not check the event time. So they can pick the wrong version.",
+      "concept": "SCD type 2"
+    },
+    {
+      "id": "data-modeling-q5",
+      "q": "A MERGE load is run twice on the same staging data. What must be true for the second run to change nothing?",
+      "options": [
+        "Each target row must match at most one source row, and an update must happen only when the source version is newer",
+        "The target table must be empty before each run",
+        "The job must delete the fact table before inserting",
+        "The source must have no duplicate timestamps at all"
+      ],
+      "answer": 0,
+      "explain": "Idempotence needs a unique match for each key. It also needs a guard that skips older or equal versions. A MERGE fails when several source rows match one target row. So the staging input must be unique per key. Deleting the table first would lose history. Empty targets are not required.",
+      "concept": "idempotent MERGE"
+    },
+    {
+      "id": "data-modeling-q6",
+      "q": "A trade correction arrives 5 days after the original event. The load only processes source updates from the last 48 hours. What is the right response?",
+      "options": [
+        "Ignore it, because the load is idempotent and nothing changes",
+        "Change executed_at to the correction time so the load picks it up",
+        "Backfill the affected days, because the watermark lookback has moved past the correction",
+        "Delete the 48-hour lookback so every row is reconsidered daily forever"
+      ],
+      "answer": 2,
+      "explain": "The correction is outside the lookback, so the incremental load will not see it. Rebuilding the affected days from raw fixes the result. Changing executed_at corrupts the event time. Removing the lookback makes every daily run scan all history.",
+      "concept": "late data and backfill"
+    },
+    {
+      "id": "data-modeling-q7",
+      "q": "A team wants to rename the column notional to traded_value in a table that three dashboards read. Which change pattern is safest?",
+      "options": [
+        "Rename the column in one statement and fix the dashboards afterwards",
+        "Drop notional and add traded_value with the same values, then hope the dashboards are updated",
+        "Rename the table and keep notional as a view that is never used",
+        "Add traded_value next to notional, backfill it, switch readers, then remove notional"
+      ],
+      "answer": 3,
+      "explain": "Expand and contract adds the new column. It fills the column, moves the readers, and removes the old column last. A one-step rename breaks the readers at once. Dropping first loses data. A view that nobody uses does not help the readers move.",
+      "concept": "expand and contract"
+    },
+    {
+      "id": "data-modeling-q8",
+      "q": "The quality check for yesterday's trade count compares it with a 14-day baseline that includes yesterday. What is the problem?",
+      "options": [
+        "The anomaly can hide itself, because the day being tested is part of the average it is compared against",
+        "The baseline is too large to compute in SQL",
+        "The check runs on a stale replica",
+        "Yesterday is always a weekend, so the baseline is meaningless"
+      ],
+      "answer": 0,
+      "explain": "Including the day in its own baseline pulls the average toward the anomaly. It also makes the standard deviation larger. So a real spike can pass the check. The baseline must leave out the tested day. The other options describe problems that are not the core flaw.",
+      "concept": "data-quality checks"
+    }
+  ],
+  "interview": [
+    {
+      "id": "data-modeling-i1",
+      "level": "warm-up",
+      "q": "What is a star schema, and why do analytics teams use it?",
+      "keyPoints": [
+        "One fact table at the center holds measures and foreign keys",
+        "Dimensions around it hold descriptive details, joined in one step",
+        "Simple, shallow joins that columnar engines handle well",
+        "Consistent definitions and easier self-service for analysts"
+      ],
+      "strongAnswer": "A star schema has one fact table in the middle, with dimension tables around it. The fact holds the measures, such as quantity, notional and fees. It also holds foreign keys to each dimension. Dimensions hold the descriptive details, such as user tier, instrument symbol and calendar day. Every dimension joins to the fact in one step. So queries stay short and predictable. This helps analysts, because they know where a measure lives and how to slice it. It also helps engines, because the join pattern is regular. The fact can be scanned in a columnar format. The cost is some repeated data in the dimensions. You also need to keep the grain of the fact clear.",
+      "followUps": [
+        "What is the difference between a star and a snowflake schema?",
+        "Why does the grain of the fact table matter so much?"
+      ],
+      "mistakes": [
+        "Describing a star schema as any set of joined tables without the fact and dimension roles",
+        "Saying dimensions should be normalized to save space"
+      ]
+    },
+    {
+      "id": "data-modeling-i2",
+      "level": "core",
+      "q": "How would you model a trade fact table for a brokerage app, and what would you write as the grain?",
+      "keyPoints": [
+        "State the grain first: one row per execution, not per order or per day",
+        "Foreign keys to user, instrument and date dimensions, using surrogate keys",
+        "Measures such as quantity, price and notional, defined once with rounding rules",
+        "A unique constraint on the natural execution id to enforce the grain"
+      ],
+      "strongAnswer": "I would write the grain first: one row per execution. An execution is one fill of one order. An order filled in three pieces gives three rows, so each fill keeps its own price and quantity. The fact holds the execution id as a unique natural key. It also holds foreign keys to dim_user, dim_instrument and dim_date. And it holds the measures quantity, price and notional. I would store notional instead of computing it in every query. The rounding rule is fixed in the load. The dimensions carry the descriptive details. dim_user is versioned, because tier changes over time. So the fact points to the version that was valid at execution time. Status describes the lifecycle, so I would keep the latest status in the fact or in an order dimension. I would also state which one in the contract. Every measure is additive at this grain. The distinct counts are computed in the marts.",
+      "followUps": [
+        "How do you handle a fill that is later corrected?",
+        "Where would you put the order status if orders have their own lifecycle?"
+      ],
+      "mistakes": [
+        "Choosing the order as the grain and losing the individual fills",
+        "Leaving the grain implicit, so analysts guess what a row means"
+      ]
+    },
+    {
+      "id": "data-modeling-i3",
+      "level": "core",
+      "q": "How do you make an incremental warehouse load safe to re-run?",
+      "keyPoints": [
+        "Match on a business key and use MERGE or INSERT ... ON CONFLICT",
+        "Guard updates with the source timestamp so older versions never overwrite newer ones",
+        "Ensure the staging input is unique per key",
+        "Use a watermark with a lookback for late rows, and rebuild partitions for corrections"
+      ],
+      "strongAnswer": "I make the load idempotent by matching on the business key, not on a generated id. In PostgreSQL 15 and later I use MERGE. Before that, I use INSERT ... ON CONFLICT. The update runs only when the source row is newer than the stored row, judged by source_updated_at. That guard means a replayed or older event changes nothing. The staging input must be unique per key. A MERGE fails when two source rows match the same target row. So I remove duplicates by key and keep the latest version. For late data, I load by source update time with a lookback window. So a correction that changes a row is picked up. Corrections older than the lookback go through a rebuild of the affected days. That keeps the daily path and the backfill path the same code.",
+      "followUps": [
+        "What happens to a row deleted in the source?",
+        "How large should the lookback window be, and who decides?"
+      ],
+      "mistakes": [
+        "Using a plain INSERT and relying on the orchestrator never to retry",
+        "Matching on event time instead of the source update time for corrections"
+      ]
+    },
+    {
+      "id": "data-modeling-i4",
+      "level": "core",
+      "q": "A product manager asks why last month's report changed after a user moved to a higher tier. How do you explain and prevent it?",
+      "keyPoints": [
+        "The dimension was overwritten (SCD type 1), so the join used the current tier",
+        "SCD type 2 keeps versions with valid_from and valid_to",
+        "Facts join to the version valid at the event time",
+        "Current reports use is_current, historical reports use point-in-time joins"
+      ],
+      "strongAnswer": "The likely cause is that the user dimension was overwritten when the tier changed. Any report that joins the trades to the current user row now shows the new tier for old trades. So last month's numbers moved. To prevent this, I would version the user dimension with SCD type 2. Each change closes the old row with a valid_to. It opens a new row with a valid_from. The fact load then finds the user key with a point-in-time join. So each execution keeps the version that was valid when it happened. For reports that should show the user's current tier, the query filters on is_current. I would also state in the data contract which attributes are historical and which are current. That makes the choice clear for each field.",
+      "followUps": [
+        "Which attributes would you keep as type 1, and why?",
+        "How do you backfill type 2 history for a dimension that was overwritten in the past?"
+      ],
+      "mistakes": [
+        "Saying the report is wrong and recomputing it with the new tier",
+        "Adding a timestamp column to the fact but still joining to the current dimension row"
+      ]
+    },
+    {
+      "id": "data-modeling-i5",
+      "level": "deep",
+      "q": "Design the data-quality and freshness checks for a trades warehouse that feeds a regulator report and an internal dashboard. What runs, what blocks, and what alerts?",
+      "keyPoints": [
+        "Key and measure checks (not null, unique, referential, accepted values) that block publication",
+        "A freshness SLI with an SLO, and an alert when the SLO is at risk",
+        "A volume anomaly check against a baseline that excludes the tested day",
+        "Checks run inside the load job, results are stored, and a failed check stops the mart refresh",
+        "A data contract with an owner, a grain, a time zone and a breaking-change policy"
+      ],
+      "strongAnswer": "I would split the checks by what they protect. Blocking checks run inside the load job. They stop the publish step when they fail. These are: not null on keys and measures, uniqueness of the execution id, referential checks that every user and instrument resolves, and accepted values for status. A failed blocking check keeps the previous mart version live. So the regulator report never shows partial data. Freshness is an SLI: the age of the latest successful load. The SLO is a target, such as 95 percent of days under 60 minutes. The alert fires before the target is missed, not after. A volume anomaly check compares yesterday's count with a baseline that leaves out yesterday. It alerts rather than blocks. A real market event can be a legitimate spike. The results are stored in a table, so the trend is visible. The data contract names the owner, the grain, the business time zone, the freshness SLA and the rule for breaking changes.",
+      "followUps": [
+        "Which checks would you run on the raw layer, and which only on the curated layer?",
+        "How do you tell a real volume spike from a pipeline duplicate?"
+      ],
+      "mistakes": [
+        "Running checks by hand and calling the pipeline tested",
+        "Making the volume check block publication, so a real market spike blocks the report"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Star schema, idempotent MERGE and SCD type 2 in local PostgreSQL",
+    "steps": [
+      "Create the curated schema and the DDL for dim_date, dim_instrument, dim_user (SCD type 2) and fact_trades from the walkthrough",
+      "Add three users, two instruments and the test dates. Create raw.trade_events with six events, including one correction with a higher source_updated_at",
+      "Run the staging view and the MERGE load once, and write down the fact row count",
+      "Run the same MERGE again without changing data. Confirm the row count and loaded_at are unchanged",
+      "Change one user's tier in stg.users and run the SCD type 2 update. Confirm the old version is closed. Confirm a trade executed before the change still joins to the old tier",
+      "Run the five quality checks. Insert one row with status pending, and show that the accepted-values check returns 1"
+    ],
+    "evidence": "The CREATE TABLE statements, the MERGE statement, the two row counts from steps 3 and 4, the two dim_user rows from step 5, and the output of the quality checks from step 6"
+  }
+}

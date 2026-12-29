@@ -1,0 +1,196 @@
+{
+  "id": "niche-software",
+  "title": "Small software for one trade",
+  "line": "Solve one repeated problem of one trade with a small web tool that people pay for every month.",
+  "sell": "A tool that does one job: job sheets for electricians, booking rules for a dog groomer, stock alerts for a small bakery. The buyer is an owner who keeps it in a spreadsheet or on paper. You remove double entry and forgotten steps. A monthly fee replaces the hours they lose.",
+  "now": "Coding assistants let one person build a working first version in weeks, even with modest programming skill. They do not decide which problem is worth paying for, secure other people's data or handle the call at 8 am. Because building is cheaper, many similar tools appear, so knowing the trade matters more.",
+  "fit": {
+    "good": [
+      "You have worked in the trade or can sit beside someone who does for a week.",
+      "You can program a little and are willing to read your own code and fix it.",
+      "You can stay patient through months with a handful of paying users."
+    ],
+    "bad": [
+      "You want to build first and find customers later.",
+      "You cannot take responsibility for storing somebody's customer records."
+    ]
+  },
+  "money": {
+    "how": "A monthly or yearly subscription per business. Costs are hosting, model or message fees, payment fees, support hours and the time to keep it secure. Count support per customer before you set a price.",
+    "first": "One business pays for the first month after using a rough version on real work."
+  },
+  "test": {
+    "do": [
+      "Choose one trade and watch three people do the repeated task, noting each step.",
+      "Do the job for one of them by hand or with a spreadsheet for a week.",
+      "Show a clickable sketch and ask what they would stop using if it existed.",
+      "Ask for payment before you build: I will have version one in three weeks, the first month costs [price].",
+      "Build only the one job and have the person use it on Monday."
+    ],
+    "pass": "Three businesses pay in advance and at least two keep using it for a month.",
+    "stop": "Users like the demo but will not pay, or each one needs a different product."
+  },
+  "steps": [
+    {
+      "title": "Manual first",
+      "do": "Deliver the result by hand for one or two customers and note each case.",
+      "ai": "Drafts scripts for the steps you repeat.",
+      "you": "Talks to the users and records the exceptions."
+    },
+    {
+      "title": "Version one",
+      "do": "Build the single job with login, export and backup, and nothing else.",
+      "ai": "Writes code and tests from your description.",
+      "you": "Reads the code, checks access rules and restores a backup."
+    },
+    {
+      "title": "Charge and keep",
+      "do": "Turn on subscriptions and watch who stops using it in the first weeks.",
+      "ai": "Summarizes support messages and usage into one weekly note.",
+      "you": "Calls the people who leave and asks why."
+    },
+    {
+      "title": "Find a second channel",
+      "do": "Write helpful pages for the trade, and visit a supplier or association they trust.",
+      "ai": "Drafts pages from real questions you collected.",
+      "you": "Checks every claim and shows up in person."
+    },
+    {
+      "title": "Harden the product",
+      "do": "Add monitoring, error alerts, data export and a written incident plan.",
+      "ai": "Reviews code for common security mistakes.",
+      "you": "Decides what risk is acceptable and tests the plan."
+    },
+    {
+      "title": "Small software company",
+      "do": "Hire support or a developer when revenue covers them for a year.",
+      "ai": "Handles first drafts of help answers and documentation.",
+      "you": "Sets the roadmap and says no to single-customer features."
+    }
+  ],
+  "trust": [
+    {
+      "title": "Let them leave easily",
+      "how": "Offer a full export of their data at any time. A customer who can leave is more willing to start."
+    },
+    {
+      "title": "Tell them about outages",
+      "how": "Publish a status note and write what happened and what you changed after every failure."
+    },
+    {
+      "title": "Show the person behind it",
+      "how": "Name yourself, answer messages and say honestly how many users you have."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Monthly recurring revenue",
+      "how": "The sum of all active monthly subscription fees, yearly fees divided by twelve.",
+      "trap": "Counting one-off setup fees makes a weak subscription look strong."
+    },
+    {
+      "name": "Churn",
+      "how": "Customers lost in a month divided by customers at its start.",
+      "trap": "With very few customers one loss swings the rate, so read the reason."
+    },
+    {
+      "name": "Active use",
+      "how": "Businesses that did the main job this week, divided by paying businesses.",
+      "trap": "Logins can rise while nobody does the job that justifies the fee."
+    },
+    {
+      "name": "Support hours per customer",
+      "how": "Hours answering one month divided by number of customers.",
+      "trap": "Ignoring your own hours hides a product that cannot grow."
+    }
+  ],
+  "words": [
+    {
+      "term": "MVP",
+      "meaning": "The smallest version that does the one job well enough to charge for."
+    },
+    {
+      "term": "Subscription",
+      "meaning": "A fee charged again every month or year until cancelled."
+    },
+    {
+      "term": "Churn",
+      "meaning": "Customers who cancel and stop paying."
+    },
+    {
+      "term": "Authentication",
+      "meaning": "Checking who a user is before they see data."
+    },
+    {
+      "term": "Backup and restore",
+      "meaning": "Copying data, and proving you can get it back."
+    },
+    {
+      "term": "Vertical software",
+      "meaning": "Software built for one trade, not for everyone."
+    },
+    {
+      "term": "Onboarding",
+      "meaning": "The first steps that get a new user to a useful result."
+    },
+    {
+      "term": "Incident",
+      "meaning": "A failure or leak that hurts users and needs action."
+    }
+  ],
+  "risks": [
+    {
+      "title": "Building what nobody pays for",
+      "how": "You add features instead of selling. Early sign: months of code and no invoice."
+    },
+    {
+      "title": "A data leak",
+      "how": "One weak access rule exposes records. Early sign: nobody has checked who can see what."
+    },
+    {
+      "title": "A trade that cannot pay",
+      "how": "Owners love it but the value is small. Early sign: they ask for free forever."
+    },
+    {
+      "title": "Dependence on one vendor",
+      "how": "A model or platform changes price. Early sign: your margin rests on one fee."
+    }
+  ],
+  "ai": {
+    "helps": "It writes and explains code, drafts tests, suggests a data model, reviews pages and error logs and drafts help answers.",
+    "breaks": "It writes code that passes a quick look but leaks data or fails on unusual input. It suggests features instead of customers. It invents libraries or old commands. It tends to agree that your idea is strong.",
+    "prompt": "Act as a hard-to-please owner in [trade] and a careful software reviewer. Do not praise my idea.\n\nProblem: [problem]. How it is done today: [steps]. Planned version one: [features]. Price: [price].\n\nAsk me what you do not know first. Then: 1. say why this owner would not pay; 2. cut version one to the smallest useful job; 3. list the data I store and how it could leak; 4. give a test for this week with a pass mark. Say when you are guessing.",
+    "check": [
+      "Read every access rule and try to see another customer's data yourself.",
+      "Restore a backup on a clean machine before you take real data.",
+      "Run the main job with strange input, empty fields and very long text."
+    ]
+  },
+  "law": "Storing customer records makes you responsible for personal data, often as a processor under the GDPR, with a written agreement. Payments, consumer rules, tax on digital sales and accessibility differ by region. Check before you take money. Study material, not legal advice.",
+  "jobs": [
+    "fullstack-engineer",
+    "product-manager",
+    "devops-engineer",
+    "customer-success-manager"
+  ],
+  "sources": [
+    {
+      "title": "Stripe docs: how subscriptions work",
+      "url": "https://docs.stripe.com/billing/subscriptions/overview",
+      "why": "What a recurring charge really involves: invoices, failures and states.",
+      "evidence": "Stripe automatically generates invoices, attempts payment collection, and manages the subscription status"
+    },
+    {
+      "title": "GDPR.eu: data processing agreement template",
+      "url": "https://gdpr.eu/data-processing-agreement/",
+      "why": "The contract customers may ask for when you hold their data.",
+      "evidence": "The Company wishes to subcontract certain Services, which imply the processing of personal data"
+    },
+    {
+      "title": "Claude docs: define success criteria",
+      "url": "https://docs.claude.com/en/docs/build-with-claude/define-success",
+      "why": "How to test an AI feature instead of trusting a demo.",
+      "evidence": "Building a successful LLM-based application starts with clearly defining your success criteria"
+    }
+  ]
+}

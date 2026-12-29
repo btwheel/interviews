@@ -1,0 +1,30 @@
+{
+  "oneLine": "This lesson shows how to turn a data platform job post into skills you can measure, show and defend in an interview.",
+  "know": [
+    "What a database transaction is: several writes that all succeed or all fail together",
+    "What Kafka is: a log of events that consumers read in order",
+    "Basic SQL, including SELECT, INSERT and indexes",
+    "What Kubernetes is: a system that runs containers across many servers"
+  ],
+  "learn": [
+    "Turn each job post line into a signal you can measure and alert on",
+    "Calculate how much downtime a 99 percent rolling 90-day target allows",
+    "Explain why the outbox pattern gives at-least-once delivery, not exactly-once",
+    "Choose the right store for a transactional, analytical or streaming query",
+    "Separate what is confirmed about a company from what you guess"
+  ],
+  "words": [
+    {"word": "outbox", "meaning": "A table where a service writes events in the same transaction as its business change."},
+    {"word": "at-least-once", "meaning": "Every message arrives, but a retry can deliver it more than once."},
+    {"word": "idempotent", "meaning": "Running the same operation twice gives the same result as running it once."},
+    {"word": "error budget", "meaning": "The downtime a service may use in a window before it must stop risky changes."},
+    {"word": "rolling window", "meaning": "A time period, such as 90 days, that moves forward each day."},
+    {"word": "freshness", "meaning": "How old the newest data in a target table is."}
+  ],
+  "tips": [
+    "Keep two lists when you research a company: confirmed facts with sources, and your guesses.",
+    "Practise the 21.6 hour calculation until you can do it without notes.",
+    "Interviewers check whether you name the boundary of a guarantee, such as the database edge of Kafka.",
+    "A common trap: saying exactly-once for the outbox. Say at-least-once and name the consumer-side deduplication."
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "id": "devtools",
+  "title": "Geliştirici araçları",
+  "summary": "Tarayıcıda çalışan editörler, log ve trace gezginleri, konsollar ve dokümanlar. Kullanıcılar uzman, klavye öncelikli ve çok büyük veriyle çalışıyor.",
+  "different": [
+    {
+      "what": "Klavye ana girdidir",
+      "code": "Her eylemin listelenen, yeniden atanabilen ve bir komut paletinden ulaşılabilen bir kısayolu olmalı. Odak bir editörün içinde asla hapsolmamalı: Escape odaktan çıkarır. Her akışı, fareye hiç dokunmadan yalnızca klavyeyle test et."
+    },
+    {
+      "what": "Editörler megabaytlarca metin tutar",
+      "code": "50 MB'lık bir dosyanın satırlarını sanallaştır ve kademeli ayrıştır. Her tuş vuruşunda tam bir sözdizimi ağacı yeniden kurma. Ağır analizi Web Worker içinde, belge sürümüyle birlikte çalıştır ve ekrandaki metinden daha eski sürümdeki her sonucu at."
+    },
+    {
+      "what": "Bir trace büyüktür ve zamana dayanır",
+      "code": "İki dakikalık bir trace milyonlarca span içerebilir. Yakınlaştırılabilir bir zaman çizelgesi çiz, detay seviyeleri kullan, span'leri zaman penceresine göre yükle ve her span'e kararlı bir kimlik ver; böylece tek bir span'e giden bağlantı yenilemeden sonra da o span'i açar."
+    },
+    {
+      "what": "Log'lar bir sayfa değil, bir akıştır",
+      "code": "Log satırlarını bir soket üzerinden akıt ve tamponu sınırla. En yeni satırları tut, düşürülen satır sayısını göster; böylece kullanıcı görünümün eksik olduğunu bilir. Bir satır seli sekmeyi asla donduramaz."
+    },
+    {
+      "what": "Kullanıcılar değerleri birebir kopyalar",
+      "code": "Kopyalanan bir değer, baştaki sıfırlar, kaçış dizileri ve 2^53'ü aşan uzun tamsayılar dahil tam metnini korur. Ekranda yuvarlanmış bir sayı göster, ama ham değeri veri modelinden kopyala; asla render edilmiş metinden kopyalama."
+    },
+    {
+      "what": "Dokümantasyon ürünün parçasıdır",
+      "code": "Dokümandaki örnekler CI sırasında ürünün kendi sandbox'ında çalışır ve başarısız bir örnek derlemeyi başarısız kılar. Her doküman sürümü, anlattığı API sürümüyle eşleşir ve arama indeksi aynı sürümden oluşturulur."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Cyber Resilience Act, Regulation (EU) 2024/2847",
+      "region": "Avrupa Birliği",
+      "changes": "Avrupa Birliği pazarına sunulan yazılım ürünleri, geliştirici araçları ürün olarak satılıyorsa da dahil, temel siber güvenlik gerekliliklerini karşılamalı ve destek süreleri boyunca güvenlik güncellemesi almalıdır. Aktif olarak sömürülen açıklıklar için bildirim yükümlülükleri 11 Eylül 2026'da başladı; ana yükümlülükler 11 Aralık 2027'den itibaren geçerlidir. Güncelleme yayınlayan bir tarayıcı aracının belgelenmiş bir güncelleme kanalı ve güvenlik açığı raporlarını alabileceği bir yolu olmalıdır.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "General Data Protection Regulation, Regulation (EU) 2016/679, Article 5(1)(c)",
+      "region": "Avrupa Birliği",
+      "changes": "Kişisel veriler amacın gerektirdiği ölçüde sınırlı tutulmalıdır. Trace'ler ve log'lar çoğu zaman kullanıcı kimlikleri, IP adresleri ve e-posta adresleri taşır. Gezgin bu alanları varsayılan olarak maskelemeli ya da düşürmeli ve ekip tuttuğu her alanı gerekçelendirmelidir.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "command palette",
+      "meaning": "Ürünün her eylemini klavyeden açılan, aranabilir bir liste.",
+      "say": "Her eylem komut paletinde yer alır; böylece kullanıcının gizli bir menü aramasına gerek kalmaz."
+    },
+    {
+      "term": "keyboard shortcut",
+      "meaning": "Bir eylemi işaretçi olmadan çalıştıran tuş kombinasyonu.",
+      "say": "Kısayollar palette listelenir ve yeniden atanabilir; hiçbir kısayol tarayıcı tuşuyla çakışmaz."
+    },
+    {
+      "term": "focus trap",
+      "meaning": "Klavye odağının bir bölgeden çıkamadığı bir durum; modal bir diyalog değilse bu bir hatadır.",
+      "say": "Editör bir odak tuzağı değildir, çünkü Escape odağı her zaman çevredeki sayfaya taşır."
+    },
+    {
+      "term": "virtualised list",
+      "meaning": "Yalnızca görünen satırları çizen bir liste.",
+      "say": "Log görünümü sanallaştırılmıştır; böylece 50 MB'lık bir dosya DOM'da birkaç yüz satır tutar."
+    },
+    {
+      "term": "level of detail",
+      "meaning": "Yakınlaştırma uzaklaştırıldığında daha az veya daha basit öğeler göstermek.",
+      "say": "Tam uzaklaştırıldığında zaman çizelgesi servis başına bir çubuk gösterir; kullanıcı yakınlaştırdıkça span'ler belirir."
+    },
+    {
+      "term": "span",
+      "meaning": "Bir trace içinde, adı, başlangıç zamanı, süresi ve üst öğesi olan tek bir zamanlanmış işlem.",
+      "say": "Bir span üst öğesine bağlanır; böylece zaman çizelgesi trace verisinden çağrı ağacını çizebilir."
+    },
+    {
+      "term": "W3C Trace Context",
+      "meaning": "Servisler arasında bir trace kimliği ve üst kimliği taşıyan standart üstbilgiler.",
+      "say": "Gezgin span'leri servis adına göre değil, Trace Context üstbilgisindeki trace kimliğine göre gruplar."
+    },
+    {
+      "term": "backpressure",
+      "meaning": "Yavaş bir tüketicinin üreticiyi yavaşlatabilmesi ya da veriyi kontrollü biçimde düşürebilmesi için bir yol.",
+      "say": "Geri basınç log tamponunu sınırlı tutar; böylece bir sel sekmenin belleğini tüketemez."
+    },
+    {
+      "term": "Web Worker",
+      "meaning": "Sayfayla mesajlaşan, ayrı bir thread'de çalışan script.",
+      "say": "Ayrıştırıcı bir worker içinde çalışır; böylece analiz sırasında editörde yazmak takılmadan sürer."
+    },
+    {
+      "term": "document version",
+      "meaning": "Her düzenlemeyle değişen ve eski metne ait sonuçları atmak için kullanılan bir sayaç.",
+      "say": "Bir ayrıştırma sonucu belge sürümünü taşır; metin ilerlediyse editör sonucu atar."
+    },
+    {
+      "term": "sandbox",
+      "meaning": "Örnek kodun kullanıcının verisine erişmeden çalıştığı izole bir çalışma zamanı.",
+      "say": "Doküman örnekleri sandbox'ta çalışır; böylece bozuk bir örnek gerçek projeye zarar veremez."
+    },
+    {
+      "term": "semantic version",
+      "meaning": "Bir sürümün uyumluluğunu belirten major.minor.patch biçiminde sürüm numarası.",
+      "say": "Doküman seçici semantik sürümleri listeler ve her major sürüm kendi örneklerini tutar."
+    }
+  ],
+  "modules": [
+    {
+      "id": "javascript-runtime",
+      "twist": "Ana thread yazma ve kaydırma ile paylaşılır. Ayrıştırmayı ve aramayı worker'lara taşı, büyük nesne ağaçları yerine typed array geçir ve büyük bir belgeyi kapatan bir closure'ın onu canlı tuttuğunu unutma."
+    },
+    {
+      "id": "performance",
+      "twist": "Editörü 50 MB'lık bir dosyada, trace görünümünü iki dakikalık bir trace'te ölç. Ölçü, işlemin bitme süresi değil, analiz sürerken girdi gecikmesidir."
+    },
+    {
+      "id": "accessibility",
+      "twist": "Uzman kullanıcılar da ekran okuyucuya ve yüksek kontrast temalarına ihtiyaç duyar. Editörler ve tablolar ARIA klavye desenlerini izler; kısayol listesi yalnızca görsel bir kopya kağıdı değil, metin olarak da bulunur."
+    },
+    {
+      "id": "state-data",
+      "twist": "Görünümler paylaşılabilir: URL trace kimliğini, zaman aralığını, seçili span'i ve filtreleri taşır. Yenileme ya da paylaşılan bağlantı aynı görünümü geri getirir; eski sonuçlar sürüme göre atılır."
+    },
+    {
+      "id": "testing",
+      "twist": "Bir 200 MB'lık log yapıştırmasını, yinelenen kimlikli bir span'i, bir tarayıcı tuşuyla çakışan kısayolu ve API değiştiğinde başarısız olması gereken bir doküman örneğini test et. Uzman kullanıcıya ulaşan durumlar bunlardır."
+    },
+    {
+      "id": "security",
+      "twist": "Trace'ler ve log'lar, başlıklardaki token'lar gibi sırları içerir. Varsayılan olarak maskele, ham bir başlık değerini asla paylaşılan bir bağlantıya yazma ve görüntüleyicinin metin olarak gösterdiği her log satırında script'i engelle."
+    },
+    {
+      "id": "css-design-systems",
+      "twist": "Yoğun görünümler küçük bir yazı ölçeği ve sıkı satırlar kullanır; bu yüzden tasarım sisteminin yoğunluk tokenlarına ihtiyacı vardır. Temalar, hem açık hem koyu modda sözdizimi renklerini okunur tutmalıdır."
+    },
+    {
+      "id": "system-design",
+      "twist": "Önce alım yolunu çiz: agent'lar, toplayıcı, depolama, sorgu servisi ve tarayıcıya giden soket. Sonra hangi görünümün kısmi olabileceğine ve kısmi olduğunun etiketleneceğine karar ver; çünkü uzman, sessiz bir görünümden çok etiketlenmiş kısmi bir görünüme güvenir."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir log görüntüleyici, kullanıcı 200 MB'lık bir log dosyasını yapıştırdığında donuyor. Olası nedeni ve ilk düzeltmeyi açıkla.",
+      "strong": "Görüntüleyici muhtemelen tüm dosyayı bir anda DOM düğümlerine çeviriyor ve her düğüm düzen ve olay işi yaratıyor. Tarayıcı bu sırada kullanıcının göremediği öğeleri oluşturmakla uğraşıyor. İlk düzeltme, metni tek bir dize ya da ofset dizisi olarak tutmak ve yalnızca görünüm alanındaki satırları çizmek; kaydırma konumu hesaplanabilsin diye sabit satır yüksekliği kullanmaktır. Ayrıştırma bir worker'da yapılmalı ve sayfa ilerleme durumu göstermeli, çalışırken de yanıt vermeye devam etmelidir. Yapıştırma boyutunu açık bir mesajla sınırlar, dosyayı akıtan bir açma yolu sunardım. Koda dokunmadan önce büyük bir örnekte yapıştırmayı profilerdim, çünkü küçük bir örnek maliyeti gizler. Düzeltmeden sonra kullanıcının hissettiği şeyi, yani ayrıştırma sürerken girdi gecikmesini ölçerim.",
+      "followups": [
+        "Neden yalnızca görünen satırlar çizilir?",
+        "200 MB'lık bir dosya ayrıştırılırken ne gösterirsin?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Geliştiriciler trace görüntüleyicide her eylem için bir klavye kısayolu ve bir komut paleti istiyor. Klavye modelini tasarla.",
+      "strong": "Her eylem; bir kimliği, bir adı ve isteğe bağlı bir kısayolu olan bir komuttur. Palet ve menüler aynı kayıt defterini okur; böylece bir komut yalnızca birinde var, ötekinde yok olamaz. Kısayollar palette listelenir, yeniden atanabilir ve yüklenirken hem tarayıcı tuşlarıyla hem birbirleriyle çakışma açısından kontrol edilir. Odak modeli, span'lerden oluşan bir ızgara için ARIA klavye desenlerini izler: oklar span'ler arasında gezinir, Enter ayrıntıları açar, Escape odağı zaman çizelgesine döndürür. Editör odağı asla hapsetmez; metin alanı gerektiren bir komut kendi diyaloğunu açar ve kapanınca odağı geri verir. Her akışı yalnızca klavyeyle test eder, ekran okuyucunun seçili span'i ve süresini duyurduğunu kontrol ederim.",
+      "followups": [
+        "İki komutun aynı kısayolu talep etmesini nasıl önlersin?",
+        "Bir komut bir diyaloğu kapattığında odak ne yapar?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Geliştirici aracının web konsolu müşteri trace'lerini analiz için bir bulut servisine gönderecek. Tarayıcı tarafı tasarımına ve veri sınırına karar ver.",
+      "strong": "Veri sınırıyla başlarım, çünkü tarayıcı veri gönderildikten sonra nereye gittiğine karar veremez. Trace müşteri kimliklerini, başlıkları ve muhtemelen token'ları içerir; bu yüzden konsol herhangi bir istek tarayıcıdan çıkmadan bu alanları maskelemeli ve maskeleme kuralı sürümlenmiş ve test edilmiş olmalıdır. Analiz çağrısı yalnızca özelliğin ihtiyaç duyduğu alanları kullanır ve kullanıcı, gerçekten gönderilenin bir önizlemesini görür; bölge ve işleyici ürünün şartlarına göre adıyla belirtilir. Rıza, her trace için açık bir eylemdir; sonraki her trace'e uygulanan genel bir ayar değildir. Ham log'ları varsayılan olarak göndermem. Bedeli, daha küçük bir analiz ve kullanıcının öğrenmesi gereken bir inceleme adımıdır. Tasarımı değiştirecek kanıt, maskelenmiş veride analiz kalitesinin ölçülebilir biçimde düşmesidir; bu da işleyiciyle bir sözleşme ve daha sıkı bir sınır gerektirir, daha gevşek bir sınır değil.",
+      "followups": [
+        "Maskelemenin token'ları kaldırdığını nasıl kanıtlarsın?",
+        "İşleyicinin bölgesi değiştiğinde kullanıcı ne görür?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Dağıtık sistemler için bir trace ve log gezgininin web arayüzünü tasarla: servisler arasında arama, span zaman çizelgesi, canlı log akışı, paylaşılabilir bağlantılar ve klavye öncelikli gezinme.",
+    "requirements": [
+      "Sekmeyi dondurmadan milyon span içeren iki dakikalık bir trace'i aç",
+      "Sınırlı bir tampon ve dürüst bir düşürülen satır sayısıyla canlı log akışını göster",
+      "Her görünüm, aynı trace'i, zaman aralığını, seçimi ve filtreleri geri getiren bir bağlantıdır",
+      "Her eylem klavyeden ve komut paletinden çalışır",
+      "Üstbilgilerdeki ve log'lardaki sırlar varsayılan olarak maskelenir"
+    ],
+    "decisions": [
+      "Zaman çizelgesi, span'leri zaman penceresine göre ve detay seviyeleriyle çizer; worker'da ayrıştırılmış parçalar halinde yükler",
+      "Sınırlı bir halka tamponu olan ve tek bir soket üzerinden akan log akışı; görünür düşürülen satır sayısıyla",
+      "Görünüm durumu URL'de yaşar: trace kimliği, aralık, seçili span ve filtreler",
+      "Palet, menüler ve kısayollar tarafından paylaşılan komut kaydı; yüklenirken çakışma kontrolüyle",
+      "Maskeleme kuralları, veri tarayıcıya ulaşmadan önce sunucuda uygulanır ve arayüzde gösterilir"
+    ],
+    "failures": [
+      "Canlı takip sırasında soket kopar: log görünümü bir boşluk işareti gösterir ve son sıra numarasından devam eder",
+      "Bir span kimliği yeniden alımdan sonra değişir: bağlantı trace kimliği ve span'in başlangıç zamanı üzerinden çözülür ve bunu belirtir",
+      "Bir toplayıcı kapalıyken bir sorgu kısmi bir trace döndürür: zaman çizelgesi kısmi rozeti gösterir ve eksik servisleri listeler",
+      "Filtrede bir sır içeren paylaşılan bir bağlantı açılır: sunucu bağlantıyı render etmeden önce filtre değerini maskeler"
+    ],
+    "tradeoffs": [
+      "Halka tampon belleği sabit tutar ve eski satırları atar; bu, kullanıcıya bildirilmesi gereken görünür bir kayıptır",
+      "Detay seviyeleri yakınlaştırmayı karmaşıklaştırır, ama büyük trace'lerde zaman çizelgesini kullanılabilir tutar",
+      "Sunucuda maskelemek tarayıcıda maskelemekten daha güçlüdür, ama ihtiyaç duyan uzmandan bazı verileri gizler"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Performans testleri için uydurma servisler ve kimlikler içeren sentetik trace'ler üretmek",
+      "Odak tuzakları ve kısayol çakışmaları için bir klavye işleyicisini incelemek",
+      "CI'da sandbox içinde çalışan doküman örnekleri yazmak"
+    ],
+    "never": [
+      "Müşteri trace'leri, üretim log'ları ya da gerçek bir sistemden alınmış herhangi bir tanımlayıcı",
+      "Gerçek bir istekten kopyalanmış token'lar, çerezler, parolalar ya da üstbilgiler",
+      "Müşteri sunucu adları, hesap adları ya da iç ağ adresleri"
+    ],
+    "prompt": "Dağıtık izleme gezgini için React ile yazılmış bir trace zaman çizelgesi bileşenini inceliyorsun. Bağlam: span'ler bir trace kimliği, bir span kimliği, bir üst kimlik, bir başlangıç zamanı ve bir süre taşıyan bir liste olarak gelir ve bir Web Worker içinde ayrıştırılır. Zaman çizelgesi span'leri zaman penceresine göre ve detay seviyeleriyle çizer; ok tuşları ve Escape ile klavye gezintisini destekler. Worker sonuçları belge sürümünü taşır ve görünüm eski sürümlerin sonuçlarını atar. Aşağıdaki tüm servis adları ve kimlikler uydurmadır.\n\n[zaman çizelgesi bileşenini, worker mesaj işleyicisini ve klavye kancasını yapıştır]\n\nÖnce görünümün olabileceği durumları listele: yükleniyor, kısmi, canlı takipten güncelleniyor, uzaklaştırılmış, yakınlaştırılmış ve worker hatası. Sonra ana thread'i 50 ms'den uzun dondurabilecek, ekranda eski bir sonucu tutabilecek, klavye odağını hapsedebilecek, ham süre yerine yuvarlanmış bir süre kopyalayabilecek ya da bir üstbilgi değerini HTML olarak DOM'a yazabilecek her yolu bul. Her bulgu için tam satırı, bir milyon span'lik üretilmiş bir trace ile yeniden üretme adımlarını ve en küçük düzeltmeyi ver. Bileşeni yeniden yazma. Kod sana gerekli bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Bir milyon uydurma span'lik bir trace üret ve yakınlaştırırken en uzun ana thread görevini kaydet",
+      "Süre olarak 9007199254740993 yapıştır ve kopyalanan değerin her basamağı koruduğunu kontrol et",
+      "Zaman çizelgesi ve paletin içinde yalnızca sekmeyle gez; her bölgeden Escape ile çıkılabildiğini kontrol et",
+      "Daha yeni bir worker sonucundan sonra eski bir sonuç gönder ve eski sonucun atıldığını kontrol et"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Bir geliştirici aracı ayrıştırmayı neden bir Web Worker'da çalıştırır ve bir sonucu göstermeden önce neyi kontrol etmeli?",
+      "level": "junior",
+      "listening": "Aday, ana iş parçacığının girdiyle paylaşıldığını ve sonuçların geç gelebileceğini bilir.",
+      "answer": "Ana thread yazma, kaydırma ve boyamayı da yapar. Büyük bir dosyanın ayrıştırılması onu saniyelerce bloke edebilir ve kullanıcı editörü bozuk sanır. Bu yüzden ayrıştırma bir Web Worker'da çalışır ve sayfa çalışırken yanıt vermeye devam eder. Bir worker sonucu, kullanıcı daha fazla yazdıktan sonra gelebilir; bu yüzden her istek belge sürümünü taşır ve sayfa ekrandaki metinden daha eski sürümdeki her sonucu atar. Ayrıca worker'ın başarısız olmasını da ele alırım: bir hata durumu ve son iyi sonucu gösteririm; sessiz bir hatanın boş bir analiz göstermesine izin vermem. Yavaş bir ayrıştırma sırasında hızlı yazan birini ve yarıda çöken bir worker'ı test ederim.",
+      "followups": [
+        "Worker'a metnin bir kopyasını mı yoksa paylaşılan bir tamponu mu geçersin?",
+        "Uzun bir ayrıştırmanın ilerlemesini nasıl gösterirsin?"
+      ],
+      "redflags": [
+        "Ayrıştırmayı ana thread'de yapar ve bunun iyi olduğunu söyler",
+        "Eski sürüm kontrolü yapmadan geç gelen bir sonucu gösterir"
+      ]
+    },
+    {
+      "q": "Kullanıcı trace görünümünden bir süreyi kopyalayıp bir elektronik tabloya yapıştırıyor ve değer yanlış çıkıyor. Nedeni nedir ve nasıl önlersin?",
+      "level": "junior",
+      "listening": "Aday, görünen metin ile ham değerin farklı şeyler olduğunu bilir.",
+      "answer": "Görünüm, süreyi okunabilir biçimde, yuvarlanmış ve birimli olarak biçimlendiriyor olabilir; kopyalama eylemi de bu biçimlendirilmiş metni kopyalıyor. Elektronik tablonun ihtiyacı olan ham değerdir. Bu yüzden kopyalama eylemi değeri render edilmiş dizeden değil, veri modelinden okumalı ve tam hassasiyeti korumalıdır. Büyük tamsayılar ayrı bir durumdur: 2^53'ü aşan bir değer bir JavaScript sayısında tam olarak tutulamaz; model onu bir dize ya da BigInt olarak saklamalıdır. Kullanıcının neyin kopyalanacağını görebilmesi için ham değeri bir ipucunda gösterirdim. Çok basamaklı bir değeri, mikrosaniye cinsinden bir değeri ve bir tanımlayıcı gibi baştaki sıfırlı bir değeri test ederim.",
+      "followups": [
+        "64 bitlik bir kimlik neden bir JavaScript sayısı olamaz?",
+        "Biçimlendirme kuralları nerede durmalı?"
+      ],
+      "redflags": [
+        "Ekrandaki yuvarlanmış metni kopyalar",
+        "Büyük kimlikleri kayan noktalı sayı olarak saklar"
+      ]
+    },
+    {
+      "q": "Bir trace'in span listesinde bazı span'lerin kimlikleri yinelenmiş. Seçimi, bağlantıları ve zaman çizelgesini nasıl ele alırsın?",
+      "level": "mid",
+      "listening": "Kararlı kimlik, yinelenenler için açık bir kural ve etiketli bir yedek.",
+      "answer": "Bir span kimliği bir trace içinde benzersiz olmalıdır, ama alım yinelenen kimlikler üretebilir; bu yüzden görüntüleyici benzersizliği varsaymamalıdır. Trace kimliğinden, span kimliğinden ve başlangıç zamanından bir anahtar oluştururum ve yinelenenleri birleştirmek yerine bir uyarıyla görünür tutarım. Seçim dizi indeksini değil bu anahtarı saklar; böylece yeniden sıralamada ya da canlı güncellemede bozulmaz. Paylaşılan bağlantı da anahtarı kullanır; anahtar artık çözülmezse bağlantı trace'i açar ve span'in bulunamadığını söyler. Zaman çizelgesi, üst bağlantılarıyla birlikte iki span'i de çizer; böylece kullanıcı sorunu görebilir. Sıralamayı değiştiren bir yeniden alımı ve trace güncellendikten sonra açılan bir bağlantıyı test ederim.",
+      "followups": [
+        "Yinelenen bir öğe üst öğe olduğunda üst bağlantıya ne olur?",
+        "Neden dizi indeksi kullanılmasın?"
+      ],
+      "redflags": [
+        "Seçim anahtarı olarak dizi indeksini kullanır",
+        "Yinelenenleri sessizce birleştirir"
+      ]
+    },
+    {
+      "q": "Bir olay sırasında canlı bir log akışı saniyede on bin satır üretiyor. Sekmeyi kullanılabilir ve kullanıcıyı bilgili tutmak için nasıl davranırsın?",
+      "level": "mid",
+      "listening": "Sınırlı bir tampon, dürüst kayıp ve kullanıcının okuyabileceği bir render hızı.",
+      "answer": "Akış sınırsız büyümemeli. Yalnızca en yeni satırların sınırlı bir tamponunu tutar ve her satır için değil, saniyede birkaç kez gibi sabit bir hızda render ederim. Kullanıcı en yeni satırları, düşürülen satır sayısını ve boşluğun başladığı işareti görür; böylece görünüm sessizce eksik kalmaz. Duraklatma denetimi render'ı durdurur ama tamponu korur; devam ettirme ise duraklatma sırasında gelen satır sayısını gösterir. Filtreler yalnızca ekranda olanlara değil tampona uygulanır; böylece filtre, daha önce çizilmiş satırları kaçırmaz. Saniyede on bin satırlık bir seli on dakika boyunca, sel sırasında kopan bir soketi ve akış sırasında değiştirilen bir filtreyi test ederim.",
+      "followups": [
+        "Tampon boyutunu neye göre seçersin ve nasıl karar verirsin?",
+        "Yeniden bağlanmadan sonra sıra numarası nasıl yardımcı olur?"
+      ],
+      "redflags": [
+        "Her satırı DOM'a ekler",
+        "Kullanıcıya haber vermeden satır düşürür"
+      ]
+    },
+    {
+      "q": "Aracının doküman örnekleri sürümlerden sonra sık sık eskiyor. Süreçte neyi değiştirirsin ve bu neden ürün için önemli?",
+      "level": "senior",
+      "listening": "Test edilen ve başarısız olduğunda derlemeyi durduran, sürümlenen bir doküman yüzeyi.",
+      "answer": "Eskimiş örnekler bir ürün hatasıdır. Bozuk bir örneği kopyalayan geliştirici aracı kötü bir fikirle bırakır ve özellik denenmeden önce güven kaybedilir. Bu yüzden örnekleri çalıştırılabilir yaparım. Her örnek, belgelediği API sürümüne karşı CI sırasında ürünün sandbox'ında çalışır ve başarısız bir örnek derlemeyi başarısız kılar. Dokümanlar API ile birlikte sürümlenir ve arama indeksi sürüm başına oluşturulur; böylece kaldırılmış bir seçeneğin araması yeni dokümanları döndürmez. Kullanımdan kaldırılan örnekler, yerine geçeni gösteren bir uyarıyla kalır. Bedeli, bakımı yapılacak bir sandbox ve bir örneğin değişmesi gerektiğinde daha yavaş bir yayındır. Bir doküman örneğine atıfta bulunan destek taleplerinin sayısını ve CI'nın yayından önce durdurduğu bozuk örnekleri sayardım. Talepler düşmeli. Düşmezse örnekler geçiyor ama geliştiricilerin sorduğu soruyu yanıtlamıyor demektir.",
+      "followups": [
+        "Sandbox'ı ürünle nasıl senkron tutarsın?",
+        "Yıkıcı bir eylem göstermesi gereken bir örnekle ne yaparsın?"
+      ],
+      "redflags": [
+        "Her sürümden sonra örnekleri elle günceller",
+        "Tüm API sürümleri arasında tek bir doküman indeksi paylaşır"
+      ]
+    },
+    {
+      "q": "Ürün, geliştiricilerin yerel trace'lerini okuyan bir tarayıcı eklentisi gönderiyor. Güvenlik ve veri hakkında ne karar vermen gerekir ve ön yüz nerede sınır çizer?",
+      "level": "senior",
+      "listening": "Tarayıcıda bir güven sınırı, en az ayrıcalık ve açık veri akışları.",
+      "answer": "Eklenti bir web sayfasından daha fazla yetkiye sahiptir, çünkü yerel sekmeleri ve geliştiricinin ziyaret ettiği sayfaları okuyabilir. Bu yüzden en az ayrıcalıkla başlarım: özelliğin ihtiyaç duyduğu host izinlerini ister ve her birini kullanıldığı anda açıklar. Trace verisi varsayılan olarak cihazda kalır; cihazdan çıkan her şey açık bir eylem ve görünür bir önizleme gerektirir. Üstbilgilerdeki sırlar, veri eklentinin depolamasına ulaşmadan önce maskelenir. Eklenti trace içeriğinden script çalıştırmamalıdır ve sayfa ile arka plan script'i arasındaki mesajlar doğrulanır; böylece kötü niyetli bir sayfa görmemesi gereken veriyi isteyemez. Yayından önce gereken kanıt, izinler listesinin bir incelemesi ve izni olmayan bir sayfanın trace verisini okuyamadığını gösteren bir testtir.",
+      "followups": [
+        "Bir sayfa eklentinin beklemediği bir mesaj gönderdiğinde ne olur?",
+        "Kullanıcılar bir izni daha sonra iptal edebilsin diye ne yaparsın?"
+      ],
+      "redflags": [
+        "Varsayılan olarak tüm siteler için izin ister",
+        "Sayfanın trace depolamasını doğrudan okumasına izin verir"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Trace Context",
+      "url": "https://www.w3.org/TR/trace-context/",
+      "source": "W3C",
+      "why": "Gezginin bağımlı olduğu, bir trace kimliğinin servisler arasında geçmesini sağlayan standart üstbilgiler."
+    },
+    {
+      "title": "Traces",
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "source": "OpenTelemetry",
+      "why": "Gezginin aldığı haliyle span modeli, üst bağlantıları ve öznitelikleri."
+    },
+    {
+      "title": "Keyboard Interface Practices",
+      "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+      "source": "W3C",
+      "why": "Güçlü bir aracın izlemesi gereken, odak hareketi, Escape ve bileşik widget'lar için desenler."
+    },
+    {
+      "title": "Web Workers API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+      "source": "MDN",
+      "why": "Ayrıştırmayı ana iş parçacığının dışına taşımak ve sayfayla mesajlaşmak için yol."
+    }
+  ]
+}

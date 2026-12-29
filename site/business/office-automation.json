@@ -1,0 +1,86 @@
+{
+  "id": "office-automation",
+  "title": "Office automation for local firms",
+  "line": "Take one boring, repeated office task of a local company and make it run with checks.",
+  "sell": "A working flow, not advice: incoming quote requests sorted and drafted, delivery notes typed into the accounting system, appointment reminders sent, weekly stock report built. The buyer is an owner of a firm with 5 to 40 people who loses evenings to it. You remove retyping and missed messages.",
+  "now": "Tools that join email, forms and spreadsheets now work with language models that read messy text. One person can build a flow that once needed a developer and weeks. Anthropic reports that most business use of its API is automation. The hard part moved to choosing a task, handling exceptions and proving it is right.",
+  "fit": {
+    "good": [
+      "You have done office, operations or support work and know where the retyping is.",
+      "You can write simple scripts or learn a flow tool and read its error messages.",
+      "You know local business owners who would let you watch their day."
+    ],
+    "bad": [
+      "You want to sell a chatbot without learning the client's process first.",
+      "You will not answer the phone when the flow breaks on a busy morning."
+    ]
+  },
+  "money": {
+    "how": "A paid discovery day, then a fixed price for the first flow and a monthly fee for running and repairing it. Costs are tool subscriptions, model usage, your time on exceptions and insurance. Set a limit on model cost per client.",
+    "first": "A paid one-day review of one process, with a written list of what to automate and what to leave alone."
+  },
+  "test": {
+    "do": [
+      "Choose one task type, such as quote requests, and one trade in your town.",
+      "Visit or call five owners and ask them to show how that task happened last week.",
+      "Count with one owner how many items and minutes it takes and how often it goes wrong.",
+      "Build a rough version on made-up data with a person approving every output, and show it.",
+      "Offer it with this message: I can cut the retyping of [task]. Try it for two weeks on [amount], you approve each result."
+    ],
+    "pass": "One owner pays for the two weeks and uses the flow on real work without you in the room.",
+    "stop": "The task happens too rarely to matter, or nobody wants to give you access or time to check."
+  },
+  "steps": [
+    { "title": "One flow, fully watched", "do": "Automate one task for one client with a person approving each result.", "ai": "Reads the incoming text and proposes the fields or reply.", "you": "Reads the errors daily and writes down every exception." },
+    { "title": "Measure and write it down", "do": "Record items handled, errors found and minutes saved for four weeks. Write a one page manual.", "ai": "Summarizes the log and drafts the manual.", "you": "Reports the honest numbers, including the failures." },
+    { "title": "Repeat for the same trade", "do": "Sell the same flow to two similar firms and keep a shared template.", "ai": "Adapts field names and wording to each firm.", "you": "Checks that their process is really the same." },
+    { "title": "Build safety in", "do": "Add alerts, a manual fallback, access limits and a data processing agreement.", "ai": "Drafts the checklist and test cases from past exceptions.", "you": "Signs the agreement and tests the fallback yourself." },
+    { "title": "Run a support promise", "do": "Set response times and a monthly review with each client.", "ai": "Drafts the monthly review from your logs.", "you": "Answers when the flow fails and offers to stop a flow that no longer pays." },
+    { "title": "Small firm", "do": "Hire a second builder and keep one standard for testing and documentation.", "ai": "Reviews changes against the test cases.", "you": "Owns client trust and decides which work to refuse." }
+  ],
+  "trust": [
+    { "title": "Say what the machine does alone", "how": "Show in writing which steps run without a person, which need approval and what happens on doubt." },
+    { "title": "Protect their data", "how": "Use the least access, sign a data processing agreement and name the services that see the data." },
+    { "title": "Show your mistakes", "how": "Send a short report of errors each month and what you changed. Silence makes one mistake look like all of them." }
+  ],
+  "numbers": [
+    { "name": "Share handled without correction", "how": "Items accepted unchanged, divided by all items in the period.", "trap": "Easy items dominate, so check the hard ones separately." },
+    { "name": "Minutes saved per week", "how": "Old minutes per item times items, minus time spent checking.", "trap": "Forgetting checking time turns a neutral flow into a success story." },
+    { "name": "Cost per item", "how": "Model and tool fees for a period divided by items processed.", "trap": "A long document can cost many times the average, so watch the largest ones." }
+  ],
+  "words": [
+    { "term": "Workflow", "meaning": "A fixed chain of steps that starts from an event, such as a new email." },
+    { "term": "Human in the loop", "meaning": "A person checks or approves the result before it has an effect." },
+    { "term": "Exception", "meaning": "A case that does not fit the normal path and needs a decision." },
+    { "term": "Evaluation set", "meaning": "Real examples with correct answers that you test every change against." },
+    { "term": "Hallucination", "meaning": "A confident answer from a model that is not true." },
+    { "term": "API", "meaning": "The way one program asks another for data or an action." },
+    { "term": "Data processing agreement", "meaning": "The contract that says how you handle a client's personal data." },
+    { "term": "Fallback", "meaning": "The manual way of working when the flow is down." }
+  ],
+  "risks": [
+    { "title": "A silent wrong result", "how": "A wrong amount goes into the books for weeks. Early sign: no one looks at samples any more." },
+    { "title": "You are the only fix", "how": "Every client calls you on the same day. Early sign: no written manual and no alerts." },
+    { "title": "A vendor change breaks flows", "how": "A tool changes its terms or an interface. Early sign: notices you did not read." },
+    { "title": "Custom work without repeat", "how": "Each client gets a different build. Early sign: your second sale takes as long as the first." }
+  ],
+  "ai": {
+    "helps": "It reads emails and scans, pulls out fields, drafts replies, writes connector scripts, produces test cases from past examples and explains an error message while you fix it.",
+    "breaks": "It fills a missing field with a plausible guess. It changes behaviour on an unusual layout. Instructions hidden in an incoming email can steer it. It does not know the client's unwritten rules, such as which customer always pays late.",
+    "prompt": "Act as a cautious operations consultant who has seen automation fail. Challenge my plan and do not praise it.\n\nTrade: [trade]. Task: [task]. How it is done now: [steps]. Volume: [items per week]. Systems involved: [systems].\n\nFirst ask me about exceptions, data and who approves results. Then: 1. say what should stay manual; 2. list ways a wrong result could go unnoticed; 3. write ten test cases including unusual ones; 4. estimate checking time per week and whether the saving survives it. Do not assume how their systems work.",
+    "check": [
+      "Run the flow on last month's real items and compare every result with what a person did.",
+      "Send a malformed and a strange input and confirm it stops for a person.",
+      "Read the data terms of each service the client's data passes through.",
+      "Confirm that the client can switch the flow off and continue by hand."
+    ]
+  },
+  "law": "You will handle personal and business data. In the EU and UK the client is usually the controller and you the processor, which needs a written agreement. Rules for automated marketing messages and for high-risk uses such as hiring are stricter. Check your region and the client's sector. Study material, not legal advice.",
+  "jobs": ["operations-manager", "business-analyst", "ai-engineer", "it-support-specialist"],
+  "sources": [
+    { "title": "Anthropic Economic Index, September 2025", "url": "https://www.anthropic.com/news/anthropic-economic-index-september-2025-report", "why": "Shows how businesses already use a model through its API, mainly to automate.", "evidence": "77% of business uses involve automation usage patterns" },
+    { "title": "Claude docs: reduce hallucinations", "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations", "why": "Explains why a person still checks, even with good prompting.", "evidence": "although these techniques significantly reduce hallucinations, they don't eliminate them entirely" },
+    { "title": "n8n documentation", "url": "https://docs.n8n.io/", "why": "One widely used flow tool you can learn and run yourself.", "evidence": "workflow automation tool that combines AI features with business process automation" },
+    { "title": "GDPR.eu: data processing agreement template", "url": "https://gdpr.eu/data-processing-agreement/", "why": "A starting text for the contract you need when you handle client data.", "evidence": "The Company wishes to subcontract certain Services, which imply the processing of personal data" }
+  ]
+}

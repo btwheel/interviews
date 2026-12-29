@@ -1,0 +1,101 @@
+{
+  "oneLine": "Her testin seviyesini kullanıcı riskine göre seç, role ve addan sorgula ve paketi güvenilir tutacak kadar dürüst yap.",
+  "know": [
+    "Bir test, bir kullanıcının fark edeceği bir davranışı iddia eder.",
+    "Role ve ad sorguları, kullanıcı bir kontrole ulaşamadığında başarısız olur.",
+    "Mock'lar ağ sınırında yer alır, böylece gerçek fetch kodu yine çalışır.",
+    "Kontrol ettiği koddan yazılmış bir test, o kodun hatalarını onaylar."
+  ],
+  "learn": [
+    "Korktuğun hatayı gösterebilecek en küçük seviyeyi seç.",
+    "Sabit beklemeleri, görünür sonucu bekleyen assertion'larla değiştir.",
+    "Her teste kendi verisini ver ve işi bittiğinde temizle.",
+    "Beklenen davranışı gereksinimden yaz, sonra eski kodda çalıştır.",
+    "Kararsız bir testi aynı hafta düzelt ya da kaldır."
+  ],
+  "why": {
+    "problem": "Bir test, düğmeyi test id'si ile bulur. Bir değişiklik düğmenin etiketini kaldırır ve test yine geçer, oysa ekran okuyucu kullanan biri düğmenin ne işe yaradığını anlayamaz.",
+    "fix": "Test düğmeyi role ve adıyla bulur, bu yüzden ad kaybolduğunda başarısız olur. Ayrıca tıklamadan sonraki durum mesajı gibi görünür sonucu da kontrol eder.",
+    "useWhen": [
+      "Yeni bir özellik için seviye seçmek",
+      "data-testid kullanan bir testi incelemek",
+      "Kararsız bir uçtan uca testi düzeltmek",
+      "Bir asistanın yazdığı testleri kontrol etmek"
+    ]
+  },
+  "flow": {
+    "title": "Seviyeyi seçmek",
+    "steps": [
+      {
+        "label": "Riski adlandır",
+        "note": "Bu bozulursa kullanıcıya ne zarar verir",
+        "icon": "alert"
+      },
+      {
+        "label": "Seviyeyi seç",
+        "note": "Mantık için unit, durumlar için component, akışlar için tarayıcı",
+        "icon": "branch"
+      },
+      {
+        "label": "Kullanıcı gibi sorgula",
+        "note": "Önce role ve ad, böylece bir kontrole ulaşılamadığında test başarısız olur",
+        "icon": "search"
+      },
+      {
+        "label": "Sınırda mock'la",
+        "note": "Ağı mock'la, böylece component'in gerçek fetch kodu yine çalışır",
+        "icon": "server"
+      },
+      {
+        "label": "Kırmızıya güven",
+        "note": "Kararsız bir testi hızla düzelt ya da kaldır, böylece hatalara inanılır",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Bir kullanıcının fark edeceği davranışı, başarısız olabilecek en küçük seviyede test et ve ekranı bir kullanıcının yaptığı gibi sorgula.",
+  "cheat": [
+    {
+      "q": "Unit, component ve uçtan uca test arasında nasıl karar verirsin?",
+      "a": "Riskten başlarım: bozulursa kullanıcıya ne zarar verir? Fiyat yuvarlaması gibi saf mantık bir unit testi alır. Durumlar, formlar ve klavye davranışı gerçek DOM ile bir component testi alır. Sayfalar arasında geçen ya da gerçek backend'e bağlı akışlar bir tarayıcı testi alır."
+    },
+    {
+      "q": "Bir test paketini güvenilir nasıl tutarsın?",
+      "a": "Her test kendi verisini kurar ve temizler. Sabit beklemeleri görünür bir sonucu bekleyen assertion'larla değiştiririm. Kararsız bir test aynı hafta düzeltilir ya da kaldırılır, böylece kırmızı sonuca inanılır."
+    },
+    {
+      "q": "Bir asistanın yazdığı kodu nasıl test edersin?",
+      "a": "Üretilen kodu okumadan önce beklenen davranışı gereksinimden yazarım, sonra testi eski kodda çalıştırıp başarısız olduğunu görürüm. Ancak test başarısız olduktan sonra implementasyonu kabul ederim. Ayrıca test edilen component'i mock'lamadığını kontrol ederim."
+    },
+    {
+      "q": "Neden data-testid'yi varsayılan sorgu olarak kullanmamalısın?",
+      "a": "Bir test id'si, bir öğenin var olduğunu kanıtlar, kullanıcının onu bulabildiğini ya da kullanabildiğini değil. Role ve ad sorgusu, etiket kaybolduğunda ya da kontrol gizlendiğinde başarısız olur. Test id'sini yalnızca hiçbir role ya da ad öğeyi tanımlamadığında kullanırım."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Kent C. Dodds – Write tests. Not too many. Mostly integration.",
+      "url": "https://www.youtube.com/watch?v=Fha2bVoC8SE",
+      "source": "Paul Dowman's tech events and interviews",
+      "why": "Testing Library'nin yazarı, kaç test yazılacağı ve hangi seviyede yazılacağı hakkında.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "About Queries",
+      "url": "https://testing-library.com/docs/queries/about/",
+      "source": "Testing Library",
+      "why": "Sorgu türlerini ve önceliklerini açıklar; role ve ad önce gelir. Bir sorgu seçmeden önce oku.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Best Practices",
+      "url": "https://playwright.dev/docs/best-practices",
+      "source": "Playwright",
+      "why": "Tarayıcı akışları için locator, bekleme ve izole testler üzerine rehber. Bir tarayıcı testi kararsız olduğunda oku.",
+      "level": "deeper"
+    }
+  ]
+}

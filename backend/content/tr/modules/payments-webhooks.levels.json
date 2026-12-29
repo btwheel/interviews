@@ -1,0 +1,74 @@
+{
+  "junior": {
+    "bar": "Her create çağrısını bir anahtarla korursun. Bir testle, tekrarlanan çağrının yalnızca bir kez ücret aldığını gösterebilirsin.",
+    "know": [
+      "İstemci zaman aşımı, sunucunun işi yapıp yapmadığını söylemez. Bu yüzden bir retry bir ödemeyi tekrarlayabilir.",
+      "Idempotency key, sunucunun tekrarlanan isteği tanımasını ve kayıtlı sonucu döndürmesini sağlar.",
+      "Webhook imzası ham gövde üzerinde kontrol edilmeli, çünkü yeniden serileştirilmiş JSON artık eşleşmez.",
+      "Bir webhook iki kez gelebilir, bu yüzden handler olay kimliğini kaydeder ve ikinci gelişte hiçbir şey yapmaz.",
+      "Tutarlar en küçük para birimi biriminde tam sayılardır, yani 1099, iki ondalıklı bir para biriminde 10.99 demektir.",
+      "Kendi formuna yazılan kart numaraları, sunucularını PCI DSS kapsamına sokar."
+    ],
+    "task": "Bir mağaza, müşteri öde tıkladığında ödeme sağlayıcısını çağırır. İstek zaman aşımına uğrar, müşteri tekrar tıklar ve kart iki kez çekilir. Çağrıyı düzelt ve düzeltmeyi kanıtlayan testi anlat.",
+    "strong": "Her sipariş denemesi için bir idempotency key üretirim ve isteği göndermeden önce onu siparişle birlikte kaydederim. Retry aynı anahtarı gönderir, böylece sağlayıcı ikinci bir ödeme oluşturmak yerine kayıtlı sonucu döndürür. Ayrıca tutarın minor units cinsinden tam sayı olduğunu ve para birimi kodunun ayarlandığını kontrol ederim. Test, sağlayıcının test modunda çalışır. İlk isteği gönderirim, kendi tarafımda zaman aşımı zorlarım, aynı isteği aynı anahtarla tekrar gönderirim ve sağlayıcıda tek bir ödeme, siparişte tek bir ödenmiş tutar olduğunu kontrol ederim. Sonra aynı anahtarı farklı bir tutarla gönderip hata beklerim, çünkü farklı içerikle yeniden kullanılan bir anahtar reddedilmelidir.",
+    "trap": "Her retry'da yeni bir rastgele anahtar üretmek. Kodda güvenli görünür, ama sağlayıcı için hiçbir şey yapmaz."
+  },
+  "mid": {
+    "bar": "Handler'ı ve durum kurallarını, tekrarlanan, geç gelen ve sırası karışık olaylar siparişi doğru bırakacak şekilde tasarlarsın.",
+    "know": [
+      "Durum koruyucusu (state guard), her değişiklikten önce mevcut durumu okur. Böylece siparişi geriye çekecek geç bir olay hiçbir şey yapmaz.",
+      "Olay kimliğini sipariş güncellemesiyle aynı transaction içinde kaydetmek, kaydın ve değişikliğin birlikte başarılı olmasını ya da birlikte başarısız olmasını sağlar.",
+      "Olay kaydedildikten sonra 2xx döndürmek ve yavaş işleri bir kuyruktan yapmak, daha fazla teslimata yol açan zaman aşımlarını önler.",
+      "İade kendi kaydını gerektirir, çünkü kısmi iade sipariş toplamını değiştirmez ve iade edilen tutarı ayrı tutar.",
+      "Test modu olayları tekrar oynatmanı sağlar, ama tekrar oynatma canlı bir sistemin her zamanlamasını yeniden üretmez.",
+      "Mutabakat, dış kayıtları kendi kayıtlarınla kimlik ve tutara göre eşleştirir. Böylece hiçbir handler'ın göremeyeceği boşlukları bulur."
+    ],
+    "task": "Bir abonelik servisi, aynı müşteri için invoice.paid ve customer.subscription.deleted olaylarını bir saniye içinde alır ve olaylar herhangi bir sırada gelebilir. Handler kurallarını tasarla ve her kombinasyondan sonra siparişin ne göstermesi gerektiğini yaz.",
+    "strong": "Her değişikliği sipariş kimliğine göre yaparım ve mevcut durumunu satır kilidi olan bir transaction içinde okurum. invoice.paid, bekleyen bir siparişi aktif yapar, sipariş zaten iptal edilmişse hiçbir şey yapmaz. customer.subscription.deleted, aktif bir siparişi iptal eder, iptal edilmiş bir siparişi olduğu gibi bırakır. Silme olayı önce gelirse, geç gelen ödeme olayı siparişi yeniden aktif edemez. Her olay kimliğini aynı transaction içinde kaydeder ve commit'ten sonra 200 dönerim. Sınıflandıramadığım bir durum için karar vermeden önce nesneyi API'den okurum. Test modunda iki geliş sırasını ve her birinin bir kopyasını test eder, son durumun kurala uyduğunu kontrol ederim.",
+    "trap": "Her olaydan gelen sipariş durumunu doğrudan yazmak. Bu durumda en son gelen olay durumu belirler."
+  },
+  "senior": {
+    "bar": "Doğruluk kaynağını, istisna yolunu ve sağlayıcı ile kayıtların uyuşmadığında ne olacağını tanımlarsın.",
+    "know": [
+      "Taşınan para için doğruluk kaynağı sağlayıcıdır, sana verdiğin söz için doğruluk kaynağı ise veritabanındır. Mutabakat ikisinin buluştuğu yerdir.",
+      "Kart çekildikten sonra ama commit'ten önce çöken durum en zor durumdur, bu yüzden gece işi siparişi olmayan ücretleri bulmalıdır.",
+      "Idempotency key'ler retry'lardan gelen tekrarları önler, ama farklı bir istek oluşturup yeni bir anahtar kullanan bir hatayı düzeltemez.",
+      "Webhook teslimi tekrarlanır ve sırasızdır, bu yüzden her handler idempotent olmalı ve zaten daha yeni olan bir durumla başa çıkabilmelidir.",
+      "Outbox tablosu, sipariş değişikliğini ve tahsilat niyetini tek bir transaction içinde yazar. Böylece bir çökme niyeti kaybettiremez.",
+      "PCI kapsamı bir tasarım kararıdır: barındırılan bir sayfa kart verisini sistemlerinin dışına taşır, özel bir form ise tüm ortamı kapsama dahil eder."
+    ],
+    "task": "Bir pazar yeri birçok satıcı için ödeme toplar ve kart çekildikten sonra ama sipariş kaydedilmeden önce bir çökme olabilir. Bu durumları nasıl bulup çözeceğini tasarla ve kimin iade yapabileceği kuralını belirle.",
+    "strong": "Para için doğruluk kaynağı sağlayıcıdır, sipariş tablosu ise bizim verdiğimiz sözü kaydeder. Tahsilat niyetini siparişle aynı transaction içinde bir outbox satırına yazarım, böylece commit'ten sonra çöken bir istek, o satırdan türetilmiş bir anahtarla tekrar denenebilir kalır. Gece işi her sağlayıcı tahsilatını eşleşti, siparişsiz tahsilat veya tahsilatsız sipariş olarak sınıflandırır. Siparişsiz tahsilatlar, bir son tarihi olan bir destek istisna kuyruğuna gider ve yalnızca adı belirtilmiş bir kişi, kaydedilmiş bir gerekçeyle iade edebilir. Sağlayıcı orijinal tutarın üstündeki iadeleri reddeder ve bizim iade tablomuz aynı sınırı uygular. Kuralları runbook'a yazar ve staging ortamında fault injection ile bir çökmeyi test ederim.",
+    "trap": "Webhook'u tek kayıt sayıp bir olayın kaybolmasına izin vermek. Böylece kaybolan tek olay, işletmenin hesabını veremeyeceği paraya dönüşür."
+  },
+  "questions": [
+    {
+      "q": "JSON middleware ekledikten sonra webhook imza kontrolü her olay için başarısız oluyor. Neyi kontrol edersin?",
+      "level": "junior",
+      "listening": "Aday, doğrulamadan önce gövdenin değiştiğinden şüpheleniyor ve önce ham baytları kontrol ediyor.",
+      "answer": "Önce, handler'ım isteği okumadan önce framework'ün istek gövdesini değiştirip değiştirmediğini kontrol ederim. Gövdeyi ayrıştırıp yeniden yazan bir JSON middleware, boşlukları, anahtar sırasını veya escape karakterlerini değiştirebilir ve o zaman HMAC eşleşmez. Düzeltme, o rota için ham baytları okumak, Stripe-Signature başlığını bu baytlara karşı doğrulamak ve ancak ondan sonra JSON'u ayrıştırmaktır. Ayrıca imzalama sırrını kontrol ederim, çünkü başka bir endpoint'in sırrı da aynı şekilde başarısız olur. Doğrulamayı kapatmam, çünkü o zaman URL'ye erişebilen herkes sahte bir ödendi olayı gönderebilir. Sağlayıcının CLI'si ile imzalı bir test olayı gönderip test ederim. Handler'ın bunu kabul etmesini ve gövdesi değiştirilmiş bir olayı reddetmesini beklerim.",
+      "followups": [
+        "Test endpoint'i için hangi sırrı kullanırsın?",
+        "Handler neden değiştirilmiş bir gövdeyi reddetmeli?"
+      ],
+      "redflags": [
+        "Hataları yok etmek için imza kontrollerini kapatır",
+        "Önce gövdeyi ayrıştırır, sonra doğrular"
+      ]
+    },
+    {
+      "q": "Yönlendirmeden sonraki başarı sayfası, bir siparişi ödendi işaretlemek için neden yeterli değildir?",
+      "level": "junior",
+      "listening": "Aday, tarayıcının kapanabileceğini ve bir URL'nin elle açılabileceğini biliyor, bu yüzden ödeme durumu sunucu tarafı bir kayıttan gelmeli.",
+      "answer": "Tarayıcı, yönlendirme bitmeden kapanabilir ve başarı adresi herkes tarafından elle açılabilir. Bu yüzden başarı sayfası paraya dair neredeyse hiçbir şey kanıtlamaz. Sipariş, imzalı bir webhook'tan sonra ya da sunucum sağlayıcının API'sinden ödeme durumunu gizli anahtarıyla okuduktan sonra ödendi durumuna geçmelidir. Sayfa ödemenin onaylandığını gösterebilir ve siparişi kendi sunucumdan sorgulayabilir. Bunun bedeli, ödeme ile ödendi durumu arasında kısa bir gecikmedir ve sayfanın bunu müşteriye açıklaması gerekir.",
+      "followups": [
+        "Hata göstermeden önce ne kadar beklersin?",
+        "Sipariş beklemedeyken müşteri ne görür?"
+      ],
+      "redflags": [
+        "Yönlendirme adresinden siparişi ödendi işaretler",
+        "Yönlendirme geç geldiğinde hata gösterir"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "id": "token-in-url",
+  "kind": "review",
+  "title": "Oturumu adres çubuğunda tutan oturum açma bağlantısı",
+  "level": "senior",
+  "minutes": 20,
+  "from": "Omar, güvenlik sorumlusu",
+  "modules": [
+    "security",
+    "browser-network"
+  ],
+  "brief": "Bir pull request bağlantıyla oturum açmayı ve bir yorum önizlemesini ekliyor. Yazar, React'in her şeyi kaçışladığını ve önizlemenin güvenli olduğunu söylüyor. Beta kullanıcılarına gitmeden önce incele.",
+  "files": [
+    {
+      "path": "auth.ts",
+      "lang": "ts",
+      "code": [
+        "export type User = { id: string; name: string }",
+        "",
+        "export async function signInFromLink(): Promise<User | null> {",
+        "  const token = new URLSearchParams(location.search).get('token')",
+        "  const next = new URLSearchParams(location.search).get('next')",
+        "  if (!token) return null",
+        "  localStorage.setItem('session', token)",
+        "  const response = await fetch('/api/session', {",
+        "    method: 'POST',",
+        "    headers: { 'content-type': 'application/json' },",
+        "    body: JSON.stringify({ token }),",
+        "  })",
+        "  if (!response.ok) return null",
+        "  const user: User = await response.json()",
+        "  window.location.href = next ?? '/'",
+        "  return user",
+        "}"
+      ]
+    },
+    {
+      "path": "CommentPreview.tsx",
+      "lang": "tsx",
+      "code": [
+        "import { marked } from 'marked'",
+        "",
+        "export function CommentPreview({ text }: { text: string }) {",
+        "  const html = marked.parse(text) as string",
+        "  return (",
+        "    <div>",
+        "      <div className=\"preview\" dangerouslySetInnerHTML={{ __html: html }} />",
+        "      <a href=\"/help/formatting\" target=\"_blank\" rel=\"noopener\">Formatting help</a>",
+        "    </div>",
+        "  )",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "İki dosyayı da incele. Bir saldırganın ya da bir kullanıcının onunla ne yapabileceğini söyleyerek engelleyeceğin ya da sorgulayacağın her satıra yorum yaz.",
+      "issues": [
+        {
+          "file": "auth.ts",
+          "at": "const token = new URLSearchParams(location.search).get('token')",
+          "severity": "blocker",
+          "title": "Oturum token'ı adres çubuğunda kalıyor",
+          "why": "Bağlantı token'ı sorgu dizesinde taşıyor ve hiçbir şey onu kaldırmıyor. Tarayıcı geçmişinde, sunucu ve proxy erişim loglarında ve adresi kopyalayan her yerde kalır.",
+          "fix": "`token` ve `next` değerlerini oku, sonra başka bir şey çalışmadan önce sorguyu kaldırmak için `history.replaceState` çağır."
+        },
+        {
+          "file": "auth.ts",
+          "at": "localStorage.setItem('session', token)",
+          "severity": "major",
+          "title": "Oturum, her betiğin okuyabileceği bir yerde",
+          "why": "localStorage, sayfadaki her betik tarafından okunabilir. Enjekte edilmiş tek bir betik oturumu kopyalayıp başka bir tarayıcıda kullanabilir. Sunucunun HttpOnly olarak ayarladığı bir çerez sayfa betiği tarafından okunamaz.",
+          "fix": "Oturumu sunucunun HttpOnly, Secure, SameSite bir çerez olarak ayarlamasına izin ver ve JavaScript'te hiçbir oturum değeri tutma."
+        },
+        {
+          "file": "auth.ts",
+          "at": "window.location.href = next ?? '/'",
+          "severity": "major",
+          "title": "Oturum açma kullanıcıyı herhangi bir siteye gönderebilir",
+          "why": "`next` doğrudan URL'den gelir. `next=https://evil.example` içeren bir bağlantı, yeni oturum açan kullanıcıyı bizimkine benzeyen bir siteye gönderir. Bir `javascript:` değeri sayfamızda kod çalıştırır.",
+          "fix": "Yalnızca kendi kaynağımızdaki bir yola izin ver, bunu `safeNext` fonksiyonuyla kontrol et ve `/` adresine dön."
+        },
+        {
+          "file": "CommentPreview.tsx",
+          "at": "dangerouslySetInnerHTML={{ __html: html }}",
+          "severity": "blocker",
+          "title": "Yorum önizlemeleri kaçışlanmamış HTML çalıştırıyor",
+          "why": "marked, Markdown'ı HTML'e çevirir ama temizlemez. Bir görsel etiketi ve hata işleyicisi olan bir yorum, her okuyucunun tarayıcısında betik çalıştırır. React, bu yolla geçen HTML'i kaçışlamaz.",
+          "fix": "HTML'i ayarlanmadan önce temizle, örneğin DOMPurify ile, ya da Markdown'ı React öğeleri olarak render et."
+        }
+      ],
+      "clean": [
+        {
+          "file": "CommentPreview.tsx",
+          "at": "Formatting help",
+          "why": "`rel=\"noopener\"`, yeni sekmenin `window.opener` üzerinden bu sayfaya ulaşmasını engeller. Olduğu gibi bırak."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Yazar bunun bugün birleştirilmesini istiyor. Hangi sorun sürümü engeller?",
+      "options": [
+        {
+          "text": "Açık yönlendirme, çünkü tek satırlık bir kontrol onu sürümden önce kapatabilir",
+          "verdict": "ok",
+          "why": "Bu gerçek bir açık ve ucuz bir düzeltme. Ama betik çalıştıran bir yorum oturumu okuyabilir, bu yüzden o sorun önce gelir."
+        },
+        {
+          "text": "Adres çubuğundaki token, yalnızca geçmiş ve loglar yoluyla bir sızıntı olduğu için",
+          "verdict": "bad",
+          "why": "Bu da sürümden önce düzeltilmeli, çünkü sızan token sızan bir oturumdur. Ama birinin önce bir loga ya da geçmişe erişmesi gerekir. Önizleme ise herhangi bir yorumcuya her okuyucunun oturumunu verir."
+        },
+        {
+          "text": "Temizlenmemiş önizleme, çünkü herhangi bir yorumcu diğer okuyucuların oturumlarında betik çalıştırabilir",
+          "verdict": "best",
+          "why": "Sayfadaki betik saklanan token'ı okuyup o kullanıcı gibi davranabilir. En kötü açık budur ve özellikle onunla birlikte yayınlanır."
+        },
+        {
+          "text": "Token'ı bir sonraki sürümde localStorage'dan bir çereze taşımak, çünkü sürüm bekleyebilir",
+          "verdict": "bad",
+          "why": "Önemli, ama önizlemenin içeri aldığı betiği durdurmaz. Açık bırakılmış haliyle şimdi yayınlamak yanlış bir takas olur."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "Oturum açma yönlendirmesi için kontrolü yaz. Yalnızca kendi sitemizdeki bir yola izin verilir, diğer her şey ana sayfaya gider.",
+      "file": "next.ts",
+      "exports": [
+        "safeNext"
+      ],
+      "starter": [
+        "export function safeNext(next: string | null, origin: string): string {",
+        "  return next ?? '/'",
+        "}"
+      ],
+      "solution": [
+        "export function safeNext(next: string | null, origin: string): string {",
+        "  if (!next) return '/'",
+        "  try {",
+        "    const url = new URL(next, origin)",
+        "    if (url.origin !== origin) return '/'",
+        "    const path = url.pathname + url.search + url.hash",
+        "    return path.startsWith('//') ? '/' : path",
+        "  } catch {",
+        "    return '/'",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "Kendi sitemizdeki bir yol korunur",
+          "code": "eq(safeNext('/orders?id=1', 'https://app.example'), '/orders?id=1')"
+        },
+        {
+          "name": "Başka bir sitedeki tam adres reddedilir",
+          "code": "eq(safeNext('https://evil.example', 'https://app.example'), '/')"
+        },
+        {
+          "name": "Protokol-göreli bir adres reddedilir",
+          "code": "eq(safeNext('//evil.example', 'https://app.example'), '/')"
+        },
+        {
+          "name": "Ters eğik çizgili bir adres reddedilir",
+          "code": "eq(safeNext('/\\\\evil.example', 'https://app.example'), '/')"
+        },
+        {
+          "name": "Başka bir ana makineye dönüşen bir yol reddedilir",
+          "code": "eq(safeNext('/.//evil.example', 'https://app.example'), '/')"
+        },
+        {
+          "name": "javascript bağlantısı reddedilir",
+          "code": "eq(safeNext('javascript:alert(1)', 'https://app.example'), '/')"
+        },
+        {
+          "name": "Eksik bir değer ana sayfaya gider",
+          "code": "eq(safeNext(null, 'https://app.example'), '/')"
+        }
+      ],
+      "hints": [
+        "URL ayrıştırıcının değeri önce kendi kaynağımıza göre çözmesine izin ver, sonra kaynakları karşılaştır.",
+        "Ayrıştırıcının hiç okuyamadığı bir değer de ana sayfaya gitmeli."
+      ],
+      "note": "Değerin tek eğik çizgiyle başladığını kontrol etmek yetmez: `//` ve ters eğik çizgi biçimleri de siteden çıkar. Önce ayrıştır, kaynakları karşılaştır ve sonra döndürdüğün yolu kontrol et, çünkü `/.//host` `//host` olur."
+    },
+    {
+      "type": "answer",
+      "say": "Yazar yanıtlıyor: React her şeyi kaçışlar, bu yüzden önizleme güvenli. İncelemede ne cevap verirsin?",
+      "points": [
+        "Kaçışlamanın metin için geçerli olduğunu, dangerouslySetInnerHTML ile ayarlanan HTML için geçerli olmadığını söyler",
+        "Görünür etkiyi adlandırır: bir yorum her okuyucu için betik çalıştırabilir",
+        "Bir temizleyici ve bir script etiketi içeren yorumla bir test ister",
+        "Token'ın birleştirmeden önce URL'den ve depolamadan çıkmasını ister",
+        "Yazara özellik için teşekkür eder ve koda bağlı kalır"
+      ],
+      "model": "React, kendi render ettiği metni kaçışlar. Bu önizleme, dangerouslySetInnerHTML ile bu adımı bilerek atlar ve marked, ürettiği HTML'i temizlemez. Yani bir görsel etiketi ve hata işleyicisi içeren bir yorum, onu okuyan herkesin tarayıcısında çalışır ve bu betik token'ı localStorage'dan okuyabilir. Lütfen HTML'e bir temizleyici ekle ve yorumdaki bir script etiketinin zararsız hale geldiğini gösteren bir test yaz. Önizleme güzel bir özellik ve bu iki değişiklik birleştirmeden önce gerekli."
+    }
+  ],
+  "debrief": {
+    "strong": "Bağlantıdan depolamaya giden token'ı takip eder, asıl engelin enjekte edilen HTML olduğunu bulur ve yönlendirmeyi bir tarayıcının gerçekten çözeceği girdilerle test eder.",
+    "weak": "Çerçevenin güvenlik iddiasını kabul eder, yönlendirmenin yalnızca eğik çizgiyle başlayıp başlamadığını kontrol eder ya da bir çerez ayrıntısı yüzünden sürümü engeller."
+  }
+}

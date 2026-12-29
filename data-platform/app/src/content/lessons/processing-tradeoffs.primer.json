@@ -1,0 +1,31 @@
+{
+  "oneLine": "Learn when to use a transactional database, a warehouse or streaming, because data platform interviews test these trade-offs.",
+  "know": [
+    "What a database index and a primary key do",
+    "What a SQL GROUP BY and an aggregate like sum() do",
+    "Basic idea of Kafka: a topic holds events that consumers read"
+  ],
+  "learn": [
+    "Explain why a columnar store reads less data than a row store for totals",
+    "Choose the cheapest freshness level: streaming, micro-batch or daily batch",
+    "Explain at-least-once delivery and why the consumer must be idempotent",
+    "Explain why distinct counts cannot be added across groups",
+    "Write the same metric in SQL and as a small streaming aggregator"
+  ],
+  "words": [
+    {"word": "OLTP", "meaning": "Workload with many small, fast reads and writes, like an app database."},
+    {"word": "OLAP", "meaning": "Workload that scans large history and adds up many rows for reports."},
+    {"word": "Columnar", "meaning": "Storage that keeps the values of each column together."},
+    {"word": "Watermark", "meaning": "A stream's time mark. Events older than it count as late."},
+    {"word": "Idempotent", "meaning": "Safe to run twice. A repeat gives the same final result."},
+    {"word": "At-least-once", "meaning": "Each event arrives one or more times. Duplicates are possible."},
+    {"word": "MVCC", "meaning": "PostgreSQL's way to keep old row versions for running queries."},
+    {"word": "Freshness", "meaning": "How far behind the source a derived result is."}
+  ],
+  "tips": [
+    "Start every design answer with the freshness need. Then name the cheapest system that meets it.",
+    "Say at-least-once, not exactly-once, unless the write is idempotent. Interviewers check this.",
+    "Do the 60-minute lab with EXPLAIN (ANALYZE, BUFFERS). Real numbers make your answer stronger.",
+    "Watch for the trap of summing distinct counts. A user in two groups is counted twice."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "oneLine": "How to design warehouse tables and loads so reports stay correct, even when data arrives late or a job runs twice.",
+  "know": [
+    "What a table, a primary key and a foreign key are",
+    "Basic SQL: SELECT, JOIN, GROUP BY and INSERT",
+    "What a trade, an order and an execution (fill) mean"
+  ],
+  "learn": [
+    "Write the grain statement for a fact table first",
+    "Build a star schema with a fact table and dimensions",
+    "Write an idempotent MERGE that ignores older rows",
+    "Keep history with SCD type 2 and join on the valid dates",
+    "Write quality checks as SQL queries that count violations"
+  ],
+  "words": [
+    {"word": "grain", "meaning": "What one row in a table means"},
+    {"word": "fact table", "meaning": "A table of events with numbers and keys to other tables"},
+    {"word": "dimension", "meaning": "A table of descriptive details, such as user or instrument"},
+    {"word": "surrogate key", "meaning": "A number the warehouse makes to identify one row"},
+    {"word": "SCD type 2", "meaning": "A dimension that keeps old versions with valid dates"},
+    {"word": "idempotent", "meaning": "Running the same load twice gives the same result"},
+    {"word": "watermark", "meaning": "A marker of how far a load has already processed the data"},
+    {"word": "backfill", "meaning": "Running old history again after a fix or a missed day"}
+  ],
+  "tips": [
+    "Write the grain sentence before you write any SQL. Interviewers often ask what one row means first.",
+    "Test idempotence by running your load twice. The second run should change nothing.",
+    "Never join a fact to the current dimension row when the report needs history. Use the valid dates instead.",
+    "When you explain a schema change, say the expand and contract steps in order.",
+    "A common trap: a plain INSERT in a load that can be retried creates duplicate rows."
+  ]
+}

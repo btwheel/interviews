@@ -1,0 +1,77 @@
+{
+  "why": {
+    "problem": "Without a clear model, two analysts count the same trade in two ways. If a load is not safe to repeat, one retry can double the trades in a report.",
+    "fix": "A clear model has one row per execution and stable keys. A load that runs twice gives the same result, so the numbers in reports stay right.",
+    "useWhen": [
+      "Designing a warehouse table for trades or payments",
+      "Writing incremental loads that may be retried",
+      "Keeping old reports right after a user changes tier",
+      "Changing a warehouse table without breaking readers"
+    ]
+  },
+  "picture": {
+    "title": "How data moves to reports",
+    "steps": [
+      {
+        "label": "Raw events",
+        "note": "Every change event as it arrived. Never edited.",
+        "icon": "file"
+      },
+      {
+        "label": "Staging: latest per key",
+        "note": "One latest version per key. Rebuilt on each run.",
+        "icon": "gear"
+      },
+      {
+        "label": "Curated facts and dims",
+        "note": "Facts and dimensions with a written grain and an owner.",
+        "icon": "db"
+      },
+      {
+        "label": "Reports and agents",
+        "note": "Analysts and data agents query the curated layer.",
+        "icon": "chart"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "Raw data is like git history",
+    "text": "The history is never rewritten, and you can build the curated tables again from it at any time. The comparison stops working here. A build is cheap to run again, but raw history keeps growing and must be kept.",
+    "icon": "code"
+  },
+  "cheat": [
+    {
+      "q": "What is the grain of a fact table?",
+      "a": "The grain is what one row means, for example one execution (one fill) of one order. Write it first and put it in the table comment."
+    },
+    {
+      "q": "How do you make a load idempotent?",
+      "a": "Use MERGE or INSERT ... ON CONFLICT with a guard on source_updated_at. A replayed or older row then changes nothing, so running the load twice gives the same result."
+    },
+    {
+      "q": "Why use surrogate keys in dimensions?",
+      "a": "A surrogate key identifies one version of a row. With SCD type 2, the natural user_id repeats for each version, so it cannot be the primary key."
+    },
+    {
+      "q": "What is SCD type 2?",
+      "a": "It keeps history by adding a new row for each version, with valid_from and valid_to dates. Facts join on the validity period to get the version valid at trade time."
+    },
+    {
+      "q": "How do you handle late data?",
+      "a": "Load by source_updated_at, not event time. Keep a lookback window, for example 48 hours, and merge it again. This is safe because the load is idempotent. Older corrections need a backfill."
+    },
+    {
+      "q": "How do you change a column safely?",
+      "a": "Use expand and contract. Add a nullable column, backfill it in key batches, switch readers, then drop the old column. Additive changes are safe by default."
+    },
+    {
+      "q": "What is a data-quality check?",
+      "a": "A query that returns a violation count. Zero means pass. Examples: not null on keys, unique execution_id, accepted status values, and freshness under the SLA."
+    },
+    {
+      "q": "Why not add up distinct counts?",
+      "a": "A user who trades two instruments is counted twice in the total. Compute distinct counts at the grain the report needs."
+    }
+  ],
+  "remember": "Write the grain first, keep raw data append-only, and make every load safe to run twice."
+}

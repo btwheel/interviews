@@ -1,0 +1,477 @@
+{
+  "slug": "ceo",
+  "title": "CEO",
+  "role": "Bir şirketi yönetmek",
+  "tagline": "Yön belirleyebildiğini, parayı koruyabildiğini, insanları seçebildiğini ve zor günlerde doğruyu söyleyebildiğini göster.",
+  "intro": "Bir CEO mülakatı ile beş kişilik bir dükkân aynı soruları sorar. Nereye gidiyoruz? Buna ödeyebilir miyiz? Kim neyi yapıyor? Bir şey ters gidince ne yapıyoruz? Bu kurs bu soruları sade bir dille, kendi hesaplayabileceğin sayılarla yanıtlar. Bir yönetim kurulu seni mülakata alıyorsa da, kendi işini açmak üzereysen de işe yarar. AI açıklayabilir, taslak yazabilir ve kontrol edebilir. Ama güven kazanamaz, senin yerine cesur da olamaz.",
+  "accent": {
+    "light": "oklch(50% 0.13 265)",
+    "dark": "oklch(78% 0.10 265)"
+  },
+  "phases": [
+    {
+      "n": 1,
+      "title": "Anlamak",
+      "note": "İşin ne olduğunu ve şirketin nereye gittiğini."
+    },
+    {
+      "n": 2,
+      "title": "Para",
+      "note": "Tablolar, nakit, finansman, fiyat ve tek bir müşterinin kârı."
+    },
+    {
+      "n": 3,
+      "title": "Kurmak",
+      "note": "Müşteriler, insanlar ve şirketi ileri taşıyan haftalık ritim."
+    },
+    {
+      "n": 4,
+      "title": "Sahip olmak",
+      "note": "Yönetim kurulu, güven, krizler, AI ve kendi şirketini açmak."
+    }
+  ],
+  "modules": [
+    {
+      "id": "the-job",
+      "title": "İş ve CEO mülakatı",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "strategy",
+      "title": "Yön ve strateji",
+      "phase": 1,
+      "prereqs": [
+        "the-job"
+      ]
+    },
+    {
+      "id": "financial-statements",
+      "title": "Üç finansal tablo",
+      "phase": 2,
+      "prereqs": []
+    },
+    {
+      "id": "cash-and-funding",
+      "title": "Nakit, nakit ömrü ve para toplamak",
+      "phase": 2,
+      "prereqs": [
+        "financial-statements"
+      ]
+    },
+    {
+      "id": "pricing-unit-economics",
+      "title": "Fiyatlandırma ve birim ekonomisi",
+      "phase": 2,
+      "prereqs": [
+        "financial-statements"
+      ]
+    },
+    {
+      "id": "first-customers",
+      "title": "İlk müşteriler ve CEO olarak satış",
+      "phase": 3,
+      "prereqs": [
+        "strategy"
+      ]
+    },
+    {
+      "id": "team",
+      "title": "İşe alım, işten çıkarma ve yönetim ekibi",
+      "phase": 3,
+      "prereqs": [
+        "strategy"
+      ]
+    },
+    {
+      "id": "operating-rhythm",
+      "title": "Çalışma ritmi ve kararlar",
+      "phase": 3,
+      "prereqs": [
+        "strategy"
+      ]
+    },
+    {
+      "id": "board-and-owners",
+      "title": "Yönetim kurulu, sahipler ve yönetişim",
+      "phase": 4,
+      "prereqs": [
+        "financial-statements"
+      ]
+    },
+    {
+      "id": "trust-and-communication",
+      "title": "Güven, dürüstlük ve iletişim",
+      "phase": 4,
+      "prereqs": []
+    },
+    {
+      "id": "hard-days",
+      "title": "Kriz ve zor günler",
+      "phase": 4,
+      "prereqs": [
+        "cash-and-funding",
+        "trust-and-communication"
+      ]
+    },
+    {
+      "id": "ai-run-company",
+      "title": "AI ile bir şirket yönetmek",
+      "phase": 4,
+      "prereqs": [
+        "operating-rhythm"
+      ]
+    },
+    {
+      "id": "owner",
+      "title": "Çalışandan sahibe",
+      "phase": 4,
+      "prereqs": [
+        "first-customers",
+        "cash-and-funding"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "name": "Arama şirketi ya da yatırımcıyla ilk görüşme",
+      "tests": "Kayıtların, şirketin şu anki sorunuyla eşleşiyor mu.",
+      "prepare": "Sayılarla üç sonuç yaz. Her birinde neyin sahibi olduğunu yaz, bir başarısızlığı ve neyi değiştirdiğini ekle.",
+      "ai": "Bir asistandan her sonuç hakkında seni mülakata almasını ve her sayıya itiraz etmesini iste. Tek başına savunabildiklerini tut.",
+      "modules": [
+        "the-job",
+        "trust-and-communication"
+      ]
+    },
+    {
+      "name": "Yönetim kuruluyla strateji tartışması",
+      "tests": "Gerçek sorunu adlandırabiliyorsan, bir seçim yapabiliyorsan ve neyi yapmayacağını söyleyebiliyorsan hazırsın.",
+      "prepare": "Şirketin yayımladığı şeyleri oku. Bir sayfa yaz: sorun, nedenine dair tahminin ve ilk 90 gün.",
+      "ai": "Bağlantılarıyla kamuya açık gerçekleri toplamak için kullan, sonra her bağlantıyı aç. Bir tahmini asla bulgu gibi sunma.",
+      "modules": [
+        "strategy",
+        "operating-rhythm"
+      ]
+    },
+    {
+      "name": "Sayı turu",
+      "tests": "Tabloları okuyabiliyorsan, nakit sorununu bulabiliyorsan ve bluf yapmadan yanıt verebiliyorsan hazırsın.",
+      "prepare": "Halka açık tek bir yıllık rapor üzerinde pratik yap: kâr, işletme faaliyetlerinden nakit, borç ve neyin değiştiği.",
+      "ai": "Bir tablo seti hakkında sorular iste, sonra onun görüşünü okumadan önce yanıt ver.",
+      "modules": [
+        "financial-statements",
+        "cash-and-funding",
+        "pricing-unit-economics"
+      ]
+    },
+    {
+      "name": "İnsanlar ve zor kararlar",
+      "tests": "İşe nasıl alırsın, kötü haberi nasıl verirsin ve sana güvenen insanları nasıl elde tutarsın.",
+      "prepare": "Yanlış işe aldığın bir kişiyi, işten çıkardığın bir kişiyi ve bir şeyin bozulduğu bir günü hazırla.",
+      "ai": "Zor konuşmayı rol yaparak prova et. Gerçek bir kişiye ne diyeceğini AI'nın yazmasına izin verme.",
+      "modules": [
+        "team",
+        "hard-days"
+      ]
+    },
+    {
+      "name": "Referanslar ve sahipler",
+      "tests": "Seninle çalışanlar sana güveniyorsa ve sahipleri için çalışabiliyorsan hazırsın.",
+      "prepare": "Her referansa hangi rol için aday olduğunu söyle. Asla senaryo yazma.",
+      "ai": "Referansları yazmak ya da uydurmak için AI kullanma. Fark edilirse süreci bitirir.",
+      "modules": [
+        "board-and-owners",
+        "trust-and-communication"
+      ]
+    }
+  ],
+  "method": [
+    {
+      "step": "Çerçeve",
+      "you": "Çalışmanın hangi kararı desteklediğini ve yanlış bir yanıtın neye mal olacağını söyle.",
+      "ai": "Tavsiye vermeden önce sana sorular sorar.",
+      "evidence": "Bir meslektaşının tekrar edebileceği tek bir cümle."
+    },
+    {
+      "step": "Besle",
+      "you": "Adları çıkarılmış gerçek rakamları ve belgeleri ver.",
+      "ai": "Eksik olanı ya da uymayanı söyler.",
+      "evidence": "Kaynakların ve tarihlerin listesi."
+    },
+    {
+      "step": "Taslak",
+      "you": "Tek bir yanıt yerine maliyetleriyle birlikte seçenekler iste.",
+      "ai": "İki ya da üç seçenek önerir.",
+      "evidence": "Reddettiğin bir seçenek ve nedeni."
+    },
+    {
+      "step": "Kontrol et",
+      "you": "Bir kararı değiştiren her sayıyı yeniden hesapla.",
+      "ai": "Yeni bir oturumda eksikleri arar.",
+      "evidence": "Neyi kontrol ettiğine dair kısa bir not."
+    },
+    {
+      "step": "Karar ver",
+      "you": "Seç, nedenini ve yeniden bakacağın tarihi yaz.",
+      "ai": "Karşı tarafı savunur.",
+      "evidence": "Bir karar günlüğü kaydı."
+    },
+    {
+      "step": "Anlat",
+      "you": "Etkilenen insanlara kendi sözlerinle söyle.",
+      "ai": "Belirsiz cümleleri gösterir.",
+      "evidence": "Kararı ve nedenini tekrar edebilirler."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "weekly-cash",
+      "title": "13 haftalık bir nakit görünümü kur",
+      "when": "Paranın ne zaman biteceğinden emin değilsin ve muhasebecinin aylık raporu çok geç geliyor.",
+      "youDecide": "Hangi girişlerin gerçek, hangilerinin umut olduğu.",
+      "steps": [
+        {
+          "title": "Bankadan başla",
+          "detail": "Hesaplarındaki bugünkü bakiye, muhasebe kayıtlarındaki rakam değil."
+        },
+        {
+          "title": "Ödemeleri haftaya göre listele",
+          "detail": "Bordro, kira, vergiler ve tedarikçiler, her biri çıktığı haftada."
+        },
+        {
+          "title": "Girişleri haftaya göre listele",
+          "detail": "Yalnızca vadesi olan faturalar. Geç ödeyenleri işaretle."
+        },
+        {
+          "title": "Her pazartesi güncelle",
+          "detail": "Geçen haftanın planını gerçekleşenle karşılaştır ve sonraki haftaları düzelt."
+        }
+      ],
+      "prompt": "13 haftalık bir nakit tahmini kurmama yardım et. [banka bakiyesi, ödeme listesi, vadesi belli açık faturalar] yapıştıracağım, müşteri adları harflerle değiştirilmiş olacak.\n\nHesaplamadan önce eksik olan ya da yanlış görünen her şeyi listele. Sonra bir tablo ver: hafta, açılış nakdi, girişler, ödemeler, kapanış nakdi. Her satırın arkasındaki toplamı formül olarak göster.\n\nKurallar\n- Fatura listemde olmayan girişleri ekleme.\n- Kapanış nakdi [asgari bakiye] değerinin altına düşen her haftayı işaretle.\n- En büyük iki müşterinin dört hafta geç ödediği ikinci bir tablo göster.\n\nAçılış bakiyesini bankayla aynı gün karşılaştıracağım ve üç satırı elle kontrol edeceğim.",
+      "proof": [
+        "Açılış bakiyesi aynı gün bankayla eşleşiyor",
+        "Elle yeniden hesaplanan üç satır aynı sonucu veriyor",
+        "Geçen haftanın planı gerçekleşenle karşılaştırıldı"
+      ],
+      "traps": [
+        "Her zaman geç ödeyen bir müşteri için vadede ödenmiş sayılan faturalar.",
+        "Aylık olmadıkları için unutulan vergiler.",
+        "Bir kez yapılıp hiç güncellenmeyen tahmin."
+      ],
+      "skill": "xlsx"
+    },
+    {
+      "id": "board-memo",
+      "title": "Sorulara dayanan bir yönetim kurulu notu yaz",
+      "when": "Toplantı gelecek hafta ve taslağın uzun, neşeli ve muğlak.",
+      "youDecide": "Yönetim kurulunun neye karar vermesini istediğin ve hangi kötü haberle başlayacağın.",
+      "steps": [
+        {
+          "title": "Kararı adlandır",
+          "detail": "En üstte tek bir cümle: ne istediğin ve hangi tarihe kadar."
+        },
+        {
+          "title": "Kötü haberi öne al",
+          "detail": "Neyin tutmadığı, neden ve neyi değiştirdiğin."
+        },
+        {
+          "title": "Gerçeği görüşten ayır",
+          "detail": "Sayıları, tahminleri ve görüşleri etiketle."
+        },
+        {
+          "title": "Erken gönder",
+          "detail": "Yönetim kurulu üyelerinin okumak için dakikalar değil günlere ihtiyacı var."
+        }
+      ],
+      "prompt": "Yönetim kurulu notumu incele: [yapıştır]. Okuyucu: [sektörü bilen ama bu ayı bilmeyen yönetim kurulu üyeleri].\n\nDört liste ver.\n1. Her sayı ve nereden geldiğini söylediğim kaynak. Kaynağı olmayan sayıları işaretle.\n2. Görüşü gerçekmiş gibi sunan her cümle.\n3. Birinci sayfadan sonra çıkan kötü haberler.\n4. Şüpheci bir yönetim kurulu üyesinin soracağı beş soru.\n\nNotu yeniden yazma ve gerçek ekleme. Nota hangi kararı istediğim yazılmamışsa, önce bunu söyle.",
+      "proof": [
+        "Karar ilk sayfada",
+        "Her sayının bir kaynağı ve tarihi var",
+        "Beş soruya aracı kullanmadan yanıt verebiliyorsun"
+      ],
+      "traps": [
+        "Kaçırılan hedefi düşüren, akıcı okunan bir özet.",
+        "Geçen çeyrekten bu yana tabanı değişmiş bir grafik.",
+        "Şirketin onaylamadığı bir araca gizli rakamları göndermek."
+      ],
+      "skill": "doc-coauthoring"
+    },
+    {
+      "id": "customer-interviews",
+      "title": "Müşteri görüşmelerini kanıta dönüştür",
+      "when": "Görüşmelerden notların var ve bunların umduğun şeyi söylemesini istiyorsun.",
+      "youDecide": "Üzerine kurulacak kadar gerçek olan sorun hangisi.",
+      "steps": [
+        {
+          "title": "Gerçekleri kaydet",
+          "detail": "Geçen seferde ne yaptıkları, bunun maliyeti ve zaten neye ödediklerini."
+        },
+        {
+          "title": "Övgüyü ayır",
+          "detail": "\"Harika fikir\" kanıt değildir."
+        },
+        {
+          "title": "Davranışı say",
+          "detail": "Kim ödedi, bir sonraki adımı kim ayarladı ya da kim veri gönderdi."
+        },
+        {
+          "title": "Yanlışlanmasını yaz",
+          "detail": "Yanıldığını gösterecek şeyi belirt."
+        }
+      ],
+      "prompt": "[sekiz] müşteri görüşmesinden notlar: [yapıştır], adlar çıkarılmış.\n\nBir tablo yap: kişi, sorun (kendi sözleriyle, alıntıyla), bu konuda ne yaptığı, bunun ona maliyeti, verdiği herhangi bir taahhüt.\n\nSonra yalnızca nezaket ya da tahmin olan ifadeleri listele ve nedenini söyle. Bunları talep olarak sayma. Eksik olan hücreye \"notlarda yok\" yaz.\n\nSonunda en zayıf noktayı test etmek için bir sonraki görüşmede soracağım soruyu yaz.",
+      "proof": [
+        "Her alıntı notlarında geçiyor",
+        "İltifat değil, taahhüt saydın",
+        "Fikrinin yanlış olduğunu gösterecek şeyi adlandırdın"
+      ],
+      "traps": [
+        "Model, nazik bir yorumu talebe dönüştürür.",
+        "Arkadaşlarla yapılan sekiz görüşme.",
+        "İnsanlara gelecekte ne ödeyeceklerini sormak."
+      ]
+    },
+    {
+      "id": "hiring-scorecard",
+      "title": "Hedef kartıyla işe al",
+      "when": "Biri ilk beş dakikada içine sindi diye işe alım yapmak üzeresin.",
+      "youDecide": "Rolün ne sağlaması gerektiği ve teklifi kimin alacağı.",
+      "steps": [
+        {
+          "title": "Sonuçları yaz",
+          "detail": "İlk yılda beklenen üç sonuç."
+        },
+        {
+          "title": "Soruları sabitle",
+          "detail": "Her aday için aynı sorular ve aynı ölçek."
+        },
+        {
+          "title": "Önce tek başına puanla",
+          "detail": "Her mülakatçı görüşmeden önce puanlarını yazar."
+        },
+        {
+          "title": "Referanslardan örnek iste",
+          "detail": "Kişinin ne yaptığı, iyi biri olup olmadığı değil."
+        }
+      ],
+      "prompt": "[ilk satış elemanı] için, [6] kişilik bir şirkette, [alıcı] kitlesine [ürün] satan biri için bir hedef kartı yazmama yardım et.\n\nAdım 1: Bu kişinin on iki ayda neyi başarması gerektiğini bana sor. Bekle.\nAdım 2: Bu sonuçları öngören dört beceri ver. Her biri için bir davranış sorusu, bir durum sorusu ve her düzey için yazılı bir örnekle 1 ile 4 arasında bir ölçek olsun.\n\nYaş, aile planları, sağlık, din ya da diğer korunan konularla ilgili soru ekleme. Kendi taslak sorularımdan hangilerinin riskli olduğunu ve nedenini söyle.",
+      "proof": [
+        "Her soru tek bir sonuca bağlı",
+        "İki mülakatçı aynı yanıtı aynı şekilde puanlayabilir",
+        "Korunan konular yok"
+      ],
+      "traps": [
+        "Kulağa iyi gelen ama test edilemeyen beceriler.",
+        "Ekip konuştuktan sonra puanlama.",
+        "İnsan incelemesi olmadan bir aracın adayları elemesi."
+      ]
+    },
+    {
+      "id": "decision-record",
+      "title": "Zor bir kararı kaydet",
+      "when": "Seçim büyük ya da geri alınması zor ve bir yıl sonra kimse nedenini hatırlamayacak.",
+      "youDecide": "Ne seçtiğin ve fikrini neyin değiştireceği.",
+      "steps": [
+        {
+          "title": "Soruyu belirle",
+          "detail": "Son tarihi içeren tek bir cümle."
+        },
+        {
+          "title": "Gerçek seçenekleri listele",
+          "detail": "Hiçbir şey yapmamak dahil."
+        },
+        {
+          "title": "Bahsi yaz",
+          "detail": "Seçimin işe yaraması için neyin doğru olması gerektiği."
+        },
+        {
+          "title": "Bir inceleme tarihi koy",
+          "detail": "Bakacağın sinyali adlandır."
+        }
+      ],
+      "prompt": "İkinci şubeyi kapatıp kapatmama konusunda [tarih] itibarıyla karar vermem gerekiyor. Gerçekler: [yapıştır, adlar çıkarılmış].\n\nHiçbir şey yapmamak dahil seçenekleri listele. Her biri için en güçlü savunmayı, en güçlü karşı argümanı, işe yaraması için neyin doğru olması gerektiğini ve geri alınıp alınamayacağını yaz.\n\nSadece benim gerçeklerimi kullan. Her varsayımı [VARSAYIM] diye işaretle. Tavsiye verme. Seçim yapmadan önce kontrol etmem gereken iki gerçekle bitir.",
+      "proof": [
+        "Hiçbir şey yapmamak da seçeneklerden biri",
+        "Her varsayım kontrol edilmiş ya da listelenmiş",
+        "İnceleme tarihi takvimde"
+      ],
+      "traps": [
+        "Model, en iyi anlattığın seçeneğe katılır.",
+        "Geri alabileceğin bir seçimde yavaş karar vermek.",
+        "Fikrini değiştirecek hiçbir sinyal yok."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "xlsx",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+      "use": "Canlı formüllü tablolar kurar, böylece bir nakit ya da fiyat modelini hücre hücre kontrol edebilirsin."
+    },
+    {
+      "name": "doc-coauthoring",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+      "use": "AI ile birlikte bir notu yazarken kendi muhakemeni kaybetmeden izleyebileceğin yapılandırılmış bir yöntem."
+    }
+  ],
+  "repos": [
+    {
+      "name": "skills",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "use": "Tekrarlanabilir bir işin nasıl yazıya döküldüğüne dair örnekler. Kendi şirketin için kopyalayabilirsin."
+    }
+  ],
+  "sources": [
+    {
+      "title": "How Boards Can Assess the Potential and Readiness of Future CEOs",
+      "url": "https://corpgov.law.harvard.edu/2022/09/26/how-boards-can-assess-the-potential-and-readiness-of-future-ceos/",
+      "source": "Harvard Law School Forum on Corporate Governance",
+      "used": "Yönetim kurulları ve danışmanları bu rol için bir başarı profilini nasıl oluşturur."
+    },
+    {
+      "title": "Developments in Predicting CEO Success",
+      "url": "https://www.spencerstuart.com/research-and-insight/developments-in-predicting-ceo-success",
+      "source": "Spencer Stuart",
+      "used": "Bir arama şirketinin adaylarda ne ölçtüğünü nasıl anlattığı."
+    },
+    {
+      "title": "Default Alive or Default Dead?",
+      "url": "https://paulgraham.com/aord.html",
+      "source": "Paul Graham",
+      "used": "Genç bir şirketin nakdiyle ilgili ilk soru."
+    },
+    {
+      "title": "What is a SAFE",
+      "url": "https://www.ycombinator.com/safe",
+      "source": "Y Combinator",
+      "used": "Yaygın bir erken dönem finansman aracının nasıl işlediği."
+    },
+    {
+      "title": "How to Read a 10-K",
+      "url": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k",
+      "source": "Investor.gov (US SEC)",
+      "used": "Halka açık bir şirket tablolarını ve risklerini nerede yayımlar."
+    },
+    {
+      "title": "OECD Legal Instruments: Principles of Corporate Governance",
+      "url": "https://legalinstruments.oecd.org/public/doc/322/322.en.pdf",
+      "source": "OECD",
+      "used": "Yönetim kurulunun sorumlulukları."
+    },
+    {
+      "title": "Companies Act 2006, section 172",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/172",
+      "source": "legislation.gov.uk",
+      "used": "Kanuna girmiş bir yönetici görevinin örneği."
+    },
+    {
+      "title": "Jeff Bezos' 2016 Letter to Amazon Shareholders",
+      "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders",
+      "source": "Amazon",
+      "used": "Geri alınabilir kararlar, hız ve itiraz et ve sahiplen."
+    }
+  ]
+}

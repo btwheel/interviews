@@ -1,0 +1,232 @@
+{
+  "quiz": [
+    {
+      "id": "delivery-semantics-q1",
+      "q": "A consumer commits its Kafka offset before it runs the handler. The process crashes after the commit but before the handler writes to the database. What happens after restart?",
+      "options": [
+        "The record is processed again, so the database write happens twice",
+        "The record is skipped, so the event is lost unless the producer resends it",
+        "Kafka rolls back the commit, so the record is processed once",
+        "The idempotent producer resends the record from its buffer"
+      ],
+      "answer": 1,
+      "explain": "Committing before processing is at-most-once. The committed offset points past the record, so the consumer never reads it again after restart. The producer's idempotence only removes duplicates caused by producer retries. It does not resend records the consumer has already skipped. Option A describes at-least-once behavior, which needs the commit after processing.",
+      "concept": "offset commit order"
+    },
+    {
+      "id": "delivery-semantics-q2",
+      "q": "A design document says the Debezium outbox pattern 'guarantees exactly-once message delivery'. Which statement is the most accurate correction?",
+      "options": [
+        "The claim is correct because the outbox write and the business write share one transaction",
+        "Exactly-once is guaranteed because Debezium uses Kafka transactions by default",
+        "The outbox makes the business row and the event row atomic, but delivery to Kafka is at-least-once, so consumers must deduplicate",
+        "The claim holds only when the topic has a single partition"
+      ],
+      "answer": 2,
+      "explain": "The atomic write is real, but it is only half of the guarantee. Debezium is at-least-once. After a restart it can resend events. The design has no Kafka transaction setting and no consumer-side deduplication that would make delivery exactly-once. Option A stops at the atomic write. Option B names a mechanism that the design does not use and that is not Debezium's default. The partition count does not change duplicate behavior after a relay restart.",
+      "concept": "outbox guarantee scope"
+    },
+    {
+      "id": "delivery-semantics-q3",
+      "q": "A ledger consumer writes the processed_events row and the balance change in one PostgreSQL transaction. The transaction commits, then the process crashes before the Kafka offset is committed. The event is redelivered. What must the handler do?",
+      "options": [
+        "Apply the balance change again, because the offset was not committed",
+        "Insert into processed_events with ON CONFLICT DO NOTHING, see rowCount 0, and skip the balance change",
+        "Delete the earlier balance change and apply the event again",
+        "Wait for the Kafka transaction coordinator to mark the record as done"
+      ],
+      "answer": 1,
+      "explain": "The deduplication row committed with the balance change. So the redelivered event hits the unique key. rowCount is 0, and the handler skips the side effect. Applying the change again (A) produces a double credit. Deleting a committed change (C) is not part of the design. Kafka transactions (D) do not cover PostgreSQL writes, so the coordinator is not involved.",
+      "concept": "idempotent consumer dedup"
+    },
+    {
+      "id": "delivery-semantics-q4",
+      "q": "Which scenario is outside the scope of Kafka exactly-once semantics (EOS)?",
+      "options": [
+        "A Kafka Streams job reads from topic A, counts events, and writes to topic B with processing.guarantee set to exactly_once_v2",
+        "A transactional producer writes to two partitions and commits both writes atomically",
+        "A consumer with isolation.level read_committed skips records from aborted transactions",
+        "A consumer reads from Kafka and writes a balance row to PostgreSQL without a deduplication table"
+      ],
+      "answer": 3,
+      "explain": "The PostgreSQL write is outside the Kafka transaction. So EOS cannot roll it back or prevent its duplicate on redelivery. The other three options are inside Kafka: Streams exactly_once_v2, transactional multi-partition writes, and read_committed filtering. EOS covers Kafka-to-Kafka processing only.",
+      "concept": "kafka eos scope"
+    },
+    {
+      "id": "delivery-semantics-q5",
+      "q": "A Redis SETNX deduplication marks an event as seen before the handler runs. The handler crashes after SETNX succeeds. What is the consequence?",
+      "options": [
+        "The event is processed twice on the next delivery, which is the normal at-least-once behavior",
+        "Redis Cluster moves the key to another node and the handler runs again automatically",
+        "Redelivery sees the key as present, skips the handler, and the side effect never happens",
+        "The key expires immediately because SETNX has no TTL"
+      ],
+      "answer": 2,
+      "explain": "Marking before processing turns a crash into a skipped event. The key exists, so the redelivered message is treated as a duplicate. The side effect is lost. The code has no TTL, so the key does not expire (D is wrong). Redis Cluster failover (B) does not rerun the handler. Option A describes the processed-then-committed order, not this one.",
+      "concept": "redis setnx dedup failure"
+    },
+    {
+      "id": "delivery-semantics-q6",
+      "q": "A consumer sends a record that fails validation to the retry topic orders.retry-1m. Later records for the same order are already processed from the main topic. What is the most important consequence for a ledger?",
+      "options": [
+        "Per-key order is broken, so the handler must block the key or accept out-of-order updates",
+        "The offsets of the main topic are corrupted and must be reset",
+        "The DLQ receives the later records automatically",
+        "Kafka stops the consumer group until the retry topic is empty"
+      ],
+      "answer": 0,
+      "explain": "A record moved to a retry topic is processed after later records from the main topic. For a ledger, applying B before A can give a wrong balance. So the design must block the key or check versions or timestamps. The main topic offsets are not corrupted (B). Later successful records do not fill the DLQ (C). The consumer group does not stop for a retry topic (D).",
+      "concept": "retry topic ordering"
+    },
+    {
+      "id": "delivery-semantics-q7",
+      "q": "A poison pill, a payload that always fails schema validation, is retried in place with no limit. What happens to the partition?",
+      "options": [
+        "Kafka skips the record after the default timeout of 5 seconds",
+        "The retries run on another partition so other keys are not affected",
+        "The producer resends the payload with a new id, which fixes the schema",
+        "The partition stalls behind the record, and every key on that partition waits"
+      ],
+      "answer": 3,
+      "explain": "In-place retry blocks the partition because the offset is not advanced. Every key on the partition waits behind the poison pill. The fix is a limited retry count, a route to the DLQ, and an alert. Kafka does not skip records after a timeout (A). Retries stay on the same partition (B). A resend with a new id (C) creates a new record. It does not repair the schema.",
+      "concept": "poison pill blocking"
+    },
+    {
+      "id": "delivery-semantics-q8",
+      "q": "A DLQ record failed because a downstream bug was fixed last week. The team replays it now. Which replay rule matters most for avoiding a second side effect?",
+      "options": [
+        "Replay with a new event id, so the deduplication table does not block it",
+        "Replay with the original event id and the original key, after the fix is deployed, so the deduplication table protects against a second application",
+        "Delete the DLQ record before replay, so the consumer does not see a duplicate",
+        "Replay directly into the production ledger table without the consumer, to avoid Kafka lag"
+      ],
+      "answer": 1,
+      "explain": "The original event id lets the idempotent consumer detect an event that was already applied. A new id (A) bypasses that protection and can apply the event twice. Deleting the DLQ record (C) removes the audit trail. The replay does not protect against duplicates by itself. Writing directly to the ledger (D) skips the consumer's deduplication and the balance rules.",
+      "concept": "dlq replay rules"
+    }
+  ],
+  "interview": [
+    {
+      "id": "delivery-semantics-i1",
+      "level": "warm-up",
+      "q": "What is the difference between at-most-once, at-least-once and exactly-once delivery?",
+      "keyPoints": [
+        "Defined by when the consumer commits its offset relative to processing",
+        "At-most-once: commit before processing, so a crash can lose records",
+        "At-least-once: process before commit, so a crash can duplicate records",
+        "Exactly-once end to end needs idempotent side effects or a transaction covering the side effect"
+      ],
+      "strongAnswer": "The difference is when the consumer records its position. At-most-once commits first and then processes. So a crash after the commit can skip records, but nothing is processed twice. At-least-once processes first and then commits. So a crash between the two causes a redelivery. Nothing is lost, but some records can be applied twice. Exactly-once is not a delivery property of a network. It is a result. In Kafka, EOS gives exactly-once for Kafka-to-Kafka work through transactions. For an end-to-end effect in a database or an external service, I treat it as at-least-once delivery plus an idempotent side effect. That is what I would design for a ledger: a deduplication row written in the same transaction as the balance change.",
+      "followUps": [
+        "Why does Kafka EOS not cover writes to PostgreSQL?",
+        "What is auto-commit's effect on the semantic?"
+      ],
+      "mistakes": [
+        "Saying exactly-once is what Kafka delivers by default",
+        "Describing at-least-once as losing messages sometimes",
+        "Not mentioning when the offset is committed"
+      ]
+    },
+    {
+      "id": "delivery-semantics-i2",
+      "level": "core",
+      "q": "We have a deposit consumer that writes balances to PostgreSQL from a Kafka topic. Duplicates are possible after a rebalance. How do you make it safe?",
+      "keyPoints": [
+        "Stable event id from the producer, such as an outbox id",
+        "processed_events table keyed by consumer and event id, unique constraint",
+        "Insert and balance change in the same database transaction",
+        "Commit the Kafka offset only after the database commit",
+        "Natural key upsert where the write is set-to-value rather than increment"
+      ],
+      "strongAnswer": "I would treat the consumer as at-least-once and make the write idempotent. The producer gives each event a stable id, for example the outbox row id. In the consumer, one database transaction does two things. It inserts the event id into a processed_events table with ON CONFLICT DO NOTHING. It also applies the balance change. If the insert affects zero rows, the event was applied before. So I skip the change and commit. Only after the transaction commits do I commit the Kafka offset. If the process crashes before the offset commit, the event comes back. The insert conflicts, and nothing changes twice. The unique key includes the consumer name, so two consumers can each apply the same event once. Where the write is a set-to-value, I can also rely on an upsert by natural key without the table. A balance increment needs the table.",
+      "followUps": [
+        "Why must the dedup insert and the balance change share a transaction?",
+        "How do you size the retention of processed_events rows?"
+      ],
+      "mistakes": [
+        "Checking Redis first and writing to PostgreSQL afterward",
+        "Using a hash of the payload as the dedup key",
+        "Committing the offset before the database write"
+      ]
+    },
+    {
+      "id": "delivery-semantics-i3",
+      "level": "core",
+      "q": "Design retries and a dead-letter queue for a consumer that calls an external payment provider. Some failures last seconds, some last hours, some are bad data.",
+      "keyPoints": [
+        "Classify errors: transient, slow outage, and permanent (poison)",
+        "Short transient errors: bounded in-place retry with exponential backoff and jitter",
+        "Longer outages: retry topics with delays, accepting ordering changes",
+        "Poison pills: bounded retries then DLQ with error metadata and an alert",
+        "DLQ replay after the fix, with the original event id, and an audit trail"
+      ],
+      "strongAnswer": "I start with error classification, because the retry strategy depends on it. A timeout or a 503 from the provider is transient. So the handler retries in place a few times, with exponential backoff and jitter. In-place retry blocks the partition, so I keep it short, a few seconds in total. If the provider is down for minutes, in-place retries would stall every key on the partition. So I move the record to a retry topic with a delay, for example one minute and then ten minutes. I accept that these records are processed after later ones. For a payment, that breaks ordering. So I block the key, or make the handler check a version before it applies. A schema violation or an invalid amount is a poison pill. It fails every time. So after a limited number of attempts, it goes to a DLQ with the error, the attempt count, the original topic and offset, and an alert fires. Replay happens only after the cause is fixed. It goes to the original topic with the original event id, so the idempotent consumer blocks any second application.",
+      "followUps": [
+        "How do you know when a retry topic delay should be longer than the outage?",
+        "Who owns the DLQ, and what is the replay approval process?"
+      ],
+      "mistakes": [
+        "Infinite retries in place",
+        "Retrying a permanent validation error",
+        "Replaying the DLQ before the bug fix is deployed"
+      ]
+    },
+    {
+      "id": "delivery-semantics-i4",
+      "level": "core",
+      "q": "A teammate says our outbox pattern gives exactly-once delivery to Kafka, so consumers do not need deduplication. How do you respond?",
+      "keyPoints": [
+        "The outbox makes the business write and event write atomic in one PostgreSQL transaction",
+        "The relay (polling publisher or Debezium) is at-least-once and can resend after a crash",
+        "Debezium resumes from the last flushed position, so re-sending is expected",
+        "Consumers must deduplicate by a stable event id",
+        "Name the exact guarantee in the design review, not the slogan"
+      ],
+      "strongAnswer": "The outbox solves the dual-write problem. The business row and the event row commit together. So we never have a state where the order is saved and the event is lost. We also never have a state where the event is sent but the order was rolled back. That is the part it guarantees. The relay that publishes the outbox rows to Kafka is at-least-once. A polling publisher can send a row and crash before deleting it. Debezium resumes from its last flushed LSN, so it can resend events after a restart. So the topic can contain duplicates, and the consumers must deduplicate by event id. I would say this in the design review in those terms. I would also correct any document that says exactly-once without a mechanism. Such a claim often comes without a Kafka transaction or consumer deduplication. So I would treat it as a wording problem to fix, not as a guarantee to rely on.",
+      "followUps": [
+        "What exactly does Debezium store to resume after a restart?",
+        "Would enabling Kafka transactions on the producer change this?"
+      ],
+      "mistakes": [
+        "Agreeing that the outbox gives exactly-once",
+        "Saying the idempotent producer removes all duplicates in the pipeline",
+        "Not separating the atomic write from the delivery guarantee"
+      ]
+    },
+    {
+      "id": "delivery-semantics-i5",
+      "level": "deep",
+      "q": "You own a ledger pipeline: PostgreSQL outbox, Debezium, Kafka, and a consumer that writes balances to PostgreSQL. A reconciliation job finds a balance that is off by one event. Walk through how you would find out whether it is a duplicate, a loss, or an ordering problem, and what you would change.",
+      "keyPoints": [
+        "Use the stable event id to trace the event from the outbox row, through the topic, to processed_events",
+        "Check processed_events for the consumer and event id: present once, present twice (impossible if constrained), or absent",
+        "Absent event with committed outbox row points to the relay or consumer offset, not the outbox",
+        "Ordering problem: check whether a retry topic or a key-unsafe path applied events out of order",
+        "Fix: adjust consumer handler, add a version check, add reconciliation keyed by event id, and test replay with the same ids"
+      ],
+      "strongAnswer": "I start with the stable event id of the disputed balance change. I look for the outbox row with that id. If it does not exist or is not committed, the business write is inconsistent. That is a bug in the service transaction. If it exists, I check the topic for the record with that id, and the consumer group offsets. Then I query processed_events for the consumer and that id. A constraint prevents two rows for the same consumer and event. So a double application means the deduplication path was bypassed. For example, a direct write or a replay with new ids did it. If the event is in the topic but not in processed_events, the consumer never applied it. I check the consumer's committed offset and the DLQ, because a poison pill or a skipped record leaves that trace. If an event applied out of order, the balance may be right at the end but wrong at a given time. So I check whether it went through a retry topic, and whether the handler checks a version. The fix depends on the result. I would add a version check on the balance row, move the record back with its original id, and add a daily reconciliation that compares outbox ids, topic records and processed_events. I would also test replay with the same event ids in a staging database.",
+      "followUps": [
+        "How would you run the reconciliation without locking the production ledger?",
+        "What would you change if the dedup table had grown to a billion rows?"
+      ],
+      "mistakes": [
+        "Looking only at the balance and not at event ids",
+        "Replaying the event with a new id to fix the balance",
+        "Assuming the Kafka offset tells you whether the event was applied"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Build an idempotent ledger consumer on a local PostgreSQL",
+    "steps": [
+      "Start PostgreSQL 16 locally and create a database named ledger_demo.",
+      "Run the processed_events and ledger_settlements DDL from the lesson.",
+      "Create a handler module with applyEvent and settle, following the lesson's TypeScript code, with DATABASE_URL set to the local database.",
+      "Write a script that calls applyEvent twice with the same event, then once with a new event id and the same orderId and a different amount.",
+      "After each call, run SELECT * FROM ledger_settlements; and record the row.",
+      "Run SELECT consumer, count(*) FROM processed_events GROUP BY consumer; and record the result.",
+      "Force an error inside settle for one call, then compare count(*) on processed_events before and after. Explain in two sentences why no deduplication row remains."
+    ],
+    "evidence": "Paste the outputs of the three SELECT results from steps 5, 6 and 7, the applyEvent return values for each call ('applied' or 'duplicate'), and the two-sentence explanation of why the rollback removed the deduplication row."
+  }
+}

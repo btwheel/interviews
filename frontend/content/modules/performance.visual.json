@@ -1,0 +1,109 @@
+{
+  "oneLine": "Core Web Vitals measure load, response and stability, and each one has phases that need different fixes.",
+  "know": [
+    "LCP has four parts: server time, late discovery, download and render delay.",
+    "INP covers input delay, handler time and presentation delay.",
+    "A task longer than 50 ms blocks every click queued behind it.",
+    "Lab runs help find causes, but field data decides the verdict."
+  ],
+  "learn": [
+    "Split a slow LCP into its four phases before you change code.",
+    "Preload a late-discovered hero image with high priority.",
+    "Set image width and height so the layout cannot shift.",
+    "Review third-party scripts on a schedule, since they share your thread.",
+    "Compare p75 field data before and after each change."
+  ],
+  "why": {
+    "problem": "A team compresses a hero image, yet the page still loads slowly. The browser finds the image late, so the download starts late.",
+    "fix": "The team measures LCP in field data and splits it into phases. The breakdown shows late discovery, so it adds a high-priority preload and sized dimensions.",
+    "useWhen": [
+      "Diagnosing a slow Largest Contentful Paint",
+      "Fixing a sluggish button on a busy page",
+      "Reviewing a pull request that adds a script",
+      "Setting a performance budget for a release"
+    ]
+  },
+  "flow": {
+    "title": "From slow page to proof",
+    "steps": [
+      {
+        "label": "Field data",
+        "note": "Real visits at the 75th percentile give the verdict",
+        "icon": "chart"
+      },
+      {
+        "label": "Find the phase",
+        "note": "Split LCP or INP into its parts before you change code",
+        "icon": "search"
+      },
+      {
+        "label": "Change one thing",
+        "note": "Fix one cause, such as late discovery or a long task",
+        "icon": "code"
+      },
+      {
+        "label": "Measure again",
+        "note": "Compare the same percentile before and after the change",
+        "icon": "clock"
+      },
+      {
+        "label": "Keep the gain",
+        "note": "A budget in CI stops your own code from undoing the gain",
+        "icon": "alert"
+      }
+    ]
+  },
+  "remember": "Measure field data first, split the slow metric into phases, then change one cause and measure the same percentile again.",
+  "cheat": [
+    {
+      "q": "A page scores green in Lighthouse but users complain. What do you check?",
+      "a": "Lighthouse runs one simulated load on one device, so it cannot see the interactions real users make. I would check field data at the 75th percentile, then trace the slow interaction. INP splits into input delay, handler time and presentation delay, which shows the phase to fix."
+    },
+    {
+      "q": "Why does loading=lazy on a hero image hurt LCP?",
+      "a": "The hero is inside the first screen, so it is part of the Largest Contentful Paint. Lazy loading tells the browser to wait until layout, which delays the request for the image. Lazy loading is right for images below the fold, where nothing is waiting for them."
+    },
+    {
+      "q": "What is INP, and why did it replace FID?",
+      "a": "INP measures the delay from an interaction to the next paint, over the whole visit. It replaced First Input Delay as a Core Web Vital in March 2024. FID only measured the first input's delay before handling, while INP covers every click and key press, so it reflects responsiveness."
+    },
+    {
+      "q": "How would you prove a performance fix worked?",
+      "a": "I would roll it out to part of the traffic, compare p75 LCP or INP between the groups, and check that the metric moved in the field, not only in the lab. Then I would add a budget so a later release cannot quietly undo the gain."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Optimizing INP: A deep dive",
+      "url": "https://www.youtube.com/watch?v=cmtfM4emG5k",
+      "source": "Chrome for Developers",
+      "why": "The Chrome team's long session on INP. It goes deeper into the interaction delays this module names.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev",
+      "why": "The thresholds for LCP, INP and CLS, and how field data is measured. Read it for the numbers.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Optimize Largest Contentful Paint",
+      "url": "https://web.dev/articles/optimize-lcp",
+      "source": "web.dev",
+      "why": "Covers the causes of a slow LCP, including late discovery of the image. Use it to match each phase to a fix.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Optimize Interaction to Next Paint",
+      "url": "https://web.dev/articles/optimize-inp",
+      "source": "web.dev",
+      "why": "Covers what makes INP slow and how to find the phase to fix.",
+      "level": "deeper"
+    }
+  ]
+}

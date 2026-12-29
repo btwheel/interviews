@@ -1,0 +1,74 @@
+{
+  "junior": {
+    "bar": "You can write a first offer with a fixed scope and a written end, and you can say what you will not do.",
+    "know": [
+      "A fixed scope names one input, one output, one place where it runs, and what is out of scope.",
+      "A paid pilot tests whether the buyer will pay before you build the full system.",
+      "Access should belong to the client's company account, so the business keeps control when you are away.",
+      "A written handover lists the accounts, the domain, the backups and the date when support ends.",
+      "Backups need three copies on two media types with one off-site, and they are proven only by restore tests.",
+      "A claim an assistant makes about a law, a price or a feature needs a source you opened before it reaches a client."
+    ],
+    "task": "A local office asks you to automate its monthly invoice reminders. Write the first offer in one paragraph, and name what you will not do.",
+    "strong": "The offer covers one step. The office exports unpaid invoices as a CSV file on the first working day of each month, and the script drafts one reminder email per invoice. The input is that CSV file. The output is a log and a set of draft emails for review, and nothing is sent automatically. The office provides sample files, a named contact and approval of the email text. I will not change their accounting software, send messages without their approval, or keep their customer data after handover. The pilot runs on last month's file. Success means the drafts match the reminders the staff wrote by hand. A stop result is any invoice the script cannot match.",
+    "trap": "Promising everything the office might want, such as new integrations and round-the-clock support, so the first month goes to requests."
+  },
+  "mid": {
+    "bar": "You set the access, backup and support model before the first build, and you say what each one costs you.",
+    "know": [
+      "Access is split into roles: the client owns the accounts, and you hold a named role with only the rights the work needs.",
+      "A restore test is the only proof that a backup works, so the plan names who runs it and how often.",
+      "A runbook for a stranger lists the restore steps, the accounts with their owners, and the first thing to check when a job fails.",
+      "A support window states the hours you answer and what you do not cover, so the client knows when you are reachable.",
+      "A notice period turns the end of support into a planned event, with the handover and the data return written down.",
+      "Your own absence is a single point of failure, so a second named person must be able to act with the access and the runbook."
+    ],
+    "task": "You take over a small booking system that a former contractor built. The owner wants it kept alive for a monthly fee. Set the access, backup and support terms you require before you accept.",
+    "strong": "Before I accept, I ask for the admin accounts to move into the owner's company account, with me in a named role. I take a full export and run a restore test on a separate machine, and I write down the restore time I measured, not the one the host advertises. The backup plan is three copies on two media types, with one copy off-site and a restore test each quarter. The contract states a response target during working hours, the list of exclusions, and a written notice period before support ends. I also write a runbook that a second named person can follow. If the owner refuses the access change, I decline the job.",
+    "trap": "Accepting the maintenance fee while the former contractor's login is still in use, so the first outage is also the first access problem."
+  },
+  "senior": {
+    "bar": "You judge when a buyer's expectations and your own limits cannot both be met, and you turn that judgement into a contract and a stop rule.",
+    "know": [
+      "A promise you cannot test is a risk you carry in silence, so each promise in the offer needs a check the client can run.",
+      "AI speeds up drafts, but it cannot carry the responsibility, so each claim it writes is checked against a source before it leaves.",
+      "The duties for personal data depend on the law where you work and on the client's sector, so you check them before any file is shared.",
+      "An employment contract can limit side work, outside clients or the ownership of what you build, so you read it before the first sale.",
+      "Stopping a client is part of the business: a written end and a clean handover protect both sides when the fit is wrong.",
+      "A small system keeps its value only if someone can restore it, so the restore test matters more than the feature list."
+    ],
+    "task": "A client wants one automation across three departments for a fixed price, with a 24-hour reply and no written end. You have a full-time job. Decide what you offer and what you refuse, and set the stop rule.",
+    "strong": "I offer one department first, with a fixed scope, one input, one output, and a paid pilot before any broader work. I refuse the three-department promise at this price, because I cannot deliver it alone while I have a job, and it would touch several roles' data. I refuse the 24-hour reply, and I offer a stated working-hours window. I refuse the open end, and I write a notice period with a handover. Before any work, I read my employment contract for side-work limits, and I ask which personal data the files contain. My stop rule: if the pilot does not match the staff's hand-made result, or the client asks for access I cannot hold safely, I stop and hand back what I built.",
+    "trap": "Saying yes to a broad scope to win the first client, and then working unpaid to fix a promise nobody can keep."
+  },
+  "questions": [
+    {
+      "q": "What must a first offer for one office say before any code is written?",
+      "level": "junior",
+      "listening": "The candidate writes a scope the buyer can check and refuse.",
+      "answer": "A first offer names one workflow, its input, its output, where it runs and how often. It states what is out of scope, such as new integrations or changes to the office's own software. It says who the buyer is, what the buyer must provide, such as sample files and a named contact, and what success looks like in a test on real files. It also states the handover, the support window and what happens after it ends. With that on one page, the buyer can say yes or no. Without it, every request becomes extra work, and the first month goes to arguments about what was promised. The trade-off is that a narrow offer sells less, but it is the only size one person can deliver and maintain.",
+      "followups": [
+        "How do you decide the price of a fixed scope?",
+        "What do you do when the buyer asks for more?"
+      ],
+      "redflags": [
+        "Offers an open-ended scope",
+        "Leaves out the handover and the support window"
+      ]
+    },
+    {
+      "q": "A client wants your personal account as the admin login for their tool. What do you say?",
+      "level": "junior",
+      "listening": "The candidate separates the client's accounts from the person who builds the tool, and keeps control with the client.",
+      "answer": "I say no, politely, and I offer the safer version. The admin login should belong to the client's own company account, so the business keeps control when I am not available. I can hold a named role with the least access the work needs, and I write down which account I use. If they need me to log in, I use my own account with two-factor authentication, and I remove it at the end of the support window. The same rule applies to the domain, the hosting and the backups. The trade-off is one more setup step at the start, but it saves the client from a crisis when I am ill or no longer working with them.",
+      "followups": [
+        "What happens to the access at handover?",
+        "Who holds the backup keys?"
+      ],
+      "redflags": [
+        "Keeps the only admin login",
+        "Agrees to a shared password for everything"
+      ]
+    }
+  ]
+}

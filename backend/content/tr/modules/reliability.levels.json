@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Her dış çağrıya bir timeout ve sınırlı bir retry koyduğunu, her birinin neden gerekli olduğunu ve bir testin bunun çalıştığını nasıl kanıtladığını açıklayabilirsin.",
+    "know": [
+      "Her dış çağrıya bir timeout koy; çünkü birçok HTTP client varsayılanı sınırsız bekler. Takılan tek bir bağımlılık, süreç kaynakları tükenene kadar thread'leri tutar.",
+      "Bir retry, bir arıza sırasında yük ekler. Tek bir retry, arızalı bir bağımlılığın aldığı istekleri iki katına çıkarabilir; yani retry, arızanın kısa süreceğine dair bir bahistir.",
+      "503, servisin geçici olarak kullanılamadığını söyler ve Retry-After taşıyabilir. 500 ise beklenmeyen bir şeyin başarısız olduğunu söyler; istemci tekrarın başarılı olacağını varsaymamalıdır.",
+      "800 ms'lik bir p99 gecikmesi, yüz istekten birinin daha uzun sürdüğü anlamına gelir. Ortalama sağlıklı görünürken bazı kullanıcılar bunun ima ettiğinden çok daha uzun bekleyebilir.",
+      "Sınırlı bir havuz beklemeyi açık hâle getirir. Dolduğunda bir istek ya bir sınıra kadar bekler ya da hemen başarısız olur; ikisi de sınırsız bir kuyruktan daha iyidir."
+    ],
+    "task": "Dahili bir servis, timeout'suz bir döviz API'sini çağırıyor. Bir gün API yanıt vermeyi durduruyor. Her istek dakikalarca takılır, servis worker thread'lerini tüketir ve sağlık kontrolleri başarısız olur. Korumayı ekle ve bunun çalıştığını kanıtlayan testi anlat.",
+    "strong": "İstemcide bir connect timeout ve bir read timeout koyarım; sağlıklı bir çağrının p99'u bunların içinde rahatça bitecek kadar kısa. Başarısız bir çağrı, jitter'lı tek bir retry alır; bu yalnızca timeout ve 503 yanıtları için geçerlidir, çünkü bunlar ikinci denemede başarılı olabilir. Retry sayısını bir tutarım, böylece arızalı API'ye binen yük iki katının altında kalır. Test, kabul etmeyen ve asla yanıt vermeyen yerel bir stub başlatır. Her isteğin timeout içinde başarısız olmasını, thread sayısının sabit kalmasını ve sağlık kontrolünün takılmak yerine bağımlılığı başarısız olarak raporlamasını beklerim.",
+    "trap": "Güvenli olsun diye 60 saniyelik bir timeout koymak ya da üç retry ekleyip servisi dayanıklı saymak."
+  },
+  "mid": {
+    "bar": "Havuzları, timeout'ları ve shed eşiklerini ölçülen geliş hızı ve çağrı süresinden boyutlandırır, bir yavaşlama sırasında hangi kapasiteden vazgeçtiğini söylersin.",
+    "know": [
+      "Little yasası bir havuzu boyutlandırır: ortalama 0,4 saniye süren saniyede 300 istek, ortalama yaklaşık 120 bağlantıyı meşgul tutar; bu yüzden 100'lük bir havuz gerisini kuyruğa alır.",
+      "Hedged istekler, p95 gecikmesinden sonra ikinci bir kopya gönderir. Kuyruk gecikmesini azaltır ama yük ekler; bu yüzden onları trafiğin küçük bir payıyla sınırla.",
+      "Öncelikli shedding, arka plan senkronizasyonu gibi düşük değerli işleri önce bırakır; böylece servis sınırını aştığında checkout kapasitesini korur.",
+      "Gecikme yükseldiğinde limitini düşüren bir eşzamanlılık sınırlayıcısı, sabit bir hız sınırının yapabileceğinden daha erken iş kabul etmeyi durdurur; bu da kuyrukları kısa tutar.",
+      "Bir bulkhead, sağlıklı eşzamanlılığın üzerinde bir boşluk gerektirir. Throughput tavanı, boyutunun yavaş çağrı süresine bölümüdür ve bu tavan izolasyonun bedelidir."
+    ],
+    "task": "Bir öneri servisinin 40 instance'ı var ve her birinde 50 worker thread'i var. Saniyede 3.000 isteğe ulaşıyor ve store sağlıklıyken store çağrısı 120 ms sürüyor. Store bulkhead boyutunu, store timeout'unu ve shed davranışını belirle; store çağrı başına bir saniyeye yavaşladığında hangi throughput'u koruduğunu söyle.",
+    "strong": "Sağlıklı yük için 3.000 çarpı 0,12 saniye gerekir, yani uçuşta yaklaşık 360 çağrı, instance başına dokuz. Her instance'a 24'lük bir store bulkhead veririm; bu sağlıklı ihtiyacın yaklaşık 2,5 katıdır. Store timeout'u 300 ms'dir, böylece takılan bir çağrı thread tutmak yerine hızlı başarısız olur. Bulkhead dolduğunda istek hemen shed edilir ve önbelleğe alınmış önerilerle yanıtlanır. Store çağrı başına bir saniyeye yavaşlarsa, filo 40 çarpı 24 çağrı, yaklaşık saniyede 960 yapabilir; geri kalanı shed edilir. Bunu kabul ederim, çünkü 2.000 isteği kuyruğa almak her kullanıcıya geç bir yanıt verir.",
+    "trap": "Tek bir büyük thread havuzunu ve uzun bir store timeout'unu tutmak; böylece yavaş bir store her instance'ta 50 thread'in hepsini durdurur."
+  },
+  "senior": {
+    "bar": "Kendi kendini besleyen arızalar için tasarlarsın, onları bitiren koşulları adlandırırsın ve bir çağrı zinciri boyunca kullanıcının sabrına uyan bütçeler koyarsın.",
+    "know": [
+      "Metastable bir arıza, tetikleyicisini aşar. Orijinal arıza ortadan kalktıktan sonra da retry'lar ve timeout'lar talebi kapasitenin üzerinde tutar; bu yüzden çıkış yolu bir restart değil load shedding ya da bir retry bütçesidir.",
+      "Bir M/M/1 kuyruğunda ortalama bekleme, servis süresi çarpı kullanım oranı bölü bir eksi kullanım oranıdır. Yüzde 50 meşgulken bekleme bir servis süresi, yüzde 90'da ise dokuz servis süresidir.",
+      "Gray failure, sağlık kontrollerinden gizlenir. Kendi probe'unu geçen ama bir bölgeden gelen isteklerin beşte birini başarısız eden bir düğüm, yalnızca çağıranların bölgeye göre ayrılmış hata oranında bulunur.",
+      "Hücre tabanlı bir tasarım, her hücreye sabit bir kiracı payı ve kendi yığınını verir; böylece kötü bir deploy ya da sıcak bir kiracı yalnızca kendi hücresine ulaşır. Etki alanı, söylenebilen bir sayı olur.",
+      "Otomatik failover bir tanık ya da bir konsensüs grubu gerektirir. Yalnızca iki düğüm bir bölünmeyi ölü bir eşten ayıramaz; bu yüzden ikisi de terfi edip yazma kabul edebilir."
+    ],
+    "task": "Checkout, tepe anda saniyede 9.000 isteği işliyor. Ödeme sağlayıcısının p99'u 15 dakika boyunca 300 ms'den 2,5 saniyeye çıktı. Sonrasında retry'lar sipariş servisini 40 dakika boyunca aşırı yükte tuttu. Limitleri, retry'ları, breaker'ları ve kurtarmayı bunun bir daha olmayacağı şekilde tasarla ve sayıları belirt.",
+    "strong": "Normal talep 9.000 çarpı 0,3 saniye, yani uçuşta yaklaşık 2.700 çağrı. 2,5 saniyede aynı talep yaklaşık 22.500 ister; bu herhangi bir makul havuzdan çok fazla, bu yüzden limit çağrıları sınırlamalı ve gerisinin hızlı başarısız olmasına izin vermelidir. Yaklaşık 3.000'lik bir ödeme bulkhead'i ve zincire inen 2 saniyelik bir deadline koyarım; düşük öncelikli trafiği önce shed ederim. Bulkhead, 2,5 saniye sürdüğünde saniyede yaklaşık 1.200 ödemeyi kabul eder; gerisi shed edilir. Retry'lar idempotency key ile yalnızca bağlantı hatalarıyla sınırlanır ve ekstra retry yükü yaklaşık yüzde 10'da sınırlanır. Her ödeme işlemi için bir breaker, sürekli hatalarda açılır ve her 30 saniyede bir yoklar. Kurtarmadan sonra kuyrukta bekleyen retry'ları yavaşça boşaltırım, böylece talep kapasitenin altında kalır.",
+    "trap": "Her katmana retry ve daha uzun bir timeout eklemek; bu da 15 dakikalık bir sağlayıcı yavaşlamasını sipariş servisinin 40 dakikalık bir kesintisine çevirir."
+  },
+  "questions": [
+    {
+      "q": "Bir 503, Retry-After: 30 ile gelir. İstemci ne yapmalı?",
+      "level": "junior",
+      "listening": "Aday sunucunun talimatını izler ve bir retry fırtınası yaratmaktan kaçınır.",
+      "answer": "İstemci bir sonraki denemeden önce en az 30 saniye beklemeli ve bir döngüde hemen tekrar denememeli. Retry-After, servisin toparlanabileceği zamana dair kendi tahminidir; bu yüzden bir tahminden daha güvenilirdir. İstemci ayrıca jitter eklemelidir, böylece aynı başlığı alan birçok istemci aynı saniyede geri dönmez. Yalnızca işlemi tekrarlamak güvenliyse retry etmeli; örneğin bir okuma ya da bir idempotency key ile bir oluşturma. Birkaç denemeden sonra durmalı ve açık bir hata göstermelidir. Bir 503'ü kalıcı saymamalı ve başlığı yok sayıp kendi sabit backoff'unu tercih etmemelidir.",
+      "followups": [
+        "Başlık saniye sayısı yerine bir tarih taşırsa ne olur?",
+        "İstemci vazgeçmeden önce kaç deneme yapmalı?"
+      ],
+      "redflags": [
+        "Döngüde hemen retry yapar",
+        "Retry-After'ı yok sayar ve sabit bir gecikme kullanır"
+      ]
+    },
+    {
+      "q": "Normalde 50 ms süren bir çağrıya neden timeout koyarsın?",
+      "level": "junior",
+      "listening": "Aday, nadir takılmaların ortalama hızdan daha önemli olduğunu bilir.",
+      "answer": "Ortalama, hiç dönmeyen nadir çağrıyı hiçbir şekilde söylemez. Timeout olmadan, takılan tek bir çağrı, karşı taraf kapatana kadar bir thread ya da bağlantı tutar; bu dakikalar sürebilir. Yeterince takılan çağrı havuzu boşaltır ve sonra takılan bağımlılığı kullanmayanlar dahil her istek başarısız olur. Timeout, takılmayı kodun işleyebileceği hızlı bir hataya çevirir. Onu ölçülmüş yüksek bir yüzdelik artı bir pay üzerinden belirlerim, böylece normal çağrılar asla oraya ulaşmaz; ayrıca bir timeout'un kör bir retry yerine loglanmış bir hata ürettiğini kontrol ederim. Bir client timeout'u sunucudaki işi durdurmaz, bu yüzden o tarafı da kontrol ederim.",
+      "followups": [
+        "Hiç ölçümün yoksa sayıyı nasıl seçersin?",
+        "Timeout her route için aynı olmalı mı?"
+      ],
+      "redflags": [
+        "Güvenli hissettirdiği için 60 saniye koyar",
+        "Client timeout'unun sunucunun işi durdurduğunu düşünür"
+      ]
+    }
+  ]
+}

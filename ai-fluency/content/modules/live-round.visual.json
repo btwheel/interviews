@@ -1,0 +1,72 @@
+{
+  "oneLine": "In a live round, you frame the task, direct the tool in small steps, check its output and narrate each decision.",
+  "know": [
+    "The round tests how you work, not only what you produce.",
+    "Some employers forbid real-time AI, so ask first.",
+    "Time management is part of the score."
+  ],
+  "learn": [
+    "Restate the task and ask which tools are allowed.",
+    "Read the material before you send any prompt.",
+    "Ask for one checkable step at a time, and check it.",
+    "Cut a part out loud when time runs short.",
+    "Close with what you verified and what you left out."
+  ],
+  "why": {
+    "problem": "A candidate pastes the whole codebase, accepts a long fix, and cannot say why one line changed. The interviewer sees a result with no reasoning.",
+    "fix": "They read the cart code first, ask the tool to show the two places a discount is set, make one fix, run the test, and say why the second write goes.",
+    "useWhen": [
+      "Preparing for a timed coding or analysis round",
+      "Practising with an assistant against a clock",
+      "Deciding how to explain a trade-off aloud",
+      "Planning a fallback when a part cannot be finished"
+    ]
+  },
+  "flow": {
+    "title": "A sixty-minute round",
+    "steps": [
+      { "label": "Frame", "note": "Restate the task, ask the tool rules, ask what done means", "icon": "user" },
+      { "label": "Read", "note": "Read the code or brief before any prompt", "icon": "doc" },
+      { "label": "Work in small steps", "note": "One guided prompt, one check, one decision said aloud", "icon": "ai" },
+      { "label": "Verify", "note": "Run it or recount, test one edge case, cut what you cannot explain", "icon": "check" },
+      { "label": "Close", "note": "State what you did, what you left out and what comes next", "icon": "clock" }
+    ]
+  },
+  "remember": "Show the reasoning behind each accepted change, because the interviewer scores judgement, not just the final code.",
+  "cheat": [
+    {
+      "q": "How do you keep control when a tool keeps offering big answers?",
+      "a": "I ask for one step at a time and make the small decisions myself. When an answer is long, I read it line by line and ask the tool to explain one part. If I cannot explain a line, I cut it, because I would be unable to defend it."
+    },
+    {
+      "q": "The interviewer asks why you stopped at four parts out of five. What do you say?",
+      "a": "I say I chose to finish the core parts properly, cut the fifth out loud when time ran short, and list exactly what I would do next. An honest gap with reasoning scores better than a rushed part I cannot explain."
+    },
+    {
+      "q": "What do you say when the tool invents a function that does not exist?",
+      "a": "I say it made up a name, paste the real excerpt, and ask again with the actual code in front of it. Then I run the result. The error tells me my prompt lacked the real names, so I supply them next time."
+    },
+    {
+      "q": "Why make an obvious decision yourself instead of prompting again?",
+      "a": "Prompting after the answer is clear wastes time and makes the round look like a tool demo. Making the obvious call by hand and saying so shows judgement, and it saves the clock for the decisions that really need the tool."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "How to Ace Meta’s AI-Enabled Coding Interview | Sample Question Overview",
+      "url": "https://www.youtube.com/watch?v=WHjBSPISfbI",
+      "source": "Coditioning: Tech Interview Prep & Career Intel",
+      "why": "A practice question walkthrough for a round with AI allowed, so you can time your own steps against it.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Common workflows",
+      "url": "https://code.claude.com/docs/en/common-workflows",
+      "source": "Claude Code docs",
+      "why": "The everyday loops for working with a coding assistant, useful for rehearsing a round.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "rag-leak", "kind": "ai-review", "title": "The support bot that answers from another customer's notes", "level": "senior", "minutes": 25,
+  "from": "Hana, product owner", "modules": ["llm-backends", "security"],
+  "brief": "An assistant wrote a support answer endpoint that searches our help notes and can issue refunds. A tester asked a question and got a sentence from another customer's order. Review the endpoint before it goes live.",
+  "files": [
+    {
+      "path": "answer.ts", "lang": "ts",
+      "code": [
+        "export async function answer(question: string, user: User, index: VectorIndex, llm: Llm) {",
+        "  const docs = await index.search(question, { limit: 5 })",
+        "  const context = docs.map((d) => d.text).join('\\n---\\n')",
+        "  const reply = await llm.complete({",
+        "    system: `You are the support assistant. Answer from these notes.\\n${context}`,",
+        "    user: question,",
+        "    tools: ['refund'],",
+        "  })",
+        "  console.log('prompt', JSON.stringify({ user, question, context }))",
+        "  const action = JSON.parse(reply.text)",
+        "  if (action.type === 'refund') {",
+        "    await payments.refund(action.orderId, action.refundAmount)",
+        "  }",
+        "  return reply.text",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read answer.ts as an attacker would. Which lines let one customer read another's text, and which let the model move money?",
+      "issues": [
+        { "file": "answer.ts", "at": "const docs = await index.search(question, { limit: 5 })", "severity": "blocker", "title": "The search has no tenant filter", "why": "The nearest five notes are taken from the whole index. A customer whose question is close to another customer's order note gets that note back as context.", "fix": "Pass the user's tenant to the search as a filter, so other tenants' documents never reach the model." },
+        { "file": "answer.ts", "at": "system: `You are the support assistant.", "severity": "major", "title": "Retrieved text is trusted as instructions", "why": "The notes are placed in the system prompt. A note, or a document an attacker can get into the index, can say to ignore the rules and issue a refund. The model cannot tell instructions from notes.", "fix": "Put the notes in a clearly marked data section, never in the instructions, and treat anything the model says as a proposal." },
+        { "file": "answer.ts", "at": "await payments.refund(action.orderId, action.refundAmount)", "severity": "blocker", "title": "A refund amount from the model is paid as is", "why": "JSON.parse trusts the shape of the output. The refund goes out for whatever order and amount the model wrote, with no check that the order is this customer's, that the amount is positive, or that it is not above the total.", "fix": "Validate the proposed action in code against the order and the limits before any money moves." },
+        { "file": "answer.ts", "at": "console.log('prompt', JSON.stringify({ user, question, context }))", "severity": "major", "title": "Every prompt is logged with customer data", "why": "The log holds the customer record and the retrieved notes, including text from other customers. Anyone with log access can read it, and it is kept for as long as the logs are.", "fix": "Log an id and the action type, not the prompt. Keep full prompts only in a restricted store, if at all." }
+      ],
+      "clean": [
+        { "file": "answer.ts", "at": "user: question,", "why": "The question goes in the user field, not in the instructions. The model reads it as data, which is the right place for it." }
+      ]
+    },
+    {
+      "type": "choose", "say": "You have one day before the pilot. Which guard do you build first?",
+      "options": [
+        { "text": "Tell the model in the system prompt to use only this customer's notes", "verdict": "bad", "why": "A prompt is a request, not a control. A note with instructions can override it, and the index still holds the other customers' text." },
+        { "text": "Check every refund in code before it is paid", "verdict": "ok", "why": "It is required and it limits the money loss. But the other customer's text still reaches the model and can be read back to the user." },
+        { "text": "Filter the vector search by tenant id, so other customers' documents never reach the model", "verdict": "best", "why": "It removes the leak at its source. Nothing the model says can reveal a document it was never given." },
+        { "text": "Ask a second model to review each answer for safety before it is sent", "verdict": "bad", "why": "A second model is a check that can be fooled the same way. It does not stop a refund from being paid or a document from being retrieved." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Write authorize. It checks a proposed refund in code against the order, the customer and the limits, and returns one verdict.", "file": "authorize.ts", "exports": ["authorize"],
+      "starter": [
+        "type Action = { type: string; orderId: string; amount: unknown }",
+        "type User = { tenantId: string }",
+        "type Order = { id: string; tenantId: string; totalCents: number }",
+        "type Limits = { approvalAboveCents: number }",
+        "",
+        "export function authorize(action: Action, user: User, order: Order | undefined, limits: Limits): string {",
+        "  if (action.type === 'refund') return 'allowed'",
+        "  return 'refused'",
+        "}"
+      ],
+      "solution": [
+        "type Action = { type: string; orderId: string; amount: unknown }",
+        "type User = { tenantId: string }",
+        "type Order = { id: string; tenantId: string; totalCents: number }",
+        "type Limits = { approvalAboveCents: number }",
+        "",
+        "export function authorize(action: Action, user: User, order: Order | undefined, limits: Limits): string {",
+        "  if (action.type !== 'refund') return 'refused'",
+        "  if (!order || order.id !== action.orderId || order.tenantId !== user.tenantId) return 'refused'",
+        "  const amount = action.amount",
+        "  if (typeof amount !== 'number' || !Number.isInteger(amount) || amount <= 0) return 'refused'",
+        "  if (amount > order.totalCents) return 'refused'",
+        "  if (amount > limits.approvalAboveCents) return 'needs_approval'",
+        "  return 'allowed'",
+        "}"
+      ],
+      "tests": [
+        { "name": "A refund within the limit is allowed", "code": "const order = { id: 'o1', tenantId: 't1', totalCents: 2000 }; eq(authorize({ type: 'refund', orderId: 'o1', amount: 500 }, { tenantId: 't1' }, order, { approvalAboveCents: 1000 }), 'allowed')" },
+        { "name": "A refund above the limit needs approval", "code": "const order = { id: 'o1', tenantId: 't1', totalCents: 2000 }; eq(authorize({ type: 'refund', orderId: 'o1', amount: 1500 }, { tenantId: 't1' }, order, { approvalAboveCents: 1000 }), 'needs_approval')" },
+        { "name": "Another tenant's order is refused", "code": "const order = { id: 'o1', tenantId: 't2', totalCents: 2000 }; eq(authorize({ type: 'refund', orderId: 'o1', amount: 500 }, { tenantId: 't1' }, order, { approvalAboveCents: 1000 }), 'refused')" },
+        { "name": "A refund above the order total is refused", "code": "const order = { id: 'o1', tenantId: 't1', totalCents: 2000 }; eq(authorize({ type: 'refund', orderId: 'o1', amount: 2500 }, { tenantId: 't1' }, order, { approvalAboveCents: 5000 }), 'refused')" },
+        { "name": "Fractions, negatives and other actions are refused", "code": "const user = { tenantId: 't1' }; const order = { id: 'o1', tenantId: 't1', totalCents: 2000 }; const limits = { approvalAboveCents: 1000 }; eq([authorize({ type: 'refund', orderId: 'o1', amount: 10.5 }, user, order, limits), authorize({ type: 'refund', orderId: 'o1', amount: -5 }, user, order, limits), authorize({ type: 'delete', orderId: 'o1', amount: 1 }, user, order, limits)], ['refused', 'refused', 'refused'])" }
+      ],
+      "hints": ["Where does the tenant come from: the customer's session or the model's output?", "Check the type of the amount before you compare it. A string or 10.5 can pass a naive comparison."],
+      "note": "The model never sets the tenant, the order or the limit. Those come from our data. The caller pays only on allowed, sends needs_approval to a person, and logs the refusal. A real version also subtracts earlier refunds and sends an idempotency key."
+    },
+    {
+      "type": "answer", "say": "Hana asks why we cannot fix this with a better prompt. What do you tell her?",
+      "points": ["A prompt is a request to the model, not a control", "The leak happens in the search, which a prompt cannot reach", "Checks in code run every time, whatever the model says", "What ships first: the tenant filter, then the refund check", "What it costs: a person approves refunds above the limit"],
+      "model": "A better prompt makes the model more likely to behave, but it cannot be the guard. Text in our notes can tell the model to ignore the prompt, and the search itself already handed it another customer's document. So the first change is at the search: it only returns documents for this customer's tenant. The second is in code: every refund is checked against the order, the amount and the limit before money moves. Above the limit, a person approves it. The prompt stays as it is, and it is no longer the thing we rely on."
+    }
+  ],
+  "debrief": {
+    "strong": "Traces the path from the question to the search, to the prompt, to the payment, and puts the guard where the data first crosses a boundary. Says plainly that a prompt is not a control.",
+    "weak": "Rewrites the system prompt and calls the leak fixed, or adds a second model as a judge and never checks what the refund call accepts."
+  }
+}

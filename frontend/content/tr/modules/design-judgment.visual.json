@@ -1,0 +1,101 @@
+{
+  "oneLine": "Bir ekranı ana eylemiyle ve boş, hata ve kısmi durumlarıyla yargıla.",
+  "know": [
+    "Kullanıcının ana işi ekranda en belirgin şey olmalı.",
+    "Kullanıcının karşılaşabileceği her durumun kendi tasarımı olmalı.",
+    "Etiketler, Kaydet gibi bir eylemin sonucunu adlandırmalı.",
+    "Benzer şeyler eşleşsin diye boşluk bir ölçeği izlemeli."
+  ],
+  "learn": [
+    "Herhangi bir şeyi yargılamadan önce tek ana eylemi adlandır.",
+    "Boş, yükleniyor, hata ve kısmi durumları tasarla.",
+    "Her inceleme noktasını nedeniyle birlikte, adlandırılmış tek bir sorun olarak yaz.",
+    "Geri çevirirken nedeni ve bir alternatifi ver.",
+    "Her etiketi backend'in döndürdüğü veriye karşı kontrol et."
+  ],
+  "why": {
+    "problem": "Liste boşken bir ekran boş beyaz bir alan, istek başarısız olduğunda ise ham bir hata kodu gösterir. Kullanıcılar ikisini de en kötü günlerinde görür.",
+    "fix": "Her durum kısa bir mesaj ve tek net bir eylem alır. İnceleme onaydan önce her durumu kontrol eder, böylece en kötü gün de tasarlanmış olur.",
+    "useWhen": [
+      "Üretilmiş bir ekran yayınlanmadan önce inceleme",
+      "Bir ekip tasarım incelemesinde geri bildirim verme",
+      "Backend'in destekleyemediği bir özelliğe itiraz etme",
+      "Boş durum ve hata metinlerini yazma"
+    ]
+  },
+  "flow": {
+    "title": "Sabit sırayla bir inceleme",
+    "steps": [
+      {
+        "label": "Ana eylem",
+        "note": "Kullanıcının yapmaya geldiği tek şeyi adlandır",
+        "icon": "user"
+      },
+      {
+        "label": "Hiyerarşi",
+        "note": "Ana eylemin en büyük, en görünür kontrol olduğunu kontrol et",
+        "icon": "chart"
+      },
+      {
+        "label": "Durumlar",
+        "note": "Normal görünümün yanında boş, yükleniyor, hata ve kısmi durumları da tasarla",
+        "icon": "alert"
+      },
+      {
+        "label": "Sözcükler",
+        "note": "Etiketler sonucu adlandırır, hatalar bir sonraki adımı söyler",
+        "icon": "doc"
+      },
+      {
+        "label": "Boşluk",
+        "note": "Değerler tek bir ölçeği izler, böylece benzer şeyler birbirine benzer",
+        "icon": "code"
+      }
+    ]
+  },
+  "remember": "Her ekranı ana eylemine ve en kötü gün durumlarına göre yargıla, çünkü kullanıcıların başarılı olup olmadığını bunlar belirler.",
+  "cheat": [
+    {
+      "q": "Bir tasarımcı sana kalabalık bulduğun bir ekran gösteriyor. Nasıl yanıt verirsin?",
+      "a": "Kullanıcının işiyle başlarım ve burada hangi kararı vermesi gerektiğini sorarım. Sonra o karara yardımcı olmayan her öğeyi adlandırır ve neden ana eylemle yarıştığını söylerim. Bir alternatif öneririm, örneğin ayrıntıyı bir bağlantının arkasına taşımak."
+    },
+    {
+      "q": "Bir ekran yayınlanmadan önce hangi durumları tasarlamalı?",
+      "a": "Normal görünüm, boş durum, yükleniyor durumu, hata durumu ve bir bölümün başarısız olduğu kısmi durum. Her birinin bir mesajı ve bir sonraki eylemi olmalı. Kullanıcılar bunlarla en kötü günlerinde karşılaştığı için, bunlar tasarlanmadan ekranı onaylamam."
+    },
+    {
+      "q": "Backend'in sahip olmadığı veriyi gerektiren bir tasarıma nasıl itiraz edersin?",
+      "a": "Tasarımın ihtiyaç duyduğu alanı adlandırır, API'nin bunu döndürmediğini doğrularım. Sonra bunu eklemenin maliyetini söylerim ya da zaten döndürdüğümüz veriyi kullanan bir sürüm öneririm. Bunu inşadan sonra değil, onaydan önce gündeme getiririm."
+    },
+    {
+      "q": "Üretilmiş bir ekranın işe yarar bir eleştirisini ne yapar?",
+      "a": "Satır başına bir sorunu adlandırır; etkilediği öğeyi ya da durumu ve önemli olma nedenini söyler. Daha temiz yap gibi belirsiz bir yorum tasarımcıya bir şey vermez. Üretilmiş ekranlar sık sık bir metrik uydurduğu için her etiketi veri sözleşmesine karşı da kontrol ederim."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Steve Schoger | Refactoring UI | CSS Day 2019",
+      "url": "https://www.youtube.com/watch?v=7Z9rrryIOC4",
+      "source": "Web Conferences Amsterdam",
+      "why": "Refactoring UI'ın arkasındaki tasarımcının, arayüzleri iyileştirme üzerine bir konuşması. Bir ekranı zayıf yapan şeyi adlandırma pratiği için izle.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "source": "Apple Developer",
+      "why": "Apple'ın yerel uygulamalarda hiyerarşi, durumlar ve net metin için rehberi. İyi bir incelemenin neyi kontrol ettiğine dair bir referans.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Error-Message Guidelines",
+      "url": "https://www.nngroup.com/articles/error-message-guidelines/",
+      "source": "Nielsen Norman Group",
+      "why": "Bir hata mesajının ne söylemesi gerektiği ve kullanıcının sonra ne yapabileceği. Hata durumlarını incelerken yararlı.",
+      "level": "deeper"
+    }
+  ]
+}

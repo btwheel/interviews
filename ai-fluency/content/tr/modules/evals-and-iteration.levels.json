@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Ölçmeye başlamadan önce geçme kuralını yazarsın; kasıtlı olarak zor durumları eklersin ve başarılı vakaları da başarısız olanlar kadar okursun.",
+    "know": [
+      "Çıktıları gördükten sonra yazılan bir geçme kuralı, o çıktılara göre ayarlanmış olur. Kuralı önce yaz ve karşılaştırma boyunca değiştirme.",
+      "Kolay vakalardan oluşan bir test seti yalnızca kolay vakaları ölçer. Boş bir girdi, başka bir dilde bir mesaj ve iki sorunu aynı anda içeren bir girdi ekle; prompt'ların bozulduğu yer burasıdır.",
+      "Üst üste binen kategoriler puanları kararsız yapar, çünkü iki dikkatli kişi de haklı olabilir. Ölçmeden önce örtüşmeyi tanımla ya da kategorileri birleştir.",
+      "Her sonucun yanında tam prompt'u, model ayarını ve tarihi sakla. Bunlar olmadan geçen ayın puanı yeniden üretilemez ve bugünküyle karşılaştırılamaz.",
+      "Doğru bir etiket, girdinin yanlış okunmasına dayanabilir. Geçme oranına güvenmeden önce başarısız vakaların yanında başarılı vakalardan da bir örnek oku."
+    ],
+    "task": "Bir müşteri destek ekibinde çalışıyorsun. Liderin, yönlendirmesi test edilmiş yeni bir prompt istiyor; mevcut prompt'un yerine geçecek. Elinde iki temsilcinin yönlendirmesini onayladığı 80 geçmiş bilet var. Önce neyi kuracaksın ve ne rapor edeceksin?",
+    "strong": "Prompt'a dokunmadan önce her ekip için geçme kuralını yazar ve dondururum. Listeye zor biletleri eklerim: biri başka dilde, biri iki şikâyet içeren, biri neredeyse boş. Seti böleriyorum: 50 tanesi prompt'u ayarlamak için, 30 tanesi ayrılmış tutulur ve ayrılmış biletleri benden başka birinin etiketlemesini sağlarım. Mevcut prompt ile adayı aynı biletlerde çalıştırırım. Her parça için geçme oranını, başarılıdan başarısıza geçen biletleri ve bilet başına maliyeti raporlarım. Sonra hem başarısız hem başarılı çıktıların bir örneğini okurum.",
+    "trap": "Hangi biletlerin başarısız olduğunu gördükten sonra geçme kuralını değiştirip yeni prompt'un geçmesini sağlamak ve kuralın kendisinin yarattığı bir kazancı raporlamak."
+  },
+  "mid": {
+    "bar": "Bir ekibin prompt'u için küçük bir eval kurarsın: sabit bir set, açıklayabileceğin bir değerlendirici, bir gerileme listesi ve kullanımdaki sürümle bir karşılaştırma.",
+    "know": [
+      "Bir kuralın karar verebildiği her yerde değerlendiriciyi kural olarak yaz. Puanlama ölçütünü yalnızca bir kuralın karar veremediği vakalar için kullan ve bunları elle kontrol et.",
+      "Seti iki kişi birbirinden bağımsız çalışarak etiketlesin, sonra anlaşmazlıkları birlikte çözün. Her anlaşmazlık, henüz yazılmamış bir kuraldır.",
+      "Önce taban ölçümü çalıştır ve çıktılarını kaydet. Yeni bir çalıştırmayı taze bir taban ölçümle karşılaştırmak, tek bir sayıda iki farklı değişkenliği karıştırır.",
+      "Seti, bir kişinin bir öğleden sonrada her başarısızlığı okuyabileceği kadar küçük tut. Kimsenin okumadığı bir set, kimsenin güvenmediği puanlar üretir.",
+      "Tartışmalı vakaları sette işaretle. Başarısız sayılan işaretli bir vaka bir yargı meselesidir ve rapor bunu öyle göstermelidir."
+    ],
+    "task": "Bir ürün ekibi, 20 sayfalık bir rehberden cevap veren bir onboarding asistanı çalıştırıyor. Ekip bu ay prompt'u üç kez değiştirdi ve her değişikliği cevapların nasıl hissettirdiğine göre yargıladı. Ekibin her değişiklikten önce çalıştırabileceği küçük bir eval kur.",
+    "strong": "Destek kaydından 50 gerçek soruyla başlıyorum; her birini iki kişi bağımsız olarak etiketliyor. Mümkün olduğunda geçme kuralı bir kuraldır: cevap doğru ayarı ve doğru menü yolunu adlandırmalı. Bir kuralın karar veremediği sorular için kısa bir puanlama ölçütü alır ve elle kontrol ederim. Herhangi bir değişiklikten önce mevcut prompt'un cevaplarını taban olarak kaydederim. Her aday prompt aynı 50 soruda çalışır; rapor geçme oranını, başarılıdan başarısıza geçen vakaları ve cevap başına süreyi listeler. Set bir öğleden sonrada okunabilecek kadar küçük kalır ve tartışmalı vakalar yargı meselesi olarak işaretlenir.",
+    "trap": "Üç kişi cevapların daha iyi okunduğunu söyledi diye yeni bir prompt'u kabul etmek; oysa iki cevabı artık yanlış menü yolu veriyor."
+  },
+  "senior": {
+    "bar": "Testlerin kime ait olduğuna, geçme kurallarını kimin değiştirebileceğine, bir değişikliği sonuca bakarak kimin yayınlayacağına ve kimsenin harekete geçmesi için puan değişiminin ne kadar büyük olması gerektiğine karar verirsin.",
+    "know": [
+      "Kendi çıktılarını puanlayan bir model hakem, ölçtüğü sistemin parçasıdır. Hakemi, rubriğini ve insan etiketlerini prompt ekibinde olmayan bir sorumlunun altında tut.",
+      "Puan değişiminin sayılması için ne kadar büyük olması gerektiğini önceden kararlaştır. Yoksa her küçük artış kutlanır, her küçük düşüş ise açıklanır.",
+      "Gerçek trafikle artık eşleşmeyen test vakalarını emekli et. Geçen yılki ürüne göre kurulmuş bir set, artık var olmayan bir ürünü ölçer.",
+      "Geçme kuralını değiştirebilecek kişileri, sonuca bakıp bir prompt'u yayınlayan kişilerden ayır. Bu iki rolü ayrı tutmak, bir ekibin yeşil bir rapora doğru ayar yaparak ulaşmasını engeller.",
+      "Eval'in kendi maliyetini ölç: etiketleme saatleri, çalışma süresi ve her çalıştırmanın harcaması. Kimsenin çalıştırmadığı büyük bir eval, her hafta çalıştırılan küçük bir evalden daha az değerlidir."
+    ],
+    "task": "Cevap öneren bir asistanı kullanan 200 temsilcilik bir müşteri destek grubu var. Grup her çeyrek modeli ve prompt'u değiştirmek istiyor. Yönetim, ekibin bir değişikliğin güvenle yayınlanabileceğini nasıl anlayacağını ve bunu kimin onaylayacağını soruyor. Değerlendirme sürecini tasarla.",
+    "strong": "Son üç aydan yaklaşık 400 biletlik sabit bir eval seti tutardım; her çeyrek bir pay yeni bilet eklenir ve eskileri gerileme havuzu olarak kalır. Destek kalite lideri geçme kurallarının sahibi olur; destek başkanı her yayını gerileme listesini önce okuyarak onaylar. Bir değişiklik, fatura anlaşmazlıkları gibi yüksek maliyetli bir vaka türünü gerilemedikçe ve çözülen bilet başına maliyet kabul edilen sınırın içinde kaldıkça yayınlanır. Yayın kararlarını bir yıl sonra şikâyet oranı ve temsilcilerin düzelttiği önerilerin payıyla karşılaştırırım. İki çeyrek boyunca şikâyetler düşmezse eval yanlış şeyi ölçüyordur ve seti değiştiririm.",
+    "trap": "Her çeyrek, en yeni biletlerin nasıl göründüğüne bakarak test setini baştan kurmak; böylece hiçbir iki yayın birbiriyle karşılaştırılamaz."
+  },
+  "questions": [
+    {
+      "q": "Ekibin test setinde 40 vaka var ve bunların hepsini prompt'u yazan kişi yazmış. Bunda ne yanlış?",
+      "level": "junior",
+      "listening": "Yazarın prompt'un zaten yönettiği durumları yazdığını görürsün; bu yüzden puan prompt'u olduğundan iyi gösterir.",
+      "answer": "Yazar prompt'un nasıl çalışması gerektiğini bilir, bu yüzden vakalar prompt'un zaten iyi yönettiği durumlara uyma eğilimindedir. O zaman puan, ürünün alacağı trafiği değil yazarın beklentilerini ölçer. Çözüm, vakaları gerçek girdilerden almak ve bunları yazar dışında biri etiketlesin. Ayrıca 40 vakanın, en çok şikâyete yol açan nadir girdileri kapsayıp kapsamadığını sorardım. Gerçek trafikten alınan küçük bir set, yazarın yazdığı büyük bir setten daha yararlıdır. Bedeli emektir, çünkü gerçek girdileri örneklemek ve etiketlemek, yazarın ayar yapmayı tercih edeceği zamanı alır.",
+      "followups": [
+        "Puana güvenmeden önce kaç gerçek vakaya ihtiyacın olur?",
+        "Ekip küçükse vakaları kim etiketlemeli?"
+      ],
+      "redflags": [
+        "Vakalar makul göründüğü için bir sorun görmez.",
+        "Dengesizliği düzeltmek için yazarın yazdığı daha fazla vaka ekler."
+      ]
+    },
+    {
+      "q": "Bir özelliğin eval sonuçlarını incelerken yeni prompt'un 2 puan yükseldiğini görürsün. Neden yalnızca buna dayanarak yayınlamamalısın?",
+      "level": "senior",
+      "listening": "Kazancın gürültüden büyük olup olmadığını ve başka bir yerde bir kaybı gizleyip gizlemediğini sorarsın.",
+      "answer": "Küçük bir sette iki puan gürültü olabilir; bu yüzden ilk soru setin ne kadar büyük olduğu ve aynı prompt iki kez çalışınca puanın ne kadar oynadığıdır. Sonra değişen vakalara bakarım, çünkü bir artış, kazançtan daha önemli olan bir kategorideki kayıpları gizleyebilir. Ayrıca setin ayar yapılırken kullanılıp kullanılmadığına bakarım; prompt'un ayarlandığı vakalardaki puan şişirilmiştir. Bir yayın kararı önceden belirlenmiş bir eşik, sahibi tarafından okunan bir gerileme listesi ve bir maliyet sınırı gerektirir. Kazanç gürültünün içindeyse ya da yüksek maliyetli bir vakada gerileme varsa cevap yayınlamak değil, beklemek ya da prompt'u değiştirmektir. Bunun bedeli daha yavaş yayınlardır; bir gerileme müşteriye ulaşacaksa bunu kabul ederim.",
+      "followups": [
+        "Bir set üzerindeki gürültüyü nasıl ölçersin?",
+        "Eşiği kimin imzalamasını istersin?"
+      ],
+      "redflags": [
+        "Sayı yükseldi diye yayınlar.",
+        "Ayar yapılırken setin kullanılıp kullanılmadığını göz ardı eder."
+      ]
+    }
+  ]
+}

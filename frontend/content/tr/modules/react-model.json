@@ -1,0 +1,237 @@
+{
+  "id": "react-model",
+  "summary": "Render ve commit, state snapshot'ları, key'ler, effect'ler ile türetilmiş değerler, ref'ler, kompozisyon, context maliyeti, transition'lar ve error boundary'ler.",
+  "signal": "Bir component'i props ve state'in fonksiyonu olarak okuyabilir, her liste öğesinin state'ini verisiyle tutabilir ve bir render tuzağını yayına girmeden fark edersin.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Bir render component fonksiyonunu çağırarak UI'ı hesaplar; commit yalnızca farkları DOM'a uygular.",
+      "State tek bir render için sabit bir snapshot'tır; bu yüzden aynı değeri okuyan iki setState çağrısı, updater formu kullanılmadıkça bir handler içinde toplamda yalnızca bir artırır.",
+      "Bir key, kardeşleri arasında bir öğeyi tanımlar; key değişince alt ağaç yeniden mount olur ve state'i sıfırlanır.",
+      "Effect'ler commit'ten sonra çalışır ve React dışındaki sistemlerle senkronize olmak için kullanılır.",
+      "Error boundary, çocuklarının render ve yaşam döngüsündeki hataları yakalar; ama event handler'lardaki ya da async koddaki hataları yakalamaz."
+    ],
+    "explain": [
+      "Yalnızca türetilmiş state set eden bir effect neden fazladan bir render ekler ve bunun yerine render sırasında ne hesaplanmalı.",
+      "Bir context değeri her consumer'ın yeniden render olmasına ne zaman yol açar ve nasıl bölünür ya da memoize edilir.",
+      "Render sırasında ref.current okumak neden modeli bozar ve ref'ler ne için var.",
+      "Bir güncelleme pahalı olduğunda startTransition, anlık geri bildirimi nasıl takas eder."
+    ],
+    "lookup": [
+      "React Compiler'ın kesin kuralları ve hangi desenleri atladığı.",
+      "Güncel sürümdeki Strict Mode geliştirme kontrollerinin tam listesi.",
+      "react-dom paketindeki her hook'un seçenek kümesi.",
+      "Her framework'te server component'ler ile client component'lerin farkları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "State bir snapshot'tır",
+      "why": "Bu model, bayat değer hatalarının çoğunu açıklayan modeldir. Kısa bir okuma, handler'ların ve timer'ların davranışını öngörülebilir kılar.",
+      "url": "https://react.dev/learn/state-as-a-snapshot",
+      "source": "React"
+    },
+    {
+      "topic": "Bir effect'e ihtiyacın olmayabilir",
+      "why": "Gerçek koddaki çoğu effect ya değer hesaplar ya da event'lere cevap verir. Sayfa, bir effect kullanmaması gereken desenleri listeler.",
+      "url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "source": "React"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "render",
+      "meaning": "Mevcut state ve props için UI tarifini hesaplamak amacıyla component fonksiyonunu çağırmak.",
+      "say": "Render yalnızca state okur; bu yüzden içinde loglama yapmak, React component'i her çağırdığında çalışır."
+    },
+    {
+      "term": "commit",
+      "meaning": "Render'dan gelen değişiklikleri DOM'a uygulamak ve ardından gelen effect'leri çalıştırmak.",
+      "say": "Layout effect commit'ten sonra çalışır; bu yüzden az önce aldığı DOM'u ölçebilir."
+    },
+    {
+      "term": "state snapshot",
+      "meaning": "Bir state değişkeninin tek bir render için sabit olan değeri; bir sonraki render'a kadar değişmez.",
+      "say": "Handler tıklamadaki snapshot'ı okur; bu yüzden ikinci bir setCount çağrısı yine eski değeri görür."
+    },
+    {
+      "term": "key",
+      "meaning": "React'in kardeşleri arasında hangi çocuğun hangisi olduğunu söylediği bir kimlik.",
+      "say": "Liste yeniden sıralandığında her satırın input state'i kalsın diye kayıt id'sini key olarak kullanırım."
+    },
+    {
+      "term": "effect",
+      "meaning": "Commit'ten sonra component'i dış bir sistemle senkronize etmek için çalışan fonksiyon.",
+      "say": "Effect socket'i açar ve cleanup'ta kapatır; böylece her mount tek bir bağlantıya sahip olur."
+    },
+    {
+      "term": "ref",
+      "meaning": "Değiştiğinde render'a yol açmayan, render'lar arasında tutulan değiştirilebilir bir değer.",
+      "say": "Timer id'sini bir ref'te tutarım; böylece onu temizlemek bir render tetiklemez."
+    },
+    {
+      "term": "context",
+      "meaning": "Bir değeri props'u her seviyeden geçirmeden ağacın aşağısına taşımanın bir yolu.",
+      "say": "Tema context'te yaşar, ama değerini memoize ederim; böylece ilgisiz güncellemeler her consumer'ı yeniden render etmez."
+    },
+    {
+      "term": "transition",
+      "meaning": "React'in input'u duyarlı tutmak için kesebileceği, acil olmayan olarak işaretlenmiş bir güncelleme.",
+      "say": "Filtre güncellemesi bir transition'dır; böylece liste yeniden kurulurken arama alanına yazmak akıcı kalır."
+    },
+    {
+      "term": "error boundary",
+      "meaning": "Çocuklarındaki render hatalarını yakalayan ve tüm ağacı kaldırmak yerine bir fallback gösteren bir component.",
+      "say": "Grafiği bir error boundary'nin içine koyarım; böylece başarısız bir render tüm dashboard'u çökertmez."
+    },
+    {
+      "term": "React Compiler",
+      "meaning": "Kod kuralları izlediğinde memoization'ı otomatik ekleyen, build zamanında çalışan bir araç.",
+      "say": "Compiler açıkken elle memo wrapper yazmayı bırakırım ve yalnızca bir profilin hâlâ haklı çıkardığı olanları tutarım."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir dashboard, kullanıcı bir filtre alanına yazdığında yavaş render olur. Filtre state'i büyük bir tablonun üstündeki bir parent'ta yaşıyor ve tablo her render'da yeni bir options nesnesi alıyor.",
+    "context": [
+      "Filtreden tabloya kadar component ağacı ve her seviyenin geçirdiği props",
+      "Bir tuş vuruşu için profiler çıktısı ve yeniden render olan component'ler",
+      "Projenin React Compiler kullanıp kullanmadığı ve etkin olan lint kuralları",
+      "React sürümü ve Strict Mode'un açık olup olmadığı"
+    ],
+    "weak": "React dashboard'um yazarken yavaşlıyor. Daha hızlı yap.",
+    "strong": "Bir React reviewer'ı gibi davran. Kodu değiştirmeden önce teşhis et ve destekleyen bir profil olmadan memo wrapper ekleme.\n\nBağlam: filtre alanına yazmak uzun bir tabloyu yeniden render ediyor. Filtre state'i Dashboard'da yaşıyor ve Dashboard her render'da Table'a yeni bir options nesnesi geçiriyor. Profiler, her tuş vuruşunda Table'ın ve satır component'lerinin yeniden render olduğunu gösteriyor. React sürümü güncel ve Strict Mode açık. Dashboard, Table ve profiler özeti aşağıda yapıştırılmış.\n\nGörevler:\n1. Her render'da kimliği değişen prop ya da değeri adlandır ve satırını alıntıla.\n2. Bu değişiklik yüzünden hangi component'in yeniden render olduğunu ve yazılan metnin neden tablonun yeniden render olmasını gerektirmediğini açıkla.\n3. Önce en küçük yapısal düzeltmeyi öner; mesela state'i aşağı taşımak ya da children geçmek. Diff'i göster.\n4. Yapısal düzeltmeden sonra hâlâ bir memo gerekiyorsa, component'i ve karşılaştırdığı prop'u adlandır ve neden yardımcı olduğunu açıkla.\n\nKısıtlar: yeni bağımlılık yok ve tablonun render çıktısı değişmesin.\nÇıktı: her görev için kısa bir bölüm.",
+    "why": [
+      "Her render'da kimliği değişen şeyi istemek, modeli props içindeki gerçek sebebi bulmaya zorlar.",
+      "Önce yapısal bir düzeltme istemek, her yere memo ekleme refleksini durdurur.",
+      "Memo'yu kalan bir maliyete koşullu yapmak, onu kanıtlı bir karara dönüştürür.",
+      "Render çıktısı üzerindeki kısıt, modelin hızı elde etmek için davranışı değiştirmesini engeller."
+    ],
+    "checks": [
+      "State'in sahibi olan component'i ve satırları render eden component'i yapıştırdın mı?",
+      "Tek bir tuş vuruşu için profiler çıktısını ekledin mi?",
+      "Düzeltmeden önce sebebi istedin mi?",
+      "Herhangi bir memo'dan önce yapısal bir düzeltme istedin mi?",
+      "Render çıktısındaki değişiklikleri yasakladın mı?",
+      "Projenin React sürümünü ve modunu söyledin mi?"
+    ],
+    "verify": [
+      "Tek bir tuş vuruşu için React DevTools profiler ile düzeltmeden önce ve sonra kayıt al; Table'ın ve satırlarının render sayılarını karşılaştır.",
+      "Filtreye yazan bir testte tablonun render sayısını logla ve düzeltmeden sonra düştüğünü doğrula.",
+      "Değişiklikten sonra Strict Mode geliştirme build'inde uyarı olup olmadığını kontrol et.",
+      "Aynı filtre değeri için tablonun render edilmiş DOM'unu düzeltmeden önce ve sonra karşılaştır."
+    ],
+    "human": [
+      "Bu kadar uzun bir tablonun tek sayfada mı olması, yoksa sayfalanması ya da virtualize edilmesi gerektiği. Bu bir ürün ve veri kararıdır.",
+      "Ekibin React Compiler isteyip istemediği; bu, memoization'ın nasıl yazıldığını değiştirir.",
+      "Liste yeniden kurulurken hangi filtre davranışının kabul edilebilir olduğu."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir render'ın neyi yapmasına izin verildiği",
+      "how": "State ve render sayfasını oku, sonra kodundaki her yan etkiyi, render'ların saf olması gerektiği kuralına karşı kontrol et.",
+      "url": "https://react.dev/learn/state-as-a-snapshot",
+      "source": "React"
+    },
+    {
+      "need": "Effect'in yanlış araç olduğu durum",
+      "how": "Var olmaması gereken effect'ler hakkındaki sayfayı oku ve effect'lerinden birini listelenen desenle yeniden yaz.",
+      "url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "source": "React"
+    },
+    {
+      "need": "Bir transition acil bir güncellemeden nasıl farklıdır",
+      "how": "useTransition referansını oku, sonra yavaş bir listeyi transition ile ve transition olmadan profiler'da test et.",
+      "url": "https://react.dev/reference/react/useTransition",
+      "source": "React"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir handler içinde iki setCount çağrısından sonra count'u iki kez loglamak neden eski değeri gösterir?",
+      "level": "junior",
+      "listening": "Sadece sonucu değil, snapshot'ı da açıklarsın.",
+      "answer": "Handler içindeki count, handler'ı oluşturan render'a ait bir sabittir. setCount çağırmak o sabiti değiştirmez. Yalnızca React'ten yeni bir render istemiş olur; bu render daha sonra yeni bir snapshot okur. Yani aynı handler içindeki iki çağrı da eski count artı bir değerini kullanır ve sonuç tek bir artış olur. İki artış istiyorsam bir updater fonksiyonu geçiririm, çünkü her updater bekleyen en son değeri alır. Aynı kural, eski bir render'da oluşturulan bir timer'ın neden eski bir değeri görebildiğini de açıklar; bu durumda düzeltme yine updater formudur.",
+      "followups": [
+        "Bir updater fonksiyonu neyi alır?",
+        "Bir timer, yeni değeri nasıl görebilir?"
+      ],
+      "redflags": [
+        "React'in değişkeni güncellemekte yavaş olduğunu söyler",
+        "Bir handler'ın bir render'ın değerini yakaladığını bilmez"
+      ]
+    },
+    {
+      "q": "Effect'i ne zaman kullanmamalısın?",
+      "level": "mid",
+      "listening": "React dışındaki dünyayla senkronize etmeyi, değer hesaplamaktan ayırırsın.",
+      "answer": "Props ya da state'ten bir değer hesaplamak için effect kullanmam. Render sırasında hesaplamak daha basittir ve bayat veriyle fazladan bir render'dan kaçınır. Bir tıklama gibi kullanıcı event'ine cevap vermek için de effect kullanmam, çünkü bu iş için doğru yer event handler'dır. Effect, React dışındaki bir şeyle senkronize olmak içindir: bir subscription, bir socket, bir DOM ölçümü ya da bir timer. Her effect'in başlattığını geri alan bir cleanup'a ihtiyacı vardır ve bağımlılık listesi eksiksiz olmalıdır. Ödün, mantığı effect'lerden çıkarmanın state'in nerede yaşayacağına dikkat etmeyi gerektirmesi. Sonucu Strict Mode'da kontrol ederim; orada effect'ler geliştirme sırasında iki kez çalışır ve eksik bir cleanup'ı ortaya çıkarır.",
+      "followups": [
+        "Bir değerin türetilmiş mi yoksa saklanan mı olduğuna nasıl karar verirsin?",
+        "Strict Mode, geliştirmede effect'lere ne yapar?"
+      ],
+      "redflags": [
+        "Her render'dan sonra props'tan state set etmek için effect kullanır",
+        "Linter'ı susturmak için bir bağımlılığı kaldırır"
+      ]
+    },
+    {
+      "q": "Bir filtre değişikliğinden sonra büyük bir liste güncellemesi yavaş. Hangi seçeneklerin var ve hangisini seçersin?",
+      "level": "senior",
+      "listening": "Kullanıcının ihtiyaç duyduğu davranışa göre seçer ve önce maliyeti ölçersin.",
+      "answer": "Önce maliyetin listenin render'ı mı, filtrenin işi mi, yoksa commit sonrası layout mu olduğunu görmek için profilleme yaparım. Liste render'ı pahalıysa ve input'un duyarlı kalması gerekiyorsa, liste güncellemesini bir transition olarak işaretlerim; böylece React input güncellemelerini acil tutabilir ve liste render'ını kesebilir. Sonuç bir an için eski öğeleri gösterebilir; bir filtre için kabul edilebilir bir ödündür. Maliyet veri hazırlığıysa, o işi render'dan çıkarırım ya da sonucunu sorguya göre memoize ederim. Liste component'ini tek başına memoize etmek, yalnızca props'u eşit kaldığında yardımcı olur. Riski, gerçek bir loading state'ini gizleyen bir transition; bu yüzden liste uzun sürerse bir bekleme göstergesi koyarım.",
+      "followups": [
+        "Bir transition'ın çalıştığını nereden anlarsın?",
+        "Bunun yerine listeyi ne zaman virtualize edersin?"
+      ],
+      "redflags": [
+        "Ölçmeden memo wrapper ekler",
+        "Render maliyetini layout maliyetinden ayıramaz"
+      ]
+    },
+    {
+      "q": "Bir çocuk component'teki bir hata tüm sayfayı boş bırakıyor. Ne değiştirirsin ve bir boundary neyi yakalamaz?",
+      "level": "mid",
+      "listening": "Boundary'nin kapsamını ve sınırlarını bilirsin.",
+      "answer": "Yakalanmamış bir render hatası, en yakın error boundary'ye kadar olan ağacı kaldırır; boundary yoksa tüm uygulama kaldırılır. Başarısız olabilen özelliğin etrafına bir error boundary eklerim; böylece sayfanın geri kalanı çalışmaya devam eder ve özellik bir fallback gösterir. Boundary bir class component olmalıdır, çünkü hook karşılığı olmayan yaşam döngüsü metotlarını kullanır. Event handler'lardaki, async koddaki ya da boundary'nin kendisindeki hataları yakalamaz. Bunlar için try ve catch kullanırım ve hatayı state'te saklarım; böylece bir boundary ya da bir mesaj onu gösterebilir. Ödün, tasarlanacak daha fazla fallback UI. Ayrıca hatayı loglarım; böylece fallback bir hatayı gizlemez.",
+      "followups": [
+        "Bir error boundary neden bir class component olmalı?",
+        "Kullanıcı yeniden denedikten sonra bir boundary'yi nasıl sıfırlarsın?"
+      ],
+      "redflags": [
+        "Bir boundary'nin bir click handler'ından gelen hataları yakalamasını bekler",
+        "Yalnızca tüm uygulamayı sarar ve başka hiçbir yere koymaz"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Learn React",
+      "url": "https://react.dev/learn",
+      "source": "React",
+      "why": "Render ve commit modelini kendi terimleriyle anlatan resmi kılavuz."
+    },
+    {
+      "kind": "docs",
+      "title": "You might not need an effect",
+      "url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "source": "React",
+      "why": "Effect'leri render mantığı ve event handler'larla değiştirme desenleri."
+    },
+    {
+      "kind": "docs",
+      "title": "useTransition",
+      "url": "https://react.dev/reference/react/useTransition",
+      "source": "React",
+      "why": "Acil olmayan olarak güncellemeleri işaretlemek için referans, sınırlarıyla birlikte."
+    },
+    {
+      "kind": "docs",
+      "title": "React Compiler",
+      "url": "https://react.dev/learn/react-compiler",
+      "source": "React",
+      "why": "React Compiler'ın sizin için neyi memoize ettiği ve hangi kod desenlerini optimize edemediği."
+    }
+  ]
+}

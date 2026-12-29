@@ -1,0 +1,154 @@
+{
+  "id": "meeting-actions",
+  "kind": "ai-review",
+  "title": "Kararı değiştiren toplantı notları",
+  "level": "junior",
+  "minutes": 15,
+  "from": "Ana, operasyon lideri",
+  "modules": [
+    "what-changed",
+    "verification"
+  ],
+  "brief": "Bir asistan, aylık raporlama paketi hakkında üç kişilik bir toplantının notlarını yazdı. Gruba gitmeden önce notları transkriptle karşılaştır.",
+  "files": [
+    {
+      "path": "transcript.txt",
+      "lang": "text",
+      "code": [
+        "Ana: Thanks both. Let's settle the reporting pack for the board.",
+        "Tom: The monthly pack is still a spreadsheet. It takes me two days.",
+        "Ravi: Could we move it to the dashboard tool?",
+        "Ana: Maybe. What would it cost?",
+        "Ravi: No idea. I can ask the vendor this week.",
+        "Ana: Okay. Ravi, get a price.",
+        "Tom: Before we move anything, the dashboard has to show the same numbers.",
+        "Ana: Agreed. We would switch only after a check.",
+        "Ravi: Sure. Price first, then the check.",
+        "Ana: Tom, can you check with the data team on access to the dashboard?",
+        "Tom: Yes, I will do that.",
+        "Ana: Any other points?",
+        "Ravi: Not from me.",
+        "Tom: I am not sure the dashboard is worth it. Honestly, the spreadsheet works.",
+        "Ravi: We should still look at it.",
+        "Ana: Let's not switch this quarter. We revisit in January.",
+        "Tom: Fine for now. I still doubt it is worth it.",
+        "Ravi: Fine with me.",
+        "Ana: Do we need a date for the vendor price?",
+        "Ravi: Nobody has asked for one.",
+        "Ana: Then no date. Just this quarter's decision.",
+        "Ana: Right. Thanks everyone.",
+        "Tom: Thanks.",
+        "Ravi: Thanks.",
+        "Ana: Notes go out today."
+      ]
+    },
+    {
+      "path": "notes.md",
+      "lang": "markdown",
+      "code": [
+        "# Meeting notes: monthly reporting pack",
+        "Attendees: Ana, Tom, Ravi",
+        "",
+        "## Decisions",
+        "- Move the monthly pack to the dashboard tool in January.",
+        "- Keep the spreadsheet this quarter.",
+        "",
+        "## Actions",
+        "- Ravi: get a vendor price by 15 January.",
+        "- Ravi: check dashboard access with the data team.",
+        "",
+        "## Agreed",
+        "- Everyone agrees with the plan."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Notlardaki her kararı, aksiyonu ve mutabakatı transkriptle karşılaştır. Göndermeyeceğin her satır için yorum yaz.",
+      "issues": [
+        {
+          "file": "notes.md",
+          "at": "Move the monthly pack to the dashboard tool in January.",
+          "severity": "blocker",
+          "title": "Bir öneri karara dönüşmüş",
+          "why": "Ravi, bunu erteleyip erteleyemeyeceklerini sordu. Ana bu çeyrek geçmeyeceklerini ve Ocak'ta yeniden bakacaklarını söyledi. Kimse taşımaya karar vermedi.",
+          "fix": "Yaz: Gösterge paneli aracını Ocak'ta yeniden değerlendir. Taşıma kararı henüz yok."
+        },
+        {
+          "file": "notes.md",
+          "at": "get a vendor price by 15 January",
+          "severity": "major",
+          "title": "Kimsenin koymadığı bir son tarih",
+          "why": "Ana bir tarih istedi, Ravi kimsenin bir tarih istemediğini söyledi ve Ana tarih olmayacağını söyledi. Notlar bir tarih ekliyor.",
+          "fix": "Yaz: Ravi: bir satıcı fiyatı al. Son tarih belirlenmedi."
+        },
+        {
+          "file": "notes.md",
+          "at": "check dashboard access with the data team",
+          "severity": "major",
+          "title": "Aksiyon yanlış kişiye verilmiş",
+          "why": "Ana, Tom'dan veri ekibiyle erişimi kontrol etmesini istedi ve Tom kabul etti. Ravi bu görevi hiç almadı.",
+          "fix": "Yaz: Tom: gösterge paneli erişimini veri ekibiyle kontrol et."
+        },
+        {
+          "file": "notes.md",
+          "at": "Everyone agrees with the plan.",
+          "severity": "major",
+          "title": "Bir itiraz dışarıda bırakılmış",
+          "why": "Tom, elektronik tablonun işe yaradığını ama gösterge panelinin buna değip değmeyeceğinden hâlâ şüphe duyduğunu söyledi. Notlar bunu düşürüyor; bu yüzden grup konuyu kapanmış gibi okuyor.",
+          "fix": "Yaz: Tom, gösterge panelinin buna değip değmeyeceğinden şüphe duyuyor. Ravi bakmaya devam etmek istiyor."
+        }
+      ],
+      "clean": [
+        {
+          "file": "notes.md",
+          "at": "Keep the spreadsheet this quarter.",
+          "why": "Ana'nın sözleriyle eşleşiyor: bu çeyrek geçiş yok. Notların doğru aldığı tek karar bu."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Notlar hazır. Grupa nasıl gönderirsin?",
+      "options": [
+        {
+          "text": "Olduğu gibi gönder. Bu araçtan gelen özetler genellikle doğrudur.",
+          "verdict": "bad",
+          "why": "\"Genellikle\" kontrol edilmiş demek değil. Bu özet zaten bir öneriyi karara dönüştürdü."
+        },
+        {
+          "text": "Yanlış bir şey varsa yanıt vermelerini isteyen bir satırla birlikte gönder.",
+          "verdict": "ok",
+          "why": "Yardımcı, ama kontrolü transkripti okumamış insanlara bırakıyor ve yanlış kararlar önce yayılıyor."
+        },
+        {
+          "text": "Dört noktayı transkripte göre düzelt, sonra Tom'un şüphesini yazarak notları gönder.",
+          "verdict": "best",
+          "why": "Her nokta söylenenle karşılaştırılır ve dışarıda kalan itiraz geri konur."
+        },
+        {
+          "text": "Yalnızca kararı gönder, aksiyonları bir sonraki toplantıda çözersin.",
+          "verdict": "bad",
+          "why": "Sorumlusu ya da son tarihi olmayan aksiyonlar, burada yanlış giden şeydi. Onları dışarıda bırakmak sorunu tekrarlar."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Gruba mesajı yaz. Kısa, sade, üç ya da dört cümle.",
+      "points": [
+        "Düzeltilmiş kararı verir: elektronik tabloyu tut, Ocak'ta yeniden değerlendir",
+        "Tom'a erişim kontrolünü, Ravi'ye satıcı fiyatını verir; son tarih belirlenmemiş",
+        "Tom'un şüphesini karar değil, açık bir görüş olarak kaydeder",
+        "Bugün düzeltme ister",
+        "Tek bir mesajda kalır ve kimseyi suçlamaz"
+      ],
+      "model": "Tom, Ravi, düzeltilmiş notlar aşağıda. Karar: bu çeyrek elektronik tabloyu tutuyoruz ve gösterge panelini Ocak'ta yeniden değerlendiriyoruz. Tom, lütfen gösterge paneli erişimini veri ekibiyle kontrol et. Ravi, lütfen bir satıcı fiyatı al; son tarih belirlenmedi, istersen bir tarih koyalım de. Tom gösterge panelinin buna değip değmeyeceğinden hâlâ şüphe duyuyor; bu Ocak'a kadar açık kalacak. Burada yanlış bir şey varsa bugün yanıt verin."
+    }
+  ],
+  "debrief": {
+    "strong": "Notların her satırını söylenenle karşılaştırır, açık kalan itirazı korur ve bir önerinin karara dönüşmesine izin vermez.",
+    "weak": "Notları, iyi okunduğu ve kısa olduğu için olduğu gibi gönderir."
+  }
+}

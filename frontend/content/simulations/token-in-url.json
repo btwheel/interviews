@@ -1,0 +1,109 @@
+{
+  "id": "token-in-url", "kind": "review", "title": "The sign-in link that keeps the session in the address", "level": "senior", "minutes": 20,
+  "from": "Omar, security champion", "modules": ["security", "browser-network"],
+  "brief": "A pull request adds sign in with a link and a comment preview. The author says React escapes everything, so the preview is safe. Review it before it goes to the beta users.",
+  "files": [
+    {
+      "path": "auth.ts", "lang": "ts",
+      "code": [
+        "export type User = { id: string; name: string }",
+        "",
+        "export async function signInFromLink(): Promise<User | null> {",
+        "  const token = new URLSearchParams(location.search).get('token')",
+        "  const next = new URLSearchParams(location.search).get('next')",
+        "  if (!token) return null",
+        "  localStorage.setItem('session', token)",
+        "  const response = await fetch('/api/session', {",
+        "    method: 'POST',",
+        "    headers: { 'content-type': 'application/json' },",
+        "    body: JSON.stringify({ token }),",
+        "  })",
+        "  if (!response.ok) return null",
+        "  const user: User = await response.json()",
+        "  window.location.href = next ?? '/'",
+        "  return user",
+        "}"
+      ]
+    },
+    {
+      "path": "CommentPreview.tsx", "lang": "tsx",
+      "code": [
+        "import { marked } from 'marked'",
+        "",
+        "export function CommentPreview({ text }: { text: string }) {",
+        "  const html = marked.parse(text) as string",
+        "  return (",
+        "    <div>",
+        "      <div className=\"preview\" dangerouslySetInnerHTML={{ __html: html }} />",
+        "      <a href=\"/help/formatting\" target=\"_blank\" rel=\"noopener\">Formatting help</a>",
+        "    </div>",
+        "  )",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Go through both files. Comment on every line you would block or question, and say what an attacker or a user could do with it.",
+      "issues": [
+        { "file": "auth.ts", "at": "const token = new URLSearchParams(location.search).get('token')", "severity": "blocker", "title": "The session token stays in the address bar", "why": "The link carries the token in the query string, and nothing removes it. It stays in browser history, in server and proxy access logs, and in anything that copies the address.", "fix": "Read `token` and `next`, then call `history.replaceState` to remove the query before anything else runs." },
+        { "file": "auth.ts", "at": "localStorage.setItem('session', token)", "severity": "major", "title": "The session sits where any script can read it", "why": "localStorage can be read by every script on the page. One injected script can copy the session and use it from another browser. A cookie set by the server as HttpOnly cannot be read by page script.", "fix": "Let the server set the session as an HttpOnly, Secure, SameSite cookie, and keep no session value in JavaScript." },
+        { "file": "auth.ts", "at": "window.location.href = next ?? '/'", "severity": "major", "title": "Sign-in can send the user to any site", "why": "`next` comes straight from the URL. A link with `next=https://evil.example` sends a newly signed-in user to a site that looks like ours. A `javascript:` value runs code on our page.", "fix": "Accept only a path on our own origin, check it with a `safeNext` function, and fall back to `/`." },
+        { "file": "CommentPreview.tsx", "at": "dangerouslySetInnerHTML={{ __html: html }}", "severity": "blocker", "title": "Comment previews run unsanitised HTML", "why": "marked turns Markdown into HTML and does not clean it. A comment with an image tag and an error handler runs script in the browser of every reader. React does not escape HTML passed this way.", "fix": "Sanitise the HTML before it is set, for example with DOMPurify, or render the Markdown as React elements." }
+      ],
+      "clean": [
+        { "file": "CommentPreview.tsx", "at": "Formatting help", "why": "`rel=\"noopener\"` stops the new tab from reaching this page through `window.opener`. Leave it as it is." }
+      ]
+    },
+    {
+      "type": "choose", "say": "The author wants this merged today. Which problem blocks the release?",
+      "options": [
+        { "text": "The open redirect, since a one-line check can close it before the release", "verdict": "ok", "why": "It is a real hole and a cheap fix. But a comment that runs script can read the session, so that problem comes first." },
+        { "text": "The token in the address bar, since it is only a leak through history and logs", "verdict": "bad", "why": "It must be fixed before release too, because a leaked token is a leaked session. But someone needs access to a log or a history first. The preview gives any commenter the session of every reader." },
+        { "text": "The unsanitised preview, since any commenter can run script in the sessions of other readers", "verdict": "best", "why": "Script on the page can read the stored token and act as that user. It is the worst hole, and it ships with the feature." },
+        { "text": "Moving the token from localStorage to a cookie in a follow-up, since the release can wait", "verdict": "bad", "why": "It matters, but it does not stop the script the preview lets in. Shipping now with that hole open is the wrong trade." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Write the check for the sign-in redirect. Only a path on our own site may pass, and anything else goes to the home page.", "file": "next.ts", "exports": ["safeNext"],
+      "starter": [
+        "export function safeNext(next: string | null, origin: string): string {",
+        "  return next ?? '/'",
+        "}"
+      ],
+      "solution": [
+        "export function safeNext(next: string | null, origin: string): string {",
+        "  if (!next) return '/'",
+        "  try {",
+        "    const url = new URL(next, origin)",
+        "    if (url.origin !== origin) return '/'",
+        "    const path = url.pathname + url.search + url.hash",
+        "    return path.startsWith('//') ? '/' : path",
+        "  } catch {",
+        "    return '/'",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        { "name": "A path on our site is kept", "code": "eq(safeNext('/orders?id=1', 'https://app.example'), '/orders?id=1')" },
+        { "name": "A full address on another site is refused", "code": "eq(safeNext('https://evil.example', 'https://app.example'), '/')" },
+        { "name": "A protocol-relative address is refused", "code": "eq(safeNext('//evil.example', 'https://app.example'), '/')" },
+        { "name": "A backslash address is refused", "code": "eq(safeNext('/\\\\evil.example', 'https://app.example'), '/')" },
+        { "name": "A path that turns into another host is refused", "code": "eq(safeNext('/.//evil.example', 'https://app.example'), '/')" },
+        { "name": "A javascript link is refused", "code": "eq(safeNext('javascript:alert(1)', 'https://app.example'), '/')" },
+        { "name": "A missing value goes home", "code": "eq(safeNext(null, 'https://app.example'), '/')" }
+      ],
+      "hints": ["Let the URL parser resolve the value against our origin first, then compare the origins.", "A value the parser cannot read at all must also go to the home page."],
+      "note": "Checking that the value starts with a single slash is not enough: `//` and backslash forms also leave the site. Parse first, compare the origins, and then check the path that you return, because `/.//host` becomes `//host`."
+    },
+    {
+      "type": "answer", "say": "The author replies: React escapes everything, so the preview is safe. What do you answer in the review?",
+      "points": ["Says escaping applies to text, not to HTML set by dangerouslySetInnerHTML", "Names the visible effect: a comment can run script for every reader", "Asks for a sanitiser and a test with a script tag in a comment", "Asks for the token to leave the URL and the storage before merge", "Thanks the author for the feature and stays on the code"],
+      "model": "React escapes text that it renders itself. This preview skips that step on purpose with dangerouslySetInnerHTML, and marked does not clean the HTML it makes. So a comment with an image tag and an error handler runs in the browser of everyone who reads it, and that script can read the token from localStorage. Please add a sanitiser on the HTML, with a test where a script tag in a comment comes out harmless. The preview is a good feature, and these two changes are needed before merge."
+    }
+  ],
+  "debrief": {
+    "strong": "Follows the token from the link to the storage, finds the injected HTML as the real blocker, and tests the redirect with the inputs a browser would really resolve.",
+    "weak": "Accepts the framework's safety claim, checks only that the redirect starts with a slash, or blocks the release over a cookie detail."
+  }
+}

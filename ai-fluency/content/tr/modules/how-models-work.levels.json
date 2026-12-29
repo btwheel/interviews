@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Modelin neyi görebildiğini bilir, kullanması gereken metni ona verirsin ve bir öğrenci, müşteri ya da meslektaş görmeden önce alıntılarını ve rakamlarını kontrol edersin.",
+    "know": [
+      "Modeller, hafızadan olgu hatırlamaya kıyasla yapıştırdığın metni yeniden yazmada ve açıklamada çok daha iyidir. Kaynağı yapıştır ve yalnızca o metinde değişiklik iste.",
+      "Adlandırılmış sütunlar gibi sabit bir yapı istemek, eksik bir öğeyi görünür kılar. Serbest bir paragraf aynı boşluğu gizler.",
+      "Model yüklenemeyen bir dosyayı kullanamaz, ama yine de okumuş gibi cevap verebilir. Dosyayı sormadan önce sohbette ekin göründüğünü doğrula.",
+      "Modeller, prompt'ta belirtilen görüşe katılma eğilimindedir. İyileştirme istemeden önce taslağına karşı en güçlü itirazı iste.",
+      "Taranmış bir tablo ya da birleştirilmiş bir hücre çoğu zaman bozuk metin olarak gelir. Geri kalanına güvenmeden önce ilk satırları orijinaliyle karşılaştır."
+    ],
+    "task": "10. sınıfa tarih dersi veriyorsun ve bu hafta 120 kompozisyona geri bildirim vermen gerekiyor. Modelin yorum taslağı yazmasını istiyorsun. Okul, öğrenci adlarının dış araçlara girmemesini söylüyor. Modele ne vereceksin ve bir yorum öğrenciye ulaşmadan önce neyi kontrol edeceksin?",
+    "strong": "Adları ve öğrenciyi tanımlayan her şeyi çıkarırım, sonra tek bir kompozisyonu değerlendirme ölçütleriyle birlikte yapıştırırım. Her nokta için kompozisyondan bir cümle alıntılayan yorumlar isterim; böylece her alıntıyı saniyeler içinde bulabilirim. Önce modelden kendi notuma karşı en güçlü itirazı isterim, çünkü model bana hak verme eğilimindedir. Çıktı sabit bir biçimde olur: her ölçüt için bir satır, alıntı ve yorum. Her alıntının kompozisyonda var olduğunu kontrol eder, toplamı kendim yeniden sayar ve kulağa genel gelen yorumları yeniden yazarım. Öğrenci yalnızca okuduğum ve katıldığım şeyi görür.",
+    "trap": "120 kompozisyonun hepsini tek uzun bir sohbete yapıştırıp yorumlar iyi okunduğu için onlara güvenmek."
+  },
+  "mid": {
+    "bar": "Her dönem bölümün kullandığı bir yorum taslağı rutinine sahipsin: sabit bir girdi, sabit bir çıktı biçimi ve yanlış bir alıntıyı paylaşılmadan yakalayan bir kontrol.",
+    "know": [
+      "Meslektaşlarının bağımlı olduğu bir rutin, yazılı bir girdi standardı ister. Olmazsa her öğretmen farklı materyal yapıştırır ve yorumlar karşılaştırılamaz.",
+      "Aracın her alıntıyı karakter konumu ya da paragraf numarasıyla döndürmesini iste. Numara eksikse, yorumu tek kelime okumadan alıntının uydurulduğunu anlarsın.",
+      "Bölüm benimsemeden önce rutine on tamamlanmış kompozisyon çalıştır. Yorumları ikinci bir öğretmenin verdiği notlarla karşılaştır ve ayrıştıkları her durumu kaydet.",
+      "Prompt'u, ölçütleri ve model sürümünü aynı klasöre koy. Sonraki bir dönemde bir yorum değiştiğinde, girdinin mi yoksa aracın mı değiştiğini anlayabilirsin.",
+      "Her yorumu okuyan öğretmenin imzalamasını şart koş. Rutin taslak süresini kısaltır, ama notu ve öğrenciyle ilgili yargıyı öğretmen elinde tutar."
+    ],
+    "task": "Dokuz öğretmenin olduğu bir tarih bölümünde yorum taslaklarını koordine ediyorsun; her biri yaklaşık 100 öğrenciye ders veriyor. Yorumların kalitesi değişiyor ve iki veli, kompozisyonda olmayan bir alıntıya itiraz etti. Bölümün gelecek dönem kullanacağı rutini kur.",
+    "strong": "Girdi standardıyla başlıyorum: anonimleştirilmiş bir kompozisyon, ölçütler her seferinde aynı sırayla yapıştırılır. Çıktıda her alıntı için bir paragraf numarası olmalı ki öğretmen onu saniyeler içinde bulabilsin. Rutine on tamamlanmış kompozisyon çalıştırıp aynı on tanesini ikinci bir öğretmene veririm; sonra eşleşmeyen alıntıları ve notu farklı çıkan yorumları sayarım. Prompt'u ve ölçütleri sürüm numarasıyla paylaşılan bir klasöre koyarım. Her yorumu okuyan öğretmen imzalar ve şikâyet vakası kayda geçer. Rutini iki sayıya göre yargılarım: kontrolden geçemeyen alıntıların oranı, sıfıra inmeli, ve kompozisyon başına süre.",
+    "trap": "Tek bir iyi prompt yazıp bunu öğretmenler odasındaki sohbete paylaşmak ve ilk yorumlar güçlü göründü diye rutinin bittiğini saymak."
+  },
+  "senior": {
+    "bar": "Bir okul ağının hangi görev için hangi aracı kullanacağına, hangi öğrenci verisinin asla girmeyeceğine, çıktının nasıl yeniden ölçüleceğine ve bir öğretmen saatinin maliyete karşı ne değerinde olduğuna karar verirsin.",
+    "know": [
+      "Varsayılan aracı, kör biçimde öğretmenler tarafından puanlanan gerçek görevlerden oluşan bir denemeyle seç. Her kabul edilen çıktının maliyetini, lisans fiyatını değil düzeltmeye harcanan dakikaları sayarak kaydet.",
+      "Tedarikçi, senin tarafında bir değişiklik olmadan modeli ya da sistem prompt'unu değiştirebilir. Değişiklik notları iste ve onayladığın yapılandırmanın kaydını tut.",
+      "Tedarikçiye prompt'ları saklayıp saklamadığını, ne kadar süre sakladığını ve bunlarla eğitim yapıp yapmadığını sor. Cevap, araca neyin girebileceğini belirler; bu yüzden dipnotta değil politikada yer almalı.",
+      "Aracın çalışmadığı ya da taslakları kötüleştiği günler için bir elle yürütme yolu tut. Habersiz duran bir değerlendirme rutini, onu elle çalıştırabilecek bir sorumluya sahip olmalı.",
+      "Veri kuralına yapılan istisnaları onaylayacak kişiyi adlandır. Sahibi olmayan bir istisna, bir dönem içinde normal uygulama haline gelir."
+    ],
+    "task": "14 okulu olan bir okul ağı, her öğretmenin ders planlaması ve geri bildirim için bir asistan kullanmasını istiyor. İki okul zaten farklı araçlar satın almış. Ağın bir lisans bütçesi ve öğrenci verisi kuralı var. Standardı, sınırlarını ve işe yarayıp yaramadığını nasıl ölçeceğini belirle.",
+    "strong": "Ağ için tek bir onaylı araç seçerdim; yirmi gerçek görevlik bir denemeye dayanarak: ders planları, geri bildirim taslakları ve veli mektupları, öğretmenler tarafından kör biçimde puanlanır. Kabul edilen çıktı başına maliyeti ölçerdim; lisans fiyatını tek başına değil, düzeltmeye harcanan öğretmen dakikalarını da sayarak. Politika, bir öğrenci kimliğinin ya da kompozisyonun, ağın veri anlaşması olmadan bir araca girmediğini söyler ve istisnaları kimin onayladığını adlandırır. Her okul, tedarikçi modeli değiştirdiğinde kayıt tutar. İlk dönemde iki okul standarda geçer. Bir dönem sonra kazanılan öğretmen zamanını, bölüm başkanlarının bulduğu hatalarla karşılaştırırım. Düzeltmeler taslakların kazandırdığından fazla zaman alıyorsa aracı bırakırım.",
+    "trap": "En düşük lisans fiyatına sahip aracı seçip başarıyı ilk iki hafta öğretmenlerin heyecanına göre yargılamak."
+  },
+  "questions": [
+    {
+      "q": "Bir meslektaşın, modelin raporundaki rakamları kontrol ettiğini söylüyor. Ona inanmadan önce neyi istersin?",
+      "level": "junior",
+      "listening": "Aday, bir doğrulama iddiasını kanıt olarak değil, sınanacak bir metin olarak ele alır.",
+      "answer": "Model, meslektaşının kastettiği anlamda hiçbir şeyi kontrol etmedi. Kontrol gibi okunan bir cevap yazdı; 'tüm rakamlar doğrulandı' gibi bir cümle de üretilmiş metinden ibarettir. Çalışmasını isterim: hangi rakamların karşılaştırıldığını, hangi kaynağa karşı yapıldığını ve her toplamın ne olduğunu. Sonra toplamları bir tabloda kendim yeniden hesaplarım, çünkü modeller aritmetiği metin olarak yazar ve akıcı görünen küçük hatalar yapabilir. Rakamları modelin ürettiği kopyayla değil, orijinal tabloyla karşılaştırırım. Rakamlar tutarsa kontrol ettiğimi söyleyebilirim. Model çalışmasını gösteremiyorsa rakamları kontrol edilmemiş sayar ve raporda bunu belirtirim.",
+      "followups": [
+        "Önce hangi rakamları, neden kontrol ederdin?",
+        "Modelin çalışması ile tablon çelişirse ne yaparsın?"
+      ],
+      "redflags": [
+        "Doğrulama beyanını kanıt olarak kabul eder.",
+        "Modelin rakamlarını kaynak yerine kendi kopyasıyla karşılaştırır."
+      ]
+    },
+    {
+      "q": "Bir takım için varsayılan modeli nasıl seçersin ve hangi kanıt onu değiştirmeni sağlar?",
+      "level": "senior",
+      "listening": "Aday, bir satıcıya bağlılık yerine ölçülmüş bir varsayılan ve onu değiştirmek için bir koşul belirler.",
+      "answer": "Ekibin her hafta yaptığı gerçek görevlerden oluşan küçük bir setle başlardım; puanlama kuralı kimse çalıştırmadan önce yazılmış olur. Aynı görevlerde iki ya da üç aday modeli çalıştırır, çıktıyı kullanan kişilerin kör biçimde puanlamasını isterim ve ekibin kabul ettiği çıktı başına maliyeti kaydederim. Varsayılan, en çok önemli görevlerde maliyetine göre en iyi puanı alan modeldir ve tedarikçi ürününü değiştirdiğinde yeniden gözden geçirilir. Yeni bir model aynı sette belirgin şekilde daha iyi puan alırsa ya da tedarikçi güncellemesinden sonra mevcut model sabit sette düşerse varsayılanı değiştirirdim. Bedeli, testin her seferinde emek istemesidir; bu yüzden test setini küçük ve sabit tutarım.",
+      "followups": [
+        "Puanlara güvenmeden önce test seti ne kadar büyük olmalı?",
+        "Test seti, tek bir modele göre ayarlanmasın diye kim tutmalı?"
+      ],
+      "redflags": [
+        "Hiç test etmeden en yeni modeli seçer.",
+        "Modeli yalnızca cevaplarının ne kadar akıcı göründüğüne bakarak yargılar."
+      ]
+    }
+  ]
+}

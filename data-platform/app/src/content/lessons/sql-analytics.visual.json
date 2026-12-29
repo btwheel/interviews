@@ -1,0 +1,82 @@
+{
+  "why": {
+    "problem": "A join can repeat rows. If one order has two trades, the order count doubles and the report says too many orders were placed.",
+    "fix": "Decide the grain first: one row per order, trade or user. Then join and count only that grain, so each number means what the report says.",
+    "useWhen": [
+      "Counting users who traded in the last 30 days",
+      "Finding users or orders that have no matching row",
+      "Top-N per group, or the latest row per order",
+      "Checking a pipeline when a total looks too high"
+    ]
+  },
+  "picture": {
+    "title": "How a clean count is built",
+    "steps": [
+      {
+        "label": "Raw trade rows",
+        "note": "Many rows per order, and retries can add more",
+        "icon": "db"
+      },
+      {
+        "label": "Pick the grain",
+        "note": "Decide: one row per order, trade or user",
+        "icon": "search"
+      },
+      {
+        "label": "Join with the keys",
+        "note": "Each join can repeat rows, so check the counts",
+        "icon": "code"
+      },
+      {
+        "label": "Group or rank",
+        "note": "GROUP BY, or a window function in a CTE",
+        "icon": "chart"
+      },
+      {
+        "label": "Filter in the outer query",
+        "note": "Window results cannot go in WHERE",
+        "icon": "check"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "The latest row is like a contact card",
+    "text": "A new phone number replaces the old one on a contact card. You keep the newest entry for each person and ignore the rest. The idea breaks down here: a trades table keeps every row, so you pick the latest one each time you read it.",
+    "icon": "user"
+  },
+  "cheat": [
+    {
+      "q": "Why can a join make my count too high?",
+      "a": "A join repeats the left row for each matching right row. Count the grain you want before the join, or count DISTINCT on the key."
+    },
+    {
+      "q": "NOT EXISTS or NOT IN for users with no deposits?",
+      "a": "Use NOT EXISTS. NOT IN returns no rows at all if the subquery returns one NULL, and it gives no error."
+    },
+    {
+      "q": "Why can't I filter a window function in WHERE?",
+      "a": "WHERE runs before window functions. Put the window in a CTE, then filter the result in the outer query."
+    },
+    {
+      "q": "ROW_NUMBER, RANK or DENSE_RANK?",
+      "a": "ROW_NUMBER gives a hard cap with unique numbers. DENSE_RANK keeps all tied values with no gaps. RANK skips numbers, which confuses readers."
+    },
+    {
+      "q": "Why add a unique column to ORDER BY?",
+      "a": "Tied rows can come back in any order, so the result changes between runs. A unique tiebreaker like id keeps it the same each time."
+    },
+    {
+      "q": "What is the default frame of a running total?",
+      "a": "With ORDER BY and no frame, the default is RANGE, so rows with the same timestamp share one total. Write ROWS for one value per row."
+    },
+    {
+      "q": "How do you find runs of consecutive days?",
+      "a": "Subtract ROW_NUMBER from the day. Consecutive days get the same label. For a market, number trading days from a calendar table, not calendar days."
+    },
+    {
+      "q": "Why is NULL tricky in SQL?",
+      "a": "NULL is not a value, so comparisons with it give NULL. Use IS NULL. A sum over no non-NULL rows returns NULL, so wrap it in coalesce."
+    }
+  ],
+  "remember": "Count the grain before you join, and pick the ranking function by the business rule."
+}

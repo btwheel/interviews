@@ -1,0 +1,87 @@
+{
+  "id": "import-resale",
+  "title": "Yeniden satış ya da ithalat dükkânı",
+  "line": "Var olan malları al, bulunması zor olduğu yerlerde sat ve kanıtlayabildiğin farktan kazan.",
+  "sell": "Başkasının ürettiği mallar: ikinci el makineler, yedek parçalar, yenilenmiş cihazlar ya da yerel dükkânların stoklamadığı yurt dışı tedarikçi ürünleri. Alıcı, kontrol edilmiş bir ürün, net bir teslimat tarihi ve yanlış bir şey olursa hesap sorabileceği biri ister. Uzaktaki bir yabancıdan alışveriş riskini sen ortadan kaldırırsın.",
+  "now": "Yapay zekâ farklı dillerdeki tedarikçi kataloglarını okuyor, fabrikalara soru taslakları yazıyor, fiyat listelerini karşılaştırıyor ve pek çok ürün için ilan metni hazırlıyor. Bu iş bir zamanlar dil bilen bir alıcı gerektirirdi. Yine de malı muayene etmez, dürüst bir tedarikçi bulmaz ve bir gümrük kodunun yanlış olduğunu söylemez. Herkes artık ürünleri hızla listeleyebildiği için kazandığın yer kontrol etmektir.",
+  "fit": {
+    "good": [
+      "Bir kategoriyi, sahte ya da aşınmış bir parçayı fark edecek kadar iyi biliyorsun.",
+      "Zaten ikinci el mal alıp satıyorsun ve adil bir fiyatı anlayabiliyorsun.",
+      "Tedarikçinin dilini konuşuyorsun ya da dikkatli, yazılı sorularla sabırlı olabilirsin."
+    ],
+    "bad": [
+      "Bir ilanı kopyalamak ve hiç test etmediğin bir tedarikçiden göndermek istiyorsun.",
+      "Kârın, yeniden satmana ya da adını kullanmana izin olmayan bir markaya dayanıyor.",
+      "Gümrük ya da kötü kalite yüzünden bir tam sevkiyatı kaybetmeyi göze alamazsın."
+    ]
+  },
+  "money": {
+    "how": "Kazancın, satış fiyatından alış, taşıma, sigorta, ithalat vergisi ve gümrük, platform ücretleri, iadeler ve zarara yazılan ürünler çıkınca kalan tutar. Para birimi dalgalanmaları ve yavaş satan mallar kârı silebilir. Bir ürünü almadan önce her birimin toplam maliyetini hesapla.",
+    "first": "Bir ürün ya da küçük bir partiyi, bir sonrakini almadan önce ödeme yapmış bir alıcıya satmak."
+  },
+  "test": {
+    "do": [
+      "Bir kategori seç ve son bir aydaki gerçekleşen satış fiyatlarından yirmisini listele, istenen fiyatları değil.",
+      "Muhtemel on alıcıya hangi ürünü beklediklerini ya da yanlış aldıklarını ve ne kadar ödeyeceklerini sor.",
+      "İki tedarikçi bul, yazılı teknik özellik iste ve her birinden bir numune sipariş et.",
+      "Numunenin toplam birim maliyetini kargo, vergi ve ücretlerle hesapla; gümrük kodlarını bir gümrük müşaviriyle doğrula.",
+      "Numuneyi dürüst fotoğraflarla ve şu notla sun: [noktalar] kontrol ettim, kontrol edemediklerim şunlar."
+    ],
+    "pass": "Yabancı bir alıcı numuneyi, toplam maliyet ve olası bir iade düşüldükten sonra da kâr bırakan bir fiyata satın alır.",
+    "stop": "Kargo ve vergi eklenince kâr kalmaz ya da tedarikçiler teknik özellikleri yazılı olarak vermez."
+  },
+  "steps": [
+    { "title": "İlk satışlar elle", "do": "Bir kanalda kontrol ettiğin beş ürünü sat. Alıcının sorduğu her soruyu yaz.", "ai": "Muayene notlarından ilan taslakları hazırlar ve tedarikçi mesajlarını çevirir.", "you": "Her ürünü muayene eder ve bulduğun her kusuru açıkça belirtirsin." },
+    { "title": "Tedarikçi dosyası oluştur", "do": "Her tedarikçinin fiyatını, tedarik süresini, kusur oranını ve yazışmalarını tek bir tabloda tut.", "ai": "Teklifleri karşılaştırır ve her tedarikçinin neyi eksik bıraktığını listeler.", "you": "Kimin güvenilir olduğuna karar verir ve önce küçük bir siparişle denersin." },
+    { "title": "Muayeneyi rutin yap", "do": "Her kategori için geçen ve kalan örnek fotoğraflarıyla bir kontrol listesi yaz. Her üründe kullan.", "ai": "Notlarını kontrol listesine çevirir ve eksik alanları işaretler.", "you": "Teslimat gecikince ve kontrolü atlamak istediğinde standardı korursun." },
+    { "title": "İthalatı düzgün kur", "do": "Ülkenin istediği tüccar kaydını al ve düzenli beyannameler için bir gümrük müşaviri tut.", "ai": "Fatura bilgilerini ve tedarikçiden istenecek belgelerin listesini hazırlar.", "you": "Malların yasal ve güvenli olmasından sen sorumlu kalırsın." },
+    { "title": "İş alıcılarına sat", "do": "Tamir atölyelerine ya da küçük firmalara, tutabileceğin bir teslimat tarihiyle düzenli sipariş teklif et.", "ai": "Teklif taslakları hazırlar ve hangi müşterinin yeniden sipariş verdiğini takip eder.", "you": "Ödeme koşullarını pazarlık edersin ve zamanında hiç ödemeyen müşteriye hayır dersin." },
+    { "title": "Küçük şirket", "do": "Muayene ve paketleme için ikinci bir kişi ekle, aylık limitli bir satın alma bütçesi koy.", "ai": "Satış geçmişinden yeniden sipariş noktalarını tahmin eder ve yavaş stoku öne çıkarır.", "you": "Nakit planına ve tedarikçi ilişkisine sahip çıkarsın." }
+  ],
+  "trust": [
+    { "title": "Neyi kontrol ettiğini söyle", "how": "Her ürün için muayene listesini yayımla: test edildi, ölçüldü, test edilmedi. Alıcılar, açıkça belirtilen bir kusuru sürpriz bir kusurdan daha kolay affeder." },
+    { "title": "Gerçek bir iade süresi ver", "how": "Gün sayısını, koşulu ve iade kargosunu kimin ödediğini yaz. İlk şikâyete aynı gün yanıt ver." },
+    { "title": "Kaynağı göster", "how": "Faturaları ve seri numaralarını sakla. Kurumsal bir alıcı, mallarının nereden geldiğini ve satabilme iznin olup olmadığını soracaktır." }
+  ],
+  "numbers": [
+    { "name": "Birim başına toplam maliyet", "how": "Alış fiyatı ile taşıma, sigorta, vergi, ithalat ücreti ve komisyonların toplamını satılabilir birim sayısına böl.", "trap": "Sipariş edilen birim sayısına değil, sağ kalan birim sayısına bölersen her ürün daha ucuz görünür." },
+    { "name": "Stokta geçen gün", "how": "Varış ile satış arasındaki günleri, ürünler arasında orta değer olarak al.", "trap": "Ortalama, bir yıl bekleyen birkaç ürünü gizler ve nakdini kilitler." },
+    { "name": "Tedarikçiye göre kusur oranı", "how": "Her tedarikçi ve her parti için kusurlu birimleri muayene edilen birimlere böl.", "trap": "Tüm tedarikçileri tek bir sayıda toplarsan sana pahalıya mal olanı gizlersin." },
+    { "name": "Bağlanan nakit", "how": "Henüz satılmamış mallara harcanan para, ödediğin fiyatla.", "trap": "Stoku satış fiyatıyla değerlemek, olduğundan daha zengin hissettirir." }
+  ],
+  "words": [
+    { "term": "Incoterms (uluslararası ticaret terimleri)", "meaning": "Taşımayı kimin ödediğini ve riskin hangi noktaya kadar kimde olduğunu söyleyen standart ticaret koşulları." },
+    { "term": "HS ya da emtia kodu (gümrük tarife kodu)", "meaning": "Malını sınıflandıran ve gümrük vergisi oranını belirleyen numara." },
+    { "term": "EORI numarası (gümrük kayıt numarası)", "meaning": "AB ya da İngiltere'de gümrük işlemleri için tüccarların ihtiyaç duyduğu kayıt numarası." },
+    { "term": "Customs agent (gümrük müşaviri)", "meaning": "Bir ücret karşılığında senin adına ithalat beyannamesi veren işletme." },
+    { "term": "Refurbished (yenilenmiş)", "meaning": "Test edilip onarılmış ikinci el ürün; durumu açıkça belirtilerek satılır." },
+    { "term": "Arbitrage (fiyat farkı ticareti)", "meaning": "Bir pazarda alıp fiyatın daha yüksek olduğu başka bir pazarda satmak." },
+    { "term": "Parallel import (paralel ithalat)", "meaning": "Üreticinin kendi distribütörü dışından gelen orijinal mallar. Kurallar bölgeye göre değişir." },
+    { "term": "Sample order (numune siparişi)", "meaning": "Büyük siparişten önce kaliteyi kontrol etmek için verilen küçük ve ücretli sipariş." }
+  ],
+  "risks": [
+    { "title": "Anlatıldığı gibi gelmeyen mallar", "how": "Yeni bir tedarikçi farklı bir malzeme gönderir. Erken işaret: yazılı sorularından kaçınır ya da ödemeden sonra koşulları değiştirir." },
+    { "title": "Gümrük sürprizi", "how": "Yanlış kod ya da eksik belge sevkiyatı bekletir ve depolama ücreti ekler. Erken işaret: kodu tahmin ettin." },
+    { "title": "Sahte ya da güvensiz mallar", "how": "Platform seni yasaklar ve sorumluluk senin olabilir. Erken işaret: olağan toptan fiyatın çok altında bir fiyat." },
+    { "title": "Stokta donan nakit", "how": "Her satıştan kazandığını yavaş hareket eden mallara yeniden yatırırsın. Erken işaret: iki ay üst üste stokta geçen gün artıyor." }
+  ],
+  "ai": {
+    "helps": "Tedarikçi mesajlarını çevirir, açık sorular yazar, toplam maliyet tablosunu hazırlar, muayene notlarını ilanlara dönüştürür ve bir teklifteki eksik şartları bulur. İki fiyat listesini kalem kalem karşılaştırıp farkın ne olduğunu sorabilir.",
+    "breaks": "Gümrük kodlarını ve vergi oranlarını emin bir tonla tahmin eder. Bir tedarikçinin gerçek olup olmadığını metinden anlayamaz. Hiç görmediği ürünler hakkında kesin ifadeler içeren ilanlar yazar ve iadeleri hesaba katmayan bir kârı övebilir.",
+    "prompt": "Şüpheci bir ithalat alıcısı gibi davran. Fikrimin iyi olduğunu söyleme.\n\nKategori: [kategori]. Tedarikçi teklifi: [metin]. Alış fiyatı: [fiyat]. Taşıma teklifi: [tutar]. Ülkem: [ülke]. Planlanan satış fiyatı: [fiyat].\n\nHesap yapmadan önce neyin eksik olduğunu sor. Sonra: 1. unuttuğum maliyetleri listele; 2. her on üründen birinin iade edildiğini varsayarak toplam birim maliyeti ve birim başına kârı göster; 3. kötü bir tedarikçiyi ortaya çıkaracak soruları listele; 4. hangi iddialarımı gümrük ya da bir avukatla doğrulamam gerektiğini söyle. Bir vergi oranını uydurma.",
+    "check": [
+      "Gümrük kodunu ve vergiyi resmî tarife ya da bir gümrük müşaviriyle doğrula.",
+      "Tedarikçinin şirket kaydını kontrol et ve büyük bir ödemeden önce numune iste.",
+      "Toplam maliyet tablosundaki her kalemi, gerçekten ödediğin faturalarla karşılaştır.",
+      "Markayı bölgende yeniden satmana izin olup olmadığını doğrula."
+    ]
+  },
+  "law": "İthalatçı mallardan sorumludur. ABD'de, İngiltere'de ve AB'de bir tüccar numarası, doğru sınıflandırma, gümrük ve ithalat vergisi ile ürün güvenliği ve etiketleme yükümlülükleri gerekebilir. Alıcıların iade ve garanti hakları vardır. Bunları resmî gümrük sayfalarından ya da bir müşavirden kontrol et. Çalışma materyalidir, hukuki tavsiye değildir.",
+  "jobs": ["procurement-manager", "operations-manager", "revenue-operations-manager"],
+  "sources": [
+    { "title": "US Customs and Border Protection: internet purchases", "url": "https://www.cbp.gov/trade/basic-import-export/internet-purchases", "why": "Malların ülkeye girdiğinde kimin sorumlu olduğunu açıkça söyler.", "evidence": "who is responsible for assuring that the goods comply with a variety of both state and federal government import regulations" },
+    { "title": "GOV.UK: import goods into the UK", "url": "https://www.gov.uk/import-goods-into-uk", "why": "İngiltere'de bir ithalatçı için numaralar, kodlar, vergi ve lisanslar üzerine adım adım liste.", "evidence": "Most businesses that import goods use a transporter or customs agent" },
+    { "title": "Your Europe: returns and withdrawal", "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm", "why": "Alıcı AB'deyse satış koşullarının uyması gereken iade kuralı.", "evidence": "For goods this means 14 days from the date of delivery" }
+  ]
+}

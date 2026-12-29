@@ -1,0 +1,86 @@
+{
+  "why": {
+    "problem": "Without a fixed order, you may code before you ask about duplicates or ties. A risk job that finds the top ten accounts could then return wrong accounts.",
+    "fix": "A fixed loop makes you ask first, write examples and test by hand. The top ten answer then holds on edge cases, such as ties and empty input.",
+    "useWhen": [
+      "Solving any medium coding problem in a live round",
+      "Choosing a top-K, window or duplicate-check approach for event data",
+      "Checking your code before you say it is done"
+    ]
+  },
+  "picture": {
+    "title": "The working loop for every problem",
+    "steps": [
+      {
+        "label": "Clarify",
+        "note": "Ask about size, duplicates, empty input and ties",
+        "icon": "search"
+      },
+      {
+        "label": "Examples",
+        "note": "Write two or three small inputs and outputs",
+        "icon": "file"
+      },
+      {
+        "label": "Brute force",
+        "note": "Describe the simple, correct solution and its cost",
+        "icon": "gear"
+      },
+      {
+        "label": "Optimise",
+        "note": "Name the bottleneck and the pattern that fixes it",
+        "icon": "chart"
+      },
+      {
+        "label": "Code",
+        "note": "Write clear names. Avoid clever tricks",
+        "icon": "code"
+      },
+      {
+        "label": "Test by hand",
+        "note": "Trace one example and one edge case",
+        "icon": "check"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "Working a problem is like a kitchen order ticket",
+    "text": "The cook reads the order, checks the allergies, plans the steps, and only then turns on the stove. The analogy breaks here: a cook can taste the dish, but a coding round has no tasting, so your hand trace is the only check.",
+    "icon": "file"
+  },
+  "cheat": [
+    {
+      "q": "How do you start a problem you have never seen?",
+      "a": "Clarify first: ask about size, duplicates, empty input and ties. Then write two examples and a brute force."
+    },
+    {
+      "q": "Why does the default sort give [10, 100, 9]?",
+      "a": "It compares values as text, so '100' comes before '9'. Pass a numeric comparator such as (a, b) => a - b."
+    },
+    {
+      "q": "How do you get the top K items from a stream?",
+      "a": "Use a min-heap of size K. Push each value and pop when the size goes above K. It uses O(K) memory."
+    },
+    {
+      "q": "Why delete a Map key when its count reaches zero?",
+      "a": "A zero count left in the Map makes map.size wrong, so the sliding window does not shrink to the right size."
+    },
+    {
+      "q": "What is the trap with a recursive DFS on a long chain?",
+      "a": "Deep recursion can overflow the V8 call stack. Use an explicit stack array in a loop instead."
+    },
+    {
+      "q": "How do you detect a cycle in job dependencies?",
+      "a": "Use Kahn's algorithm with in-degree counting. If fewer than N nodes come out, a cycle exists."
+    },
+    {
+      "q": "Which window function gives one row per user?",
+      "a": "ROW_NUMBER with a filter on 1. RANK and DENSE_RANK keep tied rows, so use them only when the question asks for ties."
+    },
+    {
+      "q": "What should you say before you write code?",
+      "a": "Name the trigger words and the pattern, then state its cost. This shows the interviewer that you have a plan."
+    }
+  ],
+  "remember": "Clarify first, write examples second, and trace your code by hand before you say it works."
+}

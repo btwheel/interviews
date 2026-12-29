@@ -1,0 +1,237 @@
+{
+  "id": "typescript",
+  "summary": "Yapısal tipleme, daraltma, unknown ile any farkı, generic'ler, discriminated union'lar, satisfies ve tiplerin çalışma zamanında neden kaybolduğu.",
+  "signal": "Derleyicinin kanıtladığı şeyi, programın aldığı şeyden ayırırsın. Bir değeri bir kontrolle daraltır ve veriyi sınırda doğrularsın.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "TypeScript uyumluluğu yapısaldır: bir değer, bildirilen adı ne olursa olsun, üyeleri uyduğunda tipe uyar.",
+      "Discriminated union, literal bir property üzerindeki switch'te daralır; never'a yapılan bir atama her durumun ele alındığını kanıtlar.",
+      "unknown kullanmadan önce daraltılmalıdır; any ise ona dokunan her şey için kontrolü kapatır.",
+      "satisfies, bir değeri bir tipe karşı kontrol eder ve daha kesin çıkarılmış tipi korur.",
+      "Tipler çalışma zamanında silinir; bu yüzden sunucudan gelen bir cevap, bir tipi olduğu için kontrol edilmiş sayılmaz."
+    ],
+    "explain": [
+      "Bir as assertion neden bir kontrol eklemek yerine kontrolü kaldırır ve ne zaman bir type guard daha iyi araçtır.",
+      "Bir generic constraint, girdi ile çıktı arasındaki ilişkiyi nasıl korur.",
+      "Sonlu bir state kümesi neden string değil, bir literal union olmalı.",
+      "noUncheckedIndexedAccess, dizi erişimini neyi değiştirir ve neden yeni projelerde olmalı."
+    ],
+    "lookup": [
+      "strict ailesindeki derleyici flag'lerinin tam listesi ve varsayılanları.",
+      "Koşullu ve mapped tiplerin kesin sözdizimi.",
+      "Bir kütüphane paketi için declaration emit kuralları.",
+      "Her yeni keyword'ün hangi sürümde kullanılabilir olduğu."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "El kitabında daraltma",
+      "why": "Daraltma, yazdığın günlük kodun çoğunu belirler. El kitabı derleyicinin anladığı her kontrolü listeler.",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "source": "TypeScript Handbook"
+    },
+    {
+      "topic": "Generic'ler",
+      "why": "Mülakat soruları en çok generic fonksiyonlarda zorlaşır. El kitabı constraint'lerden çıkarıma adım adım ilerler.",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+      "source": "TypeScript Handbook"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "structural typing",
+      "meaning": "Uyumluluğa karar vermek için iki tipin isimlerine değil, üyelerine bakan bir kural.",
+      "say": "Aynı alanlara sahip iki nesne, farklı interface'lerden gelseler bile TypeScript'te uyumludur."
+    },
+    {
+      "term": "narrowing",
+      "meaning": "Bir kontrolden sonra bir tipi daha belirli hâle getirmek; böylece derleyici o branch'teki değer hakkında daha fazla şey bilir.",
+      "say": "Status kontrolünden sonra derleyici payload'ın bir dizi olduğunu bilir; bu yüzden join çağrısı derlenir."
+    },
+    {
+      "term": "discriminated union",
+      "meaning": "Ayırt edici paylaşılan bir literal property'ye sahip nesne tiplerinin bir union'ı.",
+      "say": "Loading, ready ve failed durumlarını bir status alanlı tek bir union olarak modellerim; böylece imkânsız kombinasyonlar derlenmez."
+    },
+    {
+      "term": "unknown",
+      "meaning": "Her değeri kabul eden ve daraltılana kadar hiçbir işleme izin vermeyen üst tip.",
+      "say": "Ayrıştırılmış JSON'u unknown olarak tiplerim, sonra kodun geri kalanı kullanmadan önce doğrularım."
+    },
+    {
+      "term": "generic constraint",
+      "meaning": "Tip parametresi üzerinde bir sınırlama, mesela bir id alanı zorunlu kılmak; böylece fonksiyon o üyeye güvenebilir.",
+      "say": "Yardımcı, id'si olan herhangi bir öğeyi alır; böylece aynı fonksiyon ürünler ve siparişler için çalışır."
+    },
+    {
+      "term": "satisfies",
+      "meaning": "Bir ifadeyi bir tipe karşı kontrol eden ve kesin çıkarılmış tipini koruyan bir operatör.",
+      "say": "Rota tablosunda satisfies kullanırım; böylece bir key'deki yazım hataları yakalanır ve literal değerler tipli kalır."
+    },
+    {
+      "term": "type guard",
+      "meaning": "Dönüş tipi, true döndüğünde argümanının daha dar bir tipe sahip olduğunu derleyiciye söyleyen bir fonksiyon.",
+      "say": "Guard cevabın şeklini kontrol eder; böylece kodun geri kalanı tipli bir değer alır."
+    },
+    {
+      "term": "type erasure",
+      "meaning": "TypeScript JavaScript'e derlenirken tüm tip annotation'larının kaldırılması.",
+      "say": "Interface çalışma zamanında yoktur, bu yüzden ağdan gelen veri için gerçek bir kontrole ihtiyaç var."
+    },
+    {
+      "term": "noUncheckedIndexedAccess",
+      "meaning": "Bir indexed access'in tipine undefined ekleyen bir derleyici seçeneği.",
+      "say": "Flag açıkken items[0] okumak, boş diziyi ele almamı zorunlu kılar."
+    },
+    {
+      "term": "schema validation",
+      "meaning": "Çalışma zamanında verileri bildirilen bir yapıya karşı kontrol etmek ve tipli bir değer ya da bir hata döndürmek.",
+      "say": "Schema API cevabını bir kez ayrıştırır; böylece kötü bir alan, sınırda net bir mesajla başarısız olur."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir ürün sayfası API'den bir ürün getirir ve fiyatını render eder. Derleme adımı geçer, ama API fiyatı olmayan bir ürün döndürdüğünde production bir çöküş gösterir. Sınırı da koruyan, tiplerle bir düzeltme istiyorsun.",
+    "context": [
+      "API cevabının mevcut tipi ve onu çağıran kod",
+      "Çöken cevabın ham örneği ve eksik olan alan",
+      "Projenin TypeScript ayarları; strict modu ve index erişim flag'i dahil",
+      "Projenin hâlihazırda kullandığı bir doğrulama kütüphanesi varsa, hangisi"
+    ],
+    "weak": "TypeScript kodumun uygun olduğunu söylüyor, ama ürün sayfası çöküyor. Neden?",
+    "strong": "Dış veriyi işleyen TypeScript kodunun bir gözden geçireni gibi davran. Kod önermeden önce derleme zamanı ile çalışma zamanı arasındaki farkı açıkla.\n\nBağlam: ürün sayfası getProduct'ı çağırıyor ve product.price.amount'ı render ediyor. Product tipi price'ı zorunlu bir nesne olarak bildiriyor. Production, satışta olmayan bir ürün için price'ı null olan bir ürün aldı. strict flag açık. Tip, fetch fonksiyonu ve component aşağıda yapıştırılmış.\n\nGörevler:\n1. Derleyicinin bu kodu neden kabul ettiğini açıkla ve tipin verinin tutmadığı bir söz verdiği satırı adlandır.\n2. Fetch sınırında cevabı doğrulayan ve daraltılmış bir tip döndüren en küçük değişikliği öner. Kodu göster.\n3. Component'in satışta olmayan durumu nasıl ele alması gerektiğini söyle; uygunsa discriminated union kullanarak.\n4. Yayından önce bunu yakalayacak testleri listele.\n\nKısıtlar: any ya da tip assertion kullanma. Yeni bağımlılık ekleme; eklersen adını ver ve projenin neden ihtiyaç duyduğunu açıkla.\nÇıktı: her görev için kısa bir bölüm.",
+    "why": [
+      "Derleyicinin kodu neden kabul ettiğini sormak, modeli derleme zamanını çalışma zamanından ayırmaya zorlar.",
+      "Tipin söz verdiği satırı adlandırmak, düzeltmeyi gerçek sebebe bağlar.",
+      "any ve assertion'ı yasaklamak, hatayı gizlemenin en kolay iki yolunu engeller.",
+      "Discriminated union istemek, eksik durumu görünür kılan bir yapı verir."
+    ],
+    "checks": [
+      "Derleyicinin neyi kontrol ettiğini ve neyi kontrol edemediğini söyledin mi?",
+      "Tipi, fetch fonksiyonunu ve component'i yapıştırdın mı?",
+      "any ve tip assertion'larını yasakladın mı?",
+      "Doğrulamanın olması gereken tam sınırı sordun mu?",
+      "Satışta olmayan durumun bir null kontrolü değil, bir state olmasını istedin mi?",
+      "Düzeltmeden önce başarısız olacak testleri istedin mi?"
+    ],
+    "verify": [
+      "Type checker'ı strict ve noUncheckedIndexedAccess açıkken çalıştır ve yeni hata raporlamadığını doğrula.",
+      "Bir birim testinde bozuk bir cevabı parser'dan geçir ve bir ürün yerine hata döndüğünü doğrula.",
+      "Diff'te any ve as'i ara ve her eşleşmeyi oku.",
+      "Staging ortamında satışta olmayan bir ürünle sayfayı aç ve state'in çöküş olmadan render edildiğini doğrula."
+    ],
+    "human": [
+      "Satışta olmayan bir ürün hiç sayfa göstermeli mi; bu bir ürün kararıdır.",
+      "Ekibin bağımlılık olarak kabul ettiği doğrulama kütüphanesi hangisi.",
+      "API sözleşmesinin backend ekibiyle ne kadar sıkı olması gerektiği; cevabın sahibi onlardır."
+    ]
+  },
+  "find": [
+    {
+      "need": "TypeScript'te hangi kontroller bir union'ı daraltır",
+      "how": "El kitabının daraltma bölümünü oku, sonra her kontrolü playground'da dene.",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "source": "TypeScript Handbook"
+    },
+    {
+      "need": "Bir derleyici flag'inin ne yaptığı ve ne zaman açılacağı",
+      "how": "Flag için tsconfig referans maddesini oku ve ne zaman eklendiğini release notlarında kontrol et.",
+      "url": "https://www.typescriptlang.org/tsconfig",
+      "source": "TypeScript"
+    },
+    {
+      "need": "satisfies bir tip annotation'dan nasıl farklıdır",
+      "how": "4.9 release notlarını oku, sonra aynı nesnenin çıkarılmış tipini satisfies ile ve satisfies olmadan karşılaştır.",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+      "source": "TypeScript"
+    }
+  ],
+  "questions": [
+    {
+      "q": "unknown ile any arasındaki fark nedir ve hangisini ne zaman kullanırsın?",
+      "level": "junior",
+      "listening": "Hangisinin kontrolleri koruduğunu ve bir sınırın ne zaman daraltma gerektirdiğini biliyorsun.",
+      "answer": "any, değer ve ondan türetilen her şey için tip kontrolünü kapatır. Bir any değeri her yere geçirilebilir ve fonksiyon olarak çağrılabilir; bu yüzden hata çalışma zamanına kadar gizlenir. unknown da her değeri kabul eder, ama ben daraltana kadar derleyici her işlemi reddeder. Ayrıştırılmış JSON gibi programın dışından gelen veri için unknown kullanırım, çünkü kullanmadan önce bir kontrol zorunlu olur. Yeni kodda any'den kaçınırım; kaçış yolu gerektiğinde dar bir tip ya da bir generic kullanırım. Ödün, sınırda daha fazla kod; ki kodun tam da dikkatli olması gereken yer orasıdır.",
+      "followups": [
+        "Bir unknown nesneyi, bir alanı olan bir tipe nasıl daraltırsın?",
+        "Bir kod tabanında hâlâ nerede any'ye izin verirsin?"
+      ],
+      "redflags": [
+        "Zaman kazanmak için API cevapları için any kullanır",
+        "unknown ile any'nin aynı davrandığını düşünür"
+      ]
+    },
+    {
+      "q": "Yüklenebilir, hazır ya da başarısız olabilen bir isteği nasıl modellersin?",
+      "level": "mid",
+      "listening": "İmkânsız durumları yazılamaz hâle getirirsin.",
+      "answer": "Status alanlı bir discriminated union kullanırım. Her durum yalnızca o durumda var olan veriyi taşır: loading'de hiçbir şey yok, ready'de veri var, failed'de hata var. Status üzerindeki bir switch her branch'i daraltır ve default branch'indeki never kontrolü, biri dördüncü bir durum ekleyip ele almayı unutursa derleyiciyi başarısız yapar. Alternatif olan data, error ve isLoading gibi bir dizi opsiyonel alan, bir arada anlamsız kombinasyonlara izin verir; örneğin hem data hem error. Ödün biraz daha fazla tip kodu. Karşılığında UI aldığı şekle güvenebilir.",
+      "followups": [
+        "Yeni bir durum eklendiğinde bir union nasıl değişir?",
+        "Cevabın doğrulaması nerede olmalı?"
+      ],
+      "redflags": [
+        "Birkaç boolean flag ve opsiyonel alan kullanır",
+        "never kontrolünün ne yaptığını açıklayamaz"
+      ]
+    },
+    {
+      "q": "Bir generic fonksiyon derleniyor ama sonuç tipi çok gevşek. Neyi kontrol edersin?",
+      "level": "senior",
+      "listening": "Yalnızca imzaya değil, çıkarıma ve constraint'lere bakarsın.",
+      "answer": "Önce constraint'i kontrol ederim. Parametrenin bir constraint'i yoksa fonksiyon yalnızca her tipte bulunan üyeleri kullanabilir ve sonuç geniş bir tipe düşebilir. Bir id alanı gibi bir constraint eklerim ya da girdiyi çıktıya eşleyen koşullu bir tip kullanırım. Sonra çağrı yerindeki çıkarımı sonucun üzerine gelerek kontrol ederim, çünkü orada gördüğün tip önemli olandır. Sonuç hâlâ genişse, gövde içinde bir cast ararım; çünkü bir cast kesinlik kaybını gizler. Ödün, generic'lerin kodu okumayı pahalılaştırması; bu yüzden çağıranların ihtiyaç duyduğu kesinlik düzeyinde dururum.",
+      "followups": [
+        "Koşullu bir tip ne zaman bir overload'dan daha açık olur?",
+        "Bir generic yardımcının tiplerini nasıl test edersin?"
+      ],
+      "redflags": [
+        "Sonuca bir as cast ekler",
+        "Çağrı yerini kontrol etmez"
+      ]
+    },
+    {
+      "q": "Bir tip, kötü bir API cevabına karşı neden seni korumaz?",
+      "level": "senior",
+      "listening": "Derleme zamanı tiplerinin bir varsayımı tarif ettiğini, çalışma zamanı kontrollerinin ise veriyi kanıtladığını bilirsin.",
+      "answer": "Tipler yalnızca derleme zamanında var. Bir cevabın Product olduğunu yazdığımda, sunucunun ne göndereceği hakkında bir iddiada bulunurum; derleyici veriye bakmadan bu iddiayı kabul eder. Sunucu zorunlu ilan ettiğim bir alan için null gönderirse, kod o alanı okuyana kadar hiçbir şey başarısız olmaz. Bu yüzden sınırda doğrularım: bir schema cevabı ayrıştırır ve ya tipli bir değer ya da bir hata döndürür. Kodun geri kalanı daraltılmış tipe güvenir. Ödün, her cevapta bir parse adımı ve senkron tutulması gereken ikinci bir tanım; bunu tipi schema'dan türeterek azaltırım.",
+      "followups": [
+        "Schema ile tipi nasıl senkron tutarsın?",
+        "Backend ile sözleşmenin sahibi kim olmalı?"
+      ],
+      "redflags": [
+        "Tipin bunu çalışma zamanında yakalayacağını söyler",
+        "Cevabı as Product ile cast eder"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "TypeScript Handbook: Narrowing",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "source": "TypeScript",
+      "why": "Derleyicinin anladığı her kontrol, çalıştırabileceğin örneklerle."
+    },
+    {
+      "kind": "docs",
+      "title": "TypeScript Handbook: Generics",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+      "source": "TypeScript",
+      "why": "Basit tip parametrelerinden constraint'lere adım adım bir yol."
+    },
+    {
+      "kind": "docs",
+      "title": "TypeScript 4.9 release notes",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+      "source": "TypeScript",
+      "why": "satisfies'ı arkasındaki mantıkla açıklar."
+    },
+    {
+      "kind": "repo",
+      "title": "Zod",
+      "url": "https://github.com/colinhacks/zod",
+      "source": "GitHub",
+      "why": "Çalışma zamanı doğrulamasından tipleri türeten, yaygın kullanılan bir schema kütüphanesi; sınır deseninin güzel bir örneği."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "oneLine": "Erişilebilirlik, tarayıcının erişilebilirlik ağacının her control hakkında yardımcı teknolojiye doğruyu söylemesi demektir.",
+  "know": [
+    "Yerel bir button, rolü, odağı ve klavye davranışını hazır taşır.",
+    "Tıklama handler'ı olan bir div bunların hiçbirine sahip değildir.",
+    "Erişilebilir ad, bir ekran okuyucunun ya da sesle kontrol kullanıcısının okuduğu addır.",
+    "Her ARIA özniteliği, kodunun tutması gereken bir sözdür."
+  ],
+  "learn": [
+    "Herhangi bir ARIA eklemeden önce yerel elemanla başla.",
+    "Her rota değişikliğinden sonra odağı yeni başlığa taşı.",
+    "Metni değişmeden önce bir canlı bölgeyi sayfada oluştur.",
+    "Ana akışı klavye ve ekran okuyucuyla test et.",
+    "Otomatik taramayı son değil, ilk geçiş olarak gör."
+  ],
+  "why": {
+    "problem": "Bir mağaza, Satın Al düğmesi olarak stillenmiş bir div kullanıyor. Klavye kullanıcıları ona ulaşamıyor ve ekran okuyucu onu bir düğme olarak duyurmuyor.",
+    "fix": "Ekip gerçek bir button kullanıyor. Odağı alır, Enter ve Space'e yanıt verir ve adını duyurur. Klavye geçişi, ödemenin fare olmadan çalıştığını doğrular.",
+    "useWhen": [
+      "Yeni kontroller içeren bir pull request'i incelemek",
+      "Bir modal, menü ya da sekme seti kurmak",
+      "Navigasyondan sonra odağı düzeltmek",
+      "Bir hata mesajının bir ekran okuyucuya ulaştığını kontrol etmek"
+    ]
+  },
+  "flow": {
+    "title": "Markup'tan kullanıcının duyduğuna",
+    "steps": [
+      {
+        "label": "HTML elemanı",
+        "note": "Eleman varsayılan rolünü ve odak davranışını belirler",
+        "icon": "code"
+      },
+      {
+        "label": "Erişilebilirlik ağacı",
+        "note": "Tarayıcı DOM'dan rolleri, adları ve durumları oluşturur",
+        "icon": "branch"
+      },
+      {
+        "label": "Erişilebilir ad",
+        "note": "İçerik, aria-label ya da bir label, sesli okunan adı verir",
+        "icon": "doc"
+      },
+      {
+        "label": "Yardımcı teknoloji",
+        "note": "Ekran okuyucular ve sesle kontrol, boyamayı değil ağacı okur",
+        "icon": "user"
+      },
+      {
+        "label": "Senin testin",
+        "note": "Klavye ve ekran okuyucu geçişleri, ağacın sakladığı şeyleri bulur",
+        "icon": "search"
+      }
+    ]
+  },
+  "remember": "Önce yerel elemanı kullan; çünkü tarayıcı rolünü, odağını ve tuşlarını bedavaya doğru tutar.",
+  "cheat": [
+    {
+      "q": "Neden tıklama handler'ı olan bir div yerine button kullanılır?",
+      "a": "Bir button, ekstra kod olmadan odak, Enter ve Space tuşları ve erişilebilirlik ağacındaki adını alır. Bir div bunların hiçbirini almaz; her davranışı yeniden kurmak ve çalışır tutmak zorunda kalırım. Yerel eleman daha ucuz ve daha güvenli seçimdir."
+    },
+    {
+      "q": "Tek sayfalık bir uygulama görünüm değiştirdiğinde odağı nasıl yönetirsin?",
+      "a": "Eski sayfa kaldırıldığı için odak dokümanın en üstüne düşer. Her rota değişikliğinden sonra odağı yeni ana başlığa taşırım. Klavye kullanıcıları böylece mantıklı bir yerden devam eder ve ekran okuyucular yeni sayfayı duyurur."
+    },
+    {
+      "q": "Otomatik bir erişilebilirlik taraması sana neyi söyleyemez?",
+      "a": "Bir tarama, işaretlemede okunabilen kuralları kontrol eder. Bir modalın odağı tuzağa düşürüp düşürmediğini, bir hatanın duyurulup duyurulmadığını ya da bir control'ün klavyeden çalışıp çalışmadığını söyleyemez. Ana akışta klavye ve ekran okuyucu kontrolleri çalıştırırım."
+    },
+    {
+      "q": "Özel bir widget ile yerel bir dialog arasında nasıl seçim yaparsın?",
+      "a": "Bir modal uyduğunda, odağı, Escape tuşunu ve inert arka planı tarayıcı yönettiği için showModal ile yerel bir dialog kullanırım. Özel bir widget'ı yalnızca bir ağaç gibi hiçbir yerel eleman uymadığında yazarım ve klavye örüntüsünü kendim uygularım."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Debugging accessibility with Chrome DevTools",
+      "url": "https://www.youtube.com/watch?v=Th-nv-SCj4Q",
+      "source": "Chrome for Developers",
+      "why": "Chrome DevTools'ta erişilebilirlik hata ayıklama, Chrome ekibinden. Bir control için tarayıcının neyi açığa çıkardığını kontrol etmek için kullan.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "ARIA live regions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions",
+      "source": "MDN Web Docs",
+      "why": "Canlı bölgenin değişiklikleri nasıl duyurduğu. Bir durum mesajı eklemeden önce oku.",
+      "level": "deeper"
+    }
+  ]
+}

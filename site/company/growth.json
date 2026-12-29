@@ -1,0 +1,87 @@
+{
+  "id": "growth",
+  "sources": [
+    { "title": "Startup = Growth, Paul Graham", "url": "https://paulgraham.com/growth.html", "evidence": "A startup is a company designed to grow fast" }
+  ],
+  "links": [
+    { "to": "data", "en": "Growth asks which step loses people. Data answers with a number.", "tr": "Growth, insanların hangi adımda kaybolduğunu sorar. Data bunu bir sayıyla yanıtlar." },
+    { "to": "product", "en": "Most growth problems end as a change in the product.", "tr": "Büyüme sorunlarının çoğu üründe bir değişiklikle biter." },
+    { "to": "finance", "en": "Finance says how much a new customer may cost.", "tr": "Finans, yeni bir müşterinin en fazla kaça mal olabileceğini söyler." }
+  ],
+  "en": {
+    "name": "Growth",
+    "question": "Where do the next customers come from, and do they stay?",
+    "blind": "Other teams see features and campaigns. Growth sees one path, from the first visit to the second payment, and knows which step leaks.",
+    "own": [
+      "Retention comes first. If people leave, more visitors only means more people leaving.",
+      "Look at one step of the funnel at a time. Fix the step that loses the most people who wanted to stay.",
+      "A channel works when a customer brings in more money than they cost, and soon enough for your cash.",
+      "An experiment needs one change, one number and an end date that you set before you start."
+    ],
+    "words": [
+      { "term": "Activation", "meaning": "The moment a new user first gets the value they came for, for example the first invoice sent." },
+      { "term": "Retention", "meaning": "The share of customers who still use or pay after a week, a month or a year." },
+      { "term": "Churn", "meaning": "The share of customers who leave in a period. The other side of retention." },
+      { "term": "Cohort", "meaning": "A group that started in the same week or month. Comparing cohorts shows if the product gets better." },
+      { "term": "CAC", "meaning": "Customer acquisition cost: all sales and marketing money divided by the new customers it brought." },
+      { "term": "LTV", "meaning": "Lifetime value: the gross profit one customer brings until they leave." },
+      { "term": "Payback period", "meaning": "The months it takes until a customer has paid back what they cost to win." },
+      { "term": "Referral loop", "meaning": "Each customer brings others as a normal part of using the product." }
+    ],
+    "start": [
+      "Write down the five steps from the first visit to the second payment, and count the people at each step for the last month.",
+      "Call five people who stopped at the worst step. Ask what they expected to happen.",
+      "Change one thing at that step. Compare the next month with the last one."
+    ],
+    "talk": [
+      { "ask": "What does a user do in the first week that tells you they will stay?", "listen": "A specific action and how they found it, for example by comparing people who stayed with people who left." },
+      { "ask": "Which channel would you switch off first, and why?", "listen": "Cost and payback per channel, not the number of visitors." },
+      { "ask": "What was the last experiment that failed?", "listen": "A clear guess, a number, and what they stopped doing because of it." }
+    ],
+    "prompt": "You are a growth lead who has worked with small companies. My product: [what it does, for whom, price]. My funnel for the last 30 days: [visits, sign-ups, activated users, first payments, second payments]. My channels and what each one costs: [list]. Money I can spend per month: [amount].\n1. Calculate the conversion of each step and show the formula.\n2. Name the step to fix first and say why not the others.\n3. Suggest three experiments for that step. For each: the guess, the one number it should move, how many users I need before I can believe the result, and what result means stop.\nIf a number is missing, ask me for it. Do not use an industry average without its source.",
+    "check": [
+      "Recalculate one conversion by hand. A wrong division changes the whole plan.",
+      "With few users, a small difference is luck. Ask how large the difference must be to count.",
+      "If the advice fits any company, it did not use your numbers."
+    ],
+    "call": "When you spend real money on ads every month and cannot say which customers they brought."
+  },
+  "tr": {
+    "name": "Growth",
+    "question": "Sıradaki müşteriler nereden gelecek ve kalacaklar mı?",
+    "blind": "Diğer ekipler özellikleri ve kampanyaları görür. Growth tek bir yol görür: ilk ziyaretten ikinci ödemeye kadar. Bu yolun hangi adımda su kaçırdığını bilir.",
+    "own": [
+      "Önce elde tutma gelir. İnsanlar gidiyorsa daha çok ziyaretçi, daha çok giden demektir.",
+      "Huniye adım adım bak. Kalmak isteyen insanları en çok kaybeden adımı düzelt.",
+      "Bir kanal, müşteri maliyetinden fazlasını getiriyorsa ve bunu nakdin bitmeden yapıyorsa çalışıyor demektir.",
+      "Bir deneyde tek değişiklik, tek sayı ve baştan belirlenmiş bir bitiş tarihi olur."
+    ],
+    "words": [
+      { "term": "Activation (aktivasyon)", "meaning": "Yeni kullanıcının aradığı faydayı ilk kez gördüğü an. Örneğin gönderilen ilk fatura." },
+      { "term": "Retention (elde tutma)", "meaning": "Bir hafta, bir ay ya da bir yıl sonra hâlâ kullanan veya ödeyen müşterilerin oranı." },
+      { "term": "Churn (müşteri kaybı)", "meaning": "Bir dönemde ayrılan müşterilerin oranı. Elde tutmanın öbür yüzü." },
+      { "term": "Cohort (kohort)", "meaning": "Aynı hafta ya da ay başlayan grup. Kohortları karşılaştırmak ürünün iyileşip iyileşmediğini gösterir." },
+      { "term": "CAC (müşteri edinme maliyeti)", "meaning": "Satış ve pazarlamaya harcanan tüm paranın, getirdiği yeni müşteri sayısına bölümü." },
+      { "term": "LTV (yaşam boyu değer)", "meaning": "Bir müşterinin ayrılana kadar bıraktığı brüt kâr." },
+      { "term": "Payback period (geri ödeme süresi)", "meaning": "Müşterinin, onu kazanmak için harcanan parayı geri ödemesi için geçen ay sayısı." },
+      { "term": "Referral loop (tavsiye döngüsü)", "meaning": "Her müşterinin, ürünü kullanırken doğal olarak başkalarını getirmesi." }
+    ],
+    "start": [
+      "İlk ziyaretten ikinci ödemeye kadar beş adımı yaz. Son bir ayda her adımda kaç kişi olduğunu say.",
+      "En kötü adımda duran beş kişiyi ara. Ne olmasını beklediklerini sor.",
+      "O adımda tek bir şeyi değiştir. Gelecek ayı geçen ayla karşılaştır."
+    ],
+    "talk": [
+      { "ask": "Bir kullanıcının kalacağını ilk haftada hangi hareketinden anlıyorsun?", "listen": "Belirli bir hareket ve onu nasıl bulduğu. Örneğin kalanlarla gidenleri karşılaştırarak." },
+      { "ask": "Önce hangi kanalı kapatırdın, neden?", "listen": "Ziyaretçi sayısı değil, kanal başına maliyet ve geri ödeme süresi." },
+      { "ask": "Başarısız olan son deneyin neydi?", "listen": "Net bir tahmin, bir sayı ve bu yüzden neyi bıraktıkları." }
+    ],
+    "prompt": "Küçük şirketlerle çalışmış bir growth yöneticisisin. Ürünüm: [ne yapıyor, kimin için, fiyatı]. Son 30 günün hunisi: [ziyaret, kayıt, aktif olan, ilk ödeme, ikinci ödeme]. Kanallarım ve her birinin maliyeti: [liste]. Ayda harcayabileceğim para: [tutar].\n1. Her adımın dönüşümünü hesapla ve formülü göster.\n2. Önce hangi adımı düzeltmem gerektiğini söyle. Neden diğerleri değil, açıkla.\n3. O adım için üç deney öner. Her biri için: tahmin, oynatması gereken tek sayı, sonuca inanmam için kaç kullanıcı gerektiği ve hangi sonuçta durmam gerektiği.\nEksik bir sayı varsa bana sor. Kaynağını vermeden sektör ortalaması kullanma.",
+    "check": [
+      "Bir dönüşümü elle yeniden hesapla. Yanlış bir bölme bütün planı değiştirir.",
+      "Kullanıcı azsa küçük fark şanstır. Farkın sayılması için ne kadar büyük olması gerektiğini sor.",
+      "Öneri her şirkete uyuyorsa senin sayılarını kullanmamıştır."
+    ],
+    "call": "Her ay reklama ciddi para harcıyor ve hangi müşterileri getirdiğini söyleyemiyorsan."
+  }
+}

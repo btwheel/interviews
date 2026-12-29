@@ -1,0 +1,251 @@
+{
+  "id": "skills-and-playbooks",
+  "summary": "Agent Skills as folders of reusable procedures: how an assistant finds them, how to write a description that triggers, and how to review one before use.",
+  "signal": "You turn a repeated job into a procedure with checks, and you know which part of a skill decides whether it runs at all.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "An Agent Skill is a folder whose SKILL.md file starts with YAML frontmatter that holds a name and a description.",
+      "The name must match the folder name, and the description can be up to 1024 characters.",
+      "An assistant reads only the name and description of each skill at startup, and it loads the full instructions when a task matches.",
+      "Scripts and reference files in a skill folder are read or run only when the instructions call for them.",
+      "A script inside a skill runs with the assistant's permissions, so reading it is part of the review."
+    ],
+    "explain": [
+      "Why a skill saves context compared with pasting the full procedure into every chat.",
+      "When a single prompt is enough, and a skill only adds overhead.",
+      "How to choose between a skill, a project instruction file and an MCP server for one job.",
+      "Why a skill should carry examples of good output as well as rules."
+    ],
+    "lookup": [
+      "The exact frontmatter fields that a given assistant reads beyond name and description.",
+      "Where each assistant looks for personal and project skill folders.",
+      "The licence of each public skill repository before you reuse its files.",
+      "Which tools support the open Agent Skills format today."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "The Agent Skills format",
+      "why": "Field rules and the folder layout are the reference for every valid skill. Know them before you write one.",
+      "url": "https://agentskills.io/specification",
+      "source": "Agent Skills"
+    },
+    {
+      "topic": "Real skills from a vendor repository",
+      "why": "Reading published skills shows how a good description is worded, which is the part that decides whether a skill runs.",
+      "url": "https://github.com/anthropics/skills",
+      "source": "GitHub: anthropics/skills"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "skill",
+      "meaning": "A folder that packages instructions, and optionally scripts and reference files, for one kind of task.",
+      "say": "Our monthly report is a skill, so the procedure is the same every month."
+    },
+    {
+      "term": "SKILL.md",
+      "meaning": "The required file in a skill folder that holds the frontmatter and the instructions.",
+      "say": "The trigger is in the SKILL.md frontmatter, so I tested the description first."
+    },
+    {
+      "term": "frontmatter",
+      "meaning": "The YAML block at the top of a file that holds metadata such as the name and description.",
+      "say": "The name in the frontmatter must match the folder, or the skill does not validate."
+    },
+    {
+      "term": "progressive disclosure",
+      "meaning": "Loading a skill in stages, so only the detail a task needs enters the context.",
+      "say": "Progressive disclosure keeps the long reference files out of every run."
+    },
+    {
+      "term": "trigger",
+      "meaning": "The wording in a skill description that makes the assistant choose that skill.",
+      "say": "The skill never fired, because its description used internal words nobody types."
+    },
+    {
+      "term": "reference file",
+      "meaning": "A supporting file that the instructions point to and load only when a step needs it.",
+      "say": "The brand voice lives in a reference file, so the procedure stays short."
+    },
+    {
+      "term": "playbook",
+      "meaning": "A written procedure for a recurring job, with steps, owners and checks.",
+      "say": "We turned the quarterly review into a playbook before we turned it into a skill."
+    },
+    {
+      "term": "project instruction file",
+      "meaning": "A file such as AGENTS.md or CLAUDE.md that gives standing rules for everything in one project.",
+      "say": "The tone rules belong in the project instruction file, because they apply to every task."
+    },
+    {
+      "term": "supporting script",
+      "meaning": "A program bundled in a skill folder that a step can run, such as a check or a conversion.",
+      "say": "The check script compares each figure with the export, and I read it before I trusted it."
+    },
+    {
+      "term": "third-party skill",
+      "meaning": "A skill written and published by someone outside your organisation.",
+      "say": "We reviewed the third-party skill file by file before it went into the shared folder."
+    }
+  ],
+  "ai": {
+    "scenario": "A marketing lead must produce the same monthly campaign report for five markets: five sections, a fixed brand voice, one chart style, and a checklist before it goes to the director. Writing a fresh prompt each month produces five different reports.",
+    "context": [
+      "The five sections the report must have, in order",
+      "The brand voice rules and two signed-off reports from last year",
+      "The export layout, and which columns hold spend and conversions",
+      "The five markets and the currency each one reports in",
+      "What the director checks first, so the report leads with it"
+    ],
+    "weak": "Write this month's campaign report for the German market.",
+    "strong": "Create a skill folder called campaign-report for our monthly report. Do not write the report itself yet.\n\nInputs you can read: report-examples/ (two signed-off reports from last year), brand/voice.md, and export-columns.md.\n\nFiles to create:\n1. SKILL.md. The frontmatter has a name equal to the folder name and a description of at most 300 characters that says what the skill produces and when to use it. The body holds the procedure in at most 12 numbered steps.\n2. template.md with the five sections in order: headline result, spend, conversions, what changed, next actions.\n3. voice.md, copied from brand/voice.md, with only the rules that apply to reports.\n\nDo not copy long examples into SKILL.md. Refer to them by path.\nNo figure may be written into any file. Figures are read from the export at run time.\n\nAfter drafting, list three phrases a colleague might type to ask for this report, and say which of them your description would match. Then stop and wait for my review.",
+    "why": [
+      "Naming the folder, the frontmatter fields and the length limit lets the skill validate on the first try.",
+      "Referring to examples by path keeps SKILL.md short, so detail loads only when a step needs it.",
+      "'No figure may be written into any file' blocks the most common error in a recurring report: last month's numbers.",
+      "The three trigger phrases test the description, which is the only part that decides whether the skill runs."
+    ],
+    "checks": [
+      "Did you name the folder, and say that the name field must match it?",
+      "Did you limit SKILL.md to a procedure and point to files for the detail?",
+      "Did you list the sections in the order they must appear?",
+      "Did you forbid hard-coded figures?",
+      "Did you ask for the description to be tested against phrases a person would type?",
+      "Did you say where the work must stop for your review?"
+    ],
+    "verify": [
+      "Check the frontmatter: the name equals the folder name, and the description is under 1024 characters.",
+      "Run the skill on last month's export and compare two figures with a filter in your own spreadsheet.",
+      "Trigger it with three phrases you did not write, and check that it loads and the other skills stay idle.",
+      "Open every file the skill refers to, since a path the assistant invented will fail silently."
+    ],
+    "human": [
+      "Which claims the report may make about cause. The data shows what changed, not always why.",
+      "Whether a market's numbers are final before the report goes out.",
+      "Whether a skill may live in the team's shared folder, which is a decision for your company's owners."
+    ]
+  },
+  "find": [
+    {
+      "need": "The exact field rules and folder layout of a skill",
+      "how": "Read the specification once, then check your SKILL.md against it line by line.",
+      "url": "https://agentskills.io/specification",
+      "source": "Agent Skills"
+    },
+    {
+      "need": "Why skills load in stages",
+      "how": "Read the overview, and note what loads at startup and what loads later.",
+      "url": "https://agentskills.io/what-are-skills",
+      "source": "Agent Skills"
+    },
+    {
+      "need": "How one assistant discovers and runs skills",
+      "how": "Read the skills page, then test one skill with a trigger phrase in a copy of your project.",
+      "url": "https://code.claude.com/docs/en/skills",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "Real examples to compare with your own description",
+      "how": "Open two skills in the repository and compare how their descriptions say when to use them.",
+      "url": "https://github.com/anthropics/skills",
+      "source": "GitHub: anthropics/skills"
+    }
+  ],
+  "questions": [
+    {
+      "q": "When would you turn a prompt into a skill?",
+      "level": "mid",
+      "listening": "You name the trigger for a skill: repetition, a checkable shape and a need for its own files.",
+      "answer": "I turn a prompt into a skill when the same multi-step procedure comes back, the output has a shape that someone checks, and the procedure needs its own examples or a script. A one-off request does not need it. A rule that applies to every task in a project belongs in the project instruction file. The mechanism matters: a skill loads its full instructions only when a task matches its description, so the context stays small on other days. The trade-off is maintenance. A skill that nobody updates drifts away from the template, so I give it an owner and a review date, and I update it after any run that shows a problem.",
+      "followups": [
+        "What would you put in the description?",
+        "Who owns a shared skill when the template changes?"
+      ],
+      "redflags": [
+        "Says every prompt should become a skill",
+        "Writes every rule into one long file"
+      ]
+    },
+    {
+      "q": "A colleague downloaded a skill from a public repository. What do you check before the team uses it?",
+      "level": "senior",
+      "listening": "You review the whole folder, including scripts, and you test on a copy before trusting it.",
+      "answer": "I read the whole folder, not only the description. The SKILL.md tells me what the assistant will do, so I check that each step is one we want, and that nothing asks for data we do not share. Then I open every script and every reference file, because a script runs with the assistant's permissions and can change or send files. I check the licence, whether the source is maintained, and whether any instruction points to an outside address. I test it on a copy of our data first, with any sending step blocked, and only then add it to the shared folder. The trade-off is time, so the review scales with risk. A formatting skill gets less scrutiny than one that touches customer data.",
+      "followups": [
+        "What is the first red flag you look for?",
+        "How would you run it safely on a copy?"
+      ],
+      "redflags": [
+        "Installs it because the description sounds right",
+        "Does not open the scripts"
+      ]
+    },
+    {
+      "q": "What is progressive disclosure in a skill?",
+      "level": "junior",
+      "listening": "You know what loads when, and why the description has to carry the trigger.",
+      "answer": "Progressive disclosure means the assistant reveals a skill in stages. At startup it reads only the name and the description of each skill, which is enough to decide whether the skill is relevant. When a task matches, it loads the body of SKILL.md with the procedure. Reference files and scripts are opened only when a step calls for them. This keeps the context small, which keeps answers focused and the cost lower. It also means a long reference document costs nothing until it is needed. For you, the practical result is that the description has to carry the trigger, and the steps must sit in the body, not behind a link.",
+      "followups": [
+        "What happens when the description is vague?",
+        "Why would a long body be a problem?"
+      ],
+      "redflags": [
+        "Thinks the whole skill loads on every message",
+        "Cannot connect the idea to the description"
+      ]
+    },
+    {
+      "q": "A recurring report keeps coming out with last month's numbers. What do you change?",
+      "level": "mid",
+      "listening": "You trace stale output to its source before you blame the model.",
+      "answer": "First I find where the numbers come from. If the skill or the prompt hard-codes a figure, a path or a month, the model copies it, and rewording the request does not fix that. So I remove the stored values and make the skill read the export at run time, with the file named as an input. Then I add a check: the report prints the period and the row count it used, and the first step compares the export date with the requested month. If they do not match, it stops. The trade-off is one more step, but it turns a silent error into a visible one, which is what the director needs.",
+      "followups": [
+        "Where would you put the period check?",
+        "What do you do when the export has no date?"
+      ],
+      "redflags": [
+        "Asks the model to be more careful",
+        "Blames the model without checking the inputs"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Agent Skills specification",
+      "url": "https://agentskills.io/specification",
+      "source": "Agent Skills",
+      "why": "The field rules and folder layout for every valid skill."
+    },
+    {
+      "kind": "docs",
+      "title": "What are skills",
+      "url": "https://agentskills.io/what-are-skills",
+      "source": "Agent Skills",
+      "why": "The concept, and why skills load in stages."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude Code skills",
+      "url": "https://code.claude.com/docs/en/skills",
+      "source": "Claude Code docs",
+      "why": "How one assistant finds, loads and runs skills."
+    },
+    {
+      "kind": "repo",
+      "title": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "source": "GitHub",
+      "why": "Published example skills to read before you write your own."
+    },
+    {
+      "kind": "repo",
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub",
+      "why": "A community library of skills for coding agents. Read it to see how a working process is written as steps."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir öneri listesinin sunucudan ve klavyeden ne istediğini anlatabilirsin ve bir kutu çizmeden önce sözleşmenin her parçasını adlandırırsın.",
+    "know": [
+      "`role=\"listbox\"` içindeki her seçeneğin `role=\"option\"` ve benzersiz bir id'ye ihtiyacı vardır, çünkü input üzerindeki `aria-activedescendant` bu id'yi gösterir.",
+      "`aria-autocomplete=\"list\"`, yardımcı teknolojiye önerilerin kullanıcı yazarken çıktığını söyler. `aria-expanded` ise listenin açık olup olmadığını belirtir.",
+      "`input` olayı, yapıştırma ve kesme dahil her değişiklikte tetiklenir. Bir `keydown` dinleyicisi yapıştırılan metni kaçırır, bu yüzden `keydown`'a bağlı bir istek yapıştırma için hiç çalışmaz.",
+      "Sunucu `limit` parametresini kendisi sınırlamalıdır, çünkü istemci herhangi bir sayı gönderebilir. Sınırsız bir limit, tek bir istekle tüm kataloğun dönmesine yol açar.",
+      "Her öğe için bir `id`, bir `label` ve bir `group` içeren öneri yanıtı, arayüze bir seçeneği render etmek, duyurmak ve seçmek için gereken her şeyi verir."
+    ],
+    "task": "Bir ürün aramasında öneriler gerekiyor. Ekipte bir backend geliştirici, bir tasarımcı ve sen varsın ve yanıt biçimini henüz kimse yazmamış. Component'in ilk taslağı ekranda zaten var.",
+    "strong": "Component'ten önce yanıt sözleşmesini yazarım. Her önerinin kararlı bir id'si olmalı; bu, seçenek id'si ve seçili değer olur. Görüntüleme için bir label ve sonuçlar farklı türleri karıştırdığında marka ya da kategori gibi bir group gerekir. İstek bir sorgu ve bir limit alır; sunucu limiti kendisi sınırlar. Ayrıca sıfır sonuç için arayüzün ne gösterdiğini sorarım, çünkü bu durumun kendi mesajı olmalı. Sözleşme üzerinde anlaşıldıktan sonra component ona uyar: input sorguya sahip olur, listbox seçenekleri render eder ve onSelect id'yi üst component'e iletir. Sözleşmeyi bir boş, bir normal ve bir uzun yanıtla test ederim.",
+    "trap": "Önce component ağacını çizip yanıt biçimini işaretlemeyi izlemesine izin vermek; böylece API, arayüzün ihtiyaç duymadığı alanlarla sonuçlanır."
+  },
+  "mid": {
+    "bar": "Bir öneri özelliğinin sonuç sıralamasını, eşleşme kurallarını ve boş durumlarını tasarlarsın ve her seçimin maliyetini adlandırırsın.",
+    "know": [
+      "`toLowerCase()` yerel ayarı yok sayar, ama `'I'.toLocaleLowerCase('tr')` noktasız `'ı'` verir. Sorguları kullanıcının yerel ayarıyla eşleştir, yoksa Türkçe kullanıcılar I ile başlayan kelimeleri bulamaz.",
+      "Sorguyu cache anahtarı olmadan önce Unicode NFC'ye normalize etmek, iki şekilde yazılan `Café`nin iki cache girdisi oluşturmasını önler, çünkü birleşik ve ayrıştırılmış biçimler dize olarak farklıdır.",
+      "HTTP yanıtı `Cache-Control: max-age=60, private` ile tek bir tarayıcının tekrar eden bir sorgu için önerileri yeniden kullanmasına izin verir; `private`, paylaşılan bir cache'in kişiselleştirilmiş bir listeyi tutmasını engeller.",
+      "Yalnızca önek eşleşmesine göre sıralama, `cat`i `category`den önce tesadüfen koyar. Yazılı bir sıra, örneğin tam eşleşme, sonra önek, sonra popülerlik, veri değiştiğinde sonucu kararlı tutar.",
+      "Boş bir sonuç kümesi ekran okuyucuya duyurulacak bir değişiklik vermez. Sonuç bulunamadı mesajının kendi live region'ı olmalı, böylece kullanıcı aramanın bir şey bulamadığını duyar."
+    ],
+    "task": "Ürün ekibi, 'cafe' araması ile 'Café' adlı ürünlerin de bulunmasını ve tam eşleşmelerin aksanlı eşleşmelerden önce gelmesini istiyor. Katalogda 2 milyon ürün var ve öneriler 8 öğede kalmalı.",
+    "strong": "İki tarafı da aynı kuralla normalize ederim: Unicode NFC, ardından yerel ayara duyarlı küçük harf dönüşümü ve aksana duyarsız dizin için birleştirme işaretlerinin kaldırılması. Dizin, katlanmış biçimi görüntü etiketinin yanında saklar; eşleşme katlanmış metin üzerinde çalışır, arayüz ise özgün metni gösterir. Sıra açıktır: önce katlanmış etiket üzerinde tam eşleşme, sonra önek eşleşmesi, sonra aksanlı eşleşme, sonra popülerlik. Limit 8'de kalır ve sunucu sıralamadan sonra aday bir sayfa değil, ilk 8'i döndürür. 'cafe', 'Café', 'CAFÉ' ve noktasız i içeren bir Türkçe sorguyu test ederim ve ilk sonucun tam adla eşleştiğini kontrol ederim.",
+    "trap": "Aksanları yalnızca arayüzde temizlemek, bu yüzden sunucunun API'sinden gelen arama hiçbir şey bulmaz; ya da ilk 8'i sıralamadan sonra filtrelemek, en iyi eşleşmeleri düşürür."
+  },
+  "senior": {
+    "bar": "Bir önerinin her milisaniyesine bir bütçe verir, her birinin sahibi olan component'i adlandırır ve bütçe tutmadığında kullanıcının ne gördüğüne karar verirsin.",
+    "know": [
+      "Her öneri isteği, daha yeni bir sorgu başladığında iptal edilmeli ya da yok sayılmalıdır ve unmount'ta da iptal edilmelidir; böylece geç bir yanıt kapanmış bir component'e yazmaz.",
+      "İstek düzeyindeki bir bütçe toplamı böler: tuş vuruşu debounce'u, ağ gidiş-dönüşü, sunucu süresi ve render. 200 ms'lik ilk sonuç hedefi, mobil ağda ikinci bir gidiş-dönüş için çok az yer bırakır.",
+      "CDN'deki endpoint başına cache, popüler önekler için sunucu işini azaltır, ama cache anahtarı yerel ayarı ve kiracıyı içermelidir. Aksi halde bir dil ya da bir kiracının kataloğu başka birine sunulur.",
+      "Uzun bir listeyi sanallaştırmak DOM'u küçük tutar, ama odağı ve ekran okuyucu sayılarını karmaşıklaştırır. 8 ila 20 seçenek limitiyle çoğu liste hiç sanallaştırmaya ihtiyaç duymaz.",
+      "Composition olayları IME girişini işaretler. `event.isComposing` doğru iken istek beklemeli ve sorgu `compositionend`'den sonra gönderilmeli; böylece yarım karakterler arama tetiklemez."
+    ],
+    "task": "2 milyon ürünlük bir katalog için arama kutusu, mobil ağlarda 1,2 saniyelik bir p95 öneri gecikmesi gösteriyor. Kullanıcılar seçmeden önce yaklaşık dört karakter yazıyor. Ürün ekibi ilk görünür önerinin 200 ms içinde gelmesini istiyor.",
+    "strong": "Bir düzeltmeyle değil, bir bütçeyle başlarım. 200 ms hedefi, ilk tuş vuruşundan görünür önerilere kadar geçen süredir; bu yüzden mobil bağlantıda tek bir istek için ağ gidiş-dönüşü 120 ms civarında olmalıdır ve bu yalnızca istek cache'lenirse ya da kullanıcıya yakın sunulursa mümkündür. En popüler önekleri normalize edilmiş sorgu ve yerel ayarla anahtarlanan CDN cache'li bir endpoint'e taşırım ve yeni sonuç yüklenirken son sonucu sunarım; böylece arayüz asla boş bir liste göstermez. Sunucu, 8 seçenek sınırıyla bir önek dizininden okur. p95'i cihaz sınıfına ve ağ türüne göre ölçerim; cache isabet oranı düşük kalırsa cache'i kaldırırım.",
+    "trap": "Veritabanını suçlamak ve bir dizin eklemek; oysa 1,2 saniye mobil ağda ve her tuş vuruşunda gecikme ekleyen bir debounce'ta harcanıyor."
+  },
+  "questions": [
+    {
+      "q": "Bir dağıtımdan sonra bir öneri isteği, sorguların yaklaşık %2'si için 500 döndürüyor. Kullanıcı ne görür ve neyi değiştirirsin?",
+      "level": "senior",
+      "listening": "Aday, kısmi bir hata sırasında arayüzü kullanılabilir tutar ve yalnızca kod düzeltmesini değil, geri alma ve uyarıyı da adlandırır.",
+      "answer": "Kullanıcı boş bir kutu ya da ham bir hata görmemeli. Başarısız bir sorgu için son iyi sonuçları görünür tutar, bunları muhtemelen eski diye işaretler ve önerilerin kullanılamadığını gösteren kısa bir satır koyarım; böylece kullanıcı yine yazıp aramayı gönderebilir. Sonra kapsamı kontrol ederim: tek bir rotada sorguların %2'si belirli bir sorgu biçimine, eksik bir dizine ya da kötü bir dağıtıma işaret eder. Hata oranını dağıtım zamanıyla karşılaştırırım; artış dağıtımla başlıyorsa önce geri alırım, sorguyu sonra düzeltirim. Bu endpoint için hata oranına bir uyarı ve başarısız sorgu biçimiyle bir test eklerim ki geri gelemesin. Son olarak, geri dönüşün işe yaradığını doğrulamak için boş sonuç oranını ölçerim.",
+      "followups": [
+        "Geri almayla ileri yönlü düzeltme arasında nasıl karar verirsin?",
+        "Bu endpoint için hangi hata bütçesini belirlerdin?"
+      ],
+      "redflags": [
+        "Açıklama olmadan boş bir liste gösterir",
+        "Dağıtımın sorunu yaratıp yaratmadığını kontrol etmeden sorguyu düzeltir"
+      ]
+    },
+    {
+      "q": "Kullanıcı önerilerde ok tuşlarıyla gezinirken klavye odağı nerede kalır ve ekran okuyucu hangi seçeneğin aktif olduğunu nasıl öğrenir?",
+      "level": "junior",
+      "listening": "Aday, odağın input'ta kaldığını ve aktif seçeneğin odak taşınarak değil, id ile adlandırıldığını bilir.",
+      "answer": "Odak her zaman input'ta kalır. Gerçek odağı her seçeneğe taşımak klavye akışını kapatır, çünkü kullanıcı metin imlecini kaybeder ve liste altında yeniden çizilebilir. Bunun yerine input, vurgulanan seçeneğin id'sini tutan aria-activedescendant'ı taşır. Ekran okuyucu, öznitelik değiştiğinde o seçeneğin adını okur; kullanıcı yazmaya devam eder. Ok tuşları yalnızca özniteliği değiştirir ve Enter, özniteliğin adlandırdığı seçeneği seçer. Bunu yalnızca klavyeyle ve bir ekran okuyucuyla test ederim; her ok basımının bir seçenek adını ve sayıyı duyurduğunu kontrol ederim.",
+      "followups": [
+        "Liste kapandığında aria-activedescendant ne olur?",
+        "Her seçeneğin yeniden render'lar boyunca neden kararlı bir id'si olmalı?"
+      ],
+      "redflags": [
+        "Kullanıcı ok tuşlarıyla gezerken her seçeneğe odağı taşır",
+        "Ekran okuyucunun her tuş basımında tüm listeyi okuduğunu söyler"
+      ]
+    }
+  ]
+}

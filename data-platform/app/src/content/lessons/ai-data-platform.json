@@ -1,0 +1,227 @@
+{
+  "quiz": [
+    {
+      "id": "ai-data-platform-q1",
+      "q": "An agent runs SELECT * FROM raw.users. The system prompt says to use curated tables only. Which control reliably stops this query?",
+      "options": [
+        "Adding a stricter instruction to the system prompt",
+        "Adding LIMIT 500 to every generated query",
+        "A database role with no SELECT grant on the raw schema",
+        "A regex that rejects the word raw in the query text"
+      ],
+      "answer": 2,
+      "explain": "The database role is the only layer the model cannot talk its way past. PostgreSQL refuses the read because the role has no grant. A prompt rule is advice, and the model can ignore it. A LIMIT does not decide which table is read. A regex on the text is easy to avoid with quotes or aliases.",
+      "concept": "Text-to-SQL guardrails"
+    },
+    {
+      "id": "ai-data-platform-q2",
+      "q": "A nightly job embeds all 40,000 table descriptions. Only 3 changed. Which change lowers the cost and keeps the results correct?",
+      "options": [
+        "Store a content hash per item, embed only items whose hash changed, and delete vectors for dropped items",
+        "Use a larger embedding model so each run needs fewer calls",
+        "Run the full job hourly so the index never lags",
+        "Skip the refresh and rely on the agent to read the catalog live"
+      ],
+      "answer": 0,
+      "explain": "Comparing hashes turns a full rebuild into a small update. Deleting vectors for dropped tables stops the agent from suggesting tables that no longer exist. A larger model costs more per call. Running more often costs more again. Skipping the refresh leaves the index old.",
+      "concept": "Chunking and embedding refresh"
+    },
+    {
+      "id": "ai-data-platform-q3",
+      "q": "A user asks about kyc_tier_v2 failures. Vector search returns tables with similar meaning, but none has that column name. What is the best next step?",
+      "options": [
+        "Raise the vector top-k to 1000 and keep vector search only",
+        "Replace vector search with keyword search so meaning is ignored",
+        "Lower the model temperature so the ranking is more stable",
+        "Run keyword search on the same index and merge the two ranked lists, for example with reciprocal rank fusion"
+      ],
+      "answer": 3,
+      "explain": "Vector search is weak on exact names. Keyword search is weak on meaning. Merging the two ranked lists covers both. A higher top-k only adds more similar but wrong tables. Dropping vectors loses synonyms. Temperature does not change retrieval.",
+      "concept": "Hybrid search"
+    },
+    {
+      "id": "ai-data-platform-q4",
+      "q": "After a system prompt change, the execution pass rate rises from 90 to 97 percent. But the result match against golden questions falls from 85 to 78 percent. What is the right conclusion?",
+      "options": [
+        "The change improved the agent, because more queries now run",
+        "The change made answers worse, because queries that run can still return wrong results, so score result match separately",
+        "The golden set is wrong and should be rebuilt before anything else",
+        "Both numbers are noise, so the change should be kept without review"
+      ],
+      "answer": 1,
+      "explain": "A query that runs can still return wrong rows. One combined score hides this trade-off. Each check needs its own score and a limit. Blaming the golden set without proof is a guess. Ignoring the drop is the mistake the evaluation exists to catch.",
+      "concept": "Golden question evaluation"
+    },
+    {
+      "id": "ai-data-platform-q5",
+      "q": "The model sends an extra field that it made up. The database timeout returns a raw stack trace. Which tool design fixes both problems?",
+      "options": [
+        "Accept any arguments and let the model retry until the stack trace disappears",
+        "Reject unknown fields with additionalProperties false, and return a short structured error that names the cause and the allowed next step",
+        "Hide the tool from the model after the first error",
+        "Return the stack trace in full, because the model needs every detail to recover"
+      ],
+      "answer": 1,
+      "explain": "A strict input schema stops the model from using fields the tool never defined. A short structured error gives the model a clear next step. It does not leak internal details. Hiding the tool removes a feature the user still needs. A full stack trace leaks schema details and does not help the model recover.",
+      "concept": "MCP tool design"
+    },
+    {
+      "id": "ai-data-platform-q6",
+      "q": "Two dashboards show different values for active users. What does a semantic layer change?",
+      "options": [
+        "It lets each dashboard keep its own SQL, with the agent choosing the most recent one",
+        "It caches the last result so both dashboards show the same stale value",
+        "It defines the metric once as a governed expression over curated tables, and every consumer requests it by name",
+        "It converts the metric to a vector so similar definitions merge automatically"
+      ],
+      "answer": 2,
+      "explain": "One governed definition removes the cause of the difference. The expression lives in one place, with one owner and one test. If each dashboard keeps its own SQL, the problem comes back. A cache hides the problem. Turning a metric into a vector does not make two definitions equal.",
+      "concept": "Semantic layer"
+    },
+    {
+      "id": "ai-data-platform-q7",
+      "q": "Which part of the agent context can the provider cache across requests, and which part must be rebuilt for every turn?",
+      "options": [
+        "The stable system block with the system prompt, skill manifest and global knowledge can be cached; the per-turn user message cannot",
+        "The latest user message can be cached; the system prompt must be rebuilt every turn",
+        "Tool results can be cached; the system prompt is always sent fresh",
+        "Nothing can be cached, because every request is unique"
+      ],
+      "answer": 0,
+      "explain": "Content that is the same in every request can reuse the provider cache. This lowers cost and latency. Per-turn content changes with each question. Caching it gives no benefit and can serve old data.",
+      "concept": "Cost and latency budgets"
+    },
+    {
+      "id": "ai-data-platform-q8",
+      "q": "A column in the curated deposits model is renamed upstream. Which capability shows which dashboards and agent answers must be refreshed?",
+      "options": [
+        "A nightly restore of the warehouse from backup",
+        "Lineage in the metadata catalog, which finds downstream models and dashboards that depend on the column",
+        "A larger context window for the model",
+        "A lower top-k in retrieval, so fewer stale tables appear"
+      ],
+      "answer": 1,
+      "explain": "Lineage records which downstream assets read which upstream columns. So a change can mark them as old. A backup does not show what depends on a column. A larger context window or a lower top-k changes what the model sees. It does not show what is affected.",
+      "concept": "Metadata catalog and lineage"
+    }
+  ],
+  "interview": [
+    {
+      "id": "ai-data-platform-i1",
+      "level": "warm-up",
+      "q": "What is an AI data agent, and what does the platform around it have to do?",
+      "keyPoints": [
+        "The agent reads a catalog, finds the relevant table context, writes SQL, runs it and explains the result",
+        "The model is the smallest part; the catalog, index, validator, roles, audit and evaluation carry the risk",
+        "Safety lives outside the prompt, in database roles and tool middleware",
+        "A common design uses a metadata catalog, a knowledge base refreshed from it, read-only role-scoped access and query audit"
+      ],
+      "strongAnswer": "An AI data agent answers business questions. It reads a catalog, finds the relevant table descriptions, writes SQL, runs that SQL on curated data, and explains the result. The model is the smallest part of the system. The rest is the metadata catalog, which says what tables mean. It also includes a knowledge base built from the catalog and kept fresh. A validator decides which queries can run. Read-only database roles enforce access. An audit log records every query. An evaluation set shows if answers stay correct after each change. This shape is common for internal data agents. The key rule is that safety lives outside the prompt. A prompt can be overridden, but a database role cannot.",
+      "followUps": [
+        "Which of those pieces would you build first, and why?",
+        "What would you measure in the first month to know the agent is useful?"
+      ],
+      "mistakes": [
+        "Describing the agent as a chatbot with database access and no validation layer",
+        "Saying the prompt tells the model not to write unsafe SQL, as if that were a control"
+      ]
+    },
+    {
+      "id": "ai-data-platform-i2",
+      "level": "core",
+      "q": "How would you stop an LLM from running a destructive or expensive query against the warehouse?",
+      "keyPoints": [
+        "The database role is the real boundary: read-only, limited to curated schemas, with no grants on raw data",
+        "Read-only transactions and a statement timeout protect against writes and runaway scans",
+        "A syntax check rejects multiple statements and non-SELECT statements before execution",
+        "A row limit applied outside the model's SQL and an EXPLAIN cost gate reduce load",
+        "Every executed query is logged with the requesting user"
+      ],
+      "strongAnswer": "I would not rely on the prompt. The first control is the database role. It is read-only, has grants only on the curated schema, and has a statement timeout. So the database itself refuses writes and runaway scans. Before execution, the tool checks three things. The input must be one SELECT. Every table must have a schema name and be on an allow-list. The plan's estimated cost must be below a limit. The query runs inside a read-only transaction. The tool adds a row limit that the model cannot remove. Every run is logged with the caller, the statement fingerprint and the row count. Each layer catches what the layer before missed. The database layer works even when the model does not behave.",
+      "followUps": [
+        "Why is a regex check not enough on its own?",
+        "How would you handle a legitimate query that is blocked by the cost gate?"
+      ],
+      "mistakes": [
+        "Naming only a prompt instruction or a regex as the protection",
+        "Forgetting the statement timeout, so one query can hold a replica for minutes"
+      ]
+    },
+    {
+      "id": "ai-data-platform-i3",
+      "level": "core",
+      "q": "How would you keep a vector index of table descriptions up to date without re-embedding everything each night?",
+      "keyPoints": [
+        "Build a document per table from the catalog, with a content hash over the text that is embedded",
+        "Compare hashes with the stored snapshot and embed only the changed items",
+        "Delete vectors for dropped tables so the agent does not recommend them",
+        "Store the embedding model name and version with each vector and re-index when either changes",
+        "Monitor the refresh: count embedded, skipped and deleted items per run"
+      ],
+      "strongAnswer": "I would treat the catalog as the source and the index as a copy built from it. Each table becomes one document with its name, owner, description and columns. I hash the text that gets embedded. Each run loads the stored hashes. It embeds only the documents whose hash changed. It removes vectors for tables that left the catalog. So the nightly cost matches what changed. I would store the embedding model name and version with each vector. Vectors from two models cannot be compared. A model change needs a full re-index under the new name. Each run reports the embedded, skipped and deleted counts. So a sudden jump in re-embedding is visible before it costs money.",
+      "followUps": [
+        "What changes if a table has a very long description and must be chunked?",
+        "How do you know the refresh did not silently skip a table?"
+      ],
+      "mistakes": [
+        "Re-embedding the full catalog nightly and calling it fine because it finishes",
+        "Forgetting deletions, so dropped tables keep appearing in answers"
+      ]
+    },
+    {
+      "id": "ai-data-platform-i4",
+      "level": "core",
+      "q": "How do you evaluate a text-to-SQL agent after every change to the prompt, the model or the retrieval?",
+      "keyPoints": [
+        "A fixed set of golden questions with expected results or expected facts, versioned with the code",
+        "Separate scores for execution, result match, retrieval hit rate and answer grounding",
+        "Grounding check: every number in the answer must appear in a tool result",
+        "A regression threshold that blocks a change when a score falls below the last accepted value",
+        "Online sampling of real traces, linked to prompt versions, for failures the golden set missed"
+      ],
+      "strongAnswer": "I would start with a golden set of questions that have known answers. Each question has the expected result set or the expected facts, and the tables it may read. Every change runs the whole set. I score several things separately. I check if the SQL ran. I check if the result matches. I check if the right tables appeared in retrieval. And I check if each number in the answer appears in a tool result. One combined score hides trade-offs, so each check gets its own limit. A drop below the last accepted value blocks the change. The golden set does not catch everything. So I would also sample real traces online and link each one to its prompt version. Failures found online become new golden questions.",
+      "followUps": [
+        "How do you keep the golden set from going stale when table definitions change?",
+        "Which of these checks would you automate first, and which need a person?"
+      ],
+      "mistakes": [
+        "Measuring only whether the SQL runs",
+        "Judging quality from a few demos instead of a fixed set that runs on every change"
+      ]
+    },
+    {
+      "id": "ai-data-platform-i5",
+      "level": "deep",
+      "q": "Design the platform that lets an agent answer finance questions from the warehouse. Include what happens when retrieval misses the right table.",
+      "keyPoints": [
+        "Catalog and curated models as the source; the agent reads a knowledge base derived from them",
+        "Hybrid retrieval over table documents, plus a semantic layer for governed metrics",
+        "Enforcement in the database role and the tool middleware, not in the prompt",
+        "Retrieval miss handled by a structured response: the agent names the missing area and asks for a table, rather than guessing a join",
+        "Evaluation on golden questions with a retrieval score, and cost and latency budgets per request",
+        "Audit of every query, with an owner for each metric and an approval step for promoted knowledge"
+      ],
+      "strongAnswer": "The source of truth is the catalog and the curated models. The agent reads a knowledge base that is built from them. Retrieval is hybrid. It combines keyword and vector search over table documents. Governed metrics come from a semantic layer. So the agent asks for active users by name instead of making up a filter. A read-only database role with access to one schema enforces access. Middleware checks every tool call. When retrieval misses the right table, the agent should not guess a join. It returns a structured result. The result names the area it could not find and asks for the owner's table. That miss is logged as an evaluation case. Evaluation runs on golden questions with a separate retrieval score. Each request has a token and latency budget. Every query is audited with the caller. New knowledge goes through an approval step with a domain owner.",
+      "followUps": [
+        "How would you measure retrieval recall before the model sees anything?",
+        "What would you refuse to let the agent do, even with approval?"
+      ],
+      "mistakes": [
+        "Designing only the model call and leaving access control and audit to later",
+        "Letting the agent write joins across unknown tables when retrieval is uncertain"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Build a guarded text-to-SQL lab",
+    "steps": [
+      "Start PostgreSQL 16 locally. Create a curated schema with users, deposits and orders. Add a raw schema the agent must not reach",
+      "Run the SQL role block from the lesson. Log in as the agent role and confirm that a SELECT on raw fails with a permission error",
+      "Write TableMeta objects for the three curated tables. Run refreshKb twice with MemoryStore. The second run must embed zero tables",
+      "Change one column description, run refreshKb again, and confirm that exactly one table is re-embedded",
+      "Run guardSql on DELETE FROM curated.users, SELECT * FROM users, SELECT 1; DROP TABLE curated.users and SELECT * FROM raw.events. Each must throw",
+      "Run runReadOnly with SELECT count(*) FROM curated.deposits, then with SELECT pg_sleep(10). The second must fail with a statement timeout"
+    ],
+    "evidence": "Paste the permission error from step 2, both refreshKb results from steps 3 and 4, the four guardSql error messages from step 5, and the timeout error from step 6"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "operating-rhythm",
+  "summary": "Keep a weekly and quarterly cycle with few priorities, named owners and a written record of decisions.",
+  "signal": "The interviewer listens for how decisions are made when you are not in the room and how you know early that something is off.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Three priorities with an owner and a number are clearer than ten goals.",
+      "Fast decisions fit choices you can undo; slow ones fit choices you cannot.",
+      "A one-on-one is mostly the other person's agenda.",
+      "A written decision shows later why you chose it.",
+      "A status that is always green hides risk."
+    ],
+    "explain": [
+      "How you choose what to stop.",
+      "When you decide alone and when the team decides.",
+      "Why someone may disagree and still commit.",
+      "How you protect long work time."
+    ],
+    "lookup": [
+      "Legal requirements for board and shareholder minutes.",
+      "Privacy rules for meeting recordings and notes.",
+      "Working time rules in your country."
+    ]
+  },
+  "deepen": [
+    { "topic": "Speed of decisions", "why": "A famous letter that names reversible decisions.", "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders", "source": "Amazon" },
+    { "topic": "Maker and manager time", "why": "Why one meeting can spoil a day.", "url": "https://paulgraham.com/makersschedule.html", "source": "Paul Graham" },
+    { "topic": "One-on-one meetings", "why": "A short view of whose meeting it is.", "url": "https://a16z.com/one-on-one/", "source": "Andreessen Horowitz" }
+  ],
+  "keywords": [
+    { "term": "operating cadence", "meaning": "The regular rhythm of reviews and decisions.", "say": "Our operating cadence is a weekly numbers meeting and a monthly review." },
+    { "term": "one-on-one", "meaning": "A regular private talk between a manager and one person.", "say": "The one-on-one is their meeting, so they bring the agenda." },
+    { "term": "priorities", "meaning": "The few things that come first.", "say": "We have three priorities this quarter and nothing else is urgent." },
+    { "term": "key metric", "meaning": "A number that shows whether a priority is working.", "say": "The key metric for onboarding is customers active in week four." },
+    { "term": "decision log", "meaning": "A short list of decisions with reason and owner.", "say": "I checked the decision log before reopening the topic." },
+    { "term": "reversible decision", "meaning": "A choice you can undo at low cost.", "say": "It is a reversible decision, so we decide today and review in a month." },
+    { "term": "disagree and commit", "meaning": "Object, then support the decision once made.", "say": "I disagree and commit, and we will check the number in six weeks." },
+    { "term": "post-mortem", "meaning": "A review of what happened after a failure, without blame.", "say": "The post-mortem produced two changes with owners." },
+    { "term": "escalation", "meaning": "Moving a problem to someone who can decide.", "say": "Escalation is expected when a date is at risk." },
+    { "term": "dashboard", "meaning": "One view of the numbers that matter.", "say": "The dashboard has five numbers and one owner each." }
+  ],
+  "ai": {
+    "scenario": "Your weekly meeting produces long notes and no decisions. You want a clearer meeting.",
+    "context": [
+      "Your three priorities with owners and numbers",
+      "Notes or transcript of the last meeting",
+      "Who decides what",
+      "The time limit"
+    ],
+    "weak": "Summarise my meeting.",
+    "strong": "Here are our three priorities with owner and number: [list]. Here are notes from the last meeting, names replaced: [paste]. Who decides what: [list].\n\nList decisions actually made, with owner and date as written; write [MISSING] where nothing was agreed. List disagreements and open questions in the words used. Then propose an agenda for next week of 30 minutes with the decision each item must reach. Do not add facts, owners or dates. I will send the list to the team to correct.",
+    "why": [
+      "\"As written\" stops invented owners.",
+      "\"Disagreements in the words used\" keeps doubts visible.",
+      "\"30 minutes\" forces a short agenda.",
+      "\"Send to the team to correct\" makes the record shared."
+    ],
+    "checks": [
+      "Did you give priorities and owners?",
+      "Did you replace private names if needed?",
+      "Did you ask for missing items to be marked?",
+      "Did you keep disagreements?",
+      "Did you set a time limit?",
+      "Did you plan to have it checked?"
+    ],
+    "verify": [
+      "Compare each decision with the notes.",
+      "Ask owners to confirm dates.",
+      "Check that no confidential data was pasted into a tool that may not keep it private.",
+      "See after two weeks whether decisions were done."
+    ],
+    "human": [
+      "What the priorities are.",
+      "The hard talk in a one-on-one.",
+      "The final call when people disagree."
+    ]
+  },
+  "find": [
+    { "need": "Reversible versus hard to undo choices", "how": "Read the letter and sort last month's decisions.", "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders", "source": "Amazon" },
+    { "need": "Time for deep work", "how": "Read the essay and block two half days.", "url": "https://paulgraham.com/makersschedule.html", "source": "Paul Graham" },
+    { "need": "What research says about CEOs who perform", "how": "Read the summary of four behaviours.", "url": "https://knowledge.wharton.upenn.edu/article/myth-vs-reality-four-behaviors-define-successful-leaders/", "source": "Knowledge at Wharton" }
+  ],
+  "questions": [
+    {
+      "q": "What does your week look like?",
+      "level": "junior",
+      "listening": "A simple repeated plan with time for customers.",
+      "answer": "Monday morning I look at cash, sales and the three priorities and write what needs a decision. I keep a short team meeting for blockers. I hold one-on-ones in the middle of the week, and I put customer talks on the calendar first, because they are what gets pushed out. I keep two half days without meetings for work I must think through. Friday I write what was decided and what waits. The limit is that a small company has emergencies, so I plan less than the whole week and keep room for surprises.",
+      "followups": ["What do you cancel first?", "How do you know the plan works?"],
+      "redflags": ["No time with customers", "Reacts to every message"]
+    },
+    {
+      "q": "How do you make a hard decision with little data?",
+      "level": "mid",
+      "listening": "Speed matched to reversibility and a way to check later.",
+      "answer": "I ask two things: how costly is it to undo, and what would change my mind? If it is easy to undo, I decide quickly, say the review date and move. If it is hard to undo, such as ending a product or signing a long lease, I get more facts, talk to people who disagree and write the reason before deciding. I set a date so that waiting does not become the choice by default. I also name the person who will tell us it is failing. The trade-off is that I will sometimes be wrong sooner, and I prefer that to slow certainty on reversible things.",
+      "followups": ["Give an example you reversed.", "Who do you ask to disagree?"],
+      "redflags": ["Waits until certain", "Cannot say how to undo"]
+    },
+    {
+      "q": "Your leaders disagree on priorities. What do you do?",
+      "level": "senior",
+      "listening": "You separate facts from preferences and decide with the reason stated.",
+      "answer": "I ask each to state the goal and the evidence in writing, so we argue about the same question. Usually the disagreement is about a different assumption, such as which customer matters, and we can test that. If the facts do not settle it, I decide, say why, and say what would change my mind. I ask those who disagreed to commit and I protect them from being blamed for having spoken. Then I check that the losing option is not run in the background. The cost is that someone leaves the room unhappy, but a decision that lives as two half plans costs more.",
+      "followups": ["What if they keep working on their own plan?", "How do you know you decided too fast?"],
+      "redflags": ["Picks a middle that satisfies no one", "Lets both proceed"]
+    },
+    {
+      "q": "How do you know something is going wrong before it is too late?",
+      "level": "mid",
+      "listening": "Leading signals and a culture where bad news arrives early.",
+      "answer": "I watch a few numbers that move before revenue does, such as qualified talks, trial use and unpaid invoices. I ask in one-on-ones what people would change if they were me. I thank the person who brings bad news and I do not punish a missed date that was reported early. I compare reports with what I hear from customers directly. If a status is always green I ask for the raw numbers. No system finds everything, so I keep one habit of looking where no one asked me to look, such as reading support messages each week.",
+      "followups": ["Which number do you trust least?", "What did you catch late?"],
+      "redflags": ["Only reads the dashboard", "Blames the messenger"]
+    }
+  ],
+  "resources": [
+    { "kind": "article", "title": "Maker's Schedule, Manager's Schedule", "url": "https://paulgraham.com/makersschedule.html", "source": "Paul Graham", "why": "Why your calendar design matters." },
+    { "kind": "article", "title": "2016 Letter to Shareholders", "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders", "source": "Amazon", "why": "Plain words on speed and reversible decisions." },
+    { "kind": "article", "title": "One on One", "url": "https://a16z.com/one-on-one/", "source": "Andreessen Horowitz", "why": "A short model for regular talks." },
+    { "kind": "video", "title": "How to make faster decisions | The Way We Work, a TED series", "url": "https://www.youtube.com/watch?v=cTIUiN6inIQ", "source": "TED", "why": "A short view on deciding without waiting for certainty." }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "oneLine": "Spend your checking effort on the claims that would cost most if wrong, then record exactly what you checked.",
+  "know": [
+    "A fluent answer is not evidence that it is right.",
+    "A wrong date reads exactly like a right one.",
+    "A check must not depend on the model that made the claim."
+  ],
+  "learn": [
+    "Compare each figure, date or deadline with the exact source line.",
+    "Open each citation and search for the quoted words.",
+    "Sample routine rows, but check every high-stakes one.",
+    "Record the document name, version and date beside each check."
+  ],
+  "why": {
+    "problem": "A contract summary gives a notice period in days. The lease says business days, and an amendment changed it, so the summary is wrong but reads right.",
+    "fix": "The reviewer opens the signed lease, quotes each clause beside the figure, and notes the amendment date. Any mismatch is flagged, not smoothed over.",
+    "useWhen": [
+      "Checking a contract summary before a client sees it",
+      "Reviewing figures for a board pack",
+      "Auditing citations an assistant gave",
+      "Deciding how much of a long output to sample"
+    ]
+  },
+  "flow": {
+    "title": "Choosing the check",
+    "steps": [
+      { "label": "Claim", "note": "Each statement in the output, one at a time", "icon": "doc" },
+      { "label": "What kind?", "note": "A number, a quote, a conclusion or code", "icon": "branch" },
+      { "label": "Source check", "note": "Compare with the exact line, page or test run", "icon": "search" },
+      { "label": "Verdict", "note": "Confirmed, not in source, or wrong; never probably", "icon": "check" },
+      { "label": "Record", "note": "Write what was read, with its version and date", "icon": "clock" }
+    ]
+  },
+  "remember": "Verify the claims that would cost most if wrong, against the source itself, and write down what you checked.",
+  "cheat": [
+    {
+      "q": "Why is a reviewer's approval of a tidy table not enough?",
+      "a": "A neat table invites trust, so reviewers approve rows after reading a few. I would check a random sample plus every high-stakes row, and log which rows I actually read, so the approval means something."
+    },
+    {
+      "q": "Can the same model check its own output?",
+      "a": "Not reliably. It starts from the same inputs and often repeats the same error, so its check shares the blind spot. An independent check uses a different source, a different method, or a person who has not seen the summary."
+    },
+    {
+      "q": "What should you write when you cannot confirm a claim?",
+      "a": "I write that it is not confirmed, with the reason, rather than guessing or softening it. A short honest gap is better than a confident line I cannot support. The reader then knows what to check before relying on it."
+    },
+    {
+      "q": "Why record the version of a source?",
+      "a": "A clause from an old draft can be checked perfectly and still be the wrong clause. Recording the document name, version and date shows which text the check ran against, so a later reader can tell whether the answer still applies."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Why Large Language Models Hallucinate",
+      "url": "https://www.youtube.com/watch?v=cfqtFvWOfg0",
+      "source": "IBM Technology",
+      "why": "Explains why fluent wrong answers happen, which is the reason to check the source.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Citations",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "source": "Claude API docs",
+      "why": "How a model can return the exact passages behind a claim, so you can check them against the source.",
+      "level": "deeper"
+    }
+  ]
+}

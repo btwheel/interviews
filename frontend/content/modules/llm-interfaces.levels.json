@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You read a streamed response safely, keep its state explicit, and stop it when the user asks, so the screen never waits on a spinner with no end.",
+    "know": [
+      "A `ReadableStream` from `fetch` yields `Uint8Array` chunks, and a chunk can split a multi-byte UTF-8 character. Decode with `TextDecoder` in stream mode, so a split character is kept for the next chunk.",
+      "A streaming request can still return an error status such as 429 or 500 with a short body. Check `response.ok` before you start reading the stream.",
+      "Server-sent events end each event with a blank line. A parser that splits only on single newlines joins two events into one.",
+      "`reader.cancel()` closes the stream, and a pending `read()` resolves with `done: true`. Call it when the user presses stop, so the loop ends cleanly.",
+      "Aborting a streaming `fetch` makes its pending `read()` reject with an `AbortError`. The read loop needs the same name check as the request."
+    ],
+    "task": "A chat answer streams in, and the user presses the stop button. The spinner keeps turning, the text stops, and the next message is blocked because the app thinks the first answer is still running.",
+    "strong": "The stop button must end three things: the local reader, the request, and the state. I keep an `AbortController` per answer, and stop calls `controller.abort()`. The read loop catches the `AbortError` by name and treats it as a normal end, not a failure. The state moves from streaming to cut off, so the spinner stops and the send button is enabled again. I test by starting an answer, pressing stop after the first chunk, and checking that the network request is closed and the next message sends.",
+    "trap": "Hiding the spinner with a timer, which makes the screen look finished while the request and the reader keep running."
+  },
+  "mid": {
+    "bar": "You design the states of a streamed answer, including tool calls, and you decide what a retry may repeat.",
+    "know": [
+      "Tool arguments arrive as partial JSON text. Parse them only when the call is complete, because a half-written object throws on `JSON.parse` and shows the user a broken step.",
+      "A `max_tokens` stop reason means the output limit cut the answer off. The UI should offer to continue that answer, not only to regenerate, because regenerating repeats the cost of the whole answer.",
+      "Some provider APIs return a refusal as a distinct stop reason. Showing a refusal as a generic error hides a policy decision from the user, who then retries the same request.",
+      "A streamed answer is safe to keep in history only with its final state. A partial answer marked as cut off tells the model and the user what was actually delivered.",
+      "A citation is a claim that a source supports the text. Link it to the stored source record, and show the passage that supports it, not only a URL from the model."
+    ],
+    "task": "A user stops a streaming answer halfway. The partial text disappears from the history, and when they ask a follow-up, the assistant answers as if the first question was never asked.",
+    "strong": "The partial answer is part of the conversation, so I keep it in history with a state of cut off. The message shows the partial text with a small label and a Continue action. When the user asks a follow-up, the request sends the history with the partial answer marked as incomplete, so the model knows what was delivered. I do not drop the message on abort, and I do not send the partial text as a finished assistant turn. I test three cases: stop after one token, stop after a tool call has started, and stop after the final chunk, which should show as complete.",
+    "trap": "Dropping the message on abort, so the next request loses context, or keeping the partial text as if the model had finished it."
+  },
+  "senior": {
+    "bar": "You put the limits on cost, approvals and data access on the server, where a prompt cannot change them, and you keep the UI honest about each result.",
+    "know": [
+      "Abort on the client does not stop the upstream model call. The server must cancel the provider request when the client disconnects, or it pays for tokens that no one reads.",
+      "A tool result can contain text that tries to change the next tool call, such as a retrieved page with instructions. The approval gate must check the action's arguments, such as the amount and the target id, not the model's stated reason.",
+      "Client-side time to first token and time to last token show what users feel. Server logs miss the buffering of a proxy, so measure in the browser with `performance.now()` at the first chunk.",
+      "A per-request budget, set by `max_tokens` and a server timeout, stops one runaway answer from holding a connection for minutes while the user waits.",
+      "A structured output that the server validates against a schema before the UI renders it stops an invented field from becoming a button label or a link."
+    ],
+    "task": "A support tool's assistant drafts replies and can call `issueRefund`. After a flaky network, one refund was issued twice. Another refund was issued for an order the customer did not mention. Refunds can reach 500 dollars each.",
+    "strong": "The model is not the control. The server enforces the limit: `issueRefund` requires an idempotency key derived from the ticket and the order, so a retry returns the first result. A refund over the agent's limit needs a human approval, and the approval screen shows the order id, the amount and the customer's ticket, which are the arguments the server will use. The model's stated reason is not shown as a basis for approval. The tool checks that the order belongs to the ticket's customer before it charges anything. Every call and its result go to an audit log. I test the retry by dropping the connection after the server commits, and I test the wrong-order case with an injected ticket that names another order.",
+    "trap": "Adding a sentence to the system prompt that says not to refund twice, which the model may ignore, while the tool itself still accepts a second call."
+  },
+  "questions": [
+    {
+      "q": "After the user sends a prompt, what should the UI show before the first token arrives, and what should happen if nothing arrives?",
+      "level": "junior",
+      "listening": "The candidate gives the wait a visible state with a cancel control, and sets a limit after which the request is treated as failed.",
+      "answer": "The first token can take a few seconds, so the UI needs a pending state that is visibly different from an empty answer. I show the user's message at once, a short status such as Thinking, and a stop control that works before any text exists. The send button stays disabled until the request ends, so a second prompt does not start in parallel. If no chunk arrives within a set time, for example 30 seconds, I abort the request and show a failed state with a retry. A retry replays only the text request, and it never runs a tool action again without a fresh approval. I test the timeout by holding the response on a slow test server.",
+      "followups": [
+        "What if the response headers arrive but no body bytes come?",
+        "Why not show the first token from a cached answer instead?"
+      ],
+      "redflags": [
+        "Shows a spinner with no way to stop it",
+        "Retries forever with no limit"
+      ]
+    },
+    {
+      "q": "Your assistant can read ticket text and call a refund tool. How do you stop a prompt injection in a ticket from issuing a refund?",
+      "level": "senior",
+      "listening": "The candidate places the control in server policy and tool design, not in the prompt, and treats model output as untrusted input.",
+      "answer": "A prompt cannot be the control, because the ticket text is untrusted input, and the model may follow it. I put the rule in the tool. The refund tool checks the order, the customer, the amount limit and the ticket's status before it acts, and it rejects a refund that does not match the ticket's customer. Above a threshold, the tool requires a human approval that shows the arguments. The model may still propose a refund, but the server decides what happens. I test with a ticket that says to refund a larger amount, and I expect the tool to refuse it and the log to record the attempt. The prompt can still help, but only as a second layer.",
+      "followups": [
+        "Which arguments should the approval screen show, and which should it hide?",
+        "How would you test this without a live customer?"
+      ],
+      "redflags": [
+        "Relies on a system prompt line that says to ignore instructions in tickets",
+        "Lets the model choose the refund amount without a server check"
+      ]
+    }
+  ]
+}

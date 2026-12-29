@@ -1,0 +1,82 @@
+{
+  "why": {
+    "problem": "A batch job can fail halfway and then be retried. If the task adds rows each time, the same orders or deposits are counted twice. A rerun of old dates can also hit the database again and again.",
+    "fix": "Each task can run twice and still leave the same result. It overwrites one date, upserts by key, or moves a pointer only after all writes succeed. So a retry does not double count.",
+    "useWhen": [
+      "Retrying a failed nightly load safely",
+      "Backfilling past dates without double counting",
+      "Refreshing a search index from a catalog export",
+      "Reading a large table in pages without slowing the database"
+    ]
+  },
+  "picture": {
+    "title": "How the knowledge base refresh flows",
+    "steps": [
+      {
+        "label": "Export catalog snapshot",
+        "note": "Export the current table metadata",
+        "icon": "file"
+      },
+      {
+        "label": "Diff against last snapshot",
+        "note": "Find the tables whose metadata changed",
+        "icon": "search"
+      },
+      {
+        "label": "Embed changed tables",
+        "note": "Turn only the changed tables into vectors",
+        "icon": "ai"
+      },
+      {
+        "label": "Upsert into vector index",
+        "note": "Insert or update each row by table id",
+        "icon": "db"
+      },
+      {
+        "label": "Commit snapshot pointer",
+        "note": "Move the pointer only after all writes succeed",
+        "icon": "check"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A safe task is like a light switch set to on",
+    "text": "Pressing an on switch twice leaves the light on. Running an idempotent task twice also leaves the same result. The analogy stops working because a switch has only two states, and a batch output can depend on source data that changed between runs.",
+    "icon": "check"
+  },
+  "cheat": [
+    {
+      "q": "What is a DAG?",
+      "a": "A directed acyclic graph: tasks with edges that mean run after, and no loops. A run is one execution of the DAG for one logical date."
+    },
+    {
+      "q": "What does idempotent mean?",
+      "a": "Running the task twice gives the same final state as running it once. Use overwrite a partition, upsert by key, or switch a pointer after all writes succeed."
+    },
+    {
+      "q": "Why can a retry be dangerous?",
+      "a": "A retry of a task that appends rows adds duplicates. A repeated payment or email counts twice unless it has an idempotency key."
+    },
+    {
+      "q": "Sensor or event trigger?",
+      "a": "Use an event trigger when the producer publishes an event. Use a sensor in reschedule mode when you cannot change the producer, because a waiting sensor holds a slot."
+    },
+    {
+      "q": "How do you backfill safely?",
+      "a": "Use a set date range, the same code as the daily job, and a concurrency limit such as max_active_runs. Then compare the output row count with the raw input."
+    },
+    {
+      "q": "What is catch-up and why is it risky?",
+      "a": "The scheduler creates runs for missed dates. With an old start date, months of runs can hit the source at once, so most DAGs set catchup to False."
+    },
+    {
+      "q": "How do you protect the source database?",
+      "a": "Use pools, a limit on active tasks, small page sizes and keyset pagination. Schedule heavy jobs outside peak hours."
+    },
+    {
+      "q": "Why measure freshness, not task duration?",
+      "a": "Freshness is the age of the latest successful output. Consumers feel it. Task durations do not show what they see."
+    }
+  ],
+  "remember": "Make every task safe to run twice. Then a retry is safe."
+}

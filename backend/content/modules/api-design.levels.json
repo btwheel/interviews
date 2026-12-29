@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can choose status codes, keep personal data out of URLs, and tell a client what to do next from the response alone.",
+    "know": [
+      "Clients, proxies and caches read the status code before the body, so an error sent with 200 is handled as success by every part of the path.",
+      "Query parameters appear in server access logs, proxy logs and browser history, so tokens and personal data belong in headers or the request body.",
+      "A 201 response should name the new resource in a Location header, so a client can read it back without guessing the URL.",
+      "A 405 response must list the methods the resource accepts in an Allow header, so a client can correct itself without reading the documentation.",
+      "A 429 or 503 response that carries Retry-After gives the client the earliest time to try again, and the client should use it instead of its own guess."
+    ],
+    "task": "Support finds customer email addresses in proxy logs. The mobile app calls GET /customers?email=jane@example.com to look up an account. Change the endpoint so the email is not in a URL, and say what you tell the app team and what you do with the logs.",
+    "strong": "A URL is written to access logs and browser history, so the address should not carry personal data. I would move the lookup to POST /customer-searches with the email in the JSON body. The response holds the matching customer ID, and later calls use that opaque ID in the path. The app team changes one call and keeps the response shape for the rest. For the logs, I check the retention of the proxy and access logs and purge the lines that contain the address, because a code fix does not remove old logs. I add a test that fails if any route puts an email address in its query string.",
+    "trap": "Keeping the email in the query string and asking people not to log it, or encoding it in base64, which is still readable in the URL."
+  },
+  "mid": {
+    "bar": "You design list, create and update endpoints that stay correct when clients retry, read pages while data changes, or overwrite each other.",
+    "know": [
+      "Keyset pagination needs an index whose order matches the sort, such as (created_at, id), or each page scans and sorts all the earlier rows.",
+      "An idempotency key must be scoped to the caller and bound to the request body: the same key with a different body should return 422, not the first response.",
+      "The idempotency record must outlive the longest client retry schedule. A key that expires during an outage lets the retry create a second record.",
+      "JSON Merge Patch, defined in RFC 7396, removes a field when its value is null, so a client cannot set a field to null with that format. JSON Patch can.",
+      "A strong ETag with If-Match turns a read-modify-write into a conditional write. A stale client gets 412 Precondition Failed instead of silently overwriting."
+    ],
+    "task": "A profile endpoint accepts name, phone and avatar_url. The mobile client sends the whole object each time. Two devices edit the phone number while offline, and the last one to sync silently overwrites the other. Design the update path so a stale write is refused and the user keeps both changes.",
+    "strong": "I return an ETag from GET /profile and require If-Match on PATCH. A device with an old ETag gets 412 Precondition Failed, and nothing changes. The client then fetches the current profile, compares its own edited fields with the server's, and applies only the fields the user changed. It sends a PATCH with only those fields, so untouched fields are never overwritten. If the same field changed on both devices, the app shows both values and asks the user to choose, because a silent winner is the bug. With Merge Patch, null clears the field, so the client sends null only when the user clears it.",
+    "trap": "Using last write wins with a timestamp from the phone, or sending a full PUT of the object with no version to check."
+  },
+  "senior": {
+    "bar": "You change a public contract without breaking a client you cannot see, and you measure who still uses the old behaviour before you remove it.",
+    "know": [
+      "A sort or filter that you expose sets the cost of every request. Allow only indexed sort keys, or one query can run a full scan for each client.",
+      "Rate limits should count cost, not calls. A bulk or query operation can do a hundred times the work of a single read, so the limiter needs a cost per operation.",
+      "A webhook signature should cover the timestamp and the raw body, and the receiver should reject a timestamp outside a tolerance, so a captured request cannot be replayed later.",
+      "An error code is part of the contract. Clients branch on it, so renaming insufficient_funds breaks retry logic in the same way that a renamed field breaks parsing.",
+      "Times and amounts need one wire format: RFC 3339 timestamps in UTC and integer minor units with a currency code. A locale-formatted number is read differently by each client."
+    ],
+    "task": "A partner integration of about 400 clients uses GET /orders with offset pages. The sort returns duplicate rows across pages, and the team needs a new filter. The orders table has 900 million rows. Decide what ships first, what the old behaviour does, and how you retire it.",
+    "strong": "I ship the fix as a new cursor parameter and leave offset paging unchanged, because existing clients depend on it. The cursor is keyset on (created_at, id), backed by a matching index, so each page costs about the same at any depth. The offset form stays for an announced window, with a Sunset header on its responses. I log the client ID and the paging mode on every call, so I can see which of the 400 clients still use offset and contact them by name. The new filter ships only on the cursor path, which avoids doubling the test matrix. I remove offset paging only when the logs show no use for a full window.",
+    "trap": "Versioning the whole API for one paging fix, or retiring the old paging with no per-client usage data."
+  },
+  "questions": [
+    {
+      "q": "What must a 201 response contain, and what does the client do with it?",
+      "level": "junior",
+      "listening": "The candidate can follow a create through to the resource that now exists.",
+      "answer": "A 201 Created says the server made a new resource. The response should name it with a Location header that holds its URL, and the body usually holds the representation, so the client has the server's ID, defaults and timestamps without a second request. The client stores the ID and uses the Location URL for later reads and updates. If the body is missing, the Location header is the only way to find the record. I also check that a retry with the same idempotency key returns the same 201 and Location, and not a second resource. If the first attempt is still running, the server can answer 409 or wait, so the client needs a plan for both cases.",
+      "followups": ["What should a 202 Accepted response return for a long job?", "Should a retried create that finds the stored result return 201 or 200?"],
+      "redflags": ["Ignores the Location header", "Returns 200 for every successful call without thinking about the outcome"]
+    },
+    {
+      "q": "Why is a 200 response with an error in the body a problem, even if the client reads the body?",
+      "level": "junior",
+      "listening": "The candidate knows that intermediaries and monitoring read the status code first.",
+      "answer": "The client reads the body, but many other parts of the path read only the status. Retry middleware, caches, monitoring and load balancers treat a 200 as success. A cache can keep the error as a normal answer, and an alert based on 5xx responses never fires, so an outage looks healthy on the dashboard. The status code is the shared signal, and the body is the detail. I return 4xx for a client mistake and 5xx for a server failure, and I keep the same error body shape for every route. A test for each error case asserts the status first, then the body.",
+      "followups": ["Which status would you use for a valid request that breaks a business rule?", "How do you handle a failure that should be a 503 but is returned as a 500?"],
+      "redflags": ["Says the body is enough for every consumer", "Returns 200 to avoid client errors"]
+    }
+  ]
+}

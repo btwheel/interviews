@@ -1,0 +1,251 @@
+{
+  "id": "observability-incidents",
+  "summary": "Metrics, logs and traces with bounded cardinality, symptom-based alerts, and an incident process that ends in a blameless postmortem.",
+  "signal": "You match each signal to the question it answers, you alert on what users feel, and you run an incident by roles before anyone starts debugging.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Metrics aggregate numbers over time, traces follow one request across services, and logs record single events.",
+      "Every unique combination of label values is a separate time series; unbounded labels such as user IDs make metrics expensive.",
+      "RED covers request-driven services (rate, errors, duration); USE covers resources (utilisation, saturation, errors).",
+      "Head sampling decides before a request finishes, so tail sampling is the way to keep the rare error traces.",
+      "Page on user-visible symptoms such as SLO burn, and treat CPU or disk as causes that belong on dashboards unless they stop service.",
+      "A blameless postmortem records conditions and actions, not the names of the people involved."
+    ],
+    "explain": [
+      "Why a trace ID in both spans and log lines turns three separate tools into one investigation.",
+      "What tail sampling costs in memory and latency, and when that cost is worth paying.",
+      "How symptom alerts and cause alerts divide the work between paging and dashboards.",
+      "How an incident commander changes the first ten minutes, and why mitigation comes before root cause."
+    ],
+    "lookup": [
+      "The metric and label naming rules in the Prometheus practices guide.",
+      "The attribute names in the OpenTelemetry semantic conventions for HTTP and database spans.",
+      "The alert expressions and windows in the SRE Workbook burn-rate chapter.",
+      "Your vendor's retention periods and per-series pricing."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Monitoring distributed systems",
+      "why": "Defines the four golden signals and argues for symptom-based paging, which most alert debates come back to.",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "source": "Google SRE book"
+    },
+    {
+      "topic": "Multi-window, multi-burn-rate alerts",
+      "why": "Shows how to page on fast budget spend and ticket slow leaks, with the arithmetic written out.",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "source": "Google SRE Workbook"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "cardinality",
+      "meaning": "The number of distinct time series a metric creates from its label values.",
+      "say": "We removed customer_id from the histogram, because its cardinality grew with every new customer."
+    },
+    {
+      "term": "RED method",
+      "meaning": "A dashboard pattern for request-driven services: rate, errors and duration.",
+      "say": "The first dashboard for the orders service follows RED, so we can see load, failures and latency together."
+    },
+    {
+      "term": "USE method",
+      "meaning": "A pattern for resources: utilisation, saturation and errors for each one.",
+      "say": "Connection pool saturation is the signal that warned us before the database CPU looked busy."
+    },
+    {
+      "term": "span",
+      "meaning": "One timed operation inside a trace, with a name, timing and attributes.",
+      "say": "The span for the payment call shows the wait, so we know the delay is outside our service."
+    },
+    {
+      "term": "trace ID",
+      "meaning": "An identifier shared by every span and log line of one request.",
+      "say": "Every log line carries the trace ID, so I can jump from the slow span to the error message."
+    },
+    {
+      "term": "tail sampling",
+      "meaning": "Deciding whether to keep a trace after all its spans are complete.",
+      "say": "Tail sampling keeps every trace with an error, even though we keep only a small share of the rest."
+    },
+    {
+      "term": "OpenTelemetry",
+      "meaning": "A vendor-neutral set of APIs, SDKs and a protocol for metrics, logs and traces.",
+      "say": "We instrument with OpenTelemetry, so the choice of storage can change without touching the code."
+    },
+    {
+      "term": "symptom alert",
+      "meaning": "An alert on something users feel, such as failed requests or a fast-burning error budget.",
+      "say": "We page on the SLO burn rate, because a full CPU alone does not tell us that anyone is hurt."
+    },
+    {
+      "term": "incident commander",
+      "meaning": "The person who coordinates an incident and makes the decisions, without necessarily fixing the problem.",
+      "say": "The incident commander decides who debugs and what we tell customers, so the engineers can focus."
+    },
+    {
+      "term": "blameless postmortem",
+      "meaning": "A written review of an incident that finds the conditions behind it, without blaming a person.",
+      "say": "The postmortem found that no alert covered the queue, which was a gap in the system, not in a person."
+    },
+    {
+      "term": "saturation",
+      "meaning": "How much of a resource's capacity is in use beyond what it can serve, often shown as a queue.",
+      "say": "A growing queue is saturation, and it warns us earlier than a CPU reading at 100 percent."
+    }
+  ],
+  "ai": {
+    "scenario": "Orders latency rose after a release, and the team has no dashboard for the new code path. You will ask an assistant to design the instrumentation and the alerts for that one path.",
+    "context": [
+      "The route, its callers and the downstream calls it makes",
+      "Your metrics back end and its limit on active series",
+      "The SLO for this path and what counts as a failed request",
+      "The fields that must never appear in logs, such as personal data and tokens",
+      "The on-call rota and the alert rules that already exist"
+    ],
+    "weak": "Add monitoring to the orders service so we can see what is going on.",
+    "strong": "Act as a monitoring reviewer. Propose instrumentation for one path, not the whole service.\n\nPath: POST /orders in the orders service (Go, OpenTelemetry SDK, Prometheus-compatible metrics).\nCallers: web checkout and the mobile app. Downstreams: pricing (HTTP), inventory (gRPC), PostgreSQL.\nSLO: 99.9 percent of POST /orders succeed in under 1 s, over 30 days.\nSeries budget: at most 5,000 active series for this path.\nNever log: email addresses, card data, auth tokens, full request bodies.\n\nOutput:\n1. Metrics: name, type, unit, and every label with its allowed values. Reject any label whose values are unbounded.\n2. Spans: the names I need to see the slow hop.\n3. Log fields: what to log per request, and the trace ID field.\n4. Two alerts, each tied to the SLO, with the window, the threshold and the action an on-call engineer takes.\n\nIf a fact is missing, ask. Do not choose a threshold without a baseline.",
+    "why": [
+      "The path, the SLO and the series budget give the model real limits to design against.",
+      "Asking for the allowed values of each label targets the cardinality mistake before it ships.",
+      "The never-log list names the fields, so the output can be checked line by line.",
+      "Asking for the action behind each alert forces every alert to be useful to the on-call engineer."
+    ],
+    "checks": [
+      "Did you name one path, not the whole service?",
+      "Did you give the SLO with its threshold and window?",
+      "Did you state a series budget?",
+      "Did you list the fields that must never be logged?",
+      "Did you ask for the action behind each alert?",
+      "Did you tell the model to ask when a baseline is missing?"
+    ],
+    "verify": [
+      "Load test the path and count the active series in the metrics store, then compare the count with the budget.",
+      "Send one test request and confirm the same trace ID appears on the span and on the log line.",
+      "Search the diff for every log statement and check its fields against the never-log list.",
+      "Inject an error rate in staging and confirm the alert fires within the window you set.",
+      "Ask someone outside the team to follow the alert's runbook link and report where they got stuck."
+    ],
+    "human": [
+      "Which failures are worth waking someone for, and which can wait until the morning.",
+      "How long logs and traces are kept, a decision that depends on legal and cost limits.",
+      "Who may read traces that contain customer data."
+    ]
+  },
+  "find": [
+    {
+      "need": "How to name metrics and labels",
+      "how": "Read the naming practices and check each proposed label against them before you add it.",
+      "url": "https://prometheus.io/docs/practices/naming/",
+      "source": "Prometheus"
+    },
+    {
+      "need": "What each OpenTelemetry signal is for",
+      "how": "Read the signals overview and note which signal answers which question in your design.",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "source": "OpenTelemetry"
+    },
+    {
+      "need": "Which alerts should page",
+      "how": "Read the chapter on monitoring distributed systems and its advice on symptoms over causes.",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "source": "Google SRE book"
+    },
+    {
+      "need": "How to write a blameless incident review",
+      "how": "Read the postmortem chapter and compare its format with your team's template.",
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "source": "Google SRE book"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How do you decide what to alert on?",
+      "level": "mid",
+      "listening": "You start from the user's experience and let the alert protect a symptom.",
+      "answer": "I start from what the user experiences. For a service with an SLO, the alert is a burn rate: how fast the service spends its error budget. If errors are consuming the budget quickly, someone should act now, so that alert pages. A slow leak of errors gets a ticket rather than a page. CPU, memory and disk are causes, and I keep them on dashboards, because a high CPU reading is not harm by itself. The exception is a hard limit that stops service, such as a full disk, which pages because the outcome is certain. Each alert links to a runbook that says what the on-call engineer does next. The trade-off is that a symptom alert can fire later than a cause alert, so the cause dashboards stay useful for diagnosis.",
+      "followups": [
+        "What do you do with an alert nobody has acted on for a month?",
+        "How would you set the windows for a burn-rate alert?"
+      ],
+      "redflags": [
+        "Pages on every resource threshold",
+        "Has no runbook for its alerts"
+      ]
+    },
+    {
+      "q": "A trace shows a 900 ms gap with no span inside it. What do you check?",
+      "level": "senior",
+      "listening": "You suspect missing instrumentation before you suspect the code.",
+      "answer": "A gap with no span usually means work happened that nobody instrumented. First I check whether the service was waiting on a thread pool, a lock or the garbage collector, because those do not create outbound calls and often hide in the parent span. Then I check the context propagation: if the trace context was not passed to a background thread or a queue consumer, the work appears as a separate trace or as nothing. Next I look at the log lines for that trace ID, which may show the lock or the pause. Finally I add a span around the suspect section and reproduce it under load. The trade-off is that extra spans add overhead, so I add them only at the boundary I need to explain.",
+      "followups": [
+        "How do you pass the trace context to a queue consumer?",
+        "Which resources do you check first for a pause?"
+      ],
+      "redflags": [
+        "Assumes the network is slow without evidence",
+        "Adds spans everywhere by default"
+      ]
+    },
+    {
+      "q": "What makes a label dangerous in a metrics store?",
+      "level": "mid",
+      "listening": "You understand that each label value creates storage and query cost.",
+      "answer": "Each unique combination of label values creates a separate time series that the store must keep and query. A label that takes a few values, such as status class or region, adds a small, fixed cost. A label that takes millions of values, such as a user ID, a raw URL or an order number, creates millions of series. Storage grows, queries slow down, and the bill follows. Some stores also struggle to keep recent series in memory, so dashboards become slow exactly when you need them. The fix is to keep high-cardinality values in traces or logs, where each event carries them, and to use route templates such as /orders/{id} in metrics.",
+      "followups": [
+        "How would you find an existing high-cardinality metric?",
+        "When is a high-cardinality label worth it?"
+      ],
+      "redflags": [
+        "Thinks labels are free",
+        "Puts user IDs in every metric"
+      ]
+    },
+    {
+      "q": "Walk me through how you run an incident that is still open.",
+      "level": "senior",
+      "listening": "You coordinate people and reduce impact first, and you keep an accurate timeline.",
+      "answer": "First I make sure there is an incident commander, one person who decides and communicates, and a scribe who writes a timeline with times. The commander does not have to debug. I ask the responders for a short status: what users see, what changed recently, and what they are trying. The first goal is mitigation: roll back the release, shed the traffic, or switch the flag, whatever reduces user impact fastest, even before the root cause is known. Communication goes out on a fixed cadence, even when the update is just that we are still working. When the impact is over, the commander closes the incident and schedules a blameless postmortem within days. The trade-off is that mitigation can hide evidence, so the scribe records the state before each change.",
+      "followups": [
+        "What do you do if the rollback itself fails?",
+        "When do you bring in a second team?"
+      ],
+      "redflags": [
+        "Starts with root cause analysis",
+        "No one owns communication with users"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "OpenTelemetry documentation",
+      "url": "https://opentelemetry.io/docs/",
+      "source": "OpenTelemetry",
+      "why": "Concepts, language guides and the collector, in one place."
+    },
+    {
+      "kind": "docs",
+      "title": "Prometheus instrumentation best practices",
+      "url": "https://prometheus.io/docs/practices/instrumentation/",
+      "source": "Prometheus",
+      "why": "Which metrics to expose and how to keep them cheap to store and query."
+    },
+    {
+      "kind": "docs",
+      "title": "Alerting on SLOs",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "source": "Google SRE Workbook",
+      "why": "The multi-window burn-rate alerts, written out with the arithmetic."
+    },
+    {
+      "kind": "docs",
+      "title": "OpenTelemetry semantic conventions",
+      "url": "https://opentelemetry.io/docs/concepts/semantic-conventions/",
+      "source": "OpenTelemetry",
+      "why": "Standard attribute names, so spans and logs match across services."
+    }
+  ]
+}

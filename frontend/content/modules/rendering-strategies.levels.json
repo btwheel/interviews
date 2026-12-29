@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You decide what a crawler and a slow phone see in the first HTML, and you know which code runs on the server and which runs in the browser.",
+    "know": [
+      "A crawler that does not run JavaScript indexes only the first HTML response, so a title or text that appears only after `useEffect` may never be indexed.",
+      "An `<a href>` navigates before JavaScript loads, while a `<button>` with only a click handler does nothing until the script runs. Use a link for navigation.",
+      "A missing page that returns status 200 with a 'not found' message is a soft 404. Search engines may index it as content, so the server must send 404.",
+      "Props passed from a Server Component to a Client Component are serialised into the page, so a field the client does not need must stay on the server.",
+      "A `fetch` inside a Server Component runs on the server, so an API key read there stays out of the browser bundle, unless the code passes it down as a prop."
+    ],
+    "task": "A marketing page is built with React. Its headline and product list come from `useEffect` fetches. A plain HTTP fetch of the page returns an empty `<main>` and the default title.",
+    "strong": "The plain fetch shows what a crawler gets: the first HTML has no content, so the data loads only in the browser. I move the data calls to the server, either in a Server Component or in the route's server loader. Then the first response contains the headline, the product list and the title. I keep the interactive part, such as an add-to-cart button, as a client component, and I pass it only the fields it needs. I check the fix with curl, confirming the headline appears in the raw HTML, and then with the rendered view in Search Console's URL inspection.",
+    "trap": "Setting the title or the meta description in a client effect, which the crawler still does not see in the first response."
+  },
+  "mid": {
+    "bar": "You choose the rendering mode and cache rule for a route, and you can say how stale each part may be and where the first byte waits.",
+    "know": [
+      "`renderToPipeableStream` from `react-dom/server` calls `onShellReady` when the shell is complete, so the response can start before slow Suspense boundaries resolve.",
+      "Waiting for `onAllReady` instead turns streaming back into one wait for the whole page. Crawlers and some bots get a complete page that way, but users lose the early shell.",
+      "A Suspense boundary without a fallback renders nothing while it waits. A fallback taller than the final content shifts the layout when the content replaces it, which raises CLS.",
+      "`Vary: Cookie` on a shared-cache response stores one copy per cookie value. That is correct, but a cookie with a unique value per visitor makes the hit rate close to zero.",
+      "`stale-if-error=86400` (RFC 5861) lets a cache serve the old copy when the origin returns errors, so a short backend failure does not replace a page with an error."
+    ],
+    "task": "A product page is statically generated, and its price comes from an ERP that changes up to every 15 minutes. The business needs a changed price on the page within five minutes, and the ERP accepts at most one call per product per minute.",
+    "strong": "I would not regenerate on every visit, and I would not depend on the static HTML alone. The page revalidates on a fixed interval of 300 seconds, so the worst case is five minutes stale, which meets the requirement. Each product's ERP call then happens at most once every five minutes, below the one-per-minute limit. For a faster correction, the ERP calls an authenticated on-demand purge for the changed product when its price changes. The page holds no personal data, so a shared cache can keep it. I measure the real stale window by changing a test price and polling the page until it updates, and I report that delay.",
+    "trap": "Choosing server rendering for every request because it is always fresh, which adds an ERP call per visit and slows the page for every visitor."
+  },
+  "senior": {
+    "bar": "You split a route into cache-safe and personal parts, decide which slow dependency may delay the first byte, and measure what users get.",
+    "know": [
+      "A shell that waits for an auth check delays the first byte for every visitor, including those whose content is public. The auth check belongs inside a Suspense boundary, not in the shell.",
+      "A client component's imports are downloaded and run on that route, even when the component sits below the fold. A 200 KB charting library imported there costs the page whether or not the chart is visible.",
+      "A cache key built from the full URL, including tracking parameters, stores one copy per campaign identifier. Strip known tracking parameters before the key is built to keep the hit rate high.",
+      "A purge on publish removes a known change at once, while `stale-while-revalidate` covers a purge that was missed or an origin that is slow. The two solve different problems and need separate tests.",
+      "In a streamed route, time to first byte is the time to the shell. Measure it per route at p75 from real users, because a cold cache can make the shell far slower than the test you ran on a warm one."
+    ],
+    "task": "An article route is server-rendered, and its time to first byte is 1.8 seconds at p75. The page waits for three requests: the article in 90 ms, related articles in 1.2 seconds and comments in 700 ms. Editors publish several updates an hour. Comments show each signed-in reader's own vote state.",
+    "strong": "I split the route at the data. The article and its metadata form the shell, and the origin sends `s-maxage` and `stale-while-revalidate` so the CDN caches it. The publish action purges that URL, so an edit appears at once. Related articles and comments go behind their own Suspense boundaries, so the shell is sent as soon as the article arrives. The signed-in vote state loads through a private browser request, so no personal data sits in the shared cache. I measure first byte at p75 per route from field data, because a warm test hides a cold cache. I would revisit the design if purges fail and stale articles stay visible past the window.",
+    "trap": "Moving the whole article to client rendering to remove the server wait, which moves the cost to the phone and hides the text from crawlers."
+  },
+  "questions": [
+    {
+      "q": "How do you check what a search engine sees on a client-rendered page?",
+      "level": "junior",
+      "listening": "The candidate compares the raw HTML with the rendered page, and knows where to see what a crawler indexes.",
+      "answer": "I start with the raw HTML, because that is what a crawler gets before it runs any script. I fetch the URL with curl or view the source in the browser, and I check that the headline, the main text and the title are present. If they are missing, the content depends on JavaScript. Then I use the URL inspection tool in Search Console, which shows the crawled HTML and the rendered page, so I can compare what Google's renderer produced. If the content appears only in the rendered version, the crawler needs a second pass to index it, which delays indexing. The fix is to move the data fetch to the server, so the first response already contains the content.",
+      "followups": [
+        "What would you check if the rendered page has the content but the raw HTML does not?",
+        "Which tool checks what a server returns without running any JavaScript?"
+      ],
+      "redflags": [
+        "Checks only the browser's rendered page",
+        "Assumes every search engine renders JavaScript the same way"
+      ]
+    },
+    {
+      "q": "What does onShellReady mean for a streaming server, and why would you wait for onAllReady for some requests?",
+      "level": "mid",
+      "listening": "The candidate knows the streaming callbacks and can pick a policy by the kind of client.",
+      "answer": "In `renderToPipeableStream`, `onShellReady` fires when the app shell has rendered, meaning everything outside the Suspense boundaries. I can start the response at that point, so the browser receives the header and the layout while slow sections are still waiting. `onAllReady` fires after every boundary has finished, so it is a single wait for the whole page. I would wait for it for a request from a crawler or a bot that reads only one complete document, or for a page where a partial page would be wrong, such as a legal notice that must not show without its text. For normal browser traffic the shell is the right trigger. I measure both policies with time to first byte and the time to the last byte, because the choice trades early paint against complete HTML.",
+      "followups": [
+        "What happens if a boundary throws after the shell has been sent?",
+        "How do you tell a bot from a browser for this choice?"
+      ],
+      "redflags": [
+        "Says streaming always makes pages slower",
+        "Cannot explain what the shell contains"
+      ]
+    }
+  ]
+}

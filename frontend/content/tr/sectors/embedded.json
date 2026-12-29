@@ -1,0 +1,338 @@
+{
+  "id": "embedded",
+  "title": "Gömülü ve kiosk arayüzleri",
+  "summary": "Kiosklarda, bilet makinelerinde ve panellerde çalışan tarayıcı ekranları. Az bellek, eski bir motor, zayıf ağlar ve cihazı yeniden başlatacak kimse yok.",
+  "different": [
+    {
+      "what": "Bellek sabit bir bütçedir",
+      "code": "Bir kiosk birkaç yüz megabaytı sürücüleri, supervisor'ı ve tarayıcısıyla paylaşır. Her önbelleği sınırla, resimleri panelin piksellerine göre boyutlandır ve bir ekran kaldırıldığında dinleyicileri sök. Sekiz saat kullanımdan sonra heap'i kontrol et; yavaş bir sızıntı on dakikalık bir testte görünmez."
+    },
+    {
+      "what": "Tarayıcı motorunu satıcı belirler",
+      "code": "Motor, bir geliştirici dizüstü bilgisayarındakinden yıllarca eski olabilir ve yalnızca yeni bir cihaz imajıyla değişir. Her özelliği çalışma zamanında algıla ve bir yedek tut. Cihazın kullandığı motor sürümünde test et ve açılışta motor sürümünü log'a yaz; böylece bir hata raporu sürümü adıyla anar."
+    },
+    {
+      "what": "Güç ve ağ iş ortasında kesilir",
+      "code": "Bir panel iki yazma arasında elektriğini kaybedebilir. Her satışı fişi yazdırmadan önce bir sıra numarasıyla IndexedDB'ye kaydet ve yeniden başlatmadan sonra kuyruğu sırayla oynat. localStorage küçüktür ve senkron çalışır; yalnızca ayarları tutar."
+    },
+    {
+      "what": "Girdi bir fare ve klavye değildir",
+      "code": "Cihazda yalnızca bir dokunmatik ekran, bir uzaktan kumanda ya da tuş gibi yazan bir barkod okuyucu olabilir. Her eylem odak sırasıyla ve Enter ya da ok tuşlarıyla ulaşılabilir olmalıdır. Bir tarama, operatör ürünü görmeden formu asla göndermez."
+    },
+    {
+      "what": "Donanım yerel bir köprünün arkasında durur",
+      "code": "Kart okuyucu ve yazıcıya localhost üzerindeki bir servis aracılığıyla ulaşılır. Her çağrıya bir zaman aşımı ver, cihaz durumunu ekranda göster ve köprü işi onaylamadan bir fişi asla yazdırılmış olarak işaretleme."
+    },
+    {
+      "what": "Cihaza kimse yürüyerek ulaşamaz",
+      "code": "Bir supervisor, kalp atışı durduğunda sayfayı yeniden başlatır. Güncellemeler önce küçük bir cihaz grubuna gider. Cihaz bir önceki imajı ikinci bir slotta tutar; böylece başarısız bir açılış bilinen iyi bir sisteme döner."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Cyber Resilience Act, Regulation (EU) 2024/2847",
+      "region": "Avrupa Birliği",
+      "changes": "Dijital öğeleri olan bağlantılı bir ürün, destek süresi boyunca güvenlik güncellemeleri almalı ve aktif olarak sömürülen açıklıkları bildirmelidir. Bildirim 11 Eylül 2026'da başlar ve çoğu yükümlülük 11 Aralık 2027'den itibaren geçerlidir. Güncelleme yolu, imzalama ve destek penceresi ürün gereksinimleri olur.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Radio Equipment Directive, Delegated Regulation (EU) 2022/30",
+      "region": "Avrupa Birliği",
+      "changes": "Wi-Fi ya da hücresel kiosk gibi internete bağlı radyo cihazları, 1 Ağustos 2025'ten itibaren geçerli siber güvenlik gerekliliklerini karşılamalıdır. Arayüz için bu genellikle ekranda varsayılan kimlik bilgisi olmaması ve yayın derlemesinde hata ayıklama menüsü kalmaması demektir. Ekini uyum sorumlunuzla kontrol edin.",
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2022/30/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "European Accessibility Act, Directive (EU) 2019/882",
+      "region": "Avrupa Birliği",
+      "changes": "Bilet ve ödeme makineleri gibi self-servis terminaller 28 Haziran 2025'ten itibaren kapsamdadır. Ekranda okunabilir metin, kesin işaretleme gerektirmeden kullanım ve ödeme adımı dahil her adımda net hata mesajları olmalıdır.",
+      "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "watchdog",
+      "meaning": "Bir bileşen bildirmeyi durdurduğunda onu yeniden başlatan bir zamanlayıcı ya da supervisor.",
+      "say": "Kalp atışı durduğunda supervisor sayfayı yeniden başlatır; böylece istasyon bir teknisyen gelmeden yeniden açılır."
+    },
+    {
+      "term": "heartbeat",
+      "meaning": "Bir bileşenin hâlâ kendi olay döngüsünde çalıştığını kanıtlayan düzenli bir mesaj.",
+      "say": "Sayfa bir zamanlayıcıyla kalp atışı gönderir; supervisor sabit bir pencere içinde bir tane bekler."
+    },
+    {
+      "term": "kiosk mode",
+      "meaning": "Adres çubuğu ve operatör için çıkış yolu olmayan, kilitli tam ekran tarayıcı modu.",
+      "say": "Kiosk modunda her çıkış yolu bizim kodumuzdadır; bu yüzden her birini test ederiz."
+    },
+    {
+      "term": "offline queue",
+      "meaning": "Bağlantı geri geldiğinde sırayla gönderilen, kalıcı bir eylem listesi.",
+      "say": "Her satış, fiş yazdırılmadan önce bir sıra numarasıyla çevrimdışı kuyruğa girer."
+    },
+    {
+      "term": "IndexedDB",
+      "meaning": "Yapılandırılmış kayıtlar için bir tarayıcı veritabanı; eşzamansız okunur ve yazılır.",
+      "say": "Satışları IndexedDB'de tutarım; çünkü yeniden başlatmadan sağ kalır ve render'ı bloke etmez."
+    },
+    {
+      "term": "service worker",
+      "meaning": "Sayfadan ayrı çalışan ve ağ isteklerine yanıt verebilen bir script.",
+      "say": "Service worker ağ kapalıyken önbelleğe alınmış kabuğu sunar, ama satışlar bu önbellekte asla durmaz."
+    },
+    {
+      "term": "staged rollout",
+      "meaning": "Sağlık kontrollerinden geçtikten sonra daha geniş gruplara gönderilen, önce küçük bir cihaz grubuna giden bir sürüm.",
+      "say": "Bir istasyonu güncelleriz, kalp atışı verisini bir gün izleriz, sonra devam ederiz."
+    },
+    {
+      "term": "A/B image slots",
+      "meaning": "Yeni sistem önyüklenir ve yeni sistem sağlıklı kanıtlanana kadar eskisini tutan iki tam sistem imajı.",
+      "say": "Yeni imajın açılış kontrolü başarısız olursa cihaz bir teknisyen olmadan önceki slota döner."
+    },
+    {
+      "term": "spatial navigation",
+      "meaning": "Odağı yönlere göre taşımak; bir uzaktan kumanda ya da anahtar bu şekilde çalışır.",
+      "say": "Uzaktan kumandada odak yönlere göre hareket eder; bu yüzden her ekranın mantıklı bir başlangıç odağı olmalıdır."
+    },
+    {
+      "term": "feature detection",
+      "meaning": "Bir API'yi çağırmadan önce çalışma zamanında çalışıp çalışmadığını kontrol etmek.",
+      "say": "Sürüm dizgisi bu cihazda neyin çalıştığını söylemez; bu yüzden sürüm yerine özellik algılama kullanırım."
+    },
+    {
+      "term": "hardware bridge",
+      "meaning": "Ön yüzü bir sürücüye bağlayan ve küçük bir API ile cihazı sayfaya açan yerel bir servis.",
+      "say": "Kart okuyucu yerel bir köprünün arkasında durur; bu yüzden sayfa bir istek gönderir ve bir zaman aşımıyla bekler."
+    },
+    {
+      "term": "heap growth",
+      "meaning": "Bir sayfanın uzun bir çalışmada ayırmaya devam ettiği ve hiç serbest bırakmadığı bellek.",
+      "say": "Sekiz saat sonra heap büyümüştü; satış ekranının hiç kaldırmadığı dinleyicileri aradım."
+    }
+  ],
+  "modules": [
+    {
+      "id": "javascript-runtime",
+      "twist": "Zayıf bir CPU, görünür bir süreyi çöp toplamaya harcar. Her karede ayırma yapmaktan kaçın, sıkı döngülerde dizileri yeniden kullan ve birçok zamanlayıcı yerine tek bir zamanlayıcı kullan. Ekran kapandıktan sonra tüm sipariş listesini canlı tutan bir closure burada bir sızıntıdır."
+    },
+    {
+      "id": "rendering-strategies",
+      "twist": "Yalnızca operatörün gördüğünü çiz. Birkaç yüz ürünlük bir liste, görünür aralığın kaydırma ofsetinden hesaplanabilmesi için sabit satır yüksekliğiyle pencereli bir liste kullanır. Yerel varlıklar önce önbelleğe alınır, çünkü yavaş olan şey ağdır."
+    },
+    {
+      "id": "state-data",
+      "twist": "Cihaz, gönderilmemiş işlerin kuyruğuna sahiptir. Stok ve fiyatlar sunucuya aittir. Kuyruktaki her öğe gönderilir, onaylanır ya da reddedilir ve reddedilen bir öğe sonsuza kadar yeniden denemek yerine operatöre bir neden gösterir."
+    },
+    {
+      "id": "accessibility",
+      "twist": "Uzaktan kumanda ya da anahtarla kullanım, ızgarayı izleyen bir odak sırası gerektirir. Metin bir kol boyu uzaklıktan okunabilir kalmalıdır ve bir ödemenin tamamlandığını yalnızca bir ses bildirmemelidir."
+    },
+    {
+      "id": "security",
+      "twist": "Bir kiosk halka açık bir yerde durur. Yayın derlemelerinde tarayıcıyı kilitle, geliştirici araçlarını ve bağlam menüsünü devre dışı bırak, varsayılan parolaları kaldır ve taranan her kodu güvenilmeyen girdi say. Köprü çağrıları yalnızca sayfanın kendi kaynağından kabul eder."
+    },
+    {
+      "id": "testing",
+      "twist": "Yazma ile fiş arasında elektrik kesintisini, kırk dakikalık bir ağ kesintisini ve hiç yanıt vermeyen bir köprüyü test et. Gerçek motor derlemesinde sabit bir betikle sekiz saatlik bir soak testi çalıştır ve başlangıç ile bitiş arasında heap'i karşılaştır."
+    },
+    {
+      "id": "performance",
+      "twist": "Hedef cihazda sabit bir betikle ölç. Satış ekranında kare süresini ve soğuk açılıştan sonra ilk kullanılabilir ekrana kadar geçen süreyi izle. Bir geliştirici dizüstü bilgisayarındaki profil, yavaş bir paneli çok az şey anlatır."
+    },
+    {
+      "id": "system-design",
+      "twist": "Önce filoyu çiz: cihaz, supervisor, köprü, güncelleme sunucusu ve telemetri. Sonra hata yollarını; çünkü ilk soru, bir parça durduğunda operatörün ne gördüğüdür."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Kioskta 400 öğelik bir bilet listesi saniyede yaklaşık 8 kare ile kayıyor, ama dizüstü bilgisayarda akıcı. Olası nedeni ve ilk düzeltmeyi açıkla.",
+      "strong": "Olası neden, sayfanın 400 satırın tamamını oluşturup yerleştirmesi; bu yüzden her kaydırma adımı operatörün hiç görmediği iş yapıyor. İlk düzeltme, yalnızca görünen pencerideki satırları ve küçük bir tamponu render etmektir. Sabit satır yüksekliği bu pencereyi kaydırma ofsetinden kolayca hesaplatır. Ayrıca kaydırma işleyicisi içinde düzen özelliklerini okuyan kodu ararım, çünkü her okuma yeni bir düzen hesaplamasını zorlayabilir. Değişiklik yapmadan önce izi cihazın kendisinde kaydederim, çünkü bir dizüstü bilgisayar yavaş kısmı gizler. Değişiklikten sonra aynı cihazda, aynı kaydırma betiğiyle kare süresini ölçerim. Kareler hâlâ düşüyorsa bir sonraki şüphelim tam boyutta çözülen küçük resimler olur; bu yüzden resimleri panele göre boyutlandırırım.",
+      "followups": [
+        "Sabit satır yüksekliği pencereyi neden hesaplamayı kolaylaştırır?",
+        "Düzeltmeyi dizüstü bilgisayarda değil, cihazda nasıl kanıtlarsın?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Bir istasyonun ağı sabah yoğunluğunda yirmi dakika kopuyor. Operatörler bilet satmaya devam etmeli ve bir kart ödemesi asla iki kez çekilmemeli. Kiosk ne yapmalı?",
+      "strong": "Satışlar kesinti sırasında cihazda kalır. Her satış, fiş yazdırılmadan önce bir cihaz kimliği, bir sıra numarası ve bir idempotency key ile IndexedDB'ye yazılır; böylece yeniden başlatma onu kaybettiremez. Kart ödemeleri ödeme terminali ve acquirer gerektirir; bu yüzden terminal çevrimdışıyken ekran kart ödemesini kullanılamaz gösterir. Nakit ve geçiş kartı satışları sürer. Ödeme sağlayıcısı çevrimdışı bir kart onayına izin verilip verilmeyeceğine karar verir ve tasarımım bunun izin verilmediğini varsayar. Bağlantı geri geldiğinde kuyruk sırayla oynatılır, sunucu her anahtar için kayıtlı sonucu döndürür ve her öğe ekranda onaylanmış ya da reddedilmiş olur. Tekrar oynatma sırasında ağı keserek ve bir yazma ile fiş arasında elektriği keserek test ederim.",
+      "followups": [
+        "Çevrimdışı bir kart onayına kimin izin verdiğine kim karar verir?",
+        "Kesintinin ilk dakikasında operatör ne görür?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Üç ülkedeki 3.000 kiosktan oluşan bir filoda, bir donanım modelinde bir güncellemeden sonra dokunmatik katman bozuluyor. Yayılımı ve kurtarmayı belirle.",
+      "strong": "Bilinen durum şu: hata bir imajdan sonra tek bir donanım modelinde ortaya çıkıyor ve bir geri alma yolu var. Yayılımı o modele durdururum ve cihazı önceki slotta bırakırım. Sonra herhangi bir şeyi genişletmeden önce aynı hatanın diğer modellerde olup olmadığını açılış sayaçlarından ve kalp atışı verisinden kontrol ederim. Geri alma, bir teknisyene verilen bir talimat değil, supervisor'ın yaptığı bir durum değişikliğidir; bu yüzden hâlâ sahada olan en eski imajda test ederim. Bir sonraki sürümden önce bir koruma tanımlarım: yeni slot belirli bir süre sağlıklı kalp atışı ve geçen bir dokunmatik öz testi bildirmelidir, yoksa cihaz eski slota döner. Bedeli yavaş bir yayılım ve imzalanıp test edilmesi gereken iki imajdır. Aynı hata eski imajda da görünürse, bu benim görüşümü değiştirir; çünkü sorun güncellemede değil donanımda ya da bir sürücüde demektir.",
+      "followups": [
+        "Araştırma sürerken eski imajda kaç cihazı tutarsın?",
+        "Düzeltmeyi tüm filoya aynı anda göndermek için hangi kanıt gerekir?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Bir tren istasyonunda dokunmatik ekran, kart okuyucu, fiş yazıcısı ve bir saate kadar çevrimdışı satış olan bir self-servis bilet kiosku için yazılımı tasarla.",
+    "requirements": [
+      "Nakit ve kartla bilet satmak; ağ kapalıyken nakit satışlarını sürdürmek",
+      "Bir çökme ya da elektrik kesintisinden sonra bir satışı kaybetmeden kurtarmak",
+      "Yalnızca dokunmatik ekranla, yardım için bir personel uzaktan kumandasıyla çalışmak",
+      "Yazılımı aşamalı olarak, önceki imaja geri alma seçeneğiyle güncellemek",
+      "Operasyon merkezine, kişisel veri olmadan sağlık ve arıza bilgisi bildirmek"
+    ],
+    "decisions": [
+      "Bir supervisor tarayıcıyı kiosk modunda başlatır ve kalp atışları kaçtığında yeniden başlatır",
+      "Her satış, IndexedDB'de bir sıra numarası ve bir idempotency key ile yalnızca eklenebilen bir kayıttır",
+      "Kart yetkilendirmesi ödeme terminalinde gerçekleşir; sayfa yalnızca terminalin bildirdiği durumu gösterir",
+      "Yazıcı ve kart okuyucu yerel bir köprünün arkasında durur; zaman aşımları ve cihaz başına bir durum makinesiyle",
+      "İki imaj slotu: yenisi yalnızca açılış kontrolü ve kalp atışı geçtikten sonra tutulur"
+    ],
+    "failures": [
+      "Kart onayından sonra ama satış kaydından önce elektrik kesilir: terminal onayı tutar ve yeniden başlatmada bir mutabakat işi onu eşleştirir",
+      "Yazıcı sıkışır: satış kayıtlı kalır, fiş yazdırılmadı olarak işaretlenir ve operatör yeniden yazdırabilir",
+      "Render döngüsü donar ama işlem yaşar: kalp atışları durur ve supervisor sayfayı yeniden başlatır",
+      "Yeni bir imaj açılır ama dokunmatik sürücü başarısız olur: açılış kontrolü başarısız olur ve cihaz önceki slota döner"
+    ],
+    "tradeoffs": [
+      "Çevrimdışı satışlar hizmeti korur ama riski mutabakata taşır",
+      "Supervisor, bakımını yapmanız gereken bir bileşen daha demektir ve ekranı yeniden başlatabilen tek şeydir",
+      "Aşamalı bir yayılım günler sürer; bu gecikme güvenli bir filo güncellemesinin bedelidir"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Çevrimdışı kuyruğun durumlarını ve yeniden oynatma kurallarını listelemek",
+      "Cihaz üzerindeki elektrik kesintisi testleri için bir kontrol listesi yazmak",
+      "Hiç temizlenmeyen zamanlayıcılar ve dinleyiciler için bir değişikliği incelemek"
+    ],
+    "never": [
+      "Kart numaraları, iz verisi ya da terminalin anahtarları; log'ların içinde de olsa",
+      "İstasyon kameralarından görüntüler ya da yolcuların seyahat kayıtları",
+      "Cihaz parolaları, imzalama anahtarları ya da bir istasyonun ağ anahtarları"
+    ],
+    "prompt": "Bir bilet kioskunun satış ekranını inceliyorsun. Bu, kiosk modunda kilitli bir tarayıcıda çalışan bir React uygulaması. Cihazın 1 GB belleği köprü ve supervisor ile paylaşılıyor. Her satış bir sıra numarasıyla IndexedDB'ye yazılır ve ağ geri geldiğinde kuyruk yeniden oynatılır. Donanım çağrıları 3 saniyelik zaman aşımıyla localhost üzerindeki yerel bir köprüye gider. Aşağıdaki tüm veriler uydurmadır.\n\n[satış ekranını, kuyruk modülünü ve köprü istemcisini yapıştır]\n\nÖnce bir satışın ulaşabileceği her durumu listele; kart onayı ile satış kaydı arasında elektrik kesilmesinden sonraki durum dahil. Sonra bir satışı kaydetmeden kaybedebilecek, kaydedilmemiş bir satış için fiş yazdırabilecek, ekran söküldükten sonra bir zamanlayıcıyı ya da dinleyiciyi canlı bırakabilecek ya da eski bir kalp atışının donmuş bir ekranı gizlemesine izin verecek her yolu bul. Her bulgu için tam satırı, cihazda yeniden üretme adımlarını ve en küçük düzeltmeyi ver. Bileşeni yeniden yazma. Kod sana gerekli bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Her bulguyu cihazda yeniden oynat; örneğin onaydan sonra ve kayıttan önce elektriği keserek",
+      "Sekiz saatlik bir soak testi çalıştır ve başlangıçtaki ile bitişteki heap'i karşılaştır",
+      "Bir fiş yazdırırken yazıcının fişini çek ve ekranın hangi durumu gösterdiğini kontrol et",
+      "Köprüyü on saniye durdur ve zaman aşımı mesajının göründüğünü doğrula"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Bir kiosk sayfasının neden kalp atışına ihtiyacı var ve kalp atışı durduğunda supervisor ne yapar?",
+      "level": "junior",
+      "listening": "Aday, bir sayfanın işlemi çalışmaya devam ederken donabileceğini bilir.",
+      "answer": "Bir sayfa, tarayıcı işlemi çalışmaya devam ederken donabilir. İşletim sistemi canlı bir işlem görür, bu yüzden basit bir işlem kontrolü bu arızayı kaçırır. Kalp atışı bunu çözer. Sayfa bir zamanlayıcıda kısa bir mesaj gönderir ve supervisor sabit bir pencere içinde bir tane bekler. Zamanlayıcı sayfanın kendi olay döngüsünde çalışır; bu yüzden sayfa takılırsa hiçbir kalp atışı gelmez. Pencere üst üste birkaç kez geçtiğinde supervisor tarayıcıyı kiosk modunda yeniden başlatır ve bir arıza kaydı yazar. Pencere, normal bir yavaşlamadan uzun olmalıdır; yoksa cihaz yoğun saatte bir döngüde yeniden başlar. Bunu, sayfayı bilerek uzun bir meşgul döngüyle bloke ederek ve yeniden başlatmayı ve log girdisini doğrulayarak test ederim.",
+      "followups": [
+        "Hangi pencereyi seçersin ve hangi durum onu çok kısa yapar?",
+        "Arıza kaydını kim okur?"
+      ],
+      "redflags": [
+        "Yalnızca işlemin çalışıp çalışmadığını kontrol eder",
+        "İlk kaçırılan mesajda yeniden başlatır"
+      ]
+    },
+    {
+      "q": "Tek girdi dokunmatik ekrandır, ama operatörler bir barkod okuyucu da kullanır. Satış ekranı bunu neyle farklı ele almalı?",
+      "level": "junior",
+      "listening": "Aday, okuyucunun hızlı bir klavye olduğunu ve odağın ve gönderimin açık olması gerektiğini görür.",
+      "answer": "Barkod okuyucu çok hızlı bir klavye gibi davranır. Rakamları yazar ve ardından Enter gönderir. Bir form alanı odaktaysa, operatör ürünü görmeden form gönderilebilir. Tarama girdisini kendi alanında tutar, her taramadan sonra ürün adını ve fiyatı gösterir ve yalnızca açık bir dokunuşta ya da görünür bir onayın ardından gelen Enter'da gönderirim. Dokunma hedefleri parmak için yeterince büyük olmalı ve hiçbir bilgi üzerine gelmeye bağlı olmamalıdır, çünkü dokunmatik ekranda üzerine gelme yoktur. Ayrıca odak sırasını kontrol ederim; böylece operatörün bir sonraki dokunuşu beklediği yere gider. Gerçek okuyucuyla ve gerçek panelle test ederim, çünkü sahte bir klavye olayı okuyucunun zamanlamasını göstermez.",
+      "followups": [
+        "Aynı biletin iki kez taranmasını nasıl önlersin?",
+        "Tarayıcı odak almadan önce okuyucu tuşlarını gönderirse ne olur?"
+      ],
+      "redflags": [
+        "Bir fare ve klavyenin olduğunu varsayar",
+        "Bilgi göstermek için üzerine gelmeye güvenir"
+      ]
+    },
+    {
+      "q": "Ağ kesintisinde nakit satışları sürmeli, ama kart satışları terminale ihtiyaç duyar. Kart seçeneğinin ne yapacağına nasıl karar verirsin?",
+      "level": "mid",
+      "listening": "Aday, yetkilendirme kararını doğru sahibine verir ve dürüst bir varsayılan seçer.",
+      "answer": "Çevrimdışı bir kart onayına ödeme sağlayıcısı karar verir; bu yüzden ön yüz bir kartı kendi başına onaylamamalıdır. Varsayılanım, terminalin yanıtı olmadan kiosktan kartla satış yapılmamasıdır; çünkü çift tahsilat ya da reddedilmiş bir ödemenin ödenmiş gibi gösterilmesi en pahalı hatadır. Sayfa önce terminale sorar ve terminalin bildirdiği durum, düğmenin neyi göstereceğine karar verir. Terminal çevrimdışıysa kart seçeneği tek bir net cümleyle ve operatörün tekrar deneyebileceği bir zamanla devre dışı bırakılır. Nakit kullanılabilir kalır. İşletme çevrimdışı kart satışı istiyorsa önce sağlayıcı sözleşmesi ve risk limitleri gelir. Sonra tasarım kart başına bir limit ve bir mutabakat işi ekler. Ödünü sunarım: bir kesintide kaçan satışlar ile sonrasında itirazlı ödemeler.",
+      "followups": [
+        "Çevrimdışı limitin miktarını kim belirler?",
+        "Operatör bir kart onayının yalnızca gönderildiğini değil, kaydedildiğini nasıl bilir?"
+      ],
+      "redflags": [
+        "Tarayıcının bir kartı kendi başına onaylamasına izin verir",
+        "Ödeme seçeneğini nedenini söylemeden devre dışı bırakır"
+      ]
+    },
+    {
+      "q": "Bir yazılım imajı fabrika testlerini geçiyor ama ilk geceden sonra iki istasyonda hata veriyor. Güncellemeyi, bunun yakalanacağı şekilde nasıl tasarlarsın?",
+      "level": "mid",
+      "listening": "Gerçek bir sağlık sinyaliyle aşamalı yayılım ve çalıştırılmış bir geri alma.",
+      "answer": "Fabrika testleri, bir imajın laboratuvarda açıldığını gösterir; farklı bir ağı ve aşınmış bir dokunmatik paneli olan bir istasyonda çalıştığını göstermez. Bu yüzden güncelleme aşamalı gider: önce bir istasyonda birkaç cihaz, sonra daha geniş bir grup. Bir sonraki aşama sağlık verisini bekler. Sağlık; açılış kontrolünün geçmesi, kalp atışının gelmeye devam etmesi ve dokunmatik öz testinin beklenen sonucu bildirmesi demektir. Cihaz eski imajı ikinci slotta tutar. Yeni imaj açılış kontrolünde başarısız olursa cihaz bir teknisyen olmadan eski slota döner. Geri almayı her donanım modelinde de çalıştırırdım; çünkü hiç çalışmamış bir geri alma yolu ikinci bir bilinmeyendir. Eski imajda da görünen bir hata planımı değiştirirdi; çünkü o zaman sorun güncellemede değil donanımda ya da bir serviste demektir.",
+      "followups": [
+        "Aşamalar arasında ne kadar beklersin?",
+        "Bir geri alma sırasında operatör ne görür?"
+      ],
+      "redflags": [
+        "Fabrika testlerini saha için kanıt sayar",
+        "Kimsenin çalıştırmadığı bir geri alma yolu vardır"
+      ]
+    },
+    {
+      "q": "Katalog her gün değişiyor ve satışlar saatlerce çevrimdışı yapılıyor. Kesinti sırasında değişen bir fiyatla yapılan bir satışı nasıl ele alırsın?",
+      "level": "senior",
+      "listening": "Fiyatın ve sürümün sahipliği ve operatöre görünür bir reddetme kuralı.",
+      "answer": "Fiyatlar ve stok sunucuya aittir; bu yüzden kiosk kendi başına bir fiyat uydurmaz. Her katalog bir sürüme ve bir geçerlilik zamanına sahiptir. Her satış, kullandığı katalog sürümünü kaydeder. Kiosk son tam sürümü tutar ve bu sürüm işletmenin belirlediği sınırdan eskiyse satış yapmayı durdurur. Satış tekrar oynatıldığında sunucu fiyatı ve sürümü kontrol eder. Fiyat değiştiyse ve iş kuralı satışın geçerli kalmasına izin veriyorsa sunucu kabul eder ve farkı finans için kaydeder. Kural satışı geçersiz kılıyorsa operatör bir neden görür ve iade terminalde yapılır; cihazda sessiz bir düzeltme olmaz. Ödün, uzun bir kesintinin neyin satılabileceğini sınırlamasıdır. Bir sınır seçmeden önce kesintilerin bu sınırı ne sıklıkla aştığını ölçerdim.",
+      "followups": [
+        "Bir kataloğun yaş sınırını kim belirler?",
+        "Bir hafta çevrimdışı kaldıktan sonra tekrar oynatmayı nasıl test edersin?"
+      ],
+      "redflags": [
+        "Sürüm olmadan fiyatları yerelde değiştirir",
+        "Bir satış için son yazan kazanır politikasını uygular"
+      ]
+    },
+    {
+      "q": "Filon artan sayıda boş ekran bildiriyor. Yazılımı değiştirmeden önce araştırma planın nedir?",
+      "level": "senior",
+      "listening": "Önce filodan gelen kanıt, sonra bir tezgâh üstünde yeniden üretme ve düzeltmenin aldığı cihazlarda ölçülen sonuç.",
+      "answer": "Filonun gösterdiği ile tek bir cihazın gösterdiğini ayırırım. Önce bir küme ararım: donanım modeli, imaj sürümü, istasyon, günün saati ya da bir ağ değişikliği. Bir küme, bir kod okumasından daha hızlı bir neden gösterir. İkinci olarak yeniden başlatma log'una bakarım. Yeniden başlayıp kurtulan bir sayfa, hiç kurtulmayan bir sayfadan farklı bir arızadır. Üçüncü olarak, etkilenen bir cihazdan operasyon kanalı üzerinden, kişisel veri olmadan sayfanın kendi log'unu isterim. Hiçbir şeyi değiştirmeden önce, aynı motor ve imajı olan bir tezgâh cihazında hatayı yeniden üretirim. Düzeltme, yalnızca düzeltmeyi alan cihazlarda filo metriği düştüğünde tamamlanmış sayılır. Yeniden başlatmadan sonra hâlâ boş kalan bir ekran açılış yoluna işaret eder ve bu da yayın planını değiştirir.",
+      "followups": [
+        "Güç kaynağını elemek için neyi görmen gerekirdi?",
+        "Yeniden başlatmadan sonra hâlâ boş kalan bir cihazı nasıl ele alırsın?"
+      ],
+      "redflags": [
+        "Bir küme olmadan her cihaza düzeltme gönderir",
+        "Yeniden başlatma log'unu yok sayar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Service Worker API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API",
+      "source": "MDN",
+      "why": "Bir sayfanın önbelleğini ve ağ mantığını kendi script'inin dışında nasıl çalıştırdığı."
+    },
+    {
+      "title": "IndexedDB API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API",
+      "source": "MDN",
+      "why": "Çevrimdışı bir kuyruğun ihtiyaç duyduğu kalıcı tarayıcı deposu."
+    },
+    {
+      "title": "Memory management",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management",
+      "source": "MDN",
+      "why": "Uzun bir çalışmada tutulan bir closure ya da dinleyicinin belleği neden canlı tutar."
+    },
+    {
+      "title": "Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "source": "W3C",
+      "why": "Uzaktan kumandayla sürülen bir ekranın karşılaması gereken klavye, odak ve hedef boyutu ölçütleri."
+    }
+  ]
+}

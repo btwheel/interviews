@@ -1,0 +1,233 @@
+{
+  "quiz": [
+    {
+      "id": "cicd-q1",
+      "q": "Why is a Testcontainers PostgreSQL test better than an in-memory mock for checking a NOT NULL constraint?",
+      "options": [
+        "Mocks cannot run SQL at all",
+        "It runs the real engine, so constraints, query plans and SQL dialect work as they do in production",
+        "Testcontainers is faster than a mock",
+        "Mocks cannot be used from TypeScript"
+      ],
+      "answer": 1,
+      "explain": "A mock returns what the test author expects. So it cannot enforce a constraint the way PostgreSQL does. A real engine rejects the same rows that production would reject. Containers are usually slower, not faster. The language of the test does not decide the question.",
+      "concept": "testcontainers integration"
+    },
+    {
+      "id": "cicd-q2",
+      "q": "A required column settlement_currency must be added to a table that a live API writes to. Which release order is safe?",
+      "options": [
+        "Deploy code that requires the column, then add it",
+        "Add a NOT NULL column with no default in one migration",
+        "Drop the old column first, then add the new one",
+        "Add a nullable column, deploy code that writes it, backfill, then make it NOT NULL in a later release"
+      ],
+      "answer": 3,
+      "explain": "Expand first keeps the old code working, because the column is nullable. The new code writes the column. The backfill fills old rows. Only then is the column required. Requiring the column before it exists breaks the code that runs now. A NOT NULL column with no default fails on existing rows. Dropping the old column first removes data that the old code reads.",
+      "concept": "expand contract migration"
+    },
+    {
+      "id": "cicd-q3",
+      "q": "A migration runs CREATE INDEX CONCURRENTLY and fails with a message that it cannot run inside a transaction block. What is the fix?",
+      "options": [
+        "Remove CONCURRENTLY and accept the write lock",
+        "Configure the migration tool to run this file without a transaction wrapper",
+        "Wrap the statement in BEGIN and COMMIT",
+        "Create the index in the test database only"
+      ],
+      "answer": 1,
+      "explain": "CREATE INDEX CONCURRENTLY cannot run inside a transaction block. So the migration tool must run that file outside one. Removing CONCURRENTLY brings back the write lock that the option avoids. Wrapping the statement in BEGIN and COMMIT causes the same error. An index in the test database does nothing for production.",
+      "concept": "concurrent index creation"
+    },
+    {
+      "id": "cicd-q4",
+      "q": "What does promotion to production mean in a GitOps setup?",
+      "options": [
+        "A pipeline script runs kubectl apply directly against production",
+        "A Git commit changes the production desired state to the tested image digest, and ArgoCD syncs the cluster",
+        "The staging cluster snapshot is copied to production",
+        "The image is rebuilt from the production branch"
+      ],
+      "answer": 1,
+      "explain": "In GitOps, the cluster state is defined in Git. So a promotion is a reviewed commit, and the controller applies it. Running kubectl from a script skips that record. Copying a cluster snapshot does not move the application. Rebuilding from a branch creates an artifact that staging never tested.",
+      "concept": "gitops promotion"
+    },
+    {
+      "id": "cicd-q5",
+      "q": "Why promote an image by digest instead of by a tag such as latest?",
+      "options": [
+        "Digests are shorter to type",
+        "Tags cannot be pushed to a registry",
+        "A tag can move to a different image, but a digest identifies exactly the bytes that passed staging",
+        "Digests disable the Kubernetes rolling update"
+      ],
+      "answer": 2,
+      "explain": "A tag is a pointer, and any later push can point it somewhere else. So the image in production may differ from the one that was tested. A digest is a content hash of the image. It names exactly one artifact. Length is not the reason. Tags can be pushed. Digests do not affect rolling updates.",
+      "concept": "image digest promotion"
+    },
+    {
+      "id": "cicd-q6",
+      "q": "A data test query returns one row per rule, with a count of violations. Which result should fail the CI step?",
+      "options": [
+        "Any result set that is not empty",
+        "Any violations count greater than zero",
+        "Only counts above 1000",
+        "Only result sets with fewer than ten rows"
+      ],
+      "answer": 1,
+      "explain": "A data rule must hold for every row. So one violation is a failure. A threshold such as 1000 lets known bad data pass without a signal. A result set with fewer rows says nothing about whether the rules hold. A result that is not empty is also wrong, because the query returns a zero count for each rule that holds.",
+      "concept": "data pipeline sql tests"
+    },
+    {
+      "id": "cicd-q7",
+      "q": "A promotion commit broke production. What is the safest GitOps rollback?",
+      "options": [
+        "git revert the promotion commit and let ArgoCD sync",
+        "Edit the live Deployment with kubectl edit and leave Git unchanged",
+        "Delete the ArgoCD application",
+        "Rebuild the previous image from its source"
+      ],
+      "answer": 0,
+      "explain": "A revert commit restores the previous desired state in Git and keeps the history. ArgoCD then applies it. Editing the live object creates drift, which the next sync undoes or reports. Deleting the application can remove resources. A rebuild may not reproduce the image that ran before.",
+      "concept": "rollback by revert"
+    },
+    {
+      "id": "cicd-q8",
+      "q": "Local development runs a connector as user, but production runs it as the postgres superuser. What is the main risk?",
+      "options": [
+        "Local tests run slower",
+        "Debezium refuses superuser connections",
+        "Production has more privilege than it needs, and the environments behave differently",
+        "The local connector cannot read the WAL"
+      ],
+      "answer": 2,
+      "explain": "A superuser can do far more than a replication connector needs. So a leaked credential does more damage. Different users and settings also mean local tests do not prove production behaviour. Debezium does not refuse superusers. Reading the WAL depends on replication rights, not on the user name.",
+      "concept": "environment config drift"
+    }
+  ],
+  "interview": [
+    {
+      "id": "cicd-i1",
+      "level": "warm-up",
+      "q": "What does a CI pipeline for a backend service do, and in what order?",
+      "keyPoints": [
+        "Lint and typecheck first, because they are fast and catch broken code",
+        "Unit tests, then integration tests against real dependencies",
+        "Build one immutable image and push it with its digest",
+        "Deploy the same artifact to staging, then promote it",
+        "Stages are gates, so a failure blocks the next stage and the merge"
+      ],
+      "strongAnswer": "I order the stages by cost and by what they prove. Lint and typecheck run first, because they fail in seconds. Unit tests come next, for logic. Integration tests run against real dependencies, such as PostgreSQL in a container, because mocks miss constraints and query behaviour. When those pass, I build one image and push it with its digest. That artifact is what staging runs, and what production later receives. Each stage is a gate. A failure stops the next stage and blocks the merge. The pipeline is also where I add the checks that matter for the service, such as data tests or contract checks, before anything reaches users.",
+      "followUps": [
+        "Why build the image once instead of once per environment?",
+        "Where would you put a security scan?"
+      ],
+      "mistakes": [
+        "Listing tools without the order",
+        "Saying the pipeline deploys directly to production",
+        "Rebuilding the image for each environment"
+      ]
+    },
+    {
+      "id": "cicd-i2",
+      "level": "core",
+      "q": "How do you rename a column in a table that a live service reads and writes, without downtime?",
+      "keyPoints": [
+        "Expand: add the new column as nullable and index it concurrently",
+        "Deploy code that writes both columns and reads the new one with a fallback",
+        "Backfill old rows in batches with short transactions",
+        "Contract only after every reader and writer uses the new column, in a later release",
+        "Drop the old column last, after the rollback window has passed"
+      ],
+      "strongAnswer": "A direct rename breaks the old code the moment it deploys. So I never do it in one step. I use expand and contract across several releases. First I add the new column as nullable. I build any index with CONCURRENTLY, so writes are not blocked. Then I deploy code that writes both the old and the new column. It reads the new one, and falls back to the old one for rows that are not backfilled. Next I backfill the existing rows in batches, so each transaction is short. Only when every reader and writer uses the new column do I make it required and remove the old one, in a later release. The rollback window matters. Dropping the old column early means a rollback cannot run the previous code.",
+      "followUps": [
+        "How do you run a backfill safely while the service keeps writing?",
+        "What would you check before dropping the old column?"
+      ],
+      "mistakes": [
+        "Running ALTER TABLE RENAME in the same release as the code change",
+        "Backfilling one huge transaction that locks the table",
+        "Dropping the old column in the same release that stops reading it"
+      ]
+    },
+    {
+      "id": "cicd-i3",
+      "level": "core",
+      "q": "How would you test a SQL transform or a Kafka consumer in CI?",
+      "keyPoints": [
+        "Use a real engine or broker in a container, through Testcontainers, not a mock",
+        "Seed a small, known dataset that includes the edge cases",
+        "Assert on outputs and on invariants, such as no duplicates and no null keys",
+        "Test idempotency by running the same input twice and comparing the result",
+        "Keep the test fast enough to run on every pull request"
+      ],
+      "strongAnswer": "For a SQL transform, I run the transform inside a PostgreSQL container with the same major version as production. I load a small seeded dataset and check two things. First, the output matches the expected rows. Second, the invariants hold, such as no duplicate trade IDs and no null instrument keys. I also run the transform twice on the same input and compare the results. A load that is not idempotent will double count on a retry. For a Kafka consumer, I use a Kafka container through Testcontainers. I produce known messages, including a duplicate, and assert that the sink has each business key once. The tests stay small, so they run on every pull request. The heavy volume checks run as a separate job.",
+      "followUps": [
+        "How do you keep Testcontainers tests fast in CI?",
+        "What would you test that a container test cannot prove?"
+      ],
+      "mistakes": [
+        "Testing only the happy path",
+        "Mocking the database, so constraints and plans are not checked",
+        "Not testing a rerun, so duplicates appear on retry"
+      ]
+    },
+    {
+      "id": "cicd-i4",
+      "level": "core",
+      "q": "How does GitOps promotion from staging to production work, and how do you roll back?",
+      "keyPoints": [
+        "The desired state of each environment is in Git, and ArgoCD reconciles the cluster to it",
+        "Promotion is a reviewed commit that changes the image digest in the production values",
+        "The digest is the one that passed staging, so the evidence still applies",
+        "Rollback is a git revert of the promotion commit, then a sync and a health check",
+        "Schema changes must be backward-compatible, or the rollback cannot run the old code"
+      ],
+      "strongAnswer": "In GitOps, each environment's desired state lives in Git. Promotion is a commit that changes the image digest in the production values file. Someone else reviews it. The digest must be the one that passed staging, so the test evidence still applies. ArgoCD sees the new state and applies it. For a rollback, I revert the promotion commit, push, and let ArgoCD sync. Then I wait for the application to report healthy. That is safer than editing the live object. The next sync would undo the edit, and the history would be lost. The limit is the database. If the release included a contract migration, the old code cannot run, so the rollback is incomplete. That is why schema changes expand first and contract later.",
+      "followUps": [
+        "Would you enable automated sync for production? Why or why not?",
+        "How do you detect that a rollback did not restore health?"
+      ],
+      "mistakes": [
+        "Saying kubectl apply from the pipeline is GitOps",
+        "Rolling back by editing the cluster directly",
+        "Ignoring that a contract migration blocks the rollback"
+      ]
+    },
+    {
+      "id": "cicd-i5",
+      "level": "deep",
+      "q": "A deployment passed CI, but it corrupted a daily aggregate. What pipeline changes prevent a repeat?",
+      "keyPoints": [
+        "CI tested code, but not the data invariants of the output, so add data tests on seeded data",
+        "Add a reconciliation check against the source counts or totals after the job, before publication",
+        "Gate the publication step on the check, so bad data is not promoted to consumers",
+        "Add a contract test on the published schema to catch a changed type or nullability",
+        "Write the postmortem action as a replay test that fails on the same corruption"
+      ],
+      "strongAnswer": "The gap is that CI tested the code, but not the data the code produces. First, I reproduce the corruption in a test. I seed the input that caused it, run the transform, and assert the invariant that broke. For example, the aggregate must equal the sum of the source rows. That test stays in the suite. Second, I add a reconciliation step after the job. It compares the output with the source counts or totals. Publication waits for that check, so bad data stays in staging. Third, a contract test on the published schema catches a changed type or nullability before a dashboard breaks. Finally, the postmortem action is a replay test. It fails if the corruption returns. I name an owner and a date for each of these. A check that nobody runs does not prevent a repeat.",
+      "followUps": [
+        "How do you choose the reconciliation tolerance without hiding real errors?",
+        "What do you do when the reconciliation fails at two in the morning?"
+      ],
+      "mistakes": [
+        "Adding more unit tests for the same code path",
+        "Publishing the output and then checking it",
+        "Setting a loose tolerance that hides the error"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Build a tested pipeline for a backward-compatible column change",
+    "steps": [
+      "Create a repository with lint, test and test:integration scripts and add the ci.yml workflow from the lesson",
+      "Run actionlint on the workflow and fix any reported errors",
+      "Add the integration test that starts postgres:16-alpine with Testcontainers and checks that settlement_currency is nullable",
+      "Add the expand migration with CREATE INDEX CONCURRENTLY and configure the migration runner to run it outside a transaction",
+      "Break the test by making the column NOT NULL in the expand step, confirm it fails, then revert",
+      "Write a data test for curated.trades that returns violation counts and fails on any count above zero",
+      "Create a GitOps repository with staging and production values, commit a digest promotion to production, then revert it and confirm the digest returns to the previous value"
+    ],
+    "evidence": "Paste the actionlint output, the failing integration test output from the broken step, the data test output with a seeded violation, and the revert commit hash with the digest before and after."
+  }
+}

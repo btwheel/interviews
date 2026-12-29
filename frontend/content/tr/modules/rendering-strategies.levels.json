@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "İlk HTML'de bir tarayıcının ve yavaş bir telefonun neyi göreceğine karar verirsin; hangi kodun sunucuda, hangisinin tarayıcıda çalıştığını bilirsin.",
+    "know": [
+      "JavaScript çalıştırmayan bir tarayıcı yalnızca ilk HTML yanıtını indeksler; bu yüzden yalnızca `useEffect` sonrası görünen bir başlık ya da metin hiç indekslenmeyebilir.",
+      "Bir `<a href>` JavaScript yüklenmeden önce gezinir; yalnızca bir tıklama handler'ı olan bir `<button>` ise script çalışana kadar hiçbir şey yapmaz. Gezinme için link kullan.",
+      "'not found' mesajıyla 200 durum kodu dönen eksik bir sayfa, soft 404'tür. Arama motorları bunu içerik olarak indeksleyebilir; bu yüzden sunucu 404 göndermelidir.",
+      "Bir Server Component'ten bir Client Component'e geçirilen props, sayfaya serileştirilir; bu yüzden istemcinin ihtiyaç duymadığı bir alan sunucuda kalmalıdır.",
+      "Bir Server Component içindeki `fetch` sunucuda çalışır; bu yüzden orada okunan bir API anahtarı, kod onu bir prop olarak aşağı geçirmedikçe tarayıcı bundle'ının dışında kalır."
+    ],
+    "task": "Bir pazarlama sayfası React ile yapılmış. Başlığı ve ürün listesi `useEffect` içinden çekiliyor. Sayfanın düz bir HTTP isteği, boş bir `<main>` ve varsayılan başlığı döndürür.",
+    "strong": "Düz istek, bir tarayıcının ne aldığını gösterir: ilk HTML'de içerik yok; veri yalnızca tarayıcıda yükleniyor. Veri çağrılarını sunucuya taşırım; ya bir Server Component içinde ya da route'un sunucu loader'ında. Böylece ilk yanıt başlığı, ürün listesini ve title'ı içerir. Sepete ekle düğmesi gibi etkileşimli parçayı client component olarak tutarım ve ona yalnızca ihtiyacı olan alanları veririm. Düzeltmeyi curl ile kontrol ederim: başlık ham HTML'de görünmeli; sonra Search Console'un URL incelemesindeki render edilmiş görünümle doğrularım.",
+    "trap": "Title'ı ya da meta açıklamayı bir client effect'te ayarlamak; tarayıcı bunu yine de ilk yanıtta görmez."
+  },
+  "mid": {
+    "bar": "Bir route için rendering modunu ve cache kuralını seçersin; her parçanın ne kadar eski olabileceğini ve ilk byte'ın nerede beklediğini söyleyebilirsin.",
+    "know": [
+      "`react-dom/server`'dan `renderToPipeableStream`, shell tamamlandığında `onShellReady`'yi çağırır; böylece yanıt, yavaş Suspense sınırları çözülmeden başlayabilir.",
+      "Bunun yerine `onAllReady`'yi beklemek, streaming'i tüm sayfa için tek bir beklemeye geri çevirir. Crawler'lar ve bazı botlar bu yolla eksiksiz bir sayfa alır, ama kullanıcılar erken shell'i kaybeder.",
+      "Fallback'i olmayan bir Suspense sınırı, beklerken hiçbir şey render etmez. Son içerikten daha uzun bir fallback, içerik onun yerini aldığında layout'u kaydırır ve CLS'yi yükseltir.",
+      "Paylaşılan bir cache yanıtındaki `Vary: Cookie`, cookie değeri başına bir kopya saklar. Bu doğrudur; ama ziyaretçi başına benzersiz bir değere sahip bir cookie, hit oranını neredeyse sıfıra indirir.",
+      "`stale-if-error=86400` (RFC 5861), origin hata döndürdüğünde bir cache'in eski kopyayı sunmasına izin verir; böylece kısa bir backend arızası bir sayfayı hatayla değiştirmez."
+    ],
+    "task": "Bir ürün sayfası statik üretilir; fiyatı, en fazla her 15 dakikada bir değişen bir ERP'den gelir. İş birimi, değişen fiyatın sayfada beş dakika içinde görünmesini istiyor; ERP ise ürün başına dakikada en fazla bir çağrı kabul ediyor.",
+    "strong": "Her ziyarette yeniden üretmem ve yalnızca statik HTML'e de bağlı kalmam. Sayfa 300 saniyede bir sabit aralıkla revalidate olur; en kötü durum beş dakika eskidir ve gereksinimi karşılar. Her ürünün ERP çağrısı böylece beş dakikada en fazla bir kez olur; dakikada bir sınırının altında kalır. Daha hızlı düzeltme için fiyat değiştiğinde ERP, değişen ürün için kimlik doğrulamalı bir isteğe bağlı purge çağırır. Sayfa kişisel veri içermez; bu yüzden paylaşılan bir cache onu tutabilir. Gerçek eski pencereyi, test fiyatı değiştirip sayfa güncellenene kadar yoklayarak ölçerim ve bu gecikmeyi rapor ederim.",
+    "trap": "Her istekte sunucu render'ını seçmek, her zaman taze olduğu için; bu da her ziyarette bir ERP çağrısı ekler ve her ziyaretçi için sayfayı yavaşlatır."
+  },
+  "senior": {
+    "bar": "Bir route'u cache'e güvenli ve kişisel parçalara ayırırsın; ilk byte'ı hangi yavaş bağımlılığın geciktirebileceğine karar verir ve kullanıcının ne aldığını ölçersin.",
+    "know": [
+      "Bir auth kontrolünü bekleyen bir shell, herkese açık içeriği olanlar dahil her ziyaretçinin ilk byte'ını geciktirir. Auth kontrolü shell'de değil, bir Suspense sınırının içinde olmalıdır.",
+      "Bir client component'in import'ları, o component katlamanın altında olsa bile o route'ta indirilir ve çalıştırılır. Oraya import edilen 200 KB'lık bir grafik kütüphanesi, grafik görünür olsun ya da olmasın sayfaya maliyet getirir.",
+      "Tam URL'den, izleme parametreleri dahil, oluşturulan bir cache key'i her kampanya tanımlayıcısı için bir kopya saklar. Hit oranını yüksek tutmak için key oluşturulmadan önce bilinen izleme parametrelerini çıkar.",
+      "Yayında yapılan bir purge bilinen bir değişikliği hemen kaldırır; `stale-while-revalidate` ise kaçırılmış bir purge'ü ya da yavaş bir origin'i kapsar. İkisi farklı sorunları çözer ve ayrı testler gerektirir.",
+      "Streaming yapılan bir route'ta ilk byte süresi, shell'e kadar olan süredir. Bunu gerçek kullanıcılardan route başına p75 olarak ölç; çünkü soğuk bir cache, sıcak bir cache'te yaptığın testten çok daha yavaş bir shell'e yol açabilir."
+    ],
+    "task": "Bir makale route'u sunucuda render edilir ve ilk byte süresi p75'te 1,8 saniyedir. Sayfa üç isteği bekler: makale 90 ms'de, ilgili makaleler 1,2 saniyede, yorumlar 700 ms'de. Editörler saatte birkaç güncelleme yayınlar. Yorumlar, oturum açmış her okurun kendi oy durumunu gösterir.",
+    "strong": "Route'u veri noktasında bölerim. Makale ve metaverisi shell'i oluşturur; origin, CDN'in cache'lemesi için `s-maxage` ve `stale-while-revalidate` gönderir. Yayınlama eylemi o URL'yi purge eder; böylece bir düzenleme hemen görünür. İlgili makaleler ve yorumlar kendi Suspense sınırlarının arkasına girer; böylece shell, makale geldiği anda gönderilir. Oturum açmış oy durumu özel bir tarayıcı isteğiyle yüklenir; böylece paylaşılan cache'te kişisel veri bulunmaz. İlk byte'ı saha verilerinden route başına p75 olarak ölçerim; çünkü sıcak bir test soğuk cache'i gizler. Purge'ler başarısız olur ve bayat makaleler pencerenin ötesinde görünür kalırsa tasarımı yeniden gözden geçiririm.",
+    "trap": "Sunucu beklemesini ortadan kaldırmak için tüm makaleyi client rendering'e taşımak; bu maliyeti telefona kaydırır ve metni arama motorlarından gizler."
+  },
+  "questions": [
+    {
+      "q": "Client-rendered bir sayfada bir arama motorunun neyi gördüğünü nasıl kontrol edersin?",
+      "level": "junior",
+      "listening": "Aday ham HTML'i render edilmiş sayfayla karşılaştırır ve bir tarayıcının neyi indekslediğini nerede göreceğini bilir.",
+      "answer": "Ham HTML ile başlarım; çünkü bir tarayıcı script çalıştırmadan önce bunu alır. URL'yi curl ile getiririm ya da tarayıcıda kaynağı görürüm; başlığın, ana metnin ve title'ın orada olduğunu kontrol ederim. Eksikse içerik JavaScript'e bağlıdır. Sonra Search Console'un URL inceleme aracını kullanırım; bu, taranan HTML'i ve render edilmiş sayfayı gösterir, böylece Google'ın render edicisinin ne ürettiğini karşılaştırırım. İçerik yalnızca render edilmiş sürümde görünüyorsa crawler'ın indekslemek için ikinci bir geçişe ihtiyacı vardır; bu da indekslemeyi geciktirir. Düzeltme, veri çekmeyi sunucuya taşımaktır; böylece ilk yanıt zaten içeriği içerir.",
+      "followups": [
+        "Render edilmiş sayfada içerik varsa ama ham HTML'de yoksa ne kontrol edersin?",
+        "Hiç JavaScript çalıştırmadan sunucunun ne döndürdüğünü hangi araç kontrol eder?"
+      ],
+      "redflags": [
+        "Yalnızca tarayıcının render edilmiş sayfasını kontrol eder",
+        "Her arama motorunun JavaScript'i aynı şekilde render ettiğini varsayar"
+      ]
+    },
+    {
+      "q": "Streaming yapan bir sunucu için onShellReady ne anlama gelir ve bazı istekler için neden onAllReady'yi beklersin?",
+      "level": "mid",
+      "listening": "Aday streaming callback'lerini bilir ve istemcinin türüne göre bir politika seçebilir.",
+      "answer": "`renderToPipeableStream` içinde `onShellReady`, uygulama shell'i render edildiğinde, yani Suspense sınırlarının dışındaki her şey hazır olduğunda tetiklenir. Yanıtı o noktada başlatabilirim; böylece tarayıcı yavaş bölümler beklerken header'ı ve layout'u alır. `onAllReady`, her sınır bittiğinde tetiklenir; bu yüzden tüm sayfa için tek bir beklemedir. Tek ve eksiksiz bir doküman okuyan bir crawler ya da bot isteği için, ya da kısmi bir sayfanın yanlış olacağı bir sayfa için beklerim; örneğin metni olmadan görünmemesi gereken bir yasal uyarı. Normal tarayıcı trafiği için shell doğru tetikleyicidir. İki politikayı da ilk byte ve son byte süresiyle ölçerim; çünkü seçim, erken boyama ile eksiksiz HTML arasında bir ödün verir.",
+      "followups": [
+        "Shell gönderildikten sonra bir sınır hata fırlatırsa ne olur?",
+        "Bu seçim için bir botu tarayıcıdan nasıl ayırt edersin?"
+      ],
+      "redflags": [
+        "Streaming'in sayfaları her zaman yavaşlattığını söyler",
+        "Shell'in neyi içerdiğini açıklayamaz"
+      ]
+    }
+  ]
+}

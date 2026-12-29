@@ -1,0 +1,33 @@
+{
+  "oneLine": "This lesson shows how to build a chat stream with gRPC that stays alive, resumes after a drop and handles slow clients.",
+  "know": [
+    "What a network request and a response are",
+    "What a server and a client are",
+    "What a message queue does, in simple terms",
+    "Basic JSON and what a schema is"
+  ],
+  "learn": [
+    "Choose the right gRPC call type for a live chat",
+    "Change a protobuf schema without breaking old clients",
+    "Explain why a load balancer can close a healthy stream",
+    "Explain how a cursor lets a reconnect resume without losing messages",
+    "Explain why a stream must respect backpressure"
+  ],
+  "words": [
+    {"word": "protobuf", "meaning": "A binary data format with a schema, used by gRPC."},
+    {"word": "field number", "meaning": "The number that identifies a field on the wire. It must never change."},
+    {"word": "bidirectional stream", "meaning": "One open call where both sides send many messages."},
+    {"word": "heartbeat", "meaning": "A small message sent on a timer to show that a link is alive."},
+    {"word": "cursor", "meaning": "A position marker for the last message the client received."},
+    {"word": "idempotent", "meaning": "Safe to repeat. Doing it twice gives the same result as once."},
+    {"word": "backpressure", "meaning": "A signal that tells the sender to slow down when the receiver is full."},
+    {"word": "load balancer", "meaning": "A server that spreads incoming connections across several backend servers."}
+  ],
+  "tips": [
+    "Read the proto rules first. Learn why the field number is the identity before you read any code.",
+    "Say the four call types out loud. Then match each one to a real feature, such as chat, upload or feed.",
+    "Trap: a deadline on a long chat stream ends a healthy session. Use heartbeats for liveness instead.",
+    "Interviewers check whether you handle a reconnect with a cursor and duplicate removal, not only the happy path.",
+    "Use plain words in the interview. Explain why, then name the tool. This is what a strong answer sounds like."
+  ]
+}

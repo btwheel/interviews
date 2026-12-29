@@ -1,0 +1,84 @@
+{
+  "id": "food-craft",
+  "title": "Small food or craft business",
+  "line": "Make a food or handmade product well, and let AI carry the office work behind the kitchen or bench.",
+  "sell": "Something you make with your hands: a sauce, baked goods for cafés, ceramics, candles, furniture repair. The buyer is a neighbour, a café or a market visitor who wants quality from a person they can meet. You remove the sameness of factory goods and answer for what is inside.",
+  "now": "The making has not changed much. The office around it has: AI drafts labels and ingredient lists for you to check, costs a recipe from your purchase receipts, plans production from orders and writes the message to a café. This gives back evenings. It does not taste, smell or see a crack, and it must never be the last word on allergens.",
+  "fit": {
+    "good": [
+      "People already ask to buy what you make, and you have made it many times.",
+      "You can keep a clean, separate space and write down what you do there.",
+      "You enjoy repeating one thing to the same standard on a tired day."
+    ],
+    "bad": [
+      "You want a hobby to stay relaxing, because orders and deadlines will change it.",
+      "Your product needs a licensed kitchen or a test that you cannot yet afford."
+    ]
+  },
+  "money": {
+    "how": "You earn the price minus ingredients or materials, packaging, stall or commission fees, waste, fuel and your own hours. Count waste honestly. Wholesale to shops pays less per unit but saves selling time.",
+    "first": "A paid order of one batch from a café, a market day or five households."
+  },
+  "test": {
+    "do": [
+      "Check which registration and food rules apply where you live, before you sell anything.",
+      "Make one batch and write every ingredient, weight, time and temperature as you go.",
+      "Cost the batch from receipts, including packaging, waste and one hour wage for yourself.",
+      "Take it to a café owner or a market and ask: would you order this weekly at this price, and what must change?",
+      "Sell the batch with a clear ingredient and allergen list, and write down the comments."
+    ],
+    "pass": "Somebody orders again or asks for a fixed weekly amount at a price that covers your wage.",
+    "stop": "Price that covers your hours is more than people will pay, or you cannot make it consistently."
+  },
+  "steps": [
+    { "title": "First paid batches", "do": "Sell small batches to people who know you, then one stall day. Keep a note of each batch.", "ai": "Turns your notes into a recipe sheet and drafts the label text.", "you": "Tastes every batch and checks every allergen on the label against the recipe." },
+    { "title": "Become registered and traceable", "do": "Register the business, write your hygiene routine and give each batch a number.", "ai": "Drafts the routine and a batch log from your description of the work.", "you": "Follows the routine when nobody is watching and can trace a batch to its ingredients." },
+    { "title": "Fix the recipe and the cost", "do": "Weigh ingredients, record yield and reprice when a supplier raises prices.", "ai": "Updates the cost sheet and shows which ingredient moved the margin.", "you": "Chooses between a smaller margin, a higher price or a different supplier." },
+    { "title": "Win one steady buyer", "do": "Offer a café or shop a weekly delivery with a written price, amount and notice period.", "ai": "Drafts the offer and a reorder reminder.", "you": "Meets the buyer and keeps the delivery day." },
+    { "title": "Plan production", "do": "Plan the week from orders and stock. Set the largest amount you can make well.", "ai": "Builds a production and shopping list from the orders.", "you": "Says no when the list is bigger than your hands." },
+    { "title": "Move to a bigger space", "do": "When demand is steady for months, rent a shared kitchen or workshop and hire help.", "ai": "Compares rent offers and calculates the sales needed to pay them.", "you": "Trains the new maker and tastes their first batches." }
+  ],
+  "trust": [
+    { "title": "List everything inside", "how": "Show ingredients and allergens in plain words, at the stall and online. Say which equipment also handles nuts or milk." },
+    { "title": "Let people see the work", "how": "Invite a café buyer to the kitchen or bench, or show photos of the real space and the real batch." },
+    { "title": "Own a bad batch", "how": "Tell every buyer of that batch what happened, refund them and write what you changed." }
+  ],
+  "numbers": [
+    { "name": "Cost per unit", "how": "All batch costs plus your wage and waste, divided by sellable units.", "trap": "Leaving your own hours out makes a full order book look profitable." },
+    { "name": "Yield", "how": "Sellable units divided by units planned from the recipe.", "trap": "Assuming the recipe yield hides spills, burnt trays and broken pieces." },
+    { "name": "Weekly capacity", "how": "Units you can make to standard in your real free hours.", "trap": "Counting your best week as the normal week leads to missed orders." }
+  ],
+  "words": [
+    { "term": "Allergen", "meaning": "An ingredient that can cause a dangerous reaction and must be declared, such as peanuts or milk." },
+    { "term": "Batch", "meaning": "One production run that you can identify and trace." },
+    { "term": "Shelf life", "meaning": "How long the product stays safe and good under stated storage." },
+    { "term": "Cross-contamination", "meaning": "Traces passing from one food or surface to another by accident." },
+    { "term": "Wholesale", "meaning": "Selling to a shop or café that sells it on, at a lower unit price." },
+    { "term": "Consignment", "meaning": "A shop pays you only after it sells your goods, and returns the rest." },
+    { "term": "Yield", "meaning": "The number of sellable units you get from one batch." },
+    { "term": "Minimum order", "meaning": "The smallest amount you accept so that a delivery pays for itself." }
+  ],
+  "risks": [
+    { "title": "An allergen or hygiene failure", "how": "Somebody gets sick and the business ends. Early sign: a label written from memory or a skipped cleaning log." },
+    { "title": "Price below your cost", "how": "Orders grow and you earn less per hour than in your job. Early sign: you do not know the cost of one unit." },
+    { "title": "Burnout from production", "how": "Every order eats your nights. Early sign: you make more mistakes and delay messages." },
+    { "title": "One buyer is most of sales", "how": "The café changes owners and your income stops. Early sign: more than half of sales go to one customer." }
+  ],
+  "ai": {
+    "helps": "It keeps the recipe cost sheet current, turns orders into a shopping list, drafts wholesale offers and market posts, and reads long rules to you in plain words so you know what to ask the authority.",
+    "breaks": "It gives confident shelf life and allergen statements that are not tested. It mixes rules from other countries. It cannot judge taste or texture, and generated product photos show a thing you did not make.",
+    "prompt": "Act as a careful food business adviser and tough buyer. Do not flatter my product.\n\nProduct: [product]. Ingredients and weights: [list]. Batch yield: [units]. Price I want: [price]. Where I sell: [country, channel].\n\nAsk for missing facts first. Then: 1. cost one unit including my time at [hourly wage]; 2. list allergen and labelling questions I must confirm with the local authority; 3. name why a café might say no; 4. suggest one small test for this week. Do not state any shelf life or legal rule as fact.",
+    "check": [
+      "Compare the ingredient list on each label with the real recipe and packaging of your suppliers.",
+      "Ask your local authority or food inspector about registration and allergen rules.",
+      "Weigh and count one batch and compare it with the cost sheet."
+    ]
+  },
+  "law": "Food businesses usually have to register with a local authority and follow hygiene and allergen rules, also when selling from home or online. In the US the major food allergens must be declared. Crafts such as toys, cosmetics and candles have their own safety rules. Check your country first. Study material, not legal advice.",
+  "jobs": ["operations-manager", "procurement-manager", "brand-manager"],
+  "sources": [
+    { "title": "GOV.UK: food business registration", "url": "https://www.gov.uk/food-business-registration", "why": "Shows that home and online food sellers are businesses that must register.", "evidence": "You must register with your local authority to run a food business" },
+    { "title": "FDA: food allergies", "url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies", "why": "Names the allergens a US label must declare.", "evidence": "The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame" },
+    { "title": "Food Standards Agency: allergen guidance", "url": "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses", "why": "Official guidance for giving allergen information to buyers.", "evidence": "providing allergen information and best practice for handling allergens" }
+  ]
+}

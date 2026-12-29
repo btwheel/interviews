@@ -1,0 +1,242 @@
+{
+  "id": "role-and-loop",
+  "summary": "Backend döngülerinin artık ne sorduğunu, bir iş ilanını satır satır nasıl okuyacağını ve aşamadan önce AI sorusunu nasıl yanıtlayacağını anlatır.",
+  "signal": "İlandaki tekrar eden her gereksinimi gösterebileceğin bir kanıtla eşleştirirsin ve bir aracı kullanmadan önce AI kurallarını sorarsın. Teknoloji listesiyle değil, kararlar ve sayılarla konuşursun.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "55 şirketten toplanan 268 backend ilanı örneğinde, 2026-12-28 tarihi itibarıyla ilanların %86'sı sahiplikten, %80'i güvenilirlikten söz ediyor.",
+      "Ölçeklenebilirlik bu ilanların %75'inde, sistem tasarımı veya mimari %67'sinde, güvenlik ise %62'sinde geçiyor.",
+      "Dağıtık sistemler ilanların %50'sinde, nöbet ve incident'ler ise %49'unda geçiyor.",
+      "Python ilanların %47'sinde, Go %41'inde, PostgreSQL %22'sinde ve Java %21'inde geçiyor.",
+      "Günlük işte AI araçları ilanların %32'sinde geçiyor. Canva da teknik mülakatlarda adaylardan AI araçlarını kullanmalarını bekliyor."
+    ],
+    "explain": [
+      "Bir dilden çok sahiplik döngülerin çoğunu neden belirler ve bunu aldığın bir karar nasıl gösterir.",
+      "“Güvenilirlik” gibi tek bir satırı bir uyarı, bir değişiklik ve bir sayı içeren bir hikâyeye nasıl çevirirsin.",
+      "Uzun bir anahtar kelime listesi neden sert şartlar değil, okunacak kısa bir listedir.",
+      "Bir olay hikâyesiyle mi yoksa bir tasarım hikâyesiyle mi açacağına nasıl karar verirsin."
+    ],
+    "lookup": [
+      "Başvurduğun her şirketin AI politikasını şirketin kendi sayfasından oku.",
+      "Her şirket için güncel seviye adları ve maaş bantları.",
+      "Her işverenin tam mülakat döngüsü ve aşama süreleri.",
+      "268 ilanın tek tek ifadeleri. Özetteki örnek sayılarını kullan, ham metni değil."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Güvenilirliği sayıya dökmek",
+      "why": "Bir SLO, “güvenilirlik” kelimesine ölçülebilir bir biçim verir ve en güçlü cevaplar bunu kullanır.",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "source": "Google SRE"
+    },
+    {
+      "topic": "Teknik mülakatlarda AI kuralları",
+      "why": "Politikalar şirketten şirkete değişir. Bir şirketin kendi mühendislik açıklaması, herhangi bir forum yazısından önce gelir.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "ownership",
+      "meaning": "Bir servisin tasarımından üretimdeki davranışına, hatalarını da içeren sorumluluğu.",
+      "say": "Retry servisinin tasarımından nöbete kadar sahibiydim, bu yüzden uyarılarını da ben yazdım."
+    },
+    {
+      "term": "reliability",
+      "meaning": "Bir servisin kullanıcıların beklediği biçimde zaman içinde ne kadar iyi çalıştığı.",
+      "say": "Checkout hatalarına bir SLO koyarak güvenilirliği ölçülebilir hale getirdik."
+    },
+    {
+      "term": "SLO",
+      "meaning": "Belirli bir zaman penceresinde bir servis seviyesi göstergesi için hedef.",
+      "say": "SLO'muz, otuz gün boyunca checkout isteklerinin %99,9'unun başarılı olması."
+    },
+    {
+      "term": "error budget",
+      "meaning": "Bir SLO ihlal edilmeden önce hâlâ izin verdiği güvenilmezlik miktarı.",
+      "say": "Hata bütçesi tükendiğinde, yeniden toparlanana kadar riskli sürümleri durdurduk."
+    },
+    {
+      "term": "on-call",
+      "meaning": "Bir mühendisin çalışma saatleri dışında bir servisin alarmlarına baktığı nöbet düzeni.",
+      "say": "On-call nöbeti gece servisin sahibini çağırır, bu yüzden uyarılar üzerinde aksiyon alınabilir olmalı."
+    },
+    {
+      "term": "incident",
+      "meaning": "Hizmet kalitesini düşüren ve bir yanıt gerektiren, planlanmamış bir olay.",
+      "say": "Checkout hataları on dakika boyunca %5'i geçtiğinde bir incident ilan ettik."
+    },
+    {
+      "term": "postmortem",
+      "meaning": "Bir kişiyi suçlamadan, nedenleri ve düzeltmeleri bulan yazılı bir olay incelemesi.",
+      "say": "Postmortem'den iki aksiyon maddesi çıktı; her birinin bir sorumlusu ve bir tarihi var."
+    },
+    {
+      "term": "system design",
+      "meaning": "Belirtilen ölçekte bir sistemin bileşenlerini, veri akışını ve ödünlerini seçmek.",
+      "say": "Tasarım aşamasında, herhangi bir kutu çizmeden önce gereksinimleri ve kaba yük sayılarını konuşarak başlarım."
+    },
+    {
+      "term": "scalability",
+      "meaning": "Kaynak ekleyerek daha fazla yük taşıyabilme ve yük arttıkça bilinen bir maliyet.",
+      "say": "Worker ekleyebilirdik, ama asıl sınır veritabanıydı, bu yüzden tasarım orada değişti."
+    },
+    {
+      "term": "distributed systems",
+      "meaning": "Parçaları ayrı makinelerde çalışan ve birbirinden bağımsız arıza yapabilen sistemler.",
+      "say": "Çoğu dağıtık sistem sorusu, kısmi bir arıza sırasında ne olduğuna dayanır."
+    },
+    {
+      "term": "job post",
+      "meaning": "İşverenin sorumluluk ve gereksinim listesi; ekibin neyi önemsediğini gösterir.",
+      "say": "İlan sahiplik ve on-call'u tekrar ediyor, bu yüzden bir servisi işletmeyle ilgili iki hikâye hazırlayacağım."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir backend iş ilanın ve iki haftan var. Gerçekten sahip olduğun hikâyelerden oluşan, uydurma deneyim içermeyen bir hazırlık planı istiyorsun.",
+    "context": [
+      "İlanın tam metni, özeti değil",
+      "Her biri kanıtıyla birlikte, gerçeklerden oluşan geçmişin",
+      "Şirketin adını verdiği turlar",
+      "Recruiter bir AI politikası belirtti mi"
+    ],
+    "weak": "İşte bir iş ilanı. Buna hazırlanmama yardım et.",
+    "strong": "Her iddiayı kontrol eden bir mülakat koçu gibi davran. Bir backend pozisyonuna hazırlanıyorum. İş ilanı aşağıda.\n\nHedef: ilanı yalnızca kendi deneyimimi kullanan bir hazırlık planına dönüştürmek.\nGeçmişim, her gerçek için kanıtıyla birlikte: buraya yapıştırıyorum, satır başına bir gerçek.\n\nGörevler:\n1. İlanın tekrar ettiği her gereksinimi ilanın kendi kelimeleriyle listele. İlanın belirtmediği bir gereksinim ekleme.\n2. Her gereksinim için bir karar ver: gösterildi, kısmen gösterildi ya da kanıt yok. Kararı destekleyen geçmiş satırımı alıntıla ya da “kanıt yok” yaz.\n3. Kanıtı olan her gereksinim için bir hikâye taslağı yaz: bir cümlede bağlam, benim kararım, öncesi ve sonrası sayı ve bir sonraki adımda ne değiştireceğim. Her sayıyı “kendi kayıtlarımdan” ya da “kayıtlarımın doğrulanması gerekiyor” diye işaretle.\n4. Her hikâyenin hangi mülakat aşamasına uyduğunu adlandır.\n5. Recruiter'a AI araç kuralları hakkında soracağım bir soru yaz.\n\nKısıtlar: sayı, işveren, araç ya da olay uydurma. Kanıtı olmayan bir beceriyi önerme. Yanıt 600 kelimenin altında olsun.\n\nÇıktı: gereksinim, karar, kanıt ve aşama kolonlarından oluşan bir tablo; ardından hikâye taslakları; ardından soru.\n\nNasıl kontrol edeceğim: tablodaki her kararı destekleyen alıntılanmış satırı geçmiş dosyamda açıp kararı gerçekten desteklediğini doğrulayacağım.",
+    "why": [
+      "Gereken tablo, modelin genel kariyer tavsiyesine kaymasını önler.",
+      "Alıntılanan satır, her kararı açabileceğim bir kaynağa bağlar.",
+      "Her sayıyı kendi kayıtlarımdan ya da doğrulanması gereken diye işaretlemek, uydurma metriği durdurur.",
+      "Yeni gereksinim eklemeyi yasaklamak, listeyi modelin zevkine değil ilana bağlı tutar."
+    ],
+    "checks": [
+      "Tam ilanı yapıştırdın mı, özetini değil?",
+      "Geçmişindeki gerçekler için izlenim değil, kanıtlı maddeler yazdın mı?",
+      "Modele hangi sayıların senin olduğunu, hangilerinin doğrulanması gerektiğini söyledin mi?",
+      "Her gereksinim için “kanıt yok” dahil bir karar istedin mi?",
+      "Her hikâyenin hangi aşamaya ait olduğunu adlandırdın mı?",
+      "Uydurma işveren, araç ve olayları yasakladın mı?"
+    ],
+    "verify": [
+      "Geçmiş dosyanda alıntılanan her satırı aç ve kararı desteklediğini doğrula.",
+      "Hikâyelerdeki her sayıyı kendi kayıtlarında ara.",
+      "Yaptığın işi bilen birinden hikâyelerden birini bir takip sorusuyla zorlamasını iste.",
+      "Gereksinim listesini ilanla satır satır karşılaştır; ilanda olmayan maddeleri kaldır."
+    ],
+    "human": [
+      "Hangi deneyimleri paylaşacağın ve bunları nasıl adil biçimde anlatacağın. Neyin doğru olduğunu ve neyin senin anlatabileceğin şey olduğunu yalnızca sen bilirsin.",
+      "Tekrar eden bir gereksinim eksikse başvurup başvurmayacağın. Bu bir kariyer kararı.",
+      "AI politikası belirsizken nasıl davranacağın. Recruiter'a sor ve kararı yazılı cevaptan ver."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir şirketin mülakatlarda AI hakkında ne dediği",
+      "how": "Mühendislik blogunu ya da aday rehberini oku. İkisi de konuyu kapsamıyorsa recruiter'a yazılı sor.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "need": "SLO ve hata bütçesinin pratikte ne anlama geldiği",
+      "how": "Servis seviyesi hedefleri üzerine bölümü oku, sonra bildiğin bir servis için bir örnek yaz.",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "source": "Google SRE"
+    },
+    {
+      "need": "On-call ve suçlamasız postmortem neleri kapsar",
+      "how": "On-call olmayı ve postmortem kültürünü anlatan bölümleri oku; kullandıkları terimleri not al.",
+      "url": "https://sre.google/sre-book/being-on-call/",
+      "source": "Google SRE"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir backend mülakatçısı, geçmişteki bir incident'ı anlattığında neyi dinler?",
+      "level": "mid",
+      "listening": "Kesintinin dramını değil, kararını ve o kararın takibini anlatırsın.",
+      "answer": "Üç şeye bakarım. Birincisi, etkiyi sayıyla söyleyebiliyor muyum: kaç kullanıcı, ne kadar süre ve hata oranı nereye çıktı. İkincisi, ilk on dakikada ne yaptığım; bu, soğukkanlı kalabildiğimi gösterir. Üçüncüsü, sonrasında neyin değiştiği ve değişikliğin işe yaradığını nereden bildiğimiz. Yeni bir uyarı, yayından önce başarısız olan bir test ya da riskli değişiklikleri durduran bir bütçeyle biten bir cevap sahipliği gösterir. Ekibin baskı altında olmasıyla biten bir cevap bende bir şey göstermez. Bu yüzden hikâyeyi kısa tutar, kendi payımı söyler ve ölçülen sonuçla bitiririm.",
+      "followups": [
+        "İlk on dakikada ne yaptın?",
+        "Düzeltmenin işe yaradığını nasıl anladın?"
+      ],
+      "redflags": [
+        "Adı verilen bir meslektaşını suçlar",
+        "Etki için tek bir sayı veremez"
+      ]
+    },
+    {
+      "q": "Bir ilan Kubernetes, Go ve dağıtık sistemler istiyor; sen yalnızca birini iyi biliyorsun. Başvurur musun ve nasıl hazırlanırsın?",
+      "level": "senior",
+      "listening": "Hangi boşlukların önemli olduğunu ayırt edersin ve gerçek deneyimini kullanan bir planın olur.",
+      "answer": "İlanı okur, kanıtla gösterebildiğim tekrar eden satırları sayarım. Dağıtık sistemler iyi bildiğim ve üçünden en çok tekrar edense başvururum; kısmi arıza, retry ve tutarlılık hikâyeleriyle açarım. Go için sahip olmadığım bir derinliği iddia etmem. Çalışma zamanını ve eşzamanlılık modelini okuduğumu söylerim, ve varsa bunu öğrenmek için yaptığım küçük bir servisi gösteririm. Kubernetes için kullandığım parçaları adlandırır, ekibin neyi çalıştırdığını sorarım. Ödün dürüstlüktür: erken söylenen bir boşluk, takip sorusunda bulunan bir boşluktan daha az maliyetlidir.",
+      "followups": [
+        "Üçünden hangisini önce öğrenirdin ve neden?",
+        "Bir boşluğu kararsız görünmeden nasıl anlatırsın?"
+      ],
+      "redflags": [
+        "Üçünde de uzman olduğunu iddia eder",
+        "Hiçbir durumda başvurmayı reddeder"
+      ]
+    },
+    {
+      "q": "Teknik bir mülakatta AI asistanı kullanmak kabul edilebilir mi?",
+      "level": "mid",
+      "listening": "Cevabın şirkete ve aşamaya bağlı olduğunu bilirsin ve harekete geçmeden önce sorarsın.",
+      "answer": "Cevap şirkete ve aşamaya bağlı. Bazı işverenler artık bunu bekliyor: Canva teknik mülakatlarda adaylardan AI araçlarını kullanmalarını beklediğini açıkça söylüyor, Meta ise AI destekli bir kodlama aşaması yürütüyor. Diğerleri gerçek zamanlı AI'ı hâlâ yasaklıyor. Bu yüzden aşamadan önce recruiter'a yazılı sorarım ve cevabı takip ederim. Bir araç serbestse ne sorduğumu ve neden sorduğumu anlatırım, bir çıktıya güvenmeden önce de her birini kontrol ederim. Ödün şu: mülakatçı muhakememi puanlar, o yüzden kod bir araçtan gelse bile düşünce sürecim görünür kalmalı.",
+      "followups": [
+        "Politika hayır diyorsa ama mülakatçı bir araç önerirse ne yaparsın?",
+        "Bir AI cevabını doğruladığını nasıl gösterirsin?"
+      ],
+      "redflags": [
+        "Sormadan bir araç kullanır",
+        "Her şirketi aynı görür"
+      ]
+    },
+    {
+      "q": "Eski işvereninin verisini paylaşamadığında bir tasarım sonucunu nasıl anlatırsın?",
+      "level": "senior",
+      "listening": "Gizli veriyi korursun ve yine de muhakemeni ve etkinin büyüklüğünü gösterirsin.",
+      "answer": "Sonuçları oran ve aralıklarla anlatırım; ham rakamı ya da müşteri verisini asla paylaşmam. Örneğin, kayıtlarım destekliyorsa bir kuyruğun veritabanındaki tepe yükü yaklaşık yarıya indirdiğini söylerim ve gecikme değişimini göreli olarak anlatırım. Yükün biçimini ve tasarım seçimini anlatır, bugün neyi değiştireceğimi de söylerim. Hikâyeyi güçlendirmek için sayı uydurmam; alıntıladığım her aralığın kendi kayıtlarımdan savunulabilir olduğunu kontrol ederim. Ödün kesinlik: bir oran ham bir sayı kadar çarpıcı değildir, ama dürüsttür ve takip sorusuna dayanır.",
+      "followups": [
+        "Mülakatçı tam rakamı isterse ne olur?",
+        "Aralığı kayıtlarına karşı nasıl kontrol edersin?"
+      ],
+      "redflags": [
+        "Eski bir işverenin gizli sayılarını paylaşır",
+        "Kaynağı olmayan kesin bir rakam verir"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "why": "Bir şirketin teknik mülakatlarda AI kullanımını beklediğini kamuya açık olarak söylemesi."
+    },
+    {
+      "kind": "article",
+      "title": "Meta AI-enabled coding round",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "why": "AI destekli bir kodlama aşamasının ve mülakatçıların neye baktığının anlatımı."
+    },
+    {
+      "kind": "book",
+      "title": "Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "source": "Google SRE",
+      "why": "SLO'ları, on-call'u ve postmortem'leri mülakatçıların kullandığı terimlerle açıklar."
+    },
+    {
+      "kind": "book",
+      "title": "The Site Reliability Workbook",
+      "url": "https://sre.google/workbook/table-of-contents/",
+      "source": "Google SRE",
+      "why": "SLO kurmanın işlenmiş örnekleri; güvenilirliği sayılara çevirmeye yardımcı olur."
+    }
+  ]
+}

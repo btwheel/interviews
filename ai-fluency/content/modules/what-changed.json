@@ -1,0 +1,237 @@
+{
+  "id": "what-changed",
+  "summary": "Interview formats now test how you direct, check and explain AI work, and the rules differ by company, so ask first.",
+  "signal": "You name the format you face, ask what is allowed before you prepare, and describe the judgement you will show instead of the tool you will use.",
+  "minutes": 30,
+  "depth": {
+    "cold": [
+      "Canva says backend, ML and frontend candidates may use AI tools such as Copilot, Cursor and Claude in technical interviews (blog post, June 2025).",
+      "Meta began rolling out an AI-enabled coding round in October 2025, next to one classic round without AI.",
+      "Google is reported to pilot a 'code comprehension' round in which Gemini is the assistant.",
+      "Some employers still forbid real-time AI in interviews, so the candidate has to ask.",
+      "In our sample, 31% of 68 frontend posts and 32% of 268 backend posts mention AI tools in daily work (collected 2026-12-28)."
+    ],
+    "explain": [
+      "Why an AI-allowed round tests the same judgement as a classic round, from a different starting point.",
+      "How to ask about AI rules in a way that shows professional care, not a need for a crutch.",
+      "What separates a live review of AI output from a take-home built around AI use.",
+      "Why the candidate owns every claim in the final answer, whoever drafted it."
+    ],
+    "lookup": [
+      "Which tools each company allows, because policy changes by team and by role.",
+      "The internal scoring rubric of each round, which companies rarely publish in full.",
+      "The date each company started a format, since announcements often lag the first interviews.",
+      "Whether a rule applies in your country or contract, which the recruiter answers."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Canva's view of AI in technical interviews",
+      "why": "It states what the team scores, which is a better guide than rumours about tools.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "topic": "Meta's AI-enabled coding round",
+      "why": "It describes one company's format in detail, so you can compare it with the round you face.",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "AI-enabled round",
+      "meaning": "An interview round in which the candidate may use an AI assistant, with rules set by the company.",
+      "say": "The invitation said AI-enabled, so I asked which tools count and whether screen sharing is part of it."
+    },
+    {
+      "term": "classic round",
+      "meaning": "An interview round where the candidate works without AI assistance.",
+      "say": "Meta pairs an AI-enabled round with a classic one, so I prepare for both kinds of thinking."
+    },
+    {
+      "term": "take-home with AI",
+      "meaning": "A task done at home where the company expects AI use and asks how it was used.",
+      "say": "For the take-home with AI, I will keep a short log of every prompt I used and what I changed."
+    },
+    {
+      "term": "live review",
+      "meaning": "A round where the candidate checks AI-generated output with the interviewer watching.",
+      "say": "In a live review I look for the wrong assumption first, because the interviewer is testing that."
+    },
+    {
+      "term": "ambiguous requirement",
+      "meaning": "A request that can be read in more than one way, so the candidate must ask or decide.",
+      "say": "The requirement said fast search, so I asked what latency was acceptable before I designed anything."
+    },
+    {
+      "term": "verification",
+      "meaning": "Checking a claim or output against a source, a test or a measurement.",
+      "say": "I treat verification as part of the answer, so I show how I checked the output in the interview."
+    },
+    {
+      "term": "framing",
+      "meaning": "Stating the problem, its limits and its success measure before you solve it.",
+      "say": "My framing was to reduce checkout errors without slowing the flow, and I confirmed that with the team."
+    },
+    {
+      "term": "automation bias",
+      "meaning": "The tendency to accept machine output because it looks finished.",
+      "say": "Automation bias is why I read the generated code line by line before I accept it."
+    },
+    {
+      "term": "disclosure",
+      "meaning": "Telling others which parts of your work an AI tool produced.",
+      "say": "I disclose AI help in the take-home, so the reviewer can judge my own contribution fairly."
+    },
+    {
+      "term": "code comprehension",
+      "meaning": "Reading and explaining existing code, often generated, rather than writing new code.",
+      "say": "A code comprehension round asks me to explain what the assistant's code does, so I practise reading."
+    }
+  ],
+  "ai": {
+    "scenario": "You have an interview in one week for a product manager role. The invitation says AI tools are welcome, but gives no detail about which tools or how they are judged.",
+    "context": [
+      "The invitation text and the name of each round",
+      "The job posting, so the preparation matches the work",
+      "Your own experience with AI tools, stated honestly",
+      "The questions you want to ask the recruiter"
+    ],
+    "weak": "How do I prepare for an AI interview?",
+    "strong": "Help me prepare questions for the recruiter about an AI-enabled product manager interview. Do not write generic interview tips.\n\nContext: the invitation says AI tools are welcome. It does not say which tools, whether screen sharing is part of the round, or how the output is scored. The job posting asks for experience with discovery, prioritisation and metrics.\n\nTasks:\n1. Write five questions to send to the recruiter in writing. Each question must change how I prepare.\n2. For each question, say what I would do differently depending on the answer.\n3. Name one thing the posting asks for that I should prove with an example.\n\nOutput: a numbered list of questions, then a short table with the columns Question, Answer A, Answer B.\n\nFor each question, state the source of the rule you are assuming. If you have no source, write UNVERIFIED.",
+    "why": [
+      "Asking for questions that change the preparation keeps the list practical.",
+      "Naming the missing facts, such as screen sharing and scoring, stops the model inventing rules.",
+      "The UNVERIFIED label makes the model admit where it is guessing.",
+      "The table turns each answer into a decision, so the output is useful before the interview."
+    ],
+    "checks": [
+      "Did you say what the invitation actually states?",
+      "Did you name the role and what the posting asks for?",
+      "Did you ask for questions that change your preparation?",
+      "Did you forbid generic tips?",
+      "Did you require a source or the label UNVERIFIED for each rule?",
+      "Did you ask for an output you can use in an email?"
+    ],
+    "verify": [
+      "Read the recruiter's reply to your questions and compare it with the answers the model predicted.",
+      "Check each rule the model assumed against the company's own careers or candidate guide.",
+      "Search the company's engineering or product blog for its interview format and its date.",
+      "Ask someone who interviewed there last year whether the format is still current."
+    ],
+    "human": [
+      "Whether to take the role: the trade-offs depend on your life, not on the model.",
+      "How much of your own AI use to disclose, because it shows your judgement.",
+      "Which questions to send, since the recruiter reads your tone as well as your content."
+    ]
+  },
+  "find": [
+    {
+      "need": "What a company says about AI in its technical interviews",
+      "how": "Read the company's own engineering blog post on interviews and note its date.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "need": "How one AI-enabled round is run",
+      "how": "Read the round description and its example questions, then list what the interviewer would score.",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview"
+    },
+    {
+      "need": "Reports of other companies' formats",
+      "how": "Treat each report as a lead. Confirm it with the company or a current candidate before you rely on it.",
+      "url": "https://www.tryexponent.com/blog/google-ai-coding-interview",
+      "source": "Exponent"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A recruiter says AI tools are allowed in the round. What do you still need to clarify?",
+      "level": "junior",
+      "listening": "You separate a general permission from the specific rules that shape your preparation.",
+      "answer": "I need to know which tools are allowed and whether they are allowed in real time or only before the session. I also want to know whether screen sharing is part of the round, because a shared screen changes what the interviewer can see. I ask whether a web search counts, since it is a different skill from using an assistant. Then I ask how the output is judged, for example whether the interviewer scores my checks or only the final code. I ask all of this in writing so the answer is on record. The trade-off is that the questions can look cautious. I accept that, because a wrong assumption about the rules costs far more than one extra email.",
+      "followups": [
+        "What would you do if the recruiter does not reply?",
+        "How would your preparation change if real-time AI were banned?"
+      ],
+      "redflags": [
+        "Assumes the strictest rule without asking",
+        "Uses any tool without confirming it is allowed"
+      ]
+    },
+    {
+      "q": "How would you prepare for an AI-enabled round when the classic round tests the same role without AI?",
+      "level": "mid",
+      "listening": "You see the two rounds as one skill tested in two conditions.",
+      "answer": "I would treat the two rounds as one skill with two conditions. The AI-enabled round tests whether I can frame the problem, direct the assistant and catch its mistakes. The classic round tests whether I can reason and write without it. So my practice has two parts. Each week I solve one problem unaided, then I solve a similar one with an assistant and record every suggestion I accepted or rejected, with a reason. I compare the two sessions. If the assistant solved what I could not explain, I stop and study the gap. The trade-off is time, because the unaided practice feels slower. It is the only part that protects me when the tool is removed.",
+      "followups": [
+        "How do you decide when a suggestion is good enough to accept?",
+        "What does a good log of a rejected suggestion look like?"
+      ],
+      "redflags": [
+        "Prepares only with the assistant",
+        "Treats the classic round as a formality"
+      ]
+    },
+    {
+      "q": "An interviewer asks how you use AI at work. What makes a strong answer?",
+      "level": "mid",
+      "listening": "You give a specific case with a check, not a slogan about productivity.",
+      "answer": "A strong answer names one task, what the assistant did, what I checked, and what changed because of the check. For example, I used an assistant to draft a summary of customer interviews, then compared each claim with the transcript and removed two claims the transcript did not support. I also say where I do not use AI, such as final decisions about people or money. That shows judgement about the boundary. I avoid saying that AI makes me ten times faster, because I have no measurement and the interviewer knows it. A concrete case with a check is more convincing than any claim about speed.",
+      "followups": [
+        "What would you do if the assistant's summary had no mistakes you could find?",
+        "Where do you draw the line on confidential data?"
+      ],
+      "redflags": [
+        "Claims a large productivity gain with no measurement",
+        "Cannot name a task where they checked the output"
+      ]
+    },
+    {
+      "q": "A candidate says AI is banned everywhere now. Why is that a risky belief to hold?",
+      "level": "senior",
+      "listening": "You know that policy varies by company, round and team, and you do not generalise.",
+      "answer": "It is risky because it turns a local rule into a global assumption. Some companies still forbid real-time AI in interviews, others require it, and others allow it in one round and ban it in another. A candidate who assumes one answer prepares the wrong way in one of those cases. The better habit is to treat each round as its own question. I check the invitation, ask the recruiter in writing, and read the company's own candidate guidance. I also keep my preparation useful under either rule, by practising unaided reasoning and by learning to check any output I receive. The trade-off is a few extra messages, which is cheap compared with a wrong preparation.",
+      "followups": [
+        "How would you present this to a candidate who is anxious about the rules?",
+        "What would make you accept a rumour about a company's rules?"
+      ],
+      "redflags": [
+        "Generalises one company's rule to all companies",
+        "Assumes a forum post is current policy"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "why": "The company's own description of what it scores when AI tools are allowed."
+    },
+    {
+      "kind": "article",
+      "title": "Meta AI-enabled coding round",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "why": "A detailed account of one company's AI-enabled round and how it differs from the classic one."
+    },
+    {
+      "kind": "article",
+      "title": "Google AI coding interview",
+      "url": "https://www.tryexponent.com/blog/google-ai-coding-interview",
+      "source": "Exponent",
+      "why": "A report on a reported pilot. Read it as a lead and confirm it before you rely on it."
+    },
+    {
+      "kind": "docs",
+      "title": "Prompt engineering roadmap",
+      "url": "https://roadmap.sh/prompt-engineering",
+      "source": "roadmap.sh",
+      "why": "A map of the prompting skills to learn, so you can see what an interviewer may test."
+    }
+  ]
+}

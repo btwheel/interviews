@@ -1,0 +1,118 @@
+{
+  "id": "price-decision",
+  "kind": "ai-review",
+  "title": "The price rise the assistant liked",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Elif, co-founder",
+  "modules": [
+    "pricing-unit-economics",
+    "ai-run-company"
+  ],
+  "brief": "I asked an assistant whether to raise our price from 40 to 48 euros. It says yes, with confidence. We decide Friday. Check the arithmetic and the reasoning.",
+  "files": [
+    {
+      "path": "analysis.md",
+      "lang": "markdown",
+      "code": [
+        "Today: 500 customers, price 40 euros, variable cost 10 euros, churn 4% a month.",
+        "Fixed costs: 14,000 euros a month.",
+        "",
+        "1. Price goes up 20%, so profit goes up 20%.",
+        "2. We can lose 83 customers and earn the same as today.",
+        "3. Customer lifetime value today is 40 / 0.04 = 1,000 euros.",
+        "4. Churn will not change after the rise.",
+        "5. Contribution today is 500 x 30 = 15,000 euros a month."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Check each numbered claim. Comment on the ones that are wrong or unproven.",
+      "issues": [
+        {
+          "file": "analysis.md",
+          "at": "profit goes up 20%",
+          "severity": "blocker",
+          "title": "Price and profit are not the same thing",
+          "why": "Profit today is 15,000 minus 14,000, or 1,000. With all 500 at 48 it is 19,000 minus 14,000, or 5,000, five times more, before any customers leave.",
+          "fix": "Compute profit with and without lost customers."
+        },
+        {
+          "file": "analysis.md",
+          "at": "lose 83 customers",
+          "severity": "blocker",
+          "title": "It used revenue instead of contribution",
+          "why": "At 48 each customer leaves 38. To earn 15,000 you need 395 customers, so you can lose 105, not 83. 83 comes from revenue, 500 x 40 / 48.",
+          "fix": "Use contribution: 15,000 / 38."
+        },
+        {
+          "file": "analysis.md",
+          "at": "40 / 0.04 = 1,000",
+          "severity": "major",
+          "title": "Lifetime value from revenue",
+          "why": "The variable cost of 10 is missing. 30 / 0.04 is 750 euros.",
+          "fix": "Use contribution."
+        },
+        {
+          "file": "analysis.md",
+          "at": "Churn will not change",
+          "severity": "major",
+          "title": "An assumption stated as a fact",
+          "why": "Nobody has tested how customers react to 48.",
+          "fix": "Test on new buyers and watch churn."
+        }
+      ],
+      "clean": [
+        {
+          "file": "analysis.md",
+          "at": "500 x 30 = 15,000",
+          "why": "40 minus 10 is 30, and 500 of them make 15,000."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "How do you decide?",
+      "options": [
+        {
+          "text": "Raise all prices on Friday, because the arithmetic shows that we can lose 105 customers.",
+          "verdict": "ok",
+          "why": "The margin of safety helps, but the reaction of customers is still unknown."
+        },
+        {
+          "text": "Raise the price for new customers first, watch sign-ups and churn for a set time, then decide for the rest.",
+          "verdict": "best",
+          "why": "It tests the real unknown with limited risk and sets a time to judge."
+        },
+        {
+          "text": "Drop the idea, since some customers may leave and no one can know how many for sure.",
+          "verdict": "bad",
+          "why": "You can learn how many, and profit today is thin."
+        },
+        {
+          "text": "Ask the assistant to run the analysis again and take the version with the highest profit.",
+          "verdict": "bad",
+          "why": "Choosing the best looking output does not test anything."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Write the test you would run and what would make you stop it.",
+      "points": [
+        "Says who sees the new price",
+        "Sets the measure: sign-ups and churn",
+        "Gives a time limit",
+        "States a number that stops it",
+        "Plans how existing customers are told"
+      ],
+      "model": "From Monday new visitors see 48 and existing customers stay at 40. For six weeks I count sign-ups per hundred visitors and cancellations of new customers against the last six weeks. If sign-ups fall more than a fifth, or new churn is clearly higher, I go back to 40. If they hold, I give existing customers two months' notice and explain what they get."
+    }
+  ],
+  "debrief": {
+    "strong": "Uses contribution everywhere, separates what is computed from what is assumed, and tests before changing everyone.",
+    "weak": "Accepts confident sentences and compares prices instead of what each customer leaves."
+  }
+}

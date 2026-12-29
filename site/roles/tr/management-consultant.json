@@ -1,0 +1,116 @@
+{
+  "id": "management-consultant",
+  "title": "Management Consultant",
+  "also": ["Strategy Consultant", "Business Consultant", "İş Danışmanı"],
+  "line": "Belirsiz bir iş sorusunu parçalara ayırır, her parçayı veriyle sınar ve müşterinin harekete geçebileceği net bir cevap verir.",
+  "real": "Müşteri uzun bir rapor için değil, birkaç hafta içinde net bir cevap için öder. Dağınık bir sorunu hızla yapılandırabilen, hangi rakamların önemli olduğunu bilen ve bilmediği şeyi odadaki kişileri kaybetmeden söyleyebilen birini istiyorlar.",
+  "levels": {
+    "junior": "Başkası tarafından yapılandırılmış analiz ve sunumları hazırlar. Veriyi çeker, kaynağıyla karşılaştırır ve ekip liderinin odada savunabileceği bir sayfaya dönüştürür.",
+    "mid": "Fiyatlama ya da maliyet gibi bir çalışma alanına liderlik eder. Sorun ağacını kurar, hangi dalı önce test edeceğine karar verir ve müşterinin veri ekibini yönetir.",
+    "senior": "Cevabın sahibidir. Müşterinin ne duyacağına, soruyu yanlış kurduğunu ne zaman söyleyeceğine karar verir ve önerinin müşterinin kendi finans ve operasyon ekiplerinde de ayakta kalmasını sağlar."
+  },
+  "rounds": [
+    { "name": "İK görüşmesi", "tests": "Geçmiş işinin net bir sonucu olup olmadığı ve kendi payını anlatıp anlatamadığın.", "prepare": "İki hikâye hazırla: soru, yöntemin, sonuç ve düzelttiğin bir yanlış adım." },
+    { "name": "Vaka mülakatı", "tests": "Açık bir soruyu nasıl yapılandırdığın, hangi dalı önce test ettiğin ve sayıları sesli nasıl kullandığın.", "prepare": "Beş kâr ve pazar büyüklüğü vakası çöz. Hesap yapmadan önce ağacı kâğıda çiz." },
+    { "name": "Analiz testi", "tests": "Sonuca varmadan önce veriyi kontrol edip etmediğin, hataları bulup varsayımları açıkça yazıp yazmadığın.", "prepare": "İçinde bilerek konmuş hatalar olan küçük bir tabloyu incele. Kullandığın kontrol listesini ve nedenini yaz." },
+    { "name": "Müşteriyle rol oyunu", "tests": "En sevdiği fikri reddeden bir müşteriyle nasıl konuştuğun ve kötü haberi nasıl açık ama sakin verdiğin.", "prepare": "Müşterinin planının işe yaramadığı beş dakikalık bir görüşmeyi çalış. Sonucu ilk cümlede söyle." },
+    { "name": "Ortak (partner) turu", "tests": "Müşterinin kendi ekibinin uygulayacağı bir öneri yapıp yapamadığın.", "prepare": "Yaptığın bir öneriyi, uygulanıp uygulanmadığını ve nasıl uygulandığını getir." }
+  ],
+  "numbers": [
+    { "name": "Birim katkı", "how": "Birim satış fiyatından birim değişken maliyet çıkarılır. Sabit maliyetler yalnızca bu adımdan sonra, dönem toplamından düşülür.", "trap": "Sabit maliyetleri çok erken birim marjına dağıtırsan kârlı bir ürün zarar ediyormuş gibi görünür." },
+    { "name": "Başabaş hacmi", "how": "Sabit maliyetler, birim katkıya bölünür. Sabit maliyetleri karşılayan birim sayısı çıkar.", "trap": "Yanlış bir birim marjına dayanan kesin bir başabaş yine yanlıştır. Önce değişken maliyeti kontrol et." },
+    { "name": "Yukarıdan aşağıya pazar büyüklüğü", "how": "Segmentteki müşteri sayısı, satın alacak payla ve ortalama yıllık harcamayla çarpılır.", "trap": "Her çarpan bir tahmindir. Paydaki küçük bir hata toplamda büyük bir hataya dönüşür." },
+    { "name": "Geri ödeme süresi", "how": "Başlangıç yatırımı, değişikliğin işe eklediği yıllık nakit akışına bölünür.", "trap": "Tasarrufu sayıp değişikliği yürütmek için gereken ek personeli saymazsan geri ödeme olduğundan kısa görünür." }
+  ],
+  "words": [
+    { "term": "Sorun ağacı (issue tree)", "meaning": "Tek bir sorunun dallara ayrılmış hâli. Her dal veriyle test edilebilecek bir sorudur." },
+    { "term": "MECE", "meaning": "Birbirini dışlayan, birlikte tümünü kapsayan. Dallar çakışmaz ve birlikte sorunun tamamını kapsar." },
+    { "term": "Hipotez", "meaning": "Başta tuttuğun, test edilebilen bir cevap. Çalışma onu doğrulamak ya da çürütmek için vardır." },
+    { "term": "Sürücü (driver)", "meaning": "Sonucu oynatan bir etken. Örneğin fiyat, hacim ya da birim maliyet." },
+    { "term": "Kıyas değeri (benchmark)", "meaning": "Benzer şirketlerden ya da geçmiş dönemlerden gelen, bir sayının yüksek mi düşük mü olduğunu anlamak için kullanılan değer." },
+    { "term": "Duyarlılık analizi", "meaning": "Tek bir varsayım değiştiğinde cevabın ne kadar değiştiğini gösteren test. Hangi varsayımın önemli olduğunu gösterir." },
+    { "term": "Çalışma alanı (workstream)", "meaning": "Tek bir sahibi, tek bir sorusu ve tek bir tarihi olan, diğerleriyle paralel yürüyen görev grubu." },
+    { "term": "Sentez", "meaning": "Müşterinin sorusuna kısa cevap: üç neden ve bir sonraki adım. Belgede ilk sırada yer alır." },
+    { "term": "Paydaş haritası", "meaning": "Bir öneriyi karara bağlayan, etkileyen ya da etkilenen kişilerin listesi ve her birinin istediği şey." },
+    { "term": "Yönlendirme komitesi", "meaning": "Cevabı ve bütçeyi onaylayan müşterinin üst düzey grubu. Yalnızca raporu değil, kararı verecek toplantıyı planla." }
+  ],
+  "questions": [
+    { "level": "junior", "q": "Şu gibi bir soruyu nasıl yapılandırırsın: geçen yıl marjımız neden düştü?", "listening": "Veriye dokunmadan önce marjı fiyat, hacim ve maliyete ayıran, çakışmayan bir ağaç kurar.", "answer": "Formülle başlarım, çünkü marj ciro eksi maliyettir. İlk ayrım, gelir tarafında fiyat ve hacim, maliyet tarafında değişken ve sabit maliyettir. Her dal diğerlerinden ayrı olmalı. Birim fiyat, indirimler ve ürün karması üst üste binebilir. Bu yüzden indirimleri fiyatın altına, karmayı hacmin altına koyar, ikisini birden yazmam. Önemli dallarda bir seviye daha iniyorum: hacmi müşteri segmentine, birim maliyeti malzeme, işçilik ve nakliyeye ayırıyorum. Her dalın hangi veriye ihtiyacı olduğunu ve o veriyi kimin tuttuğunu yanına yazarım. Bir dosyayı açmadan önce dalların toplam marj değişimini tutup tutmadığını kontrol ederim, böylece hiçbir şey eksik kalmaz. İlk sayfa bir hipotezli bir soru olur: hangi dalın en büyük olduğunu ve neden düşündüğümü yazarım.", "followups": ["Müşterinin ürün bazında verisi yok. Ne yaparsın?", "İndirimler hem fiyatın hem ürün karmasının altında görünüyor. Bunu nasıl düzeltirsin?"], "redflag": "Bir ağaç olmadan veri çekmeye başlamak ve mevcut her şeyi toplamak." },
+    { "level": "junior", "q": "Müşteri sana aylık ciro tablosu gönderdi. Kullanmadan önce neyi kontrol edersin?", "listening": "Grafik çizmeden önce birimleri, tekrarları, eksik ayları ve tanımları kontrol eder.", "answer": "Önce her satırın ne olduğunu kontrol ederim: sipariş mi, fatura mı, müşteri mi. Sonra birimlere ve para birimine bakarım, çünkü bir sütun bin olarak, diğeri euro olarak olabilir. Sonra zamana: eksik aylar var mı, bir ay iki kez mi geçiyor? Ardından toplamı aynı dönem için müşterinin finans raporuyla karşılaştırırım. Farklılar varsa analiz yapmadan önce farkı bulurum. Uç değerlere bakar, silmek yerine neden var olduklarını sorarım. Varsayımlarımı çalışma kitabının ilk sekmesine yazarım ki ekip ve müşteri görsün. Kontrol edilmemiş bir dosyaya dayalı bir grafik tüm projeyi riske atar, çünkü ilk hatayı bulan kişi sonraki her sayfaya güvenmeyi bırakır.", "followups": ["Toplamlar tutuyor ama bir ay diğerlerinin iki katı. Şimdi ne olacak?", "Finans, cironun KDV dahil olduğunu söylüyor. Ne değişir?"], "redflag": "Önce grafiği çizip veriyi müşteri gördükten sonra kontrol etmek." },
+    { "level": "junior", "q": "Kıdemli bir müşterinin otuz saniyede okuyacağı bir slaytı nasıl hazırlarsın?", "listening": "Başlık mesajı söyler, grafik onu destekler, kaynak ve varsayım görünür.", "answer": "Başlık mesajdır. Sayıyı içeren tam bir cümledir, örneğin: indirimler fiyatlardan hızlı büyüdüğü için marj düştü. Grafik yalnızca bu mesaj için gereken veriyi gösterir. Bir seri renkli, gerisi gri olur. Grafiğin altında kaynak ve tarih için tek bir satır, her varsayım için kısa bir not olur. Okuyucuya yardım etmeyen her eksen etiketini ve açıklamayı kaldırırım. Grafiğin ne gösterdiğini anlatan bir cümle eklemem, çünkü başlık bunu zaten yapıyor. Slaytı birine otuz saniye gösterip ne hatırladığını sorarak test ederim. Benim mesajımdan başka bir şey tekrar ederse başlık ya da grafik üzerinde çalışmak gerekir.", "followups": ["Ortak slaytta daha fazla metin istiyor. Ne dersin?", "Grafikte dokuz çizgi var. Nasıl azaltırsın?"], "redflag": "Grafiği anlatan bir başlık, örneğin 'Bölgeye göre ciro', ve hiç mesaj olmaması." },
+    { "level": "mid", "q": "Müşteri yeni bir şehirde mağaza açmak istiyor. Buna değip değmediğini nasıl test edersin?", "listening": "Fikri talep, maliyet ve kanibalizasyon dallarına ayırır, her birini kaba bir tahminle ve ucuz bir testle ölçer.", "answer": "Fikrin arkasındaki soruyla başlarım: yeni kâr ne, ve bunun ne kadarı mevcut mağazalardan alınıyor? Sonra ağaç: şehirdeki talep, kazanabileceğimiz pay, fiyat, mağaza açma ve işletme maliyeti ve mevcut dükkânlardan kayacak satışlar. Her dal için en ucuz kanıtın ne olduğunu sorarım. Talep için kısa bir anket ya da kiralık bir alanda pop-up. Maliyet için iki ev sahibi teklifi ve bir personel planı. Kanibalizasyon için en yakın mağazanın posta koduna göre satışları, eğer varsa. Sonra basit bir duyarlılık tablosu kurar ve cevabın işaret değiştirdiği yeri bulurum. Cevabı tek bir varsayım belirliyorsa o varsayım ilk testi alır. Müşterinin henüz yapmaması gerekenleri de söylerim.", "followups": ["Pop-up işe yarıyor ama kira senin varsaydığının iki katı. Cevaba ne olur?", "Müşteri cevabı bir hafta içinde istiyor. Neyi kesersin?"], "redflag": "Satın alacak müşteri payını hesaba katmadan, sadece toplam nüfus rakamlarıyla genişleme önermek." },
+    { "level": "mid", "q": "Müşterinin operasyon ekibi önerinin işe yaramayacağını söylüyor. Nasıl cevap verirsin?", "listening": "Gerçek kısıtı dinler, veriyle kontrol eder ve planı yalnızca kısıt gerçekse değiştirir.", "answer": "Önce itirazı kendi sözleriyle yazarım ve doğru olması için neyin doğru olması gerektiğini sorarım. Çoğu zaman gerçek bir kısıttır: bir makine, bir sözleşme, bir vardiya düzeni ya da bilmediğimiz bir tedarikçi süresi. Toplantıda teşekkür eder, elindeki veriyi isterim. Sonra kontrol ederim. Kısıt gerçekse planı değiştirir ve neyin, neden değiştiğini söylerim. Değilse iki hesabı yan yana koyar, yanlış satırı göstermelerini isterim. Odada tartışmam. Süreci yöneten kişiyle kısa bir takip konusunda anlaşırım, çünkü öneri ancak ekipleri uyguladığı kadar değerlidir.", "followups": ["Ekipleri testi yapacak kadar boş değil diyorlar. Ne teklif edersin?", "Müşterinin müdürü planı bırakmanı istiyor. Ne yaparsın?"], "redflag": "Slaytı daha yüksek sesle tekrar etmek ya da ortaklara yazdığın notta operasyon ekibine direnç damgası vurmak." },
+    { "level": "mid", "q": "Bir analizin müşterinin kararını değiştirdiği bir olayı anlat. Ne yaptın?", "listening": "Net bir soru, kendi ilk cevabında bulduğun gerçek bir hata, düzeltme biçimin ve ardından gelen karar.", "answer": "Bu cevabı kendi işinden, şu sırayla kur. Önce müşterinin sorusu ve ilk cevabın, rakamıyla birlikte. Sonra bulduğun hata; gerçek bir hata olmalı: iki kez sayılmış bir segment, yanlış bir birim ya da dönemi kapsamayan bir kaynak. Sonra müşteriye nasıl söylediğin ve mesajda neyi değiştirdiğin, yalnızca tabloda değil. Sonra müşterinin verdiği karar, mülakatçının beklediği kısım. Plan mı değişti, yoksa yalnızca zamanlama mı? Son olarak her analizde ilk kontrol ettiğin şeyi söyle. Hatasız bir hikâye ezberlenmiş gibi duyulur.", "followups": ["İlk cevabının yanlış olduğunu müşteriye nasıl söyledin?", "Bir dahaki sefere neyi daha erken kontrol ederdin?"], "redflag": "Hatasız bir hikâye ya da müşterinin yalnızca slaytlar yüzünden fikrini değiştirdiğini iddia etmek." },
+    { "level": "senior", "q": "Müşteri altı hafta içinde yönetim kurulunun onaylayacağı bir strateji istiyor, ama veri zayıf. Ne teslim edersin?", "listening": "Altı haftada neyin bilinebileceğine karar verir, önce kararı belirler ve cevabın nerede yargı olduğunu söyler.", "answer": "Müşterinin beklediği rapordan değil, yönetim kurulunun vermesi gereken karardan başlarım. Sonra bu kararı neyin değiştireceğini sorarım: bir sonuç aralığı, iki seçenek arasında bir tercih ya da evet ya da hayır. Altı haftayı geriye doğru planlarım. Kurul dosyası altıncı haftada gidecekse, cevap üçüncü haftada net olmalı. Zayıf veriyle tek bir rakam yerine aralıklar kullanır, her varsayımı bir sahibi ve sonra kontrol etmek için bir yolu olan bir isimle yazarım. Bazı sorular röportajlar ya da küçük bir pilotla birkaç günde cevaplanabilir, onlarla başlarım. Müşteriye kurul tarihine kadar neyi bilemeyeceğimizi ve öğrenmenin ne kadar tutacağını söylerim.", "followups": ["CEO tek bir rakam istiyor. Ne verirsin?", "En iyi seçeneğin müşterinin sahip olmadığı bir veriye ihtiyacı var. Şimdi ne olacak?"], "redflag": "Ekibin henüz görmediği verilere dayanan kesin bir tahmin vaat etmek." },
+    { "level": "senior", "q": "İyi ödeyen bir müşteriyi geri çevirmeye nasıl karar verirsin?", "listening": "Yalnızca ücrete değil, işin iyi yapılıp yapılamayacağına, itibar riskine ve ekibin zamanına bakar.", "answer": "Önce işi iyi yapıp yapamayacağımıza ve sonucundan gurur duyup duymayacağımıza bakarım. Soru becerimizin içindeyse, ücret ekibin zamanından daha az önemlidir: kim boş, başka neyi bırakması gerekir? Sonra çatışmalara bakarım. Aynı pazarda başka bir müşteri var mı? Bu müşteri bizim yanlış bulduğumuz bir kararı desteklememizi istiyor mu? Daha dar bir kapsamı, net sınırlarla yapabileceğimiz daha küçük bir parçayı kabul edebilirim. Cevap yine hayırsa bunu erken söyler, nedenini açıklar ve daha uygun olabilecek bir firma ya da kişi öneririm. İşi geri çevirmek, bir sonraki müşterinin güvenini kazanmanın parçasıdır.", "followups": ["Bu müşteri portföyümüzdeki en büyüğü. Bu cevabı değiştirir mi?", "Ortağın işi çok istiyor. Ne dersin?"], "redflag": "Ekibin takvimini doldurmak için tüm işleri kabul etmek ve ekibin teslim edip edemeyeceğine bakmamak." },
+    { "level": "senior", "q": "İyi bir projeden sonra müşterinin kendi yöneticileri değişikliği sevmiyor. Biz ayrıldıktan sonra ne yaparsın?", "listening": "Devri ve takibi planlar, değişikliğin tutup tutmadığını kontrol eder ve zayıf olduğu yeri kabul eder.", "answer": "İş, slaytlar bittiğinde bitmez. Devri erken planlarım: biz ayrıldıktan sonra her rakamın ve her sürecin sahibi kim, ve her ay neyi kontrol etmeli? Müşterinin yöneticisinin sonucu bizim yerimize kendi ekibine sunmasını isterim, çünkü bir değişiklik içeriden geldiğinde daha sağlam tutunur. Üç ay sonra aynı ölçülerle geri dönerim. Hedefler hâlâ tutuluyor mu? Tutulmuyorsa nedenini sorarım ve bir çözüm sunarım ya da neyi kendilerinin değiştirmesi gerektiğini gösteririm. Ortağa da planın hangi kısmının bize bağlı olduğunu söylerim. Bu bilgi bir sonraki projeyi iyileştirir ve geride neyi bırakıp neyi bırakamayacağımız konusunda dürüst kalmamızı sağlar.", "followups": ["Müşterinin yöneticisi rakamlara sahip çıkmayı reddediyor. Ne yaparsın?", "İlk çeyrekten sonra sonuçlar düşüyor. Kurula ne anlatırsın?"], "redflag": "Devrin müşterinin sorunu olduğunu söyleyip bir sonraki vakaya geçmek." }
+  ],
+  "case": {
+    "title": "Hangi ürün grubu kesilmeli?",
+    "minutes": 35,
+    "brief": "Bir müşteri mutfak ekipmanı üretiyor ve bunları mağazalar, kendi online mağazası ve büyük bir pazaryeri üzerinden satıyor. Geçen yıl ciro yüzde 6 düştü ve CEO hangi ürün grubunun kesilmesi gerektiğini soruyor. Fabrikanın ve satış ekibinin sabit maliyetleri yılda 1.200.000 euro. Şirket bu maliyetleri satılan adede göre ürün gruplarına paylaştırıyor. Tablo geçen yılı gösteriyor.",
+    "table": {
+      "head": ["Ürün", "Adet", "Fiyat", "Birim değişken maliyet"],
+      "rows": [
+        ["Blender", "20.000", "80 €", "50 €"],
+        ["Kahve makinesi", "12.000", "150 €", "110 €"],
+        ["Bıçak", "40.000", "35 €", "12 €"],
+        ["Tava", "28.000", "45 €", "30 €"]
+      ]
+    },
+    "ask": "CEO hangi ürün grubunu kesmeli? Analizde ilk neyi değiştireceğini ve cevabının doğru olduğunu nasıl anlayacağını söyle.",
+    "points": [
+      "Sabit maliyetten önce birim katkıyı hesaplar: blender 30 euro, kahve makinesi 40, bıçak 23, tava 15.",
+      "1.200.000 euroluk sabit maliyeti adede böler, birim başına 12 euro eder ve tavanın 3 euroya düştüğünü görür.",
+      "Bıçağın en çok adet sattığını ve en büyük toplam katkıyı, 920.000 euroyu getirdiğini fark eder.",
+      "Tavaları kesmenin 420.000 euroluk katkıyı götüreceğini, 1.200.000 euroluk sabit maliyetin ise yerinde kalacağını hesaplar.",
+      "Bir ürün grubu durduğunda hangi sabit maliyetlerin gerçekten kalkacağını sorar, örneğin bir üretim hattını.",
+      "Tek bir öneri, tek bir test, tek bir sahip ve CEO için bir tarihle bitirir."
+    ],
+    "model": "Tavaları kesmezdim. Her tava 45 euroya satılıyor ve 30 euroya üretilip gönderiliyor, yani 15 euro katkı bırakıyor. 28.000 tavadan 420.000 euro çıkıyor ve bu para sabit maliyete katkı sağlıyor. 1.200.000 euroluk sabit maliyet tavalarla birlikte gitmez. Bu yüzden kesmek kârı 1.220.000 eurodan 800.000 euroya düşürür. Zayıf görünen 3 euroluk marj, sabit maliyeti her birime eşit dağıtmaktan çıkıyor: birim başına 12 euro. Bu dağıtım bir muhasebe tercihidir, tavanın gerçeği değil. Bıçaklar birim başına 11 euro ile zayıf görünüyor, ama 40.000 adet satıp 920.000 euro getiriyor, en büyük payı bu. İlk değişikliğim dağıtımdır. Tabloyu yalnızca her ürünle birlikte gerçekten değişen sabit maliyetlerle yeniden kurar, sonucu finans sorumlusuyla kontrol ederim. Test basit: tavalar, sabit maliyetin ikinci ve adil bir dağıtımından sonra da kâra katkı veriyorsa cevap ayakta kalır. Önerim tavaları tutmak, fiyat ve maliyetlerini bir çeyrek içinde gözden geçirmek ve bu incelemenin sahibinin adını CEO'ya vermek.",
+    "trap": "Çoğu aday dağıtımdan sonra marjı en düşük ürün grubunu keser. Oysa o grup kendi değişken maliyetlerini karşılıyor ve zaten kalacak olan sabit maliyete katkı veriyor. Onu kesmek şirketi küçültür, sadeleştirmez."
+  },
+  "proof": [
+    "Üzerinde çalıştığın bir soruyu anlatan tek sayfa: soru, ağaç, kullandığın veri, cevap ve ardından gelen karar. Gizli rakamları sakla, yöntemi tam olarak göster.",
+    "Halka açık bir şirketin stratejisi üzerine kısa bir inceleme. Yalnızca şirketin yayımladığı raporlara dayansın. Her varsayımı işaretle ve iç rakamları bildiğini iddia etme.",
+    "İş dışında yürüttüğün küçük bir proje, örneğin bir kulübün bütçesi ya da yerel bir dükkânın fiyatlandırması. Kontrol ettiğin rakamları ve yanıldığın tek noktayı göster."
+  ],
+  "ai": {
+    "helps": "AI, bir sorun ağacı kurmakta, bir tabloda eksik satırları aramakta, bir sunumun ilk taslağını çıkarmakta ve müşterinin soracağı soruları listelemekte hızlıdır. Yapılandırma saatlerini kazandırır, ama cevap hakkındaki yargıyı kazandırmaz.",
+    "breaks": "Kesin görünen pazar büyüklükleri ve kıyas değerleri uydurur, ilk verilen hipoteze hemen katılır ve müşterinin finans ekibinin hangi maliyeti zaten böldüğünü bilmez. Müşterinin harekete geçip geçmeyeceğini de söyleyemez.",
+    "prompt": "Sen planlardaki mantık hatalarını arayan kıdemli bir danışmansın.\n\nBağlam: Müşterimiz [sektör, büyüklük] ile ilgili. Soru tam olarak şu: [soru]. Elimizde [veri kaynakları ve tarihleri] var.\n\nBunları sırayla yap:\n1. Soru için bir sorun ağacı kur. Dallar çakışmasın, birlikte sorunun tamamını kapsasın.\n2. Her dal için hangi veriye ihtiyaç olduğunu ve onu almanın en ucuz testini yaz.\n3. Aşağıdaki tablodaki her rakamı yeniden hesapla ve iki sonucu da göster: [tabloyu yapıştır].\n4. Yanlış çıkarsa cevabı değiştirecek üç varsayımı listele.\n5. Cevabı, desteklediği kararla birlikte tek cümlede yaz.\n\nVeri eksikse bana sor. Kaynağı olmayan bir kıyas değeri kullanma.",
+    "check": [
+      "Elle iki ürün marjını yeniden hesapla ve asistanın sonuçlarıyla karşılaştır.",
+      "Her kıyas değerinin kaynağını aç, bağlantısı olmayan sayıyı sil.",
+      "En büyük varsayımı yüzde on değiştir ve önerinin değişip değişmediğine bak."
+    ]
+  },
+  "ask": [
+    { "q": "Son altı ayda hangi analiz bir müşterinin kararını değiştirdi ve ne gösterdi?", "why": "Kimse bir tane söyleyemiyorsa analizler zaten verilmiş kararları savunmak için kullanılıyor demektir." },
+    { "q": "Müşteri tarafında öneriyi kim uygulayacak ve biz ayrıldıktan sonra kimin sahipliğinde olacak?", "why": "Bu cevap, projenin son rapordan sonra yaşayıp yaşamayacağını ya da sunulduğu gün biteceğini gösterir." },
+    { "q": "Bir müşteriye ilk cevabının yanlış olduğunu nasıl söylersin?", "why": "Net ve sakin bir cevap, müşterinin sana güvenmeye devam edip etmeyeceğini belirler. Dolambaçlı bir cevap güveni yıpratır." }
+  ],
+  "plan": [
+    "1. gün: Halka açık bir şirketin yıllık raporunu oku ve yönetimin bu yıl cevaplaması gereken soruyu yaz.",
+    "2. gün: Bu sayfadaki vakayı süre tutarak çöz, ağacını maddelerle karşılaştır. Marj tablosunu bakmadan bir kez daha kur.",
+    "3. gün: Kendi işinden iki hikâye yaz: biri bulduğun bir hata, biri uygulanan bir öneri. İkisinde de bir rakam olsun.",
+    "4. gün: İş yerinle ilgili bir soru için sorun ağacı çiz, örneğin bir ekibin hedefi neden kaçırdığı. Dallardan birini zaten elindeki bir rakamla test et.",
+    "5. gün: Cevabını iş dünyasından olmayan bir arkadaşına doksan saniyede anlat, kaydet ve yeni bir nokta eklemeyen her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Belirsiz bir iş sorusunu parçalara böler, her parçayı veriyle sınar ve müşterinin uygulayabileceği net bir cevap verir.",
+    "take": [
+      { "skill": "Tek soru için sorun ağacı", "use": "Kendi satışlarının neden düştüğünü sorduğunda soruyu fiyat, hacim ve kanal gibi dallara ayır ve her dalı tek bir sayıyla sına." },
+      { "skill": "Veri dosyasını kullanmadan önce", "use": "Kendi satış dosyanı kullanmadan önce aylar yıllık toplamı tutuyor mu, bir ay eksik ya da iki kez var mı bak." },
+      { "skill": "Tek bakışta okunan özet", "use": "Bir karar için bir sayfalık öneri yaz, cevabı ilk satıra koy ve onu kanıtlayan üç sayıyı altına yaz." }
+    ],
+    "gap": "Bu iş bir müşterinin verisi, sabit bir son tarih ve sana gerçekleri veren bir ekiple çalışır. Ödeyen müşteri bulmayı ya da günlük işi yürütmeyi öğretmez.",
+    "business": ["consulting", "office-automation"],
+    "first": "Bir dükkân sahibi tanıdığının son günlerde sorduğu bir soruyu seç, üç parçaya böl ve her parça için bir sayı bul."
+  },
+  "sources": [
+    {"title": "Management Analysts, US Occupational Outlook Handbook", "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm", "evidence": "Management analysts recommend ways to improve an organization’s efficiency", "why": "Bilgi toplamaktan öneri sunmaya kadar işin resmi görev tanımı."},
+    {"title": "The Green Book, HM Treasury", "url": "https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government/the-green-book-2026", "evidence": "the process of assessing the costs, benefits and risks of different options", "why": "Bir öneri sunmadan önce seçenekleri maliyet, fayda ve riske göre karşılaştırmanın açık yöntemi."},
+    {"title": "The AQuA Book, UK Government Analysis Function", "url": "https://www.gov.uk/guidance/the-aqua-book", "evidence": "provides guidance on producing good quality analysis for government", "why": "Müşteri karar vermeden önce bir analizin nasıl kontrol edileceğini gösterir."}
+  ]
+}

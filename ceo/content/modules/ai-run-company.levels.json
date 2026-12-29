@@ -1,0 +1,56 @@
+{
+  "junior": {
+    "bar": "You use AI to draft and analyse, check the results and keep sensitive data out.",
+    "know": [
+      "Ask it for the steps or formula, not only the answer, so that you can check it.",
+      "Read everything before it goes to a customer under your name.",
+      "Keep your own copy of prices, contacts and contracts outside any chat.",
+      "Learn the craft a little before you delegate it, or you cannot judge the output."
+    ],
+    "task": "You want AI to prepare quotes for your repair business. Set up how you will use it safely.",
+    "strong": "I give it my price list and rules and ask for a quote with each line and the formula. I check totals against the price list, look for items I never offer and remove customer details it does not need. I send it myself. After twenty quotes I compare errors and time saved, then decide whether to keep it, and I update the rules it was given.",
+    "trap": "Sending the draft with a price it guessed."
+  },
+  "mid": {
+    "bar": "You run automations with owners, checks and logs, and measure whether they help.",
+    "know": [
+      "Every automated task needs a named owner who notices when it stops.",
+      "Write the standard for good output before you sample any results against it.",
+      "Test with old cases where you already know the right answer.",
+      "Price changes and model updates can change results, so re-test after them."
+    ],
+    "task": "Your support inbox uses AI drafts and complaints rose. Find the cause.",
+    "strong": "I take a sample of complaints and the matching drafts and label errors: wrong fact, wrong tone, promise made, missed question. I check whether staff stopped reading drafts and whether our help text changed. I fix the source text or instructions, require approval for money and promises and measure for two weeks against the old level before I let drafts run with less review.",
+    "trap": "Changing the model and hoping, without reading any cases."
+  },
+  "senior": {
+    "bar": "You set policy for AI across the company, decide what stays human and manage risk and people.",
+    "know": [
+      "Automated decisions about people can carry legal duties such as explanation and human review.",
+      "A board may ask how you control AI; keep an inventory of uses and owners.",
+      "Design for a vendor outage or price rise with an exit path.",
+      "Tell staff early what will change in their roles and what training they get."
+    ],
+    "task": "Your leaders want agents across finance, sales and support this quarter. Decide.",
+    "strong": "I ask for each use: task, data, action allowed, harm, check, owner and measure. I approve low-harm drafts broadly and hold actions that move money or speak for the company behind approvals. We pilot two uses with logs and a stop switch. I set a data policy, keep our records outside any vendor and report results to the board. I say which roles change and how we will train people.",
+    "trap": "Buying tools for every team before anyone can say what they replace."
+  },
+  "questions": [
+    {
+      "q": "What did AI get wrong for you, and how did you find out?",
+      "level": "junior",
+      "listening": "A real error, a check and a change.",
+      "answer": "Pick a true case. For example: a draft offered a service we do not sell, because the instructions did not list what we offer. I found it because I read the message before sending. I added a list of services and said to write nothing outside it, and I still read each one. The lesson is that the tool fills gaps with plausible text, so the gaps are my job. If you have not found an error yet, say which check you use and why errors could hide, such as numbers that look reasonable but were never calculated.",
+      "followups": ["What check would catch a wrong number?", "Did you tell anyone?"],
+      "redflags": ["Says it is never wrong", "Cannot describe a check"]
+    },
+    {
+      "q": "What work should stay with people in a company that uses AI widely?",
+      "level": "senior",
+      "listening": "Judgement, accountability, relationships and legal reasons.",
+      "answer": "Work where someone must answer for the outcome and where trust is the product: hiring and firing, pay, promises to customers, apologies, strategy choices and any decision that hurts a person. AI can prepare evidence and argue against me, but the decision and the face of it are a person's. I also keep some work human so that people learn: new staff should still write and analyse. The line moves as tools improve, so I review it each half year with evidence. The cost of keeping work human is speed and money, which I accept where harm is hard to undo.",
+      "followups": ["Which of these would you revisit?", "How would you explain it to the board?"],
+      "redflags": ["No line at all", "Keeps everything manual out of fear"]
+    }
+  ]
+}

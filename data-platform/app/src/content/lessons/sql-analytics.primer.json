@@ -1,0 +1,20 @@
+{
+  "oneLine": "This lesson teaches the SQL patterns a data platform engineer writes every day, such as joins, window functions and NULL checks, so your numbers are correct.",
+  "know": ["Basic SELECT, WHERE, GROUP BY and JOIN", "What a primary key is", "What NULL means in a table"],
+  "learn": ["Write an anti-join with NOT EXISTS", "Pick ROW_NUMBER, RANK or DENSE_RANK for a report", "Write a running total with an explicit ROWS frame", "Find consecutive days in event data with a gaps-and-islands query", "Explain why NOT IN fails when a NULL is present"],
+  "words": [
+    {"word": "grain", "meaning": "What one row in the result represents, such as one order or one trade."},
+    {"word": "anti-join", "meaning": "A query that returns rows on the left with no match on the right."},
+    {"word": "window function", "meaning": "A calculation over related rows that keeps every row in the result."},
+    {"word": "frame", "meaning": "The set of rows inside a window that the calculation counts."},
+    {"word": "tiebreaker", "meaning": "An extra sort column that makes the order of tied rows the same each run."},
+    {"word": "island", "meaning": "An unbroken run of consecutive values, such as days with activity."}
+  ],
+  "tips": [
+    "Write the grain on paper before you write the query. Most wrong answers come from counting the wrong thing.",
+    "Practise the anti-join with NOT EXISTS. Interviewers often ask why NOT IN is risky.",
+    "Run the same count two ways. If the numbers differ, a join is repeating rows.",
+    "Always add a unique column to ORDER BY when you use ROW_NUMBER. Otherwise the result can change between runs.",
+    "Say out loud which ties you allow at a cutoff. Interviewers listen for this choice."
+  ]
+}

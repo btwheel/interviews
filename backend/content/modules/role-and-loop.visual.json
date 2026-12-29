@@ -1,0 +1,103 @@
+{
+  "oneLine": "Map each repeated line in a job post to a story you can prove, and ask the AI rules first.",
+  "know": [
+    "Ownership and reliability repeat in backend posts more than any language does.",
+    "Each round tests one thing, so each repeated line points at a round.",
+    "A story with a number beats a list of tools in every round."
+  ],
+  "learn": [
+    "Turn each repeated line into a story with a result.",
+    "Keep one line per project with a number, written when you know it.",
+    "Count the repeated lines before you skip a post.",
+    "Ask the recruiter in writing about AI use in each round."
+  ],
+  "why": {
+    "problem": "A candidate answers 'tell me about a system you owned' with a list of tools and adjectives. The interviewer asks how much, and nothing in the story can be checked.",
+    "fix": "The candidate gives one line of context, the decision and why it was theirs, the number before and after, and the next change. Each claim traces to their own records.",
+    "useWhen": [
+      "Preparing for a backend loop",
+      "Reading a job post before applying",
+      "Writing a system story for a behavioural round",
+      "Deciding whether AI tools are allowed in a round"
+    ]
+  },
+  "flow": {
+    "title": "From a job post to a round",
+    "steps": [
+      {
+        "label": "Read the post",
+        "note": "Note every line that repeats, such as ownership or reliability",
+        "icon": "doc"
+      },
+      {
+        "label": "Match a round",
+        "note": "Each line points at a round, such as system design or behavioural",
+        "icon": "branch"
+      },
+      {
+        "label": "Find evidence",
+        "note": "Pick an incident, a design or a launch that you can defend",
+        "icon": "search"
+      },
+      {
+        "label": "Build the story",
+        "note": "Context, decision, the number before and after, and the next change",
+        "icon": "chart"
+      },
+      {
+        "label": "Check the rules",
+        "note": "Ask in writing whether AI tools are allowed in that round",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Bring one proven story for each repeated line, with a number you can defend, and ask the AI rule before the round.",
+  "cheat": [
+    {
+      "q": "Tell me about a system you owned.",
+      "a": "I start with one sentence of context. Then I name the decision I made and why it was mine to make. I give the number before and after, such as the pages per month, and the next change I would make. I keep it to 60 to 90 seconds."
+    },
+    {
+      "q": "How do you pick which stories to prepare?",
+      "a": "I count the repeated lines across the posts I want, then match each line to a story I can back with a record. A story with no record is cut, because a follow-up question will expose it."
+    },
+    {
+      "q": "A candidate wants AI tools in a technical round. What should they do?",
+      "a": "They ask the recruiter in writing before the round, with the exact tools they plan to use. The reply sets the rules. A clear question shows that the candidate reads the rules and plans the session before it starts."
+    },
+    {
+      "q": "Ownership appears in most backend posts. What does that mean for preparation?",
+      "a": "Teams hire for the person who keeps a service healthy after launch, so I prepare an incident I led, a design I defended, and a launch I owned end to end. The language matters less than evidence that I can run what I build."
+    },
+    {
+      "q": "What makes an interviewer doubt a project story?",
+      "a": "A number that has no source, a result with no decision behind it, or steps lifted from a tutorial. I check each claim against my own notes, and I answer what I would do at 3 a.m. with no tutorial open."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Behavioral Interview Discussion with Ex-Meta Hiring Committee Member",
+      "url": "https://www.youtube.com/watch?v=bBvPQZmPXwQ",
+      "source": "Hello Interview",
+      "why": "The behavioural round, discussed with someone who sat on a hiring committee.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "AI in technical interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "why": "One company's written position on AI in its interviews. It shows what a clear, public policy looks like.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Service Level Objectives",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "source": "Google SRE book",
+      "why": "The chapter that turns reliability into an SLI, a target and an error budget, the measurable form strong answers use.",
+      "level": "deeper"
+    }
+  ]
+}

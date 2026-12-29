@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You know what a model can see, you give it the text it must use, and you check its quotes and figures before a student, client or colleague sees them.",
+    "know": [
+      "Models handle rewriting and explaining the text you paste far better than recalling facts from memory. Paste the source and ask for changes to that text only.",
+      "A request for a fixed structure, such as named columns, makes a missing item easy to see. A free paragraph hides the same gap.",
+      "A model cannot use a file that failed to upload, but it may still answer as though it had read it. Confirm the attachment appears in the chat before you ask about it.",
+      "Models tend to agree with the view stated in the prompt. Ask for the strongest objection to your draft before you ask for improvements.",
+      "A scanned table or a merged cell often comes through as scrambled text. Check the first rows against the original before you trust the rest."
+    ],
+    "task": "You teach Year 10 history and have 120 essays to give feedback on this week. You want an assistant to draft comments. The school says student names must not go into external tools. What do you give the model, and what do you check before a comment reaches a student?",
+    "strong": "I remove names and anything that identifies a student, then paste one essay with the marking criteria. I ask for comments that quote a sentence from the essay for each point, so I can find each quote in seconds. I ask for the strongest objection to my own mark first, because the model tends to agree with me. The output has a fixed shape: one row per criterion, with the quote and the comment. I check that every quote exists in the essay, recount any total myself, and rewrite any comment that sounds generic. The student sees only what I have read and agree with.",
+    "trap": "Pasting all 120 essays into one long chat, then trusting the comments because they read well."
+  },
+  "mid": {
+    "bar": "You own a comment-drafting routine that the department uses every term, with a fixed input, a fixed output shape and a check that catches a wrong quote before it is shared.",
+    "know": [
+      "A routine that colleagues depend on needs a written input standard. Without one, each teacher pastes different material and the comments cannot be compared.",
+      "Ask the tool to return each quote with its character position or paragraph number. A missing number tells you the quote was invented before you read a word of the comment.",
+      "Run ten finished essays through the routine before the department adopts it. Compare the comments with the marks a second teacher gave, and log every case where they split.",
+      "Store the prompt, the criteria and the model version in the same folder. When a comment changes in a later term, you can tell whether the input or the tool changed.",
+      "Set a rule that the marker signs every comment. The routine saves drafting time, but the teacher keeps the judgement about the mark and the student."
+    ],
+    "task": "You coordinate comment drafting for a history department of nine teachers, who each teach about 100 students. Comments vary in quality, and two parents complained about a quote that was not in the essay. Build the routine the department will use next term.",
+    "strong": "I start with the input standard: one essay, anonymised, with the criteria pasted in the same order every time. The output must give a paragraph number for each quote, so a teacher can find it in seconds. I run ten finished essays through the routine and give the same ten to a second teacher, then count the quotes that do not match and the comments that differ in mark. I store the prompt and the criteria in a shared folder with a version number. Every comment is signed off by the marker, and the complaint case goes into the log. I judge the routine by two numbers: the rate of quotes that fail the check, which should fall to zero, and the time per essay.",
+    "trap": "Writing one good prompt, sharing it in the staffroom chat and calling the routine finished because the first comments looked strong."
+  },
+  "senior": {
+    "bar": "You decide which tool a school trust uses for which tasks, what student data may never enter it, how output is re-measured, and what a teacher hour is worth against the cost.",
+    "know": [
+      "Choose the default tool on a trial of real tasks, scored blind by teachers. Record the cost per accepted output, counting the minutes spent correcting, not the licence price.",
+      "A vendor can change the model or the system prompt without a change on your side. Ask for change notes and keep a record of the configuration you approved.",
+      "Ask the provider whether it stores prompts, for how long, and whether it trains on them. The answer decides what may enter the tool, so it belongs in the policy, not in a footnote.",
+      "Keep a manual path for the days the tool is down or its drafts get worse. A marking routine that stops without warning needs an owner who can run it by hand.",
+      "Name the person who approves exceptions to the data rule. An exception without an owner becomes the normal practice within one term."
+    ],
+    "task": "A school trust with 14 schools wants every teacher to use an assistant for lesson planning and feedback. Two schools have already bought different tools. The trust has a licence budget and a rule on student data. Decide the standard, its limits, and how you will measure whether it works.",
+    "strong": "I would choose one approved tool for the trust, based on a trial of twenty real tasks: lesson plans, feedback drafts and parent letters, scored blind by teachers. I would measure cost per accepted output, counting the teacher minutes spent correcting, not the licence price alone. The policy says no student identifier or essay goes into a tool without the trust's data agreement, and it names who approves exceptions. Each school keeps a record when the vendor changes the model. Two schools move to the standard in the first term. After one term I compare the teacher time saved with the errors heads of department find. If corrections cost more time than the drafts save, I drop the tool.",
+    "trap": "Choosing the tool with the lowest licence price, then judging success by teacher enthusiasm in the first two weeks."
+  },
+  "questions": [
+    {
+      "q": "A colleague says the model has checked the figures in their report. What do you ask for before you believe it?",
+      "level": "junior",
+      "listening": "The candidate treats a claim of verification as text to test, not as proof.",
+      "answer": "The model did not check anything in the sense my colleague means. It wrote a reply that reads like a check, and a sentence such as all figures verified is more generated text. I ask for the working: which numbers were compared, against which source, and what each sum was. Then I recalculate the totals myself in a spreadsheet, because models write arithmetic as text and can make small errors that read smoothly. I compare the figures with the original table, not with the copy the model produced. If the numbers agree, I can say I checked them. If the model cannot show its working, I treat the figures as unchecked and I say so in the report.",
+      "followups": [
+        "Which figures would you check first, and why?",
+        "What would you do if the model's working and your spreadsheet disagree?"
+      ],
+      "redflags": [
+        "Accepts a statement of verification as proof",
+        "Compares the model's figures with its own copy, not with the source"
+      ]
+    },
+    {
+      "q": "How do you choose the default model for a team, and what evidence would make you change it?",
+      "level": "senior",
+      "listening": "The candidate sets a measured default and a condition for changing it, not a loyalty to one vendor.",
+      "answer": "I would start with a small set of real tasks that the team does every week, with a scoring rule written before anyone runs them. I would run two or three candidate models on the same tasks, have the people who use the output score it blind, and record the cost per output the team accepts. The default is the model with the best score for its cost on the tasks that matter most, and it is reviewed when the vendor changes its product. I would change the default if a new model scores clearly better on the same set, or if the current one drops on the fixed set after a vendor update. The trade-off is that the test takes effort every time, so I would keep the test set small and stable.",
+      "followups": [
+        "How big should the test set be before you trust the scores?",
+        "Who should hold the test set so it does not get tuned to one model?"
+      ],
+      "redflags": [
+        "Picks the newest model without any test",
+        "Judges the model only by how fluent its answers sound"
+      ]
+    }
+  ]
+}

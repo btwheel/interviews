@@ -1,0 +1,245 @@
+{
+  "id": "own-business",
+  "summary": "Bir backend mühendisinin neyi, kime, sabit bir ilk teklifle ve hangi güvenle satabileceğini; küçük bir sistemi tek başına işletmenin neler gerektirdiğini anlat.",
+  "signal": "Bir alıcıyı, sabit kapsamı ve küçük bir sistemi ayakta tutan işi adlandırabilirsin. Yapay zekanın nerede yardımcı olduğunu, nerede seni yanılttığını da bilirsin.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "3-2-1 yedekleme kuralı, önemli verilerden üç kopya, iki farklı depolama türünde ve bir kopyanın site dışında saklanmasını ister.",
+      "CISA, yedeğin bütünlüğünü doğrulamak için planlı kurtarma testleri önerir. Testler, ekibinin verileri hem tam hem de kısmi olarak geri yükleyebildiğini doğrulamalıdır.",
+      "Anthropic'in rehberine göre halüsinasyon azaltma teknikleri hataları önemli ölçüde düşürür ama tamamen ortadan kaldırmaz. Bu yüzden iddialar yine de kontrol edilmelidir.",
+      "Anthropic'in dokümantasyonuna göre modele bilmediğini söyleme izni vermek, yanlış bilgiyi ciddi ölçüde azaltabilir."
+    ],
+    "explain": [
+      "Sabit kapsamlı ilk teklifin, açık uçlu bir retainer'a göre alıcının kabul etmesini ya da reddetmesini neden daha kolay hale getirdiği.",
+      "Bir bakım sözleşmesinin neleri belirtmesi gerektiği: yanıt hedefleri, kapsam dışı kalanlar ve desteğin bitmeden önceki bildirim süresi.",
+      "Erişim devri nasıl işler: müşteri hesapların sahibidir, sen adlandırılmış bir rol tutarsın ve sen ulaşamazsan ikinci bir kişi işlem yapabilir.",
+      "Yerel bir firmaya ilk satış neden genelde gösterebildiğin tek bir sonuca bağlıdır ve bu sonuçtan sonra referans nasıl istenir.",
+      "Yapay zeka işi nerede hızlandırır, müşteri görmeden önce yakalaman gereken bir vaadi nerede yaratır."
+    ],
+    "lookup": [
+      "Yaşadığın yerdeki kişisel veri kuralları ve müşterinin müşteri verileri için veri işleyen (processor) olarak hareket edip etmediğin.",
+      "İmzalaman istenen her sözleşmedeki bildirim ve fesih koşulları.",
+      "Yaşadığın yerde serbest çalışan ya da şahıs işletmesi olarak fatura ve vergi yükümlülükleri.",
+      "Yedekleme aracının gerçekte sağladığı geri yükleme süresi. Satıcının sayfasından değil, bir testte ölçülmüş olmalı.",
+      "İş sözleşmen yan işleri, dış müşterileri ya da geliştirdiğin şeyin sahipliğini sınırlıyor mu?"
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Yedekleme: 3-2-1 kuralı ve geri yükleme testleri",
+      "why": "Kuralı ve geri yükleme testini adlandıran, küçük işletmeler için yazılmış hükümet rehberi.",
+      "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
+      "source": "CISA"
+    },
+    {
+      "topic": "Veri yedekleme seçenekleri ayrıntılı olarak",
+      "why": "Depolama seçeneklerini karşılaştıran ve birini nasıl seçeceğini anlatan CISA'nın daha uzun rehberi.",
+      "url": "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf",
+      "source": "CISA"
+    },
+    {
+      "topic": "Halüsinasyonların azaltılması",
+      "why": "Bir asistanın iddialarının neden hâlâ kontrol edilmesi gerektiği ve hata oranını düşüren teknikler.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Anthropic documentation"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "fixed-scope offer",
+      "meaning": "Tek bir girdi, tek bir çıktı, çalıştığı tek bir yer ve belirli bir fiyatla ilk teklif. Alıcı ne alacağını bilsin.",
+      "say": "İlk teklifim tek bir sabit kapsamlı iş akışı, bir devir ve yazılı bir destek süresi. Başka hiçbir şey yok."
+    },
+    {
+      "term": "paid pilot",
+      "meaning": "Tek bir iş akışının kısa ve ücretli denemesi. Daha uzun bir sözleşmeden önce sınırlı bir süre yapılır.",
+      "say": "Tek bir rapor üzerinde ücretli bir pilotla başlıyoruz. Devam edip etmeyeceğimize birlikte karar veriyoruz."
+    },
+    {
+      "term": "discovery call",
+      "meaning": "Bir şey önermeden önce alıcının sürecini, maliyetini ve sıkıntısını öğrenmek için ilk görüşme.",
+      "say": "Keşif görüşmesinde, bana son elle işledikleri faturayı adım adım anlatmalarını isterim."
+    },
+    {
+      "term": "maintenance contract",
+      "meaning": "Yanıt hedefleri, kapsam dışı kalanlar ve bir bildirim süresi içeren, sistemi ayakta tutma anlaşması.",
+      "say": "Bakım sözleşmesi yanıt hedeflerini ve neyi kapsamadığını listeler. Böylece iki taraf da sınırları bilir."
+    },
+    {
+      "term": "3-2-1 backup rule",
+      "meaning": "Önemli verilerin üç kopyasını tut: iki depolama türünde, bir kopyası site dışında.",
+      "say": "Yedeklerimiz 3-2-1 kuralını izler. Çalıştığını kanıtlamak için bir kopyayı düzenli olarak geri yükleriz."
+    },
+    {
+      "term": "restore test",
+      "meaning": "Yedek verinin planlı bir geri yüklemesi. Kopyanın çalıştığını ve geri alınanı insanların kullanabildiğini kontrol eder.",
+      "say": "Hiç geri yüklenmemiş bir yedek sadece bir umuttur. Bu yüzden her çeyrek bir geri yükleme testi planlıyoruz."
+    },
+    {
+      "term": "access handover",
+      "meaning": "Hesapların, anahtarların ve yönetici rollerinin devri. Müşteri her şeyin sahibi olur, sen yalnızca ihtiyacın olanı tutarsın.",
+      "say": "Devirde müşteri alan adının, barındırma hesabının ve yönetici girişinin sahibi olur."
+    },
+    {
+      "term": "end-of-support notice",
+      "meaning": "Desteğin ne zaman duracağını ve sonrasında sistemin ne olacağını belirten yazılı bir bildirim.",
+      "say": "Sözleşme bir destek sonu bildirimi içerir. Böylece müşteri zamanında bir yedek planlayabilir."
+    },
+    {
+      "term": "single point of failure",
+      "meaning": "Arızası tüm sistemi durduran bir parça, örneğin bütün şifreleri tutan tek bir kişi.",
+      "say": "Bugün tek arıza noktasıyım. Bu yüzden runbook'u yazıyorum ve erişimi adlandırılmış bir ikinci kişiyle paylaşıyorum."
+    },
+    {
+      "term": "data processor",
+      "meaning": "Başka bir taraf için kişisel veri işleyen bir taraf. Yükümlülükleri, çalıştığı yerin hukukuna bağlıdır.",
+      "say": "Bir müşterinin müşteri listesini işlerken, dosyayı açmadan önce veri işleyen olarak yükümlülüklerimi kontrol ederim."
+    }
+  ],
+  "ai": {
+    "scenario": "Küçük bir firma tekliflerini elektronik tabloda elle hazırlıyor. Sahibi senden, bir formdan teklif üreten bir araç istiyor. İlk teklifi bir asistanla planlarsın.",
+    "context": [
+      "Tam elle yapılan adım, ne sıklıkla çalıştığı ve bunu kimin yaptığı",
+      "Aracın okuduğu ve yazdığı veriler ile bunun hangi kısmının kişisel veri olduğu",
+      "Müşterinin ödemeden önce kontrol edebileceği şey, örneğin geçen ayın dosyaları üzerinde bir çalıştırma",
+      "Sunacağın destek süresi ve tutacağın erişim."
+    ],
+    "weak": "Bana küçük şirketlere yönelik bir yazılım işi kurmama yardım et.",
+    "strong": "Bir backend mühendisinin ilk ücretli teklifini isteyen şüpheci bir danışman gibi davran. Fikri övme. Onu sorgula.\n\nBağlam: Python'da küçük bir otomasyon yazabilirim ve kontrol ettiğim bir sunucuda çalıştırabilirim. Tam zamanlı bir işim var, bu yüzden bunun üzerinde yalnızca kendi boş zamanımda çalışıyorum ve asla işverenimin verisini ya da ekipmanını kullanmıyorum.\nHedef: tek bir yerel muhasebe bürosu. Elle yaptıkları adım: her Pazartesi teklif numaralarını bir elektronik tablodan muhasebe dışa aktarımına kopyalıyorlar.\nYapmak istediğim teklif: tek bir sabit kapsamlı iş akışı, bir girdi dosyası, bir çıktı dosyası, bir çalışma takvimi, bir devir ve yazılı bir destek sonu bildirimi.\nGörevler:\n1. Bu büronun hayır demesinin en olası üç nedenini adlandır.\n2. Her neden için, herhangi bir şey inşa etmeden önce sormam gereken soruyu yaz.\n3. Devam kararı anlamına gelen net bir sonuç ve dur kararı anlamına gelen net bir sonuç içeren ücretli bir pilot öner.\n4. Bunun dokunacağı verileri listele ve hangi kısmının kişisel veri olduğunu belirt.\n5. İhtiyacın olan her sayıyı benden iste. Fiyat, süre ya da başarı oranı uydurma.\nCevap 400 kelimenin altında olsun.",
+    "why": [
+      "Teklifin kapsamı sabit. Bu yüzden model genel bir iş fikrini değil, tek ve somut bir şeyi test ediyor.",
+      "İşverenin sınırını adlandırmak, modelin herhangi bir satıştan önce sözleşme ve zaman kısıtlarını gündeme getirmesini sağlar.",
+      "Hayır demenin üç nedenini istemek, modelin başarısızlığı aramasını zorlar. Övgü yapan bir asistan bunu atlardı.",
+      "Sayı sormasını istemek, modelin fiyat ve başarı oranlarını uydurmasını engeller."
+    ],
+    "checks": [
+      "Elle yapılan tam adımı ve bunun ne sıklıkla olduğunu adlandırdın mı?",
+      "Kendi sınırlarını belirttin mi: zaman, işverenin sözleşmesi ve kullanamayacağın veriler?",
+      "Alıcıyı ve rolünü adlandırdın mı, sadece 'küçük şirketler' demeden?",
+      "Tek bir girdi ve tek bir çıktıyla tek bir sabit kapsam tanımladın mı?",
+      "Alıcının neden reddedeceğini sordun mu?",
+      "Modele eksik sayıları tahmin etmek yerine sormasını söyledin mi?"
+    ],
+    "verify": [
+      "Böyle bir bürodaki üç kişiye bu adımı ödeyerek yaptırıp yaptırmayacaklarını sor ve sözlerini not et.",
+      "Önerilen otomasyonu geçen ayın dosyaları üzerinde bir kopyada çalıştır. Çıktısını elle hazırlanan sonuçla satır satır karşılaştır.",
+      "İmzalaman istenen sözleşmeyi oku ve işin bozabileceği her maddeyi işaretle.",
+      "Çıktının bir yedeğini bir test klasörüne geri yükle ve sonucun orijinalle eşleştiğini kontrol et.",
+      "Asistanın hukuk, vergi ya da bir sağlayıcı hakkında yaptığı her iddiayı, açtığın resmi bir sayfayla karşılaştır."
+    ],
+    "human": [
+      "İş sözleşmen ve zamanın göz önüne alındığında bir müşteri almayı hiç düşünüyor musun?",
+      "Kabul ettiğin fiyat ve kapsam, ayrıca senin tarafında kimin imzalayacağı.",
+      "Hangi müşteri verilerini görmene izin var ve hangilerini saklamayı reddediyorsun?"
+    ]
+  },
+  "find": [
+    {
+      "need": "3-2-1 yedekleme kuralının gerektirdikleri",
+      "how": "Kopyalar ve depolama bölümünü oku. Sonra üç sayıyı ve site dışı kuralı kendi cümlelerinle yaz.",
+      "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
+      "source": "CISA"
+    },
+    {
+      "need": "Bir yedek nasıl test edilir ve geçen bir test neye benzer?",
+      "how": "Geri yükleme testi hakkındaki tavsiyeyi oku. Her çeyrek bunu yürütecek adlandırılmış bir kişiyle birlikte bir test planla.",
+      "url": "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf",
+      "source": "CISA"
+    },
+    {
+      "need": "Bir yapay zeka modeli neyi garanti edebilir, neyi edemez?",
+      "how": "Halüsinasyon notunu oku ve bir müşteriye ulaşmadan önce her iddia için yapacağın kontrolleri listele.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Anthropic documentation"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir müşteri, desteği bıraktığında sisteminin ne olacağını soruyor. Ne cevap verirsin?",
+      "level": "mid",
+      "listening": "Aday yazılı bir çıkış planına sahip: bildirim, devir ve veri iadesi var. Sonsuza dek orada olacağını vaat etmiyor.",
+      "answer": "İmzalamadan önce yazılı olarak cevap veririm. Destek belirli bir süreye sahiptir ve belirli bir sonu vardır. Bildirim süresi boyunca sistemi çalışır tutar ve taşınmayı planlamalarına yardım ederim. Devirde müşteri alan adının, barındırma hesabının ve yönetici girişinin sahibi olur. Ben de kendi erişimimi, birlikte kontrol ettiğimiz bir listeden kaldırırım. Verileri açabilecekleri bir biçimde dışa aktarırım ve dışa aktarımı, kendi kontrol ettikleri bir makinede geri yükleyerek test ederim. Ayrıca benim olmadan sistemin ayakta kalması için gerekenleri listelerim, örneğin yenilemeleri ve yedeklemeleri. Ödünleşim şu: net bir son, alıcının gözünde daha az cazip görünebilir. Ama sonradan sistemi kimsenin devralamayacağını görürse, bir sonraki teklifime de güvenmez.",
+      "followups": [
+        "Küçük bir sistem için makul bir bildirim süresi ne kadar olur?",
+        "Müşteri devri reddederse ne yaparsın?"
+      ],
+      "redflags": [
+        "Sistemi sonsuza dek destekleme vaatleri",
+        "Tek yönetici girişini tutar ve asla paylaşmaz"
+      ]
+    },
+    {
+      "q": "Daha önce yazılım satın almamış yerel bir firmanın güvenini nasıl kazanırsın?",
+      "level": "senior",
+      "listening": "Aday, alıcının kontrol edebileceği küçük adımlar ve adlandırılmış sonuçlarla güven kazanır.",
+      "answer": "Küçük bir firmada güven, kontrol edebildikleri şeylerden gelir. Bir araçla değil, son elle yaptıkları adım hakkında bir konuşmayla başlarım. Sonra tek bir iş akışında ücretli bir pilot teklif ederim. Başarının neye benzediğini ve işi neyin durduracağını yazılı bir sonuçla belirtirim. Pilot süresince çıktıyı kendi çıktılarının yanında gösteririm, farklılaştığı her seferde ve neyi değiştirdiğimi açıklarım. Otomasyonun güvenilmeyeceği yerleri söylerim, örneğin eksik veri içeren satırları ve aranacak bir kişi veririm. Referansı ancak bir sonucu gördükten sonra isterim. Ödünleşim şu: pilot, büyük bir vaatten yavaştır ve bazı alıcılar büyük vaadi ister. Bunu kabul ediyorum, çünkü kontrol edemedikleri bir iddia, bir sonraki müşteriyi kaybetmenin en hızlı yoludur.",
+      "followups": [
+        "Pilot başarısız olursa ne yaparsın?",
+        "Baskı yapmadan referansı nasıl istersin?"
+      ],
+      "redflags": [
+        "Pilot ya da örnek olmadan sonuç iddiaları",
+        "Otomasyonun başarısız olduğu durumları gizler"
+      ]
+    },
+    {
+      "q": "Yapay zeka satış ve teslimatta nerede yardımcı olur, nerede başarısız olur?",
+      "level": "mid",
+      "listening": "Aday yapay zekayı taslak ve kontrol için kullanır. Yargıyı, fiyatı ve vaatleri kendi elinde tutar.",
+      "answer": "Yapay zeka bir teklifin ilk taslağını hazırlamama, alıcının sorabileceği soruları denememe ve notlarımı bir kontrol listesine çevirmeme yardım eder. Hızlıdır ve bir rakibin sayfasını özetleyerek iddialarını karşılaştırmamı sağlayabilir. Öngörülebilir biçimlerde başarısız olur: sahip olmadığım bir özelliği uydurur, bir hukuk ya da vergi kuralını güvenle ifade eder ve alıcının beni tutacağı bir vaat yazar. Anthropic'in rehberi, tekniklerinin halüsinasyonları azalttığını ama ortadan kaldırmadığını söylüyor. Bu yüzden her iddiayı açtığım bir kaynakla karşılaştırırım. Fiyatı, kapsamı ve vaadi kendim belirlerim, çünkü onları yerine getirecek olan benim. Ödünleşim şu: daha yavaş yazıyorum, ama gönderdiğim her cümleyi savunabilirim.",
+      "followups": [
+        "Hangi iddiayı yapay zekaya asla yazdırmazsın?",
+        "Yapay zekanın ürettiği bir kontrol listesini nasıl test edersin?"
+      ],
+      "redflags": [
+        "Yapay zekanın müşteri mesajlarını incelemeden göndermesine izin verir",
+        "Bir asistandan gelen hukuki cevaba güvenir"
+      ]
+    },
+    {
+      "q": "Hastalandığında ya da meşgul olduğunda sistemin durmadan tek başına nasıl çalışır?",
+      "level": "senior",
+      "listening": "Aday kendi yokluğunu planlar: erişim, yedekler, bir runbook ve ulaşılabilir bir zaman aralığı.",
+      "answer": "Kendimi tek arıza noktası olarak görüyorum, çünkü şifreleri bilen tek bir kişi tek bir risktir. Yetkin bir yabancının izleyebileceği bir runbook tutuyorum: geri yükleme adımları, hesap listesi ve her hesabın sahibi. İki kişi yönetici erişimine sahip ve ikisi de sözleşmede adlandırılmış. Yedeklemeler 3-2-1 kuralını izler: üç kopya, iki depolama türü, bir kopya site dışında. Geri yükleme testini bir takvime göre yapıyorum, çünkü hiç geri yüklenmemiş bir kopya sadece bir umuttur. Sözleşme bir destek süresi ve yanıt hedefi belirtir, böylece müşteri ne zaman ulaşılabilir olduğumu ve neyi kapsamadığımı bilir. Ödünleşim zaman. Her madde, yeni işe harcamayı tercih edeceğim saatler alıyor, ama bunlar olmadan tek bir hastalık işi ve sistemi birlikte bitirebilir.",
+      "followups": [
+        "Runbook'u güncel nasıl tutarsın?",
+        "Geri yükleme başarısız olursa ne yaparsın?"
+      ],
+      "redflags": [
+        "Bütün şifreleri tek başına tutar",
+        "Hiç geri yüklenmemiş yedekleri var"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Back Up Business Data",
+      "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
+      "source": "CISA",
+      "why": "Küçük işletmeler için 3-2-1 kuralı ve geri yükleme testlerini yapma tavsiyesi."
+    },
+    {
+      "kind": "docs",
+      "title": "Data Backup Options",
+      "url": "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf",
+      "source": "CISA",
+      "why": "Yedek depolamayı seçerken maliyeti hassasiyetle tartmak için daha uzun bir rehber."
+    },
+    {
+      "kind": "docs",
+      "title": "Reduce hallucinations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Anthropic",
+      "why": "Bir asistanın iddialarının neden kontrol edilmesi gerektiği ve hata oranını düşüren tekniklerin neler olduğu."
+    },
+    {
+      "kind": "docs",
+      "title": "Integration security guide",
+      "url": "https://docs.stripe.com/security/guide",
+      "source": "Stripe",
+      "why": "Ödeme alırken bir işletmenin üstlendiği güvenlik yükümlülüklerini belirten bir sağlayıcının örneği."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "cash-gap",
+  "kind": "review",
+  "title": "Güvenli görünen tahmin",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Sara, finans lideri",
+  "modules": [
+    "cash-and-funding",
+    "financial-statements"
+  ],
+  "brief": "Altı haftalık nakit tahminimiz iyi görünüyor. Yönetim kurulu yarın soruyor. Göndermeden önce notlarımla karşılaştır ve gerçek tabloyu bana söyle.",
+  "files": [
+    {
+      "path": "forecast.txt",
+      "lang": "text",
+      "code": [
+        "WEEKLY CASH FORECAST (euros)",
+        "week     opening   receipts   payments   closing",
+        "week 1    40,000     10,000     22,000    28,000",
+        "week 2    28,000     25,000     12,000    41,000",
+        "week 3    41,000     35,000     22,000    54,000",
+        "week 4    54,000      8,000     12,000    60,000",
+        "week 5    60,000      8,000     22,000    46,000",
+        "week 6    46,000      5,000     12,000    39,000",
+        "",
+        "receipts in week 2: Harbor invoice 20,000 and other customers 5,000",
+        "receipts in week 3: Norvik new deal 30,000 and other customers 5,000"
+      ]
+    },
+    {
+      "path": "notes.txt",
+      "lang": "text",
+      "code": [
+        "Harbor paid our last five invoices 14 days after the due date.",
+        "Norvik: we sent a proposal last week. Nothing is signed.",
+        "VAT and payroll tax, 18,000, is due in week 5. It is not in the sheet yet.",
+        "Salaries are inside the payments of weeks 1, 3 and 5."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Tahmini notlarla karşılaştır. Yönetim kuruluna göndermeyeceğin her satıra yorum yaz.",
+      "issues": [
+        {
+          "file": "forecast.txt",
+          "at": "week 2    28,000",
+          "severity": "blocker",
+          "title": "Harbor vade tarihinde sayılıyor",
+          "why": "Notlara göre Harbor iki hafta geç ödüyor. 20.000, 4. haftaya ait, bu yüzden 2. haftada yalnızca 5.000 giriş var.",
+          "fix": "20.000'i 4. haftaya taşı."
+        },
+        {
+          "file": "forecast.txt",
+          "at": "week 3    41,000",
+          "severity": "blocker",
+          "title": "İmzasız bir anlaşma nakit gibi sayılıyor",
+          "why": "Norvik'in bir teklifi var, sözleşmesi yok. 3. haftadaki girişlerin 30.000'i hiç gelmeyebilir.",
+          "fix": "Çıkar ve bunu olası bir artı olarak ayrıca göster."
+        },
+        {
+          "file": "forecast.txt",
+          "at": "week 4    54,000",
+          "severity": "major",
+          "title": "Kapanış bakiyesi yanlış toplanmış",
+          "why": "54.000 artı 8.000 eksi 12.000, 60.000 değil 50.000 eder. Sonraki her satır hatayı devralır.",
+          "fix": "Kapanış bakiyelerini bir formülle hesaplat."
+        },
+        {
+          "file": "forecast.txt",
+          "at": "week 5    60,000",
+          "severity": "blocker",
+          "title": "Vergi ödemesi eksik",
+          "why": "18.000, 5. haftada vadesi geliyor ve ödemelerde yok.",
+          "fix": "Ekle, böylece 5. hafta ödemeleri 40.000 olsun."
+        }
+      ],
+      "clean": [
+        {
+          "file": "forecast.txt",
+          "at": "week 1    40,000",
+          "why": "40.000 artı 10.000 eksi 22.000, 28.000 eder. Maaşlar zaten ödemelerin içinde."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Düzeltilince nakit 5. haftada sıfırın altına iniyor. Bugün ne yaparsın?",
+      "options": [
+        {
+          "text": "Eski sayfayı şimdi yönetim kuruluna gönder, toplantıdan sonra tahmini düzelt.",
+          "verdict": "bad",
+          "why": "Bildiğin yanlış bir sayıyı seni denetleyen insanların önüne koyar."
+        },
+        {
+          "text": "Yönetim kurulu başkanını açığı ve yapacaklarını anlatarak ara, sonra düzeltilmiş paketi gönder.",
+          "verdict": "best",
+          "why": "Açık dört hafta uzakta, yani harekete geçmek için zaman var ve yönetim kurulu bunu senden erken duyar."
+        },
+        {
+          "text": "Norvik imzalayana kadar bekle, çünkü tek bir imza tüm açığı kapatabilir.",
+          "verdict": "bad",
+          "why": "Umut bir plan değildir. Aksarsa harekete geçmek için sahip olduğun haftaları kaybedersin."
+        },
+        {
+          "text": "Bugün tüm harcamaları kes ve işten çıkarmaları duyur, açığı kapatmanın başka yollarına bakmadan önce.",
+          "verdict": "ok",
+          "why": "Hız doğru, ama kesinti tek kaldıraç değildir. Tahsilat, erteleme ve finansman önce gelir ve geri almak daha kolaydır."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Yönetim kuruluna kısa bir not yaz. Sayıyla başla.",
+      "points": [
+        "Nakdin 5. haftada ne kadar eksiye düştüğünü söyler",
+        "Nedenleri adlandırır: geç ödeyen müşteri, imzasız anlaşma, toplama hatası, eksik vergi",
+        "5. haftadan önce tarihli eylemler verir",
+        "Yönetim kurulundan neye ihtiyacın olduğunu söyler"
+      ],
+      "model": "Düzeltilmiş tahmin: nakit 5. haftada eksi 12.000'e, 6. haftada eksi 19.000'e düşüyor. Önceki tablo imzasız bir anlaşmayı, Harbor'un zamanında ödediğini ve vergi ödemesinin olmadığını sayıyordu, ayrıca bir toplama hatası vardı. Cuma gününe kadar Harbor'dan zamanında ödemesini isteyeceğim, iki müşteriden erken ödeme isteyeceğim ve zorunlu olmayan harcamaları tutacağım. Kısa vadeli bir kredi limiti için bankamızı arayacağım. Yönetim kurulundan önümüzdeki hafta yeniden toplanmamız konusunda anlaşmasını istiyorum."
+    }
+  ],
+  "debrief": {
+    "strong": "Geç gelen parayı geleceği zamana taşır, girişlerden umutları çıkarır, aritmetiği kontrol eder ve açıktan haftalar önce harekete geçer.",
+    "weak": "Kapanış sütununa güvenir, imzalı ve imzasız parayı aynı sayar ve planı kurtarmak için bir anlaşmanın gelmesini bekler."
+  }
+}

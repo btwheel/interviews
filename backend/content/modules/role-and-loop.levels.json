@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can turn one line of a job post into a short story with a result, and you know which question to ask about AI rules before the round starts.",
+    "know": [
+      "Each requirement in a post is a question the interviewer will ask. Write one sentence per requirement that names a decision you made, not a tool you used.",
+      "A list of technologies in a CV shows exposure. A decision with a reason and a result shows ownership, and interviewers listen for the second.",
+      "Ask the recruiter for the round format and the AI policy for each round in writing. A reply in writing lets you check the rule before the interview, and not during it.",
+      "A story has four parts: the situation, what you chose, why, and what changed. Keep the result to one number you can defend.",
+      "Practise saying your numbers out loud. A figure you cannot repeat without notes sounds invented, even when it is true."
+    ],
+    "task": "A job post lists Go, Kubernetes, reliability and on-call, and asks for 'strong ownership'. You have a CV with three services and one on-call rotation. Prepare the answer to 'tell me about a time you owned a service', in about two minutes, for this role.",
+    "strong": "I will use the payments retry service I designed and ran for two years. The situation was that retries after a provider timeout sent duplicate charges about once a week. I chose an idempotency key per payment and a retry limit with backoff, and I wrote the alerts for the retry queue myself, because I was on call for it. The reason was that the duplicates came from the client, not the provider, so the fix had to live in our service. After the change, duplicate charges fell to zero in the next thirty days, and the on-call pages for that queue dropped by half. I would tell the interviewer that I own the service from design to its night-time failures.",
+    "trap": "Listing every technology in the post in order, without one decision and its result."
+  },
+  "mid": {
+    "bar": "You prepare a reliability story with an SLO, a number and a failure you learned from, and you ask about the AI rules in writing before you rely on any tool.",
+    "know": [
+      "An SLO sentence has three parts: the indicator, the target and the window. Without the window, a target like 99.9 percent cannot be checked by the interviewer.",
+      "A postmortem answer names the condition that let the failure happen, and the change that stops that condition. It does not name the person who made the change.",
+      "If a round allows AI tools, say which ones you would use, what you would check by hand, and how you would show the reasoning. The interviewer tests judgement, not typing speed.",
+      "A question about the AI policy can be asked in one sentence: is AI use allowed in this round, and is it allowed for code or only for explanation? Ask it before the round begins.",
+      "A story about an incident should end with the change that stopped a repeat, not with the length of the outage."
+    ],
+    "task": "You are asked: 'Tell me about a time you improved reliability, and how you measured it.' Your team had a checkout API with frequent late-night pages. Build the answer with an SLO, the change, and the measurement, in under two minutes.",
+    "strong": "Our checkout API paged the on-call engineer about four times a week for slow responses at night. I set an SLO of 99.5 percent of checkout requests under 800 milliseconds over thirty days, and I made it the team's reliability target. The change was to add a timeout and a fallback to the slowest downstream call, which had no limit before. The measurement was the share of requests within the target, taken from our dashboard each week. Over the next six weeks the share rose to 99.6 percent and the night pages stopped. I would tell the interviewer that the SLO made the word reliability measurable, and that the timeout was the fix that moved the number.",
+    "trap": "Saying the service became reliable, with no target, no window and no measurement."
+  },
+  "senior": {
+    "bar": "You speak in decisions and numbers across a whole loop, match your stories to the repeated requirements of the post, and set the AI and scope rules before any round.",
+    "know": [
+      "Map each requirement that appears in several posts to one story that covers it. A single story reused across rounds sounds like a rehearsed answer, so keep a second story ready for each theme.",
+      "Lead with the story that matches the round. For an architecture round, lead with a design choice and its trade-off. For an on-call round, lead with the incident and its change.",
+      "A company's own engineering statement on AI use beats any forum post or recruiter summary. Quote its wording when you ask about the rule for your round.",
+      "Ask what the team expects from the first ninety days. The answer shows the real scope of the role, and you can tie your last round to it.",
+      "Do not claim a skill you cannot show with a project, a decision or a number. In a senior loop, an unsupported claim is the first thing a follow-up question tests."
+    ],
+    "task": "You have four rounds at a company that asks for ownership, reliability and AI use. Two of your stories are about a migration and an incident. Plan which story leads each round and what you ask the recruiter about the AI policy before the first round.",
+    "strong": "I would lead the system design round with the migration story, since it shows a decision with a rollback. The on-call round gets the incident story, with its SLO and the change that stopped the repeat. The coding round needs a story about a bug I found through a test, so I prepare that one next. Before the first round I ask the recruiter, in writing, whether AI tools are allowed in each round, and whether they are allowed for code or only for explanation. I also quote the company's own statement on AI use, if it has one, so I know which rule applies. I then ask what the team expects in the first ninety days, so my last answer ties to a real goal.",
+    "trap": "Sending the same story to every round, or using a forum opinion on AI rules instead of asking the company."
+  },
+  "questions": [
+    {
+      "q": "What does ownership mean in a backend job post?",
+      "level": "junior",
+      "listening": "The candidate describes ownership as responsibility from design through production, with an example.",
+      "answer": "In a backend post, ownership means you are responsible for a service from its design to how it behaves in production, including its failures. The interviewer wants to know whether you make decisions and live with them, not only whether you write code that someone else specified. I would show it with one service I designed, the decision I made and the production result I saw. I would also say how I found out when it failed, such as an alert I wrote. An answer that only names the team's tools does not show ownership, because any engineer who used those tools can say the same.",
+      "followups": ["What is one decision you made that you would change now?", "How did you find out about a failure in that service?"],
+      "redflags": ["Defines ownership as having written the code", "Names tools without a decision or a result"]
+    },
+    {
+      "q": "How should you prepare for an AI policy in a technical interview?",
+      "level": "junior",
+      "listening": "The candidate asks the company for the rule in writing and does not guess it.",
+      "answer": "I ask the recruiter for the policy for each round in writing, and I ask whether the rule covers code, explanation or both. A written answer lets me check the rule before the round, and it protects me if a rule changes. I do not rely on a forum post or on what a friend says a company allowed. If the company publishes its own engineering statement, I read that and quote its wording in my question. In the round itself, I follow the rule I was given, and I say aloud which tool I use and why. Whatever the policy, I can still explain my own reasoning, because the interviewer is testing judgement.",
+      "followups": ["What would you do if the policy was never answered?", "How would you show your reasoning when a tool writes the code?"],
+      "redflags": ["Assumes the AI rule from a forum post", "Uses an AI tool in a round that forbids it"]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "oneLine": "Bir model yalnızca bağlamına ulaşan şeyi kullanabilir. Bu yüzden neyin içeri gireceğine, hangi sırayla gireceğine ve neyin dışarıda kalacağına sen karar ver.",
+  "know": [
+    "Bağlam; talimatlar, şimdiye kadarki sohbet ve yapıştırılan materyaldir.",
+    "Kalabalık ya da çelişkili metin zayıf tartılır.",
+    "Eski taslaklar ve yerine geçmiş kurallar içeride kaldıkça zarar verir."
+  ],
+  "learn": [
+    "Her kaynağı durumu ve tarihiyle etiketle.",
+    "Yerini almış materyali umut etmek yerine adıyla kaldır.",
+    "Uzun bir sohbeti kısa bir devir notuyla yeniden başlat.",
+    "Güvenmeden önce, geri gelen pasajların hangilerinin döndüğünü kontrol et.",
+    "Kişisel veriyi, onaylı araçların dışına çıkmadan önce ayıkla."
+  ],
+  "why": {
+    "problem": "Bir fiyat cevabı için notlarda geçen yılın onaylı fiyatı ve bu yılın taslağı yan yana duruyor. Cevap eski rakamı tam bir güvenle alıntılıyor ve kimse fark etmiyor.",
+    "fix": "Her kaynağa bir tarih ve bir durum verilir, eski taslak adıyla anılıp çıkarılır ve yalnızca güncel tablo girer. Cevap bugünkü rakamı kaynağıyla birlikte verir.",
+    "useWhen": [
+      "Uzun bir belge ya da veri seti üzerinde çalışırken",
+      "Bir projenin sabit talimatlarını kurarken",
+      "İşi yeni bir sohbete ya da araca devrederken",
+      "Neyin yapıştırılmaması gerektiğine karar verirken"
+    ]
+  },
+  "flow": {
+    "title": "Modele ulaşanlar",
+    "steps": [
+      {
+        "label": "Sabit kurallar",
+        "note": "Proje dosyası ve sistem talimatları önce yüklenir",
+        "icon": "doc"
+      },
+      {
+        "label": "Şimdiye kadarki sohbet",
+        "note": "Önceki turlar ve geçmiş işlerin özetleri",
+        "icon": "user"
+      },
+      {
+        "label": "Kaynak materyal",
+        "note": "Yapıştırılan belgeler ya da bir aramanın döndürdüğü pasajlar",
+        "icon": "db"
+      },
+      {
+        "label": "İsteğin",
+        "note": "Görev, çıktının biçimi ve kontrol",
+        "icon": "search"
+      },
+      {
+        "label": "Sığdır ya da çıkar",
+        "note": "Pencereye sığmayan her şey kaybolur ya da daha az ağırlık alır.",
+        "icon": "cache"
+      }
+    ]
+  },
+  "remember": "Soruyu yanıtlayan, etiketli ve güncel kaynakları koy. Modelin gerçekte hangilerini kullandığını kontrol et.",
+  "cheat": [
+    {
+      "q": "Eski bir politika cevaba nasıl sızmaz?",
+      "a": "Her kaynağı tarihi ve durumuyla etiketlerim. Eski sürümü prompt'ta adıyla anarım ki model onu yok saysın. Sonra hangi maddelere dayandığını sorarım ve o maddeleri güncel belgeyle kendim karşılaştırırım."
+    },
+    {
+      "q": "Devir nedir ve içine ne girer?",
+      "a": "Hedefin, verilmiş kararların, açık soruların ve güncel doğru kaynağın yer aldığı kısa bir not. Yeni sohbeti bu notla ve kaynakla başlatırım, tüm geçmişle değil. Böylece eski gürültü işi boğmaz."
+    },
+    {
+      "q": "Retrieval, bir dosyayı yapıştırmaktan nasıl farklıdır?",
+      "a": "Retrieval belgeleri parçalara böler, soruya anlamca en yakın parçaları bulur ve yalnızca onları pencereye koyar. Bu büyük koleksiyonlara ölçeklenir, ama arama genel pasajlar döndürebilir. Bu yüzden parçaları yazdırır ve kilit parçanın içinde olduğunu doğrularım."
+    },
+    {
+      "q": "Proje talimat dosyası bu zahmete değer mi?",
+      "a": "Değer; bir klasördeki her oturum için geçerli, sabit bilgilerde, mesela derleme komutu ya da ev stili için. Kısa tutarım ve her hafta değişen şeyleri dışarıda bırakırım. Uzun bir dosyanın bir kısmı göz ardı edilir ve bayat bilgi modeli yanıltır."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Context Engineering for AI Agents: 4 Failure Modes to Avoid",
+      "url": "https://www.youtube.com/watch?v=BwXremQ-i6I",
+      "source": "IBM Technology",
+      "why": "Daha fazla bağlamın bir agent'ı nasıl kötüleştirebileceğinin dört yolu, çözümleriyle birlikte. Seçimin, hacimden neden daha önemli olduğunu gösterir.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "source": "Anthropic Engineering",
+      "why": "Bağlamı küçük ve güncel tutmaya dair Anthropic'in yazısı. Videodan sonra oku.",
+      "level": "deeper"
+    }
+  ]
+}

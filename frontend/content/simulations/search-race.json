@@ -1,0 +1,134 @@
+{
+  "id": "search-race", "kind": "review", "title": "The search box that shows the wrong results", "level": "mid", "minutes": 20,
+  "from": "Priya, staff engineer", "modules": ["react-model", "state-data", "accessibility"],
+  "brief": "A teammate used an assistant to replace our search library with 30 lines of code. It works on their machine. Support already has a ticket: \"I typed london and got results for lon\". Review the pull request before it ships.",
+  "files": [
+    {
+      "path": "src/SearchBox.tsx", "lang": "tsx",
+      "before": [
+        "import { useSearch } from '@acme/search'",
+        "",
+        "export function SearchBox() {",
+        "  const { query, setQuery, results } = useSearch('/api/places')",
+        "  return (",
+        "    <div>",
+        "      <label htmlFor=\"q\">Search places</label>",
+        "      <input id=\"q\" value={query} onChange={(e) => setQuery(e.target.value)} />",
+        "      <ResultList items={results} />",
+        "    </div>",
+        "  )",
+        "}"
+      ],
+      "code": [
+        "import { useEffect, useState } from 'react'",
+        "import { recordSearch } from './analytics'",
+        "",
+        "export function SearchBox() {",
+        "  const [query, setQuery] = useState('')",
+        "  const [results, setResults] = useState<Place[]>([])",
+        "  const [loading, setLoading] = useState(false)",
+        "",
+        "  useEffect(() => {",
+        "    if (!query) return",
+        "    setLoading(true)",
+        "    fetch(`/api/places?q=${query}`)",
+        "      .then((r) => r.json())",
+        "      .then((data) => {",
+        "        setResults(data.items)",
+        "        setLoading(false)",
+        "      })",
+        "  }, [query])",
+        "",
+        "  const submit = () => recordSearch(query, results.length)",
+        "",
+        "  return (",
+        "    <div>",
+        "      <input",
+        "        placeholder=\"Search places\"",
+        "        value={query}",
+        "        onChange={(e) => setQuery(e.target.value)}",
+        "        onBlur={submit}",
+        "      />",
+        "      {loading && <Spinner />}",
+        "      <ResultList items={results} />",
+        "    </div>",
+        "  )",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Go through the diff. Comment on every line you would block or question, and say what the user sees.",
+      "issues": [
+        { "file": "src/SearchBox.tsx", "at": ".then((data) => {", "span": 2, "severity": "blocker", "title": "Old responses can overwrite new ones", "why": "Every key press starts a request and nothing cancels the previous one. If the answer for `lon` arrives after the answer for `london`, the list shows `lon`. That is the support ticket.", "fix": "Create an `AbortController` in the effect and call `abort()` in the cleanup, or ignore a response whose query is no longer current." },
+        { "file": "src/SearchBox.tsx", "at": "fetch(`/api/places?q=${query}`)", "severity": "major", "title": "The query is not encoded", "why": "A search for `bed & breakfast` sends `q=bed ` and a second parameter. The user gets results for a different question.", "fix": "Build the address with `URLSearchParams` or `encodeURIComponent(query)`." },
+        { "file": "src/SearchBox.tsx", "at": ".then((r) => r.json())", "severity": "major", "title": "A failed request leaves the spinner on", "why": "`fetch` does not reject on a 500, and there is no `catch`. A network error or an HTML error page skips `setLoading(false)`, so the spinner never stops.", "fix": "Check `r.ok`, handle the rejection, show an error state and clear the loading state in `finally`." },
+        { "file": "src/SearchBox.tsx", "at": "if (!query) return", "severity": "minor", "title": "Clearing the box keeps the old results", "why": "The effect returns before it resets anything. The box is empty but the list still shows places.", "fix": "Render nothing when `query` is empty. Do not store what you can derive." },
+        { "file": "src/SearchBox.tsx", "at": "placeholder=\"Search places\"", "severity": "major", "title": "The label is gone", "why": "The old version had a `label`. A placeholder disappears when you type and is a weak accessible name. This is a regression that no type check reports.", "fix": "Bring the `label` back and connect it with `htmlFor`." }
+      ],
+      "clean": [
+        { "file": "src/SearchBox.tsx", "at": "}, [query])", "why": "The dependency list is right: the effect reads `query` and nothing else that changes." },
+        { "file": "src/SearchBox.tsx", "at": "onBlur={submit}", "why": "`submit` closes over the values of the last render, and that render has the current ones. It is fine." }
+      ]
+    },
+    {
+      "type": "choose", "say": "You can ask for one change before the release tonight. Which one?",
+      "options": [
+        { "text": "Debounce the input by 300 ms, so that fewer requests can overlap", "verdict": "bad", "why": "It makes the race rarer and harder to reproduce. Two slow answers can still arrive in the wrong order." },
+        { "text": "Cancel the previous request in the effect cleanup, and add a check for the order", "verdict": "best", "why": "It removes the cause: only the current query can set results. The check keeps it that way." },
+        { "text": "Put the old library back tonight and review the rewrite again next week", "verdict": "ok", "why": "Safe and honest when nobody can verify the fix today. It leaves the reason for the change unsolved." },
+        { "text": "Wrap the list in `useMemo` so that old results do not render again", "verdict": "bad", "why": "The problem is which data arrives last, not how often the list renders." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Show me. This is the same logic without React. Make sure only the latest query can call `show`.", "file": "latest.ts", "exports": ["createSearch"],
+      "starter": [
+        "type Load = (query: string, signal: AbortSignal) => Promise<string[]>",
+        "",
+        "export function createSearch(load: Load, show: (items: string[]) => void) {",
+        "  return async function search(query: string) {",
+        "    const controller = new AbortController()",
+        "    const items = await load(query, controller.signal)",
+        "    show(items)",
+        "  }",
+        "}"
+      ],
+      "solution": [
+        "type Load = (query: string, signal: AbortSignal) => Promise<string[]>",
+        "",
+        "export function createSearch(load: Load, show: (items: string[]) => void) {",
+        "  let current: AbortController | undefined",
+        "  return async function search(query: string) {",
+        "    current?.abort()",
+        "    const controller = (current = new AbortController())",
+        "    if (!query) return show([])",
+        "    try {",
+        "      const items = await load(query, controller.signal)",
+        "      if (!controller.signal.aborted) show(items)",
+        "    } catch (error) {",
+        "      if (!controller.signal.aborted) throw error",
+        "    }",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        { "name": "A slow old answer does not replace a new one", "code": "const seen = []; const s = createSearch(async (q) => { await sleep(q === 'lon' ? 40 : 5); return [q] }, (x) => seen.push(x)); s('lon'); s('london'); await sleep(80); eq(seen, [['london']])" },
+        { "name": "The old request receives an abort signal", "code": "const signals = []; const s = createSearch(async (q, signal) => { signals.push(signal); await sleep(5); return [q] }, () => {}); s('a'); s('b'); await sleep(20); eq(signals.map((x) => x.aborted), [true, false])" },
+        { "name": "An empty query clears the list without a request", "code": "let calls = 0; const seen = []; const s = createSearch(async (q) => { calls++; return [q] }, (x) => seen.push(x)); await s(''); eq(calls, 0); eq(seen, [[]])" },
+        { "name": "A real failure still reaches the caller", "code": "const s = createSearch(async () => { throw new Error('offline') }, () => {}); let message = ''; try { await s('a') } catch (e) { message = e.message } eq(message, 'offline')" }
+      ],
+      "hints": ["The function `search` runs once per query. What has to live outside it?", "Abort the previous controller first. After the `await`, check your own signal before you call `show`."],
+      "note": "Aborting saves work, but the check after `await` is what guarantees the order: a response can already be on its way back when you abort."
+    },
+    {
+      "type": "answer", "say": "Your teammate says: \"The assistant wrote it and all tests passed.\" What do you answer in the review?",
+      "points": ["The tests did not cover two requests in flight at the same time", "Names the visible effect for the user, not only the pattern", "Asks for a test that fails before the fix", "Says what the old library did for us: order, errors, label", "Stays on the code and does not blame the person or the tool"],
+      "model": "The tests pass because each one sends a single request. The bug needs two. Please add a test where the first answer arrives last: it should fail on this branch and pass once we cancel the old request. The library also handled errors, encoding and the label, so let us list what it did before we remove it. I am happy with the smaller dependency. I want the same behaviour first."
+    }
+  ],
+  "debrief": {
+    "strong": "Starts from the support ticket, finds the race, explains it as a sequence in time, and then notices what the old version did that the new one dropped.",
+    "weak": "Comments on style and names, suggests a debounce, and never connects the diff to the ticket."
+  }
+}

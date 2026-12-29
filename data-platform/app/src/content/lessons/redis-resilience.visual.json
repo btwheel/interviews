@@ -1,0 +1,82 @@
+{
+  "why": {
+    "problem": "During a Redis failover, a stuck call can wait for the 60-second library default. A deposit service's request threads then fill up, and healthy routes stop serving.",
+    "fix": "Short timeouts, a retry limit and jittered retries. The deposit service gives up after a set time and falls back to the database or a fast error, so the thread pool stays free.",
+    "useWhen": [
+      "Setting timeouts for Redis calls in a request path",
+      "Retrying Redis commands during a cluster failover",
+      "Deduplicating events with a Redis key and TTL",
+      "Choosing Pub/Sub, Streams or Kafka for messages"
+    ]
+  },
+  "picture": {
+    "title": "What a client does during a failover",
+    "steps": [
+      {
+        "label": "Command sent",
+        "note": "The app thread sends GET with a time limit.",
+        "icon": "app"
+      },
+      {
+        "label": "Primary fails",
+        "note": "Commands to the dead node fail or time out.",
+        "icon": "warn"
+      },
+      {
+        "label": "Replica promoted",
+        "note": "A replica takes over the old node's slots.",
+        "icon": "server"
+      },
+      {
+        "label": "Map updated",
+        "note": "The client follows MOVED or refreshes its slot map.",
+        "icon": "gear"
+      },
+      {
+        "label": "Retry or fail fast",
+        "note": "Retry only errors that can clear, with jitter and a deadline.",
+        "icon": "clock"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A timeout is like leaving a bank queue",
+    "text": "At a busy bank counter, you do not wait all day. You leave after a set time, then come back later or use another counter. A client timeout works the same way: it stops the wait so the caller can fall back. The comparison breaks down here. A bank clerk can tell you why the line is slow, but a timed-out Redis call does not say why it stalled.",
+    "icon": "clock"
+  },
+  "cheat": [
+    {
+      "q": "What can you lose during a Redis failover?",
+      "a": "A confirmed write can vanish. Replication is asynchronous, so a write the old primary confirmed may not reach the replica before promotion. WAIT narrows the window but does not make replication synchronous."
+    },
+    {
+      "q": "Why set a command timeout?",
+      "a": "A timeout means you stop waiting. Without one, a stuck call holds a thread for the whole library default and the thread pool runs out. Keep it below the request limit."
+    },
+    {
+      "q": "How do you retry safely?",
+      "a": "Use an allow-list of retryable errors, only for safe commands, with full jitter and a total deadline. Fixed-interval retries hit the new primary all at once."
+    },
+    {
+      "q": "What is a circuit breaker, and what must it wrap?",
+      "a": "A breaker counts failures, fails fast while open, then tests recovery with trial calls. The call inside it needs its own timeout, or it never sees a failure."
+    },
+    {
+      "q": "How do you stop duplicate event processing with Redis?",
+      "a": "Use SET with NX and PX on the event id, not a hash of the payload. Pick a TTL longer than the redelivery window. After expiry, a late duplicate is processed again."
+    },
+    {
+      "q": "How does cache-aside handle a write?",
+      "a": "Update the database, then delete the cache key. The next read fills it again from the database. Updating the key can leave a stale value if a racing read saved one earlier."
+    },
+    {
+      "q": "What is the difference between Pub/Sub and Streams?",
+      "a": "Pub/Sub sends only to subscribers connected at publish time, with no replay. Streams keep entries, so consumer groups can read the backlog and acknowledge each message."
+    },
+    {
+      "q": "How do you prevent a cache stampede?",
+      "a": "Use single flight with a lock taken by SET NX PX, probabilistic early refresh, or stale-while-revalidate. Add TTL jitter so keys written together do not expire together."
+    }
+  ],
+  "remember": "Every Redis call needs a time limit, a retry limit and a plan for when Redis is slow or down."
+}

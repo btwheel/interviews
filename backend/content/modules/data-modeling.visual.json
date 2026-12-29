@@ -1,0 +1,103 @@
+{
+  "oneLine": "Let the database enforce the rules that matter, and ship every schema change in steps that old and new code survive.",
+  "know": [
+    "A constraint holds for every writer, including scripts that skip the application.",
+    "Model the facts first, then check the model against the queries.",
+    "A live migration runs while old and new code both serve traffic."
+  ],
+  "learn": [
+    "Add a UNIQUE or CHECK constraint for each rule that must always hold.",
+    "Write the top access patterns down before choosing a store.",
+    "Expand, backfill and validate before you enforce a column.",
+    "Drop the old column only after the rollback window closes."
+  ],
+  "why": {
+    "problem": "A migration adds a NOT NULL column in one step. Instances of the previous release are still running, they insert rows without the column, and the deploy fails halfway through.",
+    "fix": "The team adds the column as nullable, deploys code that writes it, backfills old rows in batches, then adds the rule as NOT VALID and validates it. Each step can be undone.",
+    "useWhen": [
+      "Designing tables for a new feature",
+      "Changing a column on a live production table",
+      "Choosing between PostgreSQL and a document store",
+      "Reviewing a migration before it runs"
+    ]
+  },
+  "flow": {
+    "title": "Changing a live column",
+    "steps": [
+      {
+        "label": "Expand",
+        "note": "Add the new column as nullable, and deploy code that writes both",
+        "icon": "db"
+      },
+      {
+        "label": "Backfill",
+        "note": "Fill old rows in small batches, with a pause between them",
+        "icon": "clock"
+      },
+      {
+        "label": "Switch reads",
+        "note": "Read the new column behind a flag and compare results for a while",
+        "icon": "branch"
+      },
+      {
+        "label": "Enforce",
+        "note": "Add the rule as NOT VALID, then validate it against the old rows",
+        "icon": "lock"
+      },
+      {
+        "label": "Contract",
+        "note": "Stop writing the old column, and drop it after the rollback window",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Keep the invariants in the database, and change the schema in steps that old and new code both survive.",
+  "cheat": [
+    {
+      "q": "Why put a UNIQUE constraint in the database when the application already checks?",
+      "a": "Application checks can race. Two requests that both see no row can both insert one, because the check and the insert are separate steps. A UNIQUE constraint is enforced by the database at insert time, so the second insert fails. It also holds for scripts."
+    },
+    {
+      "q": "How do you add a NOT NULL column to a busy table?",
+      "a": "I add the column as nullable first, so old code can still insert. I deploy code that writes it, then backfill old rows in small batches. Then I add a CHECK marked NOT VALID and validate it, so the rule is enforced without one long write block."
+    },
+    {
+      "q": "When do you pick a document store over PostgreSQL?",
+      "a": "When the app always reads one aggregate whole, and the access pattern stays one document per request. If the questions start joining across aggregates, I would pick PostgreSQL. Most teams underrate what constraints and transactions save, so I start there."
+    },
+    {
+      "q": "What do you ask before you choose a store?",
+      "a": "I ask for the top access patterns and their latency targets first. For each pattern I check whether it is one lookup or a join across entities. The schema follows from those queries, not from the shape of the JSON an API returns."
+    },
+    {
+      "q": "Why is renaming a column in one migration risky?",
+      "a": "The rename breaks the old code the moment it runs, because the old code still reads the old name. I expand by adding the new column, switch the reads, and only then drop the old one. Each step leaves both versions working, so rollout and rollback both stay possible."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Zero-downtime migrations | Postgres.FM 048 | #PostgreSQL #Postgres podcast",
+      "url": "https://www.youtube.com/watch?v=mr_J5v398Qo",
+      "source": "PostgresTV",
+      "why": "A Postgres podcast episode on migrations without downtime.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Parallel Change",
+      "url": "https://martinfowler.com/bliki/ParallelChange.html",
+      "source": "Martin Fowler",
+      "why": "The expand and contract pattern named and explained by one of its best-known writers, with its steps in order.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Constraints",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "source": "PostgreSQL docs",
+      "why": "The official reference for foreign keys, unique and check constraints, and NOT VALID, with the exact behaviour of each.",
+      "level": "deeper"
+    }
+  ]
+}

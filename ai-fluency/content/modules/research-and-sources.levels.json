@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You learn the vocabulary of a new field from a neutral list, check the publisher and date of each source you use, and say which claims you have not confirmed.",
+    "know": [
+      "A high ranking shows that a page matches your search words, not that its claims are right. Check the author and the date before you read the content.",
+      "The publisher of a document tells you what it is for. A lobby group's report and a statistics office table can quote the same number and answer different questions.",
+      "A percentage is meaningless without its base. A rise of 40 percent from 5 cases is a different claim from 40 percent of 5,000, so read the denominator before you repeat it.",
+      "A press release is a reliable source for what the organisation says about its own work. It is not a reliable source for the result it describes.",
+      "Save each source with its address and the date you read it. A page that changes later cannot show what you relied on at the time."
+    ],
+    "task": "You start as a research assistant at a think tank. Your first brief on local bus fares is due Friday. You have 30 links from a colleague, two press releases and an AI-written draft. Describe how you build the brief and what you do with the draft.",
+    "strong": "I start with a keyword map of about ten terms, such as fare cap and concession, taken from the official glossary rather than from the draft. I open the colleague's links in order and record each publisher, date and address. I treat the press releases as the operators' own account, and I do not use them as fare data. Every number in the AI draft goes onto a list, and I trace each one to a table from an official source. A number I cannot trace stays out or is marked unconfirmed. Before Friday I send the brief with a short list of what I did not check.",
+    "trap": "Turning the AI draft into the brief, citing the press releases as evidence, and never tracing a single figure to its table."
+  },
+  "mid": {
+    "bar": "You run a research routine for a team: a claim table, a log of how each search was done, and a review step before anything leaves the team.",
+    "know": [
+      "Keep a claim table with four columns: the claim, its source, the date of the data and its status. A reviewer can then test one claim without rereading the whole draft.",
+      "A search with an assistant gives a starting set, not the whole field. Record the search terms and the databases you used, so a colleague can repeat the search and get the same starting point.",
+      "Date each claim by the data behind it, not by the article that repeats it. A 2021 figure quoted in 2026 is still a 2021 figure, and the brief must say so.",
+      "Note what a source does not cover. A study of city buses does not support a claim about regional rail, however close the topics look.",
+      "Have an author outside the drafting test three claims chosen at random from each brief. A sample catches the systematic errors that the same author keeps repeating."
+    ],
+    "task": "You manage a research team of three that writes weekly briefs on housing policy for a council. An assistant drafts most of each first version. Two briefs last month contained claims the council could not defend. Build the routine that stops this.",
+    "strong": "I keep a claim table for every brief: each claim, its source, the data date and its status, checked or single-source. The searches are logged with their terms and databases, so anyone can repeat them. Readers check the data date, not the article date. Before release, an author who did not draft the brief tests three claims chosen at random. A claim without a checked source is cut or labelled as an estimate. I track two numbers: claims corrected after release, and hours per brief. If corrections do not fall after two cycles, the routine is wrong and I change it.",
+    "trap": "Blaming the assistant for the two weak briefs and asking the team to check harder, with no claim table, no search log and no reviewer outside the draft."
+  },
+  "senior": {
+    "bar": "You set how the organisation builds its evidence with AI: which sources it accepts, how each claim is graded, and who signs that a published claim was checked.",
+    "know": [
+      "A briefing that others quote carries your error further than your own work does. Grade each claim in the text as checked, single-source or estimate, so a reader can tell a confirmed fact from a plausible guess.",
+      "Source quality is a team decision. Agree in advance which kinds of source the team accepts, such as official statistics or named audits, and record every exception with its reason.",
+      "A claim that rests on one source should say so. The same single estimate repeated in five briefings looks like five confirmations to a reader who does not trace it.",
+      "Research that informs a public decision needs a record of what was searched, what was excluded and why. A method that cannot be repeated cannot be defended when someone challenges the result.",
+      "An assistant asked for support will tend to find it. Frame the question neutrally, and ask for the strongest evidence against the conclusion the requester expects."
+    ],
+    "task": "Your think tank publishes a briefing series on local bus fares. An AI-assisted draft used a figure from an unofficial dataset, and a newspaper repeated it. The director asks for a research rule the team follows from now on. Write the rule, name its owner and say how you will know it works.",
+    "strong": "I would write one rule with three parts. First, every published figure needs a source from a list the team accepts: official statistics, the operator's published data or a named audit. Second, each claim is graded checked, single-source or estimate, and the grade appears in the text. Third, a named person outside the author signs the source list for each briefing. I would test the rule on the last twelve briefings: how many figures lack an accepted source, and how many were corrected after publication. If the correction rate does not fall over two quarters, I tighten the sign-off, not the drafting tool.",
+    "trap": "Banning AI from research altogether, or allowing it with no rule, and treating the newspaper repeat as the only failure to fix."
+  },
+  "questions": [
+    {
+      "q": "A colleague sends you a chart from social media with no source. What do you do before you share it?",
+      "level": "junior",
+      "listening": "You trace the chart to its data before you let it carry a claim.",
+      "answer": "I do not share it yet. The first question is where the numbers come from, so I look for the original publisher, not the account that posted it. Then I check the axis and its base: a chart can show a steep rise on a truncated scale, or a percentage with a small base. I look for the underlying table and its date, and I compare the figures with that table. If I cannot find the original, I say that the chart is unsourced, and I do not use it as evidence. The trade-off is that I may lose a useful picture. A picture without a source can still carry a wrong number into the team's work, and it is hard to recall once shared.",
+      "followups": [
+        "How would you find the original table behind a chart?",
+        "What would you do if the chart is right but the source is a company with an interest in the result?"
+      ],
+      "redflags": [
+        "Shares the chart because it looks credible",
+        "Does not check the axis or the base of the numbers"
+      ]
+    },
+    {
+      "q": "A public consultation closes in ten days, and your review found three studies that contradict each other. What do you decide, and what do you publish?",
+      "level": "senior",
+      "listening": "You explain the disagreement before choosing a side, and you state what the evidence cannot answer.",
+      "answer": "I would not pick the study that fits the conclusion we expected. First I check why the three disagree: different populations, different measures, or a correction to one of them. Then I publish the evidence as a range, with each study's method and its limit, and I label the overall conclusion as provisional. I would also tell the consultation team which question the evidence can answer and which it cannot, so nobody reads a clear answer into an unclear result. The trade-off is that a provisional finding is less useful to a busy reader, and some will take the range as weakness. I accept that, because one confident claim that a later study reverses would cost more. I name the person who signs the final summary, and I revisit it if a new study settles the question.",
+      "followups": [
+        "What would make you change the provisional label to a firm conclusion?",
+        "How would you explain the range to a minister who wants one number?"
+      ],
+      "redflags": [
+        "Chooses the study that matches the expected answer",
+        "Presents a contested result as settled"
+      ]
+    }
+  ]
+}

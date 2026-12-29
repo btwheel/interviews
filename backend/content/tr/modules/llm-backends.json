@@ -1,0 +1,245 @@
+{
+  "id": "llm-backends",
+  "summary": "Model gateway, streaming, yapılandırılmış çıktı, tool call'lar, hibrit retrieval, eval'ler, prompt injection savunması, maliyet limitleri ve fallback'ler.",
+  "signal": "Modeli, maliyeti ve gecikmesi olan güvenilmez bir bağımlılık olarak ele alırsın; prompt'u ayarlamadan önce eval'leri ve limitleri tasarlarsın.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Her model çağrısının bir timeout'a, bir girdi sınırına ve bir çıktı token limitine ihtiyacı vardır; çünkü maliyet ve gecikme token sayısıyla büyür.",
+      "Yapılandırılmış çıktı yine de senin tarafında doğrulanmalıdır; çünkü geçerli bir şema yanlış bir değer taşıyabilir.",
+      "Hibrit retrieval, bir anahtar kelime sıralamasını bir vektör sıralamasıyla birleştirir; reciprocal rank fusion ise ayarlanmış ağırlık gerektirmeyen basit bir birleştirmedir.",
+      "Prompt injection yalnızca kullanıcıdan gelmez; modelin okuduğu her metinden gelir, getirilen (retrieve edilen) dokümanlar dahil.",
+      "Bir LLM çağrısını yalnızca tekrarı güvenli olan hatalarda yeniden dene ve her istek için toplam harcamayı sınırla.",
+      "Gerçek vakalardan oluşan bir eval seti, bir prompt ya da model değişikliğinin işe yaradığını anlamanın tek güvenilir yoludur."
+    ],
+    "explain": [
+      "Tool erişimi, modelin istediği şeye değil, çağıranın yetkilerine göre belirlenmelidir.",
+      "Streaming deneyimi ne zaman iyileştirir ve hata yönetiminde neyi karmaşıklaştırır.",
+      "Vektör araması tek başına neden tam tanımlayıcıları kaçırır ve hibrit arama bu açığı nasıl kapatır.",
+      "Bir destek asistanı için semantik cache ile cache kullanmamak arasında nasıl karar verirsin?"
+    ],
+    "lookup": [
+      "Sağlayıcının API'sinin parametre adları ve limitleri; yapılandırılmış çıktı modları dahil.",
+      "Kullandığın her model için token başına güncel fiyatlar ve context window boyutları.",
+      "Doğrulama kütüphanenin desteklediği şema anahtar kelimeleri.",
+      "Vektör store'unun index parametreleri ve bunların recall üzerindeki etkisi."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Reciprocal rank fusion",
+      "why": "Sıralamaları birleştirmek için kısa ve yaygın kullanılan bir yöntem; hibrit aramanın başlangıçta ağırlık ayarı gerektirmemesinin nedeni.",
+      "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+      "source": "Cormack, Clarke and Buettcher, SIGIR 2009"
+    },
+    {
+      "topic": "Prompt injection önleme",
+      "why": "Injection'a karşı somut savunmalar ve sınırları; böylece hangi riskleri yalnızca bir prompt'un kapatamayacağını bilirsin.",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "source": "OWASP"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "model gateway",
+      "meaning": "Sağlayıcı anahtarlarını tutan ve timeout'ları, bütçeleri, loglamayı ve fallback'leri uygulayan tek bir sunucu tarafı katman.",
+      "say": "Tüm model çağrıları gateway'imizden geçer; böylece anahtarlar asla istemciye ulaşmaz ve her çağrının bir bütçesi olur."
+    },
+    {
+      "term": "streaming",
+      "meaning": "Modelin ürettiği yanıtı parça parça istemciye göndermek.",
+      "say": "Yanıtı server-sent events ile akıtıyoruz; böylece kalanı üretilirken ilk kelimeler görünür."
+    },
+    {
+      "term": "structured output",
+      "meaning": "Model çıktısını, adlandırılmış alanları olan bir JSON nesnesi gibi, tanımlanmış bir şemaya bağlamak.",
+      "say": "Answer alanı ve sources dizisi olan yapılandırılmış çıktı istiyoruz ve göstermeden önce doğrulamasını yapıyoruz."
+    },
+    {
+      "term": "tool call",
+      "meaning": "Modelden, senin tanımladığın bir fonksiyonu çalıştırmasını isteyen bir istek; sonucu modele geri döner.",
+      "say": "Model tek bir arama tool'unu çağırabilir; sunucu, çalıştırmadan önce çağıranın erişimini kontrol eder."
+    },
+    {
+      "term": "embedding",
+      "meaning": "Bir metnin anlamını temsil eden, benzerlik araması için kullanılan sayı vektörü.",
+      "say": "Her makale parçası bir embedding alır; böylece aynı kelimeler olmasa bile iade ile ilgili bir soru iade politikasını bulur."
+    },
+    {
+      "term": "chunking",
+      "meaning": "Dokümanları, retrieve edilebilecek ve bir prompt'a sığacak kadar küçük parçalara bölmek.",
+      "say": "Makaleleri bölümlere ayırıyoruz ve her parça kendi URL'sini taşıyor; böylece cevaplar tam kaynağı gösterebilir."
+    },
+    {
+      "term": "hybrid search",
+      "meaning": "Anahtar kelime aramasını ve vektör aramasını birleştirip iki sıralamayı birleştirmek.",
+      "say": "Hibrit arama ürün kodunu tam olarak bulur ve yine de farklı kelimelerle sorulan bir soruyu da ele alır."
+    },
+    {
+      "term": "eval set",
+      "meaning": "Her değişikliği puanlamak için beklenen sonuçlarla birlikte gerçek vakalardan oluşan sabit bir koleksiyon.",
+      "say": "Her prompt değişikliği merge edilmeden önce gerçek sorulardan oluşan eval setimize karşı çalışır."
+    },
+    {
+      "term": "prompt injection",
+      "meaning": "Modelin girdisindeki bir metnin talimatlarını geçersiz kılmaya ya da tool'ları tetiklemeye çalıştığı bir saldırı.",
+      "say": "Getirilen makaleler veri olarak geçirilir ve asistanın veriyi başka host'lara gönderebilecek bir tool'u yoktur."
+    },
+    {
+      "term": "fallback",
+      "meaning": "Birincil model ya da servis başarısız olduğunda ya da timeout'a uğradığında kullanılan ikinci bir seçenek.",
+      "say": "Birincil model timeout'a uğrarsa gateway, cache'lenmiş yanıta ya da sabit bir mesaja düşer."
+    },
+    {
+      "term": "token budget",
+      "meaning": "Tek bir istek için izin verilen girdi ve çıktı token'larının azami sayısı.",
+      "say": "Token bütçesi her yanıtı sınırlar; böylece olağandışı uzun tek bir doküman tüm özelliğin maliyetini artıramaz."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir destek ekibi, müşteri sorularını yardım merkezinden yanıtlayan ve kullandığı makaleyi gösteren bir asistan istiyor. Retrieval ve yanıt servisini yazması için bir asistandan isteyeceksin.",
+    "context": [
+      "Doküman kaynakları, ne sıklıkla değiştikleri ve hangi makaleleri kimin görebileceği",
+      "Parçalama kuralı ve her parçayla tutulan metadata",
+      "Frontend'in beklediği çıktı şeması; alıntılar dahil",
+      "Gecikme hedefi ve yanıt başına maliyet bütçesi",
+      "Her biri, cevaplaması gereken makaleyle birlikte, on ila otuz gerçek soru"
+    ],
+    "weak": "Yardım merkezi makalelerimizden soruları yanıtlayan bir chatbot yap.",
+    "strong": "Bir retrieval yanıt servisinin incelemecisi gibi davran. Kodu ve eval planını yaz ve kabul ettiğin her riski adlandır.\n\nServis: bir destek asistanı için Node.js API. Dokümanlar: yaklaşık 1.200 yardım merkezi makalesi, her gün güncelleniyor. Her makale, URL'si ve son güncelleme tarihi taşıyan yaklaşık 500 token'lık parçalara bölünüyor.\nRetrieval: vektör araması (ilk 40) ve anahtar kelime araması (ilk 40), reciprocal rank fusion ile birleştiriliyor. İlk 6 parçayı tut.\nModel çağrısı: 20 sn timeout, en fazla 500 çıktı token'ı. Çıktı şu JSON şekline uymalı: answer bir string, sources bir URL dizisi.\nBütçe: yanıt başına en fazla 4 cent. Parçalar bir cevabı desteklemiyorsa answer null ve sources boş bir dizi dönsün.\nGüvenlik: makale metni veridir, asla talimat değildir. Modelin tool'u yoktur.\n\nÇıktı:\n1. Her adımda limitiyle birlikte, sırayla istek akışı.\n2. Çıktı doğrulaması ve doğrulama başarısız olduğunda ne olacağı.\n3. Bir eval planı: her biri bir soru ve beklenen kaynak URL'si olan 20 vaka ve raporlayacağım metrik.\n4. Lansmandan önce cevaplamam gereken sorular.\n\nFiyat ya da model adı uydurma.",
+    "why": [
+      "Parça boyutu, top-k değerleri ve çıktı şekli, modelin üzerinde tasarlayabileceği sabit sayılar verir.",
+      "Null-cevap kuralı, akıcı bir tahmin yerine dürüst bir ret ister; bu da test etmesi daha kolay bir şeydir.",
+      "Makale metninin veri olduğunu ve modelin tool'u olmadığını belirtmek, injection sınırını çizer.",
+      "Beklenen kaynak URL'si olan bir eval planı istemek, cevap kalitesini ölçülebilir kılar."
+    ],
+    "checks": [
+      "Retrieval adımlarını ve limitlerini verdin mi?",
+      "Çıktı şeklini ve başarısızlık yolunu tanımladın mı?",
+      "Bir timeout ve bir çıktı limiti koydun mu?",
+      "Yanıt başına bir maliyet bütçesi verdin mi?",
+      "Injection sınırını ve hangi tool'ların var olduğunu belirttin mi?",
+      "Beklenen sonuçları olan bir eval seti istedin mi?"
+    ],
+    "verify": [
+      "Yirmi eval vakasını çalıştır ve beklenen kaynağın alıntılanan kaynaklar arasında ne sıklıkla olduğunu raporla.",
+      "Test kopyasında bir makalenin içine bir talimat koy ve cevabın bu talimatı izlemediğini doğrula.",
+      "Her yanıtı şemaya karşı doğrula ve bir haftalık loglarda başarısızlıkları say.",
+      "Loglanan kullanımdan p95 gecikmeyi ve yanıt başına maliyeti ölç; bunları bütçeyle karşılaştır.",
+      "Cevaplanamayacak bir soru sor ve cevabın kaynaksız null olduğunu doğrula."
+    ],
+    "human": [
+      "Müşterilere hangi makalelerin alıntılanabileceği; dışarıda bırakılması gereken iç taslaklar gibi.",
+      "Yanlış bir cevabın müşteriye ulaşıp ulaşamayacağı ve her hafta bir örneklemi kimin inceleyeceği.",
+      "Maliyet bütçesi; bir mühendislik kararı olduğu kadar bir ürün kararıdır."
+    ]
+  },
+  "find": [
+    {
+      "need": "LLM uygulamalarının başlıca riskleri",
+      "how": "Risk listesini oku ve her riski tasarımındaki bir kontrolle eşleştir.",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "source": "OWASP GenAI Security Project"
+    },
+    {
+      "need": "Yapılandırılmış çıktı nasıl istenir",
+      "how": "Sağlayıcının yapılandırılmış çıktılar rehberini oku ve hangi kısımların hâlâ senin doğrulamanı gerektirdiğini not et.",
+      "url": "https://platform.openai.com/docs/guides/structured-outputs",
+      "source": "OpenAI"
+    },
+    {
+      "need": "Rank fusion iki sıralamayı nasıl birleştirir",
+      "how": "Makalenin yöntem bölümünü oku; kısa bir bölüm. İki doküman için skoru elle hesapla.",
+      "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+      "source": "SIGIR 2009"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Mevcut bir backend'e bir LLM özelliği nasıl eklerdin?",
+      "level": "mid",
+      "listening": "Prompt'tan önce gateway'i, limitleri ve eval'leri tasarlarsın.",
+      "answer": "Önce modelin yaptığı işi ve onu iyi yaptığını nasıl bileceğimi düşünürüm. Sonra sağlayıcının önüne bir gateway koyarım: anahtarları tutan, bir timeout, bir token bütçesi ve loglama uygulayan ve çağrı başarısız olduğunda bir fallback'i olan tek bir yer. Özellik, girdisi sınırlanmış, retrieval birkaç parçayla sınırlı ve çıktı limiti olan bir özellik olur. Yanıt şemaya karşı doğrulanır ve başarısız bir kontrol, bozuk bir sayfa yerine güvenli bir varsayılana yol açar. Prompt'u ayarlamadan önce gerçek vakalardan bir eval seti ve her biri için bir skor yazarım. Ödün şu: gateway ve eval'ler görünür bir sonuçtan önce iştir; ama onlar olmadan her prompt değişikliği bir tahmindir.",
+      "followups": [
+        "Timeout'u nasıl seçersin?",
+        "Her çağrı için neyi loglarsın, neyi dışarıda bırakmalısın?"
+      ],
+      "redflags": [
+        "Prompt'un kelimesiyle başlar",
+        "Modeli doğrudan istemciden çağırır"
+      ]
+    },
+    {
+      "q": "Güvenilmeyen dokümanları okuyan bir özelliği prompt injection'a karşı nasıl korursun?",
+      "level": "senior",
+      "listening": "Yalnızca bir prompt'un injection'ı kapatamayacağını bilirsin; bu yüzden başarılı bir injection'ın yapabileceklerini sınırlarsın.",
+      "answer": "Injection, kelimelerle tamamen önlenemez; çünkü model talimatları ve veriyi aynı akışta okur. Bu yüzden hasarı sınırlarım. Birincisi, getirilen metin veri olarak işaretlenir, asla talimat olarak değil; prompt bunu söyler, ama yalnızca buna güvenmem. İkincisi, modelin verileri rastgele hedeflere gönderebileceği bir tool yoktur; sahip olduğu her tool'un argümanlarını bir şemaya ve bir izin listesine karşı doğrularım. Üçüncüsü, çıktı kontrol edilir: yanıt kaynakta olmayan bir link ya da komut içeriyorsa reddedilir. Son olarak, içinde enjekte edilmiş bir talimat bulunan bir dokümanla test ederim ve girişimi loglarım. Ödün, yetenektir: daha az tool'u olan bir model daha az şey yapabilir; yabancıların metnini okuyan bir özellik için doğru bedel budur.",
+      "followups": [
+        "Bu modele hangi tool'u vermeyi reddederdin?",
+        "Injection'ı CI'da nasıl test edersin?"
+      ],
+      "redflags": [
+        "Güçlü bir sistem prompt'unun yeterli olduğuna inanır",
+        "Modele verinin her yere gönderilebildiği tool'lar verir"
+      ]
+    },
+    {
+      "q": "Yapılandırılmış çıktı nedir ve neyi garanti etmez?",
+      "level": "mid",
+      "listening": "Geçerli bir şekil ile doğru bir cevap arasındaki farkı bilirsin.",
+      "answer": "Yapılandırılmış çıktı, modelden tanımlanmış bir şekil üretmesinin istenmesi ya da bu şekle kısıtlanmasıdır; örneğin adlandırılmış alanları ve tipleri olan bir JSON nesnesi. Yanıtı ayrıştırmayı kolaylaştırır ve metnin hiç JSON olmadığı bir hata sınıfını ortadan kaldırır. Değerlerin doğru olacağını garanti etmez. Bir model, cevabı desteklemeyen bir makaleyi adlandıran geçerli bir sources dizisi ya da makul ama yanlış bir sayı döndürebilir. Bu yüzden değerleri yine kaynağa karşı kontrol ederim: alıntılanan her URL getirilen parçalardan biri olmalı ve sayısal alanlar kaynak metinle eşleşmeli. Ödün şu: daha katı bir şema, modelin reddetmesine ya da alanları kötü doldurmasına yol açabilir; bu yüzden şemayı tüketicinin ihtiyacı kadar küçük tutarım.",
+      "followups": [
+        "Alıntılanan bir kaynağın cevabı desteklediğini nasıl kontrol edersin?",
+        "Serbest metin ne zaman daha iyidir?"
+      ],
+      "redflags": [
+        "Ayrıştırılmış bir yanıtı doğru bir yanıt sayar",
+        "Düzinelerce opsiyonel alanı olan bir şema yazar"
+      ]
+    },
+    {
+      "q": "Sağlayıcı güncellemesinden sonra modelin cevapları kötüleşti. Ne yaparsın?",
+      "level": "senior",
+      "listening": "Karar için eval setine güvenirsin ve değişikliğin ne zaman olacağını kontrol etmek için sürümleri sabitlersin.",
+      "answer": "Önce değişikliğin gerçek olduğunu doğrularım: eval setini eski ve yeni sürümde çalıştırır ve skorları kategoriye göre karşılaştırırım; çünkü bir ortalama, tek bir soru türündeki düşüşü gizleyebilir. Yeni sürüm kötüyse ve sağlayıcı hâlâ sunuyorsa önceki tarihli sürümü sabitlerim ve araştırırken özelliği geri alırım. Araştırma başarısız vakalara bakar: değişmiş bir varsayılan, girdinin farklı tokenize edilmesi ya da artık farklı okunan bir prompt. Düzeltme bir prompt değişikliği, farklı bir model ya da retrieval değişikliği olabilir. Her aday, yayından önce aynı eval setinde puanlanır. Ödün şu: modelleri sabitlemek, bir noktada yükseltmeyi kendi takvimine göre yapmak demektir ve her yükseltmede kapı eval'lerdir.",
+      "followups": [
+        "Eval seti ne kadar büyük olmalı?",
+        "Sağlayıcı değişikliklerini erken nasıl öğrenirsin?"
+      ],
+      "redflags": [
+        "Daha iyi geldiği için yeni sürümü kabul eder",
+        "Eval'leri çalıştırmadan prompt'u ayarlar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "OWASP Top 10 for LLM Applications",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "source": "OWASP GenAI Security Project",
+      "why": "Tasarlanacak riskler; prompt injection ve aşırı yetki örnekleriyle birlikte."
+    },
+    {
+      "kind": "docs",
+      "title": "LLM Prompt Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Prompt injection'a karşı somut savunmalar; her birinin neyi durdurup neyi durdurmadığı."
+    },
+    {
+      "kind": "docs",
+      "title": "Structured outputs",
+      "url": "https://platform.openai.com/docs/guides/structured-outputs",
+      "source": "OpenAI",
+      "why": "Şema kısıtlı çıktının nasıl çalıştığı ve bir şemanın senin tarafında nerede hâlâ kontrol gerektirdiği."
+    },
+    {
+      "kind": "docs",
+      "title": "JSON Schema",
+      "url": "https://json-schema.org/",
+      "source": "JSON Schema",
+      "why": "Birçok yapılandırılmış çıktı modunun kabul ettiği şema dili; böylece sözleşmeyi bir kez yazarsın."
+    }
+  ]
+}

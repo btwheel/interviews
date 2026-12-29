@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir consumer'ın neyi onayladığını, mesaj boyutu sınırının bir tasarıma ne yaptığını ve geç bir onayın ya da kaybolmuş bir offset'in neden yinelenen ya da eksik iş demek olduğunu açıklayabilirsin.",
+    "know": [
+      "Bir Kafka consumer group, her partition için konumunu offset olarak kaydeder. İş bitmeden offset commit edilirse, bir çökme hiç işlenmemiş mesajları atlatabilir.",
+      "Bir SQS mesajı, bir consumer onu visibility timeout boyunca tuttuğu sürece gizli kalır. Timeout'tan uzun süren iş, ikinci bir consumer'ın aynı mesajı almasına yol açar.",
+      "Kafka, yapılandırılmış maksimum boyutu (varsayılan yaklaşık 1 MB) aşan bir kaydı reddeder; bu yüzden içinde dosya olan bir payload, olayda bir referansla birlikte nesne depolamada durmalıdır.",
+      "Producer kararlı bir olay ID'si ayarlamalıdır. Zaman aşımından sonra yeni bir ID ile gönderilen bir retry, her consumer'a ikinci ve farklı bir olay gibi görünür.",
+      "Consumer lag, bir partition'daki en yeni offset ile grubun commit ettiği offset arasındaki mesafedir. Büyüyen bir lag, consumer'ların producer'lardan yavaş olduğu anlamına gelir."
+    ],
+    "task": "Bazı fatura olayları message-too-large hatasıyla yayımlanamıyor. Birkaç faturada olayın içinde yaklaşık 1,5 MB bir PDF var ve topic varsayılan boyut sınırını koruyor. Olay tasarımını düzelt ve consumer'ın neyi değiştirmesi gerektiğini söyle.",
+    "strong": "PDF'i artık olayın içine koymuyorum. PDF nesne depolamaya gider; olay bucket anahtarını, boyutu ve bir SHA-256 checksum'ını taşır. Consumer dosyayı yalnızca ihtiyaç duyduğunda çeker ve kullanmadan önce checksum'ı doğrular. Bu, her olayı topic'in sınırının çok altında tutar. Düzeltme olarak broker sınırını yükseltmem, çünkü bu da eşleşen producer ve consumer fetch ayarlarını gerektirir. 1,5 MB'lık bir faturayı baştan sona test ederim ve producer'a, bir olay bir eşiği geçtiğinde uyarı loglayan bir boyut kontrolü eklerim.",
+    "trap": "Eşleşmesi gereken producer ve consumer ayarlarını kontrol etmeden, broker mesaj sınırını yükseltmeyi tüm düzeltme olarak görmek."
+  },
+  "mid": {
+    "bar": "Consumer eşzamanlılığını ölçülen geliş hızı ve çağrı süresinden boyutlandırır, sırası önemli olan yerde entity başına sırayı korursun ve retry'ları ile işlenmekte olan işi sınırlarsın.",
+    "know": [
+      "Idempotent producer, Kafka 3.0'dan beri varsayılandır; her batch'i partition başına numaralandırır, böylece bir producer oturumu içinde broker tarafındaki bir retry yinelenen yazma üretmez.",
+      "Cooperative sticky atama, bir rebalance sırasında sahip değiştiren partition'ları iptal eder; böylece bir deploy tüm partition'larda aynı anda tüketimi durdurmaz.",
+      "Consumer lag, tüketim hızı eksi üretim hızı kadar boşalır; bu yüzden yalnızca yetişen bir consumer bir kesintiden asla toparlanamaz. Kapasite payını kesinti sırasında değil, kesinti öncesinde ölç.",
+      "Sabit sayıda worker'lı sınırlı bir süreç içi kuyruk, poller'a geri basınç uygular. Sınırsız bir kuyruk ise yavaş bir bağımlılığı, süreç yeniden başlatılana kadar bellek büyümesine çevirir.",
+      "Her batch'ten sonra offset commit etmek, bir çökmenin o batch'i yeniden oynattığı anlamına gelir. Batch boyutu yinelenen işi belirler; bu yüzden batch'leri, tekrarın ucuz kalacağı kadar küçük tut."
+    ],
+    "task": "Bir consumer, çağrı başına ücret alan bir üçüncü taraf API'yi çağırır. Saniyede 1.000 mesaj alır, bir çağrı ortalama 0,2 saniye sürer ve bazı çağrılar 8 saniye sürer. Topic'te 12 partition var ve hesap başına sıra önemlidir. Consumer'ı, sınırlarını ve zaman aşımına uğrayan bir çağrının ne olacağını tasarla.",
+    "strong": "Little yasası, saniyede 1.000 mesajın her biri 0,2 saniye sürdüğünde yaklaşık 200 uçuştaki çağrı gerektirdiğini söyler. On iki sıralı partition worker'ı saniyede yalnızca yaklaşık 60 çağrı verir; yani tasarım, herhangi bir retry'dan önce başarısız olur. Sınırlı bir worker havuzuyla eşzamanlı en fazla 250 çağrı işlerim ve hesap başına sırayı, her hesabı o havuz içinde tek bir şeride yönlendirerek korurum. Her çağrının işi iptal eden 3 saniyelik bir zaman aşımı vardır. Sağlayıcı bir idempotency key kabul ediyorsa, her mesaja bir tane gönderirim; böylece zaman aşımından sonraki bir retry iki kez ücretlendirmez. Hâlâ başarısız olan mesajlar sabit bir deneme sayısından sonra dead-letter kuyruğuna gider.",
+    "trap": "Uçuştaki limiti ölçmeden her partition'a daha fazla thread eklemek ya da idempotency key olmadan zaman aşımına uğramış bir ücret çekimini yeniden denemek."
+  },
+  "senior": {
+    "bar": "Birikmiş işi boşaltmayı partition tavanına göre planlarsın, anahtar başına sırayı bozmadan tasarımı değiştirirsin ve boşaltmanın yinelenenlerde ve gecikmede neye mal olduğunu söylersin.",
+    "know": [
+      "Bir consumer group, topic'in partition sayısından fazla aktif consumer çalıştıramaz; bu yüzden partition sayısı o grubun paralellik tavanıdır.",
+      "Partition sayısını değiştirmek key'leri farklı partition'lara taşır; bu yüzden değişim boyunca anahtar başına sıra için bir cutover gerekir: eski topic'i boşalt, sonra yenisini başlat.",
+      "Compact edilmiş bir topic, key başına en son değeri tutar; silme ise delete.retention.ms ile tutulan bir tombstone'dur ve varsayılanı 24 saattir. Daha sonra başlayan bir consumer tombstone'ları okumalıdır, yoksa silinmiş satırları tutmaya devam eder.",
+      "Şema uyumluluk modları neyin değişebileceğini belirler. BACKWARD yeni okuyucuların eski veriyi okumasına izin verir, FORWARD eski okuyucuların yeni veriyi okumasına izin verir; FULL ikisini de ister, ki bu da rolling deploy için gereklidir.",
+      "Protobuf alan numaraları, bir alanın wire kimliğidir. Kaldırılan bir numara reserve edilmelidir; çünkü yeniden kullanılan bir numara, eski mesajların hata vermeden yeni alana çözülmesine yol açar."
+    ],
+    "task": "Bir ödeme topic'inde 48 partition var ve saniyede 3.000 mesaj alıyor. 6 saatlik bir kesintiden sonra bir consumer group, yeni trafik sürerken 2 saat içinde yaklaşık 65 milyon mesajı boşaltmak zorunda. Her mesaj işlenmesi 4 ms sürüyor ve hesap başına sıra korunmalı. Kapasite tavanını bul ve yapacağın değişikliği söyle.",
+    "strong": "Kırk sekiz partition, grubu 48 aktif consumer ile sınırlar. Mesaj başına 4 ms ile her partition saniyede 250 mesaj işler; yani 48 partition saniyede 12.000 verir. Boşaltma, birikmiş iş için saniyede yaklaşık 9.000, artı canlı trafik için 3.000 ister; bu tam olarak tavandır ve hiç boşluk yoktur. Bu yüzden sadece consumer eklemezdim. Önce mesaj başına maliyeti düşürürdüm: her partition içinde veritabanı yazmalarını toplarım; her partition sıralı kaldığı için sıra korunur. Bir batch maliyeti yaklaşık 2 ms'ye indirirse tavan, anahtarları değiştirmeden iki katına çıkar. Bu yeterli olmazsa ancak o zaman daha fazla partition'lı yeni bir topic ve bir cutover planlarım.",
+    "trap": "Boşaltmayı hızlandırmak için canlı topic'e partition eklemek; bu da boşaltma sırasında anahtarların sırasını bozar, ya da tepe yükünün ortalama consumer hızıyla karşılanacağını varsaymak."
+  },
+  "questions": [
+    {
+      "q": "Bir consumer offset'i nedir ve commit ederken neden önemlidir?",
+      "level": "junior",
+      "listening": "Aday, commit edilen konumu bir çökmeden sonra neyin tekrar oynatılabileceğine ya da atlanabileceğine bağlar.",
+      "answer": "Offset, bir consumer'ın bir partition içindeki konumudur: okuyacağı bir sonraki kaydın numarası. Grup bu numarayı broker'a commit eder; böylece yeniden başlatmadan sonra consumer oradan devam eder. Zamanlama önemlidir. İş kalıcı hale gelmeden offset commit edilirse, bir çökme hiç işlenmemiş kayıtları atlar. İş sonrasında commit edilirse, bir çökme son commit'ten beri işi tekrarlar. Tekrarlar normaldir, bu yüzden handler idempotent olmalıdır. Etki kaydedildikten sonra commit ederim ve tekrarlanan kısım kısa kalsın diye batch'leri küçük tutarım. Yeni bir grup, geçmişi yeniden oynatmak için en eski offset'ten de başlayabilir; çünkü Kafka kayıtları retention süresi boyunca tutar.",
+      "followups": [
+        "Handler iki store'a yazıyorsa hangi offset'i commit edersin?",
+        "Offset'i hareket etmeyi durdurmuş bir grubu nasıl bulursun?"
+      ],
+      "redflags": [
+        "Offset commit etmenin işin onayı ile aynı olduğunu düşünür",
+        "Bir çökmenin bir kaydı tekrarlayamayacağını varsayar"
+      ]
+    },
+    {
+      "q": "Bir kuyrukta visibility timeout ne yapar ve iş ondan uzun sürerse ne olur?",
+      "level": "junior",
+      "listening": "Aday, gizli bir mesajın bir consumer için tutulduğunu ve geç bir onayın ikinci bir teslime yol açabileceğini bilir.",
+      "answer": "Bir consumer bir SQS kuyruğundan mesaj aldığında, mesaj visibility timeout boyunca diğer consumer'lardan gizlenir. Timeout bitmeden consumer mesajı silerse iş tamamlanmıştır. İş daha uzun sürerse mesaj yeniden görünür olur ve ikinci bir consumer onu alabilir; böylece ilk worker hâlâ çalışırken aynı iş iki kez çalışabilir. Timeout'u işlem süresinin %99'luk diliminin üstüne koyarım ve uzunluğu değişen işler için işlem sırasında uzatırım. Handler yine de idempotent olmalıdır, çünkü bir worker çökmeden de yavaş olabilir.",
+      "followups": [
+        "Uzunluğu çok değişen bir iş için timeout'u nasıl uzatırsın?",
+        "Dead-letter kuyruğu burada ne ekler?"
+      ],
+      "redflags": [
+        "Alınan bir mesajın tam olarak bir kez işlendiğine inanır",
+        "Yinelenmeleri önlemek için çok uzun bir timeout koyar"
+      ]
+    }
+  ]
+}

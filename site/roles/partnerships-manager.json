@@ -1,0 +1,335 @@
+{
+  "id": "partnerships-manager",
+  "title": "Partnerships Manager",
+  "also": [
+    "Partner Manager",
+    "Channel Manager",
+    "Alliances Manager"
+  ],
+  "line": "Chooses which partners send customers, sets the terms, and stops the ones that cost more than they bring.",
+  "real": "They do not sell the product themselves. They work with a partner who sells, integrates or refers, so the money depends on terms they wrote, on support they cannot always see and on a partner's sales team they do not manage. A good partnerships manager knows which partner sends customers who stay, and not only the ones who sign.",
+  "levels": {
+    "junior": "Keeps partner records and the referral process clean. Tracks which lead came from which partner, checks that commissions match the contract, and prepares the numbers for the monthly review.",
+    "mid": "Owns one partner type, such as resellers or integrations. Negotiates terms with the partner's team, runs joint campaigns, and reports net contribution, not only the revenue a partner brings in.",
+    "senior": "Owns the partner strategy. Decides which types of partner the company needs, which ones to stop, and where product and support effort goes, and explains the trade-off to the CEO and the board."
+  },
+  "rounds": [
+    {
+      "name": "Recruiter call",
+      "tests": "Whether you built a partner relationship that survived a change of people, and whether you can name the money it made.",
+      "prepare": "Two stories: one partner that grew and one that you ended, each with the revenue, the terms and the reason."
+    },
+    {
+      "name": "Partner economics case",
+      "tests": "How you read a partner table, separate revenue from contribution, and find the cost that the table hides.",
+      "prepare": "Practise with four partners and their margin, commission and support hours. Calculate net contribution for each before you rank them."
+    },
+    {
+      "name": "Contract and conflict round",
+      "tests": "How you write terms that protect both sides, and how you handle a direct sales team that is angry about a deal.",
+      "prepare": "Know the three terms that cause most disputes: territory, pricing and ownership of the customer. Write a short position on each."
+    },
+    {
+      "name": "Product and integration round",
+      "tests": "How you get a product team to build for a partner without making the partner a roadmap promise.",
+      "prepare": "A case where a partner asked for a feature. What you asked first, who said no, and what you offered instead."
+    },
+    {
+      "name": "Executive round",
+      "tests": "Whether you see partners as a source of customers and cash, and not as a marketing activity.",
+      "prepare": "Know how much revenue partners bring now and one partner type you would stop. Bring the reason in one sentence."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Net contribution",
+      "how": "Partner revenue times gross margin, minus the revenue share paid to the partner, minus the cost of the support hours the partner uses.",
+      "trap": "Ranking partners by revenue alone rewards the partner that needs the most support and takes the highest share."
+    },
+    {
+      "name": "Revenue share",
+      "how": "The percentage of each customer's revenue that goes to the partner, with a stated end date or for the life of the contract.",
+      "trap": "A percentage hides the size. A small share on a large partner can cost more than a large share on a small one."
+    },
+    {
+      "name": "Support cost per customer",
+      "how": "Support hours a partner's customers use, times the loaded cost per hour, divided by the number of customers that partner signed.",
+      "trap": "A partner with few customers and many questions looks cheap in a monthly report and expensive per customer."
+    },
+    {
+      "name": "Partner payback",
+      "how": "Cost of setting up a partner, such as onboarding hours and co-marketing spend, divided by its monthly net contribution.",
+      "trap": "Counting the signing fee but not the hours of the partner manager makes the partner look cheaper than it is."
+    }
+  ],
+  "words": [
+    {
+      "term": "Channel conflict",
+      "meaning": "Disagreement between direct sales and a partner over the same customer, price or territory."
+    },
+    {
+      "term": "Revenue share",
+      "meaning": "A fixed percentage of each sale that the company pays to the partner, usually for a set period."
+    },
+    {
+      "term": "Referral fee",
+      "meaning": "A one-time payment for a lead or a signed customer, paid without the partner selling the product."
+    },
+    {
+      "term": "Co-selling",
+      "meaning": "A joint sales process where the company and the partner work the same deal and share the credit."
+    },
+    {
+      "term": "Integration partner",
+      "meaning": "A company whose product connects to ours, so customers can use both through one login or one data flow."
+    },
+    {
+      "term": "Reseller",
+      "meaning": "A partner that buys the product and sells it to its own customers, often at its own price and with its own support."
+    },
+    {
+      "term": "Deal registration",
+      "meaning": "A rule that protects a named customer for a partner for a set time, so that no one else can take the deal."
+    },
+    {
+      "term": "Partner tier",
+      "meaning": "A level in a partner program that sets the discount, the support and the marketing a partner receives."
+    },
+    {
+      "term": "Channel margin",
+      "meaning": "The difference between the price the partner pays and the price its customer pays, which the partner keeps."
+    },
+    {
+      "term": "Exclusivity",
+      "meaning": "A term that stops the company or the partner from working with a rival in the same market or segment."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "How do you track which customer came from which partner, and why does it matter?",
+      "listening": "A named field or a referral code, a rule for the first touch, and a reason why payments depend on it.",
+      "answer": "Every lead gets a source field that is set once, at creation, and cannot be changed by a later user. For partners, I use a referral code or a partner link, so the partner's name lands in the record without anyone typing it. I also write the rule for conflicts. If a partner and a direct seller both touched the lead, which one wins? Without that rule, the partner report and the sales report both claim the same customer, and the commission is paid twice or not at all. I check the records every month: leads with no source, sources that changed after signing, and referral codes that were used by the partner's own staff. When a partner asks why it was not paid, the record must answer in two minutes, with the date, the link and the contract clause.",
+      "followups": [
+        "A customer clicks a partner link, then later comes in directly. Who gets the credit?",
+        "How often should you audit the partner records?"
+      ],
+      "redflag": "Counts partner revenue from the partner's own statement without matching each customer to the CRM."
+    },
+    {
+      "level": "junior",
+      "q": "What is a referral fee, and how does it differ from a revenue share?",
+      "listening": "A payment once versus a share over time, and a clear reason why the choice changes what the partner sells.",
+      "answer": "A referral fee is a payment for a lead or a signed customer, usually one time. The partner passes the lead on and steps out. A revenue share pays a percentage of each sale for a period, so the partner stays involved and earns more when the customer stays and grows. The choice changes behaviour. A flat fee rewards quantity, so the partner may send many small leads and never help the customer after the sale. A revenue share rewards customers who stay, but it costs more when customers are large and long-lived. Before I choose, I look at how long our customers stay and how much work the partner must do after the sale. Then I write the term with an end date, so the cost is known in advance and the partner knows what it is paid for.",
+      "followups": [
+        "A partner asks for both a fee and a share. What do you say?",
+        "How would you calculate the cost of a share over three years?"
+      ],
+      "redflag": "Treats the two as the same thing, or gives a percentage without saying for how long it is paid."
+    },
+    {
+      "level": "junior",
+      "q": "A partner asks why its leads go to the sales team first. How do you answer?",
+      "listening": "Explains the rule and the protection, without blaming sales or promising the partner more than the rule gives.",
+      "answer": "I explain the rule as the company's rule, not as my own choice. Partners sign up to a program with clear terms, and one of those terms is how a lead is handed over. If the partner registered the deal, we protect it for a set time. If the lead came from a campaign the company ran, sales may own it. I still look at the partner's case, because the partner may have a real claim. Then I check the record: when the lead arrived, who touched it first, and whether the partner registered it. I do not promise a result I cannot give. I write back with the rule, the date and the decision, and I offer a clear path: register the deal next time, or agree on a named account list. Partners usually accept a clear rule faster than a vague promise.",
+      "followups": [
+        "The sales lead says the partner is lying. How do you check?",
+        "What do you do if the partner threatens to leave?"
+      ],
+      "redflag": "Promises the partner the deal to end the call, or forwards the complaint to sales without a reply."
+    },
+    {
+      "level": "mid",
+      "q": "How do you decide which partners to keep when you have more than your support team can handle?",
+      "listening": "Net contribution per support hour, the whole cost in view, and a plan before anyone is stopped.",
+      "answer": "I calculate net contribution for each partner, not revenue. I take the revenue, multiply it by gross margin, subtract the revenue share, and subtract the support hours at their loaded cost. Partners that look large on revenue often look smaller after that. Then I rank them by what they earn per support hour, because hours are the scarce resource. A partner with a high net and few hours is a clear keep. A partner with a high net and many hours may still be worth it, but I need a plan to cut the hours, such as a partner portal or better training. A partner with a low net and many hours is the one to stop, and I do not stop it the day I see the table. I give it one quarter with a written target, a support limit and a named exit date. That is fair to the partner, and it gives me the proof I need.",
+      "followups": [
+        "What if the partner with the lowest net is the only one in a region?",
+        "How do you tell a partner that its contract will end?"
+      ],
+      "redflag": "Ranks partners by revenue or by the number of logos, and stops one without a written target first."
+    },
+    {
+      "level": "mid",
+      "q": "How do you handle channel conflict when a partner and a direct seller want the same customer?",
+      "listening": "Finds the cause, applies a written rule and protects the customer's experience.",
+      "answer": "Channel conflict usually starts with unclear rules, not with bad people. Both sides believe they have a claim. First I check the record: who created the opportunity, when, and whether the partner registered it. If the rule gives the partner protection, the direct seller steps back, and I tell that seller in person before the partner hears it. If the customer has been talking to our sales team for months, the rule may favour us. Either way I avoid a price fight, because the customer then learns to wait for a discount. I also fix the cause. I write a named account list for each partner, a territory rule and a price floor, so the next case is easier. The customer should never see the argument. One person from our side owns the account, and the partner stays in the loop.",
+      "followups": [
+        "A direct seller refuses to give up the deal. What do you do?",
+        "How do you stop the same conflict from coming back next quarter?"
+      ],
+      "redflag": "Splits the deal by feel, or lets the customer choose between the two and calls that neutral."
+    },
+    {
+      "level": "mid",
+      "q": "When is exclusivity a good term in a partner contract, and when is it a bad idea?",
+      "listening": "Shows the benefit and the cost, sets a limit in time or place, and does not sell exclusivity as a prize.",
+      "answer": "Exclusivity means the partner works only with us in a market or a segment. It can make sense when the partner brings real volume and invests its own effort, for example through its own sales team and campaigns. The term should be narrow: one country, one customer segment, a fixed period and a minimum level of results. Otherwise the partner has a strong reason to do little, while our other channels are blocked. I also write a review date and a clear exit, so exclusivity ends if the partner misses its target. It is a bad idea when the partner is small, or when it stops us from reaching a large group of customers that it cannot serve. In that case I offer a higher share for a shorter period instead of an exclusive prize.",
+      "followups": [
+        "How long is a reasonable exclusivity period?",
+        "What does the partner get in return for accepting it?"
+      ],
+      "redflag": "Grants exclusivity for a whole market with no target, no review date and no exit."
+    },
+    {
+      "level": "senior",
+      "q": "How do you decide which partner types the company needs over the next two years?",
+      "listening": "Starts from customers and product gaps, not from the partners who are asking, and names the cost of each type.",
+      "answer": "I start with the customers we lose and the ones we cannot reach. If many of them work inside accounting or procurement tools we do not touch, an integration partner or a referral network can reach them. If they sit in regions where we have no sales team, a reseller may be the cheapest entry. Then I compare types by cost per customer and by how much control each one gives us. A reseller sells at a price we do not set. An integration needs product effort and support. A referral partner is cheap to run but gives us little say over the customer. I also check how each type affects our direct sales team, because a reseller can create conflict there. My answer is usually two types, each with a clear reason and a limit on what we will build for them. Saying no to a partner type is part of the plan.",
+      "followups": [
+        "Which partner type would you stop first if margins fall?",
+        "How would you tell the board that a new type takes a year to pay back?"
+      ],
+      "redflag": "Says all partners help growth, and does not name the cost, the control or the conflict."
+    },
+    {
+      "level": "senior",
+      "q": "A large partner wants a roadmap promise before it signs a deal. What do you do?",
+      "listening": "Refuses the promise without losing the partner, and offers what the product team can actually deliver.",
+      "answer": "I do not give a roadmap promise I cannot keep. A promise to one partner becomes a promise to everyone, and a missed date costs more trust than the deal is worth. I ask what the partner needs the feature for: which customer, which date, and what happens if it does not arrive. Often the need is smaller than the request. An export, a sample integration or a manual step can solve it for this deal. If the feature is really needed, I take it to the product team with the revenue at risk, the number of customers affected and the cost of building it. The product team decides, and I tell the partner what they decided, with a date only once the team has agreed to it. The partner learns that our answers are reliable, which is worth more than one promise.",
+      "followups": [
+        "The partner says it will move to a competitor. What do you say?",
+        "How do you record partner requests so that product can see the pattern?"
+      ],
+      "redflag": "Promises the feature to close the deal, or never takes the request to product at all."
+    },
+    {
+      "level": "senior",
+      "q": "How would you explain partner revenue to a CEO who thinks partners are only a marketing channel?",
+      "listening": "Shows money, control and risk in one picture, and names the partners that do not pay back.",
+      "answer": "I would show the net contribution of each partner in one table: revenue, margin, shares, support hours and how many customers stayed after a year. Partner revenue often looks large in a sales report, but the real measure is what the company keeps after paying the partner and supporting its customers. Then I show the risks: one partner that brings most of the new business, and one partner that creates many support tickets. Those are the numbers that matter for a decision. I also say what partners cannot fix. If the product is hard to sell, a partner will not change that. I finish with a plan: which partners to grow, which to stop, and what the company must invest in product and support so the best ones pay back. The CEO then sees partners as a cost and a decision, not as a line in the marketing plan.",
+      "followups": [
+        "What would make you tell the CEO that a partner channel is a mistake?",
+        "Which numbers would you ask finance to check first?"
+      ],
+      "redflag": "Reports partner logos or pipeline value, with no net contribution and no view of the support cost."
+    }
+  ],
+  "case": {
+    "title": "Four partners, one to stop",
+    "minutes": 35,
+    "brief": "You manage partners for a company that sells payroll software to small businesses. Four partner types send it customers: an accountant network, a payment marketplace app, a webinar partner and a reseller agency. The table shows last year. Gross margin is 80 percent, and support costs 50 euros an hour. Support capacity covers three partners, not four. You must stop one this quarter.",
+    "table": {
+      "head": [
+        "Partner",
+        "Customers signed",
+        "Leads passed",
+        "Closed revenue",
+        "Revenue share",
+        "Support hours"
+      ],
+      "rows": [
+        [
+          "Accountant network",
+          "150",
+          "400",
+          "180,000 €",
+          "20%",
+          "60"
+        ],
+        [
+          "Payment marketplace",
+          "90",
+          "900",
+          "210,000 €",
+          "30%",
+          "400"
+        ],
+        [
+          "Webinar partner",
+          "12",
+          "200",
+          "30,000 €",
+          "0%",
+          "40"
+        ],
+        [
+          "Reseller agency",
+          "40",
+          "80",
+          "96,000 €",
+          "25%",
+          "700"
+        ]
+      ]
+    },
+    "ask": "Which partner do you stop, and what do you need to check before you tell that partner?",
+    "points": [
+      "Ranks partners by net contribution, not by closed revenue, and finds the reseller lowest at 17,800 euros.",
+      "Calculates net as margin minus commission minus support: 105,000, 85,000, 22,000 and 17,800 euros.",
+      "Notices that the marketplace has the most leads and revenue, but still nets 85,000 euros, so it stays.",
+      "Sees that the webinar partner is smallest by revenue but cheap to run, so it is the wrong one to cut.",
+      "Checks whether the 700 support hours are avoidable, since staff cost stays unless the hours move to real demand.",
+      "Ends with one stop, a named reason, the 52,800 euros of margin at risk, and a date for the handover."
+    ],
+    "model": "I would stop the reseller. Its closed revenue is 96,000 euros, which looks large, but it takes 25 percent as commission and needs 700 support hours. At 80 percent gross margin it keeps 76,800 euros. Subtract 24,000 euros of commission and 35,000 euros of support at 50 euros an hour, and the net is 17,800 euros, the lowest of the four. The accountant network nets 105,000 euros on 60 hours. The marketplace nets 85,000 euros on 400 hours, so its support load is heavy, but it still pays. The webinar partner is the smallest by revenue, with 22,000 euros net from 40 hours, which is why I do not cut it. The one fact I need first is whether the hours are avoidable. Staff cost stays unless the team gets smaller or the hours move to partners with real demand. If the hours stay on payroll, stopping the reseller loses its margin after commission, which is 52,800 euros, not the 17,800 euros. So I check the support plan and the reseller's open deals, give the reseller a clear handover date, and only then announce the stop.",
+    "trap": "Many candidates stop the webinar partner, because it is the smallest by revenue. It keeps 22,000 euros of net contribution from 40 hours, so that cut removes the cheapest good channel."
+  },
+  "proof": [
+    "A partner review you wrote: the table of net contribution by partner, the rule you used, and the one partner you stopped or grew.",
+    "A referral or integration term you negotiated: the share, the end date, the target, and what changed after it was signed.",
+    "A channel conflict you settled: the rule you used, who owned the customer, and how the partner and the direct team each heard the decision."
+  ],
+  "ai": {
+    "helps": "AI is good at building a net contribution table from a partner export, checking a contract draft for missing end dates and support levels, and drafting a partner review that a CEO can read in five minutes. It saves time on the paperwork.",
+    "breaks": "It accepts a partner's revenue figure without matching it to customers, uses a margin you never gave it, and suggests the same partner types for every company. It cannot tell you that the partner's sales team is angry about a deal.",
+    "prompt": "You are a partnerships director who reviews partner economics and looks for hidden costs.\n\nContext: we sell [product, price] to [customer type]. Our gross margin is [number] percent, and support costs [number] euros an hour. Here is last year's partner table: [paste the table with customers, leads, revenue, share and support hours].\n\nDo this in order:\n1. Calculate net contribution for each partner: revenue times margin, minus the revenue share, minus support hours times the hourly cost. Show every step.\n2. Rank the partners by net contribution, and again by net per support hour.\n3. Name any cost that is not in the table and could change the ranking.\n4. Recommend which partner to stop, and what must be true before we stop it.\n\nIf a number is missing, ask me before you calculate. Do not use a market benchmark without its source.",
+    "check": [
+      "Recalculate each net contribution by hand and compare the totals with the answer, line by line.",
+      "Ask the AI what changes if the support hours are avoidable, then check that its answer uses the staff cost you gave it.",
+      "Ask whether the stop decision changes if the reseller margin is ten points higher. If it does, read that contract first."
+    ]
+  },
+  "ask": [
+    {
+      "q": "What does each partner's contract say about the end date and the support level?",
+      "why": "If the terms are vague, the cost of a partner is unknown, and you will find it only after you have promised it."
+    },
+    {
+      "q": "How many support hours does each partner use, and who logs them?",
+      "why": "Hours that nobody records cannot be cut, so the answer shows whether the cost is measured at all."
+    },
+    {
+      "q": "Which partner does the sales team ask for by name, and why?",
+      "why": "The answer shows whether a partner brings customers or only brings extra work to the sales team."
+    }
+  ],
+  "plan": [
+    "Day 1: Read the public partner program of a software company you know. Write down the tiers, the discounts and the support each tier gets.",
+    "Day 2: Solve the case on this page with a timer. Then calculate the net contribution again without looking at the model answer.",
+    "Day 3: Write two stories from your own work: one partner you grew and one you ended, each with the revenue, the terms and the reason.",
+    "Day 4: Draft a one-page partner term sheet with share, end date, target, support limit and an exit clause, then explain it aloud.",
+    "Day 5: Answer three questions aloud in ninety seconds each, record yourself, and remove every sentence that does not name a number, a term or a decision."
+  ],
+  "own": {
+    "line": "You learn to tell which partner sends customers who stay, and to read their terms as closely as your own.",
+    "take": [
+      { "skill": "Track customers by source", "use": "Give each referral from a friend or a partner its own code or link, so you can see which source brings buyers who pay again after three months." },
+      { "skill": "Plain referral fee terms", "use": "Before you agree a referral fee with a partner, write down what counts as a sale, when you pay, and what happens to a refund." },
+      { "skill": "Decide who gets a shared lead", "use": "When two partners send the same lead, decide the rule once in writing, such as first contact wins, and tell both of them the same day." }
+    ],
+    "gap": "A partnerships manager at a company gets legal help with contracts. This job does not teach you to write a contract alone or to carry a partner's support costs yourself.",
+    "business": ["bookkeeping", "consulting"],
+    "first": "Choose one person who already sends you work or advice, and ask them in writing which customers they would refer and why."
+  },
+  "sources": [
+    {
+      "title": "GitLab Channel Program Guide",
+      "url": "https://handbook.gitlab.com/handbook/resellers/channel-program-guide/",
+      "evidence": "manage channel conflict, and provide a systematic approach to pursuing sales opportunities",
+      "why": "A public partner program with deal registration, margins and rules of engagement that you can compare with your own."
+    },
+    {
+      "title": "Regulation (EU) 2022/720 on vertical agreements, EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/720/oj",
+      "evidence": "the exemption of non-compete obligations should be limited to obligations which do not exceed a duration of five years",
+      "why": "Sets the limits for exclusivity and non-compete terms with distributors in the European Union."
+    },
+    {
+      "title": "16 CFR 255.5, Disclosure of material connections, Cornell Legal Information Institute",
+      "url": "https://www.law.cornell.edu/cfr/text/16/255.5",
+      "evidence": "might materially affect the weight or credibility of the endorsement",
+      "why": "Says when a partner who earns a commission must tell the audience in the United States about that payment."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "oneLine": "Answer new questions about a live system from its metrics, traces and logs, and page only on user impact.",
+  "know": [
+    "Metrics show that something is wrong, traces show where, and logs show what.",
+    "Every unique label value creates a separate time series.",
+    "A page should mean that a user is hurt now."
+  ],
+  "learn": [
+    "Keep metric labels to bounded sets, such as route templates.",
+    "Carry one trace ID through spans and log lines.",
+    "Alert on the error budget burning fast, not on CPU alone.",
+    "Name an incident commander before debugging starts."
+  ],
+  "why": {
+    "problem": "A team adds customer_id to a request histogram. The series count grows to millions, and queries time out while the bill rises.",
+    "fix": "The ID moves to a span attribute or a log line, and the metric keeps only route templates, methods and status classes. Alerts fire on the error budget burning.",
+    "useWhen": [
+      "Setting up metrics for a new service",
+      "Investigating a slow request across services",
+      "Writing alerts for an on-call rota",
+      "Running a postmortem after an outage"
+    ]
+  },
+  "flow": {
+    "title": "Following one slow request",
+    "steps": [
+      {
+        "label": "Metric moves",
+        "note": "A histogram shows p99 latency has risen for one route",
+        "icon": "chart"
+      },
+      {
+        "label": "Trace narrows",
+        "note": "One trace shows most of the time spent in a single database call",
+        "icon": "search"
+      },
+      {
+        "label": "Log explains",
+        "note": "The log line with the same trace ID shows the lock timeout",
+        "icon": "doc"
+      },
+      {
+        "label": "Mitigate first",
+        "note": "Roll back or shed load to stop user harm before finding the root cause",
+        "icon": "alert"
+      },
+      {
+        "label": "Review",
+        "note": "A blameless postmortem records the timeline, the conditions and the actions",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Page on what users feel, answer the rest from the signals, and link every signal with one trace ID.",
+  "cheat": [
+    {
+      "q": "What do you alert on, and what do you leave on a dashboard?",
+      "a": "I page on user impact, such as an error budget burning fast, because that means someone is hurt now. CPU and memory belong on dashboards, unless the cause is a hard limit that stops service, such as a full disk. Noisy cause alerts teach people to mute the channel."
+    },
+    {
+      "q": "Why does a high-cardinality label hurt, and where does the ID go instead?",
+      "a": "Each unique combination of label values is a separate time series, so a user ID label creates one series per user. Storage and query cost grow with it. I keep the ID on the trace span or the log line, and keep metric labels to bounded sets."
+    },
+    {
+      "q": "Why is head sampling a problem for debugging rare errors?",
+      "a": "Head sampling decides at the start of a request, before anyone knows whether it will fail. A 1 percent head sample keeps about one in a hundred errors. Tail sampling in a collector waits for the whole trace, so it can keep every error and some healthy requests."
+    },
+    {
+      "q": "How do you run a live incident?",
+      "a": "I name an incident commander, a communications lead and a scribe early. The commander keeps one timeline and asks for mitigation first, such as a rollback or load shedding, because users are hurt now. The root cause comes after the impact stops."
+    },
+    {
+      "q": "What makes a postmortem blameless?",
+      "a": "It records the timeline, the conditions that let the mistake reach users, and the actions that would catch it, each with an owner and a date. It does not name the person who made the change, because blame hides the next failure from the team."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Observability Explained. Logs, Metrics, Traces & OpenTelemetry.",
+      "url": "https://www.youtube.com/watch?v=vyteQT9jwgk",
+      "source": "ABCTechLab",
+      "why": "Logs, metrics and traces introduced together with OpenTelemetry.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "source": "Google SRE book",
+      "why": "The chapter that argues for paging on symptoms and treating causes as dashboard material.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Alerting on SLOs",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "source": "Google SRE Workbook",
+      "why": "How to page on fast error budget burn and ticket slow leaks, with the burn-rate arithmetic written out.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Signals",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "source": "OpenTelemetry",
+      "why": "What metrics, traces and logs each answer, and how one protocol carries all three.",
+      "level": "start"
+    }
+  ]
+}

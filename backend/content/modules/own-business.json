@@ -1,0 +1,245 @@
+{
+  "id": "own-business",
+  "summary": "What a backend engineer can sell, to whom, a fixed first offer, trust, and what running a small system alone demands.",
+  "signal": "You can name a buyer, a fixed scope and the work that keeps a small system alive, and you know where AI helps and where it misleads you.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "The 3-2-1 backup rule asks for three copies of important data, on two kinds of storage media, with one copy stored off-site.",
+      "CISA recommends scheduled recovery tests to verify backup integrity, and tests that your team can restore data fully and partially.",
+      "Anthropic's guidance says its hallucination techniques significantly reduce errors but do not eliminate them, so claims still need checks.",
+      "Giving a model explicit permission to say it does not know can drastically reduce false information, according to Anthropic's documentation."
+    ],
+    "explain": [
+      "Why a fixed-scope first offer is easier for a buyer to accept or refuse than an open retainer.",
+      "What a maintenance contract must state: response targets, exclusions and the notice before support ends.",
+      "How access handover works: the client owns the accounts, you hold a named role, and a second person can act if you cannot.",
+      "Why a first sale to a local firm usually depends on one result you can show, and how to ask for a reference after it.",
+      "Where AI speeds up the work, and where it creates a promise you must catch before the client sees it."
+    ],
+    "lookup": [
+      "The personal data rules where you live, and whether you act as a processor for a client's customer data.",
+      "The notice and cancellation terms in any contract you are asked to sign.",
+      "The invoicing and tax duties for a freelancer or sole trader where you live.",
+      "The restore time your backup tool really achieves, measured in a test and not taken from the vendor's page.",
+      "Whether your employment contract limits side work, outside clients or the ownership of what you build."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Backups: the 3-2-1 rule and restore tests",
+      "why": "The government guidance that names the rule and the test of a restore, written for small businesses.",
+      "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
+      "source": "CISA"
+    },
+    {
+      "topic": "Data backup options in detail",
+      "why": "The longer CISA guide that compares storage options and explains how to choose one.",
+      "url": "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf",
+      "source": "CISA"
+    },
+    {
+      "topic": "Reducing hallucinations",
+      "why": "Why an assistant's claims still need checks, and which techniques lower the error rate.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Anthropic documentation"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "fixed-scope offer",
+      "meaning": "A first offer with one input, one output, one place where it runs and a set price, so the buyer knows what they get.",
+      "say": "My first offer is one fixed-scope workflow, with a handover and a written support window, and nothing else."
+    },
+    {
+      "term": "paid pilot",
+      "meaning": "A small, paid trial of one workflow, run for a limited time before any longer contract.",
+      "say": "We start with a paid pilot on one report, and we decide together whether to continue."
+    },
+    {
+      "term": "discovery call",
+      "meaning": "A first conversation to learn the buyer's process, its cost and its pain before you propose anything.",
+      "say": "In the discovery call I ask them to walk me through the last invoice they handled by hand."
+    },
+    {
+      "term": "maintenance contract",
+      "meaning": "An agreement to keep a system running, with response targets, exclusions and a notice period.",
+      "say": "The maintenance contract lists the response targets and what it does not cover, so both sides know the limits."
+    },
+    {
+      "term": "3-2-1 backup rule",
+      "meaning": "Keep three copies of important data, on two storage types, with one copy stored off-site.",
+      "say": "Our backups follow the 3-2-1 rule, and we restore one copy on a schedule to prove it works."
+    },
+    {
+      "term": "restore test",
+      "meaning": "A planned restore of backup data, to check that the copy works and that people can use what they get back.",
+      "say": "A backup we have never restored is only a hope, so we schedule a restore test every quarter."
+    },
+    {
+      "term": "access handover",
+      "meaning": "The transfer of accounts, keys and admin roles, so the client owns everything and you keep only what you need.",
+      "say": "At handover the client becomes the owner of the domain, the hosting account and the admin login."
+    },
+    {
+      "term": "end-of-support notice",
+      "meaning": "A written notice that states when support stops and what happens to the system afterwards.",
+      "say": "The contract includes an end-of-support notice, so the client can plan a replacement in time."
+    },
+    {
+      "term": "single point of failure",
+      "meaning": "A part whose failure stops the whole system, such as one person who holds all the passwords.",
+      "say": "I am a single point of failure today, so I write the runbook and share the access with a named second person."
+    },
+    {
+      "term": "data processor",
+      "meaning": "A party that handles personal data for another party, with duties that depend on the law where it operates.",
+      "say": "When I handle a client's customer list, I check my duties as a data processor before I open the file."
+    }
+  ],
+  "ai": {
+    "scenario": "A small firm builds its quotes by hand in a spreadsheet, and the owner asks you for a tool that creates them from a form. You plan the first offer with an assistant.",
+    "context": [
+      "The exact manual step, how often it runs, and who does it",
+      "The data the tool reads and writes, and which part of it is personal",
+      "What the client can check before paying, such as a run on last month's files",
+      "The support window you will offer, and the access you will hold"
+    ],
+    "weak": "Help me start a software business for small companies.",
+    "strong": "Act as a skeptical advisor to a backend engineer who wants a first paid offer. Do not praise the idea. Challenge it.\n\nContext: I can build a small automation in Python and run it on a server I control. I have a full-time job, so I work on this only in my own time, and never with my employer's data or equipment.\nTarget: one local bookkeeping office. Their manual step: each Monday they copy quote numbers from a spreadsheet into their accounting export.\nOffer I want to make: one fixed-scope workflow, one input file, one output file, one run schedule, one handover, and a written end-of-support notice.\nTasks:\n1. Name the three most likely reasons this office would say no.\n2. For each reason, write the question I must ask before I build anything.\n3. Propose a paid pilot with a clear result that means go, and a clear result that means stop.\n4. List the data this would touch, and say which part is personal data.\n5. Ask me for every number you need. Do not invent prices, timings or success rates.\nKeep the answer under 400 words.",
+    "why": [
+      "The offer is fixed in scope, so the model tests one concrete thing instead of a general business idea.",
+      "Naming the employer limit makes the model raise contract and time constraints before any sale.",
+      "Asking for three reasons to say no forces the model to look for failure, which a praising assistant would skip.",
+      "The request to ask for numbers stops the model from inventing prices and success rates."
+    ],
+    "checks": [
+      "Did you name the exact manual step and how often it happens?",
+      "Did you state your own limits, such as time, your employer's contract and the data you may not use?",
+      "Did you name the buyer and their role, not just small companies?",
+      "Did you define one fixed scope with one input and one output?",
+      "Did you ask for the reasons the buyer would refuse?",
+      "Did you tell the model to ask for missing numbers instead of guessing them?"
+    ],
+    "verify": [
+      "Ask three people who run such an office whether they would pay for this step, and write down their words.",
+      "Run the proposed automation on last month's files in a copy, and compare its output with the hand-made result line by line.",
+      "Read the contract you are asked to sign, and mark each clause that the work could break.",
+      "Restore a backup of the output in a test folder, and check that the result matches the original.",
+      "Check each claim the assistant made about law, tax or a provider against an official page you have opened."
+    ],
+    "human": [
+      "Whether you take a client at all, given your work contract and the time you have.",
+      "The price and the scope you accept, and who signs for your side.",
+      "Which client data you are allowed to see, and which data you refuse to store."
+    ]
+  },
+  "find": [
+    {
+      "need": "What the 3-2-1 backup rule requires",
+      "how": "Read the section on copies and storage, then write the three numbers and the off-site rule in your own words.",
+      "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
+      "source": "CISA"
+    },
+    {
+      "need": "How to test a backup and what a passing test looks like",
+      "how": "Read the advice on restore testing, and plan one test per quarter with a named person who runs it.",
+      "url": "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf",
+      "source": "CISA"
+    },
+    {
+      "need": "What an AI model can and cannot guarantee",
+      "how": "Read the note on hallucinations, and list the checks you will run on every claim before it reaches a client.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Anthropic documentation"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A client asks what happens to their system when you stop supporting it. What do you answer?",
+      "level": "mid",
+      "listening": "The candidate has a written exit with notice, handover and data return, and does not promise to be there forever.",
+      "answer": "I answer in writing, before they sign. Support has a stated window and a stated end. During the notice period I keep the system running and help them plan the move. At handover they become the owner of the domain, the hosting account and the admin login, and I remove my own access from a list we check together. I export the data in a format they can open, and I test the export by restoring it on a machine they control. I also list what the system needs to keep running without me, such as renewals and backups. The trade-off is that a clear end can look less attractive to a buyer. A buyer who later finds that nobody can take over the system will not trust the next offer either.",
+      "followups": [
+        "How long a notice period is reasonable for a small system?",
+        "What do you do if the client refuses the handover?"
+      ],
+      "redflags": [
+        "Promises to support the system forever",
+        "Keeps the only admin login and never shares it"
+      ]
+    },
+    {
+      "q": "How do you earn the trust of a local firm that has never bought software?",
+      "level": "senior",
+      "listening": "The candidate builds trust through small steps the buyer can check, and through named results.",
+      "answer": "Trust in a small firm comes from things they can check. I start with a conversation about their last manual step, not with a tool. Then I offer a paid pilot on one workflow, with a written result that says what success looks like and what stops the work. During the pilot I show them the output beside their own, every time it differs, and I explain what I changed. I say where the automation cannot be trusted, such as rows with missing data, and I give them a person to call. I ask for a reference only after they have seen a result. The trade-off is that a pilot is slower than a big promise, and some buyers want the big promise. I accept that, because a claim they cannot check is the fastest way to lose the next client.",
+      "followups": [
+        "What do you do when the pilot fails?",
+        "How do you ask for a reference without pressure?"
+      ],
+      "redflags": [
+        "Claims results without a pilot or an example",
+        "Hides the cases where the automation fails"
+      ]
+    },
+    {
+      "q": "Where does AI help you sell and deliver, and where does it fail?",
+      "level": "mid",
+      "listening": "The candidate uses AI for drafts and checks, and keeps judgement, price and promises with the person.",
+      "answer": "AI helps me draft the first version of an offer, test the questions a buyer would ask, and turn my notes into a checklist. It is quick, and it can summarise a rival's page so I can compare claims. It fails in predictable ways. It invents a feature I do not have, it states a legal or tax rule with confidence, and it writes a promise that a buyer will hold me to. Anthropic's guidance says that its techniques reduce hallucinations but do not eliminate them, so I check each claim against a source I have opened. I decide the price, the scope and the promise myself, because I am the one who must deliver them. The trade-off is that I write more slowly, but every sentence I send is one I can defend.",
+      "followups": [
+        "Which claim would you never let AI write?",
+        "How do you test a checklist that AI generated?"
+      ],
+      "redflags": [
+        "Lets AI send client messages without review",
+        "Trusts a legal answer from an assistant"
+      ]
+    },
+    {
+      "q": "How do you run a system alone without it stopping when you are ill or busy?",
+      "level": "senior",
+      "listening": "The candidate plans for their own absence, with access, backups, a runbook and a reachable window.",
+      "answer": "I treat myself as a single point of failure, because one person who knows the passwords is one risk. I keep a runbook that a competent stranger can follow, with the restore steps, the list of accounts and the owner of each one. Two people hold admin access, and both are named in the contract. Backups follow the 3-2-1 rule: three copies, two kinds of storage media, one copy off-site. I run a restore test on a schedule, because a copy I never restored is only a hope. The contract states a support window and a response target, so the client knows when I am reachable and what I do not cover. The trade-off is time. Each item takes hours I would rather spend on new work, but without them one illness can end the business and the system with it.",
+      "followups": [
+        "How do you keep the runbook current?",
+        "What do you do when a restore fails?"
+      ],
+      "redflags": [
+        "Holds all the passwords alone",
+        "Has backups that were never restored"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Back Up Business Data",
+      "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
+      "source": "CISA",
+      "why": "The 3-2-1 rule and the advice to test restores, for small businesses."
+    },
+    {
+      "kind": "docs",
+      "title": "Data Backup Options",
+      "url": "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf",
+      "source": "CISA",
+      "why": "A longer guide to choosing backup storage and weighing cost against sensitivity."
+    },
+    {
+      "kind": "docs",
+      "title": "Reduce hallucinations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Anthropic",
+      "why": "Why an assistant's claims need checks, and what techniques lower the error rate."
+    },
+    {
+      "kind": "docs",
+      "title": "Integration security guide",
+      "url": "https://docs.stripe.com/security/guide",
+      "source": "Stripe",
+      "why": "An example of a provider that states the security duties a business keeps when it takes payments."
+    }
+  ]
+}

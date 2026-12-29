@@ -1,0 +1,109 @@
+{
+  "oneLine": "Core Web Vitals yükleme, tepki ve kararlılığı ölçer; her birinin farklı düzeltmeler isteyen fazları vardır.",
+  "know": [
+    "LCP'nin dört parçası vardır: sunucu süresi, geç keşif, indirme ve render gecikmesi.",
+    "INP girdi gecikmesini, handler süresini ve sunum gecikmesini kapsar.",
+    "50 ms'den uzun bir task, arkasında sıraya giren her tıklamayı bloke eder.",
+    "Lab çalıştırmaları nedenleri bulmaya yardım eder, ama kararı saha verisi verir."
+  ],
+  "learn": [
+    "Yavaş bir LCP'yi koda dokunmadan önce dört fazına ayır.",
+    "Geç keşfedilen hero görselini yüksek öncelikle preload et.",
+    "Görselin genişlik ve yüksekliğini ayarla, böylece layout kayamaz.",
+    "Üçüncü taraf script'leri bir takvime göre gözden geçir, çünkü senin thread'ini paylaşırlar.",
+    "Her değişiklikten önce ve sonra p75 saha verisini karşılaştır."
+  ],
+  "why": {
+    "problem": "Bir ekip hero görselini sıkıştırıyor, ama sayfa yine yavaş yükleniyor. Tarayıcı görseli geç buluyor, bu yüzden indirme geç başlıyor.",
+    "fix": "Ekip LCP'yi saha verisinde ölçer ve fazlara ayırır. Döküm geç keşfi gösterir, bu yüzden yüksek öncelikli bir preload ve boyutlandırılmış ölçüler ekler.",
+    "useWhen": [
+      "Yavaş Largest Contentful Paint'i teşhis etmek",
+      "Yoğun bir sayfada yavaş bir düğmeyi düzeltmek",
+      "Script ekleyen bir pull request'i incelemek",
+      "Bir sürüm için performans bütçesi koymak"
+    ]
+  },
+  "flow": {
+    "title": "Yavaş sayfadan kanıta",
+    "steps": [
+      {
+        "label": "Saha verisi",
+        "note": "75. yüzdelikteki gerçek ziyaretler kararı verir",
+        "icon": "chart"
+      },
+      {
+        "label": "Fazı bul",
+        "note": "Koda dokunmadan önce LCP ya da INP'yi parçalarına ayır",
+        "icon": "search"
+      },
+      {
+        "label": "Tek bir şeyi değiştir",
+        "note": "Geç keşif ya da uzun task gibi tek bir nedeni düzelt",
+        "icon": "code"
+      },
+      {
+        "label": "Yeniden ölç",
+        "note": "Değişiklikten önce ve sonra aynı yüzdeliği karşılaştır",
+        "icon": "clock"
+      },
+      {
+        "label": "Kazancı koru",
+        "note": "CI'daki bir bütçe, kendi kodunun kazancı geri almasını engeller",
+        "icon": "alert"
+      }
+    ]
+  },
+  "remember": "Önce saha verisini ölç, yavaş metriği fazlara ayır, sonra tek bir nedeni değiştir ve aynı yüzdeliği yeniden ölç.",
+  "cheat": [
+    {
+      "q": "Bir sayfa Lighthouse'ta yeşil ama kullanıcılar şikayet ediyor. Neyi kontrol edersin?",
+      "a": "Lighthouse tek bir cihazda tek bir simüle yüklemeyi çalıştırır, bu yüzden gerçek kullanıcıların yaptığı etkileşimleri göremez. Saha verisini 75. yüzdelikte kontrol eder, sonra yavaş etkileşimin trace'ini alırım. INP girdi gecikmesi, handler süresi ve sunum gecikmesine ayrılır ve düzeltilecek fazı gösterir."
+    },
+    {
+      "q": "Hero görselinde loading=lazy neden LCP'ye zarar verir?",
+      "a": "Hero ilk ekrandadır, bu yüzden Largest Contentful Paint'in bir parçasıdır. Lazy loading tarayıcıya layout'a kadar beklemesini söyler, bu da görselin isteğini geciktirir. Lazy loading, kimsenin beklemediği ekranın altındaki görseller için doğrudur."
+    },
+    {
+      "q": "INP nedir ve neden FID'in yerini aldı?",
+      "a": "INP, ziyaret boyunca bir etkileşimden bir sonraki paint'e kadar geçen gecikmeyi ölçer. Mart 2024'te First Input Delay'in yerine Core Web Vital oldu. FID yalnızca ilk girdinin işlenmeden önceki gecikmesini ölçerdi, INP ise her tıklamayı ve tuş vuruşunu kapsar, bu yüzden tepkiselliği yansıtır."
+    },
+    {
+      "q": "Bir performans düzeltmesinin işe yaradığını nasıl kanıtlarsın?",
+      "a": "Trafiğin bir kısmına yayınlar, iki grup arasında p75 LCP ya da INP'yi karşılaştırır ve metriğin yalnızca lab'de değil sahada da hareket ettiğini kontrol ederim. Sonra kazancı sonraki bir sürümün sessizce geri almasını engellemek için bir bütçe eklerim."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Optimizing INP: A deep dive",
+      "url": "https://www.youtube.com/watch?v=cmtfM4emG5k",
+      "source": "Chrome for Developers",
+      "why": "Chrome ekibinin INP üzerine uzun oturumu. Bu modülün adlandırdığı etkileşim gecikmelerine daha derin girer.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev",
+      "why": "LCP, INP ve CLS için eşikler ve saha verisinin nasıl ölçüldüğü. Sayılar için oku.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Optimize Largest Contentful Paint",
+      "url": "https://web.dev/articles/optimize-lcp",
+      "source": "web.dev",
+      "why": "Yavaş LCP'nin nedenlerini, görselin geç keşfini de dahil olmak üzere kapsar. Her fazı bir düzeltmeyle eşleştirmek için kullan.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Optimize Interaction to Next Paint",
+      "url": "https://web.dev/articles/optimize-inp",
+      "source": "web.dev",
+      "why": "Yavaş INP'yi neyin yarattığını ve düzeltilecek fazı nasıl bulacağını kapsar.",
+      "level": "deeper"
+    }
+  ]
+}

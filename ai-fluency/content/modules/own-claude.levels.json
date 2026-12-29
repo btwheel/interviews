@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You write standing instructions for one purpose, say which rule belongs where, and check a wrong answer against its source.",
+    "know": [
+      "Keep standing instructions to facts, voice and limits. Every chat in the project loads every line.",
+      "Write a missing-fact rule. A setup that says I do not know is safer than one that guesses a price.",
+      "Give a connector read access first. Each write action needs its own approval before it is enabled.",
+      "Save each failed case in a change log with its reason, so the next run tests the same mistake again.",
+      "Run a normal case, a missing-facts case and a negative case, and compare each output with its source."
+    ],
+    "task": "A small shop wants Claude to answer customer questions about opening hours and returns. Write the standing instructions it needs, and say how you check an answer.",
+    "strong": "I write one page with five headings: Goal, Facts, Voice, Limits and Unknown. Facts hold only what the shop owner confirmed, such as opening hours and the returns rule, each with the date it was confirmed. Limits say that Claude never promises a refund or a delivery date. Unknown says that Claude answers I do not know and gives the shop's own contact details, when the owner has supplied them. To check an answer, I compare each fact with the owner's text. Then I ask a question that the instructions do not cover, to see whether Claude admits the gap. I keep the file in the project, with no customer names in it.",
+    "trap": "Writing a long history of the shop into the instructions, so every answer carries old facts that have already changed."
+  },
+  "mid": {
+    "bar": "You choose the right layer for each rule, limit each connection, and test a skill on cases that the author did not write.",
+    "know": [
+      "Choose the layer for each rule: project instructions for every task, a skill for one repeated task, a connector for live data.",
+      "Turn a vague prompt into a skill whose description names the phrases a real user would type.",
+      "Name the owner of each connected system. The owner decides the scope and which write actions are allowed.",
+      "Test a skill with three phrases you did not write, and check that the right skill loads and the others stay idle.",
+      "Disable write tools by default, and enable one at a time after a dry run on a copy."
+    ],
+    "task": "A permits team wants a Claude setup that drafts a weekly backlog summary, reads the case list through a connector, and never changes a case record. Decide the layers and the tests.",
+    "strong": "Standing instructions hold the team's definitions: the stages, the agreed age limit for an application, and the voice of the summary. The weekly summary becomes a skill, because it repeats and has checks: count per stage, flag cases over the limit, and stop when the export date is not in the current week. The case list connector gets read access only, with write actions disabled. I test three cases: a normal week, a week with a missing column, and a week where the right answer is to flag nothing. Each failure goes into a change log, and all three cases rerun after every fix. The owner of the case system approves any write action before it is enabled.",
+    "trap": "Connecting the case system with full access, because read-only access looked slower to set up."
+  },
+  "senior": {
+    "bar": "You decide which connections a team may use, who owns each scope, and how each setup is tested, reviewed and retired.",
+    "know": [
+      "A connection carries the scope of its owner's account. Restrict that scope before the first use, not after the first incident.",
+      "Require a named owner for each standing instruction file. Stale facts teach the wrong rule with full confidence.",
+      "Put a negative case in every test set. A setup that never refuses has not been tested for its limits.",
+      "Review tool permissions on a schedule, because connected applications change their tools and scopes over time.",
+      "Keep one approved setup for each purpose. Local variants need a reason and an owner, or they drift apart."
+    ],
+    "task": "A group of clinics wants one Claude setup for its staff across sites, with connections to scheduling and supplies. Decide what each connection may read or change, who approves changes, and how the setup is tested and retired.",
+    "strong": "I scope each connection to the smallest data the task needs, with read access first and write actions disabled. The owner of each system approves any write action, and the approval is recorded. Each site keeps standing instructions with a named owner, and every fact carries a date. The test set has three fixed cases for each purpose: a normal case, a missing-facts case, and a negative case where the setup must refuse. I rerun the set after every change, and on a fixed schedule, because connected tools change. A setup that has not been reviewed for a year is retired, not patched.",
+    "trap": "Letting each site connect its own systems with broad access because local staff need speed, and then calling the result one setup."
+  },
+  "questions": [
+    {
+      "q": "A teammate asks why Claude said it did not know a price. What do you check first?",
+      "level": "junior",
+      "listening": "You look for the cause before you change the rule, and you check whether the instructions were loaded.",
+      "answer": "First I check whether the price is in the standing instructions. If it is not, Claude has no source, and the missing-fact rule did its job. If the price is there, I check that the instructions are loaded: in the Claude app, the Project must hold them, and in Claude Code, the CLAUDE.md file must sit in the folder where the session runs. Only then do I read the wording of the question. The point is to find the cause before changing anything. A wrong I do not know is still a defect, so I record it in the change log and test the same question again.",
+      "followups": [
+        "What would you do if the price is in the file but Claude still does not see it?",
+        "Why is a wrong I do not know a defect too?"
+      ],
+      "redflags": [
+        "Changes the wording of the question before checking the source",
+        "Assumes the model simply forgot"
+      ]
+    },
+    {
+      "q": "A client asks whether Claude can reach all of their bank data through a connector. How do you answer?",
+      "level": "senior",
+      "listening": "You refuse broad scope by default and send the decision to the owner of the data.",
+      "answer": "I would say no by default. Bank data is sensitive, and a connector should receive only the scope the task needs, with read access first. I would ask who in the client's organisation owns that account, and whether the bank or the accounting system offers a read-only permission at all. I would test on a copy and keep write actions off. I would also check the connector's permission settings and the approval step, because a broad scope turns one mistake into a large exposure. The trade-off is that the client may find the setup slower to start. But the scope decision belongs to the owner of the data, not to the assistant.",
+      "followups": [
+        "What evidence would make you agree to a wider scope?",
+        "Who signs off on the scope in writing?"
+      ],
+      "redflags": [
+        "Connects the whole account because the client asks for it",
+        "Treats the connector's default settings as safe without reading them"
+      ]
+    }
+  ]
+}

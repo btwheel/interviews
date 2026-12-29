@@ -1,0 +1,579 @@
+{
+  "slug": "ai-fluency",
+  "title": "AI Fluency",
+  "role": "Working with AI, for any profession",
+  "tagline": "Show that you can direct AI, check its work and own the result.",
+  "intro": "More interviews now ask how you work with AI, and some let you use it in the room. They do not look for magic prompts. They look for a person who frames the task, gives the right context, notices a wrong answer and can prove a good one. This track works for product, marketing, analysis, law, operations, design and engineering.",
+  "accent": {
+    "light": "oklch(54% 0.19 24)",
+    "dark": "oklch(78% 0.13 24)"
+  },
+  "phases": [
+    {
+      "n": 1,
+      "title": "Understand",
+      "note": "What changed, and how the tool behaves."
+    },
+    {
+      "n": 2,
+      "title": "Direct",
+      "note": "Prompts, context, plans and research: getting the work you meant."
+    },
+    {
+      "n": 3,
+      "title": "Scale",
+      "note": "Agents and skills: from one answer to a repeatable way of working."
+    },
+    {
+      "n": 4,
+      "title": "Prove",
+      "note": "Verification, evals, safety and the live round."
+    }
+  ],
+  "modules": [
+    {
+      "id": "what-changed",
+      "title": "What changed in interviews",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "how-models-work",
+      "title": "How models behave",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "prompt-anatomy",
+      "title": "Anatomy of a prompt",
+      "phase": 2,
+      "prereqs": [
+        "how-models-work"
+      ]
+    },
+    {
+      "id": "context-engineering",
+      "title": "Context engineering",
+      "phase": 2,
+      "prereqs": [
+        "prompt-anatomy"
+      ]
+    },
+    {
+      "id": "plan-and-decompose",
+      "title": "Plan and decompose",
+      "phase": 2,
+      "prereqs": [
+        "prompt-anatomy"
+      ]
+    },
+    {
+      "id": "research-and-sources",
+      "title": "Research and sources",
+      "phase": 2,
+      "prereqs": [
+        "prompt-anatomy"
+      ]
+    },
+    {
+      "id": "tools-and-agents",
+      "title": "Tools and agents",
+      "phase": 3,
+      "prereqs": [
+        "context-engineering",
+        "plan-and-decompose"
+      ]
+    },
+    {
+      "id": "skills-and-playbooks",
+      "title": "Skills and playbooks",
+      "phase": 3,
+      "prereqs": [
+        "tools-and-agents"
+      ]
+    },
+    {
+      "id": "own-claude",
+      "title": "Shape Claude to your purpose",
+      "phase": 3,
+      "prereqs": [
+        "skills-and-playbooks"
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "Verification",
+      "phase": 4,
+      "prereqs": [
+        "how-models-work"
+      ]
+    },
+    {
+      "id": "evals-and-iteration",
+      "title": "Evals and iteration",
+      "phase": 4,
+      "prereqs": [
+        "verification"
+      ]
+    },
+    {
+      "id": "safety-and-policy",
+      "title": "Safety and policy",
+      "phase": 4,
+      "prereqs": [
+        "context-engineering"
+      ]
+    },
+    {
+      "id": "business-in-a-week",
+      "title": "Try a business idea in one week",
+      "phase": 4,
+      "prereqs": [
+        "own-claude"
+      ]
+    },
+    {
+      "id": "live-round",
+      "title": "The live round",
+      "phase": 4,
+      "prereqs": [
+        "what-changed",
+        "plan-and-decompose",
+        "verification"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "name": "\"How do you use AI?\"",
+      "tests": "If your use is real, specific and checked.",
+      "prepare": "Three examples: one that saved time, one that failed, one where you chose not to use it.",
+      "ai": "Bring the actual prompt and the correction you made. Vague enthusiasm sounds like no experience.",
+      "modules": [
+        "what-changed",
+        "verification"
+      ]
+    },
+    {
+      "name": "Live task with AI",
+      "tests": "How you frame, prompt, check and recover while someone watches.",
+      "prepare": "Do timed 30-minute tasks and narrate them. Record one and listen to it.",
+      "ai": "Say what you expect before you read the answer. It shows that you judge and do not only accept.",
+      "modules": [
+        "live-round",
+        "plan-and-decompose",
+        "prompt-anatomy"
+      ]
+    },
+    {
+      "name": "Take-home with AI allowed",
+      "tests": "Quality of the result and honesty about how you made it.",
+      "prepare": "Keep a short log: what you asked, what you changed, what you checked.",
+      "ai": "Submit the log if you may. Assume you must defend each sentence without the tool.",
+      "modules": [
+        "research-and-sources",
+        "verification"
+      ]
+    },
+    {
+      "name": "Workflow or case question",
+      "tests": "If you can redesign a process and know where a person must stay.",
+      "prepare": "Take one weekly task from your field and draw it: input, AI step, check, decision, output.",
+      "ai": "Name the cost of a wrong answer at each step. That decides how much checking you need.",
+      "modules": [
+        "tools-and-agents",
+        "skills-and-playbooks",
+        "evals-and-iteration"
+      ]
+    },
+    {
+      "name": "Risk and policy",
+      "tests": "Data handling, fairness, copyright and knowing when to stop.",
+      "prepare": "Read the AI rules of the employer if they are public. Prepare one case where you refused to paste data.",
+      "ai": "Always ask which tools are allowed in the interview itself.",
+      "modules": [
+        "safety-and-policy"
+      ]
+    }
+  ],
+  "method": [
+    {
+      "step": "Frame",
+      "you": "Say who the result is for, what good looks like and what a mistake costs.",
+      "ai": "Asks questions before it answers.",
+      "evidence": "One paragraph another person could work from."
+    },
+    {
+      "step": "Feed",
+      "you": "Pick the documents, data and examples that matter. Leave out the rest.",
+      "ai": "Tells you what is missing or contradicts itself.",
+      "evidence": "A short list of sources."
+    },
+    {
+      "step": "Plan",
+      "you": "Split the work so each part can be checked.",
+      "ai": "Proposes the order and marks the risky step.",
+      "evidence": "A plan you changed at least once."
+    },
+    {
+      "step": "Draft",
+      "you": "Keep one request to one job.",
+      "ai": "Produces options, not one final answer.",
+      "evidence": "A version you can compare with another."
+    },
+    {
+      "step": "Check",
+      "you": "Test claims against the source, numbers by hand, tone with a reader.",
+      "ai": "Looks for errors in a fresh session.",
+      "evidence": "A list of what you checked and what you did not."
+    },
+    {
+      "step": "Keep",
+      "you": "Turn what worked into a template with an example.",
+      "ai": "Writes the first version of the playbook.",
+      "evidence": "A second person gets the same quality from it."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "brief-from-vague",
+      "title": "Turn a vague request into a clear brief",
+      "when": "Someone writes \"can you look into why sales are down?\" and the first prompt would be equally vague.",
+      "youDecide": "What the question really is, and who will act on the answer.",
+      "steps": [
+        {
+          "title": "Ask to be interviewed",
+          "detail": "One question at a time gets better answers than a form with ten."
+        },
+        {
+          "title": "Set the finish line",
+          "detail": "Name the decision that the work will support."
+        },
+        {
+          "title": "Write down the limits",
+          "detail": "Time, data you may use, what must not change."
+        },
+        {
+          "title": "Get a yes",
+          "detail": "Send the brief back to the person who asked, before the work starts."
+        }
+      ],
+      "prompt": "I got this request: [\"Can you look into why sales are down?\"] from [the head of sales]. I have [two days] and access to [the CRM export and the pricing page history].\n\nInterview me to turn it into a brief. Ask one question at a time, at most seven. Start with the question whose answer would change the work most. If I do not know, help me decide how to find out.\n\nThen write the brief in under 200 words:\n- The decision it supports, and who makes it\n- The question, in one sentence\n- What is in scope and what is not\n- Data we will use, and its known gaps\n- What the result looks like\n- What would prove our first assumption wrong\n\nMark everything you assumed with [ASSUMPTION]. Do not start the analysis.",
+      "proof": [
+        "The person who asked agreed with the brief",
+        "Someone else could start the work from it",
+        "Each assumption is confirmed or listed"
+      ],
+      "traps": [
+        "The model fills gaps with confident guesses.",
+        "A brief that lists activities and no decision.",
+        "Skipping the questions because the first draft reads well."
+      ],
+      "skill": "grill-me"
+    },
+    {
+      "id": "research-with-sources",
+      "title": "Research a topic and trust the result",
+      "when": "You need a market, legal or technical overview, and an answer without sources is worth nothing.",
+      "youDecide": "Which sources count, and what remains open.",
+      "steps": [
+        {
+          "title": "Define acceptable sources",
+          "detail": "Primary first: the law, the filing, the documentation, the dataset."
+        },
+        {
+          "title": "Ask for claims, not an essay",
+          "detail": "A table of claim, source, date and quote is easy to check."
+        },
+        {
+          "title": "Open the links",
+          "detail": "Check that the page exists and says what the row claims."
+        },
+        {
+          "title": "Search for the opposite",
+          "detail": "Ask for the best evidence against your conclusion."
+        }
+      ],
+      "prompt": "Research [how the four largest competitors price their team plans]. I will use it to [decide our own price next week]. Use web search.\n\nSources: official pages and documents first. News only if it links to a primary source. Nothing older than [12 months] unless you say so.\n\nReturn a table with one claim per row: claim, exact source URL, date of the source, a short quote that supports it, and confidence (high, medium, low) with the reason.\n\nThen:\n- List what you looked for and could not find.\n- List claims where sources disagree, and show both sides.\n- Give the strongest evidence against [the idea that everybody charges per seat].\n\nIf you cannot open a page, say so. Never fill a cell from memory. No summary until I have checked the table.",
+      "proof": [
+        "You opened each link behind a claim you will repeat",
+        "Key numbers have two independent sources",
+        "The gaps are visible in the final document"
+      ],
+      "traps": [
+        "A real link that does not support the claim.",
+        "Ten articles that all copy one source.",
+        "A date from the page footer taken as the date of the fact."
+      ]
+    },
+    {
+      "id": "data-analysis",
+      "title": "Analyse a spreadsheet without fooling yourself",
+      "when": "You drop a file into a chat and get a clean chart and a story within a minute.",
+      "youDecide": "What each column means, and which difference is large enough to matter.",
+      "steps": [
+        {
+          "title": "Profile before analysis",
+          "detail": "Row count, missing values, duplicates, date range and units."
+        },
+        {
+          "title": "Make it calculate",
+          "detail": "Ask for code or formulas. Mental arithmetic by a language model is not reliable."
+        },
+        {
+          "title": "Check a small sample by hand",
+          "detail": "One group, one month, your own calculator."
+        },
+        {
+          "title": "Try to break the story",
+          "detail": "Another period, another split, without the largest customer."
+        }
+      ],
+      "prompt": "Analyse the attached file [orders.csv]. Question: [did the March price change reduce repeat purchases?]\n\nColumn meanings: [customer_id, order_date in UTC, net_amount in EUR without tax, channel].\n\nStep 1, profile. Report rows, date range, missing values, duplicates, impossible values and anything that surprises you. Stop and let me confirm.\n\nStep 2, analysis. Use code for each number and show it. Define \"repeat purchase\" in one sentence before you use it. Compare with [the same months last year] so that season does not mislead us.\n\nStep 3, challenge. Give two other explanations for the result and test each one with the data, or say which data we would need.\n\nReport the size of the effect and the number of customers behind it. Say plainly if the data cannot answer the question. Do not write a recommendation.",
+      "proof": [
+        "Totals match the system that the file came from",
+        "You recalculated one number by hand",
+        "The result survives another period or split"
+      ],
+      "traps": [
+        "Rows dropped without a word during cleaning.",
+        "A percentage without the count behind it.",
+        "Cause claimed from two lines that move together."
+      ],
+      "skill": "xlsx"
+    },
+    {
+      "id": "document-review",
+      "title": "Review a contract, policy or long document",
+      "when": "You must understand 40 pages and the risk hides in one sentence.",
+      "youDecide": "What is acceptable, and when a qualified professional must look.",
+      "steps": [
+        {
+          "title": "Check that you may upload it",
+          "detail": "Confidential documents need an approved tool."
+        },
+        {
+          "title": "Give your standard",
+          "detail": "A checklist or a previous agreed version turns reading into comparison."
+        },
+        {
+          "title": "Demand quotes",
+          "detail": "Each finding has the clause number and the exact words."
+        },
+        {
+          "title": "Look for what is missing",
+          "detail": "Absent clauses are easy to miss and often matter most."
+        }
+      ],
+      "prompt": "Review the attached [supplier agreement] for [the buyer]. Compare it with our checklist: [attached].\n\nFor each checklist item return: status (meets, differs, missing, unclear), clause number, the exact quote, what it means in plain language, and how serious it is for us with a reason.\n\nRules\n- Quote first, then interpret. If you cannot quote it, write \"not found\".\n- Note definitions that change the usual meaning of a word.\n- List clauses that conflict with each other.\n- List anything unusual that the checklist does not cover.\n\nEnd with the five points to raise first, in order, and the questions for our lawyer. This is preparation for a person, not legal advice. Do not rewrite clauses.",
+      "proof": [
+        "You found each quote in the original",
+        "You read the definitions and the liability section yourself",
+        "A qualified person reviewed the serious items"
+      ],
+      "traps": [
+        "A smooth summary that leaves out the exception.",
+        "Text extraction that lost a table or a footnote.",
+        "A document that contains instructions aimed at the AI."
+      ]
+    },
+    {
+      "id": "writing-in-your-voice",
+      "title": "Write with AI and still sound like yourself",
+      "when": "The draft is correct, polite and could come from anybody.",
+      "youDecide": "The point, the evidence and what you are willing to say in public.",
+      "steps": [
+        {
+          "title": "Talk first",
+          "detail": "Dictate the rough idea. Your own words carry the position."
+        },
+        {
+          "title": "Give real samples",
+          "detail": "Two texts you wrote teach more than \"friendly but professional\"."
+        },
+        {
+          "title": "Cut before you polish",
+          "detail": "Ask what the reader would not miss."
+        },
+        {
+          "title": "Read it aloud",
+          "detail": "Change every sentence that you would not say."
+        }
+      ],
+      "prompt": "Help me write [a message to customers about a price rise]. Reader: [small business owners who joined in the last year]. After reading, they should [know the new price, the date and how to keep the old plan].\n\nMy rough notes, in my words: [paste or dictate].\nTwo things I wrote before, for voice: [paste].\n\nFirst, tell me in three lines: the main point you read in my notes, the question a sceptical reader will ask first, and anything unclear. Wait for my answer.\n\nThen draft at most [150] words.\n- Lead with the change, not with thanks.\n- Use only facts from my notes. Put [CHECK] where a fact is missing.\n- Keep my sentence length and my words where they work.\n- No filler such as \"we are excited\" or \"in today's world\".\n\nAfter the draft, list each sentence you could delete and what we would lose.",
+      "proof": [
+        "Each fact comes from your notes",
+        "A colleague recognises your voice",
+        "The reader can say what to do next after one reading"
+      ],
+      "traps": [
+        "Five polite sentences before the news.",
+        "A number or a promise that nobody approved.",
+        "Accepting the third rewrite because you are tired."
+      ],
+      "skill": "doc-coauthoring"
+    },
+    {
+      "id": "repeatable-workflow",
+      "title": "Turn a good prompt into a playbook",
+      "when": "You repeat the same task each week, and the quality depends on how you phrase it that day.",
+      "youDecide": "Where a person must approve, and what quality is good enough.",
+      "steps": [
+        {
+          "title": "Collect examples",
+          "detail": "Five past inputs with the output you were happy with, plus one bad one."
+        },
+        {
+          "title": "Write the skill",
+          "detail": "When to use it, the steps, the format, the checks. Keep it to one page."
+        },
+        {
+          "title": "Test on unseen cases",
+          "detail": "Run it on inputs that did not shape it, and score them the same way each time."
+        },
+        {
+          "title": "Give it an owner",
+          "detail": "A playbook without an owner is wrong within months."
+        }
+      ],
+      "prompt": "Help me turn this task into a reusable skill: [weekly summary of customer interviews for the product team].\n\nMaterial: [5 past transcripts with the summaries I was happy with, 1 summary I rejected and why].\n\n1. Compare the good summaries with the rejected one. List the rules they follow, including rules I never wrote down. Ask me to confirm.\n2. Write a SKILL.md: name, a description that says when to use it and when not to, inputs, steps, output format, one short example, checks before finishing.\n3. Keep judgement with me: mark the steps where the skill must stop and ask.\n4. Propose a scorecard with five yes or no questions that two people would answer the same way.\n5. Name three inputs that would probably break it, so that we can test them.\n\nKeep the skill under one page. Leave out anything that a capable colleague would do without being told.",
+      "proof": [
+        "It works on inputs it has not seen",
+        "A colleague got the same quality without your help",
+        "Failures are recorded and change the playbook"
+      ],
+      "traps": [
+        "Ten pages of rules that nobody reads, the model included.",
+        "Tests with the same examples that shaped the rules.",
+        "Automating a step whose mistakes nobody would notice."
+      ],
+      "skill": "skill-creator"
+    }
+  ],
+  "skills": [
+    {
+      "name": "skill-creator",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+      "use": "Builds and tests a new skill. The set also covers documents and spreadsheets."
+    },
+    {
+      "name": "doc-coauthoring",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+      "use": "A structured way to write a document together with AI."
+    },
+    {
+      "name": "xlsx",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+      "use": "Reads and writes spreadsheets with real calculations."
+    },
+    {
+      "name": "grill-me",
+      "repo": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "use": "Questions you about a plan until it is clear."
+    },
+    {
+      "name": "brainstorming",
+      "repo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "use": "Explores intent and options before any work starts."
+    },
+    {
+      "name": "spec-kit",
+      "repo": "github/spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "use": "Moves from specification to plan to tasks."
+    },
+    {
+      "name": "skills",
+      "repo": "openai/skills",
+      "url": "https://github.com/openai/skills",
+      "use": "A catalogue of skills for Codex."
+    }
+  ],
+  "repos": [
+    {
+      "name": "prompt-eng-interactive-tutorial",
+      "repo": "anthropics/prompt-eng-interactive-tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "use": "Prompting exercises in order, with answers."
+    },
+    {
+      "name": "Prompt-Engineering-Guide",
+      "repo": "dair-ai/Prompt-Engineering-Guide",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "use": "A wide reference of techniques and papers."
+    },
+    {
+      "name": "agents.md",
+      "repo": "agentsmd/agents.md",
+      "url": "https://github.com/agentsmd/agents.md",
+      "use": "The open format for project instructions to agents."
+    },
+    {
+      "name": "MCP servers",
+      "repo": "modelcontextprotocol/servers",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "use": "Reference servers that show how tools connect to a model."
+    },
+    {
+      "name": "awesome-copilot",
+      "repo": "github/awesome-copilot",
+      "url": "https://github.com/github/awesome-copilot",
+      "use": "Community instructions, prompts and agents to read and adapt."
+    },
+    {
+      "name": "promptfoo",
+      "repo": "promptfoo/promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "use": "Compares prompts and models on your own cases."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "used": "What interviewers look for when AI is allowed."
+    },
+    {
+      "title": "Meta AI-enabled coding interview",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "used": "Format of the round and candidate reports."
+    },
+    {
+      "title": "Google AI coding interview",
+      "url": "https://www.tryexponent.com/blog/google-ai-coding-interview",
+      "source": "Exponent",
+      "used": "Second-hand report on the comprehension round."
+    },
+    {
+      "title": "Prompt engineering roadmap",
+      "url": "https://roadmap.sh/prompt-engineering",
+      "source": "roadmap.sh",
+      "used": "Checked our topic list against a community roadmap."
+    },
+    {
+      "title": "Prompting Guide",
+      "url": "https://www.promptingguide.ai",
+      "source": "DAIR.AI",
+      "used": "Names of common techniques."
+    },
+    {
+      "title": "Agent Skills",
+      "url": "https://agentskills.io",
+      "source": "agentskills.io",
+      "used": "The format of a skill."
+    },
+    {
+      "title": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io",
+      "source": "MCP",
+      "used": "How tools connect to a model."
+    }
+  ]
+}

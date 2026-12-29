@@ -1,0 +1,331 @@
+{
+  "id": "executive-assistant",
+  "title": "Executive Assistant",
+  "also": [
+    "Yönetici Sekreteri",
+    "CEO'nun Kişisel Asistanı",
+    "Ofis Yöneticisi"
+  ],
+  "line": "Neyin yöneticinin zamanına gireceğine, neyin reddedileceğine ve yönetici istemeden neyin yapılacağına karar verir.",
+  "real": "Toplantı ayarlayan birini aramıyorlar. Kıdemli bir kişiye ilişkiyi koruyarak hayır diyebilen, bir çakışmayı yönetici fark etmeden yakalayan ve hangi belgenin ofisten asla çıkmaması gerektiğini bilen birini istiyorlar.",
+  "levels": {
+    "junior": "Bir yöneticinin takvimini ve seyahatini, her toplantı türü için sabit bir kurala göre yürütür. Her rezervasyonu iki kez kontrol eder ve bir çakışmayı yaşanmadan önce bildirir, yaşandıktan sonra değil.",
+    "mid": "Birkaç hafta boyunca yöneticinin gelen kutusundan, yönetim kurulu dosyasından (board pack) ve seyahatinden sorumludur. Yöneticinin neyi göreceğine karar verir, yanıtları onun üslubuyla taslak olarak yazar ve her gün kontrol edilen, yerine getirilmemiş sözlerin listesini tutar.",
+    "senior": "Yöneticinin çalışma haftasını, diğer asistanlar ve ofisle birlikte bir sistem olarak yürütür. Hangi toplantıların zamana değdiğine karar verir ve takvim bir sözü tutamıyorsa bunu yöneticiye açıkça söyler."
+  },
+  "rounds": [
+    {
+      "name": "İK görüşmesi",
+      "tests": "Bir gizliliği koruduğunu ya da bir toplantıdan önce bir hatayı önlediğini ve ne yaptığını anlatabiliyor musun?",
+      "prepare": "İki hikâye hazırla: birinde planı geç bir değişikliğe karşı koruduğun, diğerinde yönetici adına hayır dediğin bir durum olsun. İsimleri yazma."
+    },
+    {
+      "name": "Takvim vakası",
+      "tests": "Sabit bir zaman dilimi için sekiz talebi nasıl sıraladığın ve hangilerini erteleyip, reddedip ya da kabul ettiğin.",
+      "prepare": "Bu sayfadaki vakayı süre tutarak çöz. Talepleri kim önce istedi diye değil, kaçırılan bir zaman diliminin maliyetine göre sırala."
+    },
+    {
+      "name": "Seyahat ve lojistik",
+      "tests": "Plan değiştiğinde bir seyahati nasıl yeniden ayarladığın ve bir şeyi onaylamadan önce neyi kontrol ettiğin.",
+      "prepare": "Bilet kuralı, vize, transfer ve saat dilimi birbirini nasıl etkiler, bil. İlk baktığın beş şeyi sayabilmelisin."
+    },
+    {
+      "name": "Yöneticiyle çalışma",
+      "tests": "Talimat belirsiz olduğunda yöneticinin ne istediğini nasıl anladığın.",
+      "prepare": "Tahminde yanıldığın bir vaka hazırla. Sonra ne yaptığını ve rutininde neyi değiştirdiğini anlat."
+    },
+    {
+      "name": "Kıdemli tur",
+      "tests": "Yönetici adına bir direktöre hayır diyebilir ve onun güvenini koruyabilir misin?",
+      "prepare": "Yöneticinin katılamayacağı bir toplantıyı nasıl durduracağını ve önce kime haber vereceğini bil."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Toplantı yükü",
+      "how": "Toplantıdaki saatler, çalışma saatlerine bölünür. Haftanın ne kadarının başkalarının gündemine gittiğini gösterir.",
+      "trap": "Haftanın yüzde 60'ı doludur. Yüzde 80'de beklenmedik işlere yer kalmaz ve her çakışma bir iptale dönüşür."
+    },
+    {
+      "name": "Seyahat öncesi süre (travel lead time)",
+      "how": "Rezervasyon ile kalkış arasındaki gün sayısı, bilet kuralları ve vize son tarihiyle karşılaştırılır.",
+      "trap": "En ucuz bilet çoğu zaman değişiklik hakkı olmayan bilettir. Zorunlu tek bir değişiklik tasarrufu aşabilir."
+    },
+    {
+      "name": "Yanıt süresi",
+      "how": "İlk mesajdan, kabul eden, reddeden ya da bir tarih veren yanıta kadar geçen saat.",
+      "trap": "Hızlı bir hayır, yavaş bir evetten iyidir. Sessizlik, soranın gözünde reddetmek demektir."
+    },
+    {
+      "name": "Yerine getirilmemiş sözler",
+      "how": "Yöneticinin toplantılarda ya da e-postalarda verdiği ve henüz yerine getirilmemiş taahhütlerin sayısı.",
+      "trap": "Her hafta büyüyen bir liste, takvimde toplantı olduğunu ama takip olmadığını gösterir. Yalnızca maddeleri değil, son tarihleri de izle."
+    }
+  ],
+  "words": [
+    {
+      "term": "Gatekeeping (talepleri süzme)",
+      "meaning": "Hangi taleplerin yöneticiye ulaşacağına ve hangi biçimde ulaşacağına karar vermek. Böylece yöneticinin zamanı yalnızca onun gerektiren kararlara harcanır."
+    },
+    {
+      "term": "Calendar as strategy (strateji olarak takvim)",
+      "meaning": "Takvimi bir seçimler dizisi gibi ele almak. Her boş ya da dolu saat, yöneticinin o hafta neyi önemli bulduğunu gösterir."
+    },
+    {
+      "term": "Confidentiality (gizlilik)",
+      "meaning": "Yöneticinin paylaştığı şeyleri gizli tutmak. Kimin kimle, neden görüştüğü de buna dahildir."
+    },
+    {
+      "term": "Minutes (toplantı tutanağı)",
+      "meaning": "Toplantıdan sonra kısa sürede gönderilen, kararların, sorumluların ve tarihlerin yazılı kaydı. Konuşmaların dökümü değildir."
+    },
+    {
+      "term": "Board pack (yönetim kurulu dosyası)",
+      "meaning": "Toplantıdan önce yönetim kurulu üyelerine gönderilen evraklar. Gündemi ve kurulun karar vermesi istenen konuları içerir."
+    },
+    {
+      "term": "Delegation (yetki devri)",
+      "meaning": "Bir işi net bir sonuç, bir tarih ve küçük kısımlara karar verme yetkisiyle başka birine vermek."
+    },
+    {
+      "term": "Travel policy (seyahat politikası)",
+      "meaning": "Şirketin seyahat için koyduğu kurallar: uçuş sınıfı, otel limitleri ve bu limitlerin üstü için gereken onay."
+    },
+    {
+      "term": "Blocked time (bloke zaman)",
+      "meaning": "Odaklı çalışma, düşünme ya da plansız sorunlar için bilerek boş bırakılan ve meşgul olarak işaretlenen takvim dilimi."
+    },
+    {
+      "term": "Follow-up (takip)",
+      "meaning": "Bir toplantıda verilen her sözün, bir sorumlusu ve tarihi olan bir eyleme dönüştüğünü kontrol etmek."
+    },
+    {
+      "term": "Conflict of interest (çıkar çatışması)",
+      "meaning": "Kişisel bir bağın bir kararı etkileyebileceği durum. Bunu karar verene bildirmek gerekir."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Yöneticin için aynı saate denk gelen iki toplantıyı nasıl yönetirsin?",
+      "listening": "Hangi toplantının öncelikli olduğunu ve hangisinin değerini kaybetmeden taşınabileceğini soruyor.",
+      "answer": "Hangi toplantının kazanacağına tek başıma karar vermem. Yöneticinin o hafta açıkça söylediği önceliklere bakarım ve her toplantının neyi sağladığını incelerim. Bir kararı bekleyen yönetim kurulu toplantısı genellikle bir bilgi toplantısının önüne geçer. Ama yeniden ayarlanamayan bir tedarikçi ziyareti, rutin bir iç toplantıdan öne geçebilir. Önce düşük öncelikli toplantının organizatörüyle konuşurum. Açık bir gerekçe ve iki yeni saat öneririm. Böylece karşı tarafın bir seçeneği olur, iptal edilmiş olmaz. Aynı gün yöneticiye tek satırda bilgi veririm: hangi toplantı taşındı, neden ve kiminle konuştum. Toplantıyı taşımadan önce diğer katılımcıların hâlâ gelebileceğini kontrol ederim. Karar vericiyi kaçıran taşınmış bir toplantı kurtarılmış sayılmaz.",
+      "followups": ["Yönetici iki toplantının da olmasını istiyor. Ne yaparsın?", "Düşük öncelikli toplantının organizatörü yöneticinin kendi müdürü. Ona nasıl sorarsın?"],
+      "redflag": "Diğer katılımcılara ya da yöneticiye sormadan bir toplantıyı iptal etmek."
+    },
+    {
+      "level": "junior",
+      "q": "Yönetici için bir uçuşu onaylamadan önce neyi kontrol edersin?",
+      "listening": "Bir rezervasyonu bozan ayrıntıları sayıyor: isim yazımı, saat dilimi, bilet kuralları, vize ve değişiklik maliyeti.",
+      "answer": "İsmi pasaportta yazdığı gibi tam olarak kontrol ederim. İsim uyuşmazlığında havayolu biniş kartı vermeyebilir ve düzeltme ücretli olabilir. Sonra varış saat dilimine bakarım, çünkü yanlış saat dilimini kullanırsam yurt dışındaki 09.00 toplantısı yanlış güne denk gelebilir. Bilet kurallarını okurum: bilet değiştirilebiliyor mu, ne kadara, en ucuz seçenek sabit bir saate bağlı mı. Pasaportun geçerliliğini ve varış ülkesi için vizeyi kontrol ederim. En son olarak seyahat planını her iki saat dilimine göre saatlerle ve bizi karşılayacak kişinin adıyla gönderirim. E-postadaki iki ek satır, yöneticinin yanlış tarihle kapıda beklemesinden çok daha ucuza gelir.",
+      "followups": ["Bilet değiştirilemiyor ve uçuş kayıyor. Ne yaparsın?", "Başka bir şehirde transferi olan bir seyahati nasıl planlarsın?"],
+      "redflag": "En ucuz bileti alıp ismi ya da saat dilimini kontrol etmeden programı göndermek."
+    },
+    {
+      "level": "junior",
+      "q": "Toplantı tutanağı (minutes) ile konuşma dökümü (transcript) arasındaki fark nedir ve hangisini yazarsın?",
+      "listening": "Tutanağı kararlar, sorumlular ve tarihler olarak tanımlıyor ve toplantıdan hemen sonra gönderildiğini söylüyor.",
+      "answer": "Döküm, söylenen her şeyi kelimesi kelimesine kaydeder. Uzundur ve üzerinde harekete geçmek zordur. Tutanak ise neyin kararlaştırıldığını, her eylemin kime ait olduğunu ve son tarihini kaydeder. Ben tutanak yazarım. Bir iş günü içinde katılımcılara gönderirim. Üstte kararlar, bir tabloda eylemler olur, böylece her sorumlu kendi satırını bulur. Tartışmayı değil kararı yazarım. Ama tartışma ileride hukuki ya da yönetim kurulu nedeniyle önemliyse yazarım. Bir konu tartışmalıysa grubun üzerinde anlaştığını yazarım ve göndermeden önce başkanla kontrol ederim. Kimsenin okumadığı bir tutanak işe yaramaz. Bu yüzden ilk satırda okuyanın ne yapması gerektiğini söylerim.",
+      "followups": ["Başkan, bir kararı nasıl yazdığını beğenmiyor. Ne yaparsın?", "Bir karar ertelendiğinde tutanağa ne yazılır?"],
+      "redflag": "Söylenen her şeyi yazıp toplantıdan bir hafta sonra göndermek."
+    },
+    {
+      "level": "mid",
+      "q": "Hangi taleplerin yöneticine ulaşacağına, hangilerini kendin halledeceğine nasıl karar verirsin?",
+      "listening": "Kuralı yöneticinin hedeflerine, kaçırılan bir işin maliyetine ve soran kişiye dayandırıyor.",
+      "answer": "Tahminimden değil, yöneticinin bu çeyrek önemli olduğunu söylediği ve yazılı hâle getirdiği şeylerden başlarım. Sonra talebi kendim halletsem ne olacağını sorarım. Yönetici sonradan şaşırır mı, para ya da bir ilişki kaybedilir mi, bir kural çiğnenir mi? Cevap evetse talep, benim önerimle birlikte kısa bir mesajla yöneticiye gider. Cevap hayırsa karar veririm ve sonra bir özetle yöneticiye bilgi veririm. Kurallar zamanla eskidiği için listeyi her ay yöneticiyle gözden geçiririm. Kuralın yanlış olduğunun işareti, yöneticinin bana neden bir şeyi söylemediğimi sormasıdır. Bu listedeki bir boşluktur ve onu eklerim.",
+      "followups": ["Bir direktörün talebi rutin görünüyor ama direktör kızgın. Ne yaparsın?", "Bu kuralı yeni bir asistanın kullanabilmesi için nasıl yazarsın?"],
+      "redflag": "Her şeyi yöneticiye iletmek ya da yöneticiye haber vermeden her şeye karar vermek."
+    },
+    {
+      "level": "mid",
+      "q": "Yönetim kurulu dosyasının teslimine iki gün kaldı ve bir direktör geç evrak gönderdi. Ne yaparsın?",
+      "listening": "Son tarihi korur, geç evraklar için neyin geçerli olduğunu kurumsal sekreterden sorar ve direktörün evraklarını düzenlemez.",
+      "answer": "Önce kurumsal sekretere haber veririm, çünkü geç evrak kuralı onların, benim değil. Yönetim kurulu dosyasının sabit bir son tarihi var ve bunu başkan belirliyor. Geç evrağın dosyaya girip girmeyeceğini, ek olarak mı ekleneceğini, yoksa bir sonraki toplantıya mı kalacağını sorarım. Evrağı kurulun neye karar vermesi gerektiği açısından okurum, ama içeriğine dokunmam. Çünkü tartışmanın sahibi direktördür. Evrak geç de olsa girerse, geç olduğu belirtilir ve kurul üyeleri hazırlanabilsin diye istenen kararı kısaca anlatan bir notla gönderilir. Yöneticinin dosyayı okuduğunu da teyit ederim. Geç evrak sık görülür. Asıl sorun, üyelerin toplantı odasında öğrenmesi için hiçbir notu olmadan kurula ulaşan evraktır.",
+      "followups": ["Direktör, özet olmadan evrağın girmesini istiyor. Ne yaparsın?", "Toplantıdan önce yöneticinin dosyayı okuduğunu nasıl kontrol edersin?"],
+      "redflag": "Direktörün evrağını son tarihe uydurmak için düzenlemek ya da sessizce dışarıda bırakmak."
+    },
+    {
+      "level": "mid",
+      "q": "Bir gizli konu, bulunmadığın bir toplantıda sızdı. Nasıl karşılık verirsin?",
+      "listening": "Asistanın gerçekten neyi paylaştığını sızan bilgiden ayırıyor ve doğru kişiye hızla bildiriyor.",
+      "answer": "Önce ne paylaştığımı kontrol ederim. Bilgiyi ben gönderdiysem bunu hemen yöneticiye söylerim ve neyi, kimle paylaştığımı açıklarım. Göndermediysem dağıtım listesine ve kendi giden kutuma bakarım, çünkü en sık sızıntı iletilen bir belgedir. Bilgi başka bir yoldan geldiyse kimin yaptığını tahmin etmem. Yöneticiye ne olduğunu yazılı olarak anlatırım ve bir adım öneririm: dağıtımı kontrol etmek, kurumsal sekretere bilgi vermek ya da o belgenin gönderilme biçimini değiştirmek. Bir meslektaşımı korumak ya da kendimi korumak için sorunu gizlemem. Küçük bir sızıntıyı hızla bildirmek güveni korur. Küçük bir sızıntıyı bir hafta gizlemek ise güveni yok eder.",
+      "followups": ["Sızıntı kendi iletilen e-postandan çıktı. Ne dersin?", "Kime, hangi sırayla haber vermen gerekir?"],
+      "redflag": "Olayın içinde olanlara gayriresmî olarak haber vermek ya da sızıntı sana ait olmadığı için hiçbir şey söylememek."
+    },
+    {
+      "level": "senior",
+      "q": "Birbiriyle yarışan insanlar yöneticinin zamanı için sıraya girdiğinde onun yargısını nasıl korursun?",
+      "listening": "Kararı takvimden ayırıyor ve yöneticinin darboğaz olmasını engelliyor.",
+      "answer": "Yalnızca takvimi değil, kararları korurum. Birçok toplantı, birinin bir karar istemesi ama beklemek istememesi yüzünden vardır. Bu yüzden yöneticinin gerekmediği durumlar ararım: kriterleri yazılı olan ve bir direktörün verebileceği iki seçenek arasında bir karar. Yöneticiyi görmesi gereken kararlara, seçeneklerle, her birinin maliyetiyle ve önerimle hazırlarım. Düşünmek için bloke zaman da tutarım. Hiç boşluğu olmayan bir takvim yöneticiyi koridorda aceleyle karar vermeye iter ve acele kararlar sonradan en çok geri alınanlardır. Takvim bir taahhüde yer açamadığında bunu yöneticiye, toplantıda bir söz vermeden önce söylerim.",
+      "followups": ["Genel müdür her toplantıyı takvimine almak istiyor. Bunu nasıl reddedersin?", "Hangi zamanı bloke tutarsın ve bunu nasıl korursun?"],
+      "redflag": "Takvimi dolu tutmak ve her talebi yöneticinin kararı saymak."
+    },
+    {
+      "level": "senior",
+      "q": "Kıdemli bir direktör, yöneticinin reddettiği bir toplantı istiyor. Ne dersin?",
+      "listening": "Yönetici adına kişisel olmadan hayır diyor ve direktöre gerçek bir alternatif sunuyor.",
+      "answer": "Yöneticinin sözleriyle hayır derim ve direktöre gerçek bir şey veririm: adı konmuş bir alternatif, bir tarih ya da onun yerine karar verebilecek kişi. Asla yöneticinin ilgilenmediğini söylemem, çünkü bu bana baskı getirir. Bu konunun bu çeyrek için yöneticiye uygun olmadığını söylerim ve kararın yetkilisi olan meslektaşla otuz dakika öneririm. Yazılı olarak kaydederim ve yöneticiye bir satırla ne söylediğimi bildiririm. Direktör ısrar ederse kendi yetkimden yola çıkıp tartışmam. Yeni bir talimat için yöneticiye dönerim. Önceden kabul edilmiş, yazılı konular için verilmiş bir hayır, tutan hayırdır.",
+      "followups": ["Direktör sizin onu engellediğinizi söylüyor. Ne cevap verirsin?", "Yönetici sonra evet derse ne yaparsın?"],
+      "redflag": "Hayır için kişisel bir gerekçe vermek ya da çatışmadan kaçmak için evet demek."
+    },
+    {
+      "level": "senior",
+      "q": "Yönetim kurulunun gelecek çeyrekteki toplantıları için yöneticiyi nasıl hazırlarsın?",
+      "listening": "Kurul tarihlerinden evraklara, başkanın sorularına ve yöneticinin kendi okuma süresine doğru geriye gidiyor.",
+      "answer": "Kurul tarihinden geriye doğru giderim. Evraklar toplantıdan belirli sayıda gün önce teslim edilir, bu yüzden önce bu son tarihi yöneticinin takvimine koyarım. Sonra kurulun vermesi gereken kararları ve her karar için gereken evrakları listelerim. Her evrak için bir sorumlu ve son tarihten iki gün önce bir tarih belirlerim, çünkü sorumlular genellikle bir gün geç kalır. Başkana hangi soruları beklediğini sorarım ve yöneticiyi her biri için tek sayfalık bir cevapla hazırlarım. Yöneticinin evrak setini okuyabilmesi için bir slot ayırır ve onu korurum. Son olarak önceki toplantının tutanağındaki açık eylemlere bakarım, çünkü eski bir sözü soran kurul, evraka güvenmeyi bırakmıştır.",
+      "followups": ["Bir evrak sahibi sürekli tarihi kaçırıyor. Neyi değiştirirsin?", "Başkanın soruları doğru sorular mı, bunu nereden bilirsin?"],
+      "redflag": "Evrakların içeriğinden başlayıp takvimi sonradan onların etrafında düzenlemek."
+    }
+  ],
+  "case": {
+    "title": "Sekiz talep, dört saat",
+    "minutes": 30,
+    "brief": "Yöneticinin perşembe günü beş boş saati var: 09.00 ile 12.00 arası ve 14.00 ile 16.00 arası. Havayolu uçuşu değiştirdiği için yönetici 15.00'te ofisten çıkmak zorunda. Gece boyunca sekiz talep geldi. Tabloyu oku ve perşembe günü ne olacağına karar ver.",
+    "table": {
+      "head": [
+        "Talep eden",
+        "Süre",
+        "Neden",
+        "Son tarih",
+        "Esnek mi"
+      ],
+      "rows": [
+        [
+          "Banka ilişki yöneticisi",
+          "60 dk",
+          "Kredi limiti yenilemesi için imza",
+          "Perşembe 12.00",
+          "Hayır"
+        ],
+        [
+          "Yönetim kurulu başkanı",
+          "30 dk",
+          "Cuma günkü kurul evrağını gözden geçirmek",
+          "Perşembe 17.00",
+          "Hayır"
+        ],
+        [
+          "En büyük müşterinin COO'su",
+          "45 dk",
+          "Yenileme anlaşmazlığı, müşteri ayrılmakla tehdit ediyor",
+          "Perşembe",
+          "Hayır"
+        ],
+        [
+          "İK başkanı",
+          "30 dk",
+          "Son tur aday mülakatı",
+          "Perşembe",
+          "Hayır"
+        ],
+        [
+          "Genel toplantı ekibi",
+          "60 dk",
+          "Pazartesi genel toplantısının slaytlarını gözden geçirmek",
+          "Cuma 12.00",
+          "Evet, cumaya kadar"
+        ],
+        [
+          "Sektör gazetecisi",
+          "30 dk",
+          "Sektör dergisi için röportaj",
+          "Cuma",
+          "Evet, gelecek hafta"
+        ],
+        [
+          "Yazılım satıcısı",
+          "20 dk",
+          "Satış sunumu, zaten sahip olduğumuz bir araç",
+          "Yok",
+          "Evet, reddedilebilir"
+        ],
+        [
+          "Eski bir meslektaş",
+          "30 dk",
+          "Öğle yemeği buluşması, kasımda istendi",
+          "Yok",
+          "Evet, gelecek ay"
+        ]
+      ]
+    },
+    "ask": "Sekiz talepten hangileri perşembe günü gerçekleşir ve diğerlerine ne olur? Gazeteciye ve satıcıya gidecek mesajları yaz.",
+    "points": [
+      "Uçuş değişikliğinden sonra kalan boş dakikaları, hiçbir talep yerleştirilmeden önce toplar: 300 değil, 240.",
+      "Taşınamayacak talepleri önce yerleştirir: banka, kurul başkanı, müşteri ve aday.",
+      "Öğleden sonraki her slotu 15.00'ten önce tutar ve 17.00 son tarihini öğleden sonra için boş alan saymaz.",
+      "Gazeteciyi, satıcıyı ve eski meslektaşı taşır ya da reddeder ve her taşımanın maliyetini söyler.",
+      "Bir geç talep günü bozmasın diye yedek bir blok tutar ve nedenini söyler.",
+      "Gazeteci ve satıcı için birer mesaj yazar, her biri kısa ve yöneticinin sesiyle olur."
+    ],
+    "model": "Uçuş değişikliğinden sonra 300 değil, 240 boş dakikam var. Banka görüşmesi sabah 09.00'da, 60 dakika olarak planlanır, çünkü imza 12.00'den önce gerekiyor. Kurul başkanı 10.00'da, 30 dakika. Onun 17.00 son tarihi öğleden sonra boşluk gibi görünür, ama yönetici 15.00'te çıkıyor, bu yüzden görüşme sabaha alınır. En büyük müşterinin COO'su 10.30'da, 45 dakika, çünkü yenileme riskte. Aday 11.15'te, 30 dakika. Bu, 12.00'den önce 15 dakika boşluk bırakır. Genel toplantı slaytları 14.00'te, 60 dakika, çıkıştan önceki son boş saat. Perşembe 225 dakika kullanılıyor. Gazeteci gelecek haftaya taşınır, satıcı reddedilir ve eski meslektaş gelecek aya taşınır.\n\nGazeteciye: \"Talebiniz için teşekkür ederim. Perşembe günü mümkün değil. Gelecek hafta salı ya da çarşamba sabahı konuşabilir miyiz? Saati cumaya kadar teyit edeceğim.\"\n\nSatıcıya: \"Ulaştığınız için teşekkür ederim. Bu konuda zaten bir aracımız var, bu yüzden bir görüşme ayarlamayacağız. Lütfen bizi listenizden çıkarın.\"",
+    "trap": "Çoğu kişi yönetim kurulu başkanını öğleden sonraya koyar, çünkü son tarih 17.00 görünür. Yönetici 15.00'te çıktığı için o saat artık yoktur."
+  },
+  "proof": [
+    "Yoğun bir kişi için tuttuğun takvim: talepleri sıralamak için kullandığın kural ve reddettiğin bir talebe örnek. İsimleri kaldır.",
+    "Yazdığın bir toplantı tutanağı: kararlar, sorumlular ve tarihler, ve her sorumlunun eylemi gerçekten üstlendiğini nasıl kontrol ettiğine dair bir not.",
+    "Yönettiğin bir seyahat değişikliği: ilk rezervasyon, değişiklik, maliyet farkı ve onaylamadan önce kontrol ettiklerin."
+  ],
+  "ai": {
+    "helps": "Yapay zekâ talepleri uzunluğa ve son tarihe göre sıralamakta, yöneticinin üslubunda kibar mesajlar yazmakta ve bir seyahat programındaki çakışan saatleri bulmakta hızlıdır. Taslak yazmada zaman kazandırır, kimin önemli olduğuna dair yargıda değil.",
+    "breaks": "Kibar olduğu için her talebe evet der, olmayan bir şirket seyahat kuralı uydurur ve bir direktörün kızgın olduğunu ya da bir konunun gizli olduğunu kaçırır. Önce kimin haberdar edilmesi gerektiğini göremez.",
+    "prompt": "Üst düzey bir yöneticinin zamanını koruyan deneyimli bir yönetici asistanısın.\n\nBağlam: Yöneticim [şirket türü] şirketinde [rol]. Bu haftaki öncelikleri [liste]. Boş zamanlar [aralıklar]. Takvim [değişiklik] nedeniyle değişti.\n\nTalepler: [kim, süre, neden, son tarih ve esnek olup olmadığını gösteren tabloyu yapıştır].\n\nŞunları sırayla yap:\n1. Değişiklikten sonraki boş dakikaları topla ve toplamı göster.\n2. Taşınamayan her talebi önce yerleştir, sonra esnek olanları yerleştir.\n3. Taşıdığın ya da reddettiğin her talep için, neye mal olduğunu ve kimin bilgilendirilmesi gerektiğini tek satırda yaz.\n4. Bu planın başarısız olabileceği en olası üç nedeni yaz.\n5. Eksik bir şey için (seyahat süresi ya da bir kişinin yetkisi gibi) bana sor. Uydurma bir şirket kuralı kullanma.",
+    "check": [
+      "Dakikaları kendin topla ve toplamı, değişiklikten sonraki boş süreyle karşılaştır.",
+      "Her son tarihin yöneticinin ofisten çıkış saatinden önce olduğunu kontrol et.",
+      "Taşınan her talebi, onay almadan önce talep edenle teyit et."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Son seferde hangi talebi taşıdın ve taşımanın neye mal oldu?",
+      "why": "Açık bir cevap, yalnızca bir şeyin taşındığını değil, taşımanın maliyetini de takip ettiğini gösterir."
+    },
+    {
+      "q": "Takvim bir sözü tutamadığında yöneticine bunu nasıl söylersin?",
+      "why": "Cevabın ifadesini görmek isterler, çünkü yöneticini mi koruduğunu yoksa yalnızca çakışmayı mı bildirdiğini gösterir."
+    },
+    {
+      "q": "Nazikçe istense bile yöneticin için neyi yapmayı reddederdin?",
+      "why": "İyi bir asistanın gizlilik ve yöneticinin adına imza atma konusunda net bir sınırı olur ve bu sınırın nerede olduğunu söyleyebilir."
+    }
+  ],
+  "plan": [
+    "1. gün: Kendi haftanı bir tablo olarak yaz: her toplantı, süresi, nedeni ve kimin taşıyabileceği.",
+    "2. gün: Bu sayfadaki vakayı süre tutarak çöz. Herhangi bir mesaj yazmadan önce sekiz talebi sırala.",
+    "3. gün: İki mesajı kendi kelimelerinle, model cevaba bakmadan yeniden yaz.",
+    "4. gün: Yöneticinin taleplerine nasıl karar verdiğini anlatan kısa bir notu beş satırda yaz.",
+    "5. gün: Üç soruyu 90'ar saniyede sesli cevapla. Kaydet ve yalnızca nazik olan her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Bir üst düzey kişiye ilişkiyi koruyarak hayır demeyi ve çakışmayı yöneticiden önce fark etmeyi öğrenirsin.",
+    "take": [
+      { "skill": "Çakışmayı onaylamadan bulmak", "use": "Kendi müşterin için bir toplantıyı onaylamadan önce takvimi, yol süresini ve yeri kontrol et; bütün çakışmaları tek mesajda yaz." },
+      { "skill": "Kararlı tutanak yazmak", "use": "Kendi ekibinle yaptığın her toplantıdan sonra kararları, sorumluları ve tarihleri yazan bir tutanak (minutes) hazırla; dökümünü değil, bir gün içinde gönder." },
+      { "skill": "İstekleri sahibine göre ayırmak", "use": "Sana gelen her isteği üç yığına ayır: sen yanıtlarsın, başkası yanıtlar ya da karar bekler; istekte bulunana hangi yığında olduğunu söyle." }
+    ],
+    "gap": "Bir yönetici asistanı tek bir üst düzey kişiye hizmet eder ve şirketin politikasını başkası koyar. Bu iş sana tüm şirketin takvimini yönetmeyi ya da yönetim kuruluna neyin gideceğini seçmeyi öğretmez.",
+    "business": ["office-automation", "consulting"],
+    "first": "Bir arkadaşının küçük işiyle ya da kendi projenle ilgili bir toplantıyı yönet, kararları ve tarihleri yazan bir tutanak hazırla ve aynı gün gönder."
+  },
+  "sources": [
+    {
+      "title": "Executive Secretaries and Executive Administrative Assistants, O*NET OnLine",
+      "url": "https://www.onetonline.org/link/summary/43-6011.00",
+      "evidence": "Make travel arrangements for executives",
+      "why": "Vakanın ve cevapların sınadığı işin temel görevlerini sayar: takvim, seyahat ve yazışma."
+    },
+    {
+      "title": "Regulation (EU) 2016/679, Article 5, UK copy",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/5",
+      "evidence": "adequate, relevant and limited to what is necessary in relation to the purposes",
+      "why": "Bir asistanın neden yalnızca gerekli kişisel verileri paylaşması gerektiğini gösterir; örneğin bir konuk listesi ya da yolcu bilgisi."
+    },
+    {
+      "title": "UK Corporate Governance Code, guidance for boards and board committees, FRC",
+      "url": "https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/corporate-governance-code-guidance/",
+      "evidence": "board minutes document the discussion that led to the decision",
+      "why": "Yönetim kurulu tutanağının neyi kaydetmesi gerektiğini anlatır. Bunu çoğu zaman bir yönetici asistanı yazar ya da kontrol eder."
+    }
+  ]
+}

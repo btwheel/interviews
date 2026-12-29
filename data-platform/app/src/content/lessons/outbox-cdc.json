@@ -1,0 +1,228 @@
+{
+  "quiz": [
+    {
+      "id": "outbox-cdc-q1",
+      "q": "A service method saves an order, then calls kafkaTemplate.send for order.created, all inside one @Transactional method. The send is acknowledged, and then the database commit fails. What state results?",
+      "options": [
+        "Order and event both exist, so consumers are consistent",
+        "The event exists but the order does not, so consumers act on an order that was never committed",
+        "The order exists but the event does not, and Kafka rolls the send back automatically",
+        "Neither exists, because the Kafka send joins the database transaction"
+      ],
+      "answer": 1,
+      "explain": "Spring commits the database transaction and the Kafka send separately. They share no two-phase commit. The send is acknowledged before the commit fails, so the event stays on the topic. Option A assumes a joint commit that does not exist. Option C describes the other bad order, where the send runs after the commit and then fails. Option D is wrong, because Kafka does not join a PostgreSQL transaction.",
+      "concept": "dual-write failure modes"
+    },
+    {
+      "id": "outbox-cdc-q2",
+      "q": "Which statement about the transactional outbox is correct?",
+      "options": [
+        "The outbox moves the Kafka send into the database transaction",
+        "The outbox guarantees exactly one delivery to Kafka",
+        "The outbox makes the order and its event commit together, and delivery becomes a separate retried process",
+        "The outbox removes the need for consumer deduplication"
+      ],
+      "answer": 2,
+      "explain": "The outbox writes the event row in the same transaction as the business row, so both commit or neither does. A relay then sends the row, and retries make delivery at-least-once. Option A describes the naive design the outbox replaces. Option B mixes up a common exactly-once claim with the real guarantee. Option D is wrong, because at-least-once delivery means consumers still see duplicates.",
+      "concept": "outbox atomicity"
+    },
+    {
+      "id": "outbox-cdc-q3",
+      "q": "After a Debezium connector restart, a consumer receives the same order.created event twice. Which field should the consumer use to deduplicate?",
+      "options": [
+        "The Kafka partition and offset, since they identify each record",
+        "The idempotency_key header, which is stable across replays",
+        "The payload text, compared byte for byte",
+        "The timestamp header, which is the time the event was produced"
+      ],
+      "answer": 1,
+      "explain": "The application writes the idempotency_key into the outbox row, and the EventRouter copies it into a header. A replay produces the same value. Offsets change when the event is produced again, so option A fails. Payload text can differ after jsonb normalizes key order and whitespace. The timestamp header can differ between the original and the replay if the record is produced again later.",
+      "concept": "consumer dedup key"
+    },
+    {
+      "id": "outbox-cdc-q4",
+      "q": "Three instances of a polling publisher run SELECT ... FOR UPDATE SKIP LOCKED LIMIT 100 on the outbox table. What does SKIP LOCKED do?",
+      "options": [
+        "Makes each poller wait until the other pollers release their locks",
+        "Deletes the locked rows so no poller can publish them",
+        "Skips rows that another transaction has locked, so each poller takes a different batch",
+        "Disables row locking for the session, which speeds up the scan"
+      ],
+      "answer": 2,
+      "explain": "SKIP LOCKED returns only rows that are not locked. So concurrent pollers claim separate batches without waiting. Plain FOR UPDATE makes them wait, which is what option A describes. Option B is wrong, because the query only locks rows. Option D is wrong, because the lock is what keeps the batches separate.",
+      "concept": "polling lock contention"
+    },
+    {
+      "id": "outbox-cdc-q5",
+      "q": "A Debezium connector has been stopped for two days. The primary's disk usage grows steadily. What is the most likely cause?",
+      "options": [
+        "The replication slot retains WAL from its confirmed position, so PostgreSQL cannot recycle it",
+        "The outbox table keeps growing because rows are not deleted",
+        "The publication queues every insert in memory",
+        "Kafka Connect stores the WAL in its offset topic"
+      ],
+      "answer": 0,
+      "explain": "A replication slot is a promise to keep WAL until the consumer confirms it has read that far. A stopped connector never confirms, so WAL builds up. Deleting outbox rows does not free WAL, so the table size is not the cause. The publication does not queue anything, and Kafka Connect does not store WAL.",
+      "concept": "replication slot retention"
+    },
+    {
+      "id": "outbox-cdc-q6",
+      "q": "The publication is created with publish = insert. Which consequence is correct?",
+      "options": [
+        "Deleting old outbox rows for cleanup does not produce events",
+        "Updates to outbox rows produce events with the old payload",
+        "Deletes produce tombstones that compact the topic",
+        "The connector must read every table in the database"
+      ],
+      "answer": 0,
+      "explain": "The publication only decodes inserts. So the connector never sees deletes, and deletes create no events. Updates are also not decoded (option B). Tombstones come from deletes that the connector sees, so option C is wrong here. Option D is the opposite of the table.include.list setting, which limits the connector to the outbox.",
+      "concept": "publication scope"
+    },
+    {
+      "id": "outbox-cdc-q7",
+      "q": "Events for one order must be consumed in the order they were committed. The EventRouter uses aggregate_id as the Kafka key. Which guarantee holds?",
+      "options": [
+        "Order is preserved across all aggregates in the topic",
+        "Order is preserved only if the topic has exactly one partition",
+        "Order is preserved per aggregate, because one aggregate's events share a partition",
+        "Order follows the timestamp column, so the key is irrelevant"
+      ],
+      "answer": 2,
+      "explain": "Kafka orders records within a partition. The key decides the partition, so all events of one aggregate share a partition and keep their commit order from the WAL. Option A is never promised across partitions. Option B works but is not required. Option D ignores that consumers read in partition order, not timestamp order.",
+      "concept": "per-aggregate ordering"
+    },
+    {
+      "id": "outbox-cdc-q8",
+      "q": "A connector with the default snapshot.mode starts on an outbox table that already holds a year of rows. What is the risk?",
+      "options": [
+        "None, because a snapshot reads only the schema",
+        "PostgreSQL drops the replication slot automatically",
+        "Kafka rejects the topic because the schema changed",
+        "Old rows can be published again as snapshot records"
+      ],
+      "answer": 3,
+      "explain": "The default initial mode takes a snapshot of existing rows before it streams changes. Those rows can pass through the EventRouter and reach consumers again. Schema-only modes such as no_data avoid this, but they are not the default, so the first option is wrong. The other two describe failures the default snapshot does not cause.",
+      "concept": "snapshot start position"
+    }
+  ],
+  "interview": [
+    {
+      "id": "outbox-cdc-i1",
+      "level": "warm-up",
+      "q": "What problem does the transactional outbox pattern solve?",
+      "keyPoints": [
+        "A database write and a Kafka publish cannot commit atomically",
+        "Writing the event row in the same transaction as the business row makes them commit together",
+        "A separate relay publishes the outbox rows later",
+        "Delivery becomes at-least-once, so consumers must deduplicate"
+      ],
+      "strongAnswer": "When a service changes its database and publishes an event, the two writes go to two systems with no shared commit. One can succeed while the other fails. The orders row can be saved with no event, or the event can be published for a rolled-back order. The transactional outbox fixes this. It inserts an event row into an outbox table in the same database transaction as the business row. Either both save or neither does. A separate relay then reads the outbox and sends the events to Kafka. The price is at-least-once delivery. A retry after a partial failure can send an event twice. So consumers still need an idempotency key.",
+      "followUps": [
+        "Why can't @Transactional around a Kafka send make this atomic?",
+        "What does the relay look like in your design?"
+      ],
+      "mistakes": [
+        "Says the outbox gives exactly-once delivery",
+        "Describes the outbox without explaining the atomic commit of the two rows"
+      ]
+    },
+    {
+      "id": "outbox-cdc-i2",
+      "level": "core",
+      "q": "Walk me through what happens if a service writes an order and then calls kafkaTemplate.send, and the send fails.",
+      "keyPoints": [
+        "If the send is after the commit, the order exists and the event is lost",
+        "If the send is inside the transaction and fails, the rollback removes the order, which is safe",
+        "The real failure is a send that succeeds and then a commit that fails, leaving a phantom event",
+        "A dropped acknowledgement makes the producer retry, which can publish twice",
+        "The fix is the outbox, not a retry loop around the send"
+      ],
+      "strongAnswer": "It depends on the order of the steps. If the send runs after the commit and fails, the order exists and its event is lost. Nothing in the database shows the gap, so downstream systems never learn about the order. If the send runs inside the transaction and fails, the exception rolls the order back. That is safe for this case. The dangerous case is the reverse: the send succeeds, then the commit fails. Then the event is on the topic for an order that does not exist. Retry loops do not fix either case. A retry can publish a duplicate after a lost acknowledgement. It also cannot undo an event that is already stored. The fix is the outbox. The event row saves with the order, and a relay publishes it afterwards, with retries.",
+      "followUps": [
+        "What happens if the producer times out after the broker stored the message?",
+        "How would you detect lost events in production?"
+      ],
+      "mistakes": [
+        "Says a retry loop makes the send reliable",
+        "Assumes the rollback covers the Kafka send"
+      ]
+    },
+    {
+      "id": "outbox-cdc-i3",
+      "level": "core",
+      "q": "A polling publisher or Debezium log tailing: how do you choose for an outbox?",
+      "keyPoints": [
+        "Polling needs a query, an index on timestamp and id, and a lock to run in several instances",
+        "Polling adds load to the primary and latency set by the poll interval",
+        "Debezium reads the WAL, adds no query load, and gives low latency",
+        "Debezium needs logical replication, a replication slot and slot monitoring",
+        "Both are at-least-once, so the choice is about operations, not guarantees"
+      ],
+      "strongAnswer": "I would pick Debezium when the team can run it and monitor the replication slot. It reads the write-ahead log, so it adds almost no query load, and its latency is low. It needs wal_level logical, a publication, and a connector with a privilege to use a replication slot. The risk is the slot. If the connector stops, WAL builds up, so alerts on slot lag are mandatory. A polling publisher is simpler. It needs only a table and a scheduled job. But it adds read load, its latency follows the poll interval, and several instances need FOR UPDATE SKIP LOCKED so they do not send the same rows. Both are at-least-once. So the choice is about operations and load, not about which one is safer for consumers.",
+      "followUps": [
+        "What would make you switch from polling to Debezium?",
+        "How do you keep order per aggregate with a poller?"
+      ],
+      "mistakes": [
+        "Says Debezium is exactly-once",
+        "Ignores the replication slot risk"
+      ]
+    },
+    {
+      "id": "outbox-cdc-i4",
+      "level": "core",
+      "q": "The connector restarted and consumers saw duplicates. How do you make the consumers safe?",
+      "keyPoints": [
+        "The connector restarts from its last committed offset, so records after it are produced again",
+        "Each outbox row carries a stable idempotency key, copied into a header",
+        "The consumer inserts the key into a processed table with a unique constraint",
+        "The insert and the business write commit in one transaction",
+        "A Redis check and a separate write can lose the second step"
+      ],
+      "strongAnswer": "Duplicates after a restart are expected. The connector resumes from its last committed offset, and it produces the records after that point again. So the consumer has to deduplicate. The outbox row carries an idempotency key that stays the same for the event. The EventRouter copies it into a header. The consumer inserts that key into a processed-events table with a unique constraint. It runs that insert and its own business write in one database transaction. A duplicate hits the constraint, the insert returns zero rows, and the consumer skips the write. A Redis check followed by a separate write is weaker. A crash between the two steps loses the second one. The unique key in the same transaction is what makes it safe.",
+      "followUps": [
+        "What if the processed-events table grows forever?",
+        "How do you handle a message with a missing header?"
+      ],
+      "mistakes": [
+        "Dedups on the offset, which changes on replay",
+        "Keeps the seen set in memory only, which is lost on restart"
+      ]
+    },
+    {
+      "id": "outbox-cdc-i5",
+      "level": "deep",
+      "q": "A Debezium connector has been down for three days on a busy database. What do you check, what can go wrong, and how do you recover?",
+      "keyPoints": [
+        "Check the replication slot: active flag, confirmed flush LSN and retained WAL",
+        "Check disk space on the primary and whether max_slot_wal_keep_size is set",
+        "Find why the connector stopped: logs, the Connect status, and Kafka reachability",
+        "If the slot was invalidated, the connector must snapshot again, which can republish rows",
+        "Recover by fixing the cause, letting the lag drain, then confirming consumers dedup"
+      ],
+      "strongAnswer": "First I check the replication slot. Its active flag, its confirmed flush LSN and the retained WAL show how much the primary is holding. If disk is at risk, that comes first, because a full disk stops the primary. Then I find out why the connector stopped. I check the Connect status, the connector logs and whether Kafka is reachable. Fixing the cause comes before anything else. Once the connector runs, the slot drains the backlog and the retained WAL falls. If max_slot_wal_keep_size was set and the slot was invalidated, the connector has to snapshot again. That can republish outbox rows, so the consumers must already dedup. Afterwards I confirm that lag is back to zero, check the processed-events counts for duplicates, and add an alert on slot lag, so this is caught on day one.",
+      "followUps": [
+        "Would you drop the slot to free disk, and what does that cost?",
+        "How do you set the alert thresholds?"
+      ],
+      "mistakes": [
+        "Drops the replication slot first without checking consumers",
+        "Assumes the connector will catch up without checking the slot"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Run the outbox pipeline and prove consumer dedup",
+    "steps": [
+      "Start a local stack with docker-compose: PostgreSQL with wal_level=logical, Kafka, Kafka Connect with Debezium and Kafka UI",
+      "Create the application schema, the orders and outbox tables and an insert-only publication on the outbox, then list pg_publication_tables",
+      "POST create_connector.json to http://localhost:8083/connectors and confirm the status is RUNNING",
+      "Run insert_order_outbox.sql and open topic order.created in Kafka UI",
+      "Check the record key, the JSON value and the idempotency-key and timestamp headers",
+      "Run the slot query on pg_replication_slots and record the retained WAL",
+      "Delete the connector, insert two more outbox rows, and re-create the connector from the same JSON",
+      "Feed the topic into the TypeScript consumer and run it twice on the same message; confirm one row in order_projection"
+    ],
+    "evidence": "The Kafka UI record (key, value and headers), the connector status JSON, the slot query result, and the processed_events and order_projection row counts after the replayed message."
+  }
+}

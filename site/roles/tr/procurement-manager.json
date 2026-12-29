@@ -1,0 +1,178 @@
+{
+  "id": "procurement-manager",
+  "title": "Procurement Manager",
+  "also": ["Tedarik Yöneticisi", "Kategori Yöneticisi", "Satın Alma Direktörü"],
+  "line": "Doğru ürünü en düşük toplam maliyetle satın alır, piyasa değiştiğinde de teslim etmeye devam eden tedarikçiyi elinde tutar.",
+  "real": "Tender (ihale) hazırlayabilen birini aramıyorlar. Teklifteki fiyatın maliyetin en küçük parçası olduğunu bilen ve tek bir geç teslimatın üç hafta sonra bir üretim hattını nasıl durdurabileceğini anlatabilen birini istiyorlar.",
+  "levels": {
+    "junior": "Kıdemli bir kişinin kurduğu bir ihaleyi ya da teklif karşılaştırmasını yürütür. Her teklifi satır satır kontrol eder, nakliye ya da kalıp ve takım gibi eksik kalemleri yakalar ve kazananın neden kazandığını kaydeder.",
+    "mid": "Bir kategoriden sorumludur, örneğin ambalaj ya da BT donanımı. Tedarikçi değerlendirmelerini yürütür, fiyat ve koşullarda pazarlık yapar ve ikinci bir tedarikçiyi onaylı listede tutar. Böylece tek bir arıza fabrikayı durdurmaz.",
+    "senior": "Birkaç kategorinin tedarik stratejisinden sorumludur. Ne zaman iki tedarikçiden almaya (dual sourcing) geçeceğine, tedarik riski düşsün diye ne zaman daha yüksek fiyatı kabul edeceğine ve harcamanın ne kadarının tek bir tedarikçiye gideceğine karar verir."
+  },
+  "rounds": [
+    { "name": "İK görüşmesi", "tests": "Para kazandırmış ya da bir riski ortadan kaldırmış bir tedarik kararını ve arkasındaki sayıyı anlatabiliyor musun?", "prepare": "İki hikâye hazırla. Her birinde önceki harcama, yaptığın değişiklik, sonraki harcama ve seni yüzüstü bırakan bir tedarikçi olsun." },
+    { "name": "Teklif karşılaştırma vakası", "tests": "Teklif tablosunu nasıl okuduğun, her teklife hangi maliyetleri eklediğin ve yalnızca en düşük fiyata değil, en düşük toplam maliyete ulaşıp ulaşmadığın.", "prepare": "Bu sayfadaki vakayı süre tutarak çöz. Her tedarikçi için kullanılabilir parça başına maliyeti, cevabı okumadan önce hesapla." },
+    { "name": "Tedarikçi riski ve sözleşme", "tests": "Bir tedarikçinin teslim edip edemeyeceğini nasıl değerlendirdiğin ve şirketi korumak için hangi sözleşme maddelerini kullandığın.", "prepare": "Hizmet seviyesi anlaşmasının (SLA), cezanın ve devreye girme hakkının (step-in right) ne işe yaradığını bil. Her birinin hangi durumda ısrar etmeye değdiğini de bil." },
+    { "name": "İşle çalışma", "tests": "Zaten tanıdığı bir tedarikçide ısrar eden bir bütçe sahibiyle nasıl başa çıktığın.", "prepare": "Bir yöneticinin tedarikçiyi seçtiği bir vaka hazırla. Ne yaptığını ve seçimin sonunda neye mal olduğunu anlat." },
+    { "name": "Kıdemli tur", "tests": "Harcamayı yalnızca kısılacak bir maliyet olarak değil, işin bir riski olarak görüp görmediğin.", "prepare": "Harcamaya göre ilk on tedarikçiyi ve başarısız olursa şirketi ciddi biçimde zorlayacak tek bir bağımlılığı bil." }
+  ],
+  "numbers": [
+    { "name": "Total landed cost (toplam iniş maliyeti)", "how": "Birim fiyat artı malın kapımıza ulaşması için yapılan her gider: nakliye, gümrük vergisi, sigorta ve elleçleme.", "trap": "Nakliyeyi ya da gümrük vergisini dışarıda bırakırsan en düşük teklif gerçekten en düşükmüş gibi görünür. Birçok teklif yalnızca birim fiyatı gösterir." },
+    { "name": "Kullanılabilir parça başına maliyet", "how": "Kusurlu parçalar bedel olarak ödeniyorsa iniş maliyeti, bire eksi kusur oranına bölünür.", "trap": "Tedarikçi kusurlu parçaların bedelini iade ediyorsa formül maliyeti olduğundan büyük gösterir. Bu yüzden karşılaştırmadan önce iade kuralını sor." },
+    { "name": "Tedarikçinin harcama payı", "how": "Toplam harcamanın ya da tek bir kritik parçanın ne kadarının tek bir tedarikçiye gittiği.", "trap": "Küçük bir pay bile, üretim hattını durduracak bir parça için tek kaynağı gizleyebilir." },
+    { "name": "Ödeme vadesinin değeri", "how": "Teslim ile ödeme arasındaki gün sayısı, malın değeri ve şirketin paranın maliyetiyle ağırlıklandırılır.", "trap": "Uzun vade bir hediye gibi görünür. Ama şirket bu nakdin bedelini başka bir yerden öder, çoğu zaman kredi limitinden." }
+  ],
+  "words": [
+    { "term": "Incoterm (uluslararası ticaret terimi)", "meaning": "EXW ya da DAP gibi standart bir ticaret terimi. Her adımda nakliyeyi kimin ödediğini ve malın riskini kimin taşıdığını belirler." },
+    { "term": "Landed cost (iniş maliyeti)", "meaning": "Malın kapımıza kadar tüm maliyeti: birim fiyat artı nakliye, gümrük vergisi, sigorta ve elleçleme." },
+    { "term": "Total cost of ownership (toplam sahip olma maliyeti)", "meaning": "Bir satın almanın ömrü boyunca oluşan tüm maliyetler; kullanım, bakım, elden çıkarma ve arızaların maliyeti dahil." },
+    { "term": "Defect rate (kusur oranı)", "meaning": "Denetimden geçemeyen ve üretimde kullanılamayan, satın alınan birimlerin payı." },
+    { "term": "Minimum order quantity (asgari sipariş miktarı)", "meaning": "Bir tedarikçinin tek siparişte satacağı en küçük miktar. Genellikle kendi kurulum ya da parti maliyetini karşılamak için belirlenir." },
+    { "term": "Dual sourcing (iki tedarikçiden alım)", "meaning": "Aynı parçayı iki tedarikçiden almak. Biri aksarsa tedarik durmaz, genellikle ortalama fiyat daha yüksek olur." },
+    { "term": "Safety stock (emniyet stoğu)", "meaning": "Sipariş verilip malın gelmesi arasında oluşabilecek gecikmeleri ya da talep değişikliklerini karşılamak için tutulan fazla stok." },
+    { "term": "Service level agreement (SLA, hizmet seviyesi anlaşması)", "meaning": "Teslimat, kalite ya da yanıt süresi için ölçülebilir hedefleri ve bu hedefler kaçırıldığında ne olacağını belirleyen sözleşme maddesi." },
+    { "term": "Tender (ihale)", "meaning": "Tanımlanmış bir ihtiyaç için tedarikçilere yapılan resmi teklif çağrısı. Süreç adil ve kayıtlı kalsın diye kuralları vardır." },
+    { "term": "Should-cost model (olması gereken maliyet modeli)", "meaning": "Bir ürünün üretim maliyetinin ne olması gerektiğini gösteren döküm. Tedarikçinin fiyatının makul olup olmadığını test etmek için kullanılır." }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Koşulları birbirinden farklı üç teklifi nasıl karşılaştırırsın?",
+      "listening": "Önce koşullara bakıyor, sonra her teklifi tedarikçi başına karşılaştırılabilir tek bir sayıya çeviriyor.",
+      "answer": "Hiçbir fiyatı karşılaştırmadan önce teklifleri karşılaştırılabilir hâle getiririm. Önce her teklifteki Incoterm'e bakarım. EXW'de nakliyeyi ve ihracat evraklarını biz öderiz. DAP'te ise malın tesisimize ulaşmasına kadar tedarikçi öder. Sonra birim fiyata ödeyeceğimiz her maliyeti eklerim: nakliye, gümrük vergisi, sigorta ve elleçleme. Ardından kusur oranına ve minimum siparişe bakarım, çünkü ikisi de gerçekte kaç birim aldığımızı değiştirir. En son teslim süresine ve ödeme vadesine bakarım. Hepsini tek bir tabloya koyarım: tek birim, tek para birimi. Her sayının kaynağını yanına yazarım. Tedarikçileri ancak bundan sonra sıralarım. Birim fiyat düşük olabilir, ama toplam tabloda görününceye kadar bu bir iddiadan ibarettir.",
+      "followups": ["Bir tedarikçi nakliye ücretini hiç göstermiyor. Ne yaparsın?", "İki teklif farklı para birimlerinde. Nasıl karşılaştırırsın?"],
+      "redflag": "Koşullara bakmadan teklifleri yalnızca birim fiyata göre sıralamak."
+    },
+    {
+      "level": "junior",
+      "q": "Üç yollu eşleştirme (three-way match) nedir ve neden önemli?",
+      "listening": "Üç belgeyi sayıyor ve eşleştirmenin bir kâğıt işi değil, bir kontrol olduğunu anlatıyor.",
+      "answer": "Ödeme yapmadan önce üç belgeyi karşılaştırırım: satın alma siparişi, mal kabul tutanağı ve tedarikçi faturası. Sipariş, neyi hangi fiyata almayı kabul ettiğimizi söyler. Mal kabul tutanağını ise depo, malın fiilen geldiğini yazarak imzalar. Fatura ise tedarikçinin ne istediğini söyler. Fatura fiyatı siparişten yüksekse ödeme durur ve biri neden diye sorar. Tutanaktaki miktar daha düşükse, hiç almadığımız mallara ödeme yapmış oluruz. Şirketler küçük kalemlerde tutanağı çoğu zaman atlar ve küçük kayıplar fark edilmeden birikir. Eşleştirme ancak tutanağı imzalayan kişi, tedarikçiyi onaylayan kişi değilse işe yarar.",
+      "followups": ["Fatura fiyatı siparişten yüksek çıktığında ne yaparsın?", "Eşleştirmenin hangi kısmını önce otomatikleştirirdin ve neden?"],
+      "redflag": "Üç belgeyi sayar ama kimin kontrol ettiğini ya da kontrolün neden önemli olduğunu anlatmaz."
+    },
+    {
+      "level": "junior",
+      "q": "Incoterm ne işe yarar ve neden her sözleşmede bir tane geçer?",
+      "listening": "Kuralın maliyeti ve riski böldüğünü anlatıyor, bir terim ile riskin nerede geçtiğine dair bir örnek veriyor.",
+      "answer": "Incoterm, Uluslararası Ticaret Odası'nın hazırladığı standart bir kuraldır. Nakliye, sigorta ve gümrük işlemlerinin kimin üzerinde olduğunu ve kayıp riskinin satıcıdan alıcıya ne zaman geçtiğini belirler. EXW'de alıcı malı satıcının fabrikasından alır, bu yüzden risk ilk andan itibaren alıcıdadır. DAP'te satıcı malı tesisimize teslim eder ve mal oraya gelene kadar riski taşır. Ancak ithalat gümrük vergisini biz öderiz. CFR'de satıcı nakliyeyi varış limanına kadar öder. Risk ise mal sevk limanında gemiye yüklendiğinde geçer. Incoterm, malın kime ait olduğunu ya da ne zaman ödeyeceğimizi belirlemez. Bunlar sözleşmede yazar. Nakliye anlaşmazlıklarının çoğu malda değil, bu boşluklardan birinde başlar.",
+      "followups": ["DAP'te ithalat vergisini kim öder?", "Incoterm seçimi bir teklifin fiyatını neden değiştirir?"],
+      "redflag": "Kuralların tanımını verir ama kimin neyi ödediğini söylemez."
+    },
+    {
+      "level": "mid",
+      "q": "Düşük fiyatlı bir tedarikçi ile teslimatı daha iyi olan bir tedarikçi arasında nasıl seçim yaparsın?",
+      "listening": "Kaçan bir teslimatın maliyetini paraya çeviriyor ve tedarik durduğunda neyin durduğunu soruyor.",
+      "answer": "Önce geç bir teslimatın bize neye mal olduğuna bakarım. Bir parça üretim hattını durduruyorsa, tek bir vardiyanın kaybı bir yıllık fiyat farkından daha pahalı olabilir. Fabrikadan durmuş üretimin bir saatlik maliyetini sorarım. Geç teslimatları son on iki ayda tedarikçinin raporundan değil, kendi mal kabul kayıtlarımızdan sayarım. Sonra geç teslimat sayısını her birinin maliyetiyle çarparım. Risk küçükse ve parça kolayca değiştirilebiliyorsa daha düşük fiyatı seçerim. Hızlı bir ikinci kaynak yoksa güvenilirlik için daha fazla öderim. Ucuz tedarikçinin aksamalarını da sözleşmeye yazarım: hizmet seviyeleri ve bir alacak notu ile riski paylaşırız. Karar, iki maliyetin de yazılı olduğu tek sayfalık bir notla bütçe sahibine gider.",
+      "followups": ["Teslimatı daha iyi olan tedarikçi fiyat artışı istiyor. Ne yaparsın?", "Geç teslimatların gerçek sayısını nasıl bulursun?"],
+      "redflag": "Tedarikçi hakkındaki bir hisse göre ya da yalnızca birim fiyata göre seçim yapmak."
+    },
+    {
+      "level": "mid",
+      "q": "Bir tedarikçi üst üste üç teslimatı kaçırdı. İlk ne yaparsın?",
+      "listening": "Bugünkü tedarik akışını korur, suçlu aramak yerine nedene bakar ve sonra sözleşmeyi değiştirir.",
+      "answer": "Önce tedarik akışını korurum. Planlamaya o parçada kaç günlük stoğumuz olduğunu sorarım. Tedarikçiden, her gün için miktarların yazılı olduğu, tarihli bir toparlama planı isterim. Plan işe yaramadan stok bitecekse ikinci bir kaynağa geçerim ya da bir distribütörden alırım, fiyat daha yüksek olsa bile. Çünkü alternatif, üretim hattının durmasıdır. İkincisi, nedeni bulurum. Geç teslimat tedarikçinin hammaddesinden, kapasite sınırından ya da bizim her hafta değişen tahminimizden kaynaklanabilir. Birini suçlamadan önce tahmin geçmişimize bakarım. Üçüncüsü, tedarik istikrar kazanınca sözleşmeyi gözden geçiririm. Alacak notlu bir hizmet seviyesi ve bir çeyrekte iki kaçırmadan sonra ikinci bir kaynağa geçme hakkı, bir sonraki seferde bana araç verir. Tedarikçiye ne olduğunu aynı gün, yazılı olarak bildiririm.",
+      "followups": ["O ay tahminimiz üç kez değişti. Bu sana ne anlatıyor?", "Tedarikçi bizim tek kaynağımız. Bir sonraki adımın ne?"],
+      "redflag": "Stoğu ya da nedeni kontrol etmeden tedarikçinin satış müdürüne başvurmak."
+    },
+    {
+      "level": "mid",
+      "q": "Tedarikçi fiyatının kesin olduğunu söylüyor. Nasıl pazarlık yaparsın?",
+      "listening": "Fiyat dışında neyin değişebileceğini soruyor ve tedarikçinin maliyeti hakkında bir gerçeği kullanıyor.",
+      "answer": "Fiyatın kesin olduğunu nadiren kabul ederim. Bunu söyleyen tedarikçi genellikle bu hacim için kesin demek ister. Bu yüzden başka neyin değişebileceğini sorarım: ödeme vadesi, minimum sipariş miktarı, ambalaj, teslimat sıklığı ve sözleşme süresi. Bunların hepsi tedarikçinin maliyetini de bizimkini de değiştirir. Tedarikçinin maliyeti hakkında bir gerçek ararım. Hammaddeyi toplu alıyorsa, sabit bir hacimle uzun bir sözleşme onun riskini düşürür ve bu, daha düşük fiyata değer. Sonra bir takas teklif ederim ve her teklifi bir sayıyla yazarım. Örneğin üç yıllık sözleşme karşılığında daha düşük birim fiyat, ya da 30 gün yerine 45 gün vade. Toplantıdan önce vazgeçme sınırımı (walk-away price) yazarım. Böylece odadaki gerginlik yüzünden bir anlaşmayı kabul etmem. Tedarikçi hiç yumuşamazsa teşekkür eder ve ihaleyi bir sonraki döneme planlarım.",
+      "followups": ["Vazgeçme sınırının doğru olduğunu nereden bilirsin?", "Şimdi beş yıllık bir sözleşme istiyorlar. Cevabın neyi değiştirir?"],
+      "redflag": "Karşılığında hiçbir şey istemeden hemen indirim vermek."
+    },
+    {
+      "level": "senior",
+      "q": "Şirketin harcamasının ne kadarı tek bir tedarikçiye gitmeli?",
+      "listening": "Hacim indiriminin avantajını bağımlılıkla dengeliyor ve büyümesini durduracağı tedarikçiyi adlandırıyor.",
+      "answer": "Tek bir sayı yok, bu yüzden bağımlılıktan başlarım. Tek kaynak, ucuz, standart ve birkaç haftada yeniden ihaleye çıkarılabilen bir parça için sorun değildir. Aylarca kalıp ve takım gerektiren ya da bölgesinde tek olan bir tedarikçi için tehlikelidir. İş biriminden, durursa en çok gelirin kesileceği parçaları öğrenirim. Sonra her birinde kaç onaylı kaynak olduğunu sayarım. Hacmin de önemi var: büyük pay bize daha iyi fiyat ve daha fazla ilgi getirir. Bir tedarikçinin payı başarısız olursa bize zarar verecek seviyeye geldiğinde bir sınır koyar ve üç yıl daha pahalı olsa bile ikinci bir kaynağı finanse ederim. Yoğunlaşmayı her çeyrek yönetim ekibine bir tasarruf olarak değil, bir risk olarak raporlarım.",
+      "followups": ["Kritik bir parçanın tedarikçisi için hangi payı kabul edersin?", "Bir tedarikçi daha fazla hacim verirsen daha büyük bir indirim teklif ediyor. Neyi kontrol edersin?"],
+      "redflag": "Tedarikçi başarısız olursa neyin duracağına bağlamadan bir yüzde vermek."
+    },
+    {
+      "level": "senior",
+      "q": "CFO (finans direktörü) kategori bütçesinden bu yıl yüzde 10 kesinti istiyor. Ne cevap verirsin?",
+      "listening": "Tasarrufu fiyat, düşen talep ve değişen teknik özelliklerden ayırıyor ve tasarruf sayılmayanı adlandırıyor.",
+      "answer": "Hangi yüzde 10 diye sorarım. Düşük bir fiyat, ancak tedarikçi kabul ederse tasarruftur. Daha az miktar, ancak iş birimi daha az almayı kabul ederse tasarruftur. Daha ucuz bir teknik özellik ise sonra kendini gösteren bir risktir. Bu yüzden harcamayı üç yığına ayırırım: pazarlık edebileceğimiz fiyat, azaltabileceğimiz talep ve değiştirebileceğimiz teknik özellikler. Sonra CFO'ya her yığının ne kadar getirebileceğini, hangi çeyrekte ve neyi riske atarak getireceğini gösteririm. Bazı tasarrufların tasarruf olmadığını da söylerim. Üç yıllık bağlılık karşılığında yüzde 5 indirim veren bir tedarikçi, fiyatlar sonra artarsa daha pahalıya gelebilir. İlk iki çeyrek için bir sayı taahhüt ederim ve kesmeyeceğim harcamaları da adlandırırım, örneğin güvenlik denetimlerini.",
+      "followups": ["İş birimi talebi azaltmayı reddediyor. Sonraki hamlen ne?", "CFO her ay bir tasarruf raporu istiyor. Raporda neyi gösterirsin?"],
+      "redflag": "Sayının harcamanın hangi kısmından geleceğini bilmeden o sayıyı kabul etmek."
+    },
+    {
+      "level": "senior",
+      "q": "Bir satın alma ekibi iyi satın alıyor ama yavaş. Neyi değiştirirsin?",
+      "listening": "Zamanın nerede harcandığına bakıyor, onay adımlarını adlandırıyor ve onay kurallarından birini öneriyor.",
+      "answer": "Bir şeyi değiştirmeden önce zamanın nereye gittiğini ölçerim. Genellikle bir talep, tedarik aşamasında beklediğinden daha uzun süre onayda bekler. Son on satın almayı alır, her adımın kaç gün sürdüğünü not ederim: talep, onay, ihale, sözleşme ve satın alma siparişi. En uzun bekleme çoğu zaman nadiren ofiste olan biri için tek bir imzadır. İlk değişikliğim bir eşik olur: belirli bir tutarın altındaki küçük alımlar ihale olmadan katalogdan ya da satın alma kartıyla yapılır. Böylece ekip önemli harcamaya odaklanır. İkinci değişikliğim iş birimiyle kararlaştırılmış bir hizmet süresidir: bir ihale on iş günü içinde yanıt alır, yanıt gelmezse iş birimi sahibi karar verir. Gecikmenin kuyrukta olmadığını bilmeden yeni insan eklemem. Kötü satın alan hızlı bir ekip daha iyi bir ekip değildir.",
+      "followups": ["Kart alımları için hangi eşiği koyarsın?", "Bir direktör on günlük kuralı reddediyor. Ne yaparsın?"],
+      "redflag": "Zamanın nereye gittiğini ölçmeden daha fazla insan istemek."
+    }
+  ],
+  "case": {
+    "title": "En ucuz teklif en pahalıya çıkıyor",
+    "minutes": 30,
+    "brief": "Küçük mutfak aletleri üreten bir şirket için plastik bir gövde parçası satın alıyorsun. Fabrika yılda 4.800 kullanılabilir parçaya ihtiyaç duyuyor. Üç tedarikçi aynı parça için teklif gönderdi. Fiyatlar parça başına, euro cinsinden. Bir tedarikçiyi önermeden önce tabloyu oku.",
+    "table": {
+      "head": ["Tedarikçi", "Birim fiyat", "Minimum sipariş", "Parça başına nakliye", "Kusur oranı", "Teslim süresi, ödeme"],
+      "rows": [
+        ["Alpha", "4,20 €", "5.000 parça", "0,90 € (EXW, taşımayı biz ayarlarız)", "yüzde 6", "6 hafta, 30 gün vadeli"],
+        ["Beta", "4,60 €", "1.000 parça", "0 € (DAP, dahil)", "yüzde 1", "3 hafta, 60 gün vadeli"],
+        ["Gamma", "4,35 €", "2.000 parça", "0,40 € (FCA, taşımayı biz ayarlarız)", "yüzde 2,5", "4 hafta, 45 gün vadeli"]
+      ]
+    },
+    "ask": "Yılda 4.800 kullanılabilir parça için hangi tedarikçiyi önerirsin ve imzalamadan önce ilk neyi kontrol edersin?",
+    "points": [
+      "Her teklifin iniş maliyetini bulmak için, her Incoterm altında bize ait olan nakliyeyi birim fiyata ekler.",
+      "Her tedarikçinin kullanılabilir parça başına maliyetini bulmak için iniş maliyetini bire eksi kusur oranına böler.",
+      "Alpha'nın en düşük birim fiyata, ama en yüksek kullanılabilir parça maliyetine sahip olduğunu gösterir.",
+      "Her tedarikçi için 4.800 kullanılabilir parçanın toplamını hesaplar ve aradaki farkı euro olarak belirtir.",
+      "Her minimum siparişin hacme uyduğunu kontrol eder, hiçbir tedarikçi fazla stok almaya zorlamaz.",
+      "Karar vermeden önce tablonun neyi dışarıda bıraktığını adlandırır: kusur iade kuralını ve ödeme vadesinin değerini."
+    ],
+    "model": "En düşük fiyatı seçmezdim. Alpha 4,20 € teklif veriyor, ama koşulu EXW. Yani 0,90 € nakliyeyi de biz ödüyoruz. Yüzde 6 kusur oranı nedeniyle kullanılabilir parça başına maliyet 5,10 € / 0,94 = 5,43 € olur. Beta, nakliye dahil DAP koşuluyla 4,60 € veriyor. Yüzde 1 kusur oranıyla kullanılabilir parça maliyeti 4,60 € / 0,99 = 4,65 €. Gamma'nın maliyeti 4,75 € / 0,975 = 4,87 €. Yılda 4.800 kullanılabilir parça için Alpha yaklaşık 26.043 €, Gamma 23.385 € ve Beta 22.303 € tutar. Beta, Alpha'dan yaklaşık 3.740 € daha ucuz. Alpha'nın 5.000 parçalık minimum siparişi sorun değil, çünkü yaklaşık 5.107 parça almamız gerekir. Beta'yı öneririm. İmzalamadan önce ilk kontrol ettiğim şey, Beta'nın kusurlu parçaların bedelini iade edip etmediği. Çünkü formül, onları ödediğimizi varsayar. İade ediyorsa maliyet daha da düşer ve bunu üç haftalık teslim süresiyle birlikte yazılı isterim. Beta'nın net 60 günlük vadesi de nakdimizi daha uzun süre bizde tutar. Formül bunu saymıyor. İki teslimattan sonra karar veririm ve ölçtüğüm kullanılabilir parça maliyetini 4,65 € ile karşılaştırırım.",
+    "trap": "Alpha'nın birim fiyatı Beta'dan 0,40 € düşük ve çoğu aday burada durur. Nakliye ve kusurlar sıralamayı tersine çevirir. En ucuz görünen teklif en pahalısı çıkar."
+  },
+  "proof": [
+    "Yaptığın bir teklif karşılaştırmasının tek sayfası: iniş maliyeti, kusur düzeltmesi ve bir hacim için toplam. Tedarikçi adlarını kaldır, hesabı tut.",
+    "Bir tedarikçiyle pazarlık ettiğin bir sözleşme maddesi: öncesi ve sonrası metni, koruduğu para ya da risk. Kazanamadığın şeyleri de yaz.",
+    "Yaşadığın bir tedarik aksaklığı: fark ettiğin gün, kalan stok, aldığın önlem ve düzeltmenin maliyeti. Bir dahakine neyi önleyeceğini de yaz."
+  ],
+  "ai": {
+    "helps": "Yapay zekâ birkaç teklifi tek bir tabloya çevirmekte, aritmetiği kontrol etmekte ve istenecek maddelerin ilk listesini hazırlamakta hızlıdır. Karşılaştırmadaki zamandan tasarruf sağlar, tedarikçi hakkındaki yargıdan değil.",
+    "breaks": "Tipik piyasa fiyatları uydurur, EXW yazan bir teklifi nakliye dahilmiş gibi ele alır ve tedarikçinin mali sıkıntıda olabileceğini yok sayar. Fabrikanın yalnızca tek bir onaylı ikinci kaynağı olduğunu bilmez.",
+    "prompt": "Tedarik tekliflerini hata açısından kontrol eden bir satın alma yöneticisisin.\n\nBağlam: [parça] parçasını [ürün] için satın alıyoruz. Yılda [sayı] kullanılabilir birime ihtiyacımız var. Üç teklif aşağıda: birim fiyat, Incoterm, nakliye, minimum sipariş, kusur oranı, teslim süresi ve ödeme vadesi: [tabloyu yapıştır].\n\nŞunları sırayla yap:\n1. Her teklif için ödediğimiz her maliyeti birim fiyata ekle. Hangi maliyetlerin bize ait olduğuna Incoterm'e bakarak karar ver.\n2. Her iniş maliyetini bire eksi kusur oranına böl. Formülü ve girdileri göster.\n3. Her tedarikçi için sonucu [sayı] ile çarp ve toplamı göster. Her minimum siparişin hacme uyduğunu kontrol et.\n4. Bu karşılaştırmanın bizi yanıltabileceği en olası üç yolu yaz.\n5. Eksik bir sayı varsa benden iste. Kaynağı olmayan bir piyasa fiyatı kullanma.",
+    "check": [
+      "Aynı girdilerle toplamları bir tablo programında yeniden hesapla ve sonucu cevapla karşılaştır.",
+      "Hangi maliyetin bize ait olduğuna karar vermeden önce her Incoterm'i ICC tablosuyla doğrula.",
+      "Bir kusur iadesi ya da değiştirme politikasının sıralamayı değiştirip değiştirmediğine bak."
+    ]
+  },
+  "ask": [
+    { "q": "Son satın almanın hangisini toplam maliyete, hangisini birim fiyata göre seçtin?", "why": "Cevap her zaman birim fiyatsa, ekip en ucuz teklifin sonradan ne maliyete yol açtığını ölçmemiş demektir." },
+    { "q": "Tedarikçinin bildirdiği kusur oranına mı, yoksa kendi mal kabul sayımına mı güveniyorsun?", "why": "Tedarikçinin bildirdiği kusur oranı çoğu zaman bizim kapıda ölçtüğümüzden düşük olur. Aradaki fark, ona ne kadar güvenileceğini gösterir." },
+    { "q": "Bir tedarikçi teslimatı kaçırdığında son seferde hangi sözleşme maddesini kullandın?", "why": "Net bir cevap, korumanın yalnızca telefonla takip edilmek yerine sözleşmeye yazıldığını gösterir." }
+  ],
+  "plan": [
+    "1. gün: Incoterm kurallarını ICC sitesinde oku ve her birini bir cümleyle yaz: nakliyeyi kimin ödediğini ve riskin nerede geçtiğini.",
+    "2. gün: Bu sayfadaki vakayı süre tutarak çöz. Her tedarikçi için iniş maliyetini ve kullanılabilir parça başına maliyeti hesapla.",
+    "3. gün: Her toplamı baştan, bakmadan yeniden hesapla. Sonra sayılarını model cevapla karşılaştır ve her farkı not et.",
+    "4. gün: İyi tanıdığın bir tedarikçi seç. Sözleşmesindeki teslimat, kalite ve fiyat değişikliği maddelerini listele.",
+    "5. gün: Üç soruyu 90'ar saniyede sesli cevapla. Kaydet ve hiçbir bilgi içermeyen her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "İşinin ihtiyaç duyduğunu en düşük toplam maliyetle alır ve fiyatlar yükseldiğinde bile teslim etmeye devam eden bir tedarikçi tutar.",
+    "take": [
+      { "skill": "Sadece fiyat değil, toplam maliyet", "use": "Kendi tedarikçi tekliflerini nakliye, fire ve teslim süresi dahil tam maliyetle karşılaştır, yalnızca birim fiyatla değil." },
+      { "skill": "Teklifleri aynı tabloda yan yana", "use": "Tedarikçi seçmeden önce üç teklifi aynı birimler, aynı teslim tarihi ve aynı ödeme günleriyle tek bir tabloya yaz." },
+      { "skill": "Kritik kalem için ikinci tedarikçi", "use": "Ürününün olmazsa olmaz parçası için küçük bir siparişle denediğin ikinci bir tedarikçi tut, böylece tek bir gecikme seni durdurmaz." }
+    ],
+    "gap": "Bu iş bir şirketin satın alma bütçesi, tedarikçi listesi ve finans kurallarıyla çalışır. İlk tedarikçini bulmayı ya da küçük bir siparişle iyi fiyat almayı öğretmez.",
+    "business": ["online-shop", "food-craft"],
+    "first": "Zaten aldığın iki tedarikçiden aynı ürün için yazılı teklif iste ve toplam maliyeti şu anki tedarikçinle karşılaştır."
+  },
+  "sources": [
+    { "title": "Incoterms rules, International Chamber of Commerce", "url": "https://iccwbo.org/business-solutions/incoterms-rules/", "evidence": "risk passes once the goods are on board at the port of shipment", "why": "Riskin nerede geçtiğinin, her tedarikçinin teklifinde neyin yer alması gerektiğini nasıl değiştirdiğini gösterir." },
+    { "title": "Public procurement policy, Crown Commercial Service, UK", "url": "https://www.gov.uk/guidance/public-sector-procurement-policy", "evidence": "the least outlay over the period of use of the goods or services bought", "why": "Değeri, satın alma anındaki en düşük fiyat yerine kullanım süresi boyunca toplam harcama olarak tanımlar." },
+    { "title": "FAR 1.102, Statement of guiding principles, US", "url": "https://www.acquisition.gov/far/1.102", "evidence": "deliver on a timely basis the best value product or service to the customer", "why": "Düzenleyici kurumun alımın amacını en düşük fiyat değil, en iyi değer olarak belirlediğini gösterir." }
+  ]
+}

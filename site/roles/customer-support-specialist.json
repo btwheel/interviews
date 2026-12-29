@@ -1,0 +1,337 @@
+{
+  "id": "customer-support-specialist",
+  "title": "Customer Support Specialist",
+  "also": [
+    "Support Specialist",
+    "Customer Support Agent",
+    "Technical Support Specialist"
+  ],
+  "line": "Answers customers quickly and correctly, and turns each problem into a clear report that engineering can act on.",
+  "real": "They are the first person a frustrated customer reaches. A good specialist knows which replies end the conversation and which start a second one, spots an outage across unrelated tickets, and knows when a refund is owed by law or by policy. The work is judgement under time pressure, not a script.",
+  "levels": {
+    "junior": "Answers tickets from the queue with approved macros and the help center. Checks the customer's plan and account before replying, and escalates what it cannot solve with a complete note.",
+    "mid": "Handles hard cases alone: billing disputes, data problems and bug reports. Writes clear reproduction steps, sets the right priority, and follows up until the customer confirms the fix works.",
+    "senior": "Leads triage for the team. Spots patterns across tickets, such as one outage, one broken release or one confusing price page. Changes macros, help articles and escalation rules, and measures the result."
+  },
+  "rounds": [
+    {
+      "name": "Recruiter call",
+      "tests": "Whether you stayed calm and kind with an angry customer, and whether you can describe the result clearly.",
+      "prepare": "One difficult ticket you closed: what the customer said, what you did first, and how the conversation ended."
+    },
+    {
+      "name": "Ticket triage case",
+      "tests": "How you order a queue by impact, waiting time and promise, and how you decide what to answer first.",
+      "prepare": "Practise with six messages from one morning. Give each one a priority before you read the model answer."
+    },
+    {
+      "name": "Written reply test",
+      "tests": "Your tone and clarity in writing: a clear answer, a promise you can keep, and no blame.",
+      "prepare": "Write three replies to one angry message: one short, one with a refund and one that says no. Read each aloud."
+    },
+    {
+      "name": "Bug report round",
+      "tests": "How you turn a customer's words into steps, a device, a version and an expected result that a developer can reproduce.",
+      "prepare": "Take a messy ticket, ask three questions, and write the report in five lines: steps, expected, actual, device and frequency."
+    },
+    {
+      "name": "Manager round",
+      "tests": "How you handle a policy you disagree with, and what you do when a macro gives a wrong answer.",
+      "prepare": "One case where a policy hurt a customer. What you asked, who you told, and what changed afterwards."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "First response time",
+      "how": "Time from the customer's message to the first human reply, counted in business hours for each plan.",
+      "trap": "Automatic acknowledgement emails lower this number, while the customer still waits for an answer."
+    },
+    {
+      "name": "Resolution time",
+      "how": "Time from the first message to the moment the customer confirms the problem is solved, or the ticket closes after a set silence.",
+      "trap": "Closing a ticket after one reply makes the number look good, while the customer comes back in a new ticket."
+    },
+    {
+      "name": "Satisfaction score",
+      "how": "Share of rated replies that customers marked as satisfied, divided by all replies that were rated in the period.",
+      "trap": "Only a few customers rate, and they are often the most angry or the most happy, so the average can mislead."
+    },
+    {
+      "name": "Reopen rate",
+      "how": "Tickets the customer reopened within a set time after closing, divided by all tickets closed in the same period.",
+      "trap": "A low reopen rate can mean the problems were solved, or that customers gave up and went elsewhere."
+    }
+  ],
+  "words": [
+    {
+      "term": "Macro",
+      "meaning": "A saved reply with placeholders for the name, the plan and the steps. It saves time, and it must still be checked before it is sent."
+    },
+    {
+      "term": "Escalation",
+      "meaning": "Passing a ticket to a team with more access or skill, with a note that says what was already tried."
+    },
+    {
+      "term": "Triage",
+      "meaning": "Sorting the queue by impact, urgency and promise, so that the most damaging problems get answered first."
+    },
+    {
+      "term": "SLA",
+      "meaning": "Service level agreement: the time promised for a reply or a fix, usually set by plan or by contract."
+    },
+    {
+      "term": "Reproduction steps",
+      "meaning": "The exact actions, device and version that make a bug happen again, so a developer can see it for themselves."
+    },
+    {
+      "term": "Root cause",
+      "meaning": "The underlying reason for a problem. A real fix removes it, while a workaround only hides it."
+    },
+    {
+      "term": "Workaround",
+      "meaning": "A way for the customer to get past a problem for now, while the real fix is still being built."
+    },
+    {
+      "term": "Refund",
+      "meaning": "Money returned for a purchase, given by policy, by contract or by law, depending on the customer and the country."
+    },
+    {
+      "term": "Ticket tag",
+      "meaning": "A label on a ticket, such as bug or billing, that lets the team count topics and see patterns over time."
+    },
+    {
+      "term": "Incident",
+      "meaning": "An event where a service is down or badly degraded for many customers, which needs one shared message to all of them."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "A customer writes in anger. What do you write in your first reply?",
+      "listening": "Names the problem in specific words, says what happens next, and avoids blame or defensiveness.",
+      "answer": "I start by naming the problem in the customer's own words, so they know I read it. For example: you were charged twice this morning and you need the money back before Friday. Then I say what I am doing now and when they will hear from me next. I do not write 'I understand your frustration' and move on, and I do not defend the company. If I can fix it, I say how. If I cannot, I say who can, and I give them a time. I check the account first, so I do not promise a refund that the plan does not give, and I do not miss one the law requires. I end with one question I need answered, not five. A short, specific reply usually calms a customer faster than a long one with an apology in every line.",
+      "followups": [
+        "The customer replies in capital letters and insults you. What now?",
+        "When do you hand the message to a manager?"
+      ],
+      "redflag": "Opens with a long apology and a template paragraph that never mentions the actual problem."
+    },
+    {
+      "level": "junior",
+      "q": "How do you use a macro without sounding like a robot?",
+      "listening": "Checks the placeholders, adds one line that fits this customer, and removes text that does not apply.",
+      "answer": "A macro is a starting point. Before I send it, I read it as if I were the customer. I check that every placeholder is filled, that the name is right, and that the plan named in the text is the plan on the account. Then I delete any line that does not fit the case. A password macro that mentions a feature the customer does not use is worse than no macro. Next I add one sentence that applies only to this customer: the date they joined, the error they quoted, or the step where they got stuck. That one line tells them someone read the message. I keep the macro in the same order as the question, so they do not have to hunt for the answer. If a macro is wrong more than once, I tell the team lead, because a wrong macro sends the same wrong answer to every customer who asks.",
+      "followups": [
+        "A customer asks something the macro does not cover. What do you do?",
+        "How do you keep your macros from going out of date?"
+      ],
+      "redflag": "Sends the macro unchanged to every customer, including those whose plan it does not describe."
+    },
+    {
+      "level": "junior",
+      "q": "A customer says the app crashes, but cannot say when. What do you do?",
+      "listening": "Asks short, specific questions, collects the device and version, and writes a clear note for the developer.",
+      "answer": "I ask for three things that are easy to answer: the device and the operating system version, the app version from the settings screen, and the last thing they did before the crash. If they can, I ask for a screenshot or a short screen recording. If they cannot tell me when it happens, I check our crash reports for their account and their version, because the app may already have logged it. Then I write the note for engineering in five lines: steps, expected result, actual result, device and version, and how often it happens. I do not write 'it does not work'. I tell the customer what I sent, what happens next, and that they do not need to do anything else. If I find the same crash in other tickets, I tag them together, so the team sees one bug and not several small ones.",
+      "followups": [
+        "The customer will not send anything. What do you do?",
+        "How do you know two crashes are one bug and not two?"
+      ],
+      "redflag": "Closes the ticket because the customer cannot reproduce it, or sends it to engineering with no version and no steps."
+    },
+    {
+      "level": "mid",
+      "q": "Two customers report the same problem within an hour. How do you find out whether it is a pattern?",
+      "listening": "Groups tickets by symptom and time, checks the status page, and raises an incident only with evidence.",
+      "answer": "I look at the time and the symptom together. Two tickets in one hour with the same error text are a signal, but not yet proof. I search the queue for the error text, the feature name and the region, and I look at tickets from the last hour, not only the open ones. I check the status page and the monitoring dashboard with the engineer on call. If several accounts from different plans or regions share the error, I call it an incident and tell the team lead. If the tickets share one customer or one browser, it is probably local. I write the pattern in the incident channel, with the count and the first time it was seen, and I reply to each customer in the same words. Once the pattern is confirmed, the rest of the queue becomes the same work, so everyone uses one message.",
+      "followups": [
+        "The engineer says it is not their problem. What do you say?",
+        "What do you tell customers while nobody knows the cause?"
+      ],
+      "redflag": "Answers every ticket one by one for an hour and never searches for the common cause."
+    },
+    {
+      "level": "mid",
+      "q": "A customer asks for a refund after thirty days, but the policy says fourteen. What do you do?",
+      "listening": "Knows the policy and the law, checks the facts, and escalates a refund that the law may require.",
+      "answer": "First I check the facts: when the subscription started, when the customer asked to cancel, and what they used. Then I check the policy. If the customer is a consumer in the European Union, the law may give them a right to withdraw within fourteen days of signing up for a service, and the company must refund the payments within fourteen days of learning about the withdrawal. That can be longer than our policy, so I do not reject the request on the policy alone. I escalate to the team that owns refunds, with the facts and my reading of the rule, and I ask them to confirm, including any part already used. Meanwhile I tell the customer that I am checking and when they will hear from me. I do not promise the refund before the decision. Paying a refund the law requires is not a favour, and refusing one it requires is a legal risk.",
+      "followups": [
+        "The customer used the product every day for two weeks. Does that change the answer?",
+        "Who on your team should make the decision?"
+      ],
+      "redflag": "Refuses on the policy alone without checking the law, or promises the refund before anyone has checked."
+    },
+    {
+      "level": "mid",
+      "q": "A customer's data went to the wrong account. How do you handle the first hour?",
+      "listening": "Stops further exposure, escalates at once, and keeps the message to facts without guessing the cause.",
+      "answer": "First I make sure no one else can see the data. I ask the engineer on call to lock the account or stop the sync, and I write down the time. Then I escalate to the security or privacy owner, because a data exposure can carry legal duties with deadlines, and those people decide what counts. I write to the customer only with facts we can stand behind: which data, whose account, when we found it and what we have done so far. I do not say it was a hack or a mistake until the team has checked. I do not promise that nothing else was seen. I keep a log of every step, with the time and the name of the person who did it. The worst reply is a fast guess that turns out wrong. The second worst is a slow reply that the customer hears about from someone else.",
+      "followups": [
+        "The customer asks for the names of everyone who saw the data. What do you do?",
+        "What if the security owner is not reachable?"
+      ],
+      "redflag": "Writes a reassuring reply that says nothing was exposed, before anyone has checked the logs."
+    },
+    {
+      "level": "senior",
+      "q": "How do you tell whether a support problem is really a product problem?",
+      "listening": "Uses tags, reopen rates and first-contact resolution, and reads the tickets rather than trusting the numbers alone.",
+      "answer": "I start with the tags. If one tag grows in a week, I read ten tickets from it, because the growth may come from a campaign or a changed price page, not from the product. Then I look at the reopen rate by topic. A topic with many reopens usually means the first answer was wrong or the fix was a workaround. Next I check first-contact resolution, meaning how often one reply solves the case. Low numbers on one feature point to a confusing screen or a wrong help article. I then compare the topic with the release notes and the status history. If the same topic appears across plans and regions, the product is the likely cause. My report to product names the feature, the count, two example tickets and what I think the customer expected. I do not call it a bug until engineering agrees.",
+      "followups": [
+        "How do you show product that the problem is worth fixing?",
+        "What if product says the complaints come from a small group of customers?"
+      ],
+      "redflag": "Reports the tag count alone, with no reading of the tickets and no link to the release that changed the behaviour."
+    },
+    {
+      "level": "senior",
+      "q": "How do you set up a support team so that the queue does not swallow it?",
+      "listening": "Plans capacity, sets targets by tier, and separates routine work from work that needs judgement.",
+      "answer": "I start with the arrival pattern: how many tickets come in each hour, and which of them need a person. Routine questions should go to self-service, macros or the status page, so the team keeps its time for cases that need judgement. I set response targets by plan and by type, and I write them down, because a target nobody can see is a promise nobody keeps. I split the queue into tiers, such as general, technical and billing. Each tier has an owner and an escalation route. I measure the wait in each tier, not one average for the team, because an average hides a long wait for one group. When the queue grows, I first check for a shared cause, such as an outage or a release, before I add people. Hiring fixes a capacity problem. It does not fix a product problem, and a bigger team will only answer the same tickets faster.",
+      "followups": [
+        "How often do you change the targets?",
+        "What do you do when a large customer demands a faster reply than its plan gives?"
+      ],
+      "redflag": "Solves the queue by adding people, without checking why the same questions keep coming back."
+    },
+    {
+      "level": "senior",
+      "q": "What would you change first if you joined a support team with high volume and low satisfaction?",
+      "listening": "Starts with the causes of the tickets and the first reply, not with tools or a new scoring system.",
+      "answer": "I would not start with new tools. I would read a sample of two hundred recent tickets and sort them by cause. Usually a small number of causes produce most of the volume: a confusing setting, a missing help article, a billing rule nobody explains, or a bug that returns after each release. I would fix the top causes in order, with the owner who can change them. Then I would read the first reply. If it asks for information the customer already gave, the team needs a better intake form or a clearer macro. I would measure satisfaction by cause as well as in total, because a good overall score can still hide failure for the customers with the worst problems. Only after that would I look at staffing, the scoring system or the software. A tidy queue that answers the wrong question still leaves customers unhappy.",
+      "followups": [
+        "Which cause would you fix first if engineering had no time?",
+        "How would you know the change worked after one month?"
+      ],
+      "redflag": "Starts by buying new help desk software or changing the score, without reading a single ticket."
+    }
+  ],
+  "case": {
+    "title": "Six messages, one outage",
+    "minutes": 35,
+    "brief": "You start on the support queue of a company that sells invoicing software to small businesses in the European Union. It is 09:00 on Monday, and you have one hour before the team meeting. Business plans get a first reply within four hours. Starter and Pro plans get one within a working day. The terms give every new customer a full refund within 14 days. The table lists the six open messages. No one has answered any of them yet.",
+    "table": {
+      "head": [
+        "Customer",
+        "Waiting",
+        "Message",
+        "Plan"
+      ],
+      "rows": [
+        [
+          "Customer 1",
+          "40 minutes",
+          "Our whole team cannot log in since 08:10. Invoices are due today.",
+          "Business, 12 seats"
+        ],
+        [
+          "Customer 2",
+          "25 minutes",
+          "Login fails with error 503 for us too. Is it you or us?",
+          "Starter, 1 seat"
+        ],
+        [
+          "Customer 3",
+          "5 days",
+          "I signed up nine days ago and asked to cancel five days ago. You still charged me. Refund me or I go to my bank.",
+          "Pro, annual, 480 €"
+        ],
+        [
+          "Customer 4",
+          "1 day",
+          "Can you change the company name on my invoices? Thank you!",
+          "Starter, 1 seat"
+        ],
+        [
+          "Customer 5",
+          "2 hours",
+          "The sync button does nothing in Safari. It works in Chrome. Is this a bug?",
+          "Pro, 3 seats"
+        ],
+        [
+          "Customer 6",
+          "4 days",
+          "Your help page says I can export as CSV. I only see PDF.",
+          "Business, 5 seats"
+        ]
+      ]
+    },
+    "ask": "In what order do you answer them, and what do you write first to the angry customer?",
+    "points": [
+      "Sees that Customers 1 and 2 describe one outage with error 503, and answers them as one incident.",
+      "Asks for a status page update and sends the same text to everyone who writes next, instead of answering one by one.",
+      "Applies the 14-day refund in the company's own terms to Customer 3, who asked on day four and is owed the money.",
+      "Writes the refund reply with facts, a date and no blame, and confirms the date with billing before promising it.",
+      "Notices that Customer 6 is on a business plan and has waited four days against a four-hour target.",
+      "Ends with an order and a time: outage, refund and Customer 6 before the meeting, Customers 4 and 5 after it."
+    ],
+    "model": "I start with the outage. Customers 1 and 2 describe the same failure from the same morning, so it is one incident. I tell the engineer on call, ask for a status page update, and send both the same text: what we know, that the team is working on it, and when the next update comes. Then I write to Customer 3. They signed up nine days ago and asked to cancel on day four. Our terms give a full refund within 14 days, so this is owed, not a favour. I ask billing for the payment date, and then I send this:\n\nYou are right to be angry. You asked to cancel on day four, and we did not answer. Your refund of 480 euros is approved and leaves our account on [date]. I will write to you that day to confirm it.\n\nI do not blame the billing system, and I do not ask why they cancelled. Customer 6 is third. It is a quiet message, but a business plan has waited four days against a four-hour target. I check the export screen, answer, and report the help page if it is wrong. All three go out before the meeting. Then I send Customer 5 a workaround, Chrome, and file the bug with steps. Customer 4 gets the name change and an apology for the wait.",
+    "trap": "Many candidates answer the angriest message first, which is the refund. But the outage hits every customer who logs in, and one incident update answers Customers 1 and 2 and everyone who writes in the next hour."
+  },
+  "proof": [
+    "A macro library you cleaned: the macros you removed, the ones you rewrote, and the reply time before and after.",
+    "A bug report you wrote that a developer fixed: the steps, the device and version, and the number of tickets it covered.",
+    "A difficult reply you sent: the customer's first message, your reply with names removed, and what happened next."
+  ],
+  "ai": {
+    "helps": "AI is good at grouping tickets by symptom, drafting a first reply in a calm tone, and turning a long thread into five lines for a bug report. It saves time on writing, not on deciding what to say.",
+    "breaks": "It promises refunds, features and dates the company does not offer, writes a warm reply that blames the customer for a setting, and treats two different bugs as one because their words are similar. It cannot see the status page.",
+    "prompt": "You are a senior support lead who reviews replies before they are sent.\n\nContext: we sell [product] to [customer type]. Our plans are [list each plan and what it includes]. Our refund rule is [rule]. Our known issues today are: [list them, or write none].\n\nThe customer wrote this: [paste the message]. Their plan is [plan]. They have waited [time].\n\nDo this in order:\n1. Name what the customer needs right now, in one sentence.\n2. Check the message against the plan and the known issues. Say what you cannot confirm.\n3. Write a reply of at most [number] sentences. Name the problem in the customer's words, say what happens next and when.\n4. List every promise in the reply that I must check before I send it.\n\nIf a fact is missing, ask me. Do not promise a refund, a date or a fix that is not in the context.",
+    "check": [
+      "Read the reply as the customer would, and remove any promise you cannot find in the policy or on the status page.",
+      "Check the amount, the date and the plan against the account itself, not against the AI's summary of it.",
+      "Ask the AI to group the last ten tickets by cause, then check three of the groups yourself before you trust them."
+    ]
+  },
+  "ask": [
+    {
+      "q": "What is the first reply target for each plan, and who is told when it is missed?",
+      "why": "The answer shows whether the targets are real and whether anyone acts when one is missed."
+    },
+    {
+      "q": "Who decides refunds, and how long does a decision take?",
+      "why": "A slow refund owner turns a small problem into a complaint. The answer shows how the team handles money."
+    },
+    {
+      "q": "When a bug is found, who writes the report to engineering?",
+      "why": "If the answer is nobody, reports arrive as angry messages, and engineering learns to ignore them."
+    }
+  ],
+  "plan": [
+    "Day 1: Read the help center of a product you pay for. Write down three articles that are wrong, unclear or missing, and the question each one should answer.",
+    "Day 2: Solve the case on this page with a timer. Then set the priorities again without looking at the model answer.",
+    "Day 3: Write two stories from your own work: one angry customer you calmed and one bug report that led to a fix, each with the steps you took.",
+    "Day 4: Write three replies to one angry message: a short one, one with a refund and one that says no. Read each aloud and cut the words that blame.",
+    "Day 5: Answer three questions aloud in ninety seconds each, record yourself, and remove every sentence a customer would not understand."
+  ],
+  "own": {
+    "line": "A customer support specialist learns which reply ends a conversation, which starts a second one, and when a refund is owed by policy.",
+    "take": [
+      { "skill": "First reply that ends it", "use": "Name what happened, say what you will do, and give a time for the next update. Silence makes customers open a second ticket." },
+      { "skill": "Outage pattern check", "use": "When two tickets describe one problem within an hour, check the status page and the error log before you answer. One outage often hides behind unrelated complaints." },
+      { "skill": "Knowing the refund rule", "use": "Know each plan's refund window and quote it with the date. A legal right can be longer than the policy, so check it before you refuse." }
+    ],
+    "gap": "Support work teaches you to calm a customer and to spot patterns in tickets. It does not teach you to decide what the product should do, or to sell an upgrade honestly.",
+    "business": ["niche-software", "online-shop"],
+    "first": "Write one calm reply to an angry message you once sent to a shop or app, and keep it as a template with the time for the next update."
+  },
+  "sources": [
+    {
+      "title": "Customer Service Representatives, O*NET OnLine, US Department of Labor",
+      "url": "https://www.onetonline.org/link/summary/43-4051.00",
+      "evidence": "Refer unresolved customer grievances to designated departments for further investigation.",
+      "why": "Lists the measured tasks of the job, including refunds, records of each contact and escalation."
+    },
+    {
+      "title": "Support Team Handbook, GitLab Handbook",
+      "url": "https://handbook.gitlab.com/handbook/support/",
+      "evidence": "When a customer is losing productivity, take action with the same urgency you’d have if GitLab were losing productivity.",
+      "why": "Shows how a software company writes down its support duties, priorities and workflows in public."
+    },
+    {
+      "title": "Directive 2011/83/EU, consumer rights, EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+      "evidence": "The trader shall reimburse all payments received from the consumer, including, if applicable, the costs of delivery",
+      "why": "Gives consumers a right to withdraw from online purchases. It does not cover a company that buys for its business, so check who the customer is."
+    }
+  ]
+}

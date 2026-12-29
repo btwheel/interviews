@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir Pod'u doğru probe'lar, limit'ler ve secret referansları ile yazabilir; konteyner hata verdiğinde her parçanın ne yaptığını anlatabilirsin.",
+    "know": [
+      "Bir Pod'daki konteynerler aynı network namespace'i paylaşır; birbirlerine localhost üzerinden ulaşır ve aynı portu dinleyemezler.",
+      "Bir Service, Pod'ları label ile seçer. Bir label'daki yazım hatası Service'i sıfır endpoint'le bırakır ve trafik, Service'in kendisinde bir hata olmadan başarısız olur.",
+      "Bir konteynerin yazılabilir dosya sistemi yeniden başlatmada kaybolur. Kalıcı olması gereken dosyalar bir volume'a, loglar ise platformun topladığı stdout'a gider.",
+      "CrashLoopBackOff, konteynerin sürekli çıktığı ve kubelet'in her yeniden başlatmadan önce daha uzun beklediği anlamına gelir. kubectl logs --previous son çalışmanın çıktısını gösterir.",
+      "500m'lik bir CPU limiti, 100 milisaniyelik her periyotta bir kota olarak uygulanır; böylece konteyner ortalama yarım core kullanabilir. Konteyner ölmez, yavaşlar."
+    ],
+    "task": "Parolalı bir veritabanı URL'sine ve bir TLS sertifika dosyasına ihtiyaç duyan bir web servisi için Deployment yaz. Parola asla git'te olmamalı, image sabitlenmeli ve probe'lar servisin gerçekten ihtiyaç duyduğu şeyle eşleşmeli. Her alanı açıkla.",
+    "strong": "Parola bir Secret'ta durur ve konteyner bunu secretKeyRef ile DATABASE_URL'e okur; böylece değer manifest'te bulunmaz. Sertifika, uygulamanın başlangıçta yüklediği salt okunur bir dosya olarak mount edilmiş bir Secret'tır. Image digest ile sabitlenir; böylece her Pod aynı baytları çalıştırır. Readiness probe, servisin hizmet verebildiğini kontrol eden bir endpoint'i çağırır; liveness probe ise yalnızca process'in yanıt verdiğini kontrol eder, böylece yavaş bir veritabanı Pod'u yeniden başlatmaz. Request'ler ve bellek limitleri tahminlerle değil, ölçülen kullanıma göre ayarlanır. Bir ortam değişkeninin, Secret değiştiğinde değişmediğini not ederim; bu yüzden bir döndürme için bir rollout gerekir.",
+    "trap": "Latest tag'i kullanmak, parolayı bir ConfigMap'te tutmak ya da liveness probe'u veritabanına yöneltmek."
+  },
+  "mid": {
+    "bar": "Bir rollout'u, onu durduran sayılarla tasarlarsın; kesinti ve ölçekleme limitlerini koyarsın ve bir node drain'i ya da trafik artışı sırasında her ayarın ne yaptığını açıklarsın.",
+    "know": [
+      "maxSurge ve maxUnavailable, rolling update'in hızını belirler. 10 replika ile maxUnavailable 0 ve maxSurge 2, iki yeni Pod başlarken 10'unun da hizmet vermeye devam etmesini sağlar.",
+      "Bir PodDisruptionBudget, node drain gibi gönüllü tahliyeleri sınırlar. Çökmeleri durdurmaz ve çok sıkı bir budget, bir yükseltmeyi süresiz engelleyebilir.",
+      "Horizontal Pod Autoscaler, ölçeği küçültmeden önce varsayılan olarak 300 saniyelik bir stabilizasyon penceresini bekler; böylece kısa bir trafik düşüşü kapasiteyi kaldırmaz.",
+      "terminationGracePeriodSeconds varsayılan olarak 30 saniyedir. Süre dolduğunda hâlâ çalışan bir process öldürülür; bu yüzden uzun bir iş daha uzun bir grace period ya da temiz bir drain ister.",
+      "Bir Ingress ya da Service, bir Pod sonlanmaya başladıktan sonra kısa bir süre daha ona trafik gönderebilir; bu yüzden bir preStop gecikmesi ya da kısa bir drain, rollout sırasında hataları önler."
+    ],
+    "task": "Bir öneri modeli, 30 dakika içinde kullanıcıların yüzde 10'una gitmeli. Servis eski sürümün 10 Pod'unu çalıştırıyor. Trafik bölmesini, rollout adımlarını, devam ettiren ya da geri alan kapıyı tanımla ve yeni sürüm daha yavaş ama hata göstermiyorsa ne yapacağını söyle.",
+    "strong": "Yeni sürümü kendi küçük replika sayısıyla ayrı bir Deployment olarak çalıştırırım ve yüzde 10 trafiği ingress ya da mesh'te bir ağırlıkla gönderirim; replika sayısıyla değil, çünkü 10 Pod'un yüzde 10'u kesin bir bölme değildir. Adımlar yüzde 1, 5 ve 10'dur; her biri 10 dakika tutulur. Kapı, canary ve baseline'ı aynı pencerede hata oranı ve p99 gecikme açısından karşılaştırır ve canary belirlenen payın ötesinde kötüyse geri alır. Hatasız ama daha yavaş bir canary yine bir gerilemedir; bu yüzden p99 hatalarla aynı ağırlığı taşır ve ilerlemek yerine mevcut adımda beklerim. Pencere kapanana kadar eski Deployment'ı çalışır tutarım.",
+    "trap": "Trafiği replika sayısına göre bölmek ya da yüzde ile ama metrik, pencere ya da eşik olmadan canary çalıştırmak."
+  },
+  "senior": {
+    "bar": "Maliyeti ve hatayı birlikte kontrol edersin: request'leri ölçülen yüzdelik değerlerden boyutlandırır, canary kanıtını doğru baseline'a göre okur ve elindeki veriyle her rollback'in mümkün kalmasını sağlarsın.",
+    "know": [
+      "Dünkü baseline ile karşılaştırılan bir canary, trafik şeklini kod değişikliğiyle karıştırır. İkisini aynı zaman penceresinde karşılaştır; yoksa günlük bir tepe, gerileme gibi görünür.",
+      "Hata oranının yüzde 0,1'den 0,2'ye yükseldiğini tespit etmek, her koldan yaklaşık 20.000 istek gerektirir. Küçük bir canary küçük bir gerilemeyi kanıtlayamaz.",
+      "Kullanımın 95. yüzdeliğinin çok üstüne ayarlanmış bir bellek request'i kapasiteyi boşa çıkarır. p95'te 300 MiB kullanan bir Pod için 2 GiB request, o node'daki başka hiçbir Pod'un kullanamayacağı belleği ayırır.",
+      "Mount edilmiş bir Secret, Kubernetes onu senkronize ettiğinde yerinde güncellenir; ama bir Secret'tan gelen ortam değişkeni, konteyner yeniden başlayana kadar aynı kalır. Döndürme planı hangisini kullandığına bağlıdır.",
+      "Hedef cluster'da kaldırılmış bir API sürümü kullanan manifest'ler uygulanamaz; bu yüzden yükseltme başlamadan önce depoyu o sürüme karşı tara."
+    ],
+    "task": "Altmış node üzerinde üç servis çalışıyor. Her servisin bellek request'i, limit'i ile eşit, 2 GiB olarak ayarlanmış; ama çoğu yaklaşık 300 MiB kullanıyor. Bir batch servisi geceleri 1,8 GiB'e çıkıyor. Cluster autoscaler geçen ay 12 node ekledi ve maliyet yüzde 40 arttı. OOM kill'e yol açmadan request'leri ve limit'leri doğru boyutlandır.",
+    "strong": "Maliyeti request'ler belirler, çünkü scheduler onları ayırır ve her biri 2 GiB olduğunda 300 MiB'lik bir iş yükü rezervasyonunun çoğunu boşa çıkarır. 14 günlük konteyner bellek kullanımını okur ve her request'i 95. yüzdelik artı bir marjla, limit'i gözlenen tepenin üstünde olacak şekilde ayarlarım. Batch servisini kendi node pool'una bir taint ile taşırım; böylece gece tepesi, gündüz paylaşılan node'larda ölçek artışını zorlamaz. Sayıları kontrol etmek için Vertical Pod Autoscaler'ı öneri modunda çalıştırırım. Değişiklikten sonra bir hafta OOMKilled olaylarını izlerim, çünkü düzeltme yalnızca hiçbir konteyner yeniden başlamazsa gerçektir.",
+    "trap": "Maliyet düzeltmesi olarak her request'i limit'ine eşitlemek ya da hiçbir şey için ayrılmış bir bellek request'ini karşılamak için node eklemek."
+  },
+  "questions": [
+    {
+      "q": "Bir Deployment ile bir Pod arasındaki fark nedir?",
+      "level": "junior",
+      "listening": "Aday, zamanlanan birimi ve onu ayakta tutan controller'ı bilir.",
+      "answer": "Pod, Kubernetes'in zamanladığı en küçük birimdir: aynı network namespace'i ve volume'ları paylaşan bir veya daha fazla konteyner ve bir node üzerinde birlikte yaşayıp ölen. Deployment ise aynı Pod'lardan oluşan bir kümeyi ayakta tutan bir controller'dır. Onları bir template'ten ReplicaSet aracılığıyla oluşturur; bir Pod kaybolursa ReplicaSet bir tane daha oluşturur. Template değişirse yeni bir ReplicaSet oluşur ve Deployment, rollout ayarlarını kullanarak trafiği eski Pod'lardan yenilere taşır. Pod'ları elle nadiren oluşturursun, çünkü çıplak bir Pod'un node'u kaybolursa yeniden zamanlanmaz.",
+      "followups": [
+        "Çıplak bir Pod'un node'u kaybolursa ne olur?",
+        "Bir Deployment önceki sürümünü nerede tutar?"
+      ],
+      "redflags": [
+        "Bir Pod'un bir konteynerle aynı şey olduğunu söyler",
+        "Bir Deployment'ı düzeltmek için production'da Pod'ları elle düzenler"
+      ]
+    },
+    {
+      "q": "kubectl rollout undo ne yapar, neyi geri almaz?",
+      "level": "junior",
+      "listening": "Aday, Kubernetes nesnesini onun dışında yaşayan state'ten ayırır.",
+      "answer": "Rollout undo, Deployment'ı önceki pod template'ine geri alır; böylece önceki ReplicaSet ölçeği büyütür ve yenisi küçülür. Image'ları, ortamı ve kaynak ayarlarını eski haline döndürür. Veritabanı migration'ını, yeni sürümün zaten yayınladığı bir mesajı, dışarıdaki değişmiş bir ayarı ya da yeni sürümün yazdığı veriyi geri almaz. Bunların kendi rollback'i gerekir; bu yüzden şema değişikliği olan bir release'in expand ve contract planına ihtiyacı vardır. Undo'dan sonra rollout durumunu kontrol eder ve hata oranının baseline'a döndüğünü doğrularım; çünkü geri alınmış bir template servisin sağlıklı olduğunu kanıtlamaz.",
+      "followups": [
+        "Kubernetes varsayılan olarak kaç eski revizyon tutar?",
+        "Önceki image'ın o zamandan beri kaldırılmış bir Secret'a ihtiyacı varsa ne yapardın?"
+      ],
+      "redflags": [
+        "Rollout undo'nun veritabanını geri yüklediğini söyler",
+        "Undo'dan sonra servisi kontrol etmez"
+      ]
+    }
+  ]
+}

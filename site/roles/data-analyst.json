@@ -1,0 +1,344 @@
+{
+  "id": "data-analyst",
+  "title": "Data Analyst",
+  "also": [
+    "Business Analyst, Data",
+    "Product Analyst",
+    "Analytics Engineer"
+  ],
+  "line": "Turns a business question into a number that is defined well enough to act on.",
+  "real": "They are not hiring someone who writes the longest SQL. They want a person who asks what decision the number will change, writes down what the number counts, and notices when a true-looking chart answers a different question.",
+  "levels": {
+    "junior": "Writes clean queries for questions that someone else has defined. Checks row counts, joins and filters, and says what the result can and cannot show before it goes to a meeting.",
+    "mid": "Owns a set of metrics for one team, such as sales or product use. Agrees the definitions with the owners, catches the difference between the dashboard and the finance report, and keeps the metric list short.",
+    "senior": "Decides which numbers the company reports and which it stops reporting. Designs the metric layer that others share, and tells leaders when a number is too weak to support the decision they want to make."
+  },
+  "rounds": [
+    {
+      "name": "SQL test",
+      "tests": "How you join tables without duplicating rows, and how you check that a result is right.",
+      "prepare": "Practise a join between a customer table and an orders table. Count the rows before and after the join."
+    },
+    {
+      "name": "Metric case",
+      "tests": "How you define a metric with the business, and which edge cases you name before you calculate.",
+      "prepare": "Pick one number from your work and write its definition in five lines, including what it leaves out."
+    },
+    {
+      "name": "Dashboard review",
+      "tests": "Whether you can read a chart critically: the period, the filter, the axis and the missing data.",
+      "prepare": "Take a public dashboard and write three questions that it cannot answer."
+    },
+    {
+      "name": "Stakeholder conversation",
+      "tests": "How you find the question behind the request, and how you say no to a wrong chart politely.",
+      "prepare": "Prepare one story where the first request was a chart, but the real question was a decision."
+    },
+    {
+      "name": "Head of data round",
+      "tests": "Whether you can choose what to measure this quarter, and handle a number that someone in charge dislikes.",
+      "prepare": "Bring one metric you stopped reporting, and the reason you gave to the people who used it."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Conversion rate",
+      "how": "Users who finished the step, divided by users who could have started it, in the same period and with the same filters.",
+      "trap": "A wider denominator, such as all visitors instead of checkout visitors, makes a normal month look like a collapse."
+    },
+    {
+      "name": "Weekly active users",
+      "how": "Distinct users with at least one qualifying event in a seven day window, counted once each.",
+      "trap": "If the app fires an event on every open, users who only open it still count, so the number grows while real use falls."
+    },
+    {
+      "name": "Net revenue retention",
+      "how": "Revenue this month from customers who paid last month, divided by what those same customers paid last month.",
+      "trap": "A few large upgrades can hide many cancellations, so the rate looks healthy while most customers leave."
+    },
+    {
+      "name": "Median order value",
+      "how": "The middle order value of the period, with the half above and the half below it.",
+      "trap": "The average moves with a few large orders, so one big corporate deal looks like a trend in buying behaviour."
+    }
+  ],
+  "words": [
+    {
+      "term": "Metric definition",
+      "meaning": "The exact rule for a number: what counts, what is left out, and over which period."
+    },
+    {
+      "term": "Denominator",
+      "meaning": "The number under the line in a rate. A change in it can move the rate with no change in behaviour."
+    },
+    {
+      "term": "Dimension",
+      "meaning": "An attribute that you split data by, such as device, country or acquisition channel."
+    },
+    {
+      "term": "Segment",
+      "meaning": "A group of users who share one value of a dimension, such as all mobile visitors in April."
+    },
+    {
+      "term": "Simpson's paradox",
+      "meaning": "A trend that holds in every group but reverses in the total, because the size of each group changed."
+    },
+    {
+      "term": "Mix shift",
+      "meaning": "A change in the share of each group, which moves an overall average even when no group changed."
+    },
+    {
+      "term": "Funnel",
+      "meaning": "The ordered steps that a user takes toward a goal, with the number of users lost at each step."
+    },
+    {
+      "term": "Semantic layer",
+      "meaning": "A shared place where a metric is defined once and reused by every report and tool that needs it."
+    },
+    {
+      "term": "Cohort",
+      "meaning": "A group of users who share a start date, followed over time to see how they behave."
+    },
+    {
+      "term": "Data lineage",
+      "meaning": "The record of where a number came from, which tables and transformations produced it."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "How would you define a conversion rate so that two teams get the same number?",
+      "listening": "Numerator, denominator, time window, duplicate rule and filters, written down.",
+      "answer": "I write the definition before I calculate anything. The numerator is the number of users who completed the checkout. The denominator is the number of users who reached the checkout page, not all visitors. The period is the calendar month, based on the time zone of the company. A user who checks out twice counts once. I exclude internal test accounts and orders that are later refunded. Then I write the definition in the metric list, next to the owner's name. When two teams disagree, they usually use different denominators, so I ask which one they mean before I argue about the number. Once the definition is written, the disagreement becomes a question of fact, and that is much easier to settle.",
+      "followups": [
+        "The other team counts all visitors as the denominator. Which one wins?",
+        "A customer refunds the order after a week. Does the rate change?"
+      ],
+      "redflag": "Gives the formula but no rule for duplicates, time zone or test accounts."
+    },
+    {
+      "level": "junior",
+      "q": "A stakeholder asks for the number of active users. What do you ask back?",
+      "listening": "Asks what action, which period and which event count as active.",
+      "answer": "I ask what they will do with the number. If they want to decide whether to hire support staff, they need users who ask for help, not users who open the app. I ask which event counts as active. Opening the app is one event, but a real active user might be someone who created a document. I ask for the period, a day, a week or a month, because the number changes with it. Then I give them two versions: a broad one and a strict one, with the gap between them. I write the chosen definition next to the chart, so that the next person who builds the chart uses the same rule.",
+      "followups": [
+        "They say active means logged in. What do you answer?",
+        "The strict number is half the broad one. Which one do you report?"
+      ],
+      "redflag": "Pulls a count from the database and sends it without asking why it is needed."
+    },
+    {
+      "level": "junior",
+      "q": "How do you count distinct customers per week without counting one customer twice?",
+      "listening": "Knows the difference between count and count distinct, and checks the grain of the table.",
+      "answer": "I start with the grain of the table. If there is one row per order, a customer with three orders in a week gives three rows, so a plain count is wrong. I use count of distinct customer identifiers, grouped by the week that the order date falls in. I check the week boundary, because Sunday and Monday can belong to different weeks in different tools. Then I test the query on one customer that I know. If the answer for that customer is one, the logic holds. Last, I compare the total with a simple count of orders divided by the average orders per customer, to see that the numbers are close to what I expect.",
+      "followups": [
+        "A customer changes their identifier in the middle of the month. What happens?",
+        "Why is a join to a customer table risky here?"
+      ],
+      "redflag": "Uses count distinct everywhere without checking whether the table already has one row per customer."
+    },
+    {
+      "level": "mid",
+      "q": "Revenue on the dashboard does not match the finance report. Where do you start?",
+      "listening": "Starts with definitions and dates, then goes row by row through one slice.",
+      "answer": "I start with the definitions. Finance may count invoices when they are issued, while the dashboard counts payments when they arrive, so the two numbers can differ for the same month. I check the period, the currency and whether refunds and taxes are in or out. Then I take one day and one product, and trace the number from the finance table to the dashboard. Each step gives a row count and a total, and the first step where they differ is the cause. Often it is a late payment, a duplicate from a retry, or a currency that was converted twice. I write down the difference as a reconciliation table, so that both teams can see the bridge between the two numbers.",
+      "followups": [
+        "Finance says the dashboard is wrong. How do you show who is right?",
+        "The gap is the same every month. What does that suggest?"
+      ],
+      "redflag": "Changes the dashboard to match finance without knowing which definition is right."
+    },
+    {
+      "level": "mid",
+      "q": "A metric is up 8 percent, but the team says it does not feel true. What do you check?",
+      "listening": "Checks the data before the business story, and looks for a change in the measurement itself.",
+      "answer": "I first check whether the measurement changed. A new version of the app may fire an event twice, or a tracking tag may have been removed from one page. I compare the event count with the count in the server logs for the same days. If they match, I check the mix. If one channel or country grew fast, the overall number can rise even when every group is flat. I split the metric by the three most useful dimensions and look at each line. Only after this do I ask whether the product really got better. If I cannot find a cause, I say that the 8 percent is real in the data but its meaning is unknown, and I do not write a story about it.",
+      "followups": [
+        "The server logs and the events disagree by 3 percent. Is that a problem?",
+        "Which dimensions do you pick first, and why?"
+      ],
+      "redflag": "Explains the rise with a new feature before checking whether the event fires correctly."
+    },
+    {
+      "level": "mid",
+      "q": "How do you design a dashboard that a manager uses in a meeting, not only looks at once?",
+      "listening": "Each chart answers one decision. Clear definitions and an owner on the page.",
+      "answer": "I start with the decision that the meeting makes each week. The dashboard has one top line with a clear target and a comparison with the same week last year. Below it come only the charts that explain a change in that top line: the funnel steps, the largest segments and the largest drops. Each chart has a title that states the question, the definition in one line, and the date of the last update. I remove charts that nobody used in the last two months. A dashboard that is checked every week needs an owner who answers the questions, so I put my name and the team name on it. The test is simple: if a manager cannot say what to do after one look, the chart is decoration.",
+      "followups": [
+        "The manager wants twenty charts. What do you do?",
+        "How do you know if a chart is used?"
+      ],
+      "redflag": "Designs the dashboard around the data available, not around the decisions made."
+    },
+    {
+      "level": "senior",
+      "q": "Which number do you show the board, and which do you keep for the team?",
+      "listening": "Board numbers are few, stable and tied to money. Team numbers can be detailed and change often.",
+      "answer": "The board gets a short list of numbers that the company has agreed on, and each one has an owner who can explain it. These numbers change slowly, so that a change in the trend means something. The team keeps many more numbers, which are detailed, noisy and useful for finding problems. My rule is that every board number must be traceable to a team number, so that nobody can say the board sees a different company. I also keep one detailed number that is hard to explain and not shown to the board. It is the number that tells me when the board's numbers are misleading, and I bring it out when a trend is about to be misread.",
+      "followups": [
+        "The board wants a number that you think is misleading. What do you do?",
+        "How often do you change the board list?"
+      ],
+      "redflag": "Shows the board every metric available, so that they choose the one that suits them."
+    },
+    {
+      "level": "senior",
+      "q": "How do you decide between one shared metric and separate metrics for each team?",
+      "listening": "Shared when the decision is shared. Separate when two teams must be judged on different things.",
+      "answer": "I ask who makes the decision that the number supports. If two teams decide together, such as sales and marketing on a lead, they need one shared definition, or they will argue about the number forever. If each team is judged on its own work, each needs its own metric, but the two must add up to the shared number, with a clear bridge. I put the shared definition in one place that every tool reads, so a change happens once. The cost is that the owner of that place becomes a bottleneck, and some teams will be annoyed when their favourite definition loses. I accept that cost, because the alternative is a meeting that lasts an hour every week about which number is true.",
+      "followups": [
+        "Two teams refuse to accept the same definition. What now?",
+        "How do you find out that a definition has drifted?"
+      ],
+      "redflag": "Creates a metric for every team and calls the result a single source of truth."
+    },
+    {
+      "level": "senior",
+      "q": "A product team wants retention reports, but the raw data is kept for only 90 days. What is your answer?",
+      "listening": "Says what can be measured with the data, what needs a change in storage, and what must not be guessed.",
+      "answer": "I say three things. First, the data we keep is enough for a 30 day retention on the last three months of cohorts, so I can answer the most urgent question now. Second, a 180 day retention needs a different storage: a daily snapshot of the active users per cohort, kept for longer, which is much smaller than the raw events. I put that change to the data engineering team with the cost and the date. Third, I do not estimate older retention from memory or from a rule of thumb. I tell the product team which numbers are real, and which decisions must wait for the snapshot. The worst outcome is a confident retention curve built on a few weeks of data.",
+      "followups": [
+        "What snapshot do you keep, and how big is it?",
+        "The product manager insists on the 180 day number now. What do you say?"
+      ],
+      "redflag": "Promises the report and then fills the missing months with an estimate without saying so."
+    }
+  ],
+  "case": {
+    "title": "The mix that fooled the chart",
+    "minutes": 35,
+    "brief": "A company sells online courses. The head of marketing says the conversion rate fell from March to April, and wants to pause the mobile campaign. The table splits the checkout visitors by device. An order is one completed purchase by one buyer, and each device has its own checkout page.",
+    "table": {
+      "head": [
+        "Month",
+        "Device",
+        "Visitors",
+        "Orders",
+        "Conversion"
+      ],
+      "rows": [
+        [
+          "March",
+          "Desktop",
+          "20,000",
+          "2,000",
+          "10.0%"
+        ],
+        [
+          "March",
+          "Mobile",
+          "20,000",
+          "600",
+          "3.0%"
+        ],
+        [
+          "March",
+          "All",
+          "40,000",
+          "2,600",
+          "6.5%"
+        ],
+        [
+          "April",
+          "Desktop",
+          "10,000",
+          "1,100",
+          "11.0%"
+        ],
+        [
+          "April",
+          "Mobile",
+          "30,000",
+          "1,050",
+          "3.5%"
+        ],
+        [
+          "April",
+          "All",
+          "40,000",
+          "2,150",
+          "5.4%"
+        ]
+      ]
+    },
+    "ask": "What is your first check, and what would you tell the head of marketing about pausing the campaign?",
+    "points": [
+      "Calculates the overall rates exactly: 2,600 of 40,000 is 6.5 percent in March, and 2,150 of 40,000 is 5.375 percent in April.",
+      "Finds that desktop rose from 10.0 to 11.0 percent and mobile rose from 3.0 to 3.5 percent, so both segments improved.",
+      "Sees that the mix moved: mobile went from half of the visitors to three quarters, and it converts at about a third of desktop.",
+      "Recalculates April with March's mix: 20,000 desktop at 11 percent and 20,000 mobile at 3.5 percent give 7.25 percent.",
+      "Does not pause the mobile campaign, because mobile orders rose by 450, from 600 to 1,050.",
+      "Asks where the extra 10,000 mobile visitors came from before judging their value."
+    ],
+    "model": "The fall is a mix effect, not a broken checkout. Each device converts better in April. Desktop went from 10.0 to 11.0 percent, and mobile from 3.0 to 3.5 percent. The overall rate still fell from 6.5 to 5.375 percent, because mobile went from half of the visitors to three quarters, and mobile converts at about a third of the desktop rate. To check this, I recalculate April with March's mix. 20,000 desktop visitors at 11 percent and 20,000 mobile visitors at 3.5 percent give 2,900 orders, which is 7.25 percent. So the checkout improved, and the blend moved. I would not pause the mobile campaign. It brought 450 more orders than in March. My next question is where those 10,000 extra mobile visitors came from. If a cheap placement brought people who are curious and do not buy, the real question is the cost per order, and I would need the spend to answer it. I would also show the rate for each device on every dashboard, so that the overall line cannot hide a change again.",
+    "trap": "Many candidates look for a bug on mobile checkout or suggest a redesign. Both devices improved, so the drop comes from who arrived, not from the product."
+  },
+  "proof": [
+    "One metric definition page you wrote, with the numerator, the denominator, the filters and one edge case. Remove names and keep the rule.",
+    "A SQL query that answers a business question, with the row count check you ran before you trusted its result.",
+    "A short analysis that changed a decision, shown with the question, the chart and the choice it led to."
+  ],
+  "ai": {
+    "helps": "AI is quick at writing a first query from a plain question, finding columns in a long schema, and turning a result table into a short summary. It saves time on the mechanical work, not on deciding what the number means.",
+    "breaks": "It picks a denominator without asking, calls a mix change a trend, and writes a query that runs without error but double counts rows. It does not know that the event tracking changed in March, or that a partner sent a batch of visitors on purpose.",
+    "prompt": "You are a senior analyst who checks other people's analyses. I will give you a question, a table of counts and the definition I use.\n\nQuestion: [the business question and the decision it supports]. Table: [columns and periods]. Definition: [numerator, denominator, filters, time zone].\n\nDo this in order:\n1. Restate the question as a decision someone must make.\n2. Calculate the overall rate for each period, then the rate for each [segment column]. Show the arithmetic.\n3. Check whether the overall change points the same way as every segment change. If it does not, name the mix effect and recalculate with the earlier mix.\n4. List three reasons the numbers could be wrong, such as a late event, a duplicate or a changed filter.\n5. Ask me for any missing column before you conclude.",
+    "check": [
+      "Recalculate every rate yourself from the counts, not from the percentages in the answer.",
+      "Run the same query in the warehouse and compare it with the dashboard for one day that you know well.",
+      "Ask whether the conclusion still holds if you split by country instead of device."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Which number did you stop reporting, and who noticed?",
+      "why": "A good analyst removes numbers that mislead. The answer shows whether they clean up or only add more charts."
+    },
+    {
+      "q": "Who in the company owns the official definition of revenue?",
+      "why": "It shows whether definitions have an owner, or whether each team keeps its own version of the same number."
+    },
+    {
+      "q": "What was the last analysis you reversed after you found an error?",
+      "why": "Honest reversals are rare. The answer shows how they check their own work before it reaches a meeting."
+    }
+  ],
+  "plan": [
+    "Day 1: pick a number you use, such as revenue, and write its definition in five lines. Compare it with the finance report and note each difference.",
+    "Day 2: solve the mix case on this page with a timer. Then recalculate it without looking at the answer.",
+    "Day 3: write two stories from your work, one analysis that changed a decision and one that you got wrong. Each needs a number and an outcome.",
+    "Day 4: write a join query on two small tables you invent, count the rows before and after, and explain each change in row count aloud.",
+    "Day 5: answer three questions aloud in 90 seconds each, record yourself, and remove every sentence that says nothing."
+  ],
+  "own": {
+    "line": "You learn to define a number so two teams agree on it, and to spot a chart that answers another question.",
+    "take": [
+      { "skill": "Written metric definitions", "use": "Write each number you track as one line: what it counts, the period and the source. Put that line under every chart you share with a partner or buyer." },
+      { "skill": "Reconciling two reports", "use": "When two numbers differ, such as your shop tool and your bank statement, check the date rule and the refund rule first." },
+      { "skill": "Splitting a total", "use": "Before you trust a rise, split the number by device, country or channel. A total can rise while every part falls, which is called a mix shift." }
+    ],
+    "gap": "Analysis teaches you to define numbers and check them. It does not teach you to choose which numbers a small buyer really needs, or to sell an answer to a buyer.",
+    "business": ["bookkeeping", "niche-software"],
+    "first": "Take one number from a public dashboard you know, write what it counts in one line, and ask what split would change it."
+  },
+  "sources": [
+    {
+      "title": "Simpson's Paradox, Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/entries/paradox-simpson/",
+      "evidence": "emerges, disappears or reverses when the population is divided into subpopulations",
+      "why": "Gives the exact mechanism behind a rate that falls overall while every group rises."
+    },
+    {
+      "title": "Creating metrics, dbt Developer Hub",
+      "url": "https://docs.getdbt.com/docs/build/metrics-overview",
+      "evidence": "This page explains the different supported metric types you can add to your dbt project.",
+      "why": "Shows how a metric type such as a ratio is defined as a rule that other tools can reuse."
+    },
+    {
+      "title": "Aggregate Functions, PostgreSQL documentation",
+      "url": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+      "evidence": "which gives us one output row per city.",
+      "why": "Explains that GROUP BY sets the grain of the result, which every count depends on."
+    }
+  ]
+}

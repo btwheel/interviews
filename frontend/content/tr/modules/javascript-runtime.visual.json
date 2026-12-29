@@ -1,0 +1,101 @@
+{
+  "oneLine": "Event loop her callback'in ne zaman çalışacağına karar verir; bu yüzden task'ların ve microtask'lerin sırası birçok yarış hatasını açıklar.",
+  "know": [
+    "Tek bir thread kodunu, event handler'larını ve promise callback'lerini çalıştırır.",
+    "Microtask'ler, mevcut task bitince hemen, bir sonraki task'tan önce çalışır.",
+    "Closure'lar değişkenleri yakalar; oluşturulduğu andaki değerleri değil.",
+    "AbortController uçuştaki bir fetch'i iptal eder; böylece eski sonucu atılır."
+  ],
+  "learn": [
+    "Bir hataya dokunmadan önce task ve microtask sırasını çiz.",
+    "Yeni bir istek başladığında eski isteği abort et.",
+    "window listener'ları cleanup fonksiyonunda kaldır.",
+    "Interval id'lerini sakla ve iş bittiğinde temizle.",
+    "Bir AbortError'ı normal bir sonuç olarak ele al."
+  ],
+  "why": {
+    "problem": "Bir arama kutusu her tuş vuruşunda istek gönderir. İlk harflerin yavaş cevabı en son gelir ve tam sorgunun listesini üstüne yazar.",
+    "fix": "Her yeni tuş vuruşu önceki isteği abort eder; handler, sorgusu bayat olan her cevabı yok sayar. Liste her zaman kullanıcının en son yazdığının sonucunu gösterir.",
+    "useWhen": [
+      "Bir component'teki bayat bir değeri ayıklamak",
+      "Sırası karışık biten bir isteği düzeltmek",
+      "Bir effect'te eklenen bir listener'ı incelemek",
+      "Bir timer'ın neden geç ateşlendiğini açıklamak"
+    ]
+  },
+  "flow": {
+    "title": "Sırada ne çalışır",
+    "steps": [
+      {
+        "label": "Bir task çalıştır",
+        "note": "Event handler'lar, timer'lar ve network callback'leri sırayla gelir",
+        "icon": "code"
+      },
+      {
+        "label": "Microtask'leri boşalt",
+        "note": "Bir sonraki task başlamadan önce her promise callback'i çalışır",
+        "icon": "queue"
+      },
+      {
+        "label": "Gerekiyorsa render et",
+        "note": "Tarayıcı burada boyayabilir, ama asla bir task'ın ortasında boyamaz",
+        "icon": "browser"
+      },
+      {
+        "label": "Sonraki task",
+        "note": "Bir setTimeout callback'i mevcut task bitene kadar bekler",
+        "icon": "clock"
+      },
+      {
+        "label": "Referansları tut",
+        "note": "Bir closure ya da listener, kaldırılana kadar değişkenlerini canlı tutar",
+        "icon": "cache"
+      }
+    ]
+  },
+  "remember": "Event loop bir task'ı, sonra tüm microtask'leri çalıştırır; bu yüzden bayat işi iptal et ve tuttuğu referansları kaldır.",
+  "cheat": [
+    {
+      "q": "Bir promise callback'i neden kendisinin altındaki kodun ardından çalışır?",
+      "a": "Bir promise callback'i bir microtask'tir. Runtime mevcut task'ı bitirir, buna altındaki senkron kod da dahil, sonra herhangi bir timer ya da input çalışmadan önce tüm microtask'leri boşaltır. Çözülmüş bir promise bile bekler; bu yüzden callback, mevcut task'ın geri kalanından sonra çalışır."
+    },
+    {
+      "q": "Bayat bir isteğin yeni state'in üstüne yazmasını nasıl durdurursun?",
+      "a": "Her istek için bir AbortController oluştururum ve yeni bir sorgu başladığında öncekini abort ederim. Abort edilen fetch bir AbortError ile reddedilir; bunu normal bir sonuç olarak ele alırım. Ayrıca state'i set etmeden önce sorguyu karşılaştırırım, böylece geç bir cevap daha yeni bir sonucun yerini asla alamaz."
+    },
+    {
+      "q": "Listener'lı bir component'te bellek sızıntısına ne sebep olur?",
+      "a": "Component mount'ta bir window listener ekler ve hiç kaldırmaz. Her mount bir listener daha ekler ve her handler eski component'in verisini canlı tutar. Listener'ı cleanup'ta kaldırırım ya da addEventListener'a bir AbortSignal verip unmount'ta abort ederim."
+    },
+    {
+      "q": "Debounce ile throttle arasındaki fark nedir?",
+      "a": "Debounce bir duraklama bekler ve sonra bir kez çalışır; böylece son değer kazanır, bu da aramaya uyar. Throttle bir aralıkta en fazla bir kez çalışır ve aradaki event'leri atar; bu da scroll konumuna uyar. Hangisini seçeceğimi, son değerin mi yoksa düzenli güncellemelerin mi daha önemli olduğunu sorarak belirlerim."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Jake Archibald on the web browser event loop, setTimeout, micro tasks, requestAnimationFrame, ...",
+      "url": "https://www.youtube.com/watch?v=cCOL7MC4Pl0",
+      "source": "JSConf",
+      "why": "Jake Archibald'ın tarayıcının setTimeout, microtask'ler ve requestAnimationFrame'i nasıl sıraladığını anlattığı bir konuşma. Tarayıcıdaki iş sırası için iyi.",
+      "level": "deeper"
+    },
+    {
+      "kind": "video",
+      "title": "What the heck is the event loop anyway? | Philip Roberts | JSConf EU",
+      "url": "https://www.youtube.com/watch?v=8aGhZQkoFbQ",
+      "source": "JSConf",
+      "why": "Runtime, web API'ler, event loop ve callback kuyruğunun nasıl bir araya geldiğini anlatır. Tarayıcı düzeyindeki konuşmadan önce yumuşak bir başlangıç.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "The event loop",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+      "source": "MDN Web Docs",
+      "why": "JavaScript kuyruklarının nasıl çalıştığına dair referans. Bir hatayı düzeltmeden önce task ve microtask sırasını kontrol etmek için kullan.",
+      "level": "deeper"
+    }
+  ]
+}

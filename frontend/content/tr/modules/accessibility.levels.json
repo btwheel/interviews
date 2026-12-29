@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Doğru yerel elemanı seçersin, her control'e bir kullanıcının duyabileceği bir ad verirsin ve yayından önce klavyeyle odak sırasını kontrol edersin.",
+    "know": [
+      "Bir resim bir link'in tek içeriğiyse, alt metni link'in adı olur; bu yüzden resmin neye benzediğini değil, link'in nereye gittiğini söylemelidir.",
+      "Başlık seviyeleri, ekran okuyucu kullanıcılarının başlık tuşuyla gezindiği bir belge taslağı oluşturur. `h2`'den `h4`'e atlamak, metin doğru görünse bile bu taslağı bozar.",
+      "Tab sırası görsel sıraya değil, DOM sırasına uyar. 0'dan büyük bir `tabindex`, bir elemanı diğer tüm elemanların önüne taşır; bu yüzden kaçının.",
+      "`disabled`, bir control'ü tab sırasından çıkarır. `aria-disabled=\"true\"` ise odaklanabilir tutar; böylece control neden kullanılamadığını açıklayabilir.",
+      "Girdiyi saran bir `<label>` ya da bir `for` ve `id` çifti, input'a adını verir; label'a tıklamak input'a odaklanır."
+    ],
+    "task": "Bir ürün sayfasında ürünleri kaydetmek için bir kalp düğmesi var. Yalnızca bir SVG kalp içeren bir `<button>`. Ekran okuyucu adsız 'button' der ve klavye kullanıcıları odağın nerede olduğunu göremez.",
+    "strong": "Düğmenin bir ada ihtiyacı var. İkonda metin yok; bu yüzden düğmeye `aria-label=\"Save to wishlist\"` ekliyorum. Etiket eylemi adlandırır. Kaydedilmiş durum, değişen bir etiket yerine `aria-pressed` ile bir toggle olmalı; böylece ad sabit kalır. SVG'ye `aria-hidden=\"true\"` verilir; böylece içeriği iki kez okunmaz. Odak kaybı genellikle CSS'teki `outline: none`'dan gelir; bu yüzden onu kaldırırım ya da yeterli kontrasta sahip bir `:focus-visible` stiliyle değiştiririm. Test ederim: düğmeye ulaşmak için Tab, adı ve basılı durumu duyuran bir ekran okuyucu ve Enter ile Space'in onu değiştirmesi.",
+    "trap": "Tıklanabilir bir `div`'e `role=\"button\"` eklemek ya da yalnızca üzerine gelindiğinde görünen ve klavyeyle hiç ulaşılmayan bir `title`'ı tek ad olarak kullanmak."
+  },
+  "mid": {
+    "bar": "Her başarısız kontrolü bir WCAG kriterine eşlersin, en küçük doğru markup ile düzeltirsin ve düzeltmeyi gerçek akışta bir ekran okuyucuyla kanıtlarsın.",
+    "know": [
+      "`aria-describedby`, bağlı elemanın metnini ekran okuyucunun addan sonra okuduğu açıklamaya ekler. Bir hata ya da ipucu, label'ı değiştirmeden ilişkilendirilebilir.",
+      "`aria-invalid=\"true\"` geçersiz durumu duyurur. Görünür mesajın yerini tutmaz; bu mesaj alanın yanında DOM'da kalmalıdır.",
+      "`role=\"alert\"` bölgesi hemen duyurulur ve konuşmayı böler; bu, başarısız bir gönderim için uygundur. `role=\"status\"` bölgesi nazik olur ve bekler; bu, kaydedildi mesajı için uygundur.",
+      "WCAG 2.2 kriteri 2.4.11, Focus Not Obscured (Minimum), odaklanan bir control'ün yapışkan header'lar ya da çerez banner'ları tarafından tamamen gizlenmemesini ister. Yapışkan bir çubuk, odak hedefinde bir scroll margin'i gerektirir.",
+      "WCAG 2.2 kriteri 3.3.8, Accessible Authentication (Minimum), bir yardımcıya ya da yapıştırmaya izin verilmedikçe bilişsel bir test gerektiren bir giriş adımını yasaklar. Bir şifre alanı yapıştırmayı kabul etmelidir."
+    ],
+    "task": "200 satırlık ve sıralanabilir başlıkları olan bir veri tablosu. Her başlık, bir `<th>` içinde bir `<button>`. Tıklamak satır sırasını değiştirir; ama ekran okuyucu sıralama yönünü hiç söylemez ve gören kullanıcılar metni olmayan küçük bir oka güvenir.",
+    "strong": "Yerel tabloyu ve başlık düğmesini tutarım; çünkü düğme, ekstra kod olmadan odak ve Enter sağlar. Sıralama durumu `th` üzerine gider: sıralanmış sütunda `aria-sort=\"ascending\"` ya da `\"descending\"`, diğerlerinde `none`. Ok dekoratiftir, bu yüzden `aria-hidden` alır ve yön, ekran okuyucu başlığa ulaştığında özniteliğten okunur. Her tıklama için bir canlı bölge eklemem; bu her sıralamada tekrarlanır. Akış için önemli bir değişiklikte, örneğin bir filtrede, tek bir durum satırı kullanırım. Kontrol ederim: her başlığa Tab ile gelirim, Enter'a iki kez basarım ve NVDA ya da VoiceOver'da duyurulan yönü dinlerim.",
+    "trap": "Tıklama işleyicili bir `div` ve bir `aria-sort` ile başlık düğmesini değiştirmek; böylece sıralama fareyle çalışır ama klavyeyle çalışmaz."
+  },
+  "senior": {
+    "bar": "Erişilebilirliği bir yayın kapısı olarak planlarsın: akışa göre kapsamı belirlersin, hataları kullanıcı etkisine göre sıralarsın ve sonucu, birinin imzaladığı manuel bir geçişle birlikte otomatik kontrollerle gerilemeden korursun.",
+    "know": [
+      "Açık özel bir diyaloğun arkasındaki sayfada `inert`, bu içeriği odaktan ve erişilebilirlik ağacından çıkarır. El yazımı bir odak döngüsü olmadan basit bir odak sınırı verir.",
+      "Otomatik araçlar yalnızca DOM'un gösterdiğini bildirir. Dinamik bir güncellemeden sonraki okuma sırası ve bir mesajın duyurulup duyurulmadığı ekran okuyucu geçişi ister; bu yüzden bir yayın kapısı ikisine de ihtiyaç duyar.",
+      "Bir ikon düğmesinin erişilebilir adı, çağıranın geçirdiği `aria-label`'dan gelir. Bir component kütüphanesi kendi testlerinden geçebilir; ama her çağıran adı boş bırakabilir. Bu yüzden çağrı yerinde bir lint kuralı, kütüphanenin testlerinin kaçırdığını yakalar.",
+      "WCAG 2.2 kriteri 1.4.11, Non-text Contrast, odak göstergeleri ve control sınırları için bitişik renklere karşı 3:1 ister. Beyaz üzerinde açık gri bir odak halkası görünür olsa bile başarısız olur.",
+      "Bir uyumluluk iddiası, örneklenmiş sayfaları ve durumları kapsar. Bir seviye ya da yüzde bildirmeden önce plan, kapsamdaki akışları, örneğin kayıt olma, ödeme ve hata durumlarını adlandırmalıdır."
+    ],
+    "task": "Bir B2B uygulama altı haftada ödeme sayfasında WCAG 2.2 AA'ya ulaşmalı. Ödeme sayfaları 48 otomatik ihlal, klavye tuzağı olan özel bir tarih seçici ve ekran okuyucuların duyurmadığı bir hata özeti gösteriyor.",
+    "strong": "Altı hafta, her sayfaya değil, ödemeyi alan akışlara gider. Ödemeyi, hesap ayarlarını ve bunların hata yollarını yayın kapısı olarak kapsamlandırırım; her hatayı kriteri, kullanıcı etkisi ve düzeltmesiyle kaydederim. Özel tarih seçici ilk hedeftir; çünkü klavye tuzakları genellikle özel widget'larda bulunur. Onu yerel bir tarih girişi ya da APG tarih örüntüsünü izleyen bir component ile değiştiririm. Gönderimde hata özeti odak alır ve her hata kendi alanına bağlanır. CI, gerilemeler için otomatik kontroller çalıştırır; NVDA ve VoiceOver ile yapılan manuel geçiş her akış için imzalanır. Bir tarihe kadar tam uyum sözü vermem. Kapsamda hangi kriterlerin geçtiğini ve hangilerinin açık kaldığını bildiririm.",
+    "trap": "Otomatik skoru uyum olarak göstermek ya da bildirilen 48 ihlali, tarih seçiciye ARIA ekleyip klavye tuzağını olduğu gibi bırakarak düzeltmek."
+  },
+  "questions": [
+    {
+      "q": "alt=\"\" ne yapar ve bu özniteliği ne zaman dışarıda bırakırsın?",
+      "level": "junior",
+      "listening": "Aday, alt metninin resmin adı olduğunu ve boş bir alt'ın dekoratif bir resmi gizlediğini bilir.",
+      "answer": "Boş bir alt özniteliği, yardımcı teknolojiye resmin dekoratif olduğunu söyler; böylece ekran okuyucu onu atlar. Bir ayırıcı, arka plan dokusu ya da görünür bir etiketin yanındaki bir ikon bunu kullanmalıdır; çünkü sayfa zaten resmin söyleyeceği her şeyi söyler. Özniteliği yalnızca hatayla dışarıda bırakırım ve eksik bir alt bir hatadır. Olmazsa bazı ekran okuyucular IMG_2231.jpg gibi dosya adını okur; bu kullanıcıya hiçbir şey söylemez. Bilgilendirici bir resimde alt metni dosyayı değil, içeriği ya da işlevi söyler. Bir grafikte alt metin ana bulguyu verir; tam veri yanındaki metinde yer alır.",
+      "followups": [
+        "Bir link içindeki bir ürün fotoğrafı için hangi alt metni yazarsın?",
+        "Bir resim bir yerde dekoratif, başka bir yerde bilgilendirici ise nasıl yönetirsin?"
+      ],
+      "redflags": [
+        "Alt metin olarak image ya da photo kelimesini yazar",
+        "Her resmin uzun bir açıklamaya ihtiyacı olduğunu düşünür"
+      ]
+    },
+    {
+      "q": "Otomatik bir araç hata bildirmediğinde özel bir combobox'ın WCAG 2.2 AA'yı karşılayıp karşılamadığını nasıl yargılarsın?",
+      "level": "senior",
+      "listening": "Aday, otomatik araçların klavye davranışını ve duyuruları kaçırdığını bilir ve widget'ı bilinen bir örüntüye karşı test eder.",
+      "answer": "Özel bir combobox her otomatik kontrolü geçip yine de başarısız olabilir. Onu listbox'lı bir combobox için WAI-ARIA Authoring Practices örüntüsüyle karşılaştırır ve her tuşu test ederim: Aşağı ve Yukarı aktif seçeneği taşır, Enter seçer, Escape listeyi kapatır ve Tab, alanı bir tuzak olmadan bırakır. Aktif seçenek aria-activedescendant ile gösterilirken odağın input'ta kaldığını kontrol ederim. Sonra akışta NVDA ya da VoiceOver çalıştırırım: liste değiştikçe rol, genişletilmiş durum, seçenek adı ve sayı duyurulmalıdır. Son olarak fare ve dokunmatik ile her seçeneğin kullanılabilir bir hedefi olduğunu görürüm. Örüntü testi kanıttır; otomatik tarama yalnızca ilk geçiştir.",
+      "followups": [
+        "Özel combobox yerine ne zaman yerel bir select seçersin?",
+        "Yayın kapısında kanıt olarak neyi kaydedersin?"
+      ],
+      "redflags": [
+        "Otomatik taramanın geçmesinin uyumu kanıtladığını söyler",
+        "Kullanıcı listede ok tuşlarıyla ilerlerken her seçeneğe odak taşır"
+      ]
+    }
+  ]
+}

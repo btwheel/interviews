@@ -1,0 +1,118 @@
+{
+  "id": "price-decision",
+  "kind": "ai-review",
+  "title": "Asistanın beğendiği fiyat artışı",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Elif, ortak kurucu",
+  "modules": [
+    "pricing-unit-economics",
+    "ai-run-company"
+  ],
+  "brief": "Bir asistana fiyatımızı 40 euro'dan 48 euro'ya çıkarıp çıkarmamamız gerektiğini sordum. Kendinden emin bir tonda evet diyor. Cuma günü karar vereceğiz. Hesabı ve akıl yürütmeyi kontrol et.",
+  "files": [
+    {
+      "path": "analysis.md",
+      "lang": "markdown",
+      "code": [
+        "Today: 500 customers, price 40 euros, variable cost 10 euros, churn 4% a month.",
+        "Fixed costs: 14,000 euros a month.",
+        "",
+        "1. Price goes up 20%, so profit goes up 20%.",
+        "2. We can lose 83 customers and earn the same as today.",
+        "3. Customer lifetime value today is 40 / 0.04 = 1,000 euros.",
+        "4. Churn will not change after the rise.",
+        "5. Contribution today is 500 x 30 = 15,000 euros a month."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Numaralı her iddiayı kontrol et. Yanlış ya da kanıtlanmamış olanlara yorum yaz.",
+      "issues": [
+        {
+          "file": "analysis.md",
+          "at": "profit goes up 20%",
+          "severity": "blocker",
+          "title": "Fiyat ve kâr aynı şey değildir",
+          "why": "Bugünkü kâr 15.000 eksi 14.000, yani 1.000. Bütün 500 müşteri 48 euro ile devam ederse 19.000 eksi 14.000, yani 5.000 olur; müşteri kaybı olmadan bile beş kat fazla.",
+          "fix": "Kâra, kayıp müşterilerle ve kayıp müşteriler olmadan ayrı ayrı bak."
+        },
+        {
+          "file": "analysis.md",
+          "at": "lose 83 customers",
+          "severity": "blocker",
+          "title": "Katkı yerine ciroyu kullandı",
+          "why": "48 euroda her müşteri 38 euro bırakır. 15.000 kazanmak için 395 müşteri gerekir, yani 83 değil 105 müşteri kaybedebilirsin. 83 sayısı cirodan geliyor: 500 x 40 / 48.",
+          "fix": "Katkı kullan: 15.000 / 38."
+        },
+        {
+          "file": "analysis.md",
+          "at": "40 / 0.04 = 1,000",
+          "severity": "major",
+          "title": "Yaşam boyu değeri ciroyla hesaplama",
+          "why": "10 euroluk değişken maliyet eksik. 30 / 0,04 eder 750 euro.",
+          "fix": "Katkı payını kullan."
+        },
+        {
+          "file": "analysis.md",
+          "at": "Churn will not change",
+          "severity": "major",
+          "title": "Varsayım, gerçekmiş gibi sunulmuş",
+          "why": "48 euroya müşterilerin nasıl tepki vereceği kimse tarafından test edilmedi.",
+          "fix": "Yeni alıcılar üzerinde test et ve müşteri kaybını izle."
+        }
+      ],
+      "clean": [
+        {
+          "file": "analysis.md",
+          "at": "500 x 30 = 15,000",
+          "why": "40 eksi 10, 30 eder ve bunların 500'ü 15.000 eder."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Nasıl karar vereceksin?",
+      "options": [
+        {
+          "text": "Cuma günü bütün fiyatları artır; hesap, 105 müşteriyi kaybedebileceğimizi gösteriyor.",
+          "verdict": "ok",
+          "why": "Güvenlik payı yardımcı oluyor, ama müşterilerin tepkisi hâlâ bilinmiyor."
+        },
+        {
+          "text": "Önce yeni müşteriler için fiyatı artır, belirli bir süre kayıt ve müşteri kaybını izle, sonra kalanlar için karar ver.",
+          "verdict": "best",
+          "why": "Gerçek bilinmeyeni sınırlı bir riskle test eder ve değerlendirme için bir süre belirler."
+        },
+        {
+          "text": "Fikri bırak, çünkü bazı müşteriler ayrılabilir ve kaç kişi olacağını kimse kesin bilemez.",
+          "verdict": "bad",
+          "why": "Kaç kişi olacağını öğrenebilirsin, bugünkü kâr ise ince."
+        },
+        {
+          "text": "Asistandan analizi yeniden çalıştırmasını iste ve en yüksek kârı veren sürümü al.",
+          "verdict": "bad",
+          "why": "En iyi görünen çıktıyı seçmek hiçbir şeyi test etmez."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Yapacağın testi ve seni onu durdurmaya neyin zorlayacağını yaz.",
+      "points": [
+        "Yeni fiyatı kimin göreceğini belirtir",
+        "Ölçütü belirler: kayıtlar ve müşteri kaybı",
+        "Bir süre sınırı koyar",
+        "Durdurmak için bir sayı belirtir",
+        "Mevcut müşterilere nasıl haber verileceğini planlar"
+      ],
+      "model": "Pazartesiden itibaren yeni ziyaretçiler 48 euro görür, mevcut müşteriler 40 euroda kalır. Altı hafta boyunca yüz ziyaretçi başına kaydı ve yeni müşterilerin iptallerini son altı haftayla karşılaştırarak sayarım. Kayıtlar beşte birden fazla düşerse ya da yeni müşteri kaybı belirgin biçimde yüksekse 40 euroya dönerim. Kayıtlar sabit kalırsa mevcut müşterilere iki ay önceden haber veririm ve ne kazanacaklarını anlatırım."
+    }
+  ],
+  "debrief": {
+    "strong": "Her yerde katkı payını kullanır, hesaplananla varsayılanı ayırır ve herkesi değiştirmeden önce test eder.",
+    "weak": "Kendinden emin cümleleri kabul eder ve her müşterinin neyi bıraktığına bakmak yerine fiyatları karşılaştırır."
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "id": "payments-webhooks",
+  "summary": "Taking money once: payment states, idempotency keys, signed webhooks, reconciliation, refunds and the PCI scope of card data.",
+  "signal": "You know that a payment crosses two systems that share no transaction, and you design each step to be repeated, reordered or checked later.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "For API v1, Stripe saves the status code and body of the first request made with an idempotency key, and retries with the same key return that saved response.",
+      "Stripe retries a webhook delivery for up to three days in live mode, so your handler must expect the same event more than once.",
+      "Stripe does not guarantee the order of webhook events, so a handler must not assume that one event arrives before another.",
+      "The Stripe-Signature header carries an HMAC with SHA-256 over the timestamp and the raw request body, and the official libraries accept it within a 5-minute tolerance by default.",
+      "Stripe amounts are integers in the currency's smallest unit, so 1000 is 10 USD, and 500 is 500 JPY because JPY has no decimals.",
+      "A PaymentIntent in the succeeded status means the payment flow is complete, and a declined attempt returns it to requires_payment_method."
+    ],
+    "explain": [
+      "Why an order should move to paid from a verified webhook or a server-side read of the payment, never from the browser redirect.",
+      "How a state guard turns out-of-order events into harmless no-ops.",
+      "Why a refund needs its own record, and how a partial refund leaves the order total unchanged.",
+      "How a hosted or embedded payment page shrinks PCI DSS scope, and what stays in your scope anyway.",
+      "Why nightly reconciliation finds gaps that idempotency keys and webhooks cannot see."
+    ],
+    "lookup": [
+      "The exact list of PaymentIntent statuses in the API version your integration uses.",
+      "The configured webhook event types your endpoint receives, and the event names for each.",
+      "The minimum and maximum charge amount for each currency and payment method.",
+      "The failure reasons for refunds, and the 45-day limit after which a refund waiting for funds fails.",
+      "The TLS version your provider requires for webhook endpoints, which Stripe states as TLS 1.2 or higher for payment pages."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Handle duplicates, ordering and retries of webhooks",
+      "why": "The provider's own rules for duplicate events, unordered delivery and the retry window, which decide how your handler must behave.",
+      "url": "https://docs.stripe.com/webhooks",
+      "source": "Stripe documentation"
+    },
+    {
+      "topic": "The Idempotency-Key HTTP header",
+      "why": "The standards draft that defines a key as a value the client generates, and says a server must reject reuse of a key with a different payload.",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+      "source": "IETF Internet-Draft"
+    },
+    {
+      "topic": "What PCI DSS covers",
+      "why": "Who the standard applies to, and why any system that handles card data becomes part of the audit.",
+      "url": "https://www.pcisecuritystandards.org/pci_security/",
+      "source": "PCI Security Standards Council"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "payment intent",
+      "meaning": "The provider's record of one attempt to collect a payment, with a status that moves through a defined lifecycle.",
+      "say": "The payment intent stays in requires_payment_method until a card is attached, so we mark the order paid only after succeeded."
+    },
+    {
+      "term": "idempotency key",
+      "meaning": "A unique value a client sends so the server treats a repeated request as the same request.",
+      "say": "We create one idempotency key per order attempt, so a retry after a timeout cannot create a second charge."
+    },
+    {
+      "term": "webhook signature",
+      "meaning": "A signature in a header that proves an event came from the provider and was not changed on the way.",
+      "say": "The handler rejects any webhook whose signature does not match the raw body it received."
+    },
+    {
+      "term": "webhook event id",
+      "meaning": "The unique identifier of one event, which a handler stores to recognise a delivery it has already applied.",
+      "say": "We store each event id in the same transaction as the order change, so a duplicate becomes a no-op."
+    },
+    {
+      "term": "out-of-order event",
+      "meaning": "An event that arrives after a later event for the same object, because the provider does not guarantee delivery order.",
+      "say": "A refund event can arrive before the success event, so the handler checks the current status before it changes the order."
+    },
+    {
+      "term": "at-least-once",
+      "meaning": "A delivery guarantee where each message arrives one or more times, so the receiver must handle duplicates.",
+      "say": "Webhooks can repeat, so the handler must give the same result when it runs twice on one event."
+    },
+    {
+      "term": "minor units",
+      "meaning": "The smallest unit of a currency, such as cents, stored as an integer instead of a decimal number.",
+      "say": "We store 1099 for ten euros and ninety-nine cents, never a floating point number."
+    },
+    {
+      "term": "reconciliation",
+      "meaning": "Matching the provider's records with your own, by identifier and amount, to find every difference.",
+      "say": "Each night we compare the provider's payments with our orders and list every difference for review."
+    },
+    {
+      "term": "refund",
+      "meaning": "A return of all or part of a successful payment to the original payment method.",
+      "say": "A partial refund gets its own record, and the order keeps its original total until finance reviews it."
+    },
+    {
+      "term": "hosted checkout",
+      "meaning": "A payment page the provider serves, so the customer types card details into the provider's page and not into yours.",
+      "say": "We use the provider's hosted checkout, so our servers never receive a card number and our PCI scope stays small."
+    },
+    {
+      "term": "PCI DSS",
+      "meaning": "The Payment Card Industry Data Security Standard, which applies to any entity that stores, processes or transmits payment account data.",
+      "say": "Because the provider's page takes the card data, we avoid the full scope of PCI DSS in our own systems."
+    }
+  ],
+  "ai": {
+    "scenario": "Your shop sends each order to a payment provider and marks it paid from a webhook. After a client timeout, a customer was charged twice, and some paid orders still show pending. You ask an assistant to draft the fix.",
+    "context": [
+      "The provider, its API version and the webhook events your endpoint receives",
+      "Where the idempotency key is created, and where it is stored",
+      "The order states and the transitions that are allowed between them",
+      "Whether the web framework changes the raw request body before your handler reads it",
+      "The amount type and the currency code your database uses"
+    ],
+    "weak": "Fix our payment code so customers are not charged twice and orders update when they pay.",
+    "strong": "Act as a reviewer of a payment fix. Change only what is needed, and list every change.\n\nStack: Node API with Express, Postgres, and Stripe with hosted Checkout. Currency EUR only. Amounts are stored as integers in cents.\nProblem: after a client timeout, the retry created a second payment attempt. Some paid orders still show pending.\nRules: (1) Create one idempotency key per order attempt, and store it on the order before the request is sent. (2) The webhook handler verifies the Stripe-Signature header against the raw request body before it parses anything. (3) Each event id is processed once, in the same database transaction as the order change. (4) An order moves to paid only if its current status is pending. (5) The success page never marks an order paid.\nTasks:\n1. Show the sequence of calls for one order, with the key at each step.\n2. Point to each place where a retry or a late event could create a second charge or leave an order unchanged.\n3. Give the handler code, and name each check it performs.\n4. List the tests to run in the provider's test mode, and what each one proves.\nIf a detail is missing, ask me. Do not guess an amount, a status name or a config value.",
+    "why": [
+      "The stack, the amount type and the five rules are named, so the model cannot invent a different design.",
+      "Rule 1 makes the key stable for one attempt, which is the usual cause of a double charge after a timeout.",
+      "Rule 2 sets the order of checks, because a parsed and re-serialised body fails signature verification.",
+      "Asking for the sequence first makes the model show where a late event could reach the order before its status is checked."
+    ],
+    "checks": [
+      "Did you name the provider, the API version and the events the code uses?",
+      "Did you require one idempotency key per attempt, stored before the request is sent?",
+      "Did you require the signature check on the raw body, before any parsing?",
+      "Did you require event ids to be stored in the same transaction as the order change?",
+      "Did you forbid marking the order paid from the success page?",
+      "Did you tell the model to ask for missing values instead of guessing them?"
+    ],
+    "verify": [
+      "Replay the same webhook event twice in the provider's test mode, and confirm the order changes once.",
+      "Force a timeout after the payment request, retry with the same key, and confirm that only one payment exists for the order.",
+      "Send a webhook with a wrong signature, and confirm the handler returns 400 and changes nothing.",
+      "Query for orders marked paid that have no matching successful payment in the provider's records.",
+      "Run the reconciliation job on a day with known test payments, and confirm it lists no differences."
+    ],
+    "human": [
+      "Which order states the business accepts, and who approves a manual refund.",
+      "How long a pending order may wait before a person reviews it, and what the customer sees meanwhile.",
+      "Whether a pending order may be shown as paid, which is a product and legal decision, not a technical one."
+    ]
+  },
+  "find": [
+    {
+      "need": "Which PaymentIntent statuses exist, and what each one allows next",
+      "how": "Read the lifecycle table, and write each status with the one step that can follow it.",
+      "url": "https://docs.stripe.com/payments/paymentintents/lifecycle",
+      "source": "Stripe documentation"
+    },
+    {
+      "need": "How to verify a webhook signature and why raw bytes matter",
+      "how": "Read the manual verification steps, then compare your handler with the official library call.",
+      "url": "https://docs.stripe.com/webhooks",
+      "source": "Stripe documentation"
+    },
+    {
+      "need": "What an idempotency key must guarantee",
+      "how": "Read the draft's rule on reuse with a different payload, and compare it with your provider's documented behaviour.",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe documentation"
+    },
+    {
+      "need": "Which card data your servers may keep, and what the PCI scope covers",
+      "how": "Read the PCI overview, then the Stripe security guide, and list the fields your database is allowed to store.",
+      "url": "https://docs.stripe.com/security/guide",
+      "source": "Stripe documentation"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A customer says they were charged twice after a timeout. What do you check first?",
+      "level": "mid",
+      "listening": "The candidate separates the client retry, the idempotency key and the provider's records before changing any code.",
+      "answer": "First I compare the provider's records with ours. I want to know whether the provider created two successful charges, or whether our code sent one request and something else charged the card. After a timeout, the usual cause is a retry with no idempotency key, or with a new key on each attempt, because then the provider cannot recognise the retry. So I check where the key is created. It must be created once per order attempt, stored before the request is sent, and reused on every retry. Then I refund the duplicate with its own record, and I add a nightly reconciliation so the next gap shows within a day. The trade-off is one more table for keys and results. Without it, a timeout can cost the customer money they did not mean to spend.",
+      "followups": [
+        "How long do you keep idempotency keys?",
+        "How would you confirm that a refund has reached the customer?"
+      ],
+      "redflags": [
+        "Retries the request with a new key each time",
+        "Refunds the duplicate without a record or a check"
+      ]
+    },
+    {
+      "q": "How do you make a webhook handler correct when events arrive late, twice or out of order?",
+      "level": "senior",
+      "listening": "The candidate treats the webhook as a signal to check state, and makes every write safe to repeat.",
+      "answer": "I treat each webhook as a notice that something changed, not as the full truth. First the handler verifies the Stripe-Signature header against the raw body, and it rejects anything that does not match. Then it records the event id and changes the order in one database transaction, so a duplicate delivery finds the id and does nothing. Because delivery order is not guaranteed, the handler never trusts arrival order. It reads the current status of the order and moves it only along allowed transitions. If a refund event arrives before the success event, the handler stores the refund and waits until the payment state matches, or it reads the current object from the API. It returns a 2xx quickly and passes slow work to a queue, because the provider retries failed deliveries for up to three days in live mode. The trade-off is that an order can stay pending for a short time, and the product must show that state honestly.",
+      "followups": [
+        "Where does the queue sit, and what happens if it fails?",
+        "How do you replay events after a bug fix?"
+      ],
+      "redflags": [
+        "Trusts the arrival order of events",
+        "Marks the order paid before it verifies the signature"
+      ]
+    },
+    {
+      "q": "Why should card numbers never reach your own servers, and what does that change?",
+      "level": "mid",
+      "listening": "The candidate knows the PCI cost of handling card data and chooses a design that avoids it.",
+      "answer": "Card numbers are the most sensitive part of a payment. PCI DSS applies to any entity that stores, processes or transmits payment account data, and Stripe's security guide notes that a business handling sensitive card data directly may have to meet more than 300 security controls. So I use the provider's hosted checkout or embedded fields. The customer types the card number into a page the provider serves, and my server receives only an identifier for the payment. My database stays free of card numbers, and my scope shrinks to the parts that touch the order. It does not remove my duties. I still use TLS 1.2 or higher, I still protect my secret keys, and I still attest to my compliance each year. The trade-off is less control over the form layout.",
+      "followups": [
+        "When would you ever build your own card form?",
+        "Which card data can you store after a charge?"
+      ],
+      "redflags": [
+        "Sends card numbers to its own API to save time",
+        "Says PCI does not apply because a provider is used"
+      ]
+    },
+    {
+      "q": "How do you prove that the money at the provider matches the orders in your system?",
+      "level": "senior",
+      "listening": "The candidate builds a reconciliation loop, and does not rely on webhooks never failing.",
+      "answer": "I treat reconciliation as a control, not as a clean-up job. Every night I pull the provider's payment and refund records for the day, match each one to an order by its identifier, and compare the amount in minor units and the currency. Anything without a partner becomes an exception in a queue with an owner and a status. Idempotency keys and webhooks prevent most gaps, but a lost event, a bug in a handler, or a manual action in the dashboard can still create one, and the nightly check finds it within a day. I also compare the captured total with the payout the provider reports, because fees and currency conversion change the amount that arrives. The trade-off is that the job needs a clear owner. Without one, the report is written and nobody reads it.",
+      "followups": [
+        "What do you do with an exception that is older than a week?",
+        "How do you reconcile refunds that fail after they are created?"
+      ],
+      "redflags": [
+        "Assumes webhooks are never lost",
+        "Compares totals only, with no match by identifier"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Receive Stripe events in your webhook endpoint",
+      "url": "https://docs.stripe.com/webhooks",
+      "source": "Stripe",
+      "why": "The signature check, the retry window, the duplicate and ordering rules, written by the provider that sends the events."
+    },
+    {
+      "kind": "docs",
+      "title": "Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe",
+      "why": "How a saved result is returned for a repeated request, and what happens when a key is reused with other parameters."
+    },
+    {
+      "kind": "docs",
+      "title": "Refund and cancel payments",
+      "url": "https://docs.stripe.com/refunds",
+      "source": "Stripe",
+      "why": "Partial and full refunds, failed refunds and the events to listen for, which decide your refund table."
+    },
+    {
+      "kind": "docs",
+      "title": "Integration security guide",
+      "url": "https://docs.stripe.com/security/guide",
+      "source": "Stripe",
+      "why": "Which card data is safe to store, and why a low-risk integration reduces your PCI obligations."
+    },
+    {
+      "kind": "docs",
+      "title": "The Idempotency-Key HTTP Header Field",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+      "source": "IETF",
+      "why": "The standards draft for the key, including the rule that a reused key with a different payload must be rejected."
+    }
+  ]
+}

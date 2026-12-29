@@ -1,0 +1,111 @@
+{
+  "oneLine": "Clarify the requirement, estimate the load, and then go deep on the one or two parts that can fail.",
+  "know": [
+    "The interviewer gives one vague sentence, and the answer shows how you reason from it.",
+    "Estimates are assumptions, so say them aloud and revisit them when the numbers change.",
+    "A 301 is cached by browsers, so a later change may never reach them."
+  ],
+  "learn": [
+    "Ask about scale, read-to-write ratio and expiry before drawing.",
+    "Do the arithmetic aloud, from the numbers you stated.",
+    "Give each component a reason tied to a requirement.",
+    "End each deep dive with the failure and the trade you accept."
+  ],
+  "why": {
+    "problem": "A candidate draws a queue, a cache and a second database for a URL shortener at once. The read rate was never stated, and no requirement justifies the parts.",
+    "fix": "The candidate asks for scale and the read ratio, does the arithmetic aloud, draws one lookup path, then explains the cache by the read rate.",
+    "useWhen": [
+      "Preparing for a 45-minute design round",
+      "Estimating load before choosing a store",
+      "Choosing a redirect status or a cache policy",
+      "Reviewing a design for parts that match no requirement"
+    ]
+  },
+  "flow": {
+    "title": "Forty-five minutes, in order",
+    "steps": [
+      {
+        "label": "Requirements",
+        "note": "Ask about scale, read ratio, expiry, and what is out of scope",
+        "icon": "search"
+      },
+      {
+        "label": "Estimate",
+        "note": "Turn the numbers into writes and reads per second, and storage per year",
+        "icon": "chart"
+      },
+      {
+        "label": "API and data",
+        "note": "Define the calls, and pick a store by its access pattern",
+        "icon": "db"
+      },
+      {
+        "label": "Simple design",
+        "note": "Draw one path, from the client through the cache to the store",
+        "icon": "branch"
+      },
+      {
+        "label": "Deep dive",
+        "note": "Go deep on the hot key or the ID source, and state what it costs",
+        "icon": "alert"
+      }
+    ]
+  },
+  "remember": "Let the requirements and the arithmetic choose the components, and spend most of the time on the parts that can fail.",
+  "cheat": [
+    {
+      "q": "How do you design a URL shortener?",
+      "a": "I start with scale and the read ratio. At 100 million new links a month, that is about 40 writes per second, and a 100 to 1 read ratio means about 4,000 reads per second. Create writes a row, and redirect reads the cache first."
+    },
+    {
+      "q": "Why pick a 302 over a 301 for short links?",
+      "a": "A 301 lets browsers cache the redirect for a long time, so a later change, such as a new target or an expiry, may never reach some users. A 302 sends each click through my service, so changes and analytics keep working. I choose by whether the links ever change."
+    },
+    {
+      "q": "How do you keep one ID counter from becoming a bottleneck?",
+      "a": "Each app server takes a block of IDs from a small ID service, then creates codes from its block without asking again. A counter service that goes down then stops only new blocks, not every create. A restarted server loses only the unused rest of its block."
+    },
+    {
+      "q": "What do you do about a hot link?",
+      "a": "I replicate that key across cache nodes, or serve it from the CDN with a short TTL, so one node does not carry all its traffic. I accept the brief staleness a short TTL allows, and I state how long it is."
+    },
+    {
+      "q": "What would you monitor first?",
+      "a": "Redirect latency at p99, the error rate, and the cache hit ratio, because they show user pain first and the cause second. A falling hit ratio after a deploy points to a cold cache, and a rising p99 with a healthy hit ratio points to the app path."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Beginner System Design Interview: Design Bitly w/ a Ex-Meta Staff Engineer",
+      "url": "https://www.youtube.com/watch?v=iUU4O1sWtJA",
+      "source": "Hello Interview",
+      "why": "A full beginner interview on the same link shortener this module uses.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann",
+      "why": "The book behind most design answers on partitioning, replication and the trade-offs between them.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Handling Overload",
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "source": "Google SRE book",
+      "why": "How a service sheds load when it is overloaded, and which requests it rejects first.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF RFC 9110",
+      "why": "The redirect status rules and the caching behaviour that decide between a 301 and a 302.",
+      "level": "start"
+    }
+  ]
+}

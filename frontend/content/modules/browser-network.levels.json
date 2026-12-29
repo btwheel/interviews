@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You read a request's timing bars and status codes, name the phase that is slow, and tell a cache hit from a network trip.",
+    "know": [
+      "The Network panel's Timing tab splits each request into Queueing, Stalled, DNS Lookup, Initial connection, SSL, Request sent, Waiting (TTFB) and Content Download.",
+      "A `204 No Content` response has no body, so `response.json()` on it rejects with a SyntaxError, which many handlers do not expect.",
+      "`fetch` sends cookies to the same origin by default. A call to an API on another subdomain needs `credentials: 'include'` and a server that allows credentials.",
+      "`response.json()` ignores the `Content-Type` header. When a proxy returns an HTML error page, the parse error shows `<` as the first character, which points to the proxy.",
+      "An HTTPS page cannot load an `http://` script or image, and browsers block it as mixed content, so a development URL copied to production shows nothing."
+    ],
+    "task": "The delete endpoint returns `204 No Content`. The frontend calls `response.json()` and shows 'Could not delete', even though the row is gone from the database.",
+    "strong": "The row is deleted, so the request worked. The failure is in my parsing. A 204 has no body, so `response.json()` rejects with a SyntaxError, and my catch turns that into the error message. I check the status before I parse: for 204 I return without reading a body, and I parse only when the response has content. I also do not show a failure for a write that succeeded. I test both paths by asserting the UI after a 204 and after a 500. In the Network panel I confirm the status and the empty content, so the fix matches the server, not my guess.",
+    "trap": "Changing the backend to return 200 with a body, without reading the status code or the body in the frontend."
+  },
+  "mid": {
+    "bar": "You name the phase that slows a page, set the cache and CORS headers that match each kind of response, and check each fix on the same request.",
+    "know": [
+      "`Server-Timing` is a response header such as `db;dur=42, render;dur=8`. DevTools lists each entry in the Timing tab, so the backend can show its own phases beside the network phases.",
+      "`Timing-Allow-Origin` lets a page read the detailed `PerformanceResourceTiming` fields of a cross-origin resource, such as DNS and connect times. Without it, those fields read as zero.",
+      "`Vary: Origin` must be sent when the server echoes the requesting origin in `Access-Control-Allow-Origin`. Otherwise a shared cache can return one origin's header to another origin.",
+      "`Access-Control-Max-Age` tells the browser how long to cache a preflight result, so repeated calls with the same headers skip the `OPTIONS` request until it expires.",
+      "`fetchpriority=\"high\"` on an `img` or a `link` raises that request's priority in the network queue. It does not change cache rules, so it cannot make a stale response fresh."
+    ],
+    "task": "An image CDN returns `Access-Control-Allow-Origin: https://app.example.com` for images that a canvas reads. The marketing site at `https://www.example.com` loads the same image from a shared cache and gets a CORS error about half the time.",
+    "strong": "The header depends on the requesting origin, but the response has no `Vary: Origin`, so a shared cache stores the first copy and serves it to every site. A copy cached for the app origin fails when the marketing page hits it. I fix this on the server: send `Vary: Origin` on every response that echoes the origin. If the image is public and needs no credentials, a fixed `*` is simpler and cache-safe. I check two things in DevTools: the response carries `Vary: Origin`, and two requests from different origins through the same CDN both pass.",
+    "trap": "Adding `Access-Control-Allow-Origin: *` and calling it fixed, without checking whether credentials are sent, or testing only from the app origin, so the cache bug stays hidden."
+  },
+  "senior": {
+    "bar": "You trace a request across a boundary you do not own, such as an iframe, a CDN or a browser policy, and pick a fix that holds in every browser.",
+    "know": [
+      "A cookie sent inside a cross-site iframe needs `SameSite=None; Secure`. Browsers that block third-party cookies stop sending it, so an embedded widget needs a token-based fallback, not only a cookie.",
+      "`Cache-Control: max-age=60, stale-while-revalidate=300` lets a cache serve a response for 60 seconds, then serve it stale for up to 300 more seconds while it refetches, as RFC 5861 defines.",
+      "A CDN's default cache key is the URL. A response that depends on `Accept-Language` needs `Vary: Accept-Language` or the language in the cache key, because some CDNs ignore `Vary`. Without either, every visitor gets one language.",
+      "`103 Early Hints` lets the server send `Link` preload headers before the final response is ready, which helps when page generation takes a few hundred milliseconds.",
+      "Safari's Intelligent Tracking Prevention blocks third-party cookies by default, so a payment iframe that works in Chrome can fail at its login step in Safari."
+    ],
+    "task": "A payment provider's checkout iframe runs on the provider's own domain, inside your checkout page. Since you moved to this provider, Safari users are logged out inside the iframe at the confirmation step, and the payment never reaches the server. Chrome users are fine. The session cookie is `SameSite=None; Secure`.",
+    "strong": "This is a third-party cookie problem, not a server bug. The session cookie reaches the iframe only when the browser allows third-party cookies, and Safari blocks them. I confirm in the Network panel: the confirmation request has no cookie header in Safari and has one in Chrome. The fix must hold in every browser, so the parent page exchanges the session for a short-lived token and passes it to the iframe with `postMessage`, checking the origin on both sides. I would also test the Storage Access API after a user gesture where the provider supports it. I add Safari to the release checklist, because Chrome passed the same flow. I would not widen CORS to fix a cookie problem.",
+    "trap": "Adding `SameSite=None` and calling it fixed while Safari still blocks the cookie, or allowing every origin in CORS to make the iframe's call succeed."
+  },
+  "questions": [
+    {
+      "q": "What does a 304 response mean, and does the browser show the old body?",
+      "level": "junior",
+      "listening": "The candidate knows that 304 is a revalidation answer, and that the browser uses its stored copy.",
+      "answer": "A 304 means Not Modified. The browser had a stored copy with a validator such as an ETag, sent the validator to the server, and the server answered that the copy is still current. The 304 response itself carries no new body. The browser then uses its stored response, so the page still receives the full content, and the code does not need to handle anything special. In DevTools the row shows a short 304 and a size that is not the full body. If the page looks wrong after a deploy, I check whether the HTML was revalidated or served from a long cache, because a 304 for the wrong file means the cache rule is the problem.",
+      "followups": [
+        "What does a request look like when the cache has no stored copy at all?",
+        "Which header on the response lets the browser make this check?"
+      ],
+      "redflags": [
+        "Says the 304 body is empty so the page is empty",
+        "Thinks 304 means the request failed"
+      ]
+    },
+    {
+      "q": "A team says its API is fast because the server answers in 40 ms, but users wait two seconds. How do you find where the time goes, and what can you measure from real users?",
+      "level": "senior",
+      "listening": "The candidate separates server time from network and render time, and knows the browser's timing data well enough to use it in production.",
+      "answer": "A server time of 40 ms is one phase. I open the Timing tab for the request and read Queueing, DNS, connect, SSL, Waiting and Content Download, then the page's own timeline. If Waiting is small and the download is large, the server is fine and the response is too big. If Queueing is high, the browser waits for a connection slot, which often means too many requests from the page. If the time sits before the request starts, the cause may be a redirect or a blocked script. For real users I collect PerformanceNavigationTiming and PerformanceResourceTiming values, such as responseStart and responseEnd, at p75 by route and by network type. Then the server time, the transfer time and the render time each have a number, and the fix goes to the largest one.",
+      "followups": [
+        "Which browser field would show a redirect chain?",
+        "Why does a percentile by network type matter more than the average?"
+      ],
+      "redflags": [
+        "Accepts the server team's number as the user's experience",
+        "Cannot name a phase other than the server response"
+      ]
+    }
+  ]
+}

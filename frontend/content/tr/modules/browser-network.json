@@ -1,0 +1,249 @@
+{
+  "id": "browser-network",
+  "summary": "URL'den piksele: DNS, TLS, önbellek header'ları, parse ve paint, ve tarayıcının uyguladığı CORS kuralı.",
+  "signal": "Bir isteği ağ ve render hattı boyunca takip edersin. Bir belirtiyi, ortaya çıktığı adımla eşleştirirsin; sonra bir düzeltme adlandırırsın.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "TLS 1.3 tam el sıkışmayı tek gidiş-dönüşte tamamlar, TLS 1.2 ise iki gidiş-dönüş ister.",
+      "HTTP/2 birçok akışı tek bir TCP bağlantısı üzerinde çoklar, ama kaybolan bir TCP paketi hepsini yine geciktirir; HTTP/3 bunu önlemek için UDP üzerinde QUIC kullanır.",
+      "Cache-Control max-age ile hâlâ taze olan bir cevap, sunucuya sorulmadan yeniden kullanılır.",
+      "Bir stylesheet render'ı engeller, head'deki klasik bir script ise HTML parser'ını durdurur.",
+      "CORS, tarayıcının cevap üzerinde uyguladığı bir kuraldır; basit bir cross-origin isteği sunucu yine çalıştırır."
+    ],
+    "explain": [
+      "Uzun bir max-age'in yalnızca içeriği değiştiğinde adı değişen dosyalar için neden güvenli olduğu.",
+      "Özel bir header ya da PUT içeren bir istekte neden bir preflight OPTIONS isteği göründüğü ve sunucunun ona ne cevap vermesi gerektiği.",
+      "Yavaş bir ilk istekte süre nereye gider: DNS, bağlantı, TLS, ilk bayta kadar bekleme ve indirme.",
+      "defer, async ve module script'lerinin parse'a göre ne zaman çalıştığı bakımından nasıl farklılaştığı."
+    ],
+    "lookup": [
+      "Cache-Control direktiflerinin eksiksiz listesi ve varsayılan değerleri.",
+      "HTTP/3 frame türleri ve QUIC taşıma parametreleri.",
+      "CDN'inizin üretimde kullandığı DNS kayıt türleri.",
+      "Her resource hint değeri için tarayıcı destek tablosu."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Önbellekleme ve doğrulama",
+      "why": "Çoğu önbellek hatası, yanlış cevaba konmuş tek bir header yüzünden çıkar. Standart her direktifin tam anlamını belirtir.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111",
+      "source": "IETF RFC 9111"
+    },
+    {
+      "topic": "Kritik render yolu",
+      "why": "Bir stil ya da script değişikliğinin neden diğerinden daha pahalı olduğunu açıklar; yavaş bir ilk paint'i okumak için buna ihtiyacın var.",
+      "url": "https://web.dev/articles/critical-rendering-path",
+      "source": "web.dev"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "DNS",
+      "meaning": "Host adını bir IP adresine çeviren sistem.",
+      "say": "API origin'ine yapılan ilk istek DNS maliyetini ödedi, bu yüzden waterfall'da lookup aşamasına baktım."
+    },
+    {
+      "term": "TLS handshake",
+      "meaning": "HTTP verisi akmadan önce anahtarları anlaşan ve sunucu sertifikasını kontrol eden değiş tokuş.",
+      "say": "Bu ağda TLS el sıkışması fazladan bir gidiş-dönüş tutuyor, bu yüzden bağlantı yeniden kullanımı önemli."
+    },
+    {
+      "term": "HTTP/2 multiplexing",
+      "meaning": "Birkaç isteğin ayrı akışlar olarak tek bir bağlantıyı paylaşması.",
+      "say": "HTTP/2, tarayıcının CSS'i ve API çağrısını tek bir bağlantı üzerinden aynı anda göndermesine izin verir."
+    },
+    {
+      "term": "QUIC",
+      "meaning": "Şifrelemeyi yerleşik olarak sunan, UDP üzerinde bir taşıma; HTTP/3 tarafından kullanılır.",
+      "say": "HTTP/3, QUIC üzerinde çalışır; bu yüzden bir akıştaki kayıp paket diğerlerini durdurmaz."
+    },
+    {
+      "term": "Cache-Control",
+      "meaning": "Önbelleklerin bir cevabı saklayıp saklayamayacaklarını ve onu ne kadar süre yeniden kullanabileceklerini söyleyen cevap header'ı.",
+      "say": "immutable'ı yalnızca hash'li dosyalara koydum; HTML'de deploy'ların etkili olması için no-cache kalıyor."
+    },
+    {
+      "term": "ETag",
+      "meaning": "Tarayıcının sakladığı kopyanın hâlâ güncel olup olmadığını sormasını sağlayan bir doğrulayıcı.",
+      "say": "HTML bir ETag döner; tekrar ziyarette tüm belge yerine 304 alınır."
+    },
+    {
+      "term": "CSSOM",
+      "meaning": "Tarayıcının layout hesaplamak için DOM ile birleştirdiği, ayrıştırılmış stil kurallarının ağacı.",
+      "say": "Stylesheet, layout başlamadan önce CSSOM'a ayrıştırılır; geç gelen bir stylesheet ilk paint'i geciktirir."
+    },
+    {
+      "term": "render-blocking",
+      "meaning": "İlk pikselleri boyayabilmek için tarayıcının işlemesi gereken bir kaynak.",
+      "say": "Head'deki font stylesheet'i render'ı engelliyor, bu yüzden kritik olmayan CSS'i kritik yoldan çıkardım."
+    },
+    {
+      "term": "preflight request",
+      "meaning": "Basit kuralların izin vermediği bir metot ya da header kullanan cross-origin istekten önce tarayıcının gönderdiği bir OPTIONS isteği.",
+      "say": "Preflight, sunucu Authorization header'ına izin vermediği için başarısız oldu."
+    },
+    {
+      "term": "compositing",
+      "meaning": "Boyanmış katmanları GPU'da birleştirmek; bir elementi layout'u yeniden çalıştırmadan taşıyabilir.",
+      "say": "top yerine transform animasyonu yapmak işi compositing'de tutar, böylece kare akıcı kalır."
+    },
+    {
+      "term": "origin",
+      "meaning": "Bir URL'nin şema, host ve port'u; iki dokümanın aynı origin olup olmadığını belirler.",
+      "say": "Sayfa ve API farklı origin'lerde; bu yüzden API CORS header'ları göndermeli."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir bölgedeki kullanıcılar ilk yüklemenin yavaş olduğunu bildiriyor ve Authorization header'ı eklediğinden beri API çağrısı CORS hatasıyla başarısız oluyor. Network panelinden header'ların var ve bir teşhis istiyorsun.",
+    "context": [
+      "Tarayıcının network panelindeki istek ve cevap header'ları",
+      "Sayfanın origin'i ve API'nin origin'i",
+      "HTML ve API'nin önünde hangi önbelleklerin olduğu ve ayarları",
+      "Head'deki stylesheet'lerin ve script'lerin sırası"
+    ],
+    "weak": "Sitem yavaş ve API'de CORS hataları var. Yardım eder misin?",
+    "strong": "Tarayıcı ağ sorunlarını ayıklayan kıdemli bir mühendis gibi davran. Bir seçenek listesi değil, bir teşhis ver.\n\nBağlam: ödeme sayfası kendi origin'inde çalışıyor ve farklı bir origin'deki API'yi çağırıyor. Bir bölgede mobilde ilk bayt süresi 1,4 sn. fetch çağrısına bir Authorization header ekledikten sonra tarayıcı preflight OPTIONS isteğinde bir CORS hatası logluyor. Network panelinden kopyalanan header'lar aşağıda: HTML cevabı, OPTIONS isteği ve OPTIONS cevabı.\n\nGörevler:\n1. Baskın zamanlama aşamasını adlandır ve bunu destekleyen header satırını alıntıla.\n2. Preflight'ın neden gönderildiğini ve hangi cevap header'ının eksik ya da yanlış olduğunu açıkla.\n3. Tam sunucu header değişikliğini ver ve bunun credential'larla çalışıp çalışmadığını söyle.\n4. Header'ların sana söyleyemeyeceği şeyleri listele.\n\nKısıtlar: güvenlik kontrollerini kapatmayı önerme ve yeni bir kütüphane önerme.\nÇıktı: her görev için kısa bir bölüm.",
+    "why": [
+      "Zamanlama ve header'lar modele kanıt verir; böylece tahmin yerine veriden akıl yürütür.",
+      "Header satırını alıntılamak, teşhisi reviewer'ın görebileceği bir şeye bağlar.",
+      "Güvenlik kontrolünü devre dışı bırakan düzeltmeyi yasaklamak, en yaygın yanlış cevabı engeller.",
+      "Header'ların neyi söyleyemeyeceğini sormak, modele eksik veriyi güvenli bir biçimde kabul etme yolu verir."
+    ],
+    "checks": [
+      "Başarısız OPTIONS isteğinin response header'larını yapıştırdın mı?",
+      "Sayfanın hangi origin'e, API'nin hangi origin'e sahip olduğunu belirttin mi?",
+      "Yalnızca toplamı değil, zamanlama aşamalarını da verdin mi?",
+      "İstekte credential gönderilip gönderilmediğini söyledin mi?",
+      "Güvenlik kontrollerinin kapatılmasını yasakladın mı?",
+      "Verilerden neyin karara bağlanamayacağını sordun mu?"
+    ],
+    "verify": [
+      "Başarısız çağrıyı network paneli açıkken tarayıcıda yeniden üret ve preflight cevap header'larını sunucu yapılandırmasıyla karşılaştır.",
+      "Aynı preflight'ı -X OPTIONS ve bir Origin header'ı ile curl'den gönder ve cevabı oku.",
+      "Kısıtlanmış bir mobil profilde ilk yüklemeyi kaydet ve network panelindeki aşamaları karşılaştır.",
+      "Deploy'dan sonra HTML'in ve hash'li bir varlığın Cache-Control header'ını kontrol et."
+    ],
+    "human": [
+      "API hangi origin'leri kabul etmeli; onu hangi front-end'lerin çağırdığını yalnızca ekibin bilir.",
+      "Paylaşılan bir önbelleğin bir cevabı saklayıp saklayamayacağı; gizlilik sonuçları olan bir politika kararı.",
+      "Sunucu değişikliğinin şimdi mi yayınlanabileceği, yoksa bir sürüm penceresini mi beklemesi gerektiği."
+    ]
+  },
+  "find": [
+    {
+      "need": "Her önbellek direktifinin ve doğrulayıcının anlamı",
+      "how": "RFC'nin önbellekleme bölümünü oku. Blog yazıları çoğu zaman no-cache ile no-store'u karıştırır.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111",
+      "source": "IETF"
+    },
+    {
+      "need": "Hangi isteklerin CORS preflight gerektirdiği",
+      "how": "Önce MDN'deki CORS rehberini oku, bir durum belirsizse tam kurallar için Fetch standardını kontrol et.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+      "source": "MDN"
+    },
+    {
+      "need": "Tarayıcının HTML'den piksele giderken çalıştırdığı adımlar",
+      "how": "Makaleyi oku, sonra aynı adımları kendi sayfanın bir performans trace'inde bul.",
+      "url": "https://web.dev/articles/critical-rendering-path",
+      "source": "web.dev"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir sayfa yalnızca ilk kez gelen ziyaretçiler için yavaş. Nereden başlarsın?",
+      "level": "mid",
+      "listening": "Bir düzeltme seçmeden önce ilk yüklemeyi aşamalara ayırırsın.",
+      "answer": "İlk yüklemeyi aşamalarına ayırırım: DNS, bağlantı, TLS, ilk baytı bekleme ve indirme. Her aşama farklı bir sorumluya işaret eder. Yavaş bir DNS ya da TLS aşaması ağ yolunu ya da eksik bağlantı yeniden kullanımını gösterir. İlk bayt için uzun bekleme sunucuya ya da soğuk bir CDN'e işaret eder. Yavaş indirme boyuta ya da render'ı engelleyen bir kaynağa işaret eder. Network panelini throttling açık olarak açar, istek sırasına bakar ve HTML ya da kritik CSS'in geç gelip gelmediğini kontrol ederim. Tekrar ziyaretlerde bu görünmez, o yüzden sıkıştırmayı ve cache header'larını da kontrol ederim. Ödün derinlik ile hız arasında. Baskın aşamayla başlar, bir sonraki aşama küçük olduğunda dururum.",
+      "followups": [
+        "HTML cevabında hangi header'ları kontrol edersin?",
+        "Bir CDN ilk ziyaret tablosunu nasıl değiştirir?"
+      ],
+      "redflags": [
+        "Görselleri küçültmekle başlar",
+        "Bir isteğin aşamalarını adlandıramaz"
+      ]
+    },
+    {
+      "q": "Sunucu isteği işlemiş olmasına rağmen neden bir CORS hatası görünebilir?",
+      "level": "senior",
+      "listening": "CORS'un tarayıcının cevaplara uyguladığı bir kural olduğunu bilirsin.",
+      "answer": "CORS tarayıcı tarafından uygulanır, sunucu tarafından değil. Basit bir istekte tarayıcı isteği gönderir, sunucu kodunu çalıştırır, sonra Access-Control-Allow-Origin sayfanın origin'ine izin vermedikçe tarayıcı cevabı sayfadan gizler. Yani sunucu bir veritabanına yazmış olabilir ama sayfa bir hata görür. JSON content type'ı ya da özel bir header içeren basit olmayan bir istekte tarayıcı önce bir preflight OPTIONS isteği gönderir. Preflight başarısız olursa asıl istek hiç gönderilmez. Düzeltme sunucuya aittir: istemcinin kullandığı tam origin'e, metotlara ve header'lara izin ver. Credential'larla origin wildcard olamaz. Ödün şu: gevşek bir politika, diğer sitelerin neyi okuyabileceğini genişletir, bu yüzden yalnızca ihtiyaç duyan origin'lere izin veririm.",
+      "followups": [
+        "Credential'larla neden wildcard origin kullanılamaz?",
+        "Access-Control-Max-Age bir preflight'ın maliyetini nasıl değiştirir?"
+      ],
+      "redflags": [
+        "CORS'un sunucuyu saldırganlardan koruduğunu söyler",
+        "Her hatayı düzeltmek için wildcard origin ekler"
+      ]
+    },
+    {
+      "q": "max-age ve no-cache ne anlama gelir; hash'li bir JavaScript dosyası için hangisini kullanırsın?",
+      "level": "mid",
+      "listening": "no-cache'in asla saklama değil, yeniden doğrula anlamına geldiğini bilirsin.",
+      "answer": "max-age, tarayıcıya süresi dolana kadar sunucuya sormadan saklanmış cevabı yeniden kullanabileceğini söyler. no-cache \"saklama\" anlamına gelmez; saklanan kopyanın kullanmadan önce sunucuyla yeniden doğrulanması gerektiği anlamına gelir, genelde bir ETag ya da Last-Modified doğrulayıcısıyla. no-store ise saklamayı tamamen yasaklayan direktiftir ve özel sayfalara uygundur. İçeriğinin hash'ini adında taşıyan dosyalar için immutable ile uzun bir max-age kullanırım, çünkü değişen dosya yeni bir ad alır ve eski ad hiç değişmez. Bu dosyalara işaret eden HTML'e uzun bir max-age koymam. Bayat bir HTML, deploy'un kaldırdığı bir script'e işaret edebilir; sürüm sonrası boş sayfanın olağan sebebi budur.",
+      "followups": [
+        "stale-while-revalidate'i ne zaman kullanırsın?",
+        "Kötü bir sürümden sonra önbellekteki bir HTML sayfasını nasıl temizlersin?"
+      ],
+      "redflags": [
+        "no-cache'in asla saklama anlamına geldiğini düşünür",
+        "HTML'e uzun bir max-age uygular"
+      ]
+    },
+    {
+      "q": "Bir URL yazmakla ilk pikseli görmek arasında ne olur?",
+      "level": "junior",
+      "listening": "Aşamaları sırayla adlandırabilir ve her birini hangi aracın gösterdiğini söyleyebilirsin.",
+      "answer": "Tarayıcı host adını DNS ile çözer, bir bağlantıyı yeniden kullanmadığı sürece TCP bağlantısı açar ve TLS'i müzakere eder. İsteği gönderir ve cevabın ilk baytını bekler. HTML gelirken parser DOM'u kurar ve daha fazla kaynak bulur. Stylesheet'ler CSSOM'a ayrıştırılır ve layout her iki ağacı da gerektirir. Sonra tarayıcı pikselleri boyar ve katmanları compositor'a verir. Stylesheet'ler ve senkron script'ler bu akışı durdurabilir, bu yüzden yerleşimleri önemlidir. Her aşamayı adlandırabilirim ve DevTools'ta hangi panelin gösterdiğini biliyorum: istek için network paneli, layout ve paint için performance paneli.",
+      "followups": [
+        "Preload scanner nerede yardımcı olur?",
+        "defer, bir script'in ne zaman çalıştığını neyi değiştirir?"
+      ],
+      "redflags": [
+        "DNS ya da TLS'i atlar",
+        "Tarayıcının HTML'i ayrıştırmadan önce tüm sayfayı boyadığını söyler"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Critical rendering path",
+      "url": "https://web.dev/articles/critical-rendering-path",
+      "source": "web.dev",
+      "why": "Tekrar üretebileceğin trace'lerle HTML'den piksele adımları gösterir."
+    },
+    {
+      "kind": "docs",
+      "title": "RFC 9111: HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111",
+      "source": "IETF",
+      "why": "Her önbellekleme direktifinin ve doğrulayıcının yetkili anlamı."
+    },
+    {
+      "kind": "docs",
+      "title": "Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+      "source": "MDN",
+      "why": "Basit istekler, preflight'lar ve credential'lar hakkında açık bir açıklama."
+    },
+    {
+      "kind": "docs",
+      "title": "RFC 9113: HTTP/2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9113",
+      "source": "IETF",
+      "why": "Multiplexing'in arkasındaki protokol kuralları ve sınırları."
+    },
+    {
+      "kind": "book",
+      "title": "High Performance Browser Networking",
+      "url": "https://hpbn.co/",
+      "source": "Ilya Grigorik",
+      "why": "Her sayfa yüklemesinin altındaki ağ katmanları hakkında uzun, ücretsiz bir kitap."
+    }
+  ]
+}

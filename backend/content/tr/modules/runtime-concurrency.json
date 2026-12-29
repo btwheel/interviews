@@ -1,0 +1,242 @@
+{
+  "id": "runtime-concurrency",
+  "summary": "Süreçler, thread'ler, event loop'lar ve goroutine'ler; race condition'lar, deadlock'lar, Little yasası ve sınırlı pool'lar.",
+  "signal": "Bir model seçmeden önce işin beklediğini mi yoksa hesap yaptığını mı sorarsın. Sınırı, timeout'u ve sınıra ulaşıldığında ne olacağını adlandırırsın.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Bir süreç kendi adres alanına sahiptir; bir sürecin içindeki thread'ler belleği paylaşır.",
+      "Little yasası: ortalama uçuştaki iş miktarı, işlem hacmi ile ortalama gecikmenin çarpımına eşittir.",
+      "Standart CPython derlemesinde bir GIL vardır, bu yüzden aynı anda yalnızca bir thread Python bytecode'unu çalıştırır.",
+      "Bir event loop içindeki bloklayıcı bir çağrı, dönene kadar o loop üzerindeki diğer tüm görevleri durdurur.",
+      "Bir deadlock için karşılıklı dışlama, tut ve bekle, önceliksiz alma ve dairesel bekleme aynı anda gerekir."
+    ],
+    "explain": [
+      "I/O'ya bağlı işin neden async ya da thread'lerden yana olduğunu, CPU'ya bağlı Python işinin ise süreçlerden yana olduğunu.",
+      "Sınırlı bir kuyruğun aşırı yükü nasıl yavaş bir hataya değil, hızlı reddetmelere çevirdiğini.",
+      "Bir timeout'un işi neden iptal etmesi gerektiğini; yoksa çağıran taraf ayrıldıktan sonra iş çalışmaya devam eder.",
+      "Sabit bir lock sırasının deadlock'u nasıl önlediğini ve kodun netliğine ne maliyet getirdiğini."
+    ],
+    "lookup": [
+      "Runtime'ında thread pool'un varsayılan worker sayısını.",
+      "Hangi asyncio ilkelerinin hangi Python sürümüyle geldiğini.",
+      "Bir goroutine'in varsayılan yığın boyutunu ve nasıl büyüdüğünü.",
+      "Dilinin zamanlı lock alma işleminin tam seçeneklerini."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "asyncio'da iptal",
+      "why": "Üretimdeki async hataların çoğu, çağıranından uzun yaşayan işten gelir. Kıdemli cevaplar hıza değinmeden önce iptali anlatır.",
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "source": "Python docs"
+    },
+    {
+      "topic": "Go bellek modeli",
+      "why": "Go'da eşzamanlı kod, happens-before kuralları geçerli olduğunda doğrudur ve mülakatçılar tam bu sınırı test eder.",
+      "url": "https://go.dev/ref/mem",
+      "source": "go.dev"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "process",
+      "meaning": "Kendi adres alanı ve kaynakları olan çalışan bir program.",
+      "say": "Her çekirdek için bir süreç çalıştırıyoruz, bu yüzden bir worker'daki çökme diğerlerini düşürmez."
+    },
+    {
+      "term": "thread",
+      "meaning": "Aynı süreçteki diğer thread'lerle bellek paylaşan bir yürütme birimi.",
+      "say": "Bloklayan driver için thread'ler uygun, ama her biri bellek harcar; bu yüzden pool'u sınırlarım."
+    },
+    {
+      "term": "event loop",
+      "meaning": "Tek bir thread'in birçok görevi çalıştırması ve I/O beklemelerinde aralarında geçiş yapması.",
+      "say": "Event loop'taki tek bir bloklayıcı çağrı, o worker'daki her isteği durdurur."
+    },
+    {
+      "term": "goroutine",
+      "meaning": "Go'da çalışma zamanının OS thread'lerine zamanladığı hafif bir görev.",
+      "say": "Her istek bir goroutine alır, ama yayılımı alt akıştaki bağlantı pool'una göre sınırlarız."
+    },
+    {
+      "term": "race condition",
+      "meaning": "Sonucu eşzamanlı işlemlerin zamanlamasına bağlı olan bir hata.",
+      "say": "Çifte tahsilat, bakiye kontrolü ile borçlandırma arasındaki bir race condition'dı."
+    },
+    {
+      "term": "deadlock",
+      "meaning": "Görevlerin birbirini sonsuza kadar beklediği, bu yüzden hiçbirinin ilerleyemediği bir durum.",
+      "say": "Deadlock, iki kod yolunun aynı iki lock'u ters sırada almasından çıktı."
+    },
+    {
+      "term": "Little's law",
+      "meaning": "Ortalama işte kalan iş miktarı, işlem hacmi ile sistemde geçen ortalama sürenin çarpımına eşittir.",
+      "say": "Saniyede 200 istek ve her biri yarım saniye ile, uçuşta yaklaşık 100 isteğe yer olması gerekir."
+    },
+    {
+      "term": "backpressure",
+      "meaning": "Yavaş bir tüketiciden gelen, üreticiyi yavaşlatmasını ya da durdurmasını isteyen bir sinyal.",
+      "say": "Sınırlı kuyruk geri basınç sağlar: dolduğunda çağıran hızlıca bir hata alır."
+    },
+    {
+      "term": "cancellation",
+      "meaning": "Artık gerekmeyen bir görevi durdurmak, böylece kaynaklarını serbest bırakır.",
+      "say": "İstemci bağlantıyı kesti, bu yüzden handler'ın context'i iptal edildi ve sorgu durdu."
+    },
+    {
+      "term": "timeout",
+      "meaning": "Bir işlemin başarısız olmadan önce ne kadar sürebileceğine dair sınır.",
+      "say": "Her giden çağrının bir timeout'u vardır ve çağıranın deadline'ı zincir boyunca aşağı iletilir."
+    },
+    {
+      "term": "GIL",
+      "meaning": "CPython'daki global interpreter lock; Python bytecode'un yürütülmesini sıraya koyar.",
+      "say": "GIL yüzünden thread'ler Python CPU işimizi hızlandırmıyor, bu yüzden orada süreçleri kullanıyoruz."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir Python API servisinin yük altında p99 değeri ikiye katlanıyor. Mühendisler async handler'ların içindeki bloklayıcı bir çağrıdan şüpheleniyor. Asistandan bunu koddan ve bir profilden bulmasını istiyorsun.",
+    "context": [
+      "Yavaş görünen tek handler değil, handler'lar ve çağırdıkları async fonksiyonlar",
+      "Yük altında alınmış bir profil, örneğin bir flame graph",
+      "Kullanılan runtime sürümü ve framework",
+      "HTTP ve veritabanı erişimini hangi kütüphanelerin yaptığı"
+    ],
+    "weak": "API yük altında yavaş. Sorun ne ve nasıl düzeltirim?",
+    "strong": "Bir asyncio yolunda bloklayıcı çağrıları bulan bir gözden geçirici gibi davran. Genel ipuçları verme.\n\nServis: Python 3.12, FastAPI, asyncio event loop. Yük altında p99 120 ms'den 900 ms'ye çıkıyor, CPU ise yüzde 35'te kalıyor.\napp/api/ altındaki handler'ları ve 60 saniyelik bir yük testinden alınan flame graph'ı yapıştırdım.\n\nGörevler:\n1. Bir async fonksiyonun içinde bloklayabilecek her çağrıyı listele: senkron I/O, time.sleep, uzun CPU döngüleri, senkron istemci çağrıları. Her biri için satırı alıntıla.\n2. Her birini, zamanın harcandığı flame graph çerçevesiyle eşleştir ya da 'profilde yok' yaz.\n3. Doğrulanan her bloklayıcı için tek bir düzeltme öner: async bir driver, asyncio.to_thread ya da işi istekten çıkarmak. Tam değişikliği ve riskini ver.\n4. Düzeltmeyi kanıtlamak için yayından önce çalıştırabileceğim tek bir komut ya da test ver.\n\nKısıtlar: yeni bağımlılık yok, yanıt şeklinde değişiklik yok, public fonksiyon imzaları korunsun.\nProfil bir sonuca destek vermiyorsa neyin eksik olduğunu söyle. Kimsenin ölçmediği bir hız kazancını tahmin etme.",
+    "why": [
+      "Satır alıntısı istemek, modeli tahmin yürütmek yerine koda işaret etmeye zorlar.",
+      "Her bloklayıcıyı flame graph'la eşleştirmek, teşhisi ölçülmüş süreye bağlar.",
+      "Üç tür düzeltme adlandırmak, cevabı somut seçeneklere yöneltir.",
+      "Eksik olanı söyleme kuralı, profil zayıf olduğunda cevabı dürüst tutar."
+    ],
+    "checks": [
+      "Runtime'ı, sürümünü ve framework'ü adlandırdın mı?",
+      "Yalnızca yavaş görünen handler'ı değil, async handler'ları yapıştırdın mı?",
+      "Yük altında alınmış bir profili ekledin mi?",
+      "Aramasını istediğin bloklayıcı çağrı türlerini listeledin mi?",
+      "Ölçülmemiş hız kazancı tahminlerini yasakladın mı?",
+      "API'de neyin değişmemesi gerektiğini söyledin mi?"
+    ],
+    "verify": [
+      "Servisi asyncio debug modunda çalıştır ve yavaş callback uyarılarını oku.",
+      "Aynı yük testini tekrarla ve değişiklik öncesi ile sonrası p99 değerlerini karşılaştır.",
+      "Yeni bir profil al ve bloklayan çerçevenin gittiğini doğrula.",
+      "Test çıktısında hata oranının ve yanıt şeklinin değişmediğini kontrol et."
+    ],
+    "human": [
+      "Hangi düzeltmenin yayınlanacağı; çünkü bir async driver veri katmanına ve ekibin alışkanlıklarına dokunur.",
+      "Yük testinin gerçek trafiğe benzeyip benzemediği; bunu yalnızca sen değerlendirebilirsin.",
+      "Kalan bir gerilemenin bu sürüm için kabul edilebilir olup olmadığı; bu bir ürün kararıdır."
+    ]
+  },
+  "find": [
+    {
+      "need": "Python çağrısının asyncio içinde bloklayıp bloklamadığı",
+      "how": "Kütüphanenin async desteği notlarını oku, sonra yavaş callback'leri loglamak için servisi asyncio debug modunda çalıştır.",
+      "url": "https://docs.python.org/3/library/asyncio-dev.html",
+      "source": "Python docs"
+    },
+    {
+      "need": "Go'da veri yarışlarını nasıl bulurum",
+      "how": "Testleri race detector açıkken çalıştır ve her raporu düzelt.",
+      "url": "https://go.dev/doc/articles/race_detector",
+      "source": "go.dev"
+    },
+    {
+      "need": "Pool boyutunu ölçülmüş yüke göre nasıl belirlerim",
+      "how": "Little yasasını ölçülmüş işlem hacmi ve gecikmeye uygula, sonra bir yük testinde pool bekleme süresiyle doğrula.",
+      "url": "https://en.wikipedia.org/wiki/Little%27s_law",
+      "source": "Wikipedia"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Eşzamanlılık ile paralellik arasındaki fark nedir?",
+      "level": "mid",
+      "listening": "Yapıyı eşzamanlı yürütmeden ayırırsın ve bir örnek verirsin.",
+      "answer": "Eşzamanlılık yapıyla ilgilidir: bir program aynı anda birçok görevi yürütür ve aralarında geçiş yapar. Paralellik yürütmeyle ilgilidir: iki görev aynı anda iki çekirdekte çalışır. Tek bir event loop'lu bir web sunucusu, tek çekirdekte eşzamanlıdır. Dört çekirdekte çalışan dört CPU yoğun görüntü boyutlandırma işi paraleldir. Fark aracı belirler. I/O'ya bağlı işte zamanın çoğu beklemeyle geçer, bu yüzden yalnızca eşzamanlılık büyük kazanç verir. CPU'ya bağlı iş için gerçek paralellik gerekir: süreçler ya da birden çok çekirdekte thread çalıştıran bir runtime. Bir özelliğe karar vermeden önce iş yükünün hangisini istediğini söylerim.",
+      "followups": [
+        "Paralellik olmadan eşzamanlılığa bir örnek ver.",
+        "GIL bu ayrım için neden önemli?"
+      ],
+      "redflags": [
+        "İki kelimeyi eş anlamlı olarak kullanır",
+        "İkisinden birine örnek veremez"
+      ]
+    },
+    {
+      "q": "Bir endpoint'in p99 değeri yük altında sıçrıyor, CPU ise yüzde 35 civarında. Nedeni nasıl bulursun?",
+      "level": "senior",
+      "listening": "Bir araç seçmeden önce belirtinin şeklini okursun ve ölçersin.",
+      "answer": "Şekle bakarak başlarım. CPU düşükken p99 yükseliyorsa süreç hesap yapmıyor, bekliyor. Bu, event loop üzerinde bloklayan bir çağrıya, bir lock'a ya da dolu bir pool'a işaret eder. Yük altında bir profil alır ve I/O beklerken geçen zamanı ararım. asyncio'da debug modu, 100 ms'den uzun çalışan her callback'i loglar; bu çoğu zaman suçluyu doğrudan adlandırır. Ayrıca pool metriklerine bakarım: aktif bağlantılar, kuyruk uzunluğu ve bekleme süresi. Bloklayıcıyı bulunca düzeltme ondan gelir: async bir driver, bloklayan çağrı için bir thread ya da zaman aşımlı sınırlı bir kuyruk. Thread bağlam değiştirme maliyeti ekler ve kendi sınırına ihtiyaç duyar, bu yüzden değişiklikten sonra yeniden ölçerim.",
+      "followups": [
+        "CPU yüzde 95'te olsaydı teşhisin ne değişirdi?",
+        "Düzeltmeyi üretimde nasıl doğrularsın?"
+      ],
+      "redflags": [
+        "Profil almadan önce daha fazla sunucu ekler",
+        "Kanıt olmadan ağı suçlar"
+      ]
+    },
+    {
+      "q": "Bir thread pool ne zaman yanlış araçtır?",
+      "level": "mid",
+      "listening": "Runtime'ın sınırlarını bilirsin ve kararı ölçümden verirsin.",
+      "answer": "Standart CPython derlemesinde CPU'ya bağlı Python için thread pool yanlış araçtır, çünkü GIL aynı anda yalnızca bir thread'in Python bytecode'u çalıştırmasına izin verir. Ek thread'ler hız kazandırmadan yük ekler. Çoğunlukla boşta bekleyen binlerce bağlantı için de yanlıştır; orada her thread bellek ve zamanlama maliyeti getirir. Bunlar için bir event loop kullanırım. Ağır hesaplama için bir process pool kullanırım. Thread pool, GIL'i bırakan bloklayıcı kütüphane çağrıları için hâlâ uygundur; birçok I/O ve C uzantısı çağrısı böyledir. Aracı adına göre değil, bir profile göre seçerim.",
+      "followups": [
+        "Bir kütüphanenin GIL'i bıraktığını nasıl kontrol edersin?",
+        "Yavaş bir alt servisi çağıran bir API için bir Go servisinde CPU'ya bağlı bir iş için ne kullanırsın?"
+      ],
+      "redflags": [
+        "Thread'lerin Python'u her zaman hızlandırdığını söyler",
+        "Bir thread'in maliyetinden hiç bahsetmez"
+      ]
+    },
+    {
+      "q": "Yavaş bir alt servisi çağıran bir API için worker pool'u nasıl boyutlandırırsın?",
+      "level": "senior",
+      "listening": "Talepten ve gecikmeden başlar, pool'u sınırlar ve bir testle doğrularsın.",
+      "answer": "Talepten ve gecikmeden başlarım. Little yasası, uçuştaki işi verir: işlem hacmi çarpı ortalama gecikme. Servis saniyede 150 istek işliyor ve alt akış çağrısı 0,4 saniye sürüyorsa, aynı anda yaklaşık 60 çağrı uçuşta olur; pool en az bu büyüklükte, bir de pay ile olmalıdır. Sınırlandırırım, çünkü sınırsız büyüyen bir pool hatayı belleğe ve kuyruğa taşır. Kuyruğun bir sınırı ve timeout'u olmalı; taşma ise hızlı bir hata dönmeli. Alt akış çağrısına bir timeout koyarım, böylece tek bir yavaş servis her worker'ı tutmaz. Sayıyı bir yük testiyle doğrular ve yalnızca işlem hacmine değil pool'daki bekleme süresine bakarım. Daha büyük bir pool alt akış servisine daha fazla baskı da uygular; bu, belirtilmesi gereken ödündür.",
+      "followups": [
+        "Alt akış 2 saniyeye yavaşlarsa pool'a ne olur?",
+        "Kuyruk sınırını nasıl seçersin?"
+      ],
+      "redflags": [
+        "Pool boyutunu hisle belirler",
+        "Sınırsız bir kuyruk kullanır"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "asyncio: Asynchronous I/O",
+      "url": "https://docs.python.org/3/library/asyncio.html",
+      "source": "Python docs",
+      "why": "Standart kütüphanede event loop, task'ler ve timeout'lar için referans."
+    },
+    {
+      "kind": "docs",
+      "title": "A Tour of Go: Concurrency",
+      "url": "https://go.dev/tour/concurrency/1",
+      "source": "go.dev",
+      "why": "Goroutine'ler ve channel'lar üzerine kısa, yönlendirmeli bir giriş."
+    },
+    {
+      "kind": "docs",
+      "title": "The Go Memory Model",
+      "url": "https://go.dev/ref/mem",
+      "source": "go.dev",
+      "why": "Bir goroutine'in yazdığı değerin başka bir goroutine tarafından ne zaman görüleceğini garanti altına alan kuralı tanımlar."
+    },
+    {
+      "kind": "article",
+      "title": "Little's law",
+      "url": "https://en.wikipedia.org/wiki/Little%27s_law",
+      "source": "Wikipedia",
+      "why": "İfadeyi ve varsayımlarını; kuralın ne zaman geçerli olduğunu bilmen için."
+    }
+  ]
+}

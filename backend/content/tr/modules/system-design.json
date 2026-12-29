@@ -1,0 +1,251 @@
+{
+  "id": "system-design",
+  "summary": "Sistem tasarımı turu adım adım: gereksinimler, tahminler, API ve veri, derin dalışlar ve hatalar; bir URL kısaltıcı üzerinden örnekle.",
+  "signal": "Kutu çizmeden önce gereksinimleri ve sayıları netleştirirsin; her seçimin hatasını ve ödününü adlandırırsın.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Herhangi bir bileşenden önce gereksinimler ve tahminlerle başla; sayılar tasarımı belirler.",
+      "Yedi base62 karakteri yaklaşık 3,5 trilyon kod verir.",
+      "301 yönlendirmesi tarayıcılarda uzun süre cache'lenebilir; 302 ise her tıklamanın servisine ulaşmasını sağlar.",
+      "Retry edilen bir create işlemi idempotency key ister; yoksa tek bir URL iki kod alır.",
+      "Cache-aside okumaları stampede korumasına ihtiyaç duyar; çünkü boş bir cache, her miss'i aynı anda store'a gönderir.",
+      "Güçlü bir cevap, her bileşenin hatasını ve kabul ettiği ödünü adlandırır."
+    ],
+    "explain": [
+      "Yoğun okuma oranının neden bir cache ve bir CDN'e işaret ettiğini ve her birinin işletme maliyetini açıkla.",
+      "Tek bir sayacın darboğaz olmadan kod ID'lerini nasıl dağıtacağını anlat.",
+      "Tek bir anahtarla yapılan arama için key-value store'un neden makul bir ilk seçim olduğunu açıkla.",
+      "Her derin dalışa ne kadar zaman harcayacağına ve ne zaman duracağına nasıl karar verdiğini anlat."
+    ],
+    "lookup": [
+      "Seçeceğin cache motorunda kayıt başına bellek maliyeti.",
+      "Bulut sağlayıcının yönetilen cache ve store servisinin node boyutu ve istek hızı limitleri.",
+      "Load balancer'ının varsayılan health check ayarları.",
+      "HTTP spesifikasyonunda her yönlendirme durumu için tam koşullar."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Partitioning ve replication",
+      "why": "Çoğu tasarım cevabı bu iki fikre dayanır; kitap bunların ödünlerini derinlemesine anlatır.",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann, Designing Data-Intensive Applications"
+    },
+    {
+      "topic": "Consistent hashing",
+      "why": "Node'lar eklendiğinde ya da çıkarıldığında anahtarların nasıl hareket ettiğini açıklar; bu, shard'lanmış her cache ya da store için önemlidir.",
+      "url": "https://en.wikipedia.org/wiki/Consistent_hashing",
+      "source": "Wikipedia"
+    },
+    {
+      "topic": "Cache stampede",
+      "why": "Request coalescing ve erken expire'ı açıklar; cache bölümündeki hatanın çözümleridir.",
+      "url": "https://en.wikipedia.org/wiki/Cache_stampede",
+      "source": "Wikipedia"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "functional requirement",
+      "meaning": "Sistemin yapması gereken bir şey, davranış olarak yazılmış.",
+      "say": "Fonksiyonel gereksinimler, kısa bir link oluşturmak ve ondan yönlendirme yapmaktır; analytics'i dışarıda bırakıyorum."
+    },
+    {
+      "term": "non-functional requirement",
+      "meaning": "Sistemin sahip olması gereken bir nitelik; örneğin gecikme, erişilebilirlik ya da kalıcılık.",
+      "say": "Fonksiyonel olmayan gereksinimler, düşük yönlendirme gecikmesi ve oluşturulan linklerin kaybolmamasıdır."
+    },
+    {
+      "term": "back-of-envelope estimate",
+      "meaning": "Tasarımı boyutlandırmak için kullanılan, belirtilen varsayımlara dayanan kaba bir hesap.",
+      "say": "Kabaca hesabım saniyede yaklaşık 4.000 yönlendirme; bu yüzden tek bir cache node yetmez."
+    },
+    {
+      "term": "base62",
+      "meaning": "Rakamları ve büyük-küçük harfleri kullanan, kısa ve URL'ye uygun kodlar veren bir kodlama.",
+      "say": "Yedi base62 karakter trilyonlarca kod için yeterlidir; bu yüzden kod uzunluğu kısıt değildir."
+    },
+    {
+      "term": "redirect status",
+      "meaning": "İstemciye başka bir URL'ye gitmesini söyleyen HTTP kodu, örneğin 301 ya da 302.",
+      "say": "302 kullanırım; çünkü sahip hedefi düzenleyebilir ve her tıklamada analytics istiyoruz."
+    },
+    {
+      "term": "cache-aside",
+      "meaning": "Uygulamanın önce cache'i okuduğu, miss olursa store'u okuyup cache'i doldurduğu bir desen.",
+      "say": "Yönlendirmeler için cache-aside kullanıyoruz; bir miss linki store'dan yükler ve sonraki okumalar için tutar."
+    },
+    {
+      "term": "hot key",
+      "meaning": "Diğerlerinden çok daha fazla trafik alan ve tek bir node'u aşırı yükleyebilen bir anahtar.",
+      "say": "Viral bir link bir hot key'dir; bu yüzden okumalarını birkaç cache replica'sına dağıtırız."
+    },
+    {
+      "term": "cache stampede",
+      "meaning": "Aynı cache girdisini aynı anda ıskalayan ve hepsinin store'a giden çok sayıda istek.",
+      "say": "Restart'tan sonra cache boş kalır; bu yüzden store'a stampede olmasın diye miss'leri coalesce ederim."
+    },
+    {
+      "term": "idempotency key",
+      "meaning": "Tekrarlanan bir isteğin işi yeniden yapmak yerine ilk sonucu döndürmesini sağlayan, istemci tarafından gönderilen bir anahtar.",
+      "say": "İstemci her create ile bir idempotency key gönderir; böylece timeout sonrası yapılan bir retry ikinci bir link oluşturmaz."
+    },
+    {
+      "term": "consistent hashing",
+      "meaning": "Bir node eklendiğinde ya da çıkarıldığında yalnızca birkaç anahtarın taşınması için anahtarları node'lara atamanın bir yolu.",
+      "say": "Consistent hashing, cache node'larını çoğu anahtarı yeniden eşlemeden eklememizi sağlar."
+    },
+    {
+      "term": "deep dive",
+      "meaning": "Tasarımın zor bir parçasına odaklanan bir tartışma; hatalarını ve ödünlerini de içerir.",
+      "say": "Tasarımın en çok bozulma ihtimali olduğu yer olduğu için hot key'e derinlemesine girmek isterim."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir bildirim servisi için, 20 milyon kullanıcıya e-posta ve push mesajı gönderen bir tasarım cevabı hazırlamak için birkaç gününün var. Mülakattan önce cevabını sorgulatmak için bir asistan kullanacaksın.",
+    "context": [
+      "Mülakatta soracağın sorular; varsaydığın cevaplar işaretlenmiş olarak",
+      "Trafik varsayımların: günlük gönderim sayısı, yoğunluk deseni ve kanal karışımı",
+      "Taslak API'n ve veri modelin",
+      "Tasarımın kapsaması gerektiğini zaten bildiğin hatalar",
+      "İstediğin derinlik ve derinlemesine gideceğin iki bölüm"
+    ],
+    "weak": "20 milyon kullanıcı için bir bildirim servisi tasarla. Mimariyi ver.",
+    "strong": "Tasarımımı sorgulayan bir mülakatçı gibi davran. Önce soru sor, tüm sistemi çizme.\n\nProblem: diğer dahili servisler adına e-posta ve push mesajı gönderen bir bildirim servisi.\nVarsayımlarım, sorgulanmak üzere: 20 milyon kullanıcı, günde 2 milyon gönderim, 15 dakika boyunca ortalamanın 10 katına çıkan yoğunluk, yalnızca e-posta ve push. Teslim hedefi: isteğin yüzde 95'i 60 saniye içinde.\nTaslak: idempotency key'li POST /notifications, kanal başına bir kuyruk, e-posta ve push sağlayıcılarını çağıran worker'lar ve durumu olan bir notifications tablosu.\nKapsamam gereken bilinen hatalar: bir sağlayıcı kesintisi, tekrar deneyen bir çağıranın gönderdiği çift istek ve kuyruğa alınmasıyla gönderilmesi arasında aboneliğinden çıkan bir kullanıcı.\n\nÇıktı:\n1. Tasarımı en çok değiştirecek üç soru ve nedeni.\n2. Her varsayım için, on kat büyükse neyin değişeceği.\n3. Benim listelemediğim, en önemli iki hata ve her biri için düzeltme.\n4. On dakikada derinlemesine girmem gereken bölüm ve belirtmem gereken ödün.\n\nSağlayıcı limitleri ya da fiyatları uydurma. Bunları benden iste.",
+    "why": [
+      "Önce soru sormak gerçek bir mülakatın sırasına uyar; böylece model yalnızca diyagramı değil, akıl yürütmeyi de test eder.",
+      "On kat testi, her varsayımın etkisini görünür kılar; değerlendirilen de budur.",
+      "Üç bilinen hatayı adlandırmak, modelin benim kaçırdıklarımı aramasını sağlar.",
+      "Uydurulmuş limitleri yasaklamak, çıktının neyin hâlâ bilinmediği konusunda dürüst kalmasını sağlar."
+    ],
+    "checks": [
+      "Her varsayımı varsayım olarak işaretledin mi?",
+      "Bir tasarımdan önce soru sormayı istedin mi?",
+      "Zaten bildiğin hataları verdin mi?",
+      "On kat yükte neyin değiştiğini sordun mu?",
+      "Uydurulmuş limitleri ve fiyatları yasakladın mı?",
+      "Derinlemesine gideceğin bölümü seçtin mi?"
+    ],
+    "verify": [
+      "Tahmini kendin yeniden hesapla: günde 2 milyon gönderim, ortalamada saniyede yaklaşık 23 eder; on katı olan yoğunluk saniyede yaklaşık 230 eder.",
+      "Cevaptaki her bileşenin belirtilmiş bir amacı ve bir hata modu olduğunu kontrol et.",
+      "Notlarındaki her sayıyı ya kaynak ya da etiketli bir varsayım olarak bul.",
+      "Bir meslektaşından on dakika mülakatçı rolü oynamasını iste ve her adımı zamanla.",
+      "Tasarım cevabını sesli oku ve süresini ölç: tasarım kısmı yaklaşık on dakikaya sığmalı."
+    ],
+    "human": [
+      "Vereceğin teslim hedefi, bu bir ürün kararıdır.",
+      "Hangi mesaj türü için hangi kanalların kullanılabileceği; bu hukuk ve uyumluluk ekibine sorulacak bir sorudur.",
+      "Birçok kuyruk en az bir kez teslim yaptığı için, kabul edilebilir çift teslim miktarı ne olmalı."
+    ]
+  },
+  "find": [
+    {
+      "need": "Consistent hashing anahtarları node'lara nasıl dağıtır",
+      "how": "Makaleyi oku, sonra üç node'lu bir halka çiz ve birini kâğıt üzerinde taşı.",
+      "url": "https://en.wikipedia.org/wiki/Consistent_hashing",
+      "source": "Wikipedia"
+    },
+    {
+      "need": "Hangi yönlendirme durumu döndürülmeli ve cache'ler bunu nasıl ele alır",
+      "how": "Yönlendirme bölümünü oku ve 301 ile 302 için cache kurallarını karşılaştır.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF RFC 9110"
+    },
+    {
+      "need": "Bir servis aşırı yüklendiğinde yükü nasıl azaltır",
+      "how": "Aşırı yük bölümünü oku ve hangi isteklerin önce reddedildiğini ve nedenini not et.",
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "source": "Google SRE book"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir URL kısaltıcıyı nasıl tasarlayacağını adım adım anlat.",
+      "level": "mid",
+      "listening": "Gereksinimleri netleştirirsin, tahmin yaparsın, sonra detay eklemeden önce basit bir yol kurarsın.",
+      "answer": "Üç soruyla başlarım: ölçek, okuma-yazma oranı ve linklerin süresinin dolup dolmadığı ya da değişip değişmediği. Ayda 100 milyon yeni link ve 100'e 1 okuma oranı varsayarsak, aritmetik ortalamada saniyede yaklaşık 40 yazma ve 4.000 okuma verir; yoğunlukta daha fazla. API, kısa kod döndüren bir create endpoint'i ve bir redirect endpoint'idir. Depolama, kodla anahtarlanmış bir key-value store'dur; çünkü her istek tek bir aramadır. Okumalar, en sıcak linkler için bir CDN'in arkasındaki cache-aside cache'ten geçer. Kodlar base62'de bir sayaçtan gelir ve sayaç darboğaz olmasın diye her sunucuya bloklar halinde verilir. Sonra bir parçaya, genellikle hot key'e derinlemesine girerim. Belirttiğim ödün, yönlendirme durumudur: 302 analytics'i mümkün kılar, 301 yükü azaltır.",
+      "followups": [
+        "Viral olan bir linki nasıl ele alırsın?",
+        "Linklerin süresi dolacaksa ne değişir?"
+      ],
+      "redflags": [
+        "Gereksinimlerden önce servis çizmeye başlar",
+        "Düzenlemeleri sormadan 301 kullanır"
+      ]
+    },
+    {
+      "q": "Link oluşturma API'sini tekrar denemeye karşı nasıl güvenli yaparsın?",
+      "level": "senior",
+      "listening": "Timeout sonrası bir retry'ın ikinci bir sonuç yaratabileceğini biliyorsun ve bunu önlüyorsun.",
+      "answer": "Timeout olan bir istemci, create işleminin gerçekleşip gerçekleşmediğini bilemez; bu yüzden tekrar dener. Koruma olmazsa retry, aynı URL için ikinci bir kod yaratır. Düzeltme, istemcinin her create ile gönderdiği bir idempotency key'dir. Sunucu anahtarı sonuçla birlikte, yazmayla aynı transaction içinde saklar. Aynı anahtarla yapılan tekrarlanan istek, saklanan sonucu döndürür; aynı anahtar ama farklı bir gövdeyle gelen istek ise çakışma olarak reddedilir. Anahtar, istemcinin retry penceresiyle eşleşen bir saklama süresinden sonra expire olur. Ödün, saklanıp expire edilecek küçük bir anahtar tablosudur. Bu, sahibinin sonradan temizlemek zorunda kalacağı çift linklerle karşılaştırıldığında ucuzdur.",
+      "followups": [
+        "Anahtarı nerede saklarsın ve neden aynı transaction içinde?",
+        "Aynı anahtarlı iki istek aynı anda gelirse ne olur?"
+      ],
+      "redflags": [
+        "Kod rastgele olduğu için retry'ların güvenli olduğunu söyler",
+        "Sonucu saklamaz"
+      ]
+    },
+    {
+      "q": "Bir servisin ihtiyaç duyduğu depolamayı nasıl tahmin edersin?",
+      "level": "mid",
+      "listening": "Her varsayımı belirtir ve mülakatçının önünde çarpıp sonucu söylersin.",
+      "answer": "Her varsayımı bir birimle birlikte bir sayı olarak yazarım: ayda link sayısı, kayıt başına bayt ve kaç yıl saklanacağı. Sonra çarparım. Örneğin ayda 100 milyon link, yılda 1,2 milyar eder. Kayıt başına yaklaşık 500 bayt ile bu, index'ler ve replication öncesinde yılda yaklaşık 600 GB eder. Replication faktörüyle yeniden çarpar ve büyüme için pay bırakırım. Hangi sayıların tahmin olduğunu ve yanlış çıkarsa hangilerinin tasarımı değiştireceğini söylerim; örneğin kayıt boyutu ya da saklama süresi. Kaba bir tahminin ödünü, iki kat kadar sapabilmesidir; bu, desteklediği kararın o aralıkta değişmediği sürece kabul edilebilir.",
+      "followups": [
+        "Hangi varsayım veritabanı seçimini değiştirirdi?",
+        "Cache'i nasıl boyutlandırırsın?"
+      ],
+      "redflags": [
+        "Aritmetiği göstermeden bir sayı verir",
+        "Bir varsayımı ölçülmüş bir gerçek gibi ele alır"
+      ]
+    },
+    {
+      "q": "Tasarımın 10 milyon kullanıcı için çalışıyor. 1 milyarda ne bozulur ve önce neyi değiştirirsin?",
+      "level": "senior",
+      "listening": "İlk darboğazı sayılardan bulur ve onu hareket ettiren en küçük şeyi değiştirirsin.",
+      "answer": "Yüz kat ölçekte önce bozulacak şeyler paylaşılanlardır: kodlar için tek bir sayaç, hot key'ler için tek bir cache node'u ve yazma yolu tek bir primary store'a bağlı. Her birini yeni sayılarla kontrol ederim. Eğer zaten değilse ID sayacı bir blok dağıtıcıya dönüşür. Hot key'ler cache node'ları arasında replike edilir ve store code'a göre partition'lanır; node eklemek az anahtar taşısın diye consistent hashing kullanılır. Bu durumda replication gecikmesi ve failover ana riskler olur; bu yüzden ölçeklemeden önce kurtarma hedeflerini tanımlarım. Darboğazı hareket ettiren en küçük değişikliği yapar ve yeniden ölçerim. Ödün, operasyonel karmaşıklıktır: partition'lanmış sistemleri işletmek daha zordur; bu yüzden sayılar gerektirmeden partition'lamam.",
+      "followups": [
+        "Bir partition eklediğinde veriyi nasıl taşırsın?",
+        "Darboğazın düşündüğün darboğaz olduğunu nereden bilirsin?"
+      ],
+      "redflags": [
+        "Her şeyi bir anda yeniden tasarlar",
+        "Operasyonları ve partition'lamanın maliyetini yok sayar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "book",
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann",
+      "why": "Replication, partitioning ve çoğu tasarımın arkasındaki tutarlılık ödünleri için standart referans."
+    },
+    {
+      "kind": "article",
+      "title": "Handling Overload",
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "source": "Google SRE book",
+      "why": "Bir hatanın yayılmaması için yükü nasıl azaltıp sınırlandıracağını anlatır."
+    },
+    {
+      "kind": "article",
+      "title": "Consistent hashing",
+      "url": "https://en.wikipedia.org/wiki/Consistent_hashing",
+      "source": "Wikipedia",
+      "why": "Node'lar katıldığında ya da ayrıldığında anahtarların nasıl hareket ettiğini açıklar."
+    },
+    {
+      "kind": "docs",
+      "title": "RFC 9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF",
+      "why": "Yönlendirme durumlarını, metotları ve cache kurallarını tanımlar."
+    }
+  ]
+}

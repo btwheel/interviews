@@ -1,0 +1,101 @@
+{
+  "oneLine": "TypeScript checks structure at compile time and erases all types at runtime, so data from outside still needs checks.",
+  "know": [
+    "Compatibility is structural: a value fits when its members fit, not when its declared name matches.",
+    "Narrowing uses checks the compiler understands, such as typeof or a discriminant.",
+    "unknown must be narrowed before use, while any turns checks off.",
+    "Types vanish at runtime, so a server response needs a parse step."
+  ],
+  "learn": [
+    "Model a finite set of states as a discriminated union and end the switch with never.",
+    "Validate data once at the network or storage boundary.",
+    "Replace an as cast with a type guard or a corrected type.",
+    "Turn on noUncheckedIndexedAccess in new projects.",
+    "Use literal unions for finite sets instead of plain strings."
+  ],
+  "why": {
+    "problem": "The API type says the user is always present, but the server sends null for a deleted user. The UI reads user.name and crashes in production.",
+    "fix": "The response passes a schema check at the boundary, and the type comes from that check. The compiler then forces the null case, so the UI handles it before it renders.",
+    "useWhen": [
+      "Typing a response from an API",
+      "Reviewing a cast with as",
+      "Modelling a state machine in a component",
+      "Turning on strict compiler flags"
+    ]
+  },
+  "flow": {
+    "title": "What the compiler knows",
+    "steps": [
+      {
+        "label": "Declare",
+        "note": "A type states what the code expects, not what arrives",
+        "icon": "code"
+      },
+      {
+        "label": "Boundary check",
+        "note": "A schema or guard proves incoming data matches the type",
+        "icon": "check"
+      },
+      {
+        "label": "Narrow",
+        "note": "A typeof, in or discriminant check shrinks the union inside the block",
+        "icon": "branch"
+      },
+      {
+        "label": "Exhaust",
+        "note": "A never assignment fails to compile when a case is missing",
+        "icon": "alert"
+      },
+      {
+        "label": "Erase",
+        "note": "All types are removed, so the JavaScript runs with no checks",
+        "icon": "app"
+      }
+    ]
+  },
+  "remember": "Types prove the code's assumptions at compile time, while a validated boundary proves the data at runtime.",
+  "cheat": [
+    {
+      "q": "What is the difference between any and unknown?",
+      "a": "Both accept any value. any switches checking off for that value and everything it touches, so errors spread silently. unknown must be narrowed before you use it, so the compiler makes you prove what it is. I use unknown at a boundary and narrow it with a guard."
+    },
+    {
+      "q": "When does a discriminated union help, and what does never do?",
+      "a": "A discriminated union models a value in one of a few states, and a switch on its literal property narrows it. In the default branch, assigning the value to never fails to compile when a state is missing. A new state then shows every place that must handle it."
+    },
+    {
+      "q": "Why does a type assertion with as make things worse?",
+      "a": "An as cast tells the compiler to trust me, so the check that would catch a mismatch disappears. The error then appears later, far from its cause. I replace the cast with a guard that checks the shape, or I fix the type instead."
+    },
+    {
+      "q": "Why must runtime data be validated even when the type is correct?",
+      "a": "A type is a compile-time claim, and it is erased when the program runs. Network, file or form data has no type at runtime, so the claim can be false. A schema or guard checks the value once at the boundary, and the rest of the code trusts it."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "TypeScript Exhaustive Switch: How discriminated unions make your job easier!",
+      "url": "https://www.youtube.com/watch?v=CG3_Y9T03J4",
+      "source": "Andrew Burgess",
+      "why": "Shows an exhaustive switch over a discriminated union, the pattern in the flow above.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Narrowing",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "source": "TypeScript Handbook",
+      "why": "How the compiler narrows unions with typeof, in and discriminants. Read it for the switch pattern in this module.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "TypeScript 4.9 release notes",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+      "source": "TypeScript",
+      "why": "The release that added satisfies, with its examples. Read it to see the operator's exact behaviour.",
+      "level": "deeper"
+    }
+  ]
+}

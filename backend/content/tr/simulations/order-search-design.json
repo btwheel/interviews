@@ -1,0 +1,155 @@
+{
+  "id": "order-search-design",
+  "kind": "design",
+  "title": "Destek aramasında 40 milyon sipariş",
+  "level": "mid",
+  "minutes": 25,
+  "from": "Ozan, mühendislik müdürü",
+  "modules": [
+    "system-design",
+    "data-modeling",
+    "caching"
+  ],
+  "brief": "Destek ekibi 40 milyon siparişi ad, e-posta ya da sipariş numarasıyla arıyor. Ad aramaları dokuz saniye sürüyor ve ekip daha hızlısını istiyor. Bir asistan yeniden yazmayı önerdi. Gerçekleri ve öneriyi oku, sonra önce ne yapacağımıza karar ver.",
+  "files": [
+    {
+      "path": "facts.txt",
+      "lang": "txt",
+      "code": [
+        "Orders: 40,000,000 rows in one PostgreSQL 16 table, about 18 GB.",
+        "Writes: about 4 new orders per second on average, about 20 per second at the lunch peak.",
+        "Searches: about 60 support staff. About 200 searches a minute at peak.",
+        "Name search: ILIKE '%term%' on customers.full_name. No index for it today. Takes 9 seconds.",
+        "Email search: exact match on customers.email, indexed. Takes under 20 ms.",
+        "Order number search: exact match on the primary key. Takes under 5 ms.",
+        "Freshness: a new order must be searchable within one minute.",
+        "Hosting: one PostgreSQL primary and one read replica. Replica lag is usually under one second.",
+        "Team: three backend engineers. No search engineer.",
+        "Personal data: names, emails and addresses. Deletion requests must be carried out within 30 days."
+      ]
+    },
+    {
+      "path": "proposal.md",
+      "lang": "md",
+      "code": [
+        "# Order search: proposal",
+        "",
+        "1. Move all order data to a managed search cluster, and index every field.",
+        "2. Split search into its own microservice with its own API.",
+        "3. The app writes each order to PostgreSQL and to the search cluster in the same request (dual writes).",
+        "4. Look up order numbers through the cluster too, so that all search uses one path.",
+        "5. Keep PostgreSQL as the source of truth for reports only.",
+        "6. Rebuild the cluster index every night from the database.",
+        "7. Orders stay in the cluster for the life of the index."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Öneriyi gerçeklere göre oku. Bize en çok zarar verecek üç ya da dört noktayı adlandır.",
+      "issues": [
+        {
+          "file": "proposal.md",
+          "at": "3. The app writes each order to PostgreSQL",
+          "severity": "blocker",
+          "title": "İki yazma zamanla birbirinden ayrılır",
+          "why": "PostgreSQL başarılı olduktan sonra cluster yazması başarısız olursa, arama siparişi kaçırır. Sipariş yalnızca cluster'a ulaşırsa destek, veritabanında olmayan bir sipariş görür. Başarısız yarıyı yeniden deneyen bir şey yok ve gece yeniden kurulum açığı yalnızca bir günlüğüne gizliyor.",
+          "fix": "PostgreSQL'e bir kez yaz, sonra arama kopyasını veritabanından bir outbox tablosu üzerinden, yeniden denemelerle besle."
+        },
+        {
+          "file": "proposal.md",
+          "at": "4. Look up order numbers through the cluster",
+          "severity": "major",
+          "title": "Tam numara aramaları bir cluster gerektirmez",
+          "why": "Sipariş numarası bir primary key ve gerçekler PostgreSQL'in bunu 5 ms'den kısa sürede yanıtladığını gösteriyor. Bu aramayı taşımak bir ağ atlaması ve yanlış olabilecek ikinci bir kopya ekler.",
+          "fix": "Sipariş numarası ve e-posta aramalarını zaten çalışan PostgreSQL'de tut."
+        },
+        {
+          "file": "proposal.md",
+          "at": "2. Split search into its own microservice",
+          "severity": "major",
+          "title": "Üç kişi yeni bir sistem çalıştırmak zorunda kalır",
+          "why": "Bir servis, bir API, bir cluster ve bir sync hattı, çalıştırılması gereken dört şey. Dokuz saniyelik sorun eksik bir index: baştan % ile yapılan ad aramasının, ad kolonunda bir trigram index'ine (pg_trgm, GIN) ihtiyacı var. Bu tek bir migration ve ilk ölçmen gereken şey.",
+          "fix": "Trigram index'ini ekle, ad aramasını yeniden ölç ve ancak ondan sonra ikinci bir sisteme ihtiyaç olup olmadığına karar ver."
+        },
+        {
+          "file": "proposal.md",
+          "at": "7. Orders stay in the cluster for the life of the index.",
+          "severity": "major",
+          "title": "Kişisel veriyi silmenin bir yolu yok",
+          "why": "Gerçekler, silmenin 30 gün içinde yapılması gerektiğini söylüyor. Bu plan ad ve e-postaları ikinci bir depoya kopyalıyor ve onları silen hiçbir adım yok. Silinmiş bir müşteri hâlâ aramada bulunur.",
+          "fix": "Tasarıma her kopya için bir silme adımı koy ve silinen bir müşterinin 30 gün içinde aramadan kaybolduğunu test et."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Ad araması bugün dokuz saniye sürüyor. İlk değişiklik ne olur?",
+      "options": [
+        {
+          "text": "Daha büyük bir arama cluster'ı al ve her sorguyu oraya gönder",
+          "verdict": "bad",
+          "why": "Cluster çalıştırılacak yeni bir sistem ve dokuz saniyeye neden olan PostgreSQL'deki taramayı düzeltmiyor."
+        },
+        {
+          "text": "Müşteri adı üzerine bir trigram index'i ekle, sonra ad aramasını yeniden ölç",
+          "verdict": "best",
+          "why": "Baştan % ile yapılan arama normal bir index kullanamaz. Trigram index'i kullanabilir ve bu mevcut veritabanında tek bir migration."
+        },
+        {
+          "text": "En sık yapılan ad aramalarını 30 saniye cache'le",
+          "verdict": "ok",
+          "why": "Ekip aynı aramaları tekrarlıyor, bu yardımcı olur. Ama her adın ilk araması yine tarama yapar ve 30 saniye, bir dakikalık tazelik ihtiyacının içinde kalır."
+        },
+        {
+          "text": "Her arama daha az satır okusun diye orders tablosunu yıllara göre böl",
+          "verdict": "bad",
+          "why": "Ekip tüm yıllarda arama yapıyor. Yıla göre bölümlemek her ad aramasının her bölüme dokunmasına yol açar."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Ekibin yeni bir siparişi bir dakika içinde aranabilir olmalı. Hangi kurulumu seçersin?",
+      "options": [
+        {
+          "text": "Destek ekibi nadiren taze veriye ihtiyaç duyduğu için her gece bir arama index'ine dışa aktar",
+          "verdict": "bad",
+          "why": "Gerçekler bir dakika diyor. Gecelik bir kopya, belirtilen ihtiyacı ilk günden bozar."
+        },
+        {
+          "text": "Ad araması hâlâ yavaşsa, outbox'tan her dakika bir arama motorunu besle",
+          "verdict": "ok",
+          "why": "Index yetmezse sonra için doğru bir tasarım. Bu ikinci bir sistem, o yüzden ihtiyaç doğana kadar bekler."
+        },
+        {
+          "text": "Tek bir depoda kal ve gecikmesi genellikle bir saniyenin altında olan read replica üzerinde ara",
+          "verdict": "best",
+          "why": "Yaklaşık bir saniyelik gecikme bir dakikalık ihtiyacın içinde kalır ve replica zaten var. Senkron tutulacak bir kopya yok."
+        },
+        {
+          "text": "Her siparişi checkout transaction'ı içinde arama motoruna yaz",
+          "verdict": "bad",
+          "why": "Bu yine çift yazma. Başarısız bir arama yazması siparişi başarısız kılar ya da iki depoyu birbirinden ayırır."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Destek lead'i plan istiyor. Üç aşamada ver ve her bir sonraki aşamayı neyin tetikleyeceğini söyle.",
+      "points": [
+        "Aşama bir, şimdi: ad üzerinde trigram index'i, sonra yeniden ölç",
+        "Aşama iki, yalnızca aramalar yoğun saatte primary'yi yüklüyorsa",
+        "Aşama üç, yalnızca hâlâ yavaşsa ya da ekibin yazım hatalarına tolerans gerekiyorsa",
+        "Sipariş numarası ve e-posta aramaları olduğu yerde kalır",
+        "Her aşamada bir silme adımı"
+      ],
+      "model": "Aşama bir bu hafta. Müşteri adı üzerine bir trigram index'i ekleriz, sonra ad aramasını aynı sorgularla yeniden ölçeriz. Aramalar yoğun saatte hâlâ primary'yi yüklüyorsa, aşama iki onları read replica'ya gönderir. Gecikmesi genellikle bir saniyenin altındadır, bu da bir dakikalık ihtiyacımızın çok içinde kalır. Ayrı bir arama motorunu yalnızca 95. yüzdelik dilim bir saniyenin üstünde kalırsa ya da ekibin yazım hatalarına tolerans gerekiyorsa kurarız. Bu motor veritabanından bir outbox ile beslenir. Sipariş numaraları ve e-postalar PostgreSQL'de kalır. Her aşamada bir müşterinin verisini 30 gün içinde silen bir adım vardır."
+    }
+  ],
+  "debrief": {
+    "strong": "Öneriyi sayılarla karşılaştırır, yeni sistemden önce ucuz index'i bulur ve üç aşamayı şimdi kurmak yerine her bir sonraki aşamayı neyin tetikleyeceğini adlandırır.",
+    "weak": "Moda olduğu için bir arama cluster'ı planlar, dokuz saniyenin ne olduğunu hiç sormaz ve silinmiş müşterilerin hâlâ aramada görünebileceğini unutur."
+  }
+}

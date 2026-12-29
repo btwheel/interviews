@@ -1,0 +1,72 @@
+{
+  "junior": {
+    "bar": "Her alanın adlandırıldığı, kişinin bir hatadan sonra yazdıklarını koruduğu ve hangi hatanın gösterileceğini söylediği bir formu etiketleyebilirsin.",
+    "know": [
+      "Etiket, girdisine bağlı görünür bir metin olmalıdır; çünkü kişi yazmaya başlar başlamaz placeholder kaybolur.",
+      "Email, tel ve one-time-code autocomplete değerleri, tarayıcıya alandan ne beklendiğini söyler; böylece alanı doğru doldurabilir.",
+      "required özniteliği, alan boşken formun gönderilmesini durdurur ve tarayıcı varsayılan olarak bir hata mesajı gösterir.",
+      "checkValidity, bir alanda sorun varsa false döndürür; reportValidity ise geçersiz her alan için tarayıcının mesajını gösterir.",
+      "sessionStorage tek bir sekmeye aittir ve sekme kapatıldığında silinir; bu yüzden orada tutulan bir taslak sekme kapanınca kaybolur.",
+      "Başarı sayfası ödemenin kanıtı değildir; çünkü müşteri sayfa yüklenmeden sekmeyi kapatabilir ya da bağlantıyı kaybedebilir."
+    ],
+    "task": "Sunucu posta kodunu reddettikten sonra kayıt formu yazılan adresi kaybeder; girdilerin placeholder'ları var ama etiketleri yok. Etiketleri düzelt, adresi koru ve hatanın ne yapılacağını söylemesini sağla.",
+    "strong": "Önce işaretlemeyle başlarım. Her girdiye for ve id ile bağlı görünür bir etiket koyarım; placeholder yalnızca örnek olarak kalır. Her adres alanına bir autocomplete değeri eklerim ki tarayıcı doldurabilsin. Kaybolan adres için değerleri form durumunda tutarım ve hatada girdileri temizlemem. Ayrıca bir taslağı sessionStorage'a kaydederim; böylece aynı sekmede yenilenen sayfa değerleri korur. Hata, posta kodu alanının yanında metin olarak durur ve biçimi adlandırır. Sonra yalnızca klavyeyle test ederim ve odağın hatalı alana gittiğini kontrol ederim. Bedeli, taslak için biraz daha fazla kod yazmaktır; bunu hassas olmayan alanlarla sınırlarım.",
+    "trap": "Placeholder'ları daha temiz göründükleri için etiketlerin yerine koymak ve tek bir hatadan sonra tüm formu temizlemek."
+  },
+  "mid": {
+    "bar": "Bir ödeme gönderimini tekrar güvenli hâle getirir, isteği ve siparişi uyum içinde tutar ve tekrar deneme kurallarını ekibe açıklayabilirsin.",
+    "know": [
+      "İlk tuş vuruşunda görünen bir hata, hâlâ yazmakta olan kişiyi cezalandırır; bu yüzden alan odağını kaybettikten sonra ya da gönderimde doğrula.",
+      "Başarısız bir gönderimde odağı ilk geçersiz alana taşımak, klavye ya da ekran okuyucu kullanan kişiyi düzeltmenin gerektiği yere götürür.",
+      "Her idempotency key tek bir sipariş denemesine aittir ve Stripe onu silmeden önce en az 24 saat tutar.",
+      "Aynı idempotency key ile yapılan tekrar deneme, ilk isteğin kaydedilmiş yanıtını alır; böylece istemci bağlantı koptuktan sonra isteği güvenle yineleyebilir.",
+      "Stripe, bir idempotency key içinde e-posta adresi gibi hassas veri kullanmayı önermez; çünkü key, istekle birlikte giden düz bir metindir."
+    ],
+    "task": "Bir ödeme formu her tıklamada bir istek gönderir ve mobil bağlantılar koptuğunda destek ekibi çift tahsilat bildirir. İstemciyi ve sunucu sözleşmesini düzelt; böylece bir sipariş yalnızca bir kez tahsil edilsin.",
+    "strong": "Önce durumları ele alırım: boşta, gönderiliyor, tamamlandı ve başarısız. Gönderim sürerken düğme devre dışıdır, bu yüzden ikinci dokunuş bir şey yapmaz. Kişi bir sipariş denemesi başlattığında bir idempotency key oluştururum, onu o denemeyle saklarım ve her tekrar denemede aynı key'i gönderirim. Sunucu key'i bir kayıt olarak kullanır: tekrar deneme kaydedilmiş yanıtı döndürür, aynı key ile değişen bir tutar ise hata verir. Sonra iki istekte tek key olup olmadığını loglardan kontrol eder ve test modunda tahsilatları sayarım. Bedeli, sunucuda key'ler için bir tablo tutmaktır; o olmadan her tekrar deneme yeni bir tahsilat olur.",
+    "trap": "Yalnızca düğmeyi devre dışı bırakmak; bu çift dokunuşu durdurur ama bağlantı koptuktan sonraki tekrar denemeye hiçbir çare olmaz."
+  },
+  "senior": {
+    "bar": "Yinelenen, geç gelen ve eşzamanlı webhook olaylarında doğru kalan bir ödeme onayı tasarlarsın ve her hatayı test edebilirsin.",
+    "know": [
+      "Bir webhook olayı birden fazla kez ve olası olarak aynı anda gelebilir; bu yüzden işleyicisi yeniden çalıştırıldığında güvenli olmalıdır.",
+      "Bir ödeme tamamlandığında Stripe checkout.session.completed olayını üretir; böylece sunucu siparişi müşterinin tarayıcısı olmadan yerine getirebilir.",
+      "Gecikmeli ödeme yöntemleri, başarılı olduğunda checkout.session.async_payment_succeeded olayını daha sonra gönderir; bu yüzden işleyici bu olayı da dinlemelidir.",
+      "Checkout, müşteriyi yönlendirmeden önce webhook'una sunucunun yanıt vermesi için en fazla 10 saniye bekler; bu yüzden işleyicinin hızlı dönmesi gerekir.",
+      "Stripe, bir hatadan sonra webhook teslimini birkaç kez yeniden dener; idempotent olmayan bir işleyici de işini tekrar eder."
+    ],
+    "task": "Bir sipariş sistemi, ödenmiş her Checkout Session'ı tam olarak bir kez yerine getirmelidir. Bazı müşteriler başarı sayfasına ulaşır, bazıları ulaşmaz. Tasarımı açıkla ve hata durumlarını adlandır.",
+    "strong": "Asıl gerçek ödemedir, bu yüzden tetikleyici webhook'tur. İşleyici imzayı doğrular, sonra oturum kimliğiyle fulfil çağırır. Yerine getirme, oturumu satır kalemleri genişletilmiş olarak API'den okur, payment_status değerini kontrol eder ve oturum kimliğine göre bir yerine getirme kaydını tek bir işlemde yazar. İkinci çağrı kaydı bulur ve hiçbir şey yapmaz. Başarı sayfası aynı işlevi çağırır; böylece müşteri sonucu hemen görür, ama sayfa tek başına bir siparişi tetiklemez. Stripe CLI ile test ederdim: ödenmiş bir oturum, tekrarlanan bir olay, hiç yüklenmeyen bir sayfa ve gecikmeli bir ödeme yöntemi.",
+    "trap": "Başarı sayfasında yerine getirmek; sayfa yüklenmeden bağlantısı kopan her müşteriyi kaçırır."
+  },
+  "questions": [
+    {
+      "q": "Gerekli bir alan boşken kişi Gönder'e bastığında tarayıcı ne yapar?",
+      "level": "junior",
+      "listening": "Formun gönderilmediğini ve kendi mesajını ve odağını yine de ekleyebileceğini bilirsin.",
+      "answer": "required özniteliği ile tarayıcı, alan boşken formu göndermez. Alanda kendi mesajını gösterir; bu varsayılan davranıştır. Yerel doğrulama; required, email türü ve bir pattern gibi basit kuralları kapsar. Bunu ilk katman olarak tutarım; çünkü script gerektirmez ve JavaScript olmadan da çalışır. Kendi mesajıma ya da kendi kuralıma ihtiyaç duyduğumda, başarısız kontrolden sonra reportValidity çağırırım ve mesajın ne girileceğini söylediğinden emin olurum. Bedeli, tarayıcı mesajlarının tarayıcıdan tarayıcıya farklı olmasıdır; bu yüzden dükkânın kullandığı her tarayıcıda önemli olanları test ederim.",
+      "followups": [
+        "Tarayıcı mesajlarını ne zaman kapatırsın?",
+        "Başka bir alana bağlı bir kuralı nasıl test edersin?"
+      ],
+      "redflags": [
+        "Tarayıcının her geçersiz değeri her zaman engellediğini söylemek",
+        "Tarayıcı kontrol ettiği için sunucunun doğrulamaya ihtiyacı olmadığını düşünmek"
+      ]
+    },
+    {
+      "q": "Tam barındırılan sayfa yerine gömülü bir checkout formunu ne zaman seçersin?",
+      "level": "senior",
+      "listening": "Ek bakım yükünü haklı çıkaran marka ya da düzen ihtiyacını söylersin ve bunu varsayılan olarak görmezsin.",
+      "answer": "Önce tam barındırılan sayfayı seçerim, çünkü sürekli bakım yükü en düşüktür ve sağlayıcı checkout akışının büyük bölümünü yönetir. Gömülü bir form, ödeme adımının benim sayfamın içinde kalması gerektiğinde doğrudur; örneğin marka, düzen ya da çevredeki metin tutarlı kalmalıysa. Stripe'ın gömülü formu kart alanlarını kendi tarafında tutar ve tam sayfadan daha fazla görünüm ayarı sunar. Bedeli, sağlayıcının güncellemelerinin daha fazlasını izlemek ve her değişiklikten sonra sayfayı test etmektir. Bu seçimi yalnızca ölçülmüş bir ihtiyaç, örneğin ödeme adımında daha yüksek bir terk oranı, haklı çıkardığında yaparım ve iki sürümü de aynı trafikle test ederim.",
+      "followups": [
+        "Ödeme adımında terk etmeyi nasıl ölçersin?",
+        "Dükkânın özel bir vergi kuralına ihtiyacı olursa ne değişir?"
+      ],
+      "redflags": [
+        "Demoda daha iyi göründüğü için gömülü formu seçmek",
+        "Bir neden olmadan gömülü formun daha az güvenli olduğunu iddia etmek"
+      ]
+    }
+  ]
+}

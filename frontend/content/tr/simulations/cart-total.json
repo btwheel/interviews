@@ -1,0 +1,147 @@
+{
+  "id": "cart-total",
+  "kind": "algorithm",
+  "title": "Bir kuruş şaşan sepet",
+  "level": "junior",
+  "minutes": 15,
+  "from": "Daniel, ekip lideri",
+  "modules": [
+    "typescript",
+    "testing"
+  ],
+  "brief": "İndirim kodu olan müşteriler çok az ödüyor, bazı başka toplamlar da bir kuruş şaşıyor. Fonksiyon bir asistandan geldi ve tek bir örnekten geçti. Bozduğu kuralları bul, sonra toplamın doğru çıkması için fonksiyonu düzelt.",
+  "files": [
+    {
+      "path": "total.ts",
+      "lang": "ts",
+      "code": [
+        "export type Line = { price: number; qty: number }",
+        "",
+        "export function lineTotal(line: Line, percentOff: number) {",
+        "  return Number((line.price * line.qty * (1 - percentOff / 100)).toFixed(2))",
+        "}",
+        "",
+        "export function total(lines: Line[], percentOff: number) {",
+        "  const parts = lines.map((line) => lineTotal(line, percentOff))",
+        "  const subtotal = parts.reduce((sum, part) => sum + part)",
+        "  return Number((subtotal * (1 - percentOff / 100)).toFixed(2))",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Çalıştırmadan önce oku. Hangi satırlar bir para kuralını bozuyor ve hangi girdi bunu gösteriyor?",
+      "issues": [
+        {
+          "file": "total.ts",
+          "at": "return Number((line.price * line.qty",
+          "severity": "major",
+          "title": "Para ikilik kayan noktalı sayılarda tutuluyor",
+          "why": "JavaScript'te 0,1 + 0,2, 0,30000000000000004 eder. Her satır float'larla çarpım yapar, bu yüzden küçük hatalar toplama ulaşır. `toFixed` sonra fiyatı değil, bu hataları yuvarlar.",
+          "fix": "Her fiyatı bir kez tam kuruşa çevir, kuruşla çarp ve yalnızca en sonda yuvarla."
+        },
+        {
+          "file": "total.ts",
+          "at": "const parts = lines.map((line) => lineTotal(line, percentOff))",
+          "severity": "major",
+          "title": "Toplamdan önce her satır yuvarlanıyor",
+          "why": "Önce her satır kuruşa yuvarlanıyor, sonra yuvarlanmış satırlar toplanıyor. Bu yüzden sepet, tüm sepeti tek seferde yuvarlamanın vereceği toplamdan bir kuruş farklı olabilir.",
+          "fix": "Sona kadar tam hassasiyeti koru, sonra toplamı bir kez yuvarla."
+        },
+        {
+          "file": "total.ts",
+          "at": "return Number((subtotal * (1 - percentOff / 100)).toFixed(2))",
+          "severity": "blocker",
+          "title": "Yüzde indirim iki kez uygulanıyor",
+          "why": "`lineTotal` indirimi zaten uyguluyor, sonra `total` onu bir kez daha uyguluyor. 10,00'lık iki satırda yüzde on indirim 18,00 olmalı, ama bu kod 16,20 döndürüyor.",
+          "fix": "İndirimi bir kez, ara toplama uygula ve satırlara indirim uygulama."
+        },
+        {
+          "file": "total.ts",
+          "at": "const subtotal = parts.reduce((sum, part) => sum + part)",
+          "severity": "major",
+          "title": "Boş sepet hata veriyor",
+          "why": "Başlangıç değeri olmayan `reduce`, boş bir dizide TypeError fırlatır. Hiç ürünü olmayan bir sepet hiç toplam gösteremez.",
+          "fix": "Başlangıç değeri olarak 0 ver; böylece boş sepet 0 eder."
+        }
+      ],
+      "clean": [
+        {
+          "file": "total.ts",
+          "at": "export type Line = { price: number; qty: number }",
+          "why": "Bir satır birim fiyatı ve adedi tutar, başka bir şey değil. Bu fonksiyon için doğru girdi budur."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "total'in tam kuruş döndürmesini sağla. Fiyatlar dolar olarak gelir, indirim bir kez uygulanır ve boş sepet 0'dır.",
+      "file": "total.ts",
+      "exports": [
+        "total"
+      ],
+      "starter": [
+        "export type Line = { price: number; qty: number }",
+        "",
+        "export function total(lines: Line[], percentOff: number): number {",
+        "  const parts = lines.map((line) => Number((line.price * line.qty * (1 - percentOff / 100)).toFixed(2)))",
+        "  const subtotal = parts.reduce((sum, part) => sum + part)",
+        "  return Number((subtotal * (1 - percentOff / 100)).toFixed(2)) * 100",
+        "}"
+      ],
+      "solution": [
+        "export type Line = { price: number; qty: number }",
+        "",
+        "export function total(lines: Line[], percentOff: number): number {",
+        "  const subtotal = lines.reduce((sum, line) => sum + Math.round(line.price * 100) * line.qty, 0)",
+        "  return Math.round((subtotal * (100 - percentOff)) / 100)",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "Fiyatlar float'larla değil, kuruşla toplanır",
+          "code": "eq(total([{ price: 0.1, qty: 1 }, { price: 0.2, qty: 1 }], 0), 30)"
+        },
+        {
+          "name": "İndirim ara toplama bir kez uygulanır",
+          "code": "eq(total([{ price: 10, qty: 1 }, { price: 10, qty: 1 }], 10), 1800)"
+        },
+        {
+          "name": "Yarım kuruş yukarı yuvarlanır",
+          "code": "eq(total([{ price: 0.05, qty: 1 }], 50), 3)"
+        },
+        {
+          "name": "Adet fiyatı çarpar",
+          "code": "eq(total([{ price: 2.5, qty: 3 }], 0), 750)"
+        },
+        {
+          "name": "Boş sepet sıfırdır",
+          "code": "eq(total([], 10), 0)"
+        }
+      ],
+      "hints": [
+        "İlk çarpımdan itibaren tam kuruşla çalış.",
+        "Yüzdeyi bir kez, ara toplama uygula ve sonunda bir kez yuvarla."
+      ],
+      "note": "Sonunda bir kez yuvarla. Sepet sayfası ve ödeme aynı tek fonksiyonu çağırmalı; böylece birbirinden bir kuruş bile ayrışamazlar."
+    },
+    {
+      "type": "answer",
+      "say": "Bir test uzmanı sepetin bir kuruş şaştığını söylüyor. Yalnızca bu hatayı değil, bu sınıf hatayı durdurmak için neyi değiştirirsin?",
+      "points": [
+        "Para float değil, tam kuruş olarak tutulur",
+        "İndirimi ve yuvarlamayı tek bir fonksiyon yönetir",
+        "Boş sepet, yarım kuruş ve tek indirim için testler",
+        "Çekilecek tutarı sunucu hesaplar",
+        "Sepetin ve ödemenin tek bir kuralı paylaştığını söyler"
+      ],
+      "model": "İlk adımdan itibaren parayı tam kuruş olarak tutardım, böylece hiçbir float toplanmazdı. İndirimi ve yuvarlamayı tek bir fonksiyon yönetir; sepet de ödeme de onu çağırır. Boş sepet, yarım kuruş ve bir kez uygulanan indirim için testler eklerdim. Çekilecek tutarı sunucu hesaplamalı, sayfa yalnızca gösterir; böylece ikisi birbirinden ayrılamaz. Bu ailedeki bir sonraki hatanın bakacağı tek bir yer olur."
+    }
+  ],
+  "debrief": {
+    "strong": "Koddaki bozuk her kuralı adlandırır, her birini bir girdiyle kanıtlar ve parayı kuruşa, indirimi tek bir yere taşıyarak nedeni düzeltir.",
+    "weak": "Tek örnek geçene kadar fonksiyonu bir asistana yapıştırır ya da bir toFixed çağrısı ekleyip düzeldi der."
+  }
+}

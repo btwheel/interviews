@@ -1,0 +1,83 @@
+{
+  "oneLine": "Assume each message arrives at least once, sometimes out of order, and make the effect safe to repeat.",
+  "know": [
+    "Most brokers redeliver a message if the consumer dies before it acknowledges.",
+    "A database write and a publish cannot commit together without an outbox.",
+    "Ordering holds only within one partition or one queue."
+  ],
+  "learn": [
+    "Record processed event IDs in the same transaction as the effect.",
+    "Write the event to an outbox table inside the change's transaction.",
+    "Send one entity's events to one partition by key.",
+    "Give retries exponential backoff with jitter and a cap."
+  ],
+  "why": {
+    "problem": "An order is marked paid and committed. The process crashes before it publishes OrderPaid, so the warehouse never ships and the customer is charged with no delivery.",
+    "fix": "The status change and an outbox row commit in one transaction. A relay publishes the row afterwards, and a redelivered event is skipped by its stored ID.",
+    "useWhen": [
+      "Choosing between a work queue and a log",
+      "Writing a consumer that must not charge twice",
+      "Publishing events after a database change",
+      "Designing retries for a flaky partner API"
+    ]
+  },
+  "flow": {
+    "title": "Outbox, then relay",
+    "steps": [
+      { "label": "Change and outbox", "note": "The order update and its event row commit in one transaction", "icon": "db" },
+      { "label": "Relay reads", "note": "A relay picks unpublished rows, skipping rows another relay has locked", "icon": "queue" },
+      { "label": "Publish", "note": "The event goes to the broker, keyed by the order ID", "icon": "branch" },
+      { "label": "Mark published", "note": "The row is marked only after the broker accepts the event", "icon": "check" },
+      { "label": "Consumer dedupes", "note": "The consumer stores the event ID with its effect, so a redelivery does nothing", "icon": "lock" }
+    ]
+  },
+  "remember": "Make every change publish its event through an outbox, and make every consumer safe to run twice.",
+  "cheat": [
+    {
+      "q": "How do you get exactly-once processing from a broker?",
+      "a": "I do not claim exactly-once delivery from the broker. I get at-least-once delivery, and I make the effect idempotent by storing the event ID in the same transaction as the change. The redelivered event then finds its marker and does nothing. That gives the effect of one run."
+    },
+    {
+      "q": "Why not publish the event right after the commit?",
+      "a": "Because the process can die between the commit and the publish. The change is saved, but no event leaves. Publishing first has the opposite failure, an event for a change that rolled back. The outbox writes the event in the same transaction, and a relay publishes it later."
+    },
+    {
+      "q": "When do you choose a log like Kafka over a work queue?",
+      "a": "When several independent consumers need the same events, or a new one must replay history. A work queue deletes each message on acknowledgement, so there is no replay. A log keeps the sequence, and each group tracks its own offset. The cost is that ordering holds only within a partition."
+    },
+    {
+      "q": "How do you stop a poison message from blocking a partition?",
+      "a": "I cap the retries for that message, then move it to a dead-letter queue, so the rest of the partition keeps moving. An alert fires on the dead-letter queue, and someone fixes the cause before redriving the message. Without a cap, one bad event stops everything behind it."
+    },
+    {
+      "q": "Why add jitter to retries?",
+      "a": "Without jitter, every consumer that failed together retries together, so a recovering dependency gets the same burst again and falls over. Exponential backoff spaces the attempts, and random jitter spreads them across the window. I also cap the delay, so a message is not left waiting for hours."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "\"Turning the database inside out with Apache Samza\" by Martin Kleppmann",
+      "url": "https://www.youtube.com/watch?v=fU9hR3kiOK0",
+      "source": "Strange Loop Conference",
+      "why": "A talk by Martin Kleppmann on building systems around a shared log of changes, the model behind a Kafka topic.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Message Delivery Semantics",
+      "url": "https://kafka.apache.org/documentation/#semantics",
+      "source": "Apache Kafka docs",
+      "why": "What the broker guarantees for delivery, and what your consumer must still do to be safe.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Transactional outbox",
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "source": "microservices.io",
+      "why": "The outbox pattern in one page: the table, the relay, and the trade-off of a short delay.",
+      "level": "start"
+    }
+  ]
+}

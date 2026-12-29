@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Token'ları, context limitlerini ve neden her model çağrısının bir bütçeye ihtiyacı olduğunu açıklayabilir; bir model özelliğinin değerinden fazla maliyet çıkarmasını engelleyebilirsin.",
+    "know": [
+      "Model karakter değil, token okur ve yazar; faturalama da token'ları izler. Cevap tek bir kelime olsa bile uzun bir girdi daha pahalıya gelir.",
+      "Context window girdi ve çıktıyı birlikte sınırlar; bu yüzden pencereyi dolduran bir istek, model hiçbir şey yazmadan başarısız olur. Sebep prompt boyutudur.",
+      "Düşük temperature çeşitliliği azaltır, ama çıktının her sağlayıcıda ya da model sürümünde tekrar edeceği garanti değildir. Davranışı tek bir çalıştırmayla değil, birkaç çalıştırmayla test et.",
+      "Bir chat API çağrılar arasında hafıza tutmaz; model yalnızca sen tekrar gönderdiğin geçmişi görür. Uzun bir konuşma senin tarafında kısaltılmalı ya da özetlenmelidir.",
+      "Bir embedding modelinden gelen vektörler, başka bir modelin vektörleriyle karşılaştırılamaz; bu yüzden modeli değiştirmek her dokümanı yeniden embed etmek demektir."
+    ],
+    "task": "Bir arama kutusu her tuşa basışta modeli çağırıyor ve fatura bir gecede yükseldi. Özelliği daha ucuz hâle getir ve bunu kanıtlamak için neyi ölçtüğünü söyle.",
+    "strong": "Önce loglardan oturum başına çağrı sayısını sayarım, çünkü sebep çağrı başına fiyat değil, çağrı sayısıdır. Bir debounce eklerim; böylece yazı kısa bir süre durduktan sonra çağrı yapılır ve herhangi bir çağrıdan önce en az üç karakter şartı konur. Girdiyi normalleştirir ve o normalleştirilmiş sorgu için cevabı cache'lerim; böylece tekrar eden aramalar maliyet yaratmaz. Çıktı token'larını sınırlar ve bir timeout koyarım. Değişiklikten önce ve sonra oturum başına çağrı sayısını, çağrı başına token'ı ve cache isabet oranını ölçerim ve gerçek sorgular için önerilerin hâlâ göründüğünü kontrol ederim.",
+    "trap": "Oturum başına çağrıları ölçmeden daha ucuz bir modele geçmek; böylece aynı spam daha az maliyetle ama yine her tuşa basışta çalışır."
+  },
+  "mid": {
+    "bar": "Bir modeli limitler ve fallback'lerle bir gateway arkasına koyarsın, her cevabı kaynaklarına karşı kontrol edilebilir yaparsın ve bir değişikliği yayınlanmadan önce ölçersin.",
+    "know": [
+      "Bir retry, maliyeti tekrarlar ve farklı bir metin döndürebilir. Kullanıcı ilk cevabı zaten gördüyse, yeni cevap ona eklenmemeli; onu değiştirmeli.",
+      "Bir cross-encoder reranker, her sorguyu ve pasajı birlikte puanlar. Embedding benzerliğinden daha doğrudur ama daha yavaştır; bu yüzden yalnızca ilk 20 ila 50 adaya uygula.",
+      "Bir grounding kontrolü, modelden parça ID'lerini alıntılamasını ister; sonra kodda her ID'nin bu istek için getirildiğini ve alıntılanan metnin o parçada geçtiğini doğrular.",
+      "Prompt caching, tekrar eden bir prompt'un işlenmiş başlangıcını yeniden kullanır. Sabit talimatları başa, istek başına değişen içeriği sona koy; yoksa cache hiç eşleşmez.",
+      "Parçalar arasında küçük bir örtüşme, sınırı aşan bir cümleyi en az bir parçada bütün tutar; bunun bedeli saklanacak ve sıralanacak daha fazla parçadır."
+    ],
+    "task": "Bir iç araç, avukatlar için 40 sayfalık sözleşmeleri özetliyor. İncelemeciler, bazı özetlerin bir ödeme maddesini atladığını buldu. Her özet maddesinin kaynağını alıntılayacağı ve eksik bir maddenin bir avukat özeti okumadan yakalanacağı bir pipeline tasarla.",
+    "strong": "Her sözleşmeyi bölüm başlıklarına göre bölerim, her bölümü bölüm ve sayfa referanslarıyla sabit bir yükümlülük şemasına özetlerim ve sonuçları tek büyük bir prompt'ta değil, kodda birleştiririm. Her yükümlülük, dokümanda var olan bir bölüm ID'sini alıntılamak zorundadır. Ayrı bir kontrol, bu tür bir sözleşmenin içermesi gereken madde türlerini, örneğin ödeme koşullarını arar ve girdisi olmayan her türü işaretler. Eksik bir alan asla sessiz bir boşluk olmaz; bir inceleme maddesi olur. Her hafta yirmi sözleşme örnekleyip özetleri bir avukatın listesiyle karşılaştırır ve kaçırılan maddeleri madde türüne göre izlerim.",
+    "trap": "Tüm sözleşme için tek bir özet istemek ve her maddeyi kapsadığına güvenmek."
+  },
+  "senior": {
+    "bar": "Bir model özelliğini bir maliyet ve kalite sistemi olarak işletirsin: kiracı başına bütçeler, küçük bir değişikliği yakalayabilen eval'ler, kanıtlı yönlendirme ve denetlenebilir retrieval.",
+    "know": [
+      "60 eval vakasında iki puanlık bir kazanç yaklaşık bir vakadır ve gürültünün içindedir. Önemsediğin değişiklik, seçtiğin güvenle tespit edilebilir olana kadar seti büyüt.",
+      "Bir judge modeli, daha uzun cevapları ve kendi üslubunu tercih etme eğilimindedir. Puanları bir release'e karar vermeden önce insan etiketli bir örneklemle kalibre et.",
+      "Kotalar istekleri değil token'ları saymalıdır. Tek bir 100 KB'lık context, elli kısa prompt'tan çok daha pahalıdır; bu yüzden çağrıdan önce tahmini token'ları ayır ve çağrıdan sonra uzlaştır.",
+      "Daha küçük bir modele yönlendirme, kendi eval sonuçlarına ihtiyaç duyar; çünkü ortalamada geçen bir yönlendirme, uzun ya da çok dilli sorular gibi bir girdi sınıfında başarısız olabilir.",
+      "Yaklaşık vektör araması, hızı recall ile takas eder. Recall'ını bir örneklemde tam aramaya karşı ölç; yoksa hata vermeden ilgili parçaları kaçırır."
+    ],
+    "task": "Bir destek asistanı, 300 eşzamanlı kullanıcı için 2 milyon yardım merkezi parçasından yanıt veriyor; p95 hedefi 2 saniye. Aylık harcama planın üç katı. Yanıt kalitesini düşürmeden yolu maliyet ve gecikme için yeniden tasarla ve bunu nasıl kanıtlayacağını belirt.",
+    "strong": "Önce her bölümdeki istek başına token'ları ölçerim: sistem prompt'u, getirilen parçalar, geçmiş ve çıktı. En büyük bölüm değişikliği belirler. İlk 40 adayı yeniden sıralar ve 20 yerine 6 parça tutarım; sabit talimatları başa koyarım ki prompt caching uygulansın. Basit niyetler, ancak eval sonuçları o niyetlerde eşleştikten sonra daha küçük bir modele gider. Semantik cache, normalleştirilmiş soruya, kiracıya ve doküman sürümüne göre anahtarlanır ve bir kaynak değiştiğinde geçersiz kılınır. Her kiracı, her çağrıdan önce ayrılan bir token bütçesi alır. 2 saniyelik hedefin ilk akıtılan token anlamına geldiğini ürünle netleştiririm. Kanıt, aynı eval setinin öncesinde ve sonrasında, bir güven aralığıyla puanlanmasıdır.",
+    "trap": "Her şey için daha küçük bir model kullanmak ya da harcamayı düzeltmek için kotayı yükseltmek; aynı eval setinde kaliteyi ölçmeden."
+  },
+  "questions": [
+    {
+      "q": "Streaming neden yanıtı daha erken bitirmez?",
+      "level": "junior",
+      "listening": "Aday, ilk token'a kadar geçen süreyi cevabın tamamının üretilme süresinden ayırır.",
+      "answer": "Streaming, model ürettikçe her token'ı istemciye gönderir. Toplam süre, modelin kaç çıktı token'ı yazdığına bağlıdır; bu yüzden son token yaklaşık aynı anda gelir. Streaming'in değiştirdiği şey, görünür ilk metne kadar geçen süredir; kullanıcının hız olarak hissettiği de budur. Hataları da zorlaştırır: cevabın bir kısmı gösterildikten sonra bir stream başarısız olabilir, bu yüzden istemci kısmi bir cevabı ve kopan bir stream'i ele almalıdır. Bir sohbet ekranı için stream ederim. Kodum sonucun tamamını ayrıştırmadan hareket edemiyorsa stream etmem, çünkü akan parçalar tek başına bir işe yaramaz.",
+      "followups": [
+        "Daha sonra başarısız olan kısmi bir cevabı nasıl gösterirsin?",
+        "Ne zaman daha kısa bir çıktı, streaming'den daha iyi bir çözümdür?"
+      ],
+      "redflags": [
+        "Streaming'in toplam maliyeti düşürdüğünü iddia eder",
+        "Bir stream'in ortada nasıl başarısız olabileceğini yok sayar"
+      ]
+    },
+    {
+      "q": "Token nedir ve cevap kısa olsa bile neden daha uzun bir prompt daha pahalıya gelir?",
+      "level": "junior",
+      "listening": "Aday, faturalama birimini ve cevapla paylaştığı context limitini bilir.",
+      "answer": "Token, modelin tokenizer'ının ürettiği bir metin parçasıdır; çoğu zaman bir kelimenin parçasıdır, bu yüzden bir token ne bir karakter ne de bir kelimedir. Sağlayıcılar girdi token'larını ve çıktı token'larını faturalar. Prompt her çağrıda okunur; bu yüzden uzun bir context, cevap kısa olsa bile daha pahalıya gelir. Context window girdi ve çıktıyı birlikte sınırlar; pencereyi dolduran bir prompt cevap için yer bırakmaz. Token'ları sağlayıcının kendi tokenizer'ı ya da sayma endpoint'iyle sayarım; çünkü karakterlerden tahmin edilen bir sayı, kodda ve İngilizce olmayan metinlerde çok yanlış olabilir.",
+      "followups": [
+        "Bir özelliği yayınlamadan önce maliyetini nasıl tahmin edersin?",
+        "Bir prompt çok uzun olduğunda önce neyi kesersin?"
+      ],
+      "redflags": [
+        "Bir token'ın bir kelime olduğunu düşünür",
+        "Maliyeti ölçmeden karakterlerden tahmin eder"
+      ]
+    }
+  ]
+}

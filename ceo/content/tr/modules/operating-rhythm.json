@@ -1,0 +1,242 @@
+{
+  "id": "operating-rhythm",
+  "summary": "Az öncelik, sahipleri ve yazılı bir karar kaydıyla haftalık ve üç aylık bir döngü tut.",
+  "signal": "Mülakatçı, sen odada değilken kararların nasıl alındığına ve bir şeyin yolunda gitmediğini erken nasıl anladığına bakar.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Bir sahibi ve bir sayısı olan üç öncelik, on hedeften daha nettir.",
+      "Hızlı kararlar geri alabileceğin seçimlere uyar; yavaş kararlar geri alamayacağın seçimlere.",
+      "Birebir görüşme çoğunlukla karşı tarafın gündemidir.",
+      "Yazılı bir karar, sonradan neden o seçimi yaptığını gösterir.",
+      "Her zaman yeşil olan bir durum raporu riski gizler."
+    ],
+    "explain": [
+      "Neyi durduracağına nasıl karar verdiğin.",
+      "Ne zaman tek başına karar verdiğin, ne zaman ekibin karar verdiği.",
+      "Bir kişi neden itiraz edip yine de desteklemeye devam edebilir.",
+      "Uzun işler için zamanı nasıl koruduğun."
+    ],
+    "lookup": [
+      "Yönetim kurulu ve hissedar tutanakları için yasal gereklilikler.",
+      "Toplantı kayıtları ve notları için gizlilik kuralları.",
+      "Ülkende çalışma süresi kuralları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Kararların hızı",
+      "why": "Geri alınabilir kararları adlandıran ünlü bir mektup.",
+      "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders",
+      "source": "Amazon"
+    },
+    {
+      "topic": "Yapan ve yönetenin zamanı",
+      "why": "Neden tek bir toplantı bir günü berbat edebilir.",
+      "url": "https://paulgraham.com/makersschedule.html",
+      "source": "Paul Graham"
+    },
+    {
+      "topic": "Birebir görüşmeler",
+      "why": "Bu toplantının kimin olduğuna dair kısa bir bakış.",
+      "url": "https://a16z.com/one-on-one/",
+      "source": "Andreessen Horowitz"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "operating cadence",
+      "meaning": "Gözden geçirmelerin ve kararların düzenli ritmi.",
+      "say": "Çalışma ritmimiz haftalık bir sayı toplantısı ve aylık bir gözden geçirme."
+    },
+    {
+      "term": "one-on-one",
+      "meaning": "Bir yönetici ile bir kişi arasında düzenli, özel bir konuşma.",
+      "say": "Birebir görüşme onların toplantısı; gündemi onlar getirir."
+    },
+    {
+      "term": "priorities",
+      "meaning": "Önce gelen birkaç şey.",
+      "say": "Bu çeyrekte üç önceliğimiz var ve başka hiçbir şey acil değil."
+    },
+    {
+      "term": "key metric",
+      "meaning": "Bir önceliğin işleyip işlemediğini gösteren bir sayı.",
+      "say": "İşe alıştırmanın ana ölçüsü, dördüncü haftada aktif olan müşteriler."
+    },
+    {
+      "term": "decision log",
+      "meaning": "Nedenleri ve sahipleriyle kısa bir karar listesi.",
+      "say": "Konuyu yeniden açmadan önce karar günlüğüne baktım."
+    },
+    {
+      "term": "reversible decision",
+      "meaning": "Düşük maliyetle geri alabileceğin bir seçim.",
+      "say": "Bu geri alınabilir bir karar; bugün karar veriyoruz ve bir ay sonra gözden geçiriyoruz."
+    },
+    {
+      "term": "disagree and commit",
+      "meaning": "İtiraz et, karar verildikten sonra da desteklemeye devam et.",
+      "say": "İtiraz ediyorum ama kararı sahipleniyorum; altı hafta sonra sayıya bakacağız."
+    },
+    {
+      "term": "post-mortem",
+      "meaning": "Bir başarısızlıktan sonra neler olduğuna dair, suçlama olmadan bir inceleme.",
+      "say": "Olay sonrası inceleme, sahipleriyle iki değişiklik çıkardı."
+    },
+    {
+      "term": "escalation",
+      "meaning": "Bir sorunu karar verebilecek birine taşımak.",
+      "say": "Bir tarih risk altındayken üst makama taşıma beklenir."
+    },
+    {
+      "term": "dashboard",
+      "meaning": "Önemli sayıların tek bir görünümü.",
+      "say": "Gösterge panelinde beş sayı var, her birinin bir sahibi var."
+    }
+  ],
+  "ai": {
+    "scenario": "Haftalık toplantın uzun notlar üretiyor ve hiçbir karar çıkmıyor. Daha net bir toplantı istiyorsun.",
+    "context": [
+      "Sahipleri ve sayılarıyla üç önceliğin",
+      "Son toplantının notları ya da dökümü",
+      "Neye kimin karar verdiği",
+      "Zaman sınırı"
+    ],
+    "weak": "Toplantımı özetle.",
+    "strong": "Üç önceliğimiz, sahip ve sayı ile: [liste]. Son toplantının notları, isimler değiştirilmiş: [buraya yapıştır]. Neye kimin karar verdiği: [liste].\n\nGerçekten alınan kararları, sahip ve tarih yazıldığı gibi listele; hiçbir konuda anlaşılmadıysa [EKSİK] yaz. Tartışmaları ve açık soruları kullanılan sözlerle listele. Sonra gelecek hafta için her konunun hangi karara ulaşması gerektiğini de yazan 30 dakikalık bir gündem öner. Gerçek, sahip ya da tarih ekleme. Listeyi ekibe düzeltmeleri için göndereceğim.",
+    "why": [
+      "\"Yazıldığı gibi\" uydurma sahipleri engeller.",
+      "\"Kullanılan sözlerle tartışmalar\" şüpheleri görünür tutar.",
+      "\"30 dakika\" kısa bir gündem zorlar.",
+      "\"Ekibe düzeltmek için gönder\" kaydı ortak hale getirir."
+    ],
+    "checks": [
+      "Öncelikleri ve sahipleri verdin mi?",
+      "Gerekirse özel isimleri değiştirdin mi?",
+      "Eksik olanların işaretlenmesini istedin mi?",
+      "Tartışmaları koruduğunu söyledin mi?",
+      "Zaman sınırı koydun mu?",
+      "Kontrol edilmesini planladın mı?"
+    ],
+    "verify": [
+      "Her kararı notlarla karşılaştır.",
+      "Sahiplerden tarihleri onaylamalarını iste.",
+      "Gizli bir verinin, gizliliğini garanti etmeyebilecek bir araca yapıştırılmadığını kontrol et.",
+      "İki hafta sonra kararların yapılıp yapılmadığına bak."
+    ],
+    "human": [
+      "Öncelikler neler.",
+      "Birebir görüşmede zor konuşma.",
+      "İnsanlar itiraz ettiğinde son karar."
+    ]
+  },
+  "find": [
+    {
+      "need": "Geri alınabilir seçimler ile geri alınması zor seçimler",
+      "how": "Mektubu oku ve geçen ayın kararlarını ayır.",
+      "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders",
+      "source": "Amazon"
+    },
+    {
+      "need": "Derin çalışma için zaman",
+      "how": "Denemeyi oku ve iki yarım gün ayır.",
+      "url": "https://paulgraham.com/makersschedule.html",
+      "source": "Paul Graham"
+    },
+    {
+      "need": "Performans gösteren CEO'lar hakkında araştırmalar ne diyor",
+      "how": "Dört davranışın özetini oku.",
+      "url": "https://knowledge.wharton.upenn.edu/article/myth-vs-reality-four-behaviors-define-successful-leaders/",
+      "source": "Knowledge at Wharton"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Haftan nasıl görünüyor?",
+      "level": "junior",
+      "listening": "Müşteriler için zaman ayrılmış, basit ve tekrarlanan bir plan.",
+      "answer": "Pazartesi sabahları nakde, satışa ve üç önceliğe bakarım ve neyin karar gerektirdiğini yazarım. Engeller için kısa bir ekip toplantısı tutarım. Birebir görüşmeleri haftanın ortasında yaparım; müşteri konuşmalarını önce takvime koyarım, çünkü ertelenen şey onlar oluyor. Derinlemesine düşünmem gereken iş için toplantısız iki yarım gün tutarım. Cuma günü neyin karara bağlandığını ve neyin beklediğini yazarım. Sınırı şu: küçük bir şirkette acil durumlar olur; bu yüzden haftanın tamamını değil, bir kısmını planlarım ve sürprizler için yer bırakırım.",
+      "followups": [
+        "Önce neyi iptal edersin?",
+        "Planın işlediğini nasıl anlarsın?"
+      ],
+      "redflags": [
+        "Müşterilere zaman yok",
+        "Her mesaja tepki verir"
+      ]
+    },
+    {
+      "q": "Az veriyle zor bir karar nasıl verirsin?",
+      "level": "mid",
+      "listening": "Hız, geri alınabilirlikle eşleşir ve sonradan kontrol etmenin bir yolu vardır.",
+      "answer": "İki şey sorarım: geri almak ne kadar maliyetli ve neyi değiştirirdi? Geri alınması kolaysa hızla karar veririm, gözden geçirme tarihini söyler ve ilerlerim. Geri almak zorsa, örneğin bir ürünü kapatmak ya da uzun bir kiralama imzalamak, daha fazla gerçek toplarım, itiraz eden insanlarla konuşurum ve karar vermeden önce nedeni yazarım. Beklemenin varsayılan seçim olmaması için bir tarih koyarım. Ayrıca başarısız olduğunu bize söyleyecek kişiyi de adlandırırım. Ödün, bazen daha erken yanılmam; ama geri alınabilir konularda yavaş bir kesinlik yerine bunu tercih ederim.",
+      "followups": [
+        "Geri aldığın bir örnek ver.",
+        "Hangi insanın itiraz etmesini istersin?"
+      ],
+      "redflags": [
+        "Kesinleşene kadar bekler",
+        "Geri alımın nasıl yapılacağını söyleyemez"
+      ]
+    },
+    {
+      "q": "Liderlerin önceliklerde anlaşamıyor. Ne yaparsın?",
+      "level": "senior",
+      "listening": "Gerçekleri tercihlerden ayırır ve nedeni belirterek karar verirsin.",
+      "answer": "Herkesten hedefi ve kanıtı yazılı olarak belirtmesini isterim; böylece aynı soruyu tartışırız. Çoğu zaman anlaşmazlık farklı bir varsayımdan kaynaklanır, örneğin hangi müşterinin önemli olduğu; bunu test edebiliriz. Gerçekler sorunu çözmezse karar veririm, nedenini söylerim ve neyin fikrimi değiştirebileceğini söylerim. İtiraz edenlerden kararı desteklemelerini isterim ve konuşmaları nedeniyle suçlanmamalarını sağlarım. Sonra kaybeden seçeneğin arka planda çalıştırılmadığını kontrol ederim. Bedeli, birinin odadan memnuniyetsiz çıkmasıdır; ama yarım iki planla yaşayan bir karar daha pahalıya gelir.",
+      "followups": [
+        "Kendi planlarında çalışmaya devam ederlerse ne olur?",
+        "Çok hızlı karar verdiğini nasıl anlarsın?"
+      ],
+      "redflags": [
+        "Kimseyi memnun etmeyen bir orta yol seçer",
+        "İkisinin de devam etmesine izin verir"
+      ]
+    },
+    {
+      "q": "Çok geç olmadan bir şeyin yanlış gittiğini nasıl anlarsın?",
+      "level": "mid",
+      "listening": "Öncü sinyaller ve kötü haberin erken ulaştığı bir kültür.",
+      "answer": "Gelirden önce hareket eden birkaç sayıya bakarım: nitelikli görüşmeler, deneme kullanımı ve ödenmemiş faturalar. Birebir görüşmelerde, benim yerimde olsalar neyi değiştireceklerini sorarım. Kötü haberi getirene teşekkür ederim ve erken bildirilmiş kaçırılmış bir tarihi cezalandırmam. Raporları doğrudan müşterilerden duyduklarımla karşılaştırırım. Bir durum sürekli yeşilse ham sayıları isterim. Hiçbir sistem her şeyi bulmaz; bu yüzden kimsenin bakmamı istemediği yerlere de bakma alışkanlığını sürdürürüm, örneğin her hafta destek mesajlarını okumak gibi.",
+      "followups": [
+        "Hangi sayıya en az güveniyorsun?",
+        "Neyi geç fark ettin?"
+      ],
+      "redflags": [
+        "Yalnızca gösterge paneline bakar",
+        "Haberi getireni suçlar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Maker's Schedule, Manager's Schedule",
+      "url": "https://paulgraham.com/makersschedule.html",
+      "source": "Paul Graham",
+      "why": "Takvim tasarımının neden önemli olduğu."
+    },
+    {
+      "kind": "article",
+      "title": "2016 Letter to Shareholders",
+      "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders",
+      "source": "Amazon",
+      "why": "Hız ve geri alınabilir kararlar üzerine sade sözler."
+    },
+    {
+      "kind": "article",
+      "title": "One on One",
+      "url": "https://a16z.com/one-on-one/",
+      "source": "Andreessen Horowitz",
+      "why": "Düzenli görüşmeler için kısa bir model."
+    },
+    {
+      "kind": "video",
+      "title": "How to make faster decisions | The Way We Work, a TED series",
+      "url": "https://www.youtube.com/watch?v=cTIUiN6inIQ",
+      "source": "TED",
+      "why": "Kesinlik beklemeden karar vermek üzerine kısa bir bakış."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You read inferred types, narrow unknown before use, and know that a type annotation does not check data at runtime.",
+    "know": [
+      "`const city = 'Paris'` infers the literal type `'Paris'`, while `let city = 'Paris'` widens to `string`, so the same value gets a different type from the keyword alone.",
+      "`['a', 'b']` infers `string[]`, and `['a', 1]` infers `(string | number)[]`. A tuple type such as `[string, number]` or `as const` keeps each position's type.",
+      "Under `exactOptionalPropertyTypes`, an optional property `{ a?: string }` may be missing, but it may not be set to `undefined` on purpose.",
+      "`as const` turns an object literal and its arrays into readonly literal types, so a config table gets exact values such as `'GET'` instead of `string`.",
+      "`strict: true` turns on several checks, including `strictNullChecks` and `noImplicitAny`. Each can also be set on its own, which helps when a large codebase migrates one check at a time."
+    ],
+    "task": "A function `parseOrder(raw: unknown)` must return an order id or nothing. Its first line is `const id = (raw as any).id`, and it crashes when the server sends a null body.",
+    "strong": "The `as any` turns off checking for the value and everything it touches, so the compiler gives no help. I keep the parameter as `unknown` and narrow it step by step: first `typeof raw === 'object' && raw !== null`, then `'id' in raw`, then `typeof raw.id === 'string'`. After those checks the id has type `string`, and the function returns `string | undefined`, so callers must handle the missing case. I test three inputs: a valid order, null, and an object whose id is a number. Each should return the right value with no runtime error.",
+    "trap": "Replacing `as any` with `as Order`, which removes the compile error and moves the crash into the caller."
+  },
+  "mid": {
+    "bar": "You model units and fixed states so that an invalid value or a mixed unit fails at compile time, not in a user's total.",
+    "know": [
+      "A type predicate such as `function isUser(x: unknown): x is User` narrows `x` where the function returns true. The compiler trusts the body, so a wrong check is a type lie.",
+      "TypeScript 5.5 infers a type predicate from a body such as `x => x !== undefined`, so `items.filter(x => x !== undefined)` returns the narrowed array type.",
+      "`NoInfer<T>` (TypeScript 5.4) stops a parameter from being an inference site, so a default value cannot widen the type inferred from another argument.",
+      "`Parameters<typeof fn>` gives the tuple of a function's arguments, and `ReturnType<typeof fn>` gives its result. A wrapper can forward both without a copy that drifts.",
+      "A branded type such as `number & { readonly __brand: 'Cents' }` is a plain number at runtime, but the compiler refuses an ordinary number where `Cents` is expected, so only a constructor function can create one."
+    ],
+    "task": "A checkout module passes amounts between a payment API in cents and a display component in dollars. Both take `number`. A refactor passed a dollar amount where cents were expected, and one page showed a total 100 times too low.",
+    "strong": "I make the unit part of the type. `type Cents = number & { readonly __brand: 'Cents' }` has one constructor that checks for an integer, and `toCents(dollars: number): Cents` rounds once. The payment function takes `Cents`, and the display takes dollars in its own brand, so passing a plain number is a compile error. Conversions live only in those two functions. Values parsed from the API go through the constructor at the boundary, so each number is checked once. I add a test that `toCents(0.1 + 0.2)` gives 30, because floating-point sums cause this bug.",
+    "trap": "Adding a comment that says the amount is in cents, with no type change, so the next edit passes dollars without a compile error."
+  },
+  "senior": {
+    "bar": "You keep a large TypeScript codebase fast to check and safe to change, with compiler flags that match the runtime and a migration you can measure.",
+    "know": [
+      "`verbatimModuleSyntax` keeps `import` and `export` as written, so a type-only import must say `import type`. A bundler then cannot keep a module that exists only for its types.",
+      "`erasableSyntaxOnly` (TypeScript 5.8) rejects enums and namespaces that generate code, so the same source runs in a runtime that only strips types, such as Node's type stripping.",
+      "`isolatedDeclarations` (TypeScript 5.5) requires explicit types on exported values, so a tool can emit each file's `.d.ts` without running the full type checker.",
+      "`tsc -b` with project references checks each referenced project once and stores the result. A change in one package rebuilds that package and the packages that depend on it.",
+      "`skipLibCheck` skips type checking of `.d.ts` files, so a broken type in a dependency goes unnoticed. Keep it for speed only if another CI job checks without it."
+    ],
+    "task": "A shared UI library's declaration output has grown to 40 MB, and CI takes four minutes for `tsc` across 28 packages. In one app, autocomplete takes three seconds per keystroke. The logic did not change last sprint.",
+    "strong": "I measure before I change any flag. `tsc --extendedDiagnostics` shows the time split into parsing, binding and checking, plus the number of type instantiations. A large jump in instantiations points to a generic type that expands over a big union, so I check the last type-level change first. Then I convert the build to project references with `tsc -b`, so CI rebuilds only the changed packages. I require explicit exported types with `isolatedDeclarations`, so declarations are generated per file. One CI job keeps `skipLibCheck` off, so a broken dependency type still fails the build. I report the times and the declaration size per package, and I stop when the next step costs more than it saves.",
+    "trap": "Turning on `skipLibCheck` to make the time disappear, without measuring where it went, which hides broken dependency types from CI."
+  },
+  "questions": [
+    {
+      "q": "What is structural typing, and why can an object literal with an extra field fail where a variable with that field passes?",
+      "level": "junior",
+      "listening": "The candidate knows compatibility is about members, and that a fresh object literal gets a stricter check than a variable.",
+      "answer": "Structural typing means a value fits a type when it has the members the type asks for. The name of the type does not matter. So a variable with extra fields can be passed where a smaller type is expected, because it still has every required member. An object literal written in the call is different. TypeScript checks a fresh literal for excess properties, so an extra field such as `discount` fails even if the type would accept the same value from a variable. The fix is to name the value first, or to add the field to the type if it belongs there. I use this rule to catch typos in option objects, which otherwise pass silently when the type has optional fields.",
+      "followups": [
+        "What does the excess property check do with a spread object?",
+        "Why does this rule protect against misspelled option names?"
+      ],
+      "redflags": [
+        "Says extra fields are always an error",
+        "Thinks the type's name decides compatibility"
+      ]
+    },
+    {
+      "q": "What is the difference between a type predicate and an as cast when both narrow a value?",
+      "level": "mid",
+      "listening": "The candidate knows that a predicate runs code and an assertion only changes the type.",
+      "answer": "Both change the type the compiler uses, but they differ in what proves it. An `as` cast only tells the compiler to trust me, and nothing runs. A type predicate is a function whose body runs, such as `typeof value === 'string'` or a check on a field. The compiler then narrows the value where the function returns true. The predicate is still a claim, because the compiler trusts my body, but the check happens at runtime, so a wrong data shape is caught on the path where it happens. For data from a network or storage, I use a predicate or a schema parser and never a cast. I keep casts for cases where I can show the reason in a comment, such as a DOM element the page itself created.",
+      "followups": [
+        "How would you test a predicate that the compiler cannot check?",
+        "When would a schema library be better than a hand-written predicate?"
+      ],
+      "redflags": [
+        "Says both have the same effect at runtime",
+        "Uses as casts on API responses by default"
+      ]
+    }
+  ]
+}

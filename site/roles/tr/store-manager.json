@@ -1,0 +1,116 @@
+{
+  "id": "store-manager",
+  "title": "Mağaza Müdürü",
+  "also": ["Perakende Müdürü", "Mağaza Yöneticisi", "Mağaza Operasyon Müdürü"],
+  "line": "Mağazanın stoğunu, insanlarını ve parasını dengede tutar, malların nereye kaybolduğunu bulur.",
+  "real": "Mağaza müdürü, müşteriye gülümsesin diye alınmaz. Stok sayımını okuyabilen, raftaki boşluğu kasa göstermeden fark eden ve kimsenin çalışmadığı saatleri ödemeden cumartesiyi kadroyla çevirebilen birini ararlar.",
+  "levels": {
+    "junior": "Vardiya yürütür, kasayı açar kapatır ve her hafta bir bölümün stoğunu sayar. Sayı yanlış çıksa bile rakamları olduğu gibi raporlar.",
+    "mid": "Bir kategorinin nöbet çizelgesinden ve haftalık sayımından sorumludur. Bir ürünün neden erken tükendiğini bulur ve yalnızca şikâyeti değil, siparişi ya da rafı değiştirir.",
+    "senior": "Mağazanın sonucundan sorumludur: satış, kayıp, işçilik maliyeti ve marj. Saatleri ne zaman kısacağına, ne zaman indirime gideceğine ve kendi personelini ödeyemeyen bir mağazayı ne zaman kapatacağına karar verir."
+  },
+  "rounds": [
+    { "name": "İK görüşmesi", "tests": "Yönettiğin bir mağazada yerinden oynayan bir sayıyı ve ona ne yaptığını anlatabiliyor musun?", "prepare": "İki hikâye hazırla. Her birinde başlangıç sayısı, yaptığın değişiklik, son sayı ve yanlış yaptığın bir nokta olsun." },
+    { "name": "Stok vakası", "tests": "Stok sayımını ve satış tablosunu nasıl okuduğun ve birini suçlamadan önce neyi kontrol ettiğin.", "prepare": "Küçük bir kayıp tablosunu sesli çöz. Toplam normal görünürken bir bölümün mal kaybettiğini açıkla." },
+    { "name": "Vardiya ve personel", "tests": "Daha az saatle yoğun bir hafta sonunu nasıl kadroladığın ve her zaman geç kalan bir çalışanla nasıl başa çıktığın.", "prepare": "Çözdüğün bir vardiya sorununu hazırla. Kime sorduğunu, neyi değiştirdiğini ve sonra ekibin ne dediğini anlat." },
+    { "name": "Bölge müdürü görüşmesi", "tests": "Merkez ofisin planı ile mağazanın gerçeği uyuşmadığında onlarla nasıl çalıştığın.", "prepare": "Merkez ofis kuralının satışa zarar verdiği bir olayı hazırla. Ne önerdiğini, ne yaptığını ve bunu nasıl raporladığını anlat." },
+    { "name": "Sahip görüşmesi", "tests": "Yalnızca kalabalık kata değil, marjı ve nakdi de düşünüp düşünmediğin.", "prepare": "Mağazanın brüt marjını, stoktan sonraki en büyük giderini ve paranın nereden sızdığına dair dürüst bir tahmini bil." }
+  ],
+  "numbers": [
+    { "name": "Kayıp oranı (shrink)", "how": "Aynı ay raflarda olması gerekip eksik çıkan stok, o ayın maliyet üzerinden satışına bölünür.", "trap": "Yalnızca kasa kayıplarına bakmak hasarlı malları, tedarikçi hatalarını ve yanlış yere taşınan stoğu gizler." },
+    { "name": "İşçilik maliyeti oranı", "how": "Mağazanın bir aydaki toplam ücret giderinin aynı aydaki satışına bölümü.", "trap": "Mesai, müdürün maaşı ya da geçici personeli hesaba katmazsan mağaza olduğundan ucuz görünür." },
+    { "name": "Brüt marj", "how": "Satıştan satılan malın maliyeti düşülür, kalan tutar satışa bölünür.", "trap": "İndirimleri unutursan marj olduğundan yüksek görünür." },
+    { "name": "Stok devir hızı", "how": "Bir aydaki satışın maliyet üzerinden, o ayın ortalama stok maliyetine bölümü.", "trap": "Yüksek devir, mağazanın iyi sattığı değil, en çok satan ürünlerin rafta olmadığı anlamına gelebilir." }
+  ],
+  "words": [
+    { "term": "Shrink (stok kaybı)", "meaning": "Sayımda eksik çıkan stok. Hırsızlık, hasar, hata ya da tedarikçi kusurundan kaynaklanır." },
+    { "term": "Par level (minimum stok)", "meaning": "Yeni sipariş geçmeden bir rafta bulunabilecek en az stok miktarı." },
+    { "term": "Cycle count (döngüsel sayım)", "meaning": "Yılda bir büyük sayım yapmak yerine, stokun küçük bir kısmını her gün ya da her hafta saymak." },
+    { "term": "Planogram (raf planı)", "meaning": "Her ürünün rafta nerede durduğunu ve ne kadar yer aldığını gösteren plan." },
+    { "term": "Open-to-buy (alım bütçesi)", "meaning": "Bütçeye göre, bir dönemde alıcının yeni stok için hâlâ harcayabileceği tutar." },
+    { "term": "Markdown (indirim)", "meaning": "Planlanan fiyattan satılmayan stoku yer ya da nakit açmak için ucuzlatmak." },
+    { "term": "Brüt marj", "meaning": "Satıştan malın maliyeti düşüldükten sonra, maaş ve kiradan önce kalan tutar." },
+    { "term": "Mal kabul (receiving)", "meaning": "Teslimatı siparişe ve faturaya göre kontrol edip malı rafa koymadan önce onaylamak." },
+    { "term": "Saat başına satış", "meaning": "Bir dönemdeki satışın, aynı dönemde ödenen çalışma saatine bölümü." },
+    { "term": "Loss prevention (kayıp önleme)", "meaning": "Shrink'in nedenlerini, örneğin hırsızlık ve mal kabul hatalarını bulup durduran iş." }
+  ],
+  "questions": [
+    { "level": "junior", "q": "Raf boş, ama sistem ürünün stokta olduğunu söylüyor. Ne yaparsın?", "listening": "Önce rafa ve depoya bakıyor, sonra sisteme, ve farkı yazıyor.", "answer": "Sisteme dokunmadan önce rafa, depoya ve ürünün genellikle yanlış yere gittiği yere bakarım. Ürün depodaysa sistem doğrudur ama tamamlama yavaştır. O zaman ürünü hemen rafa koyar, sipariş veren kişiye haber veririm. Ürün orada değilse stok sayısı yanlıştır. O ürünü ve yanındaki iki ürünü sayarım, çünkü tek bir eksik okutma çoğu zaman daha geniş bir sorunun işaretidir. Farkı ve saati deftere yazarım ki bir sonraki sayım bunun alışkanlık mı yoksa kaza mı olduğunu göstersin. Nedeni bilmeden vardiyayı suçlamam. Sonra ekibe son teslimatta ne olduğunu sorarım, cevap çoğu zaman oradadır.", "followups": ["Sorunun sistemden kaynaklandığına karar vermeden önce kaç ürün sayarsın?", "Aynı ürün her pazartesi boş çıkıyor. İlk tahminin ne?"], "redflag": "Tekrar saymadan sistem sayısını değiştirmek ya da o an vardiyadaki kişiyi suçlamak." },
+    { "level": "junior", "q": "3.000 ürünü olan bir mağazada stok sayımını nasıl yaparsın?", "listening": "Sayımı küçük bir ekiple, bölüm ve riske göre planlıyor ve sayım kayıtlara işlenmeden önce kontrol ediyor.", "answer": "Yoğun bir günde her şeyi bir anda saymam. Mağaza açıkken bölüm bölüm sayarım, başka çare yoksa kapatırım. Önce yüksek değerli ve yüksek kayıplı ürünlerle başlarım, örneğin küçük elektronik ya da parfüm. Bunları iki kişi, farklı sırayla iki kez sayar. Net bir kuralım var: ilk sayım ve ikinci sayım tutmalı, tutmazsa üçüncü kez sayarız. Ancak o zaman sisteme rakamı işlerim. Ekibe basit bir form veririm ve sonuca bağlı prim vermem, çünkü sayımdan korkan insanlar sorunu saklar. Sonunda sayımı geçen ayla bölüm bölüm karşılaştırır, en büyük üç farkı tek sayfada sahibe yazarım.", "followups": ["İki sayım bir ürün farkla uyuşmazsa ne yaparsın?", "Kendi bölümünde satış yapan kişi o bölümü saymalı mı?"], "redflag": "Bir kere sayıp sisteme güvenmek ya da yoğun bir cumartesi günü her şeyi saymayı planlamak." },
+    { "level": "junior", "q": "Bir ürünü ön masaya koymadan önce neyi kontrol edersin?", "listening": "Stok, fiyat ve yere bakıyor, sonra hamleyi bir haftalık ve geçen haftanın satışıyla karşılaştırıyor.", "answer": "Bir ürün, müşteri onu bulabildiğinde, dokunabildiğinde ve beklemeden alabildiğinde iyi satar. Bir şeyi ön masaya koymadan önce üç şeye bakarım: bir hafta yetecek stok var mı, raftaki fiyat kasadakiyle aynı mı, ürün alacağı yere sığıyor mu? Sonra bir hafta bekletir, satışını aylık ortalamayla değil, bir önceki haftanın aynı günleriyle karşılaştırırım. Satış artar ama ön masa iki hızlı satanın yerini alırsa bunu zarar sayarım. Ayrıca iki çalışana müşterilerin ne sorduğunu sorarım, çünkü onlar benim duymadığım soruları duyar.", "followups": ["Ürün iyi satıyor ama üçüncü günde stok bitiyorsa ne olacak?", "Bir müşteriye neden almadığını nasıl sorarsın?"], "redflag": "Ürünleri içgüdüyle taşımak, karşılaştırma haftası ve stok kontrolü olmadan." },
+    { "level": "mid", "q": "Mağazanın kaybı iki ayda yüzde 1'den yüzde 3'e çıktı. Nedenini nasıl bulursun?", "listening": "Kayıp türlerini ayırıyor ve personeli ya da müşterileri suçlamadan önce mal kabulü kontrol ediyor.", "answer": "Önce kaybı parçalara ayırırım. Shrink yalnızca hırsızlık değildir. Hasar, tedarikçi hataları, kasada yanlış fiyat ve yanlış yere taşınan stok da bunun içindedir. Sayımları kategoriye, vardiyaya ve teslimat gününe göre karşılaştırırım. Artış tek bir kategorideyse, örneğin küçük deri ürünlerde, nedeni orada ararım: belki çıkışın yakınındaki bir sergi ya da eksik gönderen bir tedarikçi. Önce mal kabulünü kontrol ederim, çünkü eksik bir teslimat sayımda hırsızlık gibi görünür. Sonra ekiple mağazayı gezip nerede eksik çıktığını sorarım. Kaybın türünü bilmeden kamera takmam. Kamera, tedarikçinin az mal göndermesini engellemez. En son, sonraki iki sayım için bir hedef koyar ve artış sürerse ne yapacağımı yazarım.", "followups": ["Artış yalnızca geç vardiyada oluyorsa ne olur?", "Merkez ofis kayıp raporuna nasıl tepki verir?"], "redflag": "Kayıp türlerini ayırmadan müşterileri ya da tek bir ekip üyesini suçlamak." },
+    { "level": "mid", "q": "Sabit bir işçilik bütçesiyle yoğun bir cumartesi için nöbet çizelgesini nasıl hazırlarsın?", "listening": "Saatlik satıştan ve yoğun saatlerden yola çıkıyor, sonra müşterinin en çok hissettiği vardiyaları koruyor.", "answer": "Ortalama bir gün yerine, son altı cumartesinin saatlik satışından başlarım. Yoğunluk genellikle öğlen ve kapanıştan önceki son saatte olur, sabah ise sakindir. En deneyimli kişileri yoğun saate koyarım ve bir kişiyi raf doldurmak ve kasaya yardım etmek için boş tutarım. Çizelgeyi yayınlamadan önce işçilik bütçesini kontrol ederim. Çünkü güzel ama pahalı bir çizelgeyi, nedenini bilmeyen biri sonra keser. Ekipten müsaitlik bilgisini erkenden isterim, çünkü bir velisine verilen sözü bozan çizelge ay sonuna kadar dayanmaz. Bütçe sıkıysa önce sakin saatleri kısarım, yoğun saati değil. Her hafta sonundan sonra saat başına satışı, bir önceki yılın aynı hafta sonuyla karşılaştırırım.", "followups": ["Bir çalışan sabah açılış vardiyasına her zaman geç kalıyor. Ne yaparsın?", "Bölge müdürü saatleri azaltmak istiyor. Ona ne gösterirsin?"], "redflag": "Her gün için aynı vardiyayı kopyalamak ya da bütçeye uymak için yoğun saatleri kısmak." },
+    { "level": "mid", "q": "Merkez ofisle fikir ayrılığı yaşadığın bir zamanı anlat. Ne oldu?", "listening": "Net bir kural, mağazadan kanıt, tartışma yerine bir test ve sahibi olduğu bir sonuç.", "answer": "Bu cevabı kendi mağazandan, şu sırayla kur. Önce kural: merkez ofis bir ay boyunca her mağazada aynı sergiyi istedi ve senin mağazandaki müşteriler başka bir şey alıyordu. Sonra kanıtın: iki haftalık ürün bazında satış, eski sergiyle yan yana. Sonra ne yaptığın: yalnızca senin mağazanda, bitiş tarihi belli bir test istedin ve sonuçların kaydını tuttun. Sonra karar ve neyin değiştiği: merkez ofis pilota izin verdi ya da kurala uydun ve maliyetini yazdın. Bugün neyi farklı yaptığınla bitir, örneğin ulusal bir değişiklikten önce yerel satışa bakmak gibi. Kendi işinden gerçek bir olay anlat. Uydurma bir hikâye ikinci takip sorusunda dağılır.", "followups": ["Merkez ofis sonradan ne dedi?", "Daha erken tartışmayı bırakmana ne neden olabilirdi?"], "redflag": "Hiçbir neden olmadan hep merkez ofise uyduğunu söylemek ya da her şeyi merkez ofisin suçu saymak." },
+    { "level": "senior", "q": "Küçük bir kâr getiren ama fazla stok bağlayan bir mağazayı kapatır mısın?", "listening": "Marj, stok maliyeti, kira ve kapatmanın maliyetini kullanıyor, cevabı değiştirecek koşulu söylüyor.", "answer": "Kararı yalnızca kâr satırına bakarak vermem. Önce mağazanın katkısını hesaplarım: brüt marj eksi kendi maaşları, kirası ve kaybı. Sonra bunu mağazayı kapatmanın maliyetiyle karşılaştırırım. Mağaza kendi personelini ve kirasını karşılıyorsa, kapatmak bu giderleri diğer mağazalara yükler ve merkez ofis tasarruf görmez. İkincisi stoka bakarım. Üç aylık yavaş satan ürünü raflarında tutan bir mağazada para, başka yerde çalışabilecek bir şekilde kilitlenmiştir. Cevap kapatmak değil, ürün yelpazesini daraltmak olabilir. Üçüncüsü kapatmanın maliyetini sorarım: kira çıkışı, işten çıkarma, stok transferi ve rakibe giden müşteriler. Ancak yelpaze ve personel değişikliğinden sonra mağaza kendi giderlerini karşılayamıyorsa kapatılmasını öneririm ve sahibi o semtin kaybını kabul ediyorsa.", "followups": ["Stokun çok yüksek olduğunu hangi sayı gösterir?", "Kira altı ay sonra bitiyor. Ne değişir?"], "redflag": "Kötü bir ay yüzünden hemen kapatmak ya da müdürün ekibi sevdiği için mağazayı tutmak." },
+    { "level": "senior", "q": "Sezon için stok bütçesi yüzde 15 kısılıyor. Hangi kategoriler daha az alacak, nasıl karar verirsin?", "listening": "Kategorileri alıcının favorisine göre değil, marj, satış hızı ve stok yaşına göre sıralıyor.", "answer": "Her kategori için marjla satış hızına bakarak başlarım ve rafta bekleyen stokun yaşına. Hızlı satan ve iyi marj getiren kategori bütçesini korur. Yavaş satan, eski stoğu olan ve marjı küçük olan en çok kısılır. Herkesi eşit kesmem, çünkü eşit kesinti yavaş kategorileri dolu bırakır ve en iyi satanları aç bırakır. Sonra alıcılarla oturup her kategorinin mağaza için ne yaptığını sorarım. Bazı kategoriler başka şeyler de aldıran müşteri getirir ve bu sıralamayı değiştirebilir. Yeni planı kategori bazında yazarım: hedef satış hızı ve planı gözden geçireceğimiz tarih. Sahibe hangi satışları kaybedeceğimi söylerim, çünkü kısıntı maliyeti olan bir karardır ve sahip bu maliyeti görmelidir.", "followups": ["Yavaş bir kategori başka ürünlerin müşterisini getiriyor. Bunu nasıl kanıtlarsın?", "Planı ne sıklıkla gözden geçirirsin?"], "redflag": "Her kategoriyi aynı yüzdeyle kesmek ya da sayı olmadan favori bir kategoriyi korumak." },
+    { "level": "senior", "q": "Üç mağazan var. Birinin satışı güçlü ama sayımları hep geç kalıyor. Onunla nasıl başa çıkarsın?", "listening": "Sonucu alışkanlıktan ayırıyor ve sistemi ile kişiyi doğru sırayla düzeltiyor.", "answer": "Önce iyi yaptığı şeyi, geç yaptığı şeyden ayırırım. Satışları iyi, yani müşteriler dükkânına güveniyor. Bunu kaybetmek istemem. Geç sayımlar ise maliyeti olan bir alışkanlık, çünkü bir sonraki siparişe kadar kaybı göremiyorum. Onunla oturup sayımı neyin geciktirdiğini sorarım. Çoğu zaman vardiya planı ona zaman bırakmıyordur ya da sayım formu kullanması zordur. Bu bir alışkanlıksa takvime sabit bir tarih koyar, her ayın ilk gününde yazılı bir kontrol yaparım ki beklenti net olsun. İyi satışın sorunu gizlemesine izin vermem, tek bir geç sayımı da onun hakkında bir hükme dönüştürmem. Neye ihtiyacım olduğunu, ne zamana kadar ve gelmezse ne olacağını ona söylerim.", "followups": ["Sayım formunun yanlış olduğunu söylüyor. Neyi kontrol edersin?", "Bunu bölge müdürüne ne zaman taşırsın?"], "redflag": "İyi satışı sayımların önemsiz olduğunun kanıtı saymak ya da tek bir geç sayım yüzünden işten çıkarmak." }
+  ],
+  "case": {
+    "title": "Küçük görünen kayıp",
+    "minutes": 35,
+    "brief": "Dört bölümü olan bir giyim mağazasına katılıyorsun. Merkez ofis geçen ay toplam kaybı normal gördü, sahip nereye müdahale etmesi gerektiğini bilmek istiyor. Tablo aylık sayımları maliyet üzerinden gösteriyor. Yalnızca bu tabloyu kullan.",
+    "table": {
+      "head": ["Bölüm", "Maliyet üzerinden satış", "Beklenen stok", "Sayılan stok"],
+      "rows": [
+        ["Ayakkabı", "120.000 €", "85.000 €", "82.000 €"],
+        ["Ceket", "90.000 €", "60.000 €", "52.000 €"],
+        ["Aksesuar", "45.000 €", "30.000 €", "29.800 €"],
+        ["Temel giyim", "150.000 €", "70.000 €", "70.000 €"]
+      ]
+    },
+    "ask": "Önce hangi bölüme bakarsın ve düzeltmenin işe yaradığını nasıl anlarsın?",
+    "points": [
+      "Her bölümde kaybı beklenen stoktan sayılan stoku çıkararak hesaplar: 3.000, 8.000, 200 ve 0 euro.",
+      "Her rakamı maliyet üzerinden satışın yüzdesine çevirir: yüzde 2,5, 8,9, 0,4 ve 0.",
+      "Toplamın yüzde 2,8 olarak normal göründüğünü, çünkü temel giyim satırının ceket kaybını seyrelttiğini fark eder.",
+      "Toplamın kaybın nerede olduğunu gizlediğini, bu yüzden ilk adımın bütün mağaza değil kategori olduğunu söyler.",
+      "İlk kontrolü adlandırır: insanlara ya da kameraya dokunmadan önce ceketlerin yeniden sayımı ve mal kabulü.",
+      "Tek değişiklik, tek ana metrik, bir koruma metriği ve bir tarihle bitirir."
+    ],
+    "model": "Ceketlerde kayıp en büyük. 90.000 euroluk maliyet üzerinden satışta 8.000 euro kayıp var, yani yüzde 8,9. Ayakkabıda 3.000 euro, yani yüzde 2,5. Aksesuarda 200 euro, yani yüzde 0,4 ve temel giyim tam sayılıyor. Mağazanın toplamı 405.000 euro satışa karşı 11.200 euro, yani yüzde 2,8. Toplam normal görünüyor, çünkü temel giyim 150.000 euro satıyor ve tam sayılıyor. İlk adımım, ceketleri aynı hafta ikinci bir kişiyle körlemesine yeniden saymak ve son iki ayın teslimatlarını faturalarla karşılaştırmak. Fark kalırsa iadelere bakarım, çünkü rafa geri konmamış bir iade kayıp gibi görünür. Ana metriğim, ceketlerde maliyet üzerinden satışa oranla kayıp, iki haftada bir. Koruma metriğim ceketlerin maliyet üzerinden satışı, o düşmemeli. Kararı iki sayımdan sonra veririm. Sahibe de söylerim: herkese kamera ya da çanta kontrolü maliyetli olur ve mal kabul hatasını düzeltmez.",
+    "trap": "Birçok aday herkes için kamera ya da daha sıkı çanta kontrolü önerir. Tablo kaybın tek kategoride ve tek sayımda olduğunu gösteriyor, bu yüzden sayımdan ve mal kabulden başla."
+  },
+  "proof": [
+    "Tanıdığın ya da bir zamanlar çalıştığın bir mağazanın tek sayfalık stok incelemesi: sayım, fark, bulduğun neden ve düzeltme. Paylaşmaya izin verilmeyen gerçek isimleri ve rakamları gizle.",
+    "Haritalanmış bir raf: herkese açık bir mağazada bir rafı fotoğrafla ve listele, raf planının mantığını açıkla, üç eksiği yaz ve dışarıdan göremediğini söyle.",
+    "Gerçek bir hafta için hazırladığın vardiya çizelgesi: saat başına satış, çalışma saatleri ve kötü bir günden sonra yaptığın tek değişiklik."
+  ],
+  "ai": {
+    "helps": "Yapay zekâ tabloları toplamada, sayım formundaki hataları bulmada, bir şablondan vardiya taslağı çıkarmada ve haftalık satış raporunu sahibe üç maddeye indirmede hızlıdır. Kararın çevresindeki kâğıt işinde saatler kazandırır.",
+    "breaks": "Uydurma kayıp ortalamaları üretir, bir teslimatın formda eksik olduğunu bilmez ve her sorun için kamera önerir. Salı günü kasanın çalışmadığını ya da bir tedarikçinin paket boyutunu değiştirdiğini bilmez.",
+    "prompt": "Bir sayıya dayanmadan önce rakamları kontrol eden, deneyimli bir mağaza operasyon müdürüsün.\n\nBağlam: Mağazamız [ürünler] satıyor ve [sayı] bölümü var. Geçen ayın maliyet üzerinden stok tablosu aşağıda: [her bölüm için maliyet üzerinden satış, beklenen stok, sayılan stok]. Kayıp hedefimiz yüzde [sayı].\n\nŞunları sırayla yap:\n1. Her bölüm için kaybı beklenen stoktan sayılan stoku çıkararak ve maliyet üzerinden satışın yüzdesi olarak hesapla. Her adımı göster.\n2. Euro olarak en büyük farkı olan bölümü ve yüzde olarak en büyük olanı söyle. Neden farklı çıkabileceklerini açıkla.\n3. Veriye uyan en olası üç nedeni ve her biri için bir günden kısa sürecek bir kontrolü yaz.\n4. Tek bir değişiklik, tek ana metrik, tek koruma metriği ve bir inceleme tarihi yaz.\n\nBir sayı eksikse bana sor. Kaynağını vermedikçe bir karşılaştırma değeri kullanma.",
+    "check": [
+      "Bölüm farklarını tablodan elle yeniden hesapla ve sonucu yapay zekânın sayılarıyla karşılaştır.",
+      "Tablodaki her bölümün sayım formunda olduğunu ve hiçbir satırın eksik olmadığını kontrol et.",
+      "Bütün sayımlar tam doğru çıksaydı ilk kontrolün yine de mantıklı olup olmayacağını sor."
+    ]
+  },
+  "ask": [
+    { "q": "Bu mağazada geçen yıl bir kararı değiştiren bir stok sayımı oldu mu?", "why": "Kimse bir tane söyleyemiyorsa buradaki sayımlar yalnızca kâğıt işidir ve ilk aylarını aynı tartışmalarla geçirirsin." },
+    { "q": "Bir stok silmesini kim onaylar ve bu ne sıklıkla olur?", "why": "Kısa bir cevap paranın kimde olduğunu ve bir kaybı kimin durdurabileceğini gösterir. Belirsiz bir cevap sorunun nerede başladığını söyler." },
+    { "q": "Mallar rafa gitmeden önce teslimatlar nasıl kontrol ediliyor?", "why": "Birçok kayıp mal kabulde başlar. Cevap belirsizse, kayıp rakamlarının bir süre güvenilmez olmasını bekle." }
+  ],
+  "plan": [
+    "1. gün: Müşteri olarak kullandığın bir mağazada gez ve bir ürünü bulamadığın ya da yardım için beklediğin her yeri yaz.",
+    "2. gün: Bu sayfadaki vakayı süre tutarak çöz, sonra cevabını maddelerle karşılaştır. Hesabı bakmadan bir kez daha yap.",
+    "3. gün: Kendi işinden iki hikâye yaz, biri işe yarayan, biri başarısız olan. Her birinde bir sayı, bir değişiklik ve bir sonuç olsun.",
+    "4. gün: Tanıdığın bir mağazada yoğun bir cumartesi için tek sayfalık bir vardiya çizelgesi yap ve yoğun saatleri perakendede hiç çalışmamış birine sesli anlat.",
+    "5. gün: Üç soruyu 90'ar saniyede sesli cevapla, kendini kaydet ve hiçbir şey söylemeyen cümleleri çıkar."
+  ],
+  "own": {
+    "line": "Bir mağaza sana gerçek olanı saymayı, yoğun saatleri kadroyu ve paranın nereden sızdığını görmeyi öğretir.",
+    "take": [
+      { "skill": "Suçlamadan önce saymak", "use": "Eksik stok için bir kişiyi suçlamadan önce rafı iki kez say. Kendi dükkânında para sessizce kaybolur ve yanlış suçlama iyi bir çalışanı kaybettirir." },
+      { "skill": "Ürün satırı başına marjı okumak", "use": "Daha fazla almadan önce her ürün satırının marjını bil. Düşük marjla çok satış kirayı ödemeyebilir ve bunu ancak bakarsan görürsün." },
+      { "skill": "Küçük ekip için vardiya", "use": "Haftalık vardiyayı küçük bir ekip için yoğun saatlere göre kur. İki kişilik bir dükkânda da cumartesi yoğundur ve onu iyi kadrolayan müşteriyi tutar." }
+    ],
+    "gap": "Mağaza işi sana tedarikçi bulmayı, kira sözleşmesi imzalamayı ya da yalnızca kendinin ürettiği bir ürünün fiyatını belirlemeyi öğretmez.",
+    "business": ["import-resale", "online-shop"],
+    "first": "Bu hafta kendi ürünlerinden ya da bir arkadaşının dükkânındaki bir rafı seç, olması gerekenlerin listesine karşı iki kez say."
+  },
+  "sources": [
+    { "title": "Retail loss prevention, Wikipedia", "url": "https://en.wikipedia.org/wiki/Retail_loss_prevention", "evidence": "Modern loss prevention now involves training staff on best practices", "why": "Kayıp önlemenin çoğunlukla kameralarla değil, mağazanın nasıl işletildiğiyle ilgili olduğunu gösterir." },
+    { "title": "Shrinkage (accounting), Wikipedia", "url": "https://en.wikipedia.org/wiki/Shrinkage_(accounting)", "evidence": "shrinkage or shrink occurs when a retailer has fewer items in stock than were expected by the inventory list", "why": "Shrink'i beklenen ile sayılan stok arasındaki fark olarak tanımlar. Vakada hesapladığın sayı budur." },
+    { "title": "Planogram, Wikipedia", "url": "https://en.wikipedia.org/wiki/Planogram", "evidence": "Planograms are a central tool of visual merchandising and category management", "why": "Raf planının satış ve stokla nasıl bağlandığını açıklar. Mağaza müdürü bunu dengelemek zorundadır." }
+  ]
+}

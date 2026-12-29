@@ -1,0 +1,72 @@
+{
+  "junior": {
+    "bar": "Bir hedef, sınırlandırılmış kaynak metin, belirtilmiş bir sınır ve bir kontrol içeren bir prompt yazarsın; kaynağıyla karşılaştırmadığın hiçbir çıktıyı göndermezsin.",
+    "know": [
+      "Çelişen talimatlar öngörülemez biçimde çözülür. İkisi çarpıştığında hangi kuralın geçerli olduğunu adlandır ki model seçimi kendisine bırakmasın.",
+      "Kaynağı prompt'ta özetlemek yerine tam sözlerini alıntıla. Senin parafrazın modelin izleyeceği kural olur; içindeki her hata da dahil.",
+      "Okuyucunun sonucu hızlı görmesi gerektiğinde önce kısa cevap iste. Mantığı denetlemen gerektiğinde önce akıl yürütmeyi iste; çünkü sıra, modelin önce neye bağlanacağını belirler.",
+      "Kısa ya da profesyonel gibi kelimeler her okuyucu için farklı anlama gelir. Bir kelime sayısı belirt ya da istediğin çıktının bir örneğini göster.",
+      "Her prompt'u tarih ve sürümle birlikte bir dosyada tut. Geçen ay işleyen bir prompt, kimse kaydetmediyse geri getirilemez."
+    ],
+    "task": "Bir hukuk asistanısın. Bir kıdemsiz avukat, iki tedarikçinin gizlilik sözleşmesini gizlilik süresi, izin verilen açıklamalar, sorumluluk tavanı ve uygulanacak hukuk açısından karşılaştırmanı istiyor. Çalıştıracağın prompt'u ve tablo avukata gitmeden önce yaptığın kontrolü yaz.",
+    "strong": "Modele bir rol ve bir görev veriyorum: avukat için bir karşılaştırma tablosu. Her gizlilik sözleşmesini ayrı etiketlerin arasına koyar ve karşılaştırılacak dört maddeyi adlandırırım. Her maddeye bir satır, her anlaşmaya bir sütun olan bir tablo isterim; her hücre madde numarasını alıntılamak zorunda. Modelin ne yapmaması gerektiğini de söylerim: hukuki görüş vermek ya da bulamadığı bir hücreyi doldurmak. Anlaşmalar birbiriyle çelişirse hangi kuralın geçerli olacağını adlandırırım: müşterinin en son imzaladığı anlaşma. Tablo masamdan çıkmadan önce her madde numarasını özgün PDF ile, her rakamı metinle kontrol ederim.",
+    "trap": "Gizlilik sözleşmesi karşılaştırmasını tek satırla istemek ve kimsenin kaynağa karşı kontrol etmediği bir tabloyu avukata göndermek."
+  },
+  "mid": {
+    "bar": "Bir kez işe yarayan bir prompt'u, bir ekibin yeniden kullandığı bir rutine dönüştürürsün; yazılı bir test seti ve kimin değiştirebileceğine dair bir kuralla.",
+    "know": [
+      "Altı ila on gerçek vakadan oluşan bir test seti, gerilemelerin çoğunu yakalar. Doğru cevabın bir boşluğu işaretlemek olduğu bir vakayı ekle; hiçbir şeyi işaretlemeyen bir prompt, çoğu zaman hiçbir şeyi kontrol etmeyen bir prompt'tur.",
+      "Her vakanın yanında beklenen çıktıyı, doğru bir cevabın içermesi gereken satırların bir kontrol listesi olarak sakla. Gözden geçiren biri yeni bir çıktıyı saniyeler içinde yargılayabilir.",
+      "Bir ekip arkadaşı paylaşılan bir prompt'u düzenlediğinde, neyin değiştiğinin ve test sonucunun notunu iste. Belgelenmemiş düzenlemeler, bir ekibin bildirdiği sürprizlerin çoğuna yol açar.",
+      "Yeniden işi ölç: bir gözden geçirenin kullanımdan önce değiştirmek zorunda kaldığı çıktıların oranı. Bu, tek bir çalıştırmadaki başarıdan daha iyi biçimde prompt'un gerçek kalitesini gösterir.",
+      "Prompt'un sabit kurallarını girdi kısmından ayır. Meslektaşlar yalnızca girdiyi düzenler ve kimse kuralları sessizce değiştirmez."
+    ],
+    "task": "Altı kişilik hukuk asistanı ekibin, madde karşılaştırma tablolarını taslaklamak için tek bir prompt kullanıyor. Sonuçlar değişken ve bir meslektaş geçen hafta prompt'u kimseye söylemeden değiştirdi. Prompt'u ekibin güvenebileceği bir rutine dönüştür.",
+    "strong": "Prompt'u kuralların olduğu sabit bir bölüme ve her hukuk asistanının sözleşmeleri yapıştırdığı bir girdi bölümüne ayırırım. Sekiz geçmiş karşılaştırmadan oluşan bir test seti yazarım; bunlardan biri maddeleri birbirini tutmayan bir çift olur, böylece prompt bunu söylemek zorunda kalır. Her beklenen çıktı, doğru bir tablonun içermesi gereken satırların kontrol listesidir. Prompt, sürüm numarası ve değişiklik günlüğüyle paylaşılan bir klasöre girer. Her düzenleme, kullanılmadan önce bir not ve bir test çalıştırması gerektirir. Yeniden işi izlerim, yani avukatın kaç hücreyi değiştirdiğini. İki sürümden sonra yeniden iş yüksek kalırsa gözden geçirenin alışkanlıklarını değil prompt'u değiştiririm.",
+    "trap": "Her hukuk asistanının kendi dosyası için prompt'u geliştirmesine izin vermek; böylece altı sürüm oluşur ve onaylanmış bir tabloyu hangisinin ürettiğini kimse söyleyemez."
+  },
+  "senior": {
+    "bar": "Bir şirketin hangi prompt'ları standartlaştırdığına, her birinin sahibinin kim olduğuna, bir kaynak ya da model değiştiğinde nasıl yeniden test edildiğine ve bir ekibin ortak bir prompt'u nerede kullanmaması gerektiğine karar verirsin.",
+    "know": [
+      "Birçok ekip kullandığında ortak bir prompt, fiilen bir iç kurala dönüşür. Bir sahip, bir gözden geçirme tarihi ve uyguladığı kaynak belgeyi adlandır.",
+      "Kaynak politikadaki bir değişiklik, prompt gözden geçirmesini tetiklemeli. Geçen yılın şartlarını alıntılayan bir prompt, biri fark edene kadar onları uygulamaya devam eder.",
+      "Standart prompt'lar ekipler arasında sonuçları karşılaştırılabilir kılar, ama ifadedeki her önyargıyı da her ekibin çıktısına kopyalar. Yayınlamadan önce her birini bu açıdan gözden geçir.",
+      "Hangi prompt'ların yazıldığı gibi yeniden kullanıldığını, hangilerinin yoğun biçimde düzenlendiğini izle. Yoğun yerel düzenleme, standardın işe uymadığını gösterir.",
+      "Müşteri adları ya da canlı strateji gibi hangi malzemenin asla ortak bir prompt'a girmeyeceğine karar ver. Bu kuralın yazılı olduğu bir kütüphane, her kullanıcının dikkatine bırakılmış olandan daha güvenlidir.",
+      "Bir modelde çalışan bir prompt, başka bir modelde başarısız olabilir. Test setini prompt ile birlikte tut; böylece model değişikliği, prompt tutulmadan ya da emekliye ayrılmadan önce test edilir."
+    ],
+    "task": "300 avukatı olan bir hukuk bürosu, gizlilik sözleşmeleri, müvekkil mektupları ve madde özetleri için tek ve ortak bir taslak prompt kütüphanesi istiyor. Üç çalışma grubu zaten kendi sürümlerini tutuyor. Ortak kütüphaneye neyin gireceğine, kimin sahip olacağına ve neyin dışarıda kalacağına karar ver.",
+    "strong": "Yalnızca birkaç grubun aynı iş için kullandığı prompt'ları yayınlarım. Her biri kaynak belgesini ve bir çalışma grubundan bir sorumluyu adlandırır ve test setini de taşır; böylece politika ya da modeldeki bir değişiklik, yeni sürümün kullanılması kimseye söylenmeden önce yeniden test tetikler. Standardın uymadığı işler için gruplar kendi varyantlarını tutar, ama her varyant kayda geçer ve yerel düzenlemenin yoğun olduğu yerler görülebilir. Müşteri adları, canlı dosyalar ve strateji notları yazılı bir kuralla dışarıda tutulur; böylece hiçbir avukatın bunları hatırlaması gerekmez. Prompt başına kullanımı ve yeniden iş oranını ölçerim. İki çeyrek boyunca yeniden işi yüksek kalan prompt'u emekliye ayırırım.",
+    "trap": "Üç grubun prompt'larını sahipsiz, kaynaksız ve test setsiz tek bir belgede birleştirip buna firmanın standardı demek."
+  },
+  "questions": [
+    {
+      "q": "Bir karşılaştırma tablosu istedin ve model bir paragraf döndürdü. Önce neyi değiştirirsin ve neden?",
+      "level": "junior",
+      "listening": "Aday, daha fazla talimat eklemeden önce zayıf olan talimatı bulur.",
+      "answer": "Önce biçimin bir gereksinim olarak mı yoksa yalnızca ima edilerek mi belirtildiğini kontrol ederim. Prompt'um 'iki sözleşmeyi karşılaştır' diyorduysa, modelin tablo kurmak için bir nedeni yoktu. O yüzden çıktı biçimini bir kural olarak belirtirim: adlandırılmış sütunları olan, her madde için bir satır içeren bir tablo. Bu gereksinimi de prompt'un sonuna, kontrolün yanına taşırım ki arka planda kaybolmasın. Yine paragraf gelirse, çelişen talimatlar ararım; örneğin kısa bir özet isteği; onu kaldırır ya da önceliğini belirlerim. Prompt'u aynı girdiyle yeniden çalıştırır ve iki çıktıyı karşılaştırırım. Her seferinde tek bir şeyi değiştiririm, böylece sorunu hangi değişikliğin çözdüğünü bilirim.",
+      "followups": [
+        "Tabloyu değiştirmek sonucu değiştirdi mi diye nasıl kontrol edersin?",
+        "Bir paragrafın doğru çıktı olacağı ne zaman?"
+      ],
+      "redflags": [
+        "Aynı anda on kural daha ekler.",
+        "Prompt'unu yeniden okumadan modeli suçlar."
+      ]
+    },
+    {
+      "q": "Bir sağlayıcı modelini günceller ve standart bir prompt daha kısa, daha az doğru özetler vermeye başlar. Sonraki 48 saat içinde ne yaparsın?",
+      "level": "senior",
+      "listening": "Aday önce zararı sınırlar, sonra test setiyle nedeni bulur ve kararı atar.",
+      "answer": "İlk saatlerde prompt'u kullanan ekiplere çıktıları elle kontrol etmelerini ve kısa görünen her özeti işaretlemelerini söylerim. Araç önceki model sürümünü sabitlemeye izin veriyorsa, araştırırken onu sabitlerim. Sonra prompt'un test setini iki sürümde de çalıştırır, üslubu değil yeniden işi ve kaçırılan maddeleri karşılaştırırım. Düşüş gerçekse sahibi, bu iş için prompt değişikliği, farklı bir model ya da elle bir adım arasında karar verir. Tek bir kötü çıktı için prompt'u yeniden yazmam. Bedeli, eski bir modeli sabitlemenin bizi desteklenmeyen bir sürümde bırakabilmesidir; bu yüzden kararın ne zaman geçileceğine dair bir tarihi olmalı. Bir sonraki sağlayıcı güncellemesinin bir başlangıç noktası olması için neyin değiştiğini kaydederim.",
+      "followups": [
+        "Ekiplere gönderdiğin mesaja ne yazarsın?",
+        "Düşüşe rağmen yeni modeli tutmanı sağlayacak kanıt ne olurdu?"
+      ],
+      "redflags": [
+        "Ölçmeden önce prompt'u yeniden yazar.",
+        "Araştırılırken, elle kontrol yapmadan prompt'u kullanmaya devam eder."
+      ]
+    }
+  ]
+}

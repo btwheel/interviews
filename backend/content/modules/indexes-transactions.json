@@ -1,0 +1,242 @@
+{
+  "id": "indexes-transactions",
+  "summary": "B-tree indexes, composite order, covering indexes, EXPLAIN ANALYZE, N+1, isolation anomalies, locks and connection pools.",
+  "signal": "You name the query and its filters before the index, you read a plan instead of guessing, and you name the anomaly before you name the isolation level.",
+  "minutes": 55,
+  "depth": {
+    "cold": [
+      "A B-tree index keeps keys sorted, so it serves equality lookups and ordered range scans.",
+      "A composite index helps queries on its leftmost columns; it does not help a query on the second column alone.",
+      "Read Committed is PostgreSQL's default isolation level, and each statement sees a fresh snapshot.",
+      "Repeatable Read gives a transaction one snapshot for its whole duration, and Serializable detects dependencies that would break serial order.",
+      "A lost update under Read Committed happens when a read, a computation and a write are separate statements."
+    ],
+    "explain": [
+      "How to choose composite column order from equality and range filters.",
+      "What makes an index-only scan possible, and why the visibility map matters.",
+      "Why an open transaction blocks vacuum and makes a table grow, even with few writes.",
+      "How a conditional update, a version column and SELECT FOR UPDATE differ in cost and failure mode."
+    ],
+    "lookup": [
+      "The exact list of isolation anomalies each level allows in your database version.",
+      "The default values of the connection and idle timeout settings in your database.",
+      "The full syntax of EXPLAIN options and the meaning of each buffer counter.",
+      "Which index types beyond B-tree your database supports, and their operators."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Use the index luke: the anatomy of an index",
+      "why": "It explains why index order and the leftmost-prefix rule matter, with concrete plans.",
+      "url": "https://use-the-index-luke.com/",
+      "source": "Markus Winand"
+    },
+    {
+      "topic": "Isolation levels in PostgreSQL",
+      "why": "Each level is defined by the anomalies it allows. The PostgreSQL definitions are precise and version-specific.",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "source": "PostgreSQL docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "B-tree",
+      "meaning": "A balanced, sorted tree of keys with pointers to rows, which finds a value in a few page reads.",
+      "say": "The B-tree on customer and date finds the latest orders without reading the whole table."
+    },
+    {
+      "term": "composite index",
+      "meaning": "An index over several columns, sorted by the first and then the next.",
+      "say": "I put the equality column first in the composite index, and the date range last."
+    },
+    {
+      "term": "covering index",
+      "meaning": "An index that holds every column a query needs, so the table is not read.",
+      "say": "With the status in the index's INCLUDE list, the hot query becomes an index-only scan."
+    },
+    {
+      "term": "EXPLAIN ANALYZE",
+      "meaning": "A command that runs a query and reports the real plan, timings and row counts.",
+      "say": "The estimate was 40 rows and the actual was 90,000, so I ran ANALYZE before judging the index."
+    },
+    {
+      "term": "N+1 query",
+      "meaning": "A pattern where one query loads a list and then one more query runs for each item.",
+      "say": "The list endpoint issued one query per order, so I replaced it with a single join."
+    },
+    {
+      "term": "ACID",
+      "meaning": "The four transaction guarantees: atomicity, consistency, isolation and durability.",
+      "say": "The transfer relies on atomicity, so either both account updates commit or neither does."
+    },
+    {
+      "term": "isolation level",
+      "meaning": "The rule that decides which concurrent changes a transaction may see.",
+      "say": "I use Read Committed for the feed and Serializable only for the funds check."
+    },
+    {
+      "term": "lost update",
+      "meaning": "A write that silently overwrites another write made from the same old value.",
+      "say": "Two decrements read the same stock value, which caused a lost update."
+    },
+    {
+      "term": "write skew",
+      "meaning": "An anomaly where two transactions read overlapping data and write disjoint rows, breaking a shared rule.",
+      "say": "Write skew allowed two doctors to go off call, so the rule needs Serializable or a lock."
+    },
+    {
+      "term": "optimistic locking",
+      "meaning": "Detecting conflicts at write time with a version check, instead of holding a lock while reading.",
+      "say": "The update includes the version we read, and a zero row count means someone else changed it."
+    },
+    {
+      "term": "connection pool",
+      "meaning": "A set of reusable database connections that the application borrows and returns.",
+      "say": "We cap the pool and set a wait timeout, so overload shows up as a fast error."
+    }
+  ],
+  "ai": {
+    "scenario": "A checkout query takes 900 ms at the 95th percentile. You have the SQL, the table definition and a plan, and you want help choosing an index without adding write cost you cannot justify.",
+    "context": [
+      "The exact query with its real parameters",
+      "The table definition and the existing indexes",
+      "The EXPLAIN ANALYZE output from production or a realistic copy",
+      "The write rate on the table and the latency budget for writes"
+    ],
+    "weak": "This query is slow. Which index should I add?",
+    "strong": "Act as a PostgreSQL performance reviewer. Propose at most one index and explain it from the plan.\n\nQuery: SELECT id, status, total_minor FROM orders WHERE customer_id = $1 AND status = 'open' ORDER BY created_at DESC LIMIT 20. p95 is 900 ms.\nTable: orders, 80 million rows. Existing indexes: primary key on id, and one on customer_id. Write rate: 300 inserts per second.\nEXPLAIN (ANALYZE, BUFFERS) output is pasted below.\n\nTasks:\n1. Name the step in the plan that costs the most time, quoting the line.\n2. Explain why the planner chooses that step, using estimated against actual rows.\n3. Propose one index, with column order and any INCLUDE or WHERE clause, and say which filter each column serves.\n4. State the write cost of that index and whether an existing index becomes redundant.\n5. Give the EXPLAIN command I should run after creating it, and the output line that would confirm success.\n\nConstraints: no table rewrite, use CREATE INDEX CONCURRENTLY, no new extension.\nIf the plan does not support a conclusion, say what is missing. Do not estimate a speed-up.",
+    "why": [
+      "Quoting the costly plan line makes the model reason from the measured step.",
+      "The estimated-against-actual check exposes stale statistics before an index is blamed.",
+      "Asking for one index limits the change and forces a column-by-column reason.",
+      "Asking for the write cost keeps the trade-off in the answer, not only the read gain."
+    ],
+    "checks": [
+      "Did you paste the query with real parameter values?",
+      "Did you include a plan with buffers, taken with ANALYZE?",
+      "Did you give the table size and write rate?",
+      "Did you limit the number of indexes proposed?",
+      "Did you ask for the write cost and any redundant index?",
+      "Did you forbid an estimated speed-up?"
+    ],
+    "verify": [
+      "Run the same EXPLAIN ANALYZE before and after on a realistic copy and compare the costly step.",
+      "Check pg_stat_user_indexes after a day to confirm the new index is scanned.",
+      "Measure insert latency before and after under a replay of production writes.",
+      "Confirm that the query returns the same rows for the same parameters."
+    ],
+    "human": [
+      "Whether a 300 writes per second table can afford another index, given its latency budget.",
+      "Whether the existing customer_id index should be dropped, which affects other queries.",
+      "When the trade-off is good enough to ship."
+    ]
+  },
+  "find": [
+    {
+      "need": "What a plan node and its counters mean",
+      "how": "Read the EXPLAIN page for your version, then run the query yourself and compare estimated and actual rows.",
+      "url": "https://www.postgresql.org/docs/current/using-explain.html",
+      "source": "PostgreSQL docs"
+    },
+    {
+      "need": "Which anomalies an isolation level allows",
+      "how": "Read the isolation level section for your version and list each anomaly against each level.",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "source": "PostgreSQL docs"
+    },
+    {
+      "need": "Whether an index is used at all",
+      "how": "Query the statistics view for index scan counts after a representative period.",
+      "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+      "source": "PostgreSQL docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How do you choose the column order of a composite index?",
+      "level": "mid",
+      "listening": "You put equality filters before range filters and you check the sort order the query needs.",
+      "answer": "I put the columns that are compared with equality first, because they narrow the search the most. The range or ordering column goes last, because a B-tree can scan one range efficiently once the leading columns are fixed. For a query with customer_id equal to a value, status equal to open, and ORDER BY created_at DESC, I would index customer_id, status, then created_at DESC. That serves the filter and the sort without a separate sort step. A column that is never filtered does not belong in the key, though it may belong in INCLUDE. The trade-off is that a second query with a different leading column will not use this index.",
+      "followups": [
+        "What changes if the query filters only on status?",
+        "When would you use a partial index instead?"
+      ],
+      "redflags": [
+        "Orders columns alphabetically",
+        "Ignores the sort in the query"
+      ]
+    },
+    {
+      "q": "A query is slow and EXPLAIN shows an estimate of 40 rows where 90,000 rows come back. What do you do?",
+      "level": "senior",
+      "listening": "You treat a bad estimate as a symptom with a known cause and you measure before you change the design.",
+      "answer": "A large gap between estimated and actual rows usually means the statistics are stale or do not describe the data distribution. The planner then chooses a nested loop or an index scan for a result set that suits a hash join or a sequential scan. I would run ANALYZE on the table and check the plan again, since that is cheap and reversible. If the estimate is still wrong, the column may have correlated values, and extended statistics may help. Only after that do I consider an index, because an index chosen on a wrong estimate may not help the real workload. The trade-off is that analysis takes resources and must be scheduled after large loads.",
+      "followups": [
+        "How do extended statistics differ from column statistics?",
+        "When would a bulk load make the estimates wrong?"
+      ],
+      "redflags": [
+        "Adds an index before reading the plan",
+        "Says the planner is broken"
+      ]
+    },
+    {
+      "q": "Two requests withdraw from the same account under Read Committed. How do you prevent a lost update?",
+      "level": "mid",
+      "listening": "You know the anomaly and you pick the cheapest mechanism that holds.",
+      "answer": "Under Read Committed, if each request reads the balance, computes the new value and writes it in separate statements, both may read the same old balance and one withdrawal is lost. The simplest fix is a single conditional update, UPDATE accounts SET balance = balance - $1 WHERE id = $2 AND balance >= $1, and I check the row count, so a zero means insufficient funds. When the logic is more complex, I use SELECT FOR UPDATE to lock the row for the length of the transaction. An optimistic version column also works when conflicts are rare. The trade-off is that a lock makes others wait, so I keep the transaction short.",
+      "followups": [
+        "What is the difference between a row lock and a version check?",
+        "How would you detect a deadlock between two of these requests?"
+      ],
+      "redflags": [
+        "Says Read Committed prevents all anomalies",
+        "Recommends Serializable by default"
+      ]
+    },
+    {
+      "q": "What is write skew, and why is it harder to see than a lost update?",
+      "level": "senior",
+      "listening": "You know that two transactions can each be correct and still break a rule together.",
+      "answer": "Write skew happens when two transactions read overlapping data, check a rule against it, and then write different rows. Each one sees a state where the rule holds, so each writes, and afterwards the rule is broken. The example is two doctors on call who each check that the other is on call and then each goes off call. A lost update overwrites one row, so it can show in the data. Write skew writes two different rows, so no single row looks wrong. Serializable isolation detects this pattern, or I make the rule a constraint, or I lock the rows both transactions read. The trade-off is retries under Serializable and extra locking under the other options.",
+      "followups": [
+        "How would you test for write skew?",
+        "Which mechanism would you use for the on-call rule?"
+      ],
+      "redflags": [
+        "Says write skew is the same as a lost update",
+        "Cannot name a mechanism that prevents it"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Use The Index, Luke",
+      "url": "https://use-the-index-luke.com/",
+      "source": "Markus Winand",
+      "why": "A practical guide to how indexes serve queries, with plans you can reproduce."
+    },
+    {
+      "kind": "docs",
+      "title": "Using EXPLAIN",
+      "url": "https://www.postgresql.org/docs/current/using-explain.html",
+      "source": "PostgreSQL docs",
+      "why": "The authoritative explanation of plan nodes and the ANALYZE and BUFFERS options."
+    },
+    {
+      "kind": "docs",
+      "title": "Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "source": "PostgreSQL docs",
+      "why": "Defines each isolation level and the anomalies it allows in PostgreSQL."
+    },
+    {
+      "kind": "book",
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann",
+      "why": "Covers indexes, isolation and their trade-offs in one consistent model."
+    }
+  ]
+}

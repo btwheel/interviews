@@ -1,0 +1,97 @@
+{
+  "id": "key-person-leaves",
+  "kind": "design",
+  "title": "The one person who knows it all",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Priya, founder",
+  "modules": [
+    "team",
+    "hard-days",
+    "operating-rhythm"
+  ],
+  "brief": "Marta gave four weeks' notice. Only Marta runs billing, holds the server password and knows our biggest client. I have 6 people and a launch in three weeks. What now?",
+  "files": [
+    {
+      "path": "marta-duties.txt",
+      "lang": "text",
+      "code": [
+        "Monthly invoicing of 40 clients   only Marta",
+        "Server and domain passwords       only Marta, in a personal file",
+        "Largest client contact            Marta, one call a week",
+        "Launch checklist                  half written by Marta",
+        "Payroll run                       accountant does it"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "choose",
+      "say": "What do you do on day one?",
+      "options": [
+        {
+          "text": "Offer Marta a large raise on the spot to make them stay at any cost.",
+          "verdict": "ok",
+          "why": "It may work, but it skips why they leave and does not remove the risk of one person holding everything."
+        },
+        {
+          "text": "Ask Marta to write everything down alone in the last week before they go.",
+          "verdict": "bad",
+          "why": "It leaves all the knowledge to the end, when there is no time to test it."
+        },
+        {
+          "text": "Thank Marta, agree a handover plan and move passwords into shared secure access this week.",
+          "verdict": "best",
+          "why": "It protects access first, spreads knowledge while Marta is here and keeps the relationship."
+        },
+        {
+          "text": "Block Marta's accounts today because someone who is leaving might cause harm.",
+          "verdict": "bad",
+          "why": "It breaks billing and trust with no sign of bad intent, and everyone sees it."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Marta agrees to help. How do you transfer billing?",
+      "options": [
+        {
+          "text": "Have a second person run this month's invoices while Marta watches and corrects them.",
+          "verdict": "best",
+          "why": "Doing the real task shows the gaps while the expert can still answer."
+        },
+        {
+          "text": "Record a long video of Marta explaining billing and file it for later use.",
+          "verdict": "ok",
+          "why": "Useful as a support, but nobody has proved they can do it."
+        },
+        {
+          "text": "Buy a new billing system now so that nobody depends on Marta's way of working.",
+          "verdict": "bad",
+          "why": "A migration in four weeks adds a second risk on top of the first."
+        },
+        {
+          "text": "Wait until after the launch to start, so that the launch gets every minute.",
+          "verdict": "bad",
+          "why": "Marta leaves a week after the launch, and the knowledge leaves too."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Write your four week plan and what you tell the biggest client.",
+      "points": [
+        "Secures passwords in shared access early",
+        "Names a backup person for each duty and tests it",
+        "Tells the client early with a new contact",
+        "Cuts or moves launch scope if needed",
+        "Adds a rule so that no duty lives with one person"
+      ],
+      "model": "Week one: passwords into a shared manager, two people added, client told that Marta leaves and Deniz joins the calls. Week two: Deniz runs invoicing with Marta watching, and the launch list is split in two. I cut one launch feature if needed. Week three: launch with Marta as backup only. Week four: Marta answers questions and Deniz runs the client call alone. Afterwards each duty has a second person and a written page."
+    }
+  ],
+  "debrief": {
+    "strong": "Protects access and the client first, makes others do the work while the expert is present, and fixes the single point of failure for good.",
+    "weak": "Buys time with money or blame and leaves all the knowledge in one head."
+  }
+}

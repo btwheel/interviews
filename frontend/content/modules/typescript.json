@@ -1,0 +1,237 @@
+{
+  "id": "typescript",
+  "summary": "Structural typing, narrowing, unknown versus any, generics, discriminated unions, satisfies, and why types vanish at runtime.",
+  "signal": "You separate what the compiler proves from what the program receives. You narrow a value with a check and you validate data at the boundary.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "TypeScript compatibility is structural: a value fits a type when its members fit, whatever the declared name.",
+      "A discriminated union narrows in a switch on a literal property, and an assignment to never proves every case is handled.",
+      "unknown must be narrowed before use, while any turns off checking for everything it touches.",
+      "satisfies checks a value against a type and keeps the more precise inferred type.",
+      "Types are erased at runtime, so a response from a server is not checked just because it has a type."
+    ],
+    "explain": [
+      "Why an as assertion removes a check instead of adding one, and when a type guard is the better tool.",
+      "How a generic constraint keeps the relation between an input and an output.",
+      "Why a finite set of states should be a literal union, not a string.",
+      "What noUncheckedIndexedAccess changes about array access and why it belongs in new projects."
+    ],
+    "lookup": [
+      "The full list of compiler flags in the strict family and their defaults.",
+      "The exact syntax of conditional and mapped types.",
+      "The declaration emit rules for a library package.",
+      "The release in which each newer keyword became available."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Narrowing in the handbook",
+      "why": "Narrowing decides most of the everyday code you write. The handbook lists every check the compiler understands.",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "source": "TypeScript Handbook"
+    },
+    {
+      "topic": "Generics",
+      "why": "Generic functions are where interview questions get hard. The handbook builds from constraints to inference step by step.",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+      "source": "TypeScript Handbook"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "structural typing",
+      "meaning": "A rule that compares the members of two types, not their names, to decide compatibility.",
+      "say": "Two objects with the same fields are compatible in TypeScript, even if they come from different interfaces."
+    },
+    {
+      "term": "narrowing",
+      "meaning": "Making a type more specific after a check, so the compiler knows more about the value in that branch.",
+      "say": "After the status check, the compiler knows the payload is an array, so the join call compiles."
+    },
+    {
+      "term": "discriminated union",
+      "meaning": "A union of object types with a shared literal property that tells them apart.",
+      "say": "I model loading, ready and failed as one union with a status field, so impossible combinations do not compile."
+    },
+    {
+      "term": "unknown",
+      "meaning": "The top type, which accepts any value and allows no operation until it is narrowed.",
+      "say": "I type the parsed JSON as unknown, then validate it before the rest of the code uses it."
+    },
+    {
+      "term": "generic constraint",
+      "meaning": "A limit on the type parameter, such as requiring an id field, so the function can rely on that member.",
+      "say": "The helper takes any item with an id, so the same function works for products and orders."
+    },
+    {
+      "term": "satisfies",
+      "meaning": "An operator that checks an expression against a type and keeps its precise inferred type.",
+      "say": "I use satisfies on the route table, so typos in a key are caught and the literal values stay typed."
+    },
+    {
+      "term": "type guard",
+      "meaning": "A function whose return type tells the compiler that its argument has a narrower type when it returns true.",
+      "say": "The guard checks the response shape, so the rest of the code receives a typed value."
+    },
+    {
+      "term": "type erasure",
+      "meaning": "The removal of all type annotations when TypeScript is compiled to JavaScript.",
+      "say": "The interface is gone at runtime, so I need a real check for data from the network."
+    },
+    {
+      "term": "noUncheckedIndexedAccess",
+      "meaning": "A compiler option that adds undefined to the type of an indexed access.",
+      "say": "With the flag on, reading items[0] forces me to handle the empty array."
+    },
+    {
+      "term": "schema validation",
+      "meaning": "Checking data at runtime against a declared structure, and returning a typed value or an error.",
+      "say": "The schema parses the API response once, so a bad field fails at the edge with a clear message."
+    }
+  ],
+  "ai": {
+    "scenario": "A product page fetches an item from an API and renders its price. The compile step passes, but production shows a crash when the API returns a product without a price. You want a fix with types that also protects the boundary.",
+    "context": [
+      "The current type for the API response and the code that calls it",
+      "The raw example of a response that crashed, with the field that was missing",
+      "The project's TypeScript settings, including strict mode and the index-access flag",
+      "Which validation library, if any, the project already uses"
+    ],
+    "weak": "TypeScript says my code is fine, but the product page crashes. Why?",
+    "strong": "Act as a reviewer of TypeScript code that handles external data. Explain the gap between compile time and runtime before you suggest code.\n\nContext: the product page calls getProduct and renders product.price.amount. The type Product declares price as a required object. Production received a product with price set to null for an item that is not for sale. The strict flag is on. Pasted below are the type, the fetch function and the component.\n\nTasks:\n1. Explain why the compiler accepted this code, and name the line where the type makes a promise that the data does not keep.\n2. Propose the smallest change that validates the response at the fetch boundary and returns a narrowed type. Show the code.\n3. Say how the component should handle the not-for-sale case, using a discriminated union if it fits.\n4. List the tests that would have caught this before release.\n\nConstraints: do not use any or a type assertion. Do not add a new dependency unless you name it and explain why the project needs it.\nOutput: a short section for each task.",
+    "why": [
+      "Asking why the compiler accepted the code makes the model separate compile time from runtime.",
+      "Naming the line where the type makes a promise ties the fix to the real cause.",
+      "Forbidding any and assertions blocks the two easiest ways to hide the error.",
+      "Asking for a discriminated union gives the model a structure that makes the missing case visible."
+    ],
+    "checks": [
+      "Did you say what the compiler checked and what it could not check?",
+      "Did you paste the type, the fetch function and the component?",
+      "Did you forbid any and type assertions?",
+      "Did you ask for the exact boundary where validation belongs?",
+      "Did you ask for the not-for-sale case to be a state, not a null check?",
+      "Did you ask for tests that would have failed before the fix?"
+    ],
+    "verify": [
+      "Run the type checker with strict and noUncheckedIndexedAccess on, and confirm it reports no new errors.",
+      "Feed a malformed response through the parser in a unit test, and confirm it returns an error instead of a product.",
+      "Search the diff for any and as, and read every match.",
+      "Open the page with a not-for-sale product in the staging environment and confirm the state renders without a crash."
+    ],
+    "human": [
+      "Whether a not-for-sale product should show a page at all, which is a product decision.",
+      "Which validation library the team accepts as a dependency.",
+      "How strict the API contract must be with the backend team, since they own the response."
+    ]
+  },
+  "find": [
+    {
+      "need": "Which checks narrow a union in TypeScript",
+      "how": "Read the narrowing chapter of the handbook, then test each check in the playground.",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "source": "TypeScript Handbook"
+    },
+    {
+      "need": "What a compiler flag does and when to enable it",
+      "how": "Read the tsconfig reference entry for the flag, and check the release notes for when it was added.",
+      "url": "https://www.typescriptlang.org/tsconfig",
+      "source": "TypeScript"
+    },
+    {
+      "need": "How satisfies differs from a type annotation",
+      "how": "Read the 4.9 release notes, then compare the inferred type of the same object with and without satisfies.",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+      "source": "TypeScript"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is the difference between unknown and any, and when do you use each?",
+      "level": "junior",
+      "listening": "You know which one keeps the checks and when a boundary needs narrowing.",
+      "answer": "any turns type checking off for the value and for everything derived from it. An any value can be passed anywhere and called as a function, so an error hides until runtime. unknown accepts any value too, but the compiler refuses every operation until I narrow it with a check. I use unknown for data that arrives from outside the program, such as parsed JSON, because it forces a check before use. I avoid any in new code, and when I need an escape hatch I use a narrow type or a generic instead. The trade-off is more code at the boundary, which is exactly where the code should be careful.",
+      "followups": [
+        "How do you narrow an unknown object to a type with a field?",
+        "Where would you still allow any in a codebase?"
+      ],
+      "redflags": [
+        "Uses any for API responses to save time",
+        "Thinks unknown and any behave the same"
+      ]
+    },
+    {
+      "q": "How do you model a request that can be loading, ready or failed?",
+      "level": "mid",
+      "listening": "You make impossible states impossible to write.",
+      "answer": "I use a discriminated union with a status field. Each state carries only the data that exists in that state: loading has nothing, ready has the data, and failed has the error. A switch on status narrows each branch, and a never check in the default branch makes the compiler fail when someone adds a fourth state and forgets to handle it. The alternative, a set of optional fields such as data, error and isLoading, allows combinations that mean nothing, such as data and an error at the same time. The trade-off is a little more type code. In return, the UI can rely on the shape it receives.",
+      "followups": [
+        "How does a union change when a new state is added?",
+        "Where does the validation of the response belong?"
+      ],
+      "redflags": [
+        "Uses several boolean flags and optional fields",
+        "Cannot explain what the never check does"
+      ]
+    },
+    {
+      "q": "A generic function compiles but the result type is too loose. What do you check?",
+      "level": "senior",
+      "listening": "You trace the inference and the constraints, not only the signature.",
+      "answer": "I first check the constraint. If the parameter has no constraint, the function can only use members that every type has, and the result may fall back to a wide type. I add a constraint such as a required id field, or I use a conditional type to map the input to the output. Then I check the inference at the call site by hovering over the result, because the type you see there is the one that matters. If the result is still wide, I look for a cast inside the body, since a cast hides the loss of precision. The trade-off is that generics raise the cost of reading the code, so I stop at the level of precision that the callers need.",
+      "followups": [
+        "When would a conditional type be clearer than an overload?",
+        "How do you test a generic helper's types?"
+      ],
+      "redflags": [
+        "Adds an as cast to the result",
+        "Does not check the call site"
+      ]
+    },
+    {
+      "q": "Why does a type not protect you from a bad API response?",
+      "level": "senior",
+      "listening": "You know that compile-time types describe an assumption, and runtime checks prove the data.",
+      "answer": "Types exist only at compile time. When I write that a response is a Product, I make a claim about what the server will send, and the compiler accepts that claim without looking at the data. If the server sends null for a field I declared as required, nothing fails until the code reads that field. So I validate at the boundary: a schema parses the response and returns either a typed value or an error. The rest of the code trusts the narrowed type. The trade-off is a parse step on every response and a second definition to keep in sync, which I reduce by deriving the type from the schema.",
+      "followups": [
+        "How do you keep the schema and the type in sync?",
+        "Who should own the contract with the backend?"
+      ],
+      "redflags": [
+        "Says the type will catch it at runtime",
+        "Casts the response with as Product"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "TypeScript Handbook: Narrowing",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "source": "TypeScript",
+      "why": "Every check the compiler understands, with examples you can run."
+    },
+    {
+      "kind": "docs",
+      "title": "TypeScript Handbook: Generics",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+      "source": "TypeScript",
+      "why": "A step-by-step path from simple type parameters to constraints."
+    },
+    {
+      "kind": "docs",
+      "title": "TypeScript 4.9 release notes",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+      "source": "TypeScript",
+      "why": "Explains satisfies with the reasoning behind it."
+    },
+    {
+      "kind": "repo",
+      "title": "Zod",
+      "url": "https://github.com/colinhacks/zod",
+      "source": "GitHub",
+      "why": "A widely used schema library that derives types from runtime validation, a useful example of the boundary pattern."
+    }
+  ]
+}

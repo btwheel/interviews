@@ -1,0 +1,82 @@
+{
+  "why": {
+    "problem": "Without a clear signal, a late data pipeline is found only when an analyst sees a wrong report. Nobody knows the deposits or orders are stale until someone complains.",
+    "fix": "A measured signal, like freshness, with an alert on it shows the delay early. A runbook then tells the on-call engineer what to do first.",
+    "useWhen": [
+      "Setting targets for a data pipeline",
+      "Choosing what to alert on",
+      "Writing incident reviews and action items",
+      "Deciding when risky changes can ship"
+    ]
+  },
+  "picture": {
+    "title": "From a signal to a ship decision",
+    "steps": [
+      {
+        "label": "Measure a signal",
+        "note": "Freshness, consumer lag, error rate, completeness",
+        "icon": "chart"
+      },
+      {
+        "label": "Alert on the symptom",
+        "note": "Alert on what a user or analyst would feel, not CPU",
+        "icon": "bell"
+      },
+      {
+        "label": "Runbook fixes it",
+        "note": "Each main failure has a written fix",
+        "icon": "gear"
+      },
+      {
+        "label": "Check the error budget",
+        "note": "99% over 90 days allows 21.6 hours of downtime",
+        "icon": "clock"
+      },
+      {
+        "label": "Ship or freeze",
+        "note": "Budget left: ship. No budget: freeze risky changes",
+        "icon": "check"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "An error budget is like a mobile data plan",
+    "text": "You spend the budget on risky changes, like data on a phone plan. When it runs out, you stop risky changes until the budget recovers. The analogy breaks here: a data plan resets on a fixed date, but a rolling 90-day window never resets all at once.",
+    "icon": "clock"
+  },
+  "cheat": [
+    {
+      "q": "What does 99 percent uptime over 90 days mean in hours?",
+      "a": "About 21.6 hours of downtime in a rolling 90-day window. A 99.9 percent target allows 2.16 hours."
+    },
+    {
+      "q": "What is the difference between an SLI and an SLO?",
+      "a": "An SLI is a measure, such as freshness. An SLO is the target for that measure, such as 99 percent over a rolling 90 days."
+    },
+    {
+      "q": "What would you alert on for a data pipeline?",
+      "a": "Freshness, consumer lag, error rate and completeness. Alert on what a user or analyst would feel, not on CPU."
+    },
+    {
+      "q": "Does the outbox pattern give exactly-once delivery?",
+      "a": "No. Between PostgreSQL and Kafka through Debezium you get at-least-once. Make the consumer idempotent with the idempotency key."
+    },
+    {
+      "q": "Why run analytics away from the main database?",
+      "a": "Analytics scans can slow the primary. Stream the changes you need, and accept that the warehouse is late by design."
+    },
+    {
+      "q": "Which store fits which query: transactional, analytical or streaming?",
+      "a": "PostgreSQL for one-row transactions in milliseconds. The warehouse for scans of billions of rows. Kafka for an ordered, replayable event log."
+    },
+    {
+      "q": "Why do requests equal limits matter in Kubernetes?",
+      "a": "Requests equal limits gives the Guaranteed QoS class, which sets which pods are evicted first."
+    },
+    {
+      "q": "How do you talk about a company's systems in an interview?",
+      "a": "Say what is confirmed, with its source and date. Label the rest as your guess, and ask the team about it."
+    }
+  ],
+  "remember": "Measure what a user feels, alert on it, and say which claims are guesses."
+}

@@ -1,0 +1,116 @@
+{
+  "id": "growth-manager",
+  "title": "Growth Manager",
+  "also": ["Growth Lead", "Growth Product Manager", "Büyüme Yöneticisi"],
+  "line": "İşin insan kaybettiği adımı bulur ve hangi değişikliğin onu düzelttiğini kanıtlar.",
+  "real": "Elinde taktik listesi olan birini aramıyorlar. Huniye bakıp düzeltmeye değer tek adımı söyleyebilen, işe yaramayan deneyi durdurabilen birini istiyorlar. Deney kendi fikri olsa bile.",
+  "levels": {
+    "junior": "Başkasının seçtiği deneyleri yürütür. Testi doğru kurar, event'lerin geldiğini kontrol eder ve sonucu olduğundan iyi göstermeden raporlar.",
+    "mid": "Huninin bir bölümünden sorumludur, örneğin aktivasyondan. Sorunu veride ve kullanıcı görüşmelerinde bulur, fikirleri sıraya koyar, her sonucun neyi değiştirdiğini anlatabilir.",
+    "senior": "İşin büyüme modelinden sorumludur. Bu çeyrek ekibin ve paranın huninin hangi bölümüne gideceğine karar verir. Kayıt getirip gelir getirmeyen kanala hayır der."
+  },
+  "rounds": [
+    { "name": "İK görüşmesi", "tests": "Geçmiş işlerinde yerinden oynayan bir sayı var mı ve kendi payını net anlatabiliyor musun?", "prepare": "İki hikâye hazırla. Her birinde başlangıç sayısı, yaptığın değişiklik, son sayı ve yanıldığın bir nokta olsun." },
+    { "name": "Huni vakası", "tests": "Adım adım bir tabloyu nasıl okuduğun, önce nereye baktığın ve öneri vermeden önce ne sorduğun.", "prepare": "Beş adımlı bir huniyle çalış. Her adımın dönüşümünü sesli söyle, sonra birini seç ve savun." },
+    { "name": "Deney tasarımı", "tests": "Hipotez, ana metrik, guardrail, örneklem büyüklüğü ve testi bitiren kural.", "prepare": "Bir sayfalık eksiksiz bir test planı yaz. İstatistiksel gücü formül kullanmadan anlatmayı öğren." },
+    { "name": "Ürün ve mühendislikle çalışma", "tests": "Sana bağlı olmayan insanlarla bir değişikliği nasıl yayına aldırdığın.", "prepare": "Bir ekibin hayır dediği bir olay hazırla. Onlara neyle geri döndün ve sonra ne oldu?" },
+    { "name": "Kurucu ya da yönetici görüşmesi", "tests": "Büyümeyi kayıt sayısına mı, yoksa nakde mi bağladığın.", "prepare": "Şirketin nasıl para kazandığını öğren. En zayıf adımı için dürüst bir tahminle git." }
+  ],
+  "numbers": [
+    { "name": "Aktivasyon oranı", "how": "İlk gerçek faydaya ulaşan yeni kullanıcılar, aynı hafta gelen tüm yeni kullanıcılara bölünür.", "trap": "Aktivasyon için kolay bir hareket seçersen oran yükselir ama retention yerinde sayar." },
+    { "name": "Kohort retention'ı (elde tutma)", "how": "Aynı hafta başlayanlardan N. haftada hâlâ aktif olanlar, o kohortun büyüklüğüne bölünür.", "trap": "Tüm kullanıcıların ortalaması kötüleşen ürünü gizler, çünkü eski ve sadık kullanıcılar sayıyı yukarıda tutar." },
+    { "name": "Müşteri edinme maliyeti (CAC)", "how": "Bir dönemin tüm satış ve pazarlama gideri, o dönemin yeni müşteri sayısına bölünür.", "trap": "Maaşları ve araçları hesaba katmazsan zarar eden kanal kârlı görünür." },
+    { "name": "Geri ödeme süresi", "how": "Edinme maliyeti, bir müşterinin aylık brüt kârına bölünür.", "trap": "Brüt kâr yerine geliri kullanırsan süre olduğundan kısa çıkar." }
+  ],
+  "words": [
+    { "term": "Activation (aktivasyon)", "meaning": "Yeni kullanıcının aradığı faydayı ilk kez gördüğü an." },
+    { "term": "North star metric (kutup yıldızı metriği)", "meaning": "Yalnızca müşteri fayda gördüğünde büyüyen ve ekipleri aynı yöne baktıran tek sayı." },
+    { "term": "Guardrail metric (koruma metriği)", "meaning": "Başka bir sayıyı iyileştirirken kötüleşmemesi gereken sayı. Örneğin iadeler." },
+    { "term": "Minimum detectable effect", "meaning": "Testinin görebileceği en küçük değişim. Daha küçük etkiler gürültü gibi görünür." },
+    { "term": "Statistical power (istatistiksel güç)", "meaning": "Belli büyüklükte bir etki gerçekten varsa testin onu bulma ihtimali." },
+    { "term": "Growth loop (büyüme döngüsü)", "meaning": "Bir kullanıcının yaptığı işin sonraki kullanıcıyı getirdiği döngü. Örneğin davet ya da herkese açık bir sayfa." },
+    { "term": "Incrementality (ek etki)", "meaning": "Kampanyan ya da değişikliğin olmasaydı gerçekleşmeyecek olan sonuç." },
+    { "term": "Holdout group", "meaning": "Gerçek etkiyi uzun vadede ölçmek için değişikliği hiç görmeyen kullanıcı grubu." },
+    { "term": "Time to value", "meaning": "Yeni kullanıcının ilk faydalı sonuca ulaşması için geçen süre." },
+    { "term": "Novelty effect (yenilik etkisi)", "meaning": "Bir şey yeni olduğu için görülen ve kullanıcı alışınca kaybolan kısa süreli artış." }
+  ],
+  "questions": [
+    { "level": "junior", "q": "Yeni bir onboarding ekranının işe yarayıp yaramadığını nasıl ölçersin?", "listening": "Ekranın ötesinde bir ana metrik, bir karşılaştırma grubu ve ölçümün doğru çalıştığının kontrolü.", "answer": "Önce ekranın ne işe yaradığını sorarım. Diyelim ki insanların ilk projesini oluşturmasına yardım ediyor. O zaman ana metriğim İleri'ye basanların değil, bir gün içinde proje oluşturan yeni kullanıcıların oranı olur. Yeni ekranı rastgele seçilen yeni kullanıcıların yarısına gösteririm, diğer yarısı eskisini görür. Başlamadan önce event'lerin her platformda geldiğini kontrol ederim, çünkü eksik bir event kötü sonuçla aynı görünür. Bir de koruma metriği izlerim: ilk hafta retention'ı. Ekran insanları boş proje açmaya itebilir. İlk sayı yükselir ama gerçekte hiçbir şey değişmez. Bitiş tarihini yayından önce örneklem büyüklüğüne göre belirlerim. Bir gün iyi göründü diye testi erken bitirmem.", "followups": ["Haftada yalnızca 200 yeni kullanıcı geliyorsa ne yaparsın?", "Ana metrik yükseldi, retention düştü. Ne yaparsın?"], "redflag": "Yalnızca yeni ekrandaki tıklamaları ölçmek ya da bu ayı geçen ayla karşılaştırmak." },
+    { "level": "junior", "q": "Kayıtlar bu hafta yüzde 20 düştü. İlk ne yaparsın?", "listening": "Pazardan önce ölçümü kontrol ediyor, sonra düşüşün yeri belli olana kadar sayıyı parçalıyor.", "answer": "Önce düşüşün gerçek olup olmadığına bakarım. Analitikteki sayıyı veritabanındaki yeni hesap sayısıyla karşılaştırırım. Veritabanında düşüş yoksa ölçüm bozulmuştur ve tartışma orada biter. Düşüş gerçekse kanala, ülkeye, cihaza ve sayfaya göre bölerim. Kaybın çoğunu taşıyan tek bir dilim ararım. Her dilimde düşüş varsa sebep ortaktır: bozuk bir form ya da yavaş bir sayfa gibi. Tek kanalda düşüş varsa bir kampanyaya, sıralamaya ya da iş ortağına bakarım. Sonra nelerin değiştiğini incelerim: yayınlar, bütçeler, fiyatlar, resmî tatiller. Önceki ayların aynı haftasıyla da karşılaştırırım, çünkü normal bir mevsim etkisi sorun gibi görünebilir. En sonunda kısa bir mesaj yazarım: ne biliyorum, neyi bilmiyorum, bir sonraki haberi ne zaman veririm.", "followups": ["Düşüşün tamamı tek bir tarayıcıda. Tahminin ne?", "Bunun için birini ne zaman uykudan uyandırırsın?"], "redflag": "Düşüşün nerede olduğunu bulmadan yeni kampanya önermek." },
+    { "level": "junior", "q": "Korelasyon ile nedensellik arasındaki farkı growth'tan bir örnekle anlat.", "listening": "Gerçek bir ürün örneği ve hangisi olduğunu anlamanın bir yolu.", "answer": "Profil fotoğrafı ekleyenlerin eklemeyenlerden iki kat uzun kaldığını düşün. Herkesi fotoğraf eklemeye itmek cazip gelir. Ama ürünü zaten seven insanlar profiline daha çok zaman ayırır. Yani fotoğraf, kalmanın sebebi değil, ilginin işareti olabilir. İkisi birlikte hareket ediyor, bu korelasyon. Nedeni öğrenmek için yeni kullanıcıların yarısından onboarding sırasında fotoğraf isterim, diğer yarısına dokunmam. İki grup da aynı süre kalıyorsa fotoğraf yalnızca bir işaretmiş. Veri yine de işe yarar, çünkü kimin kalacağını tahmin etmemize yardım eder. Sadece ne yapmamız gerektiğini söylemez. Test mümkün değilse doğal bir farka bakarım. Örneğin bir sürüm önce tek ülkede çıkmıştır. O zaman kanıtın daha zayıf olduğunu da açıkça söylerim.", "followups": ["Nedeni olmayan bir işaret ne zaman yine de işe yarar?", "Bunu rastgele grup kurmadan nasıl test ederdin?"], "redflag": "Kitaptaki cümleyi söyleyip ikisini pratikte nasıl ayıracağını anlatamamak." },
+    { "level": "mid", "q": "Bir ürünün aktivasyon anını nasıl bulursun?", "listening": "Retention verisini kullanıcı görüşmeleriyle birleştiriyor, sonra o hareketin gerçekten kalmaya yol açıp açmadığını test ediyor.", "answer": "Kalanlarla gidenleri birbirinden ayıran erken bir hareket ararım. Geçmiş birkaç aydan kullanıcıları alır, kalanlar ve gidenler diye ayırır, ilk günlerde ne yaptıklarını karşılaştırırım. Buradan adaylar çıkar: bir ekip arkadaşını davet etmek ya da bir fatura göndermek gibi. Sonra kalan yaklaşık on kullanıcıyla konuşur, ürünün işe yaradığını ne zaman anladıklarını sorarım. Veri ve görüşmeler aynı anı gösteriyorsa iyi bir adayım var. Ama bu hâlâ korelasyon. Bu yüzden daha çok insanı o harekete ulaştıran bir test yapar, retention'ın arkasından gelip gelmediğine bakarım. Gelmiyorsa o hareket yalnızca bir işarettir, başa dönerim. Tanımı da basit tutarım. Dört koşullu bir aktivasyon kuralını anlatmak zordur ve şirkette kimse ona göre iş yapmaz.", "followups": ["İki hareket retention'ı aynı ölçüde tahmin ediyorsa ne yaparsın?", "Bu tanımı ne sıklıkla gözden geçirirsin?"], "redflag": "Başka bir şirketin ünlü sayısını kopyalamak ya da kolay ulaşıldığı için bir hareket seçmek." },
+    { "level": "mid", "q": "Testin artı yüzde 4 gösteriyor, p değeri 0,09. Ekip yayına almak istiyor. Ne dersin?", "listening": "Güven aralığına, yanılmanın maliyetine ve testten önce yapılan plana bakıyor.", "answer": "Testten önce ne konuştuğumuza dönerim. 0,05 için plan yaptıysak ve test hedeflenen büyüklüğe ulaştıysa dürüst sonuç şudur: Net bir kanıt bulamadık. Bu, etki yok demek değildir. Güven aralığına bakarım. Aralık eksi 1 ile artı yüzde 9 arasındaysa küçük bir kayıp hâlâ mümkün. Sonra yanılmanın bize neye mal olacağını sorarım. Kolayca geri alınabilen bir buton metni için yayına almak makul olabilir. Yeter ki bunu kazanç olarak değil, kendi kararımız olarak yazalım. Fiyat değişikliğinde bunu yapmam. Kabul etmeyeceğim şey, sonuç çizgiyi geçene kadar testi bir hafta daha uzatmak. Çünkü tekrar tekrar bakmak sahte kazançlar üretir. Etki bizim için önemliyse yeni ve daha büyük bir test planlarız.", "followups": ["Sonuca her gün bakmak neden sorun?", "Bunu bir kurucuya tek cümleyle nasıl anlatırsın?"], "redflag": "Sonuç anlamlı çıkana kadar testi uzatmak ya da 0,05'i doğa kanunu gibi görmek." },
+    { "level": "mid", "q": "30 deney fikrin ve bir mühendisin var. Nasıl seçersin?", "listening": "Yalnızca puan tablosuyla değil, en zayıf adımla ve oradaki trafikle başlıyor.", "answer": "Fikirden önce adımı seçerim. Bu çeyrek zayıf adım aktivasyonsa fiyat sayfası fikirleri bekler, iyi olsalar bile. Bu genelde listeyi yarıya indirir. Sonra trafiğin test edemeyeceği fikirleri çıkarırım. Haftada 500 ziyaret alan bir sayfada küçük bir değişiklik hiçbir zaman cevap vermez. Kalan fikirler için üç şey sorarım: Kanıt ne kadar güçlü, etki ne kadar büyük olabilir, mühendisin ne kadar zamanını alır? Bunlara puan verebilirim ama puan tartışmayı başlatmak içindir, bitirmek için değil. Karışık gitmeyi severim: bize hızlı bir şey öğreten iki küçük test ve bir büyük bahis. Yapmayacaklarımızın listesini de paylaşırım. Böylece aynı tartışmayı her hafta yapmam.", "followups": ["Bir fikir için güçlü kanıt nedir?", "Kurucunun en sevdiği fikir düşük puan aldı. Şimdi ne olacak?"], "redflag": "Girdilerin tahmin olup olmadığını sormadan puan formülüne güvenmek." },
+    { "level": "mid", "q": "Başarısız olan bir deneyini anlat. Bu yüzden ne değişti?", "listening": "Net bir tahmin, dürüst bir sayı ve test olmasa farklı verilecek bir karar.", "answer": "Bu cevabı kendi işinden, şu sırayla kur. Önce tahmin: Kısa kayıt formunun daha çok ödeyen kullanıcı getireceğini düşünüyorduk, çünkü birçok kişi şirket büyüklüğü alanında sayfadan çıkıyordu. Sonra test ve sayı: Daha çok kişi kaydoldu ama ödeyenlerin sayısı aynı kaldı. Sonra ne anladığın: Engel o alan değilmiş. Orada çıkanlar zaten satın almayacakmış. Sonra karar, çünkü görüşmeci bunu bekler. Örneğin alanı koruduk, çünkü satış ekibi kullanıyordu. Çeyreğin geri kalanında form uzunluğuyla uğraşmayı bıraktık. O zamanı kayıttan sonraki ilk haftaya verdik. Bugün neyi farklı yaptığınla bitir: ana metrik olarak kaydı değil ödemeyi seçmek gibi. Gerçek bir başarısızlığını anlat. Uydurma hikâye ikinci takip sorusunda dağılır.", "followups": ["Ekip nasıl tepki verdi?", "Ne olsaydı daha erken dururdun?"], "redflag": "Başarısızlık aslında bir başarı hikâyesi ya da hikâye kararsız bitiyor." },
+    { "level": "senior", "q": "Yeni müşterilerin yüzde 70'i ücretli kanallardan geliyor ve maliyet her çeyrek artıyor. Planın ne?", "listening": "Ortalama maliyeti marjinal maliyetten ayırıyor, ek etkiyi kontrol ediyor ve reklam sürerken ikinci bir kaynak kuruyor.", "answer": "Önce ortalama maliyeti değil, marjinal maliyeti isterim. Bütçenin son dilimi üç kat pahalıya müşteri getirirken ortalama iyi görünebilir. Öyleyse o dilimi hemen keserim, toplam neredeyse hiç oynamaz. İkinci olarak ücretli kanalların ne kadarının gerçekten ek müşteri getirdiğine bakarım. Marka aramalarındaki reklamı bazı bölgelerde durdurur, müşterilerin yine de gelip gelmediğini görürüm. Üçüncüsü, kanal ve kohort bazında geri ödeme süresine bakarım. Retention iyileşirse müşteri başına daha çok ödeyebiliriz. Yani ürün üzerinde çalışmak da müşteri edinmektir. Aynı anda, insanların bizim gibi bir ürünü bulma biçimine uyan bir kaynak daha seçerim. Bu arama sayfaları ya da tavsiye döngüsü olabilir. Ona iki çeyrek veririm, çünkü tek çeyrekte karşılığını vermez. Yönetim kuruluna büyümenin bir süre yavaşlayabileceğini söyler, bununla ne kadar nakit koruduğumuzu gösteririm.", "followups": ["Marka araması testini güvenli biçimde nasıl yaparsın?", "Hangi sonuçta yeni kanalı durdurursun?"], "redflag": "Süre, maliyet ve durma kuralı vermeden 'organiğe yatırım yapalım' demek." },
+    { "level": "senior", "q": "Yeni müşteri kazanmak ile müşteriyi elde tutmak arasında nasıl karar verirsin?", "listening": "Retention eğrisinin şekline ve iş modeline bakıyor, cevabı değiştirecek koşulu söylüyor.", "answer": "Retention eğrisinin şekline bakarım. Eğri sıfıra doğru düşmeye devam ediyorsa gelen her kullanıcı er ya da geç gidiyor demektir. O zaman yeni müşteri yalnızca kaybı büyütür. Önce elde tutma gelir ve asıl soru çoğu zaman doğru müşteriye hizmet edip etmediğimizdir. Eğri bir yerde düzleşiyorsa ürüne ihtiyaç duyan bir grup var demektir ve onlara benzeyen insanlar getirebilirim. Sonra paraya bakarım. Geri ödeme kısaysa kazanım kendini çabuk karşılar, ikisini birden yapabilirim. 18 ay sürüyorsa retention'daki küçük bir artış yeni bir kanaldan değerlidir. Bir istisna var: Çok genç bir ürünün bir şey öğrenebilmesi için her hafta yeterli yeni kullanıcıya ihtiyacı olur. Bu yüzden sırf testleri beslemek için biraz harcayabilirim. Buna da büyüme değil, araştırma gideri derim.", "followups": ["Bizim gibi bir üründe eğri nerede düzleşmeli?", "Altı kişilik bir ekibi nasıl bölerdin?"], "redflag": "Eğriyi ve geri ödeme süresini sormadan 'ikisi de' ya da 'her zaman retention' demek." }
+  ],
+  "case": {
+    "title": "Hiç ödemeyen kayıtlar",
+    "minutes": 35,
+    "brief": "Freelancer'lara fatura yazılımı satan bir şirkete katılıyorsun. Ürün, ücretsiz denemeden sonra ayda 20 euro. Kayıtlar üç ayda iki katına çıktı ama yeni ödeyen müşteri sayısı değişmedi. Kurucu reklam bütçesini iki katına çıkarmak istiyor. Tablo her kanalın son tam ayını gösteriyor. Brüt marj yüzde 80.",
+    "table": {
+      "head": ["Kanal", "Harcama", "Kayıt", "İlk faturayı gönderen", "Deneme sonrası ödeyen"],
+      "rows": [
+        ["Arama reklamı", "6.000 €", "600", "240", "120"],
+        ["Sosyal medya reklamı", "6.000 €", "2.400", "240", "40"],
+        ["Organik arama", "0 €", "700", "350", "175"],
+        ["Tavsiye", "0 €", "200", "130", "78"]
+      ]
+    },
+    "ask": "Kurucu bütçeyi iki katına çıkarmalı mı? İlk değiştireceğin şeyi söyle ve işe yaradığını nasıl anlayacağını anlat.",
+    "points": [
+      "Ödeyen müşteri başına maliyeti hesaplar: arama reklamında 50 euro, sosyal medyada 150 euro.",
+      "Geri ödemeyi karşılaştırır: ayda 16 euro brüt kârla aramada yaklaşık 3 ay, sosyal medyada 9 aydan uzun.",
+      "Sosyal medyadan gelenlerin yalnızca yüzde 10'unun fatura gönderdiğini, diğer kanallarda bunun yüzde 40 ve üstü olduğunu fark eder.",
+      "Ortalamaların, arama reklamına konacak bir sonraki euronun ne getireceğini göstermediğini söyler.",
+      "Bir geri ödeme süresine iyi ya da kötü demeden önce müşterilerin ne kadar kaldığını sorar.",
+      "Tek değişiklik, tek ana metrik, bir koruma metriği ve bir tarihle bitirir."
+    ],
+    "model": "Bütçeyi iki katına çıkarmazdım. Sosyal medya reklamı kayıtları ikiye katladı ama başka türde insanlar getiriyor. Yalnızca yüzde 10'u ilk faturasını gönderiyor ve 2.400 kişiden 40'ı ödüyor. Bu, müşteri başına 150 euro demek. Bir müşteri ayda 16 euro brüt kâr bırakıyor, yani paramızı dokuz aydan uzun süre bekliyoruz. Arama reklamında müşteri 50 euroya geliyor ve yaklaşık üç ayda geri dönüyor. İlk adımım sosyal medyadan aramaya 2.000 euro kaydırmak ve eklenen müşterilerin maliyetini izlemek olur, çünkü bir sonraki euro ortalamadan pahalı olabilir. Metriğim, aynı hafta kaydolanlar için kanal bazında ödeyen müşteri maliyeti. Koruma metriğim toplam yeni ödeyen müşteri sayısı. Bir tam deneme süresi artı iki hafta sonra karar veririm. Aynı haftalarda sosyal medyadan gelip hiç fatura göndermeyen on kişiyi ararım. Freelancer değillerse reklam yanlış şeyi vaat ediyor. Freelancer'larsa ilk oturumumuzda, diğer kanallarda da müşteri kaybettiren bir sorun var. Eksik bir bilgi de var: her kanaldan gelen müşterinin ne kadar kaldığı. Sosyal medyadan gelenler dört ayda ayrılıyorsa o kanal parasını hiç çıkarmaz.",
+    "trap": "Birçok aday herkes için daha iyi bir onboarding önerir. Tablo diğer kanallarda aktivasyonun iyi olduğunu gösteriyor. Yani fark yalnızca ne gördüklerinde değil, kimin geldiğinde."
+  },
+  "proof": [
+    "Bir deneyi anlatan tek sayfa: tahmin, ekranın önceki ve sonraki hâli, testin büyüklüğü, sonuç ve karar. Gizli sayıları sakla, değişimi yüzdeyle göster.",
+    "Görüştüğün şirketin huni incelemesi, yalnızca herkese açık ürününe bakarak. Her varsayımı işaretle ve içerideki sayıları biliyormuş gibi yapma.",
+    "Kendi büyüttüğün küçük bir şey: bülten, yan proje ya da yerel bir etkinlik. Durgun haftaları da gösteren dürüst bir grafik ekle."
+  ],
+  "ai": {
+    "helps": "AI huniyi segmentlere bölmekte, kohort tablosu için SQL yazmakta, bir başlığın on hâlini çıkarmakta ve test planındaki eksikleri bulmakta hızlıdır. Kararın çevresindeki işte sana saatler kazandırır.",
+    "breaks": "Sektör ortalaması uydurur, küçük bir farka kazanç der ve her şirkete aynı on taktiği önerir. Geçen salı ölçümün bozulduğunu ya da satışın indirim yaptığını bilmez.",
+    "prompt": "Test planlarını inceleyen ve hata arayan bir growth yöneticisisin.\n\nBağlam: Ürünümüz [ne yapıyor, kimin için, fiyatı]. Zayıf adım [adım], son [dönem] içindeki dönüşümü [sayı]. Bu adıma haftada [sayı] kullanıcı geliyor.\n\nPlanım: [değişiklik, kim görecek, ana metrik, koruma metriği, planlanan bitiş].\n\nŞunları sırayla yap:\n1. Yüzde [sayı] göreli değişimi, yüzde 80 güç ve yüzde 5 anlamlılık düzeyiyle görmek için her grupta kaç kullanıcı gerektiğini hesapla. Formülü ve girdileri göster.\n2. Bizim trafiğimizle bunun kaç hafta süreceğini söyle. Altı haftadan uzunsa değişikliğe daha yakın bir metrik ya da daha cesur bir değişiklik öner.\n3. Bu sonucun bizi yanıltabileceği en olası üç yolu yaz.\n4. Karar kuralını tek cümleyle yaz: Kazanırsa, kaybederse ya da belirsiz kalırsa ne yapacağız?\n\nEksik bir sayı varsa bana sor. Kaynağının linkini vermeden sektör ortalaması kullanma.",
+    "check": [
+      "Aynı girdileri bağımsız bir örneklem hesaplayıcıya gir ve iki sonucu karşılaştır.",
+      "Her sektör ortalamasının kaynağını aç. Link yoksa sayıyı sil.",
+      "Sonuç tam sıfır çıkarsa karar kuralının hâlâ anlamlı olup olmadığını sor."
+    ]
+  },
+  "ask": [
+    { "q": "Son altı ayda hangi deney fikrinizi değiştirdi?", "why": "Kimse bir tane söyleyemiyorsa burada testler çoktan verilmiş kararları savunmak için yapılıyordur." },
+    { "q": "Bir growth testini kim durdurabilir ve bu en son ne zaman oldu?", "why": "Ürün, marka ve growth'un bir anlaşmazlığı nasıl çözdüğünü, içine düşmeden önce öğrenirsin." },
+    { "q": "Bir müşteri maliyetini ne kadar sürede geri ödüyor?", "why": "Net bir cevap şirketin sayılarını bildiğini gösterir. Uzun bir sessizlik de bir cevaptır." }
+  ],
+  "plan": [
+    "1. gün: Ürünü yeni bir müşteri gibi kullan, ilk reklamdan ilk ödemeye kadar. Her adımı ve nerede vazgeçmek istediğini yaz.",
+    "2. gün: Bu sayfadaki vakayı süre tutarak çöz, sonra cevabını maddelerle karşılaştır. Hesabı bakmadan bir kez daha yap.",
+    "3. gün: Kendi işinden iki hikâye yaz, biri işe yarayan, biri başarısız olan. İkisinde de bir sayı ve bir karar olsun.",
+    "4. gün: Bir sayfalık test planı yaz. Örneklem büyüklüğünü ve istatistiksel gücü alandan olmayan birine sesli anlat.",
+    "5. gün: Üç soruyu 90'ar saniyede sesli cevapla, kaydet ve hiçbir şey söylemeyen cümleleri çıkar."
+  ],
+  "own": {
+    "line": "Bir dönüşüm hunisinde düzeltmeye değer tek adımı bulmayı ve işe yaramayan bir denemeyi durdurmayı öğrenirsin.",
+    "take": [
+      { "skill": "Kanalı ödeyen müşteriye göre say", "use": "Her kanalı kayıt sayısına göre değil, ödeyen müşteriye göre say. Çok kayıt getirip az ödeme yapan bir kanal büyüme değil, maliyettir." },
+      { "skill": "Bütçeyi artırmadan önce", "use": "Bütçeyi artırmadan önce kayıt sonrasındaki adımı kontrol et. İlk faturasını hiç göndermeyen kullanıcıların olduğu bir kanalı iki katına çıkarmak kaybı iki katına çıkarır." },
+      { "skill": "Deneme için durdurma kuralı", "use": "Denemeden önce başarı sayısını ve durdurma tarihini yaz. Sonuç zayıfsa o tarihte bitir, fikir senin de olsa." }
+    ],
+    "gap": "Bu iş sana test etmeyi ve dönüşüm hunilerini okumayı öğretir. Ürünü kendin yapmayı ya da aylık bir plan için insanların kabul edeceği fiyatı koymayı öğretmez.",
+    "business": ["online-shop", "local-websites"],
+    "first": "Kendi küçük ürün fikrin için kayıttan ilk ödemeye kadar üç adımı yaz ve en çok kayıp olan adımı işaretle."
+  },
+  "sources": [
+    { "title": "Startup = Growth, Paul Graham", "url": "https://paulgraham.com/growth.html", "evidence": "A startup is a company designed to grow fast", "why": "Genç bir şirketin neden büyüklüğe değil, büyüme hızına bakarak yön bulduğunu anlatır." },
+    { "title": "How Not To Run an A/B Test, Evan Miller", "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html", "evidence": "you might be falling prey to what statisticians call repeated significance testing errors", "why": "Bir teste her gün bakmanın neden sahte kazananlar ürettiğini sayılarla gösterir." },
+    { "title": "Sample Size Calculator, Evan Miller", "url": "https://www.evanmiller.org/ab-testing/sample-size.html", "evidence": "How many subjects are needed for an A/B test", "why": "Mevcut oranını ve görmek istediğin etkiyi, gereken kullanıcı sayısına çevirir." }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You know whether work waits or computes, you can recognise a race and a blocked loop, and you can say which tool fits, with its limit.",
+    "know": [
+      "Calling an async function only creates a coroutine. Without await or a scheduled task its body never runs, and Python warns that the coroutine was never awaited.",
+      "A Python ThreadPoolExecutor stores an exception in the Future it returned. If the code never calls result() or exception(), the error disappears without a trace.",
+      "A threading.Lock is not reentrant, so the same thread that acquires it twice deadlocks. threading.RLock lets its owner acquire it again.",
+      "A Go goroutine blocked on a channel that nobody sends to stays parked forever and keeps its memory. The program can look idle while it leaks.",
+      "In Go, sending on a closed channel panics, and closing a channel twice panics too, so only the sender should close it."
+    ],
+    "task": "A Python batch job uses a thread pool to send 200 HTTP requests. Some requests fail with a timeout, but the log shows no error at all, and the job reports success with fewer results. Find why the errors vanish and fix the code.",
+    "strong": "The code keeps the Futures returned by submit but never reads them, so an exception raised in a worker is stored and never shown. I change the loop to iterate over concurrent.futures.as_completed and call result() on each future inside a try block. I catch the errors I expect, count the failures and log the input that failed. The job then reports the failure count and exits non-zero when that count is above zero, instead of reporting success. I test it with a stub server that times out for one input, and I check that the failure is counted and logged while the other results still return.",
+    "trap": "Adding a sleep or retrying the whole batch without first checking where the exception was stored."
+  },
+  "mid": {
+    "bar": "You bound concurrency and time in async and goroutine code, know which primitive cancels or waits, and check that shared values stay correct under load.",
+    "know": [
+      "asyncio.gather does not cancel the other awaitables when one raises, while asyncio.TaskGroup cancels its remaining tasks as soon as one of them fails.",
+      "An asyncio.Semaphore of 20 lets at most 20 calls run at once. The others wait in order, which is cheaper than starting a thread for each waiting call.",
+      "sync.WaitGroup needs Add called before the goroutine starts. Calling Add inside the goroutine races with Wait and can return early.",
+      "A ProcessPoolExecutor pickles each argument and result, so passing a large object to each task can cost more time than the computation saves.",
+      "loop.set_default_executor lets you cap the threads that asyncio.to_thread uses, so a burst of blocking calls cannot start an unbounded number of threads."
+    ],
+    "task": "An async Python API calls a legacy synchronous SOAP client that takes 400 ms per call. Under load 300 requests are in flight, and even endpoints that do not call SOAP time out. Bound the blocking work, and state what happens to a request when the bound is reached.",
+    "strong": "The SOAP calls block the event loop, so every task waits behind them. I move each call into a dedicated ThreadPoolExecutor with 32 workers, set as the loop's default executor, and call it through asyncio.to_thread. At 0.4 seconds per call, 32 workers serve about 80 calls a second. Requests beyond that wait on an asyncio.Semaphore with a wait limit of one second, and then fail fast with 503 and Retry-After. Endpoints that do not call SOAP never wait on that pool. I confirm the bound by watching event loop lag and the queue length of the pool.",
+    "trap": "Wrapping the legacy call in an async def and calling it directly, so the loop still blocks, and calling the problem fixed."
+  },
+  "senior": {
+    "bar": "You diagnose a concurrency fault from its shape, using queueing, leak and deadlock signals, and you size pools from the arrival rate and the call time.",
+    "know": [
+      "A Go data race can leave a loop reading a stale value forever, because the compiler may keep a plain bool in a register. sync/atomic or a channel provides the ordering that a plain flag does not.",
+      "Context cancellation only signals. A goroutine blocked in a bare channel send, without a select on ctx.Done(), keeps running after its caller has given up.",
+      "A Python CancelledError is a BaseException, so a bare except or except BaseException in a worker swallows the cancellation and keeps the task alive.",
+      "Two coroutines waiting on each other's asyncio locks do not crash. The loop keeps serving other tasks, so only a timeout on the acquire or a stuck-task metric reveals the deadlock.",
+      "Python 3.13 added an opt-in free-threaded build without the GIL. A C extension must declare support, so the dependency list decides whether threads can run Python in parallel."
+    ],
+    "task": "A Go fan-out service starts 8 goroutines per request to call 8 services. At 5,000 requests per second the goroutine count reaches 300,000, and memory keeps growing. Healthy latency is about 40 ms at p50 and 900 ms at p99. Find the cause, state the bound, and fix it.",
+    "strong": "Little's law gives the answer. 300,000 goroutines over 8 calls each is 37,500 requests in flight, and at 5,000 requests a second that means each request lives about 7.5 seconds. The healthy p99 is 900 ms, so the goroutines are waiting, not working, on something with no deadline. The fix has three parts. Each request gets a one-second deadline in its context, the budget its SLO allows, and every call selects on ctx.Done(), so the work stops when the caller leaves. A limit on requests in flight sheds the excess, so a slow service cannot raise the goroutine count without a bound. I then compare the goroutine count and the in-flight gauge with the Little's law estimate.",
+    "trap": "Adding instances or a bigger memory limit, which hides a leak that grows with the time requests spend in flight."
+  },
+  "questions": [
+    {
+      "q": "Why does a Python thread pool hide an error unless you collect the result?",
+      "level": "junior",
+      "listening": "The candidate knows where the exception is stored and how to surface it.",
+      "answer": "submit returns a Future, and the Future holds either the return value or the exception the worker raised. Nothing prints that exception for you. If the code never calls result() or exception(), the failure disappears, and the program can report success with work missing. I fix it by collecting the Futures, iterating with as_completed, and calling result() inside a try block that counts and logs each failure. For fire-and-forget work I add a done callback that logs the exception. A thread pool does not give you an error channel for free, so the code has to ask for the result.",
+      "followups": ["How would you stop the batch on the first error?", "What does as_completed give you that a plain list of futures does not?"],
+      "redflags": ["Believes a worker thread's exception is printed automatically", "Wraps the whole loop in a bare except and never counts the failures"]
+    },
+    {
+      "q": "What is a race condition, and how is it different from a deadlock?",
+      "level": "junior",
+      "listening": "The candidate separates wrong results from stopped progress.",
+      "answer": "A race condition is a wrong result caused by timing. Two threads or tasks read a value, make a decision and write, and the result depends on which one ran first. The program runs and gives a wrong answer, often rarely. A deadlock is a stop: each party waits for a lock the other holds, so neither can continue. The program hangs and reports nothing. The fixes differ too. A race needs one atomic step, such as a conditional update, or a lock held across the check and the write. A deadlock needs a fixed lock order or a timeout on the acquire. A race is found with a stress test, and a deadlock is found with a stack dump.",
+      "followups": ["How would you write a test that exposes a race?", "How do you get a stack dump from a hung Python process?"],
+      "redflags": ["Calls both of them the same bug", "Says a race is fixed because one test passes"]
+    }
+  ]
+}

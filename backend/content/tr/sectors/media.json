@@ -1,0 +1,338 @@
+{
+  "id": "media",
+  "title": "Medya ve video",
+  "summary": "Video için yüklemeler, transcode, depolama, kenar dağıtımı, akışlar ve moderasyon. Tasarımı ilk istekten çok maliyet, fan-out ve kötüye kullanım şekillendirir.",
+  "different": [
+    {
+      "what": "Yükleme durumları olan bir hattır",
+      "code": "İstemci dosyayı imzalı URL'lerle nesne depolamaya parça parça gönderir. Tamamlanan her yükleme bir iş başlatır. Transcode, rendition'ları ve manifest'i yazar ve durum yalnızca her rendition var olduktan ve bir boyut ile hash kontrolünden geçtikten sonra ready olur."
+    },
+    {
+      "what": "Transcode en büyük maliyettir",
+      "code": "Her rendition işlem gücüne mal olur. Sabit bir basamak merdiveni kullan, kaynaktan daha uzun her rendition'ı atla ve her rendition'ı yeniden denemeli, idempotent kendi işi olarak çalıştır. Yayımlanan her dakika video başına maliyeti, rendition bazında, ekibin her ay gözden geçirdiği bir sayı olarak izle."
+    },
+    {
+      "what": "Dağıtım kenarda olur",
+      "code": "Segment'ler büyük ve cache'lenebilirdir, bu yüzden uzun bir yaşam süresiyle bir CDN'den gelir. Manifest'ler kısa bir süre alır. İmzalı URL'ler yakında sona erer, böylece kaldırılan bir video, önbelleğe alınmış her kopyanın temizlenmesini beklemeden oynatılmayı durdurur."
+    },
+    {
+      "what": "Fan-out, bir gönderiyi çok sayıda okumaya çevirir",
+      "code": "Milyonlarca takipçisi olan bir yaratıcı bir kez yazar, ama akış hepsine ulaşmalıdır. Gönderiyi küçük hesapların takipçilerinin akışlarına it, büyük hesapların gönderilerini ise bir akış okunduğunda çek. Gönderi başına itilen kopya sayısını sınırla."
+    },
+    {
+      "what": "Sıralama her saniye değişen sayaçları okur",
+      "code": "Görüntülemeler, beğeniler ve izlenme süresi olaylar olarak gelir. Bunları pencerelerle topla ve sıralama işinin bilinen bir gecikmeyle bir anlık görüntüyü okumasına izin ver. Bir kullanıcının gördüğü her sayaç, zaman damgalı bir ipucudur ve sıralama onu kesin bir rakam olarak asla okumaz."
+    },
+    {
+      "what": "Kötüye kullanım trafik gibi görünür",
+      "code": "Botlar segment çeker, çöp dosyalar yükler ve toplu şikayet gönderir. Hesap ve adrese göre rate limit koy, dosya türünü ve boyutunu sunucuda kontrol et ve bir hesabın bir günde gönderebileceği şikayet sayısını sınırla. Bir şikayet seli moderasyon kuyruğunu gömmemelidir."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Digital Services Act, Regulation (EU) 2022/2065, Articles 16 and 17",
+      "region": "Avrupa Birliği, barındırma hizmetleri ve platformlar için",
+      "changes": "Bir platform, yasadışı içerik bildirimlerini kolay kullanılan bir mekanizma üzerinden almalıdır. İçeriği kaldırdığında ya da kısıtladığında yükleyene bir gerekçe beyanı vermelidir. Backend her bildirimi, her kararı ve gerekçesini saklamalıdır, böylece beyan üretilebilsin ve bir itiraz kontrol edilebilsin.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Audiovisual Media Services Directive 2010/13/EU, Article 28b, as amended by Directive (EU) 2018/1808",
+      "region": "Avrupa Birliği, video paylaşım platformları için",
+      "changes": "Bir video paylaşım platformu, kurallar gerektirdiğinde yaş doğrulaması ya da ebeveyn denetimi gibi önlemlerle reşit olmayanları zararlı içerikten korumalıdır. Yaş kısıtlaması sunucuda uygulanır, API'de ve imzalı URL politikasında; asla yalnızca uygulamada değil.",
+      "url": "https://eur-lex.europa.eu/eli/dir/2010/13/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Children's Online Privacy Protection Rule, 16 CFR Part 312",
+      "region": "Amerika Birleşik Devletleri, 13 yaşın altındaki çocuklara yönelik ya da onların gerçekten bilindiği hizmetler için",
+      "changes": "13 yaşın altındaki bir çocuktan kişisel bilgi toplanmadan önce, sınırlı istisnalarla, doğrulanabilir ebeveyn rızası gerekir. 22 Nisan 2026 uyum tarihi olan değiştirilmiş kural, hizmetin ihtiyaç duymadığı sürece bir çocuğun verisi üçüncü taraflara gitmeden önce ayrı bir rıza da ister. Bu rıza var olana kadar bir çocuk için yüklemeler, yorumlar ve izleme geçmişi engellenir.",
+      "url": "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa",
+      "source": "U.S. Federal Trade Commission"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "signed URL",
+      "meaning": "Kendi izni ve son kullanma süresi olan, bir oturum olmadan bir nesneyi okumaya ya da yazmaya izin veren bir depolama bağlantısı.",
+      "say": "Oynatıcı her manifest için imzalı bir URL alır ve bu URL yakında sona erer, böylece kaldırılan bir video oynatılmayı durdurur."
+    },
+    {
+      "term": "multipart upload",
+      "meaning": "Büyük bir nesneyi, depolama servisinin her parça geldiğinde birleştirdiği parçalar halinde göndermek.",
+      "say": "Çok parçalı yükleme, düşen bir parçanın tüm dosyayı baştan göndermeden yeniden gönderilmesini sağlar."
+    },
+    {
+      "term": "rendition",
+      "meaning": "Bir videonun sabit bir çözünürlükte ve bit hızında tek bir kodlanmış sürümü.",
+      "say": "Her rendition ayrı bir iştir, bu yüzden başarısız olan 720p işi 1080p işini tekrarlamaz."
+    },
+    {
+      "term": "transcoding ladder",
+      "meaning": "Platformun her yükleme için ürettiği sabit rendition listesi.",
+      "say": "Transcode merdiveninin dört basamağı vardır ve kaynak yüksekliğinin üzerindeki bir basamak atlanır."
+    },
+    {
+      "term": "manifest",
+      "meaning": "Bir oynatıcının isteyebileceği rendition'ları ve segment'leri listeleyen bir oynatma listesi.",
+      "say": "Manifest en son yazılır, böylece bir oynatıcı henüz var olmayan bir segmenti asla istemez."
+    },
+    {
+      "term": "cache key",
+      "meaning": "Hangi cache'lenmiş kopyanın kullanılacağına karar veren isteğin parçası.",
+      "say": "Cache anahtarı imzayı değil rendition'ı taşır, böylece cache'lenmiş tek bir segment her izleyiciye hizmet eder."
+    },
+    {
+      "term": "fan-out on write",
+      "meaning": "Yeni bir öğeyi, gönderildiğinde her takipçinin akışına kopyalamak.",
+      "say": "Yazma anında fan-out, küçük hesaplar için ucuzdur; büyükler için ise kapatırız."
+    },
+    {
+      "term": "fan-out on read",
+      "meaning": "Okuyucunun takip ettiği kaynaklardan istek anında bir akış oluşturmak.",
+      "say": "Fan-out on read, akış açıldığında büyük hesapların son gönderilerini birleştirir."
+    },
+    {
+      "term": "hot key",
+      "meaning": "İsteklerin orantısız bir payını alan tek bir cache ya da veritabanı anahtarı.",
+      "say": "Viral bir video sıcak bir anahtardır, bu yüzden sayacı birkaç satıra bölünür."
+    },
+    {
+      "term": "content hash",
+      "meaning": "Bir dosyanın baytlarının özeti; kopyaları tespit etmek ve bir rendition'ın tam olduğunu kontrol etmek için kullanılır.",
+      "say": "İçerik hash'i eşleşen bir rendition, yeniden denemede atlanır, bu yüzden ikinci bir kopya yazılmaz."
+    },
+    {
+      "term": "moderation case",
+      "meaning": "Bir şikayetin kaydı; inceleme, karar ve belirtilen gerekçe birlikte tutulur.",
+      "say": "Her moderasyon vakası gerekçeyi tutar, böylece gerekçe beyanı saklanmış veriden üretilir."
+    },
+    {
+      "term": "poison message",
+      "meaning": "Her seferinde başarısız olan bir iş; yeniden denemeler tek başına onu asla bitirmez.",
+      "say": "Zehirli bir mesaj, belirli sayıda denemeden sonra hatası eklenmiş olarak bir dead-letter kuyruğuna gider."
+    }
+  ],
+  "modules": [
+    {
+      "id": "data-modeling",
+      "twist": "Bir videonun, sunucunun sahip olduğu bir durumu vardır: received, processing, ready, failed ya da removed. Rendition'lar kendi durumu, boyutu ve hash'iyle birlikte satırlardır ve video yalnızca hepsi ready olduğunda manifest'i gösterir."
+    },
+    {
+      "id": "api-design",
+      "twist": "Yükleme, bir oturumla başlar; bu oturum parça boyutunu ve imzalı parça URL'lerini döndürür. İstemci son onaylanan parçadan devam eder ve bir parça eksik olduğunda API bir aralık ya da yeniden deneme ipucuyla yanıt verir."
+    },
+    {
+      "id": "queues-events",
+      "twist": "Her rendition işi video id'si, rendition adı ve kaynak hash'ine göre idempotenttir. Sürekli başarısız olan bir iş hatasıyla birlikte bir dead-letter kuyruğuna gider. Değiştirilen bir kaynak, kuyruktaki işleri eskitir ve eski işler durumu ayarlayamaz."
+    },
+    {
+      "id": "caching",
+      "twist": "Segment'ler kenarda uzun süre, manifest'ler kısa süre cache'lenir. Bir kaldırma manifest'i temizler ve imzalı URL'nin süresini kısaltır, çünkü tek başına bir temizleme kenara gecikmeyle ulaşır."
+    },
+    {
+      "id": "distributed-systems",
+      "twist": "Bir akış itilmiş ve çekilmiş gönderileri karıştırır, bu yüzden sırası yalnızca kabaca zamana göredir. Sıralama girdileri bilinen bir pencere kadar geride kalır ve akış henüz yerleşmemiş bir sayıyı gösterdiğinde bunu söyler."
+    },
+    {
+      "id": "security",
+      "twist": "İmzalı URL'lerin süresi kısadır ve tek bir nesneye bağlıdır. Yüklemeler transcode'dan önce tür, boyut ve içerik taraması açısından sunucuda kontrol edilir. Bir başlık ya da yorum asla script olarak çalıştırılmaz."
+    },
+    {
+      "id": "observability-incidents",
+      "twist": "İş türü başına kuyruk yaşını, yayımlanan her dakika için transcoder maliyetini ve hiç oynatılmayan rendition'ların oranını izle. Büyüyen kuyruk yaşı, kullanıcılar takılmayı görmeden bir incident'tir."
+    },
+    {
+      "id": "system-design",
+      "twist": "Bir videonun yolunu çiz: yükleme, depolama, transcode, manifest, kenar ve oynatıcı. Sonra hangi arızanın bir poster gösterdiğine, hangisinin oynatmayı durdurduğuna karar ver; çünkü boş bir oynatıcıdan daha iyi bir arıza, bir posterdir."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir video hazır görünüyor ama bazı cihazlarda oynatma başarısız oluyor. Backend durumu ready yapmadan önce neyi kontrol etmeli, açıkla.",
+      "strong": "Ready, her rendition ve manifest'in boyut ve hash'leri kaydedilmiş olarak depolamada var olması demektir. İş her nesneyi yazdıktan sonra kontrol eder ve sonra durumu tek bir veritabanı güncellemesiyle yazar. Durum manifest var olmadan ayarlanırsa oynatıcının ilk isteği başarısız olur. Cihaz arızaları çoğu zaman eski bir cihazın çözemediği bir codec ya da profilden gelir, bu yüzden merdiven eski cihazların oynatabileceği bir temel H.264 rendition'ı içermelidir. Örnek bir dosya için her rendition'ın codec ve profilini listelerim ve temel rendition'ı olmayan hazır videoları bir sorguyla sayarım. Düzeltme kontrol ve merdivendir, test ise arızalanan cihazda bir oynatma çalıştırmaktır.",
+      "followups": [
+        "Merdiven eski cihazlar için hangi codec'leri ve profilleri tutmalı?",
+        "Ready ayarlanmadan önce iş neyi yazmalı?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Dokuz milyon takipçisi olan bir yaratıcı gönderi paylaşıyor ve her gönderiden sonra akış servisi iki dakika yavaşlıyor. Fan-out'u tasarla.",
+      "strong": "Dokuz milyon takipçi için her takipçiye bir kopya yazmak, diğer tüm akışları geciktiren bir yazma patlaması yaratır. Bu yüzden küçük hesaplar yazma anında fan-out kullanır, büyük bir hesabın gönderisi her takipçiye kopyalanmaz. Bunun yerine bir okuyucunun akışı, itilmiş gönderilerin kısa bir listesini, okuyucunun takip ettiği büyük hesapların son gönderileriyle birleştirir; bunu akış istek anında bir cache'ten okur. Büyük bir hesap için itme sınırlıdır ve kalan kopyalar, depolamanın kaldırabileceği bir hızda bir kuyruktan yazılır. Yazma kuyruğunun kuyruk yaşını ve hayali büyük bir hesaptan gelen test gönderisi sırasında akış okuma gecikmesini ölçerim. Bedeli, daha karmaşık bir okuma yolu ve her istekte bir birleştirmedir.",
+      "followups": [
+        "İtme ile çekme arasındaki eşiği ne belirler?",
+        "Hâlâ kopyalanmakta olan bir gönderiyi okuyucu nasıl görür?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Uygulamanız 40 ülkeden yaratıcılardan günde 300.000 yükleme alıyor ve transcode maliyeti her ay artıyor. Maliyet kontrollerini tasarla ve hangi seçimlerin ürünü değiştirdiğini söyle.",
+      "strong": "Yayımlanan her dakika başına maliyet ve izleyicilerin ne ihtiyaç duyduğuyla başlarım. İlk kontroller ürüne tarafsızdır: kaynak yüksekliğinin üzerindeki rendition'ları atlayan bir merdiven ve gereğinden büyük çıktı üretmeyen bir yapı. Sonra ürünü değiştiren seçimler gelir. Az izlenen yüklemeler için tembel transcode, rendition'ı ilk izlenmede başlatır ve bu ilk izlemeyi yavaşlatır. Bu bir ürün kararıdır ve bu videolar için başlangıç süresini öncesi ve sonrası için ölçerim. Yeniden denenen işlerin işlem gücü daha ucuz olabilir, çünkü her rendition işi idempotenttir ve kuyruk yaşı bir sınırı geçtiğinde standart işlem gücüne dönerim. Maliyeti rendition bazında, kuyruk yaşını ve hiçbir izleyicinin oynatmadığı rendition'ların payını izlerim. Büyük oynatılmayan pay tembel transcode'u haklı çıkaran kanıttır, başlangıç süresindeki artış ise ona karşı kanıttır.",
+      "followups": [
+        "Yeniden denenen ve daha ucuz işlem gücündeki bir işin ikinci bir kopya yazmasını nasıl önlersin?",
+        "Tembel transcode'un izleyicileri incittiğini hangi metrik söyler?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Kısa video uygulamasının backend'ini tasarla: devam edilebilir yüklemeler, transcode, sıralamalı bir akış, imzalı dağıtım, şikayetler ve yaş kısıtlamalı videolar.",
+    "requirements": [
+      "2 GB'lık bir yükleme, bağlantı koptuktan sonra baştan başlamadan devam eder",
+      "Standart bir klip, yükleme bittikten sonra 60 saniye içinde oynatılabilir",
+      "Kaldırılan bir video, CDN dahil birkaç dakika içinde sunulmayı durdurur",
+      "Cache ısındığında akış okumaları p95'te 200 ms'nin altında kalır",
+      "Yaş kısıtlamalı videolar, kısıtlı bir hesabın akışında, aramasında ya da API'sinde asla görünmez"
+    ],
+    "decisions": [
+      "Devam edilebilir çok parçalı yüklemeyle yükleme oturumları ve boyut, tür ve içerik hash'inin sunucu tarafı kontrolleri",
+      "Sabit bir merdiven üzerinde, video id'si, rendition ve kaynak hash'ine göre idempotent olan rendition başına transcode işleri",
+      "Kısa süreli, imzalı dağıtım URL'leri ve imzayı değil rendition'ı taşıyan bir cache anahtarı",
+      "Küçük hesaplar için yazma anında fan-out ve büyükler için okuma anında fan-out ile, önbelleğe alınmış bir aday listesinden oluşturulan akış",
+      "Moderasyon vakaları bildirimler, kararlar ve gerekçelerle saklanır; kaldırma bir durum değişikliği ve bir temizleme olarak uygulanır"
+    ],
+    "failures": [
+      "Bir transcoder dört rendition'dan ikisini yazdıktan sonra çöker: yeniden deneme hash'leri eşleşen rendition'ları atlar ve kalanları yazar",
+      "CDN kaldırılmış bir manifest'i tutar: imzalı URL kısa süre sonra sona erer ve temizleme pencereyi daha da kısaltır",
+      "Sıcak bir video okuma patlaması çeker: CDN'in çoğunu emer ve origin korunaklı bir cache'ten sunar",
+      "Bir hesap şikayetlerle seli çeker: şikayetleri günlük sınırlanır ve ağırlıklandırılır, moderasyon kuyruğu yaşa göre sıralı kalır"
+    ],
+    "tradeoffs": [
+      "Devam edilebilir yüklemeler tek bir istekten daha fazla muhasebe gerektirir, ama mobil ağlarda dayanır",
+      "Kısa bir imzalı URL süresi, kaldırmadan sonraki gecikmeyi sınırlar; uzun izlemelerde oynatıcılar URL'leri yenilemelidir",
+      "Sabit bir merdiven basittir ve maliyeti öngörülebilir, ama bazı rendition'ları hiç oynatılmayabilir"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Yükleme devamı, transcoder çökmeleri ve yinelenen işler için bir test planı yazmak",
+      "Bir iş handler'ında eksik idempotency key'leri ya da checksum'ları incelemek",
+      "Bir şikayet seli için bir moderasyon runbook'u taslağı yazmak"
+    ],
+    "never": [
+      "Kullanıcı videoları, yüzler, sesler ya da özel mesajlar",
+      "Reşit olmayanlar, hesapları ya da izleme geçmişleri hakkında veri",
+      "Bir kullanıcıyı ya da bir videoyu adlandıran gerçek moderasyon vakaları, şikayetler ya da itirazlar"
+    ],
+    "prompt": "Bir video backend'inde bir transcode iş handler'ını incelersin. Bağlam: Go worker'ları bir kuyruktan iş okur. Her iş, bir kaynak videonun bir rendition'ını üretir ve video id'si, rendition adı ve kaynak hash'ini içeren bir anahtarla nesne depolamaya yazar. Bütün rendition'lar var olduktan sonra bir veritabanı güncellemesi video durumunu ready yapar. İşler iki kez teslim edilebilir ve bir worker bir yazmadan sonra çökebilir. Aşağıdaki bütün id'ler uydurmadır.\n\n[iş handler'ını, depolama yazmasını ve durum güncellemesini buraya yapıştır]\n\nBir videoyu eksik ya da kısmi bir rendition ile ready bırakabilecek, farklı bir anahtarla ikinci bir kopya yazabilecek ya da yeniden denemesiz takılı bırakabilecek her olay dizisini listele. Depolama yazması ile veritabanı güncellemesi arasındaki bir çökmeyi, bir yeniden deneme sırasında çift teslimi ve iş kuyruğa alındıktan sonra değiştirilen bir kaynağı dahil et. Her bulgu için satırı, test kaynağıyla yeniden üretme adımlarını ve en küçük düzeltmeyi ver. Handler'ı yeniden yazma. Kod sana gereken bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Bir rendition yazıldıktan sonra bir worker'ı öldür ve yeniden denemenin kalanı tamamladığını kontrol et",
+      "Bir işi üç kez teslim et ve rendition başına nesneleri say",
+      "Kuyruğa alındıktan sonra kaynak dosyayı değiştir ve eski işin ready ayarlayamadığını kontrol et",
+      "Süre dolduktan sonra CDN üzerinden kaldırılmış bir videonun manifest'ini iste ve bir reddi bekle"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Video yalnızca her rendition var olduktan sonra neden ready yapılır?",
+      "level": "junior",
+      "listening": "Aday ready durumunu, bir oynatıcının ilk olarak neyi isteyeceğine ve kısmi arızaya bağlar.",
+      "answer": "Bir oynatıcı manifest ile başlar, sonra her rendition'ı ve segment'lerini ister. Bir rendition hâlâ yazılırken video ready olarak işaretlenirse, oynatıcı eksik dosyalar alır ve izleyici uygulamanın açıklayamadığı bir hata görür. Yani ready bir sözdür: manifest'in listelediği her rendition vardır, beklenen boyut ve hash'e sahiptir ve tamdır. İş önce her nesneyi yazar, kontrol eder ve ancak ondan sonra manifest'i ve durumu yazar. Bir rendition başarısız olursa video yeniden denemeyle processing'de kalır ya da nedeniyle birlikte failed'a geçer. Durum veritabanında tek bir değerdir ve akış onu okur, böylece akış ile oynatıcı neyin oynatılabilir olduğu konusunda anlaşır.",
+      "followups": [
+        "Bir rendition hâlâ işlenirken yaratıcıya ne gösterirsin?",
+        "Bir rendition hiç bitmezse video ne olur?"
+      ],
+      "redflags": [
+        "Yükleme bittiğinde ready işaretler",
+        "Segment'ler var olmadan önce manifest'i yazar"
+      ]
+    },
+    {
+      "q": "Bir transcode işi neden idempotent olmalı ve bunu sağlayan anahtar nedir?",
+      "level": "junior",
+      "listening": "Aday kuyrukların en az bir kez teslim ettiğini ve bir yeniden denemenin ikinci bir kopya yazmaması gerektiğini bilir.",
+      "answer": "Bir kuyruk aynı işi iki kez teslim edebilir ve bir worker bir dosya yazdıktan sonra ama başarıyı bildirmeden önce çökebilir. Bu yüzden yeniden deneme normaldir ve ikinci bir kopya olmadan aynı sonucu üretmelidir. Kullandığım anahtar video id'si, rendition adı ve kaynağın hash'idir. Aynı anahtara sahip iki iş aynı çıktıyı tanımlar. Yazmadan önce worker, o anahtara ve beklenen hash'e sahip bir nesnenin zaten var olup olmadığını kontrol eder; varsa iş tekrar yazmadan biter. Değiştirilmiş bir kaynağın hash'i farklıdır, bu yüzden eski anahtarlı eski bir iş yeni videoyu ready yapamaz. Üç kez teslim edilen bir işi test eder ve nesneleri sayarım.",
+      "followups": [
+        "Anahtara neden kaynak hash'i dahil edilir?",
+        "Anahtarı farklı bir hash'li bir nesneyle eşleşen bir işe ne olur?"
+      ],
+      "redflags": [
+        "Her çıktı için rastgele bir ad kullanır",
+        "Her işin kuyruk tarafından yalnızca bir kez teslim edildiğine güvenir"
+      ]
+    },
+    {
+      "q": "Devam edilebilir yüklemeleri nasıl tasarlarsın ve sunucu bir dosyayı kabul etmeden önce neyi kontrol eder?",
+      "level": "mid",
+      "listening": "Aday parçaları ve bir oturumu kullanır ve boyutu, türü ve hash'i sunucuda kontrol eder.",
+      "answer": "İstemci sunucudan bir yükleme oturumu ister. Sunucu bir parça boyutu ve parçalar için imzalı URL'ler döndürür; her parça doğrudan nesne depolamaya gider. Sunucu onaylanan her parçayı kaydeder, bu yüzden bağlantı koptuğunda istemci hangi parçaların tamam olduğunu sorar ve yalnızca kalanları gönderir. Tüm parçalar var olduğunda sunucu onları birleştirir, toplam boyutu bildirilen boyutla karşılaştırır, dosya türünü adından değil baytlarından okur ve bir içerik hash'i hesaplar. Herhangi bir kontrolü geçemeyen dosya reddedilir ve parçaları silinir. Oturum belirli bir süre sonra sona erer, böylece terk edilmiş yüklemeler depolamayı doldurmaz. 2 GB'lık bir dosyanın yüzde 90'ında kopmayı, türü yalan söyleyen bir dosyayı ve aynı baytların ikinci bir yüklemesini test ederim.",
+      "followups": [
+        "İki kez gönderilen bir parçayı nasıl ele alırsın?",
+        "Terk edilmiş oturumların depolamasını kim öder ve bunları nasıl temizlersin?"
+      ],
+      "redflags": [
+        "Dosya uzantısına güvenir",
+        "Herhangi bir hatadan sonra dosyanın tamamını yeniden gönderir"
+      ]
+    },
+    {
+      "q": "Bir şikayetten sonra bir video kaldırılıyor. Backend neyi değiştirir ve bir izleyici onu hâlâ ne kadar görebilir?",
+      "level": "mid",
+      "listening": "Aday önce durumu, sonra dağıtımı değiştirir ve nedenleriyle gerçekçi bir pencere verir.",
+      "answer": "Backend, bir veritabanı güncellemesiyle durumu, gerekçe ve moderasyon vakası referansıyla birlikte removed yapar; böylece akış ve oynatıcı onu sunmayı bırakır. Manifest'i ve segment'leri için imzalı URL'ler yenilenmez, mevcut olanlar kısa süre sonra sona erer. CDN manifest için bir temizleme alır ve temizleme kenara kendi gecikmesiyle ulaşır. Yani izleyicinin penceresi, kalan imzalı URL ömrü ile temizleme gecikmesinin en uzunudur ve ikisini de ölçerim. Zaten izleyen bir izleyici, oynatıcının uzun izlemeler için yaptığı bir sonraki URL yenilemesine kadar oynatmaya devam edebilir. Tasarım bu pencereyi belirtmeli ve gerekçe beyanı hafızadan değil, saklanan vakadan üretilmelidir.",
+      "followups": [
+        "Oynatılırken oynatıcı kaldırmayı nasıl öğrenir?",
+        "Yükleyici ne görür ve itirazını nasıl yapar?"
+      ],
+      "redflags": [
+        "Dosyayı siler ve videonun her yerde aynı anda gittiğini söyler",
+        "Gerekçeyi kaydetmez"
+      ]
+    },
+    {
+      "q": "Çok farklı boyutlarda yaratıcılar içeren bir akış için yazma anında fan-out ile okuma anında fan-out arasında nasıl seçim yaparsın?",
+      "level": "senior",
+      "listening": "Aday bir gönderinin maliyetini kitle büyüklüğünde değerlendirir, ölçümler üzerinde bir eşik koyar ve okuma yolunu sınırlı tutar.",
+      "answer": "Bir gönderinin maliyeti takipçi sayısına bağlıdır. Yazma anında fan-out, gönderi yapılırken takipçi başına bir kopyaya mal olur; bu küçük kitleler için ucuz, büyükler için ise bir yazma patlamasıdır. Okuma anında fan-out, her akış okumasında bir birleştirme maliyeti getirir ve bu, okuyucunun takip ettiği büyük hesap sayısıyla büyür. Bu yüzden tasarım ikisini birden kullanır. Küçük hesaplar itilir, büyük hesaplar çekilir ve kısa bir liste olarak cache'lenir. Eşik ölçülmüş bir değerdir ve bir gönderinin yazma patlamasının diğer akışları geciktirmeye başladığı yere konur. Her okuyucunun akışı, sabit sayıda çekilen hesapla sınırlanır ve bu sayıyı sınırlarım, çünkü sınırsız bir birleştirme okumayı yavaşlatır. Ağır ve hafif okuyucular için akış gecikmesini ve büyük gönderilerden sonra yazma kuyruğu yaşını ölçerim, çünkü bu iki sayı eşiğin ne zaman değişmesi gerektiğini gösterir.",
+      "followups": [
+        "Çok sayıda büyük hesabı takip eden bir okuyucuyu nasıl ele alırsın?",
+        "Çekilen bir gönderi itilmiş kopyalarından daha yeniyse ne gösterirsin?"
+      ],
+      "redflags": [
+        "Her hesap için tek bir strateji kullanır",
+        "Okuma anında birleştirme için bir sınır koymaz"
+      ]
+    },
+    {
+      "q": "Bir sıralama işi son bir saatin görüntülemelerini ve izlenme süresini kullanıyor ve bir trafik artışı sırasında sayaçlar kayıyor. Ne yaparsın?",
+      "level": "senior",
+      "listening": "Aday sayaçların ne kadar kaydığını sorar, ölçülmüş bir tolerans belirler ve yalnızca sıralamayı değil alım yolunu düzeltir.",
+      "answer": "Önce kaymayı ölçerim. Aynı pencereler için akan sayaçları, ham olaylardan yapılan yeniden sayımla normal bir saatte ve bir artış sırasında karşılaştırırım; hatanın büyüklüğünü ve her zaman düşük mü yoksa her zaman yüksek mi olduğunu bulmak için. Bir artış genellikle düşen ya da geciken olaylara yol açar, bu yüzden sayaçlar eksik sayar; ya da yeniden denemeler çift saymaya yol açar, bu yüzden fazla sayarlar. Her nedenin farklı bir düzeltmesi vardır. Olayların bir id'si vardır ve birleştirme her id'yi bir kez sayar. Sıralama işi, bilinen bir gecikme ve belirtilmiş bir toleransla bir anlık görüntü okur ve tek bir pencereye tepki vermez. Artışın kendisi için alım yolu sınırlı bir buffer ve tek bir kliple tekrarlanan görüntüleme gibi düşük değerli olaylar için bir yük atma kuralı alır. Bedeli, sıralamanın biraz geç tepki vermesi ve artış sırasında sayaçların hiçbir zaman kesin olmamasıdır. Toleransı rapor ederim; kesin rakamlar iddia etmem.",
+      "followups": [
+        "Sıralamanın kabul ettiği toleransı nasıl belirlersin?",
+        "Bir artış sırasında hangi olaylar güvenle atılabilir?"
+      ],
+      "redflags": [
+        "Son öğelerin sıralama ağırlığını artırarak kaymayı düzeltir",
+        "Sayaçları kesin sayılar gibi ele alır"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "HTTP Live Streaming (RFC 8216)",
+      "url": "https://datatracker.ietf.org/doc/html/rfc8216",
+      "source": "IETF",
+      "why": "Manifest'in takip etmesi gereken oynatma listesi ve segment formatı ile segment'lerin, oynatma listesi onları listelemeden önce neden var olmaları gerektiği."
+    },
+    {
+      "title": "HTTP Caching (RFC 9111)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111",
+      "source": "IETF",
+      "why": "Paylaşılan cache'lerin neyi saklayıp yeniden kullanabileceğine nasıl karar verdiği; segment'ler ve manifest'ler için kuralları belirler."
+    },
+    {
+      "title": "FFmpeg documentation",
+      "url": "https://ffmpeg.org/documentation.html",
+      "source": "FFmpeg",
+      "why": "Merdivendeki her rendition'ı tanımlayan kodlama seçenekleri için referans."
+    },
+    {
+      "title": "Uploading and copying objects using multipart upload",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+      "source": "Amazon Web Services",
+      "why": "Parçaların nasıl gönderildiği, yeniden denendiği ve birleştirildiği; devam edilebilir bir yüklemenin temeli."
+    }
+  ]
+}

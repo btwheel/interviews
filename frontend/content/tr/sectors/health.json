@@ -1,0 +1,334 @@
+{
+  "id": "health",
+  "title": "Sağlık",
+  "summary": "Hasta, klinik ve wellness arayüzleri. Burada bir birim hatası, gizli bir rıza ya da okunamayan bir sonuç bir insana zarar verebilir.",
+  "different": [
+    {
+      "what": "Rıza amaca özgüdür ve geri çekilebilir",
+      "code": "Bakımın kendisi çoğu zaman başka bir yasal dayanağa bağlıdır, ama her isteğe bağlı kullanım, örneğin araştırma ya da bir aile üyesiyle paylaşım, kendi sürümü ve zamanı olan ayrı bir rıza kaydına sahiptir. Geri çekme, gelecekteki işlemeyi hemen durdurur ve ekran daha önce neyin paylaşıldığını söyler."
+    },
+    {
+      "what": "Birimler ve referans aralıkları klinik içeriktir",
+      "code": "mmol/L ve mg/dL'deki bir glikoz değeri yaklaşık 18 katsayısı kadar farklıdır. Birimi her değerle birlikte sakla, tek ve test edilmiş bir fonksiyonla dönüştür, laboratuvarın referans aralığını göster ve hiçbir sayıyı birimi olmadan gösterme."
+    },
+    {
+      "what": "Yanlış bir girdi zarar verebilir",
+      "code": "Bir doz ya da kan basıncı alanının sınırlara, bir birime ve aralık dışı değerler için net bir mesaja ihtiyacı vardır. Aşırı bir değeri sessizce engelleme. Bir uyarı göster ve bilerek bir onay iste; böylece gerçek bir acil durum doğrulama tarafından gizlenmez."
+    },
+    {
+      "what": "Erişilebilirlik klinik görevin parçasıdır",
+      "code": "Birçok hasta yaşlıdır, kötü durumdadır ya da düşük görme yetisine sahiptir. Hedefler büyük, metin sistem ayarına göre ölçeklenir ve hiçbir sonuç yalnızca renge bağlı değildir. Bir hata, ilgili alanın yanında görünür ve ekran okuyucuya duyurulur."
+    },
+    {
+      "what": "Bir kaydın her görüntülenmesi denetlenir",
+      "code": "Kaydın her açılışı; kullanıcı, amaç, kayıt kimliği ve zamanla birlikte uygulamanın dışındaki yalnızca eklenebilen bir log'a bir erişim olayı yazar. Reddedilen erişim de loglanır. Listeler, bir başlıkta ya da bildirimde başka bir hastanın adını asla göstermez."
+    },
+    {
+      "what": "Risk, sınırlarıyla birlikte gösterilmelidir",
+      "code": "Bir risk tahmini, yöntemini, tarihini ve için yapıldığı popülasyonu gösterir. Yazılımın değerlendiremediği bir değer, değerlendirilmedi olarak etiketlenir; asla normal gibi ya da yalnızca renkle gösterilmez."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Health Insurance Portability and Accountability Act (HIPAA) Security Rule, 45 CFR Part 164, Subpart C",
+      "region": "Birleşik Devletler, kapsanan kuruluşlar ve iş ortakları için",
+      "changes": "Elektronik sağlık bilgisi erişim denetimleri, denetim kontrolleri ve iletim güvenliği ister. Bir hasta portalı ya da klinisyen ekranı her istekte rol erişimini uygulamalı, kimin neye eriştiğini kaydetmeli ve şifreli bağlantılar kullanmalıdır.",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/security/index.html",
+      "source": "U.S. Department of Health and Human Services"
+    },
+    {
+      "name": "General Data Protection Regulation, Regulation (EU) 2016/679, Articles 7 and 9",
+      "region": "Avrupa Birliği",
+      "changes": "Sağlık verisi özel bir kategoridir; bu yüzden işlemenin 9. maddedeki koşullardan birine dayanması gerekir. Açık rıza bunlardan yalnızca biridir ve bakım çoğu zaman başka bir koşula dayanır. Rızaya dayanıyorsan, geri çekme kontrolü verme kadar kolay olmalıdır; bu yüzden geri çekme denetimi rıza denetiminin yanında olmalı, üç menü derinde olmamalıdır.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Medical Device Regulation, Regulation (EU) 2017/745, Annex VIII Rule 11",
+      "region": "Avrupa Birliği",
+      "changes": "Teşhis ya da tedavi kararlarında kullanılan bilgi veren yazılım tıbbi cihaz olabilir. Ürünün amaçlanan kullanımı bu kapsama giriyorsa, arayüz mevzuatın gerektirdiği etiketleri, uyarıları ve sınırları göstermelidir. Klinik bir skor eklemeden önce düzenleyici sorumluya danışın.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2017/745/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "protected health information",
+      "meaning": "HIPAA kapsamında, bir kişiyi tanımlayan ve bakımına, ödemesine ya da durumuna ilişkin sağlık bilgisi.",
+      "say": "Bir hastayı tanımlayan her değer korunan sağlık bilgisidir; bu yüzden analitik olaylarına girmez."
+    },
+    {
+      "term": "special category data",
+      "meaning": "GDPR'nin sağlık verisi dahil daha sıkı koruduğu veri türleri.",
+      "say": "Sağlık değerleri özel kategori verisidir; bu yüzden rıza ekranı her değer için amacı adlandırır."
+    },
+    {
+      "term": "explicit consent",
+      "meaning": "Tek bir amaca dair, açık, belirli ve geri çekilebilir bir onay.",
+      "say": "Rıza kaydı amacı, metnin sürümünü ve onayın zamanını saklar."
+    },
+    {
+      "term": "reference range",
+      "meaning": "Laboratuvarın, bir test ve popülasyon için tipik kabul ettiği değer aralığı.",
+      "say": "Referans aralığı kodumuzdaki bir sabitten değil, laboratuvar raporundan gelir."
+    },
+    {
+      "term": "unit normalisation",
+      "meaning": "Bir değeri test edilmiş bir fonksiyonla tek bir standart birime çevirmek ve özgün birimi korumak.",
+      "say": "Özgün değeri ve birimi saklarız; yalnızca grafik için normalize ederiz."
+    },
+    {
+      "term": "audit trail",
+      "meaning": "Kimin neye eriştiğini ya da neyi değiştirdiğini, ne zaman ve neden olduğunu gösteren, yalnızca eklenebilen bir kayıt.",
+      "say": "Denetim izini sunucu yazar; böylece tarayıcı onu atlayamaz."
+    },
+    {
+      "term": "FHIR",
+      "meaning": "Sağlık verisini Observation ve Patient gibi kaynaklar olarak alışverişi için HL7 standardı.",
+      "say": "Laboratuvar sonuçları FHIR Observation kaynakları olarak gelir ve ekran birimi değerin kodlamasından okur."
+    },
+    {
+      "term": "minimum necessary",
+      "meaning": "Sağlık bilgisi isteği yalnızca amacın gerektirdiği kadarını kullanmalıdır ilkesi (HIPAA).",
+      "say": "Liste ekranı yalnızca özet alanlarını ister; ayrıntı ekranı gerisini yükler."
+    },
+    {
+      "term": "break-glass access",
+      "meaning": "Belirtilen bir gerekçeyle izin verilen ve sonradan incelenen acil erişim yolu.",
+      "say": "Acil erişim (break-glass) bir gerekçe ister, bunu loglar ve aynı gün bir incelemeciye gönderir."
+    },
+    {
+      "term": "error prevention",
+      "meaning": "Yanlış girişi kaydedilmeden, birimler, sınırlar ve onay ile durduran tasarım.",
+      "say": "Burada hata önleme, hata mesajlarından üstündür; bu yüzden birim girdinin parçasıdır, yanında bir not değildir."
+    },
+    {
+      "term": "release of results",
+      "meaning": "Bir klinisyenin bir sonucun hastaya ulaşmasına izin verdiği zaman; genellikle inceleme sonrasında.",
+      "say": "Yayın durumu ayarlanana kadar sonuç gizlenir ve portal ne zaman görüneceğini gösterir."
+    },
+    {
+      "term": "accessible name",
+      "meaning": "Yardımcı teknolojinin bir denetim için okuduğu metin; etiketinden ve içeriğinden hesaplanır.",
+      "say": "Her grafiğin erişilebilir adı birimini ve tarihini içerir; böylece ekran okuyucu tam okumayı verir."
+    }
+  ],
+  "modules": [
+    {
+      "id": "security",
+      "twist": "Her istek hastayı ve rolü taşır ve sunucu ikisini de kontrol eder. Bir kaydı adlandıran bağlantı, onu göremeyecek bir kullanıcıya bulunamadı döndürmelidir. Oturum zaman aşımı, bir klinikteki paylaşılan cihazı korumalıdır."
+    },
+    {
+      "id": "accessibility",
+      "twist": "Kullanıcılar arasında yaşlı hastalar ve acı çeken ya da ilaç kullanan kişiler vardır; bu yüzden metin ölçeği, hedef boyutu ve kontrast gerekliliklerdir. Grafiklerin, erişilebilir adında birimi ve tarihi içeren bir metin karşılığı olmalıdır."
+    },
+    {
+      "id": "state-data",
+      "twist": "Bir sonucun bir yayın durumu, bir sürümü ve bir birimi vardır; bir düzeltme üzerine yazmaz, yeni bir sürüm oluşturur. Ekran hangi sürümün geçerli olduğunu ve önceki sürümün ne zaman görüldüğünü gösterir."
+    },
+    {
+      "id": "testing",
+      "twist": "Kayıtlı bir değerde birim değiştirmeyi, aralık dışı girişli bir doz alanını, ikinci bir sekmede rıza geri çekmeyi ve bir düzenleme sırasında süresi dolan oturumu test et. Bu yollar bir hastanın zarar görüp görmeyeceğine karar verir."
+    },
+    {
+      "id": "design-judgment",
+      "twist": "Bir sağlık ekranı, bir sayıyı referansı ve sınırları olmadan iyi ya da kötü olarak nitelemez. Düzenli bir yerleşimden çok sade dil önemlidir ve metin yayından önce bir klinisyen tarafından gözden geçirilir."
+    },
+    {
+      "id": "system-design",
+      "twist": "Önce sınırları çiz: hangi veri bölgeden çıkıyor, hangi sistemler denetim logunu tutuyor ve sayfayı hangi satıcı görüyor. Bir sınırdaki hata, diğerlerinde veriyi açığa çıkarmamalıdır."
+    },
+    {
+      "id": "performance",
+      "twist": "Zayıf bağlantıdaki bir hasta bir sonucu okumak için uygulamayı açabilir. Önce özeti yükle, son yayınlanmış sonuçları çevrimdışı okuma için önbelleğe al ve yayın durumunun gizlediği bir sonucu asla önbelleğe alma."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir form vücut ağırlığı ister; bazı kullanıcılar pound yazar, kayıt ise kilogram tutar. Girdiyi, saklanan değer doğru olacak şekilde tasarla.",
+      "strong": "Köşeli parantez içindeki birim gibi bir nota güvenmem, çünkü insanlar onu atlar. Birim girdinin parçası olur: sayının yanında bir segment kontrolü ya da bir seçim kutusu durur, varsayılan kullanıcının yerel ayarını izler ama görünür kalır. Gönderimde değer test edilmiş bir fonksiyonla bir kez dönüştürülür ve özgün değer ile birimiyle birlikte kilogram olarak saklanır. Form, saklanan değeri kullanıcının seçtiği birimde gösterir; böylece onay yazdığıyla eşleşir. Sınırlar dönüşümden sonra uygulanır ve aralık dışı bir değer alanın yanında açık bir mesaj alır. Pound yazmayı, yazdıktan sonra birimi değiştirmeyi ve boş bir değeri test ederim. Ayrıca ekranı bir ekran okuyucuyla kontrol ederim; birim sayıyla birlikte okunsun diye.",
+      "followups": [
+        "Neden değeri bir kez dönüştürüp özgün değeri tutarsın?",
+        "Kullanıcı değeri yazdıktan sonra birimi değiştirirse ne olur?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Bir hasta, mmol/L gösteren bir ölçüm cihazından kan glikozu kaydediyor; grafik ise mg/dL kullanıyor. Okumayı doğru göster ve geçmişi geçerli tut.",
+      "strong": "Okuma, ölçüm cihazının bildirdiği birimi korumalıdır, çünkü sayı tek başına belirsizdir. Özgün değeri, birimi ve okumanın zamanını saklarım ve dönüştürmeyi yalnızca grafik için, ekibin gözden geçirdiği tek ve test edilmiş bir fonksiyonla yaparım. Grafik ekseni tek bir birim taşır; liste her okumayı kendi birimiyle gösterir, böylece hasta cihazın ne dediğini görür. Saklanan değeri yuvarlamam, çünkü yuvarlama geçmişi değiştirir. Referans aralığı, seçilen birim için klinik içerikten gelir ve aralık dışındaki bir okuma aralığıyla etiketlenir. Gösterim biriminin değişimini, farklı bir birim koduyla cihazdan içe aktarılan bir okumayı ve aralığın sınırına yakın bir okumayı test ederim.",
+      "followups": [
+        "Neden yalnızca dönüştürülmüş değeri saklamayasın?",
+        "Uygulamanın tanımadığı bir birim koduna sahip bir okumayı nasıl gösterirsin?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Bir hastane, laboratuvar sonuçları yayınlandığında gösteren bir hasta portalı ve bir semptom kontrol aracı istiyor. Ön yüzün ne yaptığına ve neyin önce düzenleyici incelemeden geçmesi gerektiğine karar ver.",
+      "strong": "İki ürünü ayırırım. Sonuçlar görünümü, klinisyenin zaten yayınladığı veriyi gösterir; portalın işi bunu birimleri, referans aralıklarını, tarihi ve klinisyenlerle birlikte yazılmış sade bir açıklamayla doğru sunmaktır. Bu kapsam bir hasta erişim özelliğidir. Semptom kontrol aracı bir durum ya da sonraki adım için öneri verir; bu yüzden AB yazılım kuralı kapsamında tıbbi cihaz olabilir ve amaçlanan kullanım bir uygunluk değerlendirmesi gerekip gerekmediğini belirler. Aynı ekranda ya da aynı yayın hattında yayımlamazdım. Düzenleyici sorumlu karar verene kadar kontrol aracı kapsam dışıdır ve sonuçlar görünümü kesinlikle bilgilendirici kalır. Veri akışı hastanenin erişim kurallarını izlemeli; portal yalnızca yayınlanmış sonuçları okur ve her görüntülemeyi loglar. Bedeli daha güvenli bir ürün için daha yavaş bir özelliktir ve bunu ürün sahibine yazılı olarak söylerdim.",
+      "followups": [
+        "Kontrol aracı sonra yayınlanırsa neyi göstermesi gerekir?",
+        "Bir sonuç yanlışlıkla yayınlanırsa nasıl ilerlersin?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Bir hasta portalının web ve mobil uygulamasını tasarla: oturum açma, rıza, yayınlanmış laboratuvar sonuçları, ilaç listesi, bakım ekibine güvenli mesajlar ve bir denetim izi.",
+    "requirements": [
+      "Yalnızca yayınlanmış sonuçları, birimleri, referans aralıkları ve tarihleriyle göster",
+      "Rızayı amaç bazında kaydet ve verildiği ekrandan geri çek",
+      "Bir kaydın her görüntülemesini kullanıcı, amaç ve zamanla logla",
+      "Metin ölçeği, kontrast ve ekran okuyucu kullanımı için erişilebilirlik gerekliliklerini karşıla",
+      "Son yayınlanan sonuçları okumak için zayıf bir mobil bağlantıda çalış"
+    ],
+    "decisions": [
+      "Sunucu yalnızca yayınlanmış gözlemleri döndürür; birim kodları ve referans aralıkları laboratuvardandır",
+      "Rıza kayıtları amaç ve sürüm bazında saklanır ve sunucu her veri çağrısından önce bunları okur",
+      "Erişim logu tarayıcıda değil API'de yazılır ve isteğin amaç kodunu taşır",
+      "Ayrıntı görünümleri istek üzerine yüklenir; özet listesi yalnızca gerekli en az alanları kullanır",
+      "Çevrimdışı önbellek, hasta ve sürüme göre anahtarlanmış son yayınlanmış sonuçları tutar ve oturum kapatınca temizlenir"
+    ],
+    "failures": [
+      "Bir sonuç yayından sonra düzeltilir: ekran yeni sürümü gösterir ve önceki bir sürümün var olduğunu belirten bir not çıkar",
+      "Bir mesaj sırasında paylaşılan bir klinik tabletinde oturum sona erer: taslak şifreli tutulur ve kullanıcı yeniden giriş yapmalıdır",
+      "Rıza geri çekilmesi önbelleğe alınmış bir yanıta ulaşmaz: önbellek anahtarı rıza sürümünü içerir, böylece eski veri sunulmaz",
+      "Bir laboratuvar akışında birim kodu eksik: değer birim sağlanmadı olarak gösterilir ve asla tahminle dönüştürülmez"
+    ],
+    "tradeoffs": [
+      "Sunucu tarafı yayın kontrolleri bir çağrı ekler; yayınlanmamış sonuçları her istemciden uzak tutar",
+      "Çevrimdışı önbellek zayıf ağlardaki okuyuculara yardım eder ve oturum kapatılınca doğru temizlenmelidir",
+      "Amaç bazında rıza hastaya kontrol verir ve her veri çağrısının rıza durumunu denetlemesini sağlar"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Birimler ve referans aralıkları için sade dilde açıklamalar taslağı yazmak; klinisyen incelemesi için",
+      "Eksik etiketler, duyurulmayan hatalar ve çok küçük hedefler için bir formu incelemek",
+      "Bilinen değerlerle birim dönüşümü test durumları yazmak; bir klinisyenin incelemesi için"
+    ],
+    "never": [
+      "Hasta adları, doğum tarihleri, adresler, kimlik numaraları ya da sigorta numaraları",
+      "Gerçek laboratuvar değerleri, tanılar, reçeteler ya da klinik notlar",
+      "Gerçek personeli ya da hastaları adlandıran denetim logları ya da erişim kayıtları"
+    ],
+    "prompt": "Bir hasta portalı için React ile yazılmış bir laboratuvar sonucu ekranını inceliyorsun. Bağlam: her gözlem bir değer, bir birim kodu, bir referans aralığı ve bir yayın durumu taşıyan bir FHIR Observation kaynağından gelir. Ekran yalnızca yayınlanmış sonuçları gösterir. Bir düzeltme yeni bir sürüm oluşturur. Bazı sonuçların birim kodu yoktur. Aşağıdaki tüm hasta verileri ve değerleri uydurmadır.\n\n[sonuç listesi bileşenini, ayrıntı bileşenini ve birim yardımcısını yapıştır]\n\nÖnce bir sonucun olabileceği durumları listele: yayınlandı, düzeltildi, birim eksik, referans aralığı eksik ve ayrıntı açıkken süresi dolan oturum. Sonra yayınlanmamış bir değeri gösterebilecek, birim kodu olmadan dönüştürebilecek, birimi olmayan bir sayı gösterebilecek, bir düzeltmeyi gizleyebilecek ya da sayfa başlığına ya da bir olaya bir hasta adı koyabilecek her yeri bul. Kodda görebildiğin her kontrolün metin boyutunu ve hedef boyutunu da kontrol et. Her bulgu için tam satırı, yeniden üretme adımlarını ve en küçük düzeltmeyi ver. Bileşeni yeniden yazma. Kod sana gerekli bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Birim kodu olmayan bir sonuç yükle ve birim sağlanmadı olarak gösterdiğini kontrol et",
+      "Bilinen bir değeri yardımcıyla mmol/L ve mg/dL arasında dönüştür ve bir klinisyenin tablosuyla karşılaştır",
+      "Sistem metin boyutunu en büyük ayara getir ve hiçbir metnin kesilmediğini kontrol et",
+      "Sayfa başlığını ve analitik olaylarını herhangi bir hasta adı ya da kimliği için kontrol et"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Bir sağlık kaydında bir değer ve birimi neden birlikte saklanmalıdır?",
+      "level": "junior",
+      "listening": "Aday, birimi olmayan bir sayının büyük bir katsayıyla yanlış olabileceğini bilir.",
+      "answer": "Tek başına bir sayı belirsizdir. 5,5 mmol/L'de normal bir değerdir, ama aynı rakamlar mg/dL'de tehlikeli derecede düşük bir okuma olurdu. Bu yüzden her değer birim koduyla saklanır ve ekran birimi her seferinde sayının yanında gösterir. Gösterimin başka bir birime ihtiyacı olduğunda tek ve test edilmiş bir fonksiyonla dönüştürürüm ve özgün değeri değiştirmeden tutarım. Bir değerin birim kodu yoksa, birim olmadığını gösteririm ve birim tahmin etmem. Okumanın zamanını da kaydederim, çünkü tarihi olmayan bir değeri yorumlamak zordur. Her dönüşümü, bir klinisyenin doğruladığı bilinen değerlere karşı test ederim.",
+      "followups": [
+        "Özgün değeri neden değiştirmeden tutarsın?",
+        "Bir birim kodu eksik olduğunda ne gösterirsin?"
+      ],
+      "redflags": [
+        "Çıplak bir sayı saklar ve birimi bir etiketle ekler",
+        "Birimi değerin büyüklüğünden tahmin eder"
+      ]
+    },
+    {
+      "q": "Bir kullanıcı verisinin bir kullanımı için rızasını geri çeker. Arayüz ve arka uç ne yapmalı?",
+      "level": "junior",
+      "listening": "Geri çekme rıza vermek kadar kolaydır ve gelecekteki işleme için geçerli olur.",
+      "answer": "Geri çekme, rıza vermek kadar kolay olmalıdır; bu yüzden denetim, değiştirdiği rızanın yanında durur, derin bir menüde değil. Kullanıcı geri çektiğinde sunucu değişikliği zamanı ve rıza metninin sürümüyle kaydeder. O andan itibaren her veri çağrısı, o amaç için veri döndürmeden önce rıza durumunu kontrol eder. Önbellekler rıza sürümüne uymalıdır; böylece geri çekmeden sonra eski bir yanıt veri sızdırmaz. Ekran daha önce neyin paylaşıldığını söylemelidir, çünkü geri çekme gelecekteki işlemeyi durdurur, geçmişi geri almaz. Geri çekmeyi ikinci bir sekmede ve değişiklikten önce yapılmış önbelleğe alınmış bir yanıtla test ederim.",
+      "followups": [
+        "Geri çekme, daha önce paylaşılmış veriyi siler mi?",
+        "Önbelleğin geri çekmeden sonra veri sunmasını nasıl engellersin?"
+      ],
+      "redflags": [
+        "Geri çekmeyi yalnızca hesap ayarlarında gizler",
+        "Geri çekmenin geçmiş işlemeyi sildiğini varsayar"
+      ]
+    },
+    {
+      "q": "Bir hasta bir formda bir semptomu bildirebilmeli. Ekibin her alanı sıkı biçimde doğrulamak istiyor. Kuralları nasıl belirlersin?",
+      "level": "mid",
+      "listening": "Gerçek bir acil durumu engellemeden hata önleme ve sınırların klinisyen sahipliği.",
+      "answer": "Sıkı doğrulama gerçek bir acil durumu gizleyebilir. Olağan aralığın dışındaki bir değer doğru olabilir ve kötü hisseden bir hasta bunu bildirmekten engellenmemelidir. Bu yüzden imkânsız değerleri olağandışı değerlerden ayırırım. Negatif bir yaş gibi imkânsız bir değer net bir mesajla reddedilir. Olağandışı bir değer görünür bir uyarı ve onay isteğiyle kabul edilir; mesaj endişeliyse hastaya ne yapacağını söyler. Sınırlar ve metin geliştiricilerden değil, klinisyenlerden gelir. Form birimi girdinin parçası olarak kullanır, etiketler görünür kalır ve alanın yanındaki hata mesajları ekran okuyucuya duyurulur. Her sınırın kenarındaki bir değeri ve serbest metinde, açık bir talimata yönlendirilmesi gereken bir acil durum ifadesini test ederim.",
+      "followups": [
+        "Her alanın sınırlarını kim onaylar?",
+        "Uyarıyı yok sayan bir hastayla form ne yapar?"
+      ],
+      "redflags": [
+        "Olağan dışı her değeri engeller",
+        "Doğrulamayı yalnızca geliştirici kararı sayar"
+      ]
+    },
+    {
+      "q": "Hasta sonucu okuduktan sonra laboratuvar bir sonucu düzeltti. Durumu ve bildirimi nasıl tasarlarsın?",
+      "level": "mid",
+      "listening": "Sürümlü sonuçlar, görünür bir bildirim ve üzerine yazmayan bir denetim izi.",
+      "answer": "Bir düzeltme sonucun üzerine yazmamalıdır, çünkü önceki sürüm bakım ve kayıt için önemli olabilir. Sunucu her sürümü zamanı ve nedeniyle birlikte saklar. Hasta geçerli sürümü görür ve sonucun düzeltildiğini, düzeltme tarihiyle birlikte bildiren bir not çıkar. Bu not endişe verici bir dil kullanmaz ve neyin değiştiğini bir klinisyenin gözden geçirdiği sade sözlerle açıklar. Hasta önceki değeri okumuşsa denetim izi görüntülemenin gerçekleştiğini kaydeder. Düzeltme geldiğinde önbellek önceki sürümü atmalıdır; böylece eski sayı çevrimdışıyken sunulmaz. Birimi değiştiren bir düzeltmeyi, ayrıntı ekranı açıkken gelen bir düzeltmeyi ve önbelleğe alınmış bir sonuçtaki düzeltmeyi test ederim.",
+      "followups": [
+        "Uygulama kapalıysa hasta düzeltmeden nasıl haberdar olur?",
+        "Denetim izi önceki görüntülemeyi ne kaydeder?"
+      ],
+      "redflags": [
+        "Değeri yerinde üzerine yazar",
+        "Herhangi bir bildirim olmadan düzeltilmiş değeri gösterir"
+      ]
+    },
+    {
+      "q": "Portalın bir satıcının bulutu üzerinde çalışıyor ve klinik verinin tek bir bölgede tutulmasını istiyor. Ön yüz neyi değiştirmeli, neyi kontrol etmez?",
+      "level": "senior",
+      "listening": "Sınırı mimari ve sözleşmeler belirler; ön yüz veriyi bu sınırın ötesine sızdırmamalıdır.",
+      "answer": "Bölgeyi, verinin nerede saklanıp işlendiği ve hangi satıcıların ona dokunduğu belirler. Ön yüz yalnızca tarayıcının ne gönderip sakladığını kontrol eder. Bu yüzden önce sınırı çizerek başlarım. Sayfa script'lerini kendi kaynağından yüklemeli ve hasta kimliklerini analitiğe ya da üçüncü taraf bir widget'a göndermemelidir. Hata raporlama, veri tarayıcıdan çıkmadan önce hasta verisini temizlemelidir. Önbellekler ve çevrimdışı depolama cihazda yaşar; bu yüzden oturum kapatılınca temizlenmelidir. Bölge ve alt işleyiciler sözleşmeden ve veri işleme sözleşmesinden gelir; mühendislik bunu test ortamındaki giden isteklerin listesiyle doğrular. Bölgeyi tarayıcıdan garanti edemem. İhtiyacım olan kanıt, satıcının işleme kaydı ve hiçbir hasta verisinin bölgeden çıkmadığını gösteren bir ağ izidir.",
+      "followups": [
+        "Yayından önce giden istekleri nasıl kontrol edersin?",
+        "Bir satıcının widget'ı kullanılmak zorunda olduğunda ne yaparsın?"
+      ],
+      "redflags": [
+        "Ön yüzün kontrol edemediği bir veri bölgesi vaat eder",
+        "Varsayılan olarak tanımlayıcıları analitiğe gönderir"
+      ]
+    },
+    {
+      "q": "Bir klinisyen, ekrandaki risk skorunun bir hasta tarafından normal bir sonuç olarak okunduğunu bildiriyor. Nasıl araştırırsın ve tasarım neyi değiştirir?",
+      "level": "senior",
+      "listening": "Yalnızca koda değil, gösterime, etiketlemeye ve popülasyona bakan bir güvenlik araştırması.",
+      "answer": "Bunu bir güvenlik bildirimi olarak ele alırım. Önce aynı verilerle ekranı yeniden üretir ve hastanın ne göreceğini okurum: sayı, renk, etiket, tarih ve sınırların görünür olup olmadığı. Sonra skorun yöntemini ve için yapıldığı popülasyonu kontrol ederim; çünkü popülasyonunun dışında kullanılan bir skor, kod doğru olsa bile yanıltabilir. Yalnızca renkle kullanılan bir şeyi, değerlendirilmedi için eksik bir etiketi ve bir ekran okuyucunun atlayacağı bir metni ararım. Cevap amaçlanan kullanımı değiştirebileceği için düzenleyici sorumluyu ve klinik güvenlik sorumlusunu dahil ederim. Tasarım değişikliği, skorun yöntemini, tarihini ve sınırlarını sayının yanında göstermek ve yazılımın değerlendiremediği her değeri değerlendirilmedi olarak etiketlemektir. Raporu kapatan kanıt, yalnızca geçen bir birim testi değil, hastalar ve klinisyenlerle yapılan bir kullanılabilirlik kontrolüdür.",
+      "followups": [
+        "Bir güvenlik raporu açıldığında kime haber verilmeli?",
+        "Skor başka bir popülasyon için yapılmışsa neyi değiştirirsin?"
+      ],
+      "redflags": [
+        "Popülasyonu kontrol etmeden metni düzeltir",
+        "Geçen bir teste dayanarak raporu kapatır"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "HIPAA for Professionals",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/index.html",
+      "source": "U.S. Department of Health and Human Services",
+      "why": "Klinik ve hasta yazılımlarına uygulanan HIPAA kurallarına birincil giriş noktası."
+    },
+    {
+      "title": "HL7 FHIR Release 4",
+      "url": "https://hl7.org/fhir/R4/",
+      "source": "HL7",
+      "why": "Birimler ve durumla sağlık değerlerini taşıyan Observation gibi standart kaynaklar."
+    },
+    {
+      "title": "Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "source": "W3C",
+      "why": "Bir hasta ekranının karşılaması gereken metin ölçeklendirme, kontrast, hedef boyutu ve hata belirleme ölçütleri."
+    },
+    {
+      "title": "Understanding error identification",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+      "source": "W3C",
+      "why": "Bir kullanıcıya hatanın nerede olduğunu ve nasıl düzeltileceğini sade sözlerle söylemenin anlamı."
+    }
+  ]
+}

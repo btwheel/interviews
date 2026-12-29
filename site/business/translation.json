@@ -1,0 +1,83 @@
+{
+  "id": "translation",
+  "title": "Translation and localisation",
+  "line": "Make texts and products work in another language, and take responsibility for what they say.",
+  "sell": "Translation with review, or localisation of a shop, an app or a manual: words, units, dates, payment terms and tone. The buyer is a company selling abroad whose machine text confuses buyers. You remove mistakes that cost orders or cause harm.",
+  "now": "Machine translation produces a first draft of most ordinary text, and a person post-edits it. Raw output is free, so the paid part is checking meaning, terminology and fit for the market, plus handling formats. Certified, legal or medical translation may require qualifications.",
+  "fit": {
+    "good": [
+      "You write very well in your target language and read the source deeply.",
+      "You know one field, such as software, tourism or machinery.",
+      "You keep terminology consistent and accept careful, slow reading."
+    ],
+    "bad": [
+      "You translate into a language you write weakly.",
+      "You deliver machine output unread."
+    ]
+  },
+  "money": {
+    "how": "You charge per word, per hour for post-editing or per project for localisation. Costs are tools, your review time, a second reader and insurance. Price light review and full review differently and say which one it is.",
+    "first": "A paid sample, such as a product catalogue page or help article, reviewed to publishing quality."
+  },
+  "test": {
+    "do": [
+      "Pick one field and language pair and find ten companies whose translated pages contain clear errors.",
+      "Note three errors on one page and why a buyer would be confused.",
+      "Send them with the corrected page: here are three fixes, I can review your next ten pages for [price].",
+      "Deliver a paid sample with a glossary of the terms you chose."
+    ],
+    "pass": "A company pays for the sample and asks for the next batch or a monthly volume.",
+    "stop": "They only compare you with free machine output and will not pay for review."
+  },
+  "steps": [
+    { "title": "First paid sample", "do": "Translate a small set and list every decision about terms.", "ai": "Gives a draft and flags repeated terms.", "you": "Reads against the source and rewrites what is stiff." },
+    { "title": "Build the term list", "do": "Agree a glossary and short style notes with the client.", "ai": "Extracts candidate terms from their documents.", "you": "Decides each term and gets approval." },
+    { "title": "Review routine", "do": "Check numbers, names, units and links in every single delivery.", "ai": "Compares source and target for missing figures.", "you": "Reads the final text in the real layout." },
+    { "title": "Localise the product", "do": "Add formats, currency, date rules and tests of screen text.", "ai": "Extracts strings and translates a draft.", "you": "Tests in the app or shop as a buyer would." },
+    { "title": "Add a second linguist", "do": "Work with a second reviewer for important or unfamiliar language.", "ai": "Highlights differences between your version and theirs.", "you": "Chooses and pays a fair rate." },
+    { "title": "Small agency", "do": "Keep vetted linguists, one glossary per client and a delivery calendar.", "ai": "Prepares drafts and runs the consistency checks.", "you": "Answers for the quality and for confidentiality." }
+  ],
+  "trust": [
+    { "title": "Say what level you deliver", "how": "State whether text was light edited or fully reviewed, and who reviewed it." },
+    { "title": "Show your decisions", "how": "Send a short note on hard terms and open questions instead of hiding doubt." },
+    { "title": "Protect their text", "how": "Say which translation tools receive the text and whether it is kept or used for training." }
+  ],
+  "numbers": [
+    { "name": "Words per hour", "how": "Words delivered divided by all working hours on them.", "trap": "Pushing the number up with light review raises errors the client finds later." },
+    { "name": "Error reports", "how": "Client or reader corrections per thousand words.", "trap": "Silence can mean nobody read the text, not that it was right." },
+    { "name": "Repeat volume", "how": "Words from returning clients divided by all words.", "trap": "One giant client can hide that you have no others." }
+  ],
+  "words": [
+    { "term": "Post-editing", "meaning": "Correcting machine translation to a required quality." },
+    { "term": "Glossary", "meaning": "The agreed translation of each important term." },
+    { "term": "Translation memory", "meaning": "A store of earlier translated sentences for reuse." },
+    { "term": "Localisation", "meaning": "Adapting content to a market: language, units, payment and habits." },
+    { "term": "Source and target", "meaning": "The language you translate from and into." },
+    { "term": "Sworn translation", "meaning": "A translation certified by an authorised translator for official use." },
+    { "term": "Back translation", "meaning": "Translating the result back to compare meaning." },
+    { "term": "String", "meaning": "A piece of text inside software that is translated separately." }
+  ],
+  "risks": [
+    { "title": "Price falls to machine level", "how": "You sell generic words. Early sign: clients ask only for the cheapest rate." },
+    { "title": "A serious meaning error", "how": "A dose or a warning is wrong. Early sign: you did not read the source for numbers." },
+    { "title": "Leaked confidential text", "how": "A free tool kept a contract. Early sign: you never read its data terms." },
+    { "title": "One language pair dries up", "how": "Demand for your pair drops. Early sign: fewer requests for three months." }
+  ],
+  "ai": {
+    "helps": "It drafts, proposes several wordings, explains a hard source sentence, extracts terms and checks numbers and consistency across files.",
+    "breaks": "It drops a negation, smooths over a source error, mixes formal and informal address and invents a term. It does not know your client's house style or local law wording.",
+    "prompt": "Act as a strict reviewer in [target language] for [field]. Do not praise.\n\nSource: [text]. My translation: [text]. Audience: [who]. Glossary: [terms].\n\nAsk about unclear meaning first. Then: 1. list meaning errors with the source phrase; 2. list missing numbers, names or negations; 3. mark unnatural phrases and give one alternative; 4. say which sentences a specialist should confirm. Do not rewrite everything. If you are not sure of a meaning, say so and ask me, and do not guess.",
+    "check": [
+      "Compare every number, unit, date and negation with the source yourself.",
+      "Read the final text in its real layout on a phone.",
+      "Confirm that the tool's data terms allow this client's text."
+    ]
+  },
+  "law": "Some documents need a certified or sworn translator, and rules differ by country and court. Client texts may contain personal or secret data, so agree on tools and confidentiality in writing. Get professional insurance for high-risk fields. Study material, not legal advice.",
+  "jobs": ["content-designer", "content-marketer", "customer-support-specialist"],
+  "sources": [
+    { "title": "US Bureau of Labor Statistics: interpreters and translators", "url": "https://www.bls.gov/ooh/media-and-communication/interpreters-and-translators.htm", "why": "Describes post-editing and an honest, slow job outlook.", "evidence": "which translators then review in a process called post-editing" },
+    { "title": "DeepL docs: glossaries", "url": "https://developers.deepl.com/docs/customize/managing-glossaries", "why": "How to force the agreed terms in a machine draft.", "evidence": "Glossaries let you specify exact translations for words and short phrases" },
+    { "title": "DeepL: data security", "url": "https://www.deepl.com/en/pro-data-security", "why": "The kind of data terms to read before you paste client text.", "evidence": "DeepL adheres to the GDPR" }
+  ]
+}

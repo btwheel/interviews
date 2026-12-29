@@ -1,0 +1,273 @@
+{
+  "id": "cache-stampede",
+  "kind": "performance",
+  "title": "Her saat başında takılan ürün sayfası",
+  "level": "senior",
+  "minutes": 25,
+  "from": "Nadia, platform lideri",
+  "modules": [
+    "caching",
+    "reliability"
+  ],
+  "brief": "Her saat başında, tam saatte veritabanı yükselir ve ürün sayfaları yaklaşık yirmi dakika yavaşlar. Gece yarısı bir iş bütün katalog anahtarlarını aynı anda doldurur ve her anahtar tam bir saat yaşar. Grafikleri ve cache kodunu oku. 01:00'de ne olduğunu ve cache'in ne yapması gerektiğini anlat.",
+  "files": [
+    {
+      "path": "cache.ts",
+      "lang": "ts",
+      "code": [
+        "const TTL_MS = 60 * 60 * 1000",
+        "const entries = new Map<string, { value: unknown; expires: number }>()",
+        "",
+        "export async function cached<T>(key: string, load: () => Promise<T>, now = Date.now()): Promise<T> {",
+        "  const hit = entries.get(key)",
+        "  if (hit && hit.expires > now) return hit.value as T",
+        "  const value = await load().catch(() => null)",
+        "  entries.set(key, { value, expires: now + TTL_MS })",
+        "  return value as T",
+        "}"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "name": "Database queries per second, catalog",
+      "unit": "per s",
+      "points": [
+        800,
+        790,
+        810,
+        6400,
+        7900,
+        5200,
+        1600,
+        850,
+        820,
+        800,
+        810,
+        795
+      ],
+      "mark": 3,
+      "note": "00:45 ile 01:40 arasında her beş dakikada bir nokta. Kesikli çizgi saat başını gösteriyor."
+    },
+    {
+      "name": "Cache hit rate",
+      "unit": "%",
+      "points": [
+        98,
+        98,
+        97,
+        61,
+        40,
+        55,
+        88,
+        97,
+        98,
+        98,
+        98,
+        98
+      ],
+      "mark": 3,
+      "note": "Aynı beş dakikalık noktalar. Oran saat başında düşüyor ve 01:20'ye kadar normale dönüyor."
+    },
+    {
+      "name": "Product page p99",
+      "unit": "ms",
+      "points": [
+        180,
+        175,
+        182,
+        1900,
+        2600,
+        1400,
+        420,
+        190,
+        185,
+        180,
+        182,
+        178
+      ],
+      "mark": 3,
+      "note": "Aynı beş dakikalık noktalar."
+    }
+  ],
+  "logs": [
+    "01:00:00 WARN  db     pool 40 of 40 connections busy, 212 waiting",
+    "01:00:01 WARN  db     slow query 2210 ms SELECT id, name, price FROM products WHERE category_id = 12",
+    "01:00:01 WARN  db     same query 186 times in the same second",
+    "01:00:03 INFO  http   GET /catalog/home 200 1840 ms",
+    "01:00:04 ERROR http   GET /catalog/home 504 10000 ms",
+    "01:00:09 INFO  http   GET /catalog/home 200 2720 ms",
+    "01:20:00 INFO  db     pool 9 of 40 connections busy"
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "cache.ts'i grafikler açıkken oku. Hangi satırlar sıçramaya neden oluyor, hangileri onu uzatıyor?",
+      "issues": [
+        {
+          "file": "cache.ts",
+          "at": "const hit = entries.get(key)",
+          "severity": "blocker",
+          "title": "Yolda paylaşılan bir yükleme yok",
+          "why": "Sıcak bir anahtarın süresi dolduğunda, ilk yükleme bitmeden gelen her istek sorgunun kendi kopyasını başlatır. Loglarda aynı sorgu bir saniyede 186 kez görünüyor.",
+          "fix": "Her anahtar için tek bir bekleyen promise tut ve çağıranların hepsi o promise'i beklesin."
+        },
+        {
+          "file": "cache.ts",
+          "at": "const TTL_MS = 60 * 60 * 1000",
+          "severity": "major",
+          "title": "Her anahtarın süresi aynı anda doluyor",
+          "why": "Anahtarlar aynı bir saatlik TTL ile birlikte doldurulduğu için hepsi saat başında birlikte sona erer. Sıçrama, saat boyunca yayılmak yerine bütün kataloğa bir anda iner.",
+          "fix": "TTL'e jitter ekle, örneğin bir saatin yüzde 90 ile 110'u arasında bir değer."
+        },
+        {
+          "file": "cache.ts",
+          "at": "entries.set(key, { value, expires: now + TTL_MS })",
+          "severity": "major",
+          "title": "Başarısız yükleme null olarak cache'leniyor",
+          "why": "Veritabanından gelen tek bir timeout null kaydeder ve her okuyucu, giriş süresi dolana kadar boş bir sayfa görür. Bu bir yeniden deneme değil, bir saat sürer.",
+          "fix": "Yalnızca loader'ın döndürdüğü bir değeri sakla. Başarısız bir yükleme hiçbir şey bırakmamalı."
+        },
+        {
+          "file": "cache.ts",
+          "at": "const value = await load().catch(() => null)",
+          "severity": "major",
+          "title": "Başarısız bir yenileme eski değeri atıyor",
+          "why": "Sayfanın bir dakika önce iyi verisi vardı. Yenileme başarısız olunca onu null ile değiştirmek katalog için yanlış bir seçim: eski değeri sunmak daha güvenli.",
+          "fix": "Yenileme başarısız olduğunda varsa eski değeri döndür, yalnızca hiç yoksa hatayı yeniden fırlat."
+        }
+      ],
+      "clean": [
+        {
+          "file": "cache.ts",
+          "at": "const entries = new Map<string, { value: unknown; expires: number }>()",
+          "why": "Süreyi değerin yanında tutmak, okumanın tek bir arama olmasını sağlar. Zamanlayıcı da temizleme işi de gerekmez."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Sıçrama bitti ama aynı anahtarlar 02:00'de yine sona erecek. Neyi değiştirirsin?",
+      "options": [
+        {
+          "text": "Her anahtar için tüm çağıranlar arasında tek bir yükleme paylaş ve süreyi jitter ile yay",
+          "verdict": "best",
+          "why": "Süre dolduğu andaki fan-out'u kaldırır ve yeniden yüklemeleri zamana yayar. İki nedeni de koddan düzeltir."
+        },
+        {
+          "text": "Yük bekleyen isteklerden kurtulsun diye bir süre eski değeri sun",
+          "verdict": "ok",
+          "why": "Doğru yön, ama yükleme paylaşılmazsa yeniden yüklemeler yine dağılır. Bunu paylaşılan yüklemenin üstüne ekle."
+        },
+        {
+          "text": "Sıçrama daha seyrek olsun diye TTL'i bir güne çıkar",
+          "verdict": "bad",
+          "why": "Anahtarlar yine birlikte sona erer ve null olarak saklanan her başarısız yükleme bir gün boyunca kalır."
+        },
+        {
+          "text": "Sıçrama daha fazla sunucuya insin diye iki read replica ekle",
+          "verdict": "bad",
+          "why": "Aynı anahtarlar yine aynı saniyede yeniden yüklenir ve replikalar aynı kalabalığı görür."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "createCache'i yaz. Her anahtar için aynı anda tek yükleme, jitter'lı süre, cache'lenmeyen hatalar ve yeniden yükleme başarısız olunca eski değer.",
+      "file": "create-cache.ts",
+      "exports": [
+        "createCache"
+      ],
+      "starter": [
+        "type Load<T> = (key: string) => Promise<T>",
+        "",
+        "export function createCache<T>(load: Load<T>, now: () => number) {",
+        "  const entries = new Map<string, { value: T; expires: number }>()",
+        "  return {",
+        "    async get(key: string): Promise<T> {",
+        "      const hit = entries.get(key)",
+        "      if (hit && hit.expires > now()) return hit.value",
+        "      const value = (await load(key).catch(() => null)) as T",
+        "      entries.set(key, { value, expires: now() + 60 * 60 * 1000 })",
+        "      return value",
+        "    },",
+        "  }",
+        "}"
+      ],
+      "solution": [
+        "type Load<T> = (key: string) => Promise<T>",
+        "type Entry<T> = { value: T; expires: number }",
+        "",
+        "const TTL_MS = 60 * 60 * 1000",
+        "",
+        "export function createCache<T>(load: Load<T>, now: () => number) {",
+        "  const entries = new Map<string, Entry<T>>()",
+        "  const loading = new Map<string, Promise<T>>()",
+        "",
+        "  const reload = (key: string) => {",
+        "    const pending = load(key).then((value) => {",
+        "      entries.set(key, { value, expires: now() + TTL_MS * (0.9 + 0.2 * Math.random()) })",
+        "      return value",
+        "    })",
+        "    loading.set(key, pending)",
+        "    const clear = () => loading.delete(key)",
+        "    pending.then(clear, clear)",
+        "    return pending",
+        "  }",
+        "",
+        "  return {",
+        "    async get(key: string): Promise<T> {",
+        "      const hit = entries.get(key)",
+        "      if (hit && hit.expires > now()) return hit.value",
+        "      try {",
+        "        return await (loading.get(key) ?? reload(key))",
+        "      } catch (error) {",
+        "        if (hit) return hit.value",
+        "        throw error",
+        "      }",
+        "    },",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "On paralel okuma tek bir yükleme yapar",
+          "code": "let calls = 0; const c = createCache(async (k) => { calls++; await sleep(10); return k }, () => 0); await Promise.all(Array.from({ length: 10 }, () => c.get('a'))); eq(calls, 1)"
+        },
+        {
+          "name": "Başarısız yükleme saklanmaz",
+          "code": "let calls = 0; let fail = true; const c = createCache(async () => { calls++; if (fail) throw new Error('down'); return 'v' }, () => 0); await c.get('a').catch(() => {}); fail = false; eq(await c.get('a'), 'v'); eq(calls, 2)"
+        },
+        {
+          "name": "Farklı anahtarlar ayrı yüklenir",
+          "code": "const seen = []; const c = createCache(async (k) => { seen.push(k); await sleep(5); return k.toUpperCase() }, () => 0); const [x, y] = await Promise.all([c.get('a'), c.get('b')]); eq(seen.sort(), ['a', 'b']); eq([x, y], ['A', 'B'])"
+        },
+        {
+          "name": "Başarısız yenileme eski değeri sunar",
+          "code": "let t = 0; let fail = false; const c = createCache(async () => { if (fail) throw new Error('down'); return 'old' }, () => t); eq(await c.get('a'), 'old'); t = 100000000000; fail = true; eq(await c.get('a'), 'old')"
+        }
+      ],
+      "hints": [
+        "Yükleme sürerken aynı anahtarın her çağıranı arasında ne paylaşılmalı?",
+        "Yükleme başarısız olursa cache eski haline dönmeli. Yenileme başarısız olduğunda döndürülecek ne var?"
+      ],
+      "note": "Paylaşılan promise kalabalığı durduruyor. Jitter, anahtarların yine birlikte sona ermesini engelliyor. Gerçek bir cache ayrıca boyut sınırına ve kullanılmayan anahtarların tahliyesine ihtiyaç duyar. Bu taslak onları atlıyor."
+    },
+    {
+      "type": "answer",
+      "say": "Değişiklik çıktı. Nöbetçi lidere neyi, ne kadar süre izleyeceğini ne diye söyleyeceksin?",
+      "points": [
+        "Saat başı etrafında her dakika katalog için veritabanı sorgusu sayısı",
+        "Anahtar başına başlatılan yükleme sayısı, aynı anda bir tane olmalı",
+        "Saat başındaki cache isabet oranı",
+        "Ürün sayfası p99 ve hata oranı",
+        "Geri alma kuralı"
+      ],
+      "model": "Değişiklikten sonra 00:50 ile 01:30 arasında katalog için veritabanı sorgularını dakika dakika izlerim. Sıçrama ya yok olmalı ya da küçük ve yayılmış olmalı. Anahtar başına başlatılan yüklemelerin de aynı anda tek olması gerekir. Cache isabet oranı saat boyunca yaklaşık yüzde 98'de kalmalı. Ürün sayfası p99 değeri yaklaşık 200 milisaniyede kalmalı. Eski yanıtlar için bir alarm isterim, çünkü her biri veritabanının hata verdiği anlamına gelir. Yayından sonra p99 ya da hata oranı artarsa önce geri alırız, sonra araştırırız."
+    }
+  ],
+  "debrief": {
+    "strong": "Sıçramayı, aynı anahtarı aynı anda yeniden kuran birçok çağıran olarak okur, arkasındaki dört satırı adlandırır ve değişiklikten sonra yalnızca bir dakikaya değil, saatin tamamına bakar.",
+    "weak": "Veritabanını ölçekler, kodu değiştirmeden TTL'i düşürür ya da isabet oranı geri gelmediği halde sorunu çözülmüş sayar."
+  }
+}

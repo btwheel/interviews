@@ -1,0 +1,91 @@
+{
+  "oneLine": "Skill, tek ve tekrar eden bir prosedürün, kendi kuralları ve şablonlarıyla birlikte bulunduğu bir klasördür. Yalnızca bir görev ihtiyaç duyduğunda yüklenir.",
+  "know": [
+    "Açıklama, asistanın onu kullanıp kullanmayacağına karar vermek için okuduğu metindir.",
+    "Gövde ve referans dosyaları yalnızca bir adım onlara ihtiyaç duyduğunda yüklenir.",
+    "Skill, uzun bir prompt değildir; tekrar eden adımlara ihtiyacı vardır."
+  ],
+  "learn": [
+    "Açıklamayı bir meslektaşın yazacağı kelimelerle yaz.",
+    "Yazma skill'lerinin hepsinin işaret ettiği tek bir ses dosyası tut.",
+    "Paylaşmadan önce betikler dahil klasörün tamamını oku.",
+    "Geçen ayın verisiyle test et ve çıktıdaki dönemi kontrol et."
+  ],
+  "why": {
+    "problem": "Aylık bir rapor her seferinde yapıştırılan bir prompt'tan üretiliyor. Biri bir adımı unutuyor, ton kayıyor ve geçen ayın rakamları bu ayın raporunda çıkıyor.",
+    "fix": "Prosedür, şablonu ve ses dosyasıyla birlikte tek bir skill klasöründe durur. Çalıştırma sırasında dışa aktarımı okur ve dönemi yazdırır; böylece eski veri hemen görünür.",
+    "useWhen": [
+      "Bir prosedür her hafta ya da ay tekrarlanıyor",
+      "Birkaç görev aynı tonu ya da şablonu gerektiriyor",
+      "Bir iş akışını bir meslektaşla paylaşırken",
+      "Başka bir yerden indirilmiş bir skill'i gözden geçirirken"
+    ]
+  },
+  "flow": {
+    "title": "Bir skill nasıl kullanılır",
+    "steps": [
+      {
+        "label": "Klasör",
+        "note": "SKILL.md prosedürü, yanında şablonlar ve betiklerle birlikte tutar",
+        "icon": "doc"
+      },
+      {
+        "label": "Başlangıç",
+        "note": "Önce yalnızca ad ve açıklama yüklenir",
+        "icon": "clock"
+      },
+      {
+        "label": "Eşleşme",
+        "note": "Açıklamaya uyan bir istek skill'i tetikler",
+        "icon": "search"
+      },
+      {
+        "label": "Yükleme",
+        "note": "Gövde yüklenir, bir adım gerektirdiğinde referans dosyaları da yüklenir",
+        "icon": "code"
+      },
+      {
+        "label": "Kontrol",
+        "note": "Çıktı kullanılmadan önce dışa aktarımla karşılaştırılarak doğrulanır",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Bir prosedür tekrar ettiğinde skill kurmaya değer; açıklaması, hiç çalışıp çalışmayacağını belirler.",
+  "cheat": [
+    {
+      "q": "Yüklü olduğu hâlde bir skill neden hiç çalışmaz?",
+      "a": "Açıklaması muhtemelen kimsenin yazmadığı bir iç kavramı adlandırıyor, bu yüzden asistan onu hiçbir isteğe eşleştirmiyor. Ne ürettiğini söyleyecek ve bir meslektaşın gerçekten kullanacağı ifadeleri listeleyecek şekilde yeniden yazardım; sonra bu ifadelerin üçüyle test ederdim."
+    },
+    {
+      "q": "Ana dosyaya neler girer, neler başka yerde durur?",
+      "a": "Ana dosya, her zaman geçerli olan adımları ve kuralları tutar. Uzun şablonlar, örnekler ve marka sesi ayrı dosyalara girer ve yalnızca bir adım onlara ihtiyaç duyduğunda yüklenir. Şişkin bir ana dosya, skill'e gerek olmasa bile her çalıştırmada bağlamı doldurur."
+    },
+    {
+      "q": "Bir skill'in betiği dosyaları neden yalnızca tek bir yere yazmalı?",
+      "a": "Soru sormadan dosyaların üzerine yazan bir betik işi yok edebilir. Yalnızca prosedürün belirttiği yere yazmasını ve önce bir test çalıştırmasında neyi değiştireceğini göstermesini isterim. Dar yazma izni, bir hatayı küçük ve geri almayı kolay tutar."
+    },
+    {
+      "q": "Bir skill ne zaman ihtiyacından fazla ağır olur?",
+      "a": "Skill dosya, yapı ve kontrol ekler; bunların bakımı çaba ister. Görev bir kez yapılıyorsa ya da kontrol edilecek bir adımı ve çıktı biçimi yoksa bir prompt daha ucuzdur. Bir prompt'u yalnızca aynı prosedür tekrar tekrar geri geldiğinde skill'e çeviririm."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic",
+      "url": "https://www.youtube.com/watch?v=CEvIs9y1uog",
+      "source": "AI Engineer",
+      "why": "İki Anthropic mühendisi, bir agent'ın isteğe bağlı yükleyebilmesi için prosedürel bilginin nasıl paketleneceğini anlatıyor.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "What are skills",
+      "url": "https://agentskills.io/what-are-skills",
+      "source": "Agent Skills",
+      "why": "Skill'lerin arkasındaki kavram ve neden aşamalı olarak yüklendikleri.",
+      "level": "deeper"
+    }
+  ]
+}

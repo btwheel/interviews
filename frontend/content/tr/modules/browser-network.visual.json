@@ -1,0 +1,101 @@
+{
+  "oneLine": "Sayfa yüklemesi DNS, TLS, önbellekleme, parse ve paint'ten geçer; bir belirti bunlardan birine işaret eder.",
+  "know": [
+    "Taze bir önbellek cevabı, sunucuya çağrı yapılmadan yeniden kullanılır.",
+    "Önbellek yoksa DNS, TCP ve TLS, ilk istek baytı çıkmadan önce çalışır.",
+    "Stylesheet'ler render'ı, klasik head script'leri ise parse'ı engeller.",
+    "CORS, sayfanın neyi okuyabileceği konusunda tarayıcı tarafından uygulanır."
+  ],
+  "learn": [
+    "Bir düzeltme seçmeden önce süre nerede gidiyor, aşamayı adlandır.",
+    "Bir yıl önbelleğe alınabilecek varlıklar için hash'li dosya adları kullan.",
+    "HTML'i yeniden doğrula ki bir deploy bayat işaretçiler bırakmasın.",
+    "API'de tam origin'lere, metotlara ve header'lara izin ver.",
+    "Bir istekte özel bir header varsa preflight cevabını kontrol et."
+  ],
+  "why": {
+    "problem": "Bir kullanıcı deploy'dan sonra siteyi açar ve boş bir sayfa görür. Önbelleğe alınmış HTML, yeni sürümün kaldırdığı bir script'e hâlâ işaret ediyor.",
+    "fix": "HTML her ziyarette yeniden doğrulanır ve yalnızca hash'li dosyalar uzun süre önbelleğe alınır. Tarayıcı güncel HTML'i çeker ve script'ler sürümle eşleşir.",
+    "useWhen": [
+      "Yavaş bir ilk yüklemeyi ayıklamak",
+      "Bir CORS hatasını backend ekibine açıklamak",
+      "Statik varlıklar için cache header'ları ayarlamak",
+      "Head'deki üçüncü taraf bir script'i incelemek"
+    ]
+  },
+  "flow": {
+    "title": "Bir istek, adım adım",
+    "steps": [
+      {
+        "label": "Cache kontrolü",
+        "note": "Taze bir önbellek cevabı yeniden kullanılır, bu yüzden tarayıcıdan hiçbir istek çıkmaz",
+        "icon": "cache"
+      },
+      {
+        "label": "Çöz ve bağlan",
+        "note": "Herhangi bir HTTP isteği gönderilmeden önce DNS, TCP ve TLS çalışır",
+        "icon": "server"
+      },
+      {
+        "label": "İlk bayt",
+        "note": "Yavaş sunucu ya da CDN süresi, hiçbir bundle çalışmadan önce burada görünür",
+        "icon": "clock"
+      },
+      {
+        "label": "Parse ve engelleme",
+        "note": "Stylesheet'ler ve head script'leri sayfayı duraklatır; defer duraklatmaz",
+        "icon": "code"
+      },
+      {
+        "label": "Paint",
+        "note": "Layout ve paint, kullanıcının göreceği pikselleri üretir",
+        "icon": "browser"
+      }
+    ]
+  },
+  "remember": "Süre ya da hatanın ilk nerede göründüğü aşamayı bul, sonra tahmin yürütmek yerine o adımı düzelt.",
+  "cheat": [
+    {
+      "q": "Sunucu görmeden önce bir istekte neler olur?",
+      "a": "Tarayıcı host adını çözer, bir TCP bağlantısı açar ve TLS el sıkışmasını yapar. TLS 1.3 tek gidiş-dönüş alır, 1.2 ise iki. Ancak bundan sonra HTTP isteği gönderilir. Hâlâ taze olan bir önbellek cevabı bütün bunları atlar."
+    },
+    {
+      "q": "Sunucu düzgün çalışırken neden bir CORS hatası görünür?",
+      "a": "CORS, tarayıcı tarafından cevap üzerinde uygulanır. Sunucu isteği çalıştırır, ama Access-Control-Allow-Origin header'ı sayfanın origin'iyle eşleşmedikçe tarayıcı yanıtı gizler. Özel bir header preflight ekler, bu yüzden sunucu OPTIONS isteğine cevap vermelidir. Header'ları network panelinde kontrol ederim."
+    },
+    {
+      "q": "Uzun bir max-age HTML için neden tehlikelidir?",
+      "a": "Uzun bir max-age, tarayıcının HTML'i sunucuya sormadan yeniden kullanmasını sağlar. Deploy'dan sonra eski HTML, yeni sürümün kaldırdığı dosyalara işaret edebilir ve sayfa bozulur. Uzun önbellekleme yalnızca hash'li varlık adları için kullanırım; HTML'i no-cache ve ETag ile yeniden doğrularım."
+    },
+    {
+      "q": "Bir script etiketinde defer neyi değiştirir?",
+      "a": "Head'deki klasik bir script, indirilip çalışana kadar HTML parser'ını durdurur. defer paralel indirir ve belge parse edildikten sonra çalışır; bu yüzden ilk paint'i geciktirmez. Erken çalışması gerekmeyen uygulama kodu için kullanırım."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "CORS in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=4KHiSt0oLJ0",
+      "source": "Fireship",
+      "why": "Tarayıcının cross-origin cevapları sayfadan gizleyen kuralı olan CORS'un kısa bir özeti.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "HTTP caching",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "source": "MDN Web Docs",
+      "why": "Önbelleklerin bir cevabı ne zaman yeniden kullanacağına ve yeniden doğrulamanın nasıl çalıştığına dair kılavuz. Herhangi bir Cache-Control header'ı ayarlamadan önce oku.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "source": "MDN Web Docs",
+      "why": "Preflight isteklerini ve sunucunun göndermesi gereken header'ları kapsar. Bir CORS düzeltmesinin sunucu tarafını kontrol etmek için kullan.",
+      "level": "deeper"
+    }
+  ]
+}

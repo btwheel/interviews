@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You choose the right native element, give every control a name a user hears, and check focus order with the keyboard before you ship.",
+    "know": [
+      "When an image is the only content of a link, its alt text becomes the link's name, so it must say where the link goes rather than what the picture looks like.",
+      "Heading levels form a document outline that screen reader users navigate by heading key. Skipping from `h2` to `h4` breaks that outline, even if the text looks right.",
+      "Tab order follows the DOM order, not the visual order. A `tabindex` above 0 moves an element to the front of every other element, so avoid it.",
+      "`disabled` removes a control from the tab order. `aria-disabled=\"true\"` keeps it focusable, so the control can still explain why it is unavailable.",
+      "A `<label>` that wraps its input, or a `for` and `id` pair, gives the input its name, and clicking the label focuses the input."
+    ],
+    "task": "A product page has a heart button to save items. It is a `<button>` that contains only an SVG heart. A screen reader says 'button' with no name, and keyboard users cannot see where the focus is.",
+    "strong": "The button needs a name. The icon has no text, so I add `aria-label=\"Save to wishlist\"` on the button. The label names the action. A saved state should be a toggle with `aria-pressed`, not a label that changes, so the name stays stable. The SVG gets `aria-hidden=\"true\"`, so its contents are not read twice. The focus loss usually comes from `outline: none` in the CSS, so I remove it or replace it with a `:focus-visible` style that has enough contrast. I test with Tab to reach the button, a screen reader announcing the name and the pressed state, and Enter and Space toggling it.",
+    "trap": "Adding `role=\"button\"` to a clickable `div`, or using `title` as the only name, which appears only on hover and is never reached by keyboard."
+  },
+  "mid": {
+    "bar": "You map each failing check to a WCAG criterion, fix it with the smallest correct markup, and prove the fix with a screen reader on the real flow.",
+    "know": [
+      "`aria-describedby` adds the text of the linked element to the description a screen reader reads after the name. An error or hint can be attached without changing the label.",
+      "`aria-invalid=\"true\"` announces an invalid state. It does not replace the visible message, which must stay in the DOM next to the field.",
+      "A `role=\"alert\"` region is announced at once and interrupts speech, which suits a failed submit. A `role=\"status\"` region is polite and waits, which suits a saved message.",
+      "WCAG 2.2 criterion 2.4.11, Focus Not Obscured (Minimum), asks that a focused control is not fully hidden by sticky headers or cookie banners. A sticky bar needs a scroll margin on the focus target.",
+      "WCAG 2.2 criterion 3.3.8, Accessible Authentication (Minimum), forbids a login step that needs a cognitive test unless a helper or paste is allowed. A password field must accept paste."
+    ],
+    "task": "A data table has 200 rows and sortable headers. Each header is a `<button>` inside a `<th>`. Clicking changes the row order, but a screen reader never says the sort direction, and sighted users rely on a small arrow that has no text.",
+    "strong": "I keep the native table and the header button, because the button gives focus and Enter without extra code. The sort state goes on the `th`: `aria-sort=\"ascending\"` or `\"descending\"` on the sorted column, and `none` on the others. The arrow is decorative, so it gets `aria-hidden`, and the direction is read from the attribute when the screen reader reaches the header. I do not add a live region for every click, which would repeat on each sort. For a change that matters to the flow, such as a filter, I use one status line. I check by tabbing to each header, pressing Enter twice, and listening to the direction announced in NVDA or VoiceOver.",
+    "trap": "Replacing the header button with a `div` that has a click handler and an `aria-sort`, so sorting works with a mouse and fails with the keyboard."
+  },
+  "senior": {
+    "bar": "You plan accessibility as a release gate: scope by flow, rank failures by user impact, and keep the result from regressing with automated checks plus a manual pass that someone signs.",
+    "know": [
+      "`inert` on the page behind an open custom dialog removes that content from focus and from the accessibility tree. It gives a simple focus boundary without a hand-written focus loop.",
+      "Automated tools report only what the DOM shows them. Reading order after a dynamic update and whether a message is announced need a screen reader run, so a release gate needs both.",
+      "The accessible name of an icon button comes from the `aria-label` its caller passes. A component library can pass its own tests while every caller leaves the name empty, so a lint rule at the call site catches what the library tests miss.",
+      "WCAG 2.2 criterion 1.4.11, Non-text Contrast, asks for 3:1 against adjacent colours on focus indicators and control boundaries. A light grey focus ring on white fails even though it is visible.",
+      "A conformance claim covers the pages and states that were sampled. A plan should name the flows in scope, such as sign-up, checkout and error states, before it reports a level or a percentage."
+    ],
+    "task": "A B2B app must reach WCAG 2.2 AA on checkout within six weeks. The checkout pages show 48 automated violations, a custom date picker with keyboard traps, and an error summary that screen readers do not announce.",
+    "strong": "The six weeks go to the flows that take payment, not to every page. I scope checkout, account settings and their error paths as the release gate, and I log each failure with its criterion, the user impact and the fix. The custom date picker is the first target, because custom widgets are where keyboard traps usually live. I replace it with a native date input or a component that follows the APG date pattern. On submit, the error summary receives focus, and each error links to its field. CI runs automated checks for regressions, and a manual pass with NVDA and VoiceOver is signed per flow. I do not promise full conformance by a date. I report which criteria pass in scope and which stay open.",
+    "trap": "Quoting the automated score as conformance, or fixing the 48 reported violations by adding ARIA to the date picker and leaving its keyboard trap in place."
+  },
+  "questions": [
+    {
+      "q": "What does alt=\"\" do, and when would you leave the attribute out?",
+      "level": "junior",
+      "listening": "The candidate knows that alt text is a name for the image, and that empty alt hides a decorative image.",
+      "answer": "An empty alt attribute tells assistive technology that the image is decorative, so the screen reader skips it. A divider, a background texture or an icon that sits beside a visible label should use it, because the page already says everything the image would say. I leave the attribute out only by mistake, and a missing alt is an error. Without it, some screen readers read the file name, such as IMG_2231.jpg, which tells the user nothing. For an informative image, the alt text states the content or the function, not the file. For a chart, the alt text gives the key finding, and the full data goes in the text beside it.",
+      "followups": [
+        "What alt text would you write for a product photo inside a link?",
+        "How do you handle an image that is decorative in one place and informative in another?"
+      ],
+      "redflags": [
+        "Writes the word image or photo as the alt text",
+        "Thinks every image needs a long description"
+      ]
+    },
+    {
+      "q": "How do you judge whether a custom combobox meets WCAG 2.2 AA when no automated tool reports a failure?",
+      "level": "senior",
+      "listening": "The candidate knows that automated tools miss keyboard behaviour and announcements, and tests the widget against a known pattern.",
+      "answer": "A custom combobox can pass every automated check and still fail. I compare it with the WAI-ARIA Authoring Practices pattern for a combobox with a listbox, and I test each key: Down and Up move the active option, Enter selects it, Escape closes the list, and Tab leaves the field without a trap. I check that focus stays in the input while the active option is shown with aria-activedescendant. Then I run NVDA or VoiceOver through the flow: the role, the expanded state, the option name and the count should be announced as the list changes. Finally I test with the mouse and with touch to see that every option has a usable target. The pattern test is the evidence, and the automated scan is only the first pass.",
+      "followups": [
+        "When would you choose a native select instead of the custom combobox?",
+        "What do you record as evidence in the release gate?"
+      ],
+      "redflags": [
+        "Says a passing automated scan proves conformance",
+        "Moves focus to each option as the user arrows through the list"
+      ]
+    }
+  ]
+}

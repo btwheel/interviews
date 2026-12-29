@@ -1,0 +1,91 @@
+{
+  "oneLine": "İyi bir prompt hedefi, bağlamı, sınırları, çıktının biçimini ve kontrolü adlandırır. Böylece model tahmin etmesi gereken boşlukları azaltır.",
+  "know": [
+    "Beş parça: hedef, bağlam, kısıtlar, çıktı ve kontrol.",
+    "Model her boşluğu en olası tahmini ile doldurur.",
+    "Bir rol satırı doğruluktan çok tonu değiştirir."
+  ],
+  "learn": [
+    "Çıktıyı kimin okuyacağını ve neye yarayacağını söyle.",
+    "Yapıştırılan kaynak metni etiketlerle sar ki veri olarak okunsun.",
+    "Her seferinde bir parçayı değiştir ve aynı girdiyi yeniden çalıştır.",
+    "Modelin kendi taslağında çalıştıracağı bir kontrol iste."
+  ],
+  "why": {
+    "problem": "Bir yönetici bir şikâyete cevap ister ve herhangi bir müşteriye gidebilecek kibar bir şablon alır. Hiçbir yerinde sorun adlandırılmaz.",
+    "fix": "İstek politikayı, tam sorunu ve sonucu adlandırır ve doğrulayamadığı her şeyi işaretlemesini ister. Taslak artık bu vakayı yanıtlıyor.",
+    "useWhen": [
+      "Bir politika ya da brief'ten cevap taslağı yazarken",
+      "Notları sabit bir tabloya ya da belgeye çevirirken",
+      "Tekrar kullanılacak bir prompt yazarken",
+      "Sonuçlar çalıştırmadan çalıştırmaya neden değişiyor, bunu teşhis ederken"
+    ]
+  },
+  "flow": {
+    "title": "Beş parçadan bir prompt kurarken",
+    "steps": [
+      {
+        "label": "Hedef",
+        "note": "Çıktının ne işe yarayacağını ve kimin okuyacağını söyle",
+        "icon": "user"
+      },
+      {
+        "label": "Bağlam",
+        "note": "Yalnızca kullanabileceği gerçekleri ve kaynakları ver",
+        "icon": "doc"
+      },
+      {
+        "label": "Sınırlar",
+        "note": "Neyi uydurmaması gerektiğini, nedeniyle birlikte söyle",
+        "icon": "alert"
+      },
+      {
+        "label": "Çıktı biçimi",
+        "note": "Formatı, uzunluğu ve bölümleri sabitle",
+        "icon": "code"
+      },
+      {
+        "label": "Kontrol",
+        "note": "Taslağını senin ölçütlerine göre test etmesini iste",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Hedefi, kaynakları ve kontrolü adlandır; neyin işe yaradığını öğrenmek için her seferinde bir parçayı değiştir.",
+  "cheat": [
+    {
+      "q": "Çıktı aynı kuralı sürekli bozarsa ne yaparsın?",
+      "a": "Prompt'un hangi bölümünün bunu önlemesi gerektiğine bakarım. Çoğu zaman kural birçok diğerinin arasında gömülüdür ya da yanında olumlu bir talimat olmayan bir yasak vardır. Onu yukarı taşırım, ne yapılacağını açıkça yazarım ve aynı girdiyi yeniden çalıştırıp tutup tutmadığına bakarım."
+    },
+    {
+      "q": "Neden bir materyali etiketlerin içine yapıştırırsın?",
+      "a": "Etiketler kaynak metnin nerede başlayıp nerede bittiğini işaretler; model onu talimat değil, kullanılacak materyal olarak okur. Etiketler olmazsa yapıştırılan bir e-postanın içindeki bir cümle komut gibi görünebilir. Ayrıca etiketli içeriğin yalnızca veri olduğunu da söylerim."
+    },
+    {
+      "q": "Örnekler bir çıktıyı neden bazen bozar?",
+      "a": "Model örneklerinin kelimelerini ve yapısını kopyalar. İki örnek aynı ifadeyi paylaşırsa her çıktı onu tekrarlar. Örnekleri bilerek çeşitlendiririm, sonra prompt'a güvenmeden önce çıktılarda sürekli geri gelen ifadeleri kontrol ederim."
+    },
+    {
+      "q": "Ne zaman modelden önce sana sorular sormasını istersin?",
+      "a": "Cevabı değiştirecek boşluklar olduğunda; örneğin bilinmeyen bir hedef kitle ya da eksik bir bütçe. Bir tur soru çok az maliyetlidir; yanlış bir tahmin üzerine kurulan özgüvenli bir taslak ise herkesin zamanını harcar."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Prompting 101 | Code w/ Claude",
+      "url": "https://www.youtube.com/watch?v=ysPbXH0LpIE",
+      "source": "Anthropic",
+      "why": "Anthropic'in Claude ile iyi çalışan prompt'lar yazma üzerine atölyesi.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Prompt engineering interactive tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "source": "GitHub",
+      "why": "Her prompt parçasını kendin test edebilmen için çalıştırabileceğin alıştırmalarla birlikte uygulamalı bir kurs.",
+      "level": "deeper"
+    }
+  ]
+}

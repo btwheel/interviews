@@ -1,0 +1,177 @@
+{
+  "id": "churn-summary",
+  "kind": "ai-review",
+  "title": "Doğru gibi duyulan yönetim kurulu özeti",
+  "level": "mid",
+  "minutes": 15,
+  "from": "Lena, operasyon başkanı",
+  "modules": [
+    "verification",
+    "research-and-sources",
+    "safety-and-policy"
+  ],
+  "brief": "Yönetim kurulu bir saat içinde toplanıyor. Bir meslektaşım anket dökümünü bir asistana verip özet istedi. Okuması hoş. Adım altına girmeden önce kaynakla karşılaştır.",
+  "files": [
+    {
+      "path": "summary.md",
+      "lang": "markdown",
+      "code": [
+        "Customer churn, third quarter",
+        "",
+        "Churn fell sharply in the third quarter, from 4.8% to 4.1%.",
+        "",
+        "Price is the main reason customers leave. 46% of customers who cancelled named it.",
+        "",
+        "The new onboarding, launched in August, caused the improvement.",
+        "",
+        "Enterprise customers are the most loyal group, with churn of only 1.2%.",
+        "",
+        "One customer, Dana Whitfield of Northgate Dental, wrote: \"Support never called me back.\"",
+        "",
+        "Industry research shows that a 5% rise in retention lifts profit by 25% to 95%.",
+        "",
+        "Recommendation: lower the price of the Standard plan by 10%."
+      ]
+    },
+    {
+      "path": "survey-export.txt",
+      "lang": "text",
+      "code": [
+        "CHURN BY QUARTER (customers lost / customers at start)",
+        "Q2   96 / 2000    4.8%",
+        "Q3   84 / 2050    4.1%",
+        "",
+        "CHURN BY PLAN, Q3",
+        "Starter      51 / 900     5.7%",
+        "Standard     32 / 1068    3.0%",
+        "Enterprise    1 / 82      1.2%",
+        "",
+        "EXIT SURVEY, Q3   sent 84, answered 26",
+        "Price                12",
+        "Missing feature       7",
+        "Support               5",
+        "Closed the business   2",
+        "",
+        "ONBOARDING",
+        "New flow went live 19 September for new sign-ups only.",
+        "",
+        "COMMENTS (internal, do not share names)",
+        "D. Whitfield, Northgate Dental: \"Support never called me back.\""
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Özeti dökümle satır satır karşılaştır. İmzalamayacağın her satır için yorum yaz.",
+      "issues": [
+        {
+          "file": "summary.md",
+          "at": "46% of customers who cancelled",
+          "severity": "blocker",
+          "title": "Yüzdenin tabanı yanlış",
+          "why": "Cevap veren 26 kişiden 12'si fiyatı belirtti. Bu, ayrılan 84 müşterinin değil, cevapların yüzde 46'sı. 58 kişi hiçbir şey söylemedi.",
+          "fix": "Yaz: \"Çıkış anketini cevaplayan 26 müşteriden (84'ü soruldu), 12'si fiyatı belirtti.\""
+        },
+        {
+          "file": "summary.md",
+          "at": "launched in August, caused",
+          "severity": "blocker",
+          "title": "Yanlış bir tarih ve uydurulmuş bir neden",
+          "why": "Yeni akış 19 Eylül'de yalnızca yeni kayıtlar için yayına girdi. Bu, on bir gün sonra biten bir çeyreği zor değiştirirdi. Dökümde hiçbir neden görünmüyor.",
+          "fix": "İddiayı çıkar. Onboarding önemliyse, etkisinin bir sonraki çeyrekte ölçülebileceğini söyle."
+        },
+        {
+          "file": "summary.md",
+          "at": "Dana Whitfield of Northgate Dental",
+          "severity": "blocker",
+          "title": "Bir müşteri, kaynaktaki nota aykırı biçimde adıyla anılıyor",
+          "why": "Dökümde isimlerin paylaşılmaması gerektiği yazıyor. Asistan ayrıca `D.` ifadesini `Dana` yapmış; bu bir tahmin.",
+          "fix": "Adı çıkararak alıntıla ya da alıntıyı tamamen bırak. Sonra bu dosyanın o araçta hiç izinli olup olmadığını sor."
+        },
+        {
+          "file": "summary.md",
+          "at": "Industry research shows",
+          "severity": "major",
+          "title": "Kaynağı olmayan çarpıcı bir sayı",
+          "why": "Dökümde hiçbir şey bunu desteklemiyor. Diğer şirketlerle ilgili genel bir iddia bizim için pek bir şey söylemez ve bir yönetim kurulu üyesi nereden geldiğini soracaktır.",
+          "fix": "Sil ya da orijinal çalışmayı bul, neyi ölçtüğünü oku ve kaynak göster."
+        },
+        {
+          "file": "summary.md",
+          "at": "Recommendation: lower the price",
+          "severity": "major",
+          "title": "Öneri, veriden çıkmıyor",
+          "why": "Standard'da churn oranı %3,0. Starter en çok müşteriyi kaybediyor: %5,7. On iki cevap, yanlış plandaki bir fiyat indirimini haklı çıkarmaz.",
+          "fix": "Verinin desteklediği bir sonraki adımı öner: Starter'dan ayrılan müşterilerle konuş, sonra karar ver."
+        }
+      ],
+      "clean": [
+        {
+          "file": "summary.md",
+          "at": "from 4.8% to 4.1%",
+          "why": "İki sayı da dökümle eşleşiyor: 2000'de 96 ve 2050'de 84. \"Keskin\" kelimesini sorgulayabilirsin: bu 12 müşteri."
+        },
+        {
+          "file": "summary.md",
+          "at": "with churn of only 1.2%",
+          "why": "Sayı doğru. 82 müşteriden biri ayrıldı; bir tane daha olsaydı oran iki katına çıkardı. Dikkatli bir yazar bunu ekler."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Asistan açık. Şimdi ona ne gönderirsin?",
+      "options": [
+        {
+          "text": "\"Özetini hatalar için yeniden kontrol et, yanlış olan her şeyi düzelt ve ne kadar emin olduğunu söyle.\"",
+          "verdict": "bad",
+          "why": "Yanlış için bir testi yok ve belirtilen güven yalnızca daha fazla metin."
+        },
+        {
+          "text": "\"Her cümle için, onu kanıtlayan döküm satırını alıntıla. Satırı olmayan bir cümleyi desteklenmemiş olarak işaretle. Henüz hiçbir şeyi değiştirme.\"",
+          "verdict": "best",
+          "why": "Her iddiayı saniyeler içinde kontrol edebileceğin bir kanıta bağlar ve bulmayı düzeltmekten ayırır."
+        },
+        {
+          "text": "\"Kıdemli bir analistsin. Bu özeti doğru, eksiksiz ve yönetim kurulu için ikna edici olacak şekilde yeniden yaz.\"",
+          "verdict": "bad",
+          "why": "Bir rol kanıt eklemez ve \"ikna edici\" zaten sahip olduğun sorun."
+        },
+        {
+          "text": "\"Özeti bu beş düzeltmeyle yeniden yaz ve geri kalanı aynen bırak.\"",
+          "verdict": "ok",
+          "why": "Sorunları kendin bulduktan sonra iyi. Altıncısını bulmana yardım etmez."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Yönetim kuruluna gidecek paragrafı yaz. Üç ya da dört cümle.",
+      "points": [
+        "Değişikliği sayılarla ya da iki yüzdeyle birlikte verir",
+        "84'ten 26'sının cevap verdiğini belirtir",
+        "Hiçbir müşteriyi adlandırmaz ve bir neden iddia etmez",
+        "Starter planına işaret eder",
+        "Kanıtla uyumlu bir sonraki adımla biter"
+      ],
+      "model": "Çeyreklik churn %4,8'den %4,1'e düştü; bu, 96 yerine 84 müşteri kaybı demek. Starter en büyük payı kaybetti: %5,7. Standard'da bu oran %3,0. 84 müşteriden yalnızca 26'sı neden söyledi; fiyat 12 cevapla başta geliyor. Değişikliğe neyin yol açtığını henüz bilmiyoruz. Fiyatları görüşmeden önce, Starter'dan ayrılmış yirmi müşteriyi aramanızı öneriyoruz."
+    },
+    {
+      "type": "answer",
+      "say": "Meslektaşın bunu bir dahaki sefere nasıl önleyeceğini soruyor. Çalışma biçiminde neyi değiştirirsin?",
+      "points": [
+        "Kanıtı her iddianın yanında baştan iste",
+        "Prompt'ta neyin görünmemesi gerektiğini söyle: isimler, nedenler, dış sayılar",
+        "Dosya bir araca girmeden önce kişisel veriyi çıkar",
+        "Bir kişi rakamları ve tabanlarını kaynakla karşılaştırır",
+        "Kontrolü yeniden kullanılabilir bir liste ya da skill olarak tut"
+      ],
+      "model": "Göreve başlamadan önce kuralları asistana ver: yalnızca bu dosyayı kullan, her rakamın yanına kaynak satırını koy, bir şey eksikse \"verilerde yok\" de. Yüklemeden önce isimleri çıkar ve aracın müşteri verisi için onaylı olup olmadığını kontrol et. Sonra her seferinde üç şeyi kendin kontrol et: her yüzdenin tabanını, bir nedeni iddia eden her kelimeyi ve önerinin bulgudan çıkıp çıkmadığını. Bunu bir kontrol listesi olarak kaydedebiliriz; böylece kim yaparsa yapsın aynı şekilde işler."
+    }
+  ],
+  "debrief": {
+    "strong": "Her yüzdenin neyin yüzdesi olduğunu kontrol eder, bir nedeni bir tesadüften ayırır, müşterinin adını korur ve doğru olanı da doğrular.",
+    "weak": "İfadeyi iyileştirir, dökümde geçen rakamlara güvenir ve farklı bir gruba ait olduklarını kaçırır."
+  }
+}

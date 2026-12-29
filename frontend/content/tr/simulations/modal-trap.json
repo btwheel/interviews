@@ -1,0 +1,176 @@
+{
+  "id": "modal-trap",
+  "kind": "review",
+  "title": "Fare kullanıcılarının sevdiği ama klavyede çalışmayan ayarlar penceresi",
+  "level": "junior",
+  "minutes": 15,
+  "from": "Sofia, erişilebilirlik lideri",
+  "modules": [
+    "accessibility",
+    "css-design-systems"
+  ],
+  "brief": "Bir asistan, ayarlar ekranı için özel bir diyalog yazdı. Fareyle çalışıyor. Klavye ve ekran okuyucu kullanıcılarına da ihtiyaç var, bu yüzden göndermeden önce incele.",
+  "files": [
+    {
+      "path": "Dialog.tsx",
+      "lang": "tsx",
+      "code": [
+        "import type { ReactNode } from 'react'",
+        "",
+        "type Props = {",
+        "  open: boolean",
+        "  onClose: () => void",
+        "  children: ReactNode",
+        "}",
+        "",
+        "export function Dialog({ open, onClose, children }: Props) {",
+        "  if (!open) return null",
+        "  return (",
+        "    <div className=\"backdrop\">",
+        "      <div className=\"close\" onClick={onClose}>Close</div>",
+        "      <div role=\"dialog\" aria-modal=\"true\" className=\"panel\">",
+        "        {children}",
+        "        <button style={{ outline: 'none' }} onClick={onClose}>Done</button>",
+        "      </div>",
+        "    </div>",
+        "  )",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Bileşeni bir klavye kullanıcısının karşılaştığı gibi oku. Hangi satırlar bir kullanıcıyı engelliyor ve kullanıcı neyi kaybediyor?",
+      "issues": [
+        {
+          "file": "Dialog.tsx",
+          "at": "className=\"close\"",
+          "severity": "blocker",
+          "title": "Kapatma denetimi bir div",
+          "why": "onClick işleyicisi olan bir div odaklanabilir değildir ve bir rolü yoktur. Klavye kullanıcıları Tab ile ona ulaşamaz, ekran okuyucu kullanıcıları ise bir düğme değil, düz metin duyar.",
+          "fix": "Görünen metni `Close` olan gerçek bir `<button>` kullan ve Tab ile ulaşılabilecek bir yere koy."
+        },
+        {
+          "file": "Dialog.tsx",
+          "at": "{children}",
+          "severity": "major",
+          "title": "Odak diyaloğa girmiyor ya da geri dönmüyor",
+          "why": "Diyalog açıldığında hiçbir şey odağı içeri taşımıyor, bu yüzden Tab arkadaki sayfada dolaşır. Diyalog kapandığında odağı onu açan düğmeye geri verecek bir şey yok ve kullanıcı kaybolur.",
+          "fix": "Açılışta odağı ilk denetime ya da başlığa taşı, kapanışta tetikleyiciye geri ver."
+        },
+        {
+          "file": "Dialog.tsx",
+          "at": "style={{ outline: 'none' }}",
+          "severity": "major",
+          "title": "Odak halkası kaldırılmış",
+          "why": "`outline: none`, odağın tek görünür işaretini gizler. Klavye kullanıcısı hangi düğmenin seçili olduğunu anlayamaz.",
+          "fix": "Stili kaldır ya da yeterli kontrasta sahip görünür bir `:focus-visible` stiliyle değiştir."
+        },
+        {
+          "file": "Dialog.tsx",
+          "at": "className=\"panel\">",
+          "severity": "major",
+          "title": "Diyalogun adı yok",
+          "why": "Adı olmayan bir diyalog yalnızca diyalog olarak duyurulur. Ekran okuyucu kullanıcısı, içerik başlamadan önce neye yaradığını duymaz.",
+          "fix": "Diyaloğa bir başlık ver ve `aria-labelledby` ile ona bağla."
+        }
+      ],
+      "clean": [
+        {
+          "file": "Dialog.tsx",
+          "at": "aria-modal=\"true\"",
+          "why": "Diyalogun arkasındaki içeriğin işlemde olmadığını yardımcı teknolojiye söyler. Bu doğru, koru."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Ayarlar ekranı elimizdeki tek diyalog. Elle yeniden yazalım, bir kütüphane mi kullanalım, yoksa tarayıcının kendisini mi? Birini seç.",
+      "options": [
+        {
+          "text": "Kendi odak tuzağımızı ve tuş işlemimizi yazıp her diyalogda yeniden kullanmak",
+          "verdict": "bad",
+          "why": "Her uç durum bizim bakımımız altında kalır. Bir tarayıcıda çalışan tuzak, başka bir tarayıcıda başarısız olabilir."
+        },
+        {
+          "text": "Div işaretlemesini koru ve daha fazla ARIA rolü ve etiketi ekle",
+          "verdict": "bad",
+          "why": "Roller bir öğeyi tanımlar. Klavye davranışı vermezler, bu yüzden div hâlâ bir düğme değildir."
+        },
+        {
+          "text": "İyi test edilmiş bir diyalog kütüphanesi ekle ve odak ile etiketlerini kontrol et",
+          "verdict": "ok",
+          "why": "İyi bir kütüphane bunların çoğunu çözer. Yine de kontrol etmen gerekir ve bakımı yapılacak bir bağımlılık eklenir."
+        },
+        {
+          "text": "Native dialog öğesini kullan ve açılırken showModal() çağır",
+          "verdict": "best",
+          "why": "Tarayıcı arkadaki sayfayı etkisiz yapar, odağı içeri taşır, Escape ile kapanır ve kapanınca odağı geri verir."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "Diyalog içinde Tab için odak adımını yaz. Sonraki dizini döndürsün ve iki ucta sarsın.",
+      "file": "focus.ts",
+      "exports": [
+        "nextFocus"
+      ],
+      "starter": [
+        "export function nextFocus(count: number, current: number, backwards: boolean): number {",
+        "  return backwards ? current - 1 : current + 1",
+        "}"
+      ],
+      "solution": [
+        "export function nextFocus(count: number, current: number, backwards: boolean): number {",
+        "  if (count === 0) return -1",
+        "  return backwards ? (current - 1 + count) % count : (current + 1) % count",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "Bir öğe ileri gider",
+          "code": "eq(nextFocus(3, 0, false), 1)"
+        },
+        {
+          "name": "Son öğeden ilk öğeye sarar",
+          "code": "eq(nextFocus(3, 2, false), 0)"
+        },
+        {
+          "name": "İlk öğeden son öğeye sarar",
+          "code": "eq(nextFocus(3, 0, true), 2)"
+        },
+        {
+          "name": "Bir öğe geri gider",
+          "code": "eq(nextFocus(3, 2, true), 1)"
+        },
+        {
+          "name": "Öğe yoksa eksi bir döner",
+          "code": "eq(nextFocus(0, 0, false), -1)"
+        }
+      ],
+      "hints": [
+        "Kalan işlecini kullan. Geri adım için sayıyı eklemeyi, kalanı almadan önce yap.",
+        "Herhangi bir aritmetik yapmadan önce sıfır sayısının ne anlama geldiğini belirle."
+      ],
+      "note": "Özel bir diyalog odağı kendisi sarmak zorundadır. showModal() ile açılan native dialog, arkadaki sayfayı etkisiz yapar; bu yüzden kendi tuzağına ihtiyacı yoktur."
+    },
+    {
+      "type": "answer",
+      "say": "Bir ekip arkadaşı, bu diyalogu bir erişilebilirlik uzmanı olmadan nasıl kontrol edeceğimizi soruyor. Ona ne dersin?",
+      "points": [
+        "Klavye ile yürüyüş: aç, Tab, Shift+Tab, Escape",
+        "Otomatik bir kontrol yalnızca bir kısmını kapsar",
+        "Her ana platformda ekran okuyucuyla bir geçiş",
+        "Kapanıştan sonra odak tetikleyiciye döner",
+        "Aynı kontrollerin her yeni diyaloga uygulandığını söyler"
+      ],
+      "model": "Klavye yürüyüşüyle başla. Diyalogu aç, Tab ve Shift+Tab ile içinde gez ve Escape ile kapat. Açıkken odak içeride kalmalı, açan düğmeye de geri dönmeli. Sonra otomatik bir denetleyici çalıştır; eksik adları ve kontrast sorunlarını bulur, ama odak sırasını bulamaz. Son olarak bir Mac'te VoiceOver, Windows'ta NVDA ile bir geçiş yap ve diyalog başlığını ve düğmelerini dinle. Bunun için bir uzmana ihtiyacımız yok, ama her yeni diyalog aynı üç kontrolü alır."
+    }
+  ],
+  "debrief": {
+    "strong": "İncelemede diyalogu klavyeyle gezer, eksik her davranışı adlandırır ve özel odak kodu yazmadan önce platform öğesini seçer.",
+    "weak": "Yalnızca renkleri kontrol eder, div'e ARIA rolleri ekler ya da fare çalıştığı için diyalogun erişilebilir olduğunu söyler."
+  }
+}

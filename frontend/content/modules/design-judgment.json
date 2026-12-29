@@ -1,0 +1,244 @@
+{
+  "id": "design-judgment",
+  "summary": "Hierarchy, states, copy and spacing as review criteria, critique of generated screens, and how to give design direction and push back in words.",
+  "signal": "You judge a screen by its one main action and its empty, error and partial states. You give critique as named problems with reasons, and you push back with an alternative.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "Every screen needs one primary action that is visibly the most important element.",
+      "A complete screen designs at least five states: empty, loading, error, partial and normal.",
+      "A button label should be a verb that names the result, such as Save or Create invoice.",
+      "Spacing that follows one scale makes similar elements look similar without extra styling.",
+      "An error message should say what happened and what the user can do next."
+    ],
+    "explain": [
+      "How to choose between a skeleton, a spinner and an inline status for a given wait.",
+      "Why two solid buttons of equal weight slow a decision, and what to use instead.",
+      "How to critique a generated screen by naming problems that map to a state or an element.",
+      "When a design should be changed because the data behind it cannot support it."
+    ],
+    "lookup": [
+      "The current platform guidelines for a given control, such as a sheet or a tab bar.",
+      "The exact contrast and target size rules for each conformance level.",
+      "The names of the spacing tokens in your design system.",
+      "The copy rules of your product's style guide."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Ten usability heuristics",
+      "why": "A short, shared vocabulary for critique. Name the heuristic you break and interviewers can follow your reasoning.",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "source": "Nielsen Norman Group"
+    },
+    {
+      "topic": "Human interface guidelines",
+      "why": "Platform conventions for controls and layout. A screen that breaks them needs a reason.",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "source": "Apple"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "visual hierarchy",
+      "meaning": "The arrangement of size, weight, colour and position that tells the eye what matters first.",
+      "say": "The hierarchy is wrong, because the filter panel is heavier than the list the user came to read."
+    },
+    {
+      "term": "primary action",
+      "meaning": "The single action a screen exists to support, given the strongest visual weight.",
+      "say": "The primary action on this screen is Create invoice, so it is the only filled button."
+    },
+    {
+      "term": "empty state",
+      "meaning": "What a screen shows when there is no data yet, including what the user can do to start.",
+      "say": "The empty state explains what an invoice is and offers one button, not a blank table."
+    },
+    {
+      "term": "partial state",
+      "meaning": "A screen where some data loaded and some failed, which must show both without hiding the working part.",
+      "say": "The partial state keeps the totals visible and marks only the payments section as unavailable."
+    },
+    {
+      "term": "skeleton loading",
+      "meaning": "A placeholder that has the shape of the content it replaces while data loads.",
+      "say": "The skeleton matches the row height, so the list does not jump when the data arrives."
+    },
+    {
+      "term": "spacing scale",
+      "meaning": "A limited set of space values that every layout uses, so spacing stays consistent.",
+      "say": "We use the eight-point scale, so a value like thirteen pixels in a review is a flag."
+    },
+    {
+      "term": "microcopy",
+      "meaning": "The short text in buttons, labels, hints and errors that guides a user through a task.",
+      "say": "The microcopy for the delete dialog names the invoice, so the user confirms the right object."
+    },
+    {
+      "term": "design critique",
+      "meaning": "A structured review of a design by its problems, with reasons, rather than by personal taste.",
+      "say": "In the critique we named three problems, each tied to a state, and skipped the colour debate."
+    },
+    {
+      "term": "design direction",
+      "meaning": "A clear statement of the look, priority or behaviour a designer should aim for, given in words the team can act on.",
+      "say": "My direction is one strong action per view and quiet secondary content, which the designer can apply to any screen."
+    },
+    {
+      "term": "pushback",
+      "meaning": "Declining or changing a design choice with a reason and an alternative that keeps the goal.",
+      "say": "I pushed back on the infinite scroll, because the user needs to return to a specific invoice."
+    }
+  ],
+  "ai": {
+    "scenario": "An assistant generated a dashboard for a small business owner. You have the screenshot, the data fields the API returns, and a request to review it before the design team sees it.",
+    "context": [
+      "The screenshot, and the API fields that feed each widget",
+      "The main job of the owner on this screen",
+      "The states the product must handle, such as no sales yet",
+      "The product's copy style and its design tokens"
+    ],
+    "weak": "Is this dashboard good?",
+    "strong": "Act as a product designer reviewing a generated screen. Judge it against the owner's job.\n\nGoal: decide whether the dashboard supports the owner's daily question, which is whether they can pay the supplier this week.\nContext: the API returns today's sales total, open invoices with due dates, cash balance, and a 30-day sales series. It does not return customer names for open invoices. There is no target value. Copy must be plain English, sentence case, no jargon.\n\nTasks:\n1. Name the primary action and the element that currently competes with it.\n2. For each widget, say whether the owner needs it to answer the daily question. Remove or demote the ones that do not.\n3. Describe the empty, error and partial states for the screen, using only the fields listed above.\n4. Rewrite three labels that are vague, and give the reason for each change.\n\nOutput: a numbered list of problems, each with the element it affects. Then the three rewritten labels.\nConstraints: do not invent metrics, names or targets; do not propose a new data field without flagging it.\nIf the screenshot does not show a state, write NOT SHOWN instead of describing it.",
+    "why": [
+      "Stating the owner's question gives the model a test to judge each widget against.",
+      "Listing the fields stops the model from inventing a customer name or a target.",
+      "The NOT SHOWN rule keeps the critique tied to evidence.",
+      "Asking for named problems per element makes the output usable by the design team."
+    ],
+    "checks": [
+      "Did you state the user's job, not only the screen?",
+      "Did you list the data the screen really has?",
+      "Did you name the states you want covered?",
+      "Did you forbid invented metrics and fields?",
+      "Did you ask for each problem to name its element?",
+      "Did you say how to mark something it cannot see?"
+    ],
+    "verify": [
+      "Compare every label and number in the critique with the API response; each must appear in the fields list.",
+      "Look at the screen at a small size and check that the primary action is still the first thing you see.",
+      "Ask a colleague who does not know the screen to name the most important action in five seconds.",
+      "Check the copy against the product's style guide, one line at a time."
+    ],
+    "human": [
+      "Which widgets the owner actually uses, which only research can answer.",
+      "Whether a missing field, such as customer names, is worth a backend change.",
+      "Whether the critique changes the design, or only goes into the backlog."
+    ]
+  },
+  "find": [
+    {
+      "need": "A shared vocabulary for usability problems",
+      "how": "Read the heuristics article and name the heuristic each problem breaks in your review.",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "source": "Nielsen Norman Group"
+    },
+    {
+      "need": "The platform convention for a control",
+      "how": "Search the guidelines for the control name, and read its usage and layout sections.",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "source": "Apple"
+    },
+    {
+      "need": "The rules that keep a state accessible, such as status text and focus",
+      "how": "Read the success criteria for the state you design, and check its understanding page.",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/",
+      "source": "W3C"
+    }
+  ],
+  "questions": [
+    {
+      "q": "An engineer is handed a screen with six equal buttons. What do you say about it?",
+      "level": "junior",
+      "listening": "You name the hierarchy problem and ask what the user came to do.",
+      "answer": "I would ask what the user came to do on this screen, because six equal buttons do not answer that. The fix is to find the primary action and give it the strongest weight, usually a filled button, then make the others text or outlined. I would also check whether all six are needed on this screen or whether some belong in a menu. The reason to push for this is that equal weight makes the user read every label before deciding. I would show the result to someone who has not seen it, and ask what they would press first. If they hesitate, the hierarchy is still wrong.",
+      "followups": [
+        "How do you pick the primary action when two actions are equally common?",
+        "What would you check on a small screen?"
+      ],
+      "redflags": [
+        "Says the screen is fine because the buttons are clear",
+        "Makes every button the primary colour"
+      ]
+    },
+    {
+      "q": "A product manager wants a dashboard with twelve widgets for every user. How do you respond?",
+      "level": "senior",
+      "listening": "You push back with a reason and an alternative, and you keep the goal.",
+      "answer": "I would ask what decision each widget supports, and for which user. Twelve widgets for every user means most of them compete with the one number that drives a decision. I would propose one primary summary, two or three widgets that answer the daily question, and a path to the rest for those who need it. I would also ask for the empty and partial states, since twelve data sources multiply the ways the screen can fail. The trade-off is that the manager may see less on first glance, so I would test with real users to show the cost of the extra widgets before we argue about them.",
+      "followups": [
+        "How would you test that claim?",
+        "Which widgets would you remove first?"
+      ],
+      "redflags": [
+        "Builds all twelve because the manager asked",
+        "Rejects the request without offering an alternative"
+      ]
+    },
+    {
+      "q": "What is wrong with an error message that says Something went wrong?",
+      "level": "mid",
+      "listening": "You judge copy by what the user can do next.",
+      "answer": "The message does not say what failed, so the user cannot judge whether to wait, retry or leave. It also gives no next step, so the user is stuck. A better message names the object and the action, and offers the fix: Invoices did not load. Check your connection and try again. If the failure is permanent, the message should say who to contact or what changed. The message should also be announced to assistive technology, so the status appears for a screen reader user as well as a sighted one. The trade-off is that specific messages reveal more about the system, so the copy must avoid internal codes and stay plain.",
+      "followups": [
+        "When should an error message show a code?",
+        "How do you announce it to a screen reader?"
+      ],
+      "redflags": [
+        "Thinks the message is fine because it is polite",
+        "Puts the raw server error in front of the user"
+      ]
+    },
+    {
+      "q": "How do you give design direction to a designer in words, without drawing it yourself?",
+      "level": "senior",
+      "listening": "You give a direction the designer can act on, and you check whether it was understood.",
+      "answer": "I describe the problem, the priority and the constraint before I describe a look. For example: the owner's first question is whether they can pay the supplier this week, so the cash figure is the primary element, and the sales chart supports it but does not compete. I name the constraint too, such as the spacing scale and the copy style. Then I ask the designer to play it back to me in their own words, because a misunderstood direction is common. I do not specify pixels, since that is their craft and my words would only guess at it. The trade-off is that words can be vague, so I check the result against the goal rather than against my picture of it.",
+      "followups": [
+        "What if the designer disagrees with the priority?",
+        "How do you handle a direction that changes late?"
+      ],
+      "redflags": [
+        "Sends a screenshot with arrows and calls it direction",
+        "Gives a look without the goal"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Ten Usability Heuristics",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "source": "Nielsen Norman Group",
+      "why": "The principles most design critiques name, in one short article."
+    },
+    {
+      "kind": "docs",
+      "title": "Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "source": "Apple",
+      "why": "Platform conventions for layout, controls and states on Apple devices."
+    },
+    {
+      "kind": "docs",
+      "title": "WCAG 2.2 Understanding documents",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/",
+      "source": "W3C",
+      "why": "What each state must do for people who cannot see or hear it the usual way."
+    },
+    {
+      "kind": "article",
+      "title": "Material Design 3",
+      "url": "https://m3.material.io/",
+      "source": "Google",
+      "why": "A complete design system with guidance on hierarchy, states and components."
+    },
+    {
+      "kind": "docs",
+      "title": "Refactoring UI",
+      "url": "https://www.refactoringui.com/",
+      "source": "Refactoring UI",
+      "why": "Practical rules for hierarchy, spacing and colour, written for people who build screens."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "oneLine": "Önce gereksinimleri sor, sonra veri sözleşmesini, component'leri, durumu ve hata modlarını bu sırayla tasarla.",
+  "know": [
+    "Arayüz veriyi izler, bu yüzden kutuları çizmeden önce yanıt biçimini çiz.",
+    "Eski bir girdiye ait geç bir yanıt, daha yeni bir yanıtın yerini asla almamalıdır.",
+    "Liste güncellenirken klavye odağı input'ta kalır.",
+    "Erişilebilirlik ve hata durumları tasarımın parçası olmalı, sona bırakılmamalı."
+  ],
+  "learn": [
+    "Bir şey çizmeden önce üç açıklayıcı soru sor.",
+    "Durumun yaşadığı bir yeri ve yaşamadığı bir yeri adlandır.",
+    "Yeni bir istek başladığında eskisini iptal et ya da yok say.",
+    "Cache'i boyutla sınırla, böylece uzun bir oturum belleği doldurmaz.",
+    "İki derin inceleme seç ve her birinde hatayı ve düzeltmeyi açıkla."
+  ],
+  "why": {
+    "problem": "Bir aday ilk dakikada component ağacını çizer. Sonra mülakatçı gecikmeyi sorar ve tasarımda yavaş bir sorgu için cevap yoktur.",
+    "fix": "Aday kullanıcıları, cihazları ve tazeliği sorar, sonra veri sözleşmesini çizer. Derin inceleme, iki sorgu arasındaki yarışı ve klavye modelini kapsar.",
+    "useWhen": [
+      "Frontend tasarım turuna hazırlanmak",
+      "Otomatik tamamlama ya da arama kutusu tasarlamak",
+      "Hata yollarını görmek için bir tasarım dokümanını gözden geçirmek",
+      "Bir ürün ekibine bir ödünü açıklamak"
+    ]
+  },
+  "flow": {
+    "title": "Bir tur, sırayla",
+    "steps": [
+      {
+        "label": "Gereksinimler",
+        "note": "Kullanıcılar, cihazlar, tazelik ve ağ koptuğunda ne olacağı",
+        "icon": "user"
+      },
+      {
+        "label": "Veri sözleşmesi",
+        "note": "Yanıt biçimi ve endpoint'ler, component'lerden önce çizilir",
+        "icon": "doc"
+      },
+      {
+        "label": "Component'ler",
+        "note": "Input, liste ve seçim için sınırlar; her durumun tek bir sahibi var",
+        "icon": "app"
+      },
+      {
+        "label": "Derin inceleme",
+        "note": "Yarışı ya da klavye modelini seç ve hatasını ile düzeltmesini açıkla",
+        "icon": "search"
+      },
+      {
+        "label": "Ödün",
+        "note": "Ölçekte yeniden bakacağın seçimi ve nedenini adlandır",
+        "icon": "chart"
+      }
+    ]
+  },
+  "remember": "Çizmeden önce sor, önce veri sözleşmesini çiz ve özellik listelemek yerine tek bir yarışa ya da hataya derinlemesine in.",
+  "cheat": [
+    {
+      "q": "Bir otomatik tamamlama alanını nasıl tasarlarsın?",
+      "a": "Önce gereksinimlerle başlarım: sonuç sayısı, gecikme ve çevrimdışı ihtiyaçlar. Sonra istek: tuş vuruşlarını debounce ederim, önceki isteği iptal ederim ve cache'i boyuta göre sınırlarım. Liste, aria-activedescendant içeren bir listbox'tır, bu yüzden odak input'ta kalır. Eski bir sorguya ait geç bir yanıt, güncel listenin yerini asla almaz."
+    },
+    {
+      "q": "Bir arama arayüzünde en olası hata nedir ve nasıl önlersin?",
+      "a": "Daha önceki bir sorguya ait yavaş bir yanıt, daha yeni bir sorgudan sonra gelir ve listenin üzerine yazar. Bunu yeni bir sorgu başladığında eski isteği iptal ederek ve state'i ayarlamadan önce sorguyu karşılaştırarak önlerim. Yeni sonuçlar yüklenirken önceki sonuçları görünür tutarım."
+    },
+    {
+      "q": "Bir combobox'ta klavyenin çalışmaya devam etmesini nasıl sağlarsın?",
+      "a": "Odak input'ta kalır ve ok tuşları aria-activedescendant kullanarak seçenekler arasında sanal bir imleci taşır. Enter seçer, Escape listeyi kapatır. Liste sayısını bir live region ile duyurur, böylece ekran okuyucu kullanıcısı yerini kaybetmeden değişikliği duyar."
+    },
+    {
+      "q": "Ölçekte neyi yeniden gözden geçirirsin?",
+      "a": "Önce istek oranını ve cache isabet oranını ölçerdim, sonra her sorgu için bir gidiş-dönüş karşılığında sunucu tarafı sıralamanın değip değmeyeceğine karar verirdim. Liste büyümeden önce sanallaştırmaya ihtiyaç olup olmadığını da kontrol ederdim. Her değişikliğin arkasında bir sayı olmalı."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Frontend System Design Mock Interview (build Google Search)",
+      "url": "https://www.youtube.com/watch?v=jVMqj8A7Fpk",
+      "source": "theSeniorDev",
+      "why": "Bir arama sayfasında sahte bir frontend tasarım turu. Çalışma sırasını yukarıdaki akışla karşılaştır.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Combobox Pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+      "source": "W3C WAI-ARIA Authoring Practices",
+      "why": "Bir otomatik tamamlama alanı için klavye ve ARIA deseni. Tasarımındaki odak modelini kontrol etmek için kullan.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN Web Docs",
+      "why": "Yeni bir sorgu başladığında bir fetch nasıl iptal edilir. Tasarımdaki yarış düzeltmesi için referans.",
+      "level": "deeper"
+    }
+  ]
+}

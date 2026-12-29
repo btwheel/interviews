@@ -1,0 +1,72 @@
+{
+  "oneLine": "A model predicts each next token from the text in its window, so it can sound sure and still be wrong.",
+  "know": [
+    "It reads text as tokens, not as whole pages.",
+    "It sees only what fits in its context window.",
+    "It learned from data up to a cutoff date.",
+    "It writes one token at a time, with some randomness."
+  ],
+  "learn": [
+    "Count the material you paste, since the window has a limit.",
+    "Check time-sensitive facts against a current source.",
+    "Expect a fluent answer to be wrong when its source is missing.",
+    "Restate any rule that matters in a long conversation."
+  ],
+  "why": {
+    "problem": "A lawyer pastes a long contract, asks about one clause, and gets a confident answer quoting wording the document never contained.",
+    "fix": "She pastes only the relevant section, asks for the clause word for word, and checks the quote against the original. The model now works from text she can see.",
+    "useWhen": [
+      "Choosing between a fast model and a reasoning model",
+      "Explaining a wrong answer to a colleague",
+      "Deciding what to paste into a chat",
+      "Judging whether a figure needs a source check"
+    ]
+  },
+  "flow": {
+    "title": "From your text to one reply",
+    "steps": [
+      { "label": "Your request", "note": "Instructions, pasted files and your question together", "icon": "user" },
+      { "label": "Tokenise", "note": "Text is split into pieces the model can count", "icon": "doc" },
+      { "label": "Fit the window", "note": "Everything must fit in one window, or it is missing", "icon": "cache" },
+      { "label": "Predict the next token", "note": "Probabilities over likely next pieces are worked out", "icon": "ai" },
+      { "label": "Pick and repeat", "note": "One piece is sampled, then the loop runs until done", "icon": "branch" }
+    ]
+  },
+  "remember": "The model writes likely text from what is in its window, so check any claim against a source you can open.",
+  "cheat": [
+    {
+      "q": "A manager says the tool is just a database. How do you respond?",
+      "a": "I would say it does not look facts up. It writes text that is likely, given what it has been shown. It is often right, but it has no record to check. For facts, I give it the source and ask for the quoted line."
+    },
+    {
+      "q": "What is a context window, and what happens when a chat gets long?",
+      "a": "The context window is everything the model can see in one request: instructions, earlier messages and pasted files. When a chat grows past the limit, the oldest text drops out or gets less weight, so a rule set early can stop being followed."
+    },
+    {
+      "q": "Why does a model sometimes get a long list of figures wrong?",
+      "a": "By default it does not calculate. It predicts the digits that usually follow, which works for short sums and fails on long lists. I would use a tool that computes, or add the total myself and compare it with the model's result."
+    },
+    {
+      "q": "What does temperature do, and when would you lower it?",
+      "a": "Temperature controls how much the choice of next token varies. Lower values give steadier output, which suits a step another tool parses, such as turning notes into a table. Higher values give more varied wording, which helps when you want options."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Large Language Models, Explained Briefly",
+      "url": "https://www.youtube.com/watch?v=WMcwoIyK4DA",
+      "source": "Computer History Museum",
+      "why": "A short animated explainer of how a model predicts text. A good first picture before anything technical.",
+      "level": "start"
+    },
+    {
+      "kind": "video",
+      "title": "Deep Dive into LLMs like ChatGPT",
+      "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+      "source": "Andrej Karpathy",
+      "why": "A long, careful walk through training, prediction and limits by a researcher who has worked on these models. Start with the first part.",
+      "level": "deeper"
+    }
+  ]
+}

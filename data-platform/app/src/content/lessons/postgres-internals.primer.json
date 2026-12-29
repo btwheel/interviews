@@ -1,0 +1,32 @@
+{
+  "oneLine": "How PostgreSQL runs queries, keeps row versions and streams changes, and why a slow query or a stuck replication slot hurts the business.",
+  "know": [
+    "What an index is and that it speeds up lookups",
+    "Basic SQL: SELECT, WHERE, ORDER BY and LIMIT",
+    "What a transaction is: a group of changes that succeed or fail together"
+  ],
+  "learn": [
+    "Choose a composite index and explain why the column order matters",
+    "Read an EXPLAIN ANALYZE plan and name the slow node",
+    "Write keyset pagination instead of OFFSET for deep pages",
+    "Explain MVCC, VACUUM and the three main isolation levels",
+    "Explain WAL and replication slots, and monitor the slot that keeps WAL"
+  ],
+  "words": [
+    {"word": "Index", "meaning": "A sorted structure that helps the database find rows quickly."},
+    {"word": "Planner", "meaning": "The part of PostgreSQL that chooses how to run each query."},
+    {"word": "MVCC", "meaning": "A way to keep several versions of a row, so readers do not block writers."},
+    {"word": "VACUUM", "meaning": "A cleanup process that frees the space used by old row versions."},
+    {"word": "Snapshot", "meaning": "The view of committed data that a transaction is allowed to see."},
+    {"word": "WAL", "meaning": "The write-ahead log, a record of every change made to the database."},
+    {"word": "Replication slot", "meaning": "A server record of how far a consumer has read the WAL."},
+    {"word": "Write skew", "meaning": "A wrong result where two transactions each read a rule and write different rows."}
+  ],
+  "tips": [
+    "Read a plan from the top down, and compare estimated rows with actual rows at each node.",
+    "Put equality columns first in a composite index, then the one range or sort column.",
+    "Never use OFFSET for deep pages in an interview answer. Explain keyset pagination with a unique tiebreaker.",
+    "Name write skew when asked about isolation levels, and say which level or lock prevents it.",
+    "Mention the replication slot risk: an inactive slot keeps WAL until the disk fills."
+  ]
+}

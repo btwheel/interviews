@@ -1,0 +1,243 @@
+{
+  "id": "first-customers",
+  "summary": "Önce elle sat, gerçek davranışı dinle ve öğrendiklerini tekrarlanabilir bir satışa dönüştür.",
+  "signal": "Mülakatçı müşteriyle doğrudan temasa, dürüst sayılara ve bir hayırdan sonra neyi değiştirdiğine bakar.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "İnsanların ne yapacağını değil, ne yaptığını sor.",
+      "İlgi bedavadır; para, zaman ya da imza kanıttır.",
+      "Kaç görüşmeye ihtiyacın olduğunu bilmek için satış hunisi sayılarını bil.",
+      "Ürüne karar veren kişi itirazları önce duymalı.",
+      "Küçükken dar bir müşteri tanımı, geniş olandan iyidir."
+    ],
+    "explain": [
+      "Satışçı işe almadan önce neden kendin satış yapmalısın.",
+      "Ücretli bir pilot ile ücretsiz deneme arasındaki fark.",
+      "Kaybedilen bir anlaşmadan ne öğrendiğin.",
+      "Tavsiyelerin işe yaramaya başladığı an."
+    ],
+    "lookup": [
+      "Ülkende istenmeyen ticari e-postaya dair kurallar.",
+      "İletişim listeleri için rıza ve veri koruma kuralları.",
+      "Standart sözleşme ve fatura koşulları.",
+      "Devlete satış yapıyorsan kamu ihale kuralları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Ölçeklenmeyen şeyler yapmak",
+      "why": "Elle yapılan işin neden bir satışın öğrenilme yolu olduğunu açıklar.",
+      "url": "https://paulgraham.com/ds.html",
+      "source": "Paul Graham"
+    },
+    {
+      "topic": "Müşteri görüşmeleri",
+      "why": "Dürüst cevaplar alan sorular üzerine kısa bir kitap.",
+      "url": "https://www.momtestbook.com/",
+      "source": "Rob Fitzpatrick"
+    },
+    {
+      "topic": "Pazar araştırması",
+      "why": "Talep ve rakipler hakkında neyi bulman gerektiğine dair herkese açık bir kontrol listesi.",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+      "source": "US Small Business Administration"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "discovery interview",
+      "meaning": "Satış yapmak için değil, bir kişinin sorununu öğrenmek için yapılan bir konuşma.",
+      "say": "Keşif görüşmesinde geçen ay bunu nasıl çözdüklerini sordum."
+    },
+    {
+      "term": "pipeline",
+      "meaning": "Olası anlaşmaların listesi ve her birinin nerede olduğu.",
+      "say": "Satış hattını her pazartesi gözden geçiririm, ölü anlaşmaları düşürürüm."
+    },
+    {
+      "term": "ideal customer profile",
+      "meaning": "En çok değeri kimin aldığının kısa tarifi.",
+      "say": "İdeal müşteri profilimiz, üç ila on çalışanı olan bir klinik."
+    },
+    {
+      "term": "founder-led sales",
+      "meaning": "Kurucu, bir satış ekibi olmadan önce satar.",
+      "say": "Kurucunun satışı, anlaşmaları hangi itirazın bitirdiğini bana öğretti."
+    },
+    {
+      "term": "conversion rate",
+      "meaning": "Bir adımdan diğerine geçen pay.",
+      "say": "Demodan pilota dönüşüm oranı %25."
+    },
+    {
+      "term": "pilot",
+      "meaning": "Genellikle ücretli, sınırlı bir ilk kullanım; net bir ölçüyle.",
+      "say": "Tek bir başarı sayısıyla altı haftalık bir pilot üzerinde anlaştık."
+    },
+    {
+      "term": "objection",
+      "meaning": "Alıcının satın almamak için verdiği neden.",
+      "say": "Ana itiraz veri taşımaydı, bu yüzden bunu biz yapmayı teklif ettik."
+    },
+    {
+      "term": "letter of intent",
+      "meaning": "Genellikle bağlayıcı olmayan, satın alma niyetinin yazılı beyanı.",
+      "say": "Niyet mektubu bir sinyaldir ama gelir değildir."
+    },
+    {
+      "term": "retention",
+      "meaning": "Kalan ve kullanmaya devam eden müşterilerin oranı.",
+      "say": "Elde tutma, satışın doğru insanlara yapılıp yapılmadığını söyler."
+    },
+    {
+      "term": "referral",
+      "meaning": "Başka bir müşteri getiren müşteri.",
+      "say": "İlk sonuçtan sonra her kullanıcıdan bir tavsiye istedik."
+    }
+  ],
+  "ai": {
+    "scenario": "Yirmi olası müşterinin bir listesi var; onlara yazmak ve görüşmeleri hazırlamak istiyorsun.",
+    "context": [
+      "Kim oldukları ve herkese açık sayfalardan bildiklerin",
+      "Sana göre yaşadıkları sorun ve nedeni",
+      "Şu an teslim edebileceklerin ve edemediklerin",
+      "İki gerçek mesajdan kendi yazım üslubun"
+    ],
+    "weak": "Ürünüm için bir satış e-postası yaz.",
+    "strong": "Ürünümü [kime] satıyorum: [ne]. Bugün teslim edebildiklerim ve edemediklerim: [liste]. Yazdığım iki e-posta: [buraya yapıştır]. Bir şirket: [kontrol ettiğim gerçekler, bağlantılarla].\n\n[sorun] konusunda şu an nasıl hareket ettiklerini konuşmak için 20 dakikalık bir görüşme isteyen, durumlarına değinen ve verdiğim dışında hiçbir iddiada bulunmayan, 90 kelimenin altında tek bir mesaj yaz. Sonra geçmiş davranışlarıyla ilgili beş soru ve her biri için dürüst bir cevabı olan üç olası itiraz yaz. Tahmin ettiğin her şeyi [TAHMİN] ile işaretle. Gerçek olmayan bilgi, müşteri ya da sonuç uydurma. Gerçekleri kontrol edip mesajı kendim göndereceğim.",
+    "why": [
+      "\"90 kelimenin altında\" meşgul bir insanın okuyacağı bir mesaj zorlar.",
+      "\"Teslim edemediklerim\" yanlış vaatleri engeller.",
+      "\"Geçmiş davranışlar hakkında sorular\" nezaketin yerine kanıt verir.",
+      "\"Tahmini işaretle\" göndermeden önce neyi kontrol etmen gerektiğini gösterir."
+    ],
+    "checks": [
+      "Şirket hakkında gerçek bilgiler verdin mi?",
+      "Yapamayacağın şeyleri söyledin mi?",
+      "Kendi yazı örneklerini verdin mi?",
+      "Uzunluğu sınırladın mı?",
+      "Geçmişle ilgili sorular istedin mi?",
+      "Uydurma sonuçları yasakladın mı?"
+    ],
+    "verify": [
+      "Şirket hakkındaki her gerçeği sayfasıyla karşılaştır.",
+      "Mesajı, sana gönderilmiş gibi yüksek sesle oku.",
+      "İstenmeyen e-postalar için gönderim kurallarını doğrula.",
+      "Her görüşmeden sonra özeti notlarınla karşılaştır."
+    ],
+    "human": [
+      "Hangi müşteriyi istediğin ve kimi geri çevirdiğin.",
+      "Neyi teslim edeceğini söz verdiğin.",
+      "Görüşmenin kendisi."
+    ]
+  },
+  "find": [
+    {
+      "need": "Dürüst cevaplar alan sorular",
+      "how": "Kitabın sayfasını oku ve soruları üç kişi üzerinde dene.",
+      "url": "https://www.momtestbook.com/",
+      "source": "Rob Fitzpatrick"
+    },
+    {
+      "need": "İlk kullanıcılar nasıl bulunur",
+      "how": "Denemeyi oku ve elle yapabileceklerini listele.",
+      "url": "https://paulgraham.com/ds.html",
+      "source": "Paul Graham"
+    },
+    {
+      "need": "Talep nereden gelir",
+      "how": "Herkese açık pazar araştırması kontrol listesini kullan.",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+      "source": "US Small Business Administration"
+    }
+  ],
+  "questions": [
+    {
+      "q": "İlk on müşterini nasıl bulursun?",
+      "level": "junior",
+      "listening": "Somut bir liste, doğrudan temas ve bir ölçme yolu.",
+      "answer": "Tek bir tür müşteriyle başlarım; sorununu tarif edebildiğim biriyle. Kendi çevremden ve herkese açık listelerden ulaşabileceğim otuz kişi yazarım. Her birinden, satmadan, bugün sorunu nasıl çözdüklerini anlatan kısa bir görüşme isterim. On görüşmeden sonra hangi şikâyetin tekrar ettiğini görürüm. Sonra yazılım hazır olmasa bile onu elle çözen küçük bir ücretli hizmet öneririm. Her adımda kaçının evet dediğini takip ederim. Yirmi görüşmeden sonra kimse ödemezse müşteriyi ya da teklifi değiştiririm. Sınırı şu: arkadaşlar çok nazik olur; bu yüzden beni tanımayan insanları ararım.",
+      "followups": [
+        "İlk görüşmede ne sorardın?",
+        "Bu segmentten ne zaman vazgeçerdin?"
+      ],
+      "redflags": [
+        "Herhangi bir görüşmeden önce reklamla başlar",
+        "Övgüyü talep sayar"
+      ]
+    },
+    {
+      "q": "Müşteriler demoyu beğeniyor ama satın almıyor. Ne yaparsın?",
+      "level": "mid",
+      "listening": "Gerçek nedeni arar ve bir değişikliği test edersin.",
+      "answer": "Ne düşündüklerini sormayı bırakıp ardından ne olduğunu sorarım. Sessizleşen beş kişiyi arayıp bunun yerine ne yaptıklarını, kimin onaylaması gerektiğini ve geçmenin onlara ne kadara mal olacağını sorarım. Çoğu zaman sorun yeterince acı verici değildir, kişi alıcı değildir ya da veriyi taşımak çok zordur. En yaygın nedeni seçer ve bir şeyi değiştiririm; örneğin geçişi onlar yerine yapmak ya da farklı bir role odaklanmak. Sonra adımı yeniden ölçerim. Ödünü, bir alıcı için yapılan düzeltmenin diğerleri için ürünü kötüleştirebilmesi oluşturur; bu yüzden birkaç kişi aynı şeyi söyleyene kadar beklerim.",
+      "followups": [
+        "Kişinin onaylayabileceğini nereden bilirsin?",
+        "Neyi yapmayı bırakırdın?"
+      ],
+      "redflags": [
+        "Her istek için özellik ekler",
+        "Nedenini bilmeden indirim sunar"
+      ]
+    },
+    {
+      "q": "İlk satış elemanını ne zaman işe alırsın?",
+      "level": "mid",
+      "listening": "Yalnızca satış tekrar ettikten ve başarı için bir ölçü olduktan sonra.",
+      "answer": "Satışı, başkasının takip edebileceği adımlar halinde tarif edebildiğimde: kimi aramalıyım, ne demeliyim, genelde hangi itirazlar gelir, fiyat ve süre nedir. Bu genellikle benzer birkaç müşteriyi kendim kapattığım anlamına gelir. Her anlaşma farklıysa yeni bir satıcı başarısız olur ve ikimiz de onun işi kötü yaptığını düşünürüz. İşe aldığımda ona senaryoyu veririm, ilk görüşmelerinde yanında olurum ve üç aylık sayıları birlikte belirleriz. Ödünü, daha uzun süre satışta kalmam; ama çok erken yapılan bir işe alım maaşa ve zamana mal olur ve kişiye zarar verir.",
+      "followups": [
+        "Birinci ayda neyi ölçersin?",
+        "Onları kim eğitir?"
+      ],
+      "redflags": [
+        "Satışı bırakmak için işe alınanlar",
+        "Yeni bir elemanın satışı kendisinin bulmasını bekler"
+      ]
+    },
+    {
+      "q": "Büyük bir şirket çok sayıda özel değişiklikle ücretsiz bir pilot ister. Ne kararlaştırırsın?",
+      "level": "senior",
+      "listening": "Öğrenme ve geliri dikkat dağınıklığına ve bağımlılığa karşı tartarsın.",
+      "answer": "Ne ödeyeceklerini, kimin imzalayacağını ve başarının ne anlama geldiğini sorarım. Ağır değişiklikli ücretsiz bir pilot tüm zamanımızı alıp hiçbir şeyle bitebilir. Net kapsamı, açık bir ölçüsü ve tarihi olan ücretli bir pilot öneririm; ölçüye ulaşılırsa ne olacağını yazılı olarak kararlaştırırız. Diğer müşterilerin de isteyeceği değişiklikleri kabul ederim; diğerlerini fiyatlandırırım ya da reddederim. Gelirimizin ne kadarının onlara bağlı olacağını kontrol ederim, çünkü tek bir büyük müşteri yol haritamızı belirleyebilir. Ödünü istediğimiz bir markayı kaybetmek oluşturur. Kazara onların özel yazılım ekibi olmaktansa kaybetmeyi tercih ederim.",
+      "followups": [
+        "Yönetim kurulu marka istiyorsa ne olur?",
+        "Hangi koşullar seni korur?"
+      ],
+      "redflags": [
+        "İsim büyük diye kabul eder",
+        "Bir bitiş tarihi belirtmez"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Do Things that Don't Scale",
+      "url": "https://paulgraham.com/ds.html",
+      "source": "Paul Graham",
+      "why": "İlk kullanıcıları elle bulmanın savunusu."
+    },
+    {
+      "kind": "book",
+      "title": "The Mom Test",
+      "url": "https://www.momtestbook.com/",
+      "source": "Rob Fitzpatrick",
+      "why": "İnsanların nezaketle yanıtlayamayacağı soruları nasıl soracağın."
+    },
+    {
+      "kind": "video",
+      "title": "How To Talk To Users | Startup School",
+      "url": "https://www.youtube.com/watch?v=z1iF1c8w5Lg",
+      "source": "Y Combinator",
+      "why": "Kullanıcı görüşmeleri üzerine pratik tavsiyeler."
+    },
+    {
+      "kind": "video",
+      "title": "The Sales Playbook For Founders | Startup School",
+      "url": "https://www.youtube.com/watch?v=DH7REvnQ1y4",
+      "source": "Y Combinator",
+      "why": "Kurucular ilk satışlarını nasıl yürütür?"
+    }
+  ]
+}

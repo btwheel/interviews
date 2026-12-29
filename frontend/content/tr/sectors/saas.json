@@ -1,0 +1,338 @@
+{
+  "id": "saas",
+  "title": "SaaS",
+  "summary": "Çok kiracılı web uygulamaları: yoğun tablolar, roller, kiracıya özel temalar, paylaşılan kayıtlar ve günlerce açık kalan oturumlar.",
+  "different": [
+    {
+      "what": "Tablolar on binlerce satır tutar",
+      "code": "Pencereli bir tablo render et; bir liste birkaç bin satırı geçtiğinde sıralamayı ve filtrelemeyi bir kez sunucuda yap. Kaydırma çubuğunun sıçramaması için sütun genişliklerini sabit tut. Ölçümü 50.000 satırlık bir fixture ile yap, çünkü 20 satırlık bir demo maliyeti gizler."
+    },
+    {
+      "what": "İzinler ekranı biçimlendirir, sunucu zorunlu kılar",
+      "code": "Oturum kullanıcının rolünü taşır ve ekran denetimleri bu listeye göre gizler ya da devre dışı bırakır. Bu yalnızca bir kullanılabilirlik adımıdır. Her yazma işleminde sunucu kontrolü vardır ve 403 yanıtı, bozuk bir düğme yerine denetimin yanında sade bir mesaj gösterir."
+    },
+    {
+      "what": "Tek uygulama birçok markaya hizmet eder",
+      "code": "Tema tokenları kiracı kaydından gelir: renkler, logo ve yazı tipi. Tokenları yüklemede CSS özel özelliklerine derle, her kiracı paleti için kontrastı CI'da kontrol et ve kiracı değerini asla kaçışsız olarak işaretlemeye koyma."
+    },
+    {
+      "what": "İki kişi aynı kaydı düzenler",
+      "code": "Her kayıt, istemcinin okuduğu sürümü gönderir. Bir çakışma yanıtı diğer kişinin değerini döndürür; form ikisini de gösterir ve kullanıcının seçmesine izin verir. Canlı imleçler ve birleştirilmiş metin bir CRDT gerektirir; çoğu form yalnızca sürüm gerektirir."
+    },
+    {
+      "what": "Bir oturum günlerce yaşayabilir",
+      "code": "Erişim token'ı sona erer, ama sekme açık kalır. Süre dolmadan yenile; yenileme başarısız olursa kaydedilmemiş taslağı IndexedDB'de tut ve yeniden oturum açmayı iste. Çıkışı BroadcastChannel ile diğer sekmelere gönder; böylece oturum kapandıktan sonra hiçbir sekme veri göstermeye devam etmez."
+    },
+    {
+      "what": "Özellikler kiracı bazında bayraklar arkasında yayınlanır",
+      "code": "Bir bayrak, kiracının bootstrap yükünde gelir ve her durumun bir testi vardır. Yayılımdan sonra bayrağı kaldır. Aksi halde bir test uzmanının kontrol etmesi gereken kombinasyon sayısı her ay artar."
+    }
+  ],
+  "rules": [
+    {
+      "name": "General Data Protection Regulation, Regulation (EU) 2016/679",
+      "region": "Avrupa Birliği ve orada verilerini işlediğiniz her müşteri",
+      "changes": "Bir SaaS satıcısı genellikle bir işleyicidir; bu yüzden müşterinin yazılı talimatlarına göre hareket eder. Arayüz, her kiracının kullanıcıları için silme ve dışa aktarma isteklerini desteklemelidir; veri işleme sözleşmesi, ekranların alt işleyicilere ne gönderebileceğini tanımlar.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Data Act, Regulation (EU) 2023/2854",
+      "region": "Avrupa Birliği",
+      "changes": "12 Eylül 2025'ten itibaren bulut ve SaaS sağlayıcıları, müşterilerin başka bir sağlayıcıya geçmesine izin vermeli ve verilerini kullanılabilir bir biçimde dışa aktarmasını sağlamalıdır. Bu nedenle bir geçiş ya da dışa aktarma ekranı bir nezaket değil, bir ürün yükümlülüğüdür.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "ePrivacy Directive 2002/58/EC, Article 5(3)",
+      "region": "Avrupa Birliği",
+      "changes": "Kullanıcının cihazında bir tanımlayıcı saklamak ya da okumak, kullanıcının istediği hizmet için kesinlikle gerekli olmadıkça rıza gerektirir. Oturum ve CSRF çerezleri genellikle bu koşulu karşılar. Analitik tanımlayıcılar ve kullanıcı bazlı bayrak çerezleri genellikle karşılamaz; bu yüzden rıza beklerler.",
+      "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "tenant",
+      "meaning": "Verileri, ayarları ve kullanıcıları diğerlerinden izole edilmiş tek bir müşteri kuruluşu.",
+      "say": "Her istek kiracıyı taşır ve önbellek anahtarı da onu içerir; böylece bir kiracı başka bir kiracının temasını asla görmez."
+    },
+    {
+      "term": "windowed rendering",
+      "meaning": "Yalnızca görüş alanındaki satırları çizmek ve geri kalanını DOM'un dışında tutmak.",
+      "say": "Tablo bir seferde yaklaşık kırk satır render eder; bu yüzden 50.000 satırda kaydırma akıcı kalır."
+    },
+    {
+      "term": "optimistic concurrency",
+      "meaning": "Yalnızca depolanan sürüm, istemcinin okuduğu sürümle hâlâ eşleşiyorsa kaydetmek.",
+      "say": "Kayıt, okuduğum sürümü gönderir; böylece eski bir form, bir meslektaşın değişikliğinin üzerine yazmak yerine bir çakışma alır."
+    },
+    {
+      "term": "role-based access control",
+      "meaning": "İzinler rollere, roller kullanıcılara verilir.",
+      "say": "Arayüz rol listesini oturumdan okur, ama API her istekte karar verir."
+    },
+    {
+      "term": "bootstrap payload",
+      "meaning": "Uygulamanın bir kiracı için aldığı ilk veri; örneğin bayraklar, tema ve izinler.",
+      "say": "Bootstrap yükü bayrakları taşır; böylece ilk boyama zaten doğru özelliklere sahiptir."
+    },
+    {
+      "term": "feature flag",
+      "meaning": "Yeni bir sürüm olmadan bir kod yolunu açıp kapatan bir anahtar.",
+      "say": "Bayrak kiracı bazındadır; bir sahibi ve bir kaldırma tarihi vardır."
+    },
+    {
+      "term": "design tokens",
+      "meaning": "Bir temanın değiştirebileceği, renk, aralık ve tip için adlandırılmış değerler.",
+      "say": "Her kiracı tokenları geçersiz kılar, bileşenleri değil; böylece her ekran düzenini korur."
+    },
+    {
+      "term": "ARIA grid",
+      "meaning": "Ok tuşlarıyla hücreler arasında gezinen, etkileşimli bir tablo için erişilebilirlik deseni.",
+      "say": "Tablomuz ARIA grid desenini izler; böylece ekran okuyucu satır ve sütun konumunu duyurur."
+    },
+    {
+      "term": "token refresh",
+      "meaning": "Geçerli bir yenileme kimlik bilgisini yeni, kısa ömürlü bir erişim token'ı ile değiştirmek.",
+      "say": "Yenileme süre dolmadan yapılır; böylece kullanıcı bir düzenlemenin ortasında asla oturum açma istemi görmez."
+    },
+    {
+      "term": "CRDT",
+      "meaning": "Merkezi bir kilit olmadan eşzamanlı düzenlemeleri birleştiren bir veri türü.",
+      "say": "CRDT'yi yalnızca paylaşılan doküman editörü için kullanıyoruz, sıradan form alanları için değil."
+    },
+    {
+      "term": "BroadcastChannel",
+      "meaning": "Aynı kaynaktan gelen sekmeler arasında mesaj gönderen bir tarayıcı API'si.",
+      "say": "Bir sekmedeki çıkış diğerlerine ulaşır; böylece hiçbir sekme bir önceki kiracının verisini göstermeye devam etmez."
+    },
+    {
+      "term": "subprocessor",
+      "meaning": "Satıcının müşteri verisini kendi adına işlemek için kullandığı üçüncü taraf.",
+      "say": "Bir analitik satıcısı eklemeden önce, kiracı verisinin alt işleyicisi olup olmayacağını kontrol ederiz."
+    }
+  ],
+  "modules": [
+    {
+      "id": "state-data",
+      "twist": "Sunucu durumu doğrudur; istemci kiracı başına bir önbellek tutar. Bir kayıt okuduğu sürümü taşır ve çakışma, kendi ekranı olan normal bir durumdur; bir hata bildirimi değildir."
+    },
+    {
+      "id": "security",
+      "twist": "Kiracı kimliği, rol ve izinler her istek için sunucudan gelir. Başka bir kiracıdan bir faturayı adlandıran bir URL, var olduğunu doğrulayan bir izin mesajı değil, bulunamadı döndürmelidir."
+    },
+    {
+      "id": "performance",
+      "twist": "Yoğun tablolar başlıca maliyettir. Satırları pencereye al, hücre bileşenlerini saf tut ve 50.000 satırla ölç. Uzun oturumlar ayrıca tam bir çalışma gününden sonra bir bellek kontrolü ister."
+    },
+    {
+      "id": "accessibility",
+      "twist": "Klavye kullanıcıları bir ızgarada oklarla gezinir ve toplu seçim, kaç satırın seçildiğini duyurmalıdır. Bir kiracı teması, WCAG asgarisinin üzerinde kontrast tutmalıdır; CI bunu her palet için denetler."
+    },
+    {
+      "id": "rendering-strategies",
+      "twist": "Uygulama kabuğu hızlı yüklenir ve kiracı verisi ardından gelir. Liste kabuğunu ve ilk sayfayı sunucuda render et, sonra yalnızca etkileşimli tabloyu hidrate et; böylece büyük bir çalışma alanı uzun bir boş ekran göstermeden açılır."
+    },
+    {
+      "id": "testing",
+      "twist": "İki kişinin aynı kaydı düzenlemesini, bir kaydetme sırasında süresi dolan bir oturumu, bir kiracı için kapalı bir feature flag'i ve bir sütunu görüp düzenleyemeyen bir rolü test et. Bu durumlar müşterilere ulaşan durumlardır."
+    },
+    {
+      "id": "system-design",
+      "twist": "Kiracı sınırını önce çiz: hangi önbellekler, depolama anahtarları, abonelikler ve feature flag'ler kiracıya özgü, hangileri paylaşılan? Bu çizgi boyunca bir sızıntı, bu uygulamanın sahip olabileceği en ciddi hatadır."
+    },
+    {
+      "id": "css-design-systems",
+      "twist": "Temalar yalnızca tokenları değiştirir. Bileşenler asla bir marka rengini sabit kodlamaz ve yeni bir kiracı paleti sunulmadan önce aynı ekran kümesine karşı test edilir."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "30.000 satırlı bir fatura tablosu kullanıcı kaydırdıkça donuyor. Olası nedeni ve ilk düzeltmeyi açıkla.",
+      "strong": "Tablo muhtemelen 30.000 satırın ve hücrelerinin tamamını bağlıyor; bu yüzden her kaydırma olayı devasa bir DOM üzerinde çalışıyor ve her render her satıra dokunuyor. İlk düzeltme pencerelemedir: yalnızca görüş alanındaki satırları ve küçük bir taşmayı render et, bunları bir boşluk ya da transform ile konumlandır; böylece kaydırma yüksekliği doğru kalır. Bu kadar büyük listeler için sıralama ve filtreleme, tarayıcının tüm veri kümesini tutmaması gerektiğinden bir sayfa imleciyle sunucuya aittir. Ayrıca her render'da biçimlendirmeyi yeniden hesaplayan hücre bileşenlerini ararım. Kodu değiştirmeden önce gerçek veri boyutuyla bir profil kaydederim, çünkü küçük bir demo listesi sorunu gizler. Değişiklikten sonra aynı fixture ile kaydırma kare süresini ölçerim.",
+      "followups": [
+        "Satırların yükseklikleri farklıyken kaydırma yüksekliğini doğru nasıl tutarsın?",
+        "Sıralamayı ne zaman sunucuya taşırsın?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Müşteriler, fatura tablosunun yalnızca bazı sütunlarını gören bir rol istiyor. İzinleri hem arayüzde hem API'de tasarla.",
+      "strong": "Bir kullanıcının hangi sütunları okuyabileceğine API karar verir ve yalnızca bu alanları döndürür. İstemci asla gizli bir değeri almamalı ve onu CSS ile gizlemeli değildir, çünkü bir tarayıcı aracı onu gösterir. Oturum, tablonun doğru başlıkları render edebilmesi için sütun izinlerini taşır; ama eksik bir alan normal bir durumdur, bozuk bir sütun değildir. Düzenleme denetimleri ayrı bir yazma iznine bağlıdır ve kaydetmede gelen 403, alanın yanında bir mesaj gösterir. Sütun seçimleri kullanıcı bazında kaydedilir ve her yüklemede yeniden kontrol edilir, çünkü kullanıcı çalışırken bir rol değişebilir. Açık bir tablo sırasında izni kaybeden bir kullanıcıyı ve kayıtlı bir görünümün hâlâ adlandırdığı bir sütunu test ederim.",
+      "followups": [
+        "Kullanıcının kaybettiği bir sütunu adlandıran kayıtlı görünüme ne olur?",
+        "İzin nedenini kullanıcıya nerede gösterirsin?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Tek bir kiracının iki yöneticisi, farklı ofislerden fatura ayarlarını düzenliyor. Ürün her düzenlenebilir kayıt için canlı ortak düzenleme istiyor. Tasarıma karar ver.",
+      "strong": "Her kayıt için canlı düzenlemeyle başlamam. Fatura ayarlarında az sayıda alan ve yüksek risk vardır; bu yüzden doğru cevap sürümler ve açık bir çakışma ekranıdır. Her kayıt, okuduğu sürümü gönderir ve sunucu eski bir yazmayı diğer yöneticinin değerleriyle reddeder. Form ikisini de gösterir; yönetici, neyin değiştiğine dair açık bir özetle seçer ya da birleştirir. Canlı imleçler ve birleştirilmiş metin bir CRDT ya da operasyonel dönüşüm gerektirir ve bir senkronizasyon sunucusu, bir depolama modeli ve uzun bir uç durumlar listesi ekler. Bunları yalnızca kullanıcıların birlikte yazdığı ve kaybolan bir tuş vuruşunun görünür olduğu doküman editöründe kullanırım. Kararımı değiştirecek kanıt, sürümlü akışın bir günde çözemediği çakışmaların ölçülmüş oranıdır.",
+      "followups": [
+        "Mobil bir ekranda bir çakışma nasıl görünür?",
+        "Reddedilen bir yazma için denetim logu ne kaydeder?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "2.000 kiracı için bir proje aracının web uygulamasını tasarla: özel temalar, yoğun görev tabloları, canlı yorumlar ve kiracı bazında feature flag'ler.",
+    "requirements": [
+      "Soğuk bir önbellekle, orta sınıf bir dizüstü bilgisayarda 20.000 görevlik bir çalışma alanı iki saniyenin altında açılır",
+      "Kiracı verisi, temalar ve önbellekler tamamen ayrı tutulur",
+      "Canlı yorumlar tabloyu yenilemeden gösterilir",
+      "Bir yönetici bir özelliği yalnızca bir kiracı için açabilsin",
+      "Kaydedilmemiş taslaklar korunarak bir çalışma günü boyunca oturum canlı tutulur"
+    ],
+    "decisions": [
+      "Kiracı başına bootstrap yükü; tema tokenları, bayraklar ve izinlerle, kiracı anahtarı altında önbelleğe alınmış",
+      "Sunucu tarafı sıralama ve imleç sayfalamasıyla pencereli görev tablosu",
+      "Kiracı başına bir soket üzerinden canlı yorumlar; tabloyu yamalamak yerine bir sorgu anahtarını geçersiz kılar",
+      "Her kayıt türü için bir çakışma ekranıyla sürümlü yazmalar",
+      "Bayrak değerlendirmesi sunucuda yapılır; istemci yalnızca kendi kiracısının sonucunu alır"
+    ],
+    "failures": [
+      "Paylaşılan bir CDN önbelleğinden başka bir kiracının teması: önbellek anahtarı kiracıyı içermelidir ve bir test iki kiracıyı arka arkaya kontrol eder",
+      "Soket kopar ve yorumlar durur: istemci yeniden bağlanınca sorguyu yeniden senkronize eder ve eski bir işaret gösterir",
+      "Bir kaydetme sırasında erişim token'ının süresi dolar: istek yenilemeden sonra bir kez yeniden denenir ve taslak IndexedDB'de kalır",
+      "Bir bayrak kaldırılır ama kod yolu hâlâ vardır: bir lint kuralı ve bir test ölü dalı yakalar"
+    ],
+    "tradeoffs": [
+      "Sunucu tarafı sıralama ilk sıralamayı yavaşlatır, ama tarayıcıyı hafif tutar",
+      "Sorgu geçersiz kılma tabloyu yamalamaktan daha basittir, ama her değişiklik için bir yeniden çekme maliyeti vardır",
+      "Kiracı bazlı bayraklar satış ekibinin pilot yapmasını sağlar ve her özellik için test edilecek bir durum ekler"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Performans testleri için 50.000 uydurma satırlık bir fixture üretmek",
+      "Yazma öncesinde eksik izin kontrolleri için bileşenleri incelemek",
+      "Satır eylemleri ve toplu seçim için erişilebilir etiketler taslağı yazmak"
+    ],
+    "never": [
+      "Kiracı verisi, müşteri adları, faturalar ya da sözleşme değerleri",
+      "Kiracı API anahtarları, oturum token'ları ya da imzalama sırları",
+      "Bir müşteriyi ya da bir satış anlaşmasını adlandıran feature flag kuralları"
+    ],
+    "prompt": "React ile yazılmış bir fatura tablosunu inceliyorsun. Bağlam: uygulama çok kiracılıdır ve her kiracının kendi temasını ve özellik bayraklarını bootstrap yükünden alır. Yazmalar okunan sürümü gönderir; API çakışmada 409, rol bir sütuna yazamadığında 403 döndürür. Satırlar bir imleçle sayfalanır ve tablo pencerelidir. Aşağıdaki tüm isimler ve değerler uydurmadır.\n\n[tablo bileşenini, satır hücresini ve kaydetme kancasını yapıştır]\n\nÖnce bir satırın olabileceği durumları listele: yükleniyor, kaydedildi, çakıştı, yasak ve bir kaydetme sırasında token yenilemesi başarısız olduktan sonraki durum. Sonra başka bir kiracıdan bir değerin ekrana ya da önbellek anahtarına ulaşabileceği, gizli bir sütunun hâlâ istemciye ulaşabileceği, bir yazmanın sürümü atlayabileceği ya da her kaydırmada her satır için bir yeniden render olabileceği her yolu bul. Her bulgu için tam satırı, yeniden üretme adımlarını ve en küçük düzeltmeyi ver. Bileşeni yeniden yazma. Kod sana gerekli bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Bir oturumda iki kiracı yükle ve önbellek anahtarlarının ve temanın farklı olduğunu kontrol et",
+      "Yazma uç noktasını eski bir sürümle çağır ve 409 ile görünür bir çakışma olduğunu kontrol et",
+      "50.000 satırla kaydırmayı profille ve yeniden render olan satırları say",
+      "Kısıtlı bir rolün ağ yanıtında gizli bir sütun değeri olup olmadığını kontrol et"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Bir SaaS uygulaması neden her önbellek anahtarında kiracıyı tutmalı?",
+      "level": "junior",
+      "listening": "Aday, paylaşılan bir önbelleğin bir müşterinin verisini başka bir müşteriye sızdırabileceğini bilir.",
+      "answer": "Yalnızca kaynak adıyla anahtarlanan bir önbellek, bir kiracının verisini başka bir kiracıya döndürebilir. Bu, aynı rota her müşteriye hizmet ettiğinde ve tarayıcı ya da paylaşılan bir CDN yanıtı yeniden kullandığında kolayca olur. Bu yüzden kiracı kimliği, her sorgunun, her yerel depolama girdisinin ve müşteriye göre değişen her CDN yanıtının anahtarına aittir. Ayrıca oturum kapanırken ya da kiracı değiştirilirken kiracının önbelleğini temizlerim, çünkü tek bir tarayıcı iki kuruluşun oturumunu tutabilir. Sızıntıyı, aynı sekmede art arda kullanılan iki kiracıyla test eder ve her ekranın kendi temasını ve kayıtlarını gösterdiğini kontrol ederim. Kiracı anahtarı ucuzdur; bir sızıntı ise bir ihlal bildirimidir.",
+      "followups": [
+        "İki kiracıya ait bir kullanıcıyı nasıl ele alırsın?",
+        "Bir CDN yanıtının anahtarında ne olmalı?"
+      ],
+      "redflags": [
+        "Önbelleği yalnızca URL ile anahtarlar",
+        "Tarayıcı başına tek bir kiracı olduğunu varsayar"
+      ]
+    },
+    {
+      "q": "Bir kullanıcının bir kaydın bazı alanlarına yazma erişimi var, diğerlerine yok. Bunu nasıl gösterir ve zorunlu kılarsın?",
+      "level": "junior",
+      "listening": "Aday, gösterimi zorunlu kılmadan ayırır ve 403 durumunu ele alır.",
+      "answer": "Ekran izinleri okur ve kullanıcının değiştiremediği alanları devre dışı bırakır; böylece kullanıcı bir alanın neden salt okunur olduğunu bilir. Bu kullanıcıya bir kolaylıktır, ama hiçbir şeyi korumaz. API, istek değiştirdiği her alan için yazma iznini kontrol etmeli ve bir alan kullanıcının rolü dışındaysa 403 döndürmelidir. İstemci o alanın yanında mesajı gösterir ve diğer düzenlemeleri tutar; böylece kullanıcı tüm formu kaybetmez. Ayrıca yalnızca kullanıcının değiştirdiği alanları gönderirim; böylece salt okunur bir alandaki eski bir değer yanlışlıkla geri yazılamaz. Sunucu kontrolünün gerçek denetim olduğunu kanıtlamak için kopyalanmış bir formla yapılan bir istekle test ederim.",
+      "followups": [
+        "Neden yalnızca değişen alanları göndermelisin?",
+        "Düzenleme sırasında izin kaldırılırsa ekran ne göstermeli?"
+      ],
+      "redflags": [
+        "Devre dışı bırakılmış bir girdiyi güvenlik sanır",
+        "Her kaydetmede tüm formu gönderir"
+      ]
+    },
+    {
+      "q": "İki kullanıcı aynı kaydı düzenliyor. Son yazan kazanır, kilitleme ve sürüm kontrolleri arasında nasıl karar verirsin?",
+      "level": "mid",
+      "listening": "Bir düzenlemeyi kaybetmenin maliyetine dayanan gerekçeli bir seçim.",
+      "answer": "Son yazan kazanır, bir kişinin düzenlemesini ona söylemeden kaybettirir; bu yalnızca düşük riskli ayarlarda kabul edilebilir. İyimser olmayan bir kilit diğer kullanıcıları bloke eder ve bir sekme gün boyu açık kalıp kilidi tuttuğunda başarısız olur. Çoğu kayıt için sürüm kontrolleri kullanırım. Her kayıt, istemcinin okuduğu sürümü gönderir ve sunucu yazmayı yalnızca depolanan sürüm hâlâ eşleşiyorsa kabul eder. Bir çakışma güncel değerleri döndürür; form ikisini de gösterir ve kullanıcıdan seçmesini ister. Bedeli bir ek ekran durumu ve her yazmada bir ek alandır. Kilidi yalnızca çok adımlı bir süreç sırasında değişmemesi gereken bir kayıt için eklerim; kilit yine de bir zamanlayıcıyla sona erer ve kullanıcıya gösterilir.",
+      "followups": [
+        "Bir çakışma çözüldükten sonra istemci hangi sürümü gönderir?",
+        "Sekme kapatıldıktan sonra bir kilidin kalmasını nasıl önlersin?"
+      ],
+      "redflags": [
+        "Sıradan formlarda kilit kullanır",
+        "Çakışmada sayfayı sessizce yeniden yükler"
+      ]
+    },
+    {
+      "q": "Bir kiracı, koyu modda tema renklerinin okunamadığını bildiriyor. Bunu 2.000 tema için nasıl önlersin?",
+      "level": "mid",
+      "listening": "Her temanın elle incelenmesi yerine tokenlar, otomatik kontrast denetimleri ve bir yedek.",
+      "answer": "Her tema tokenları ayarlar, bileşen stillerini değil; bu yüzden aynı kurallar her kiracıya uygulanır. Düzeltme kontrastı otomatik denetlemektir. Bir tema kaydedildiğinde sistem, hem açık hem koyu modda her metin ve arka plan token çiftinin kontrastını hesaplar ve normal metin için WCAG eşiğinin altındaki bir çifti reddeder. Düzenleyici, kaydetmeden önce başarısız çifti gösterir. Yüklemede uygulama, başarısız olan her token için güvenli bir yedek tutar; böylece kötü bir tema, yöneticiye bir uyarı olmadan kullanıcıya asla ulaşmaz. Gerçek paletlerin bir örneği ve bir dizi ekranla test ederim; iki bin temayı bir tasarımcının incelemesine güvenmem.",
+      "followups": [
+        "Büyük metin için hangi kontrast eşiği geçerlidir?",
+        "Bir tema yedeğe düştüğünde uyarıyı kim görür?"
+      ],
+      "redflags": [
+        "Her temanın elle incelenmesini önerir",
+        "Yalnızca bir modu kontrol eder"
+      ]
+    },
+    {
+      "q": "Bir feature flag altı aydır tüm kiracılar için açık, ama eski kod yolu hâlâ depoda. Ne yaparsın ve neden önemli?",
+      "level": "senior",
+      "listening": "Bayrağın yaşam döngüsü, ölü dalların maliyeti ve test matrisi.",
+      "answer": "Bir bayrak herkes için açıkken artık bayrak değildir; eski yol, hâlâ derlenen, test edilen ve üzerine akıl yürütülen ölü koddur. Açık her bayrak, bir test uzmanının ya da bir mühendisin düşünmesi gereken durumları ikiye katlar; bu yüzden matris ekipten daha hızlı büyür. Bayrak oluşturulduğunda bir sahip ve bir kaldırma tarihi belirlerim ve eski dalı, bayrak açıkken test edilen küçük bir değişiklikle kaldırırım. Kaldırmadan önce hâlâ bir geçersiz kılması olan kiracıları kontrol ederim, çünkü kaldırma onların ekranlarını değiştirir. Kaldırmanın güvenli olduğunun kanıtı, hiçbir kiracının artık eski değeri okumadığını gösteren bayrağın değerlendirme logudur. Bu, kod yolu sayısını küçük ve test paketini dürüst tutar.",
+      "followups": [
+        "Eski davranışı korumak isteyen bir kiracıyla ne yaparsın?",
+        "Eski dalı kaldırmanızı hangi şey engeller?"
+      ],
+      "redflags": [
+        "Bayrakları bir güvenlik ağı olarak sonsuza dek tutar",
+        "Kiracı geçersiz kılmalarını kontrol etmeden bayrağı kaldırır"
+      ]
+    },
+    {
+      "q": "Kullanıcılar gün boyu çalışır ve uzun bir düzenleme sırasında erişim token'ının süresi dolar. Uygulama neyi garanti etmeli ve yenilemeyi nasıl tasarlarsın?",
+      "level": "senior",
+      "listening": "Süre dolmadan yenileme, taslak koruması, sekmeler arası çıkış ve net bir hata yolu.",
+      "answer": "Garanti, token'ın süresi dolduğu için kullanıcının yazdığı işi asla kaybetmemesi ve bir sekmedeki çıkışın tüm sekmelere ulaşmasıdır. Erişim token'ını süresi dolmadan biraz önce, tüm isteklerin paylaştığı tek bir yerde yenilerim; böylece on eşzamanlı çağrı tek bir yenileme yapar. Yenileme başarısız olursa uygulama taslağı IndexedDB'de tutar, ekranın üstünde bir oturum açma istemi gösterir ve kaydetmeyi oturum açıldıktan sonra aynı sürümle sürdürür. Yazmalar yalnızca sunucu uygulanmadıklarını onayladığında yeniden denenir; çünkü tekrarlanan bir yazma ikinci bir değişiklik yaratabilir. Çıkış BroadcastChannel ile gönderilir, böylece diğer sekmeler verilerini temizler. Bir kaydetme sırasında başarısız olan bir yenilemeyi ve ikinci bir sekmede çıkışı test ederim. Bedeli, açık ve güvenli bir uzun oturum için daha fazla istemci kodudur.",
+      "followups": [
+        "On paralel isteğin token'ı on kez yenilemesini nasıl önlersin?",
+        "Uygulama bir kaydetmenin uygulanıp uygulanmadığını nasıl bilir?"
+      ],
+      "redflags": [
+        "Erişim token'ını uzun ömürlü bir kimlik bilgisi olarak yerel depolamada tutar",
+        "Başarısız her yazmayı yeniden dener"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Intersection Observer API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+      "source": "MDN",
+      "why": "Pencereli bir listeye hangi satırların görünür olduğunu söyleyen tarayıcı sinyali."
+    },
+    {
+      "title": "ARIA Authoring Practices: Grid pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/",
+      "source": "W3C",
+      "why": "Etkileşimli bir tablo için klavye ve duyuru modeli."
+    },
+    {
+      "title": "Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Arayüzün asla değiştiremeyeceği, sunucuda erişimi kontrol etme kuralları."
+    },
+    {
+      "title": "Using HTTP cookies",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "source": "MDN",
+      "why": "Bir oturumu kimin okuyabileceğini belirleyen Secure, HttpOnly ve SameSite gibi öznitelikler."
+    }
+  ]
+}

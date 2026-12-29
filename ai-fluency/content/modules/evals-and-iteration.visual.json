@@ -1,0 +1,71 @@
+{
+  "oneLine": "Fixed cases, a pass rule and the same run for every version turn a prompt change into a measured result.",
+  "know": [
+    "Without an eval, a prompt that reads better is only an opinion.",
+    "Use real, anonymised inputs, because invented ones are too clean.",
+    "Keep a held-out set that you do not open until the final decision."
+  ],
+  "learn": [
+    "Build the test set before you tune the prompt.",
+    "Run the baseline and the candidate on the same cases.",
+    "Read every case that went from pass to fail.",
+    "Record cost and time beside each pass rate."
+  ],
+  "why": {
+    "problem": "A team rewrites a prompt, reads three outputs, and declares it better. A common kind of bug report now fails, and nobody ran the old cases.",
+    "fix": "They keep a set of real anonymised messages, split off a held-out part, and run both versions on the same cases. They read every case that went from pass to fail.",
+    "useWhen": [
+      "Tuning a prompt used inside a product",
+      "Comparing two models on the same task",
+      "Deciding whether a change can ship",
+      "Checking a judge model's scores"
+    ]
+  },
+  "flow": {
+    "title": "One eval run",
+    "steps": [
+      { "label": "Test set", "note": "Real inputs, each with a rule or expected result", "icon": "db" },
+      { "label": "Run both", "note": "Baseline and candidate answer the same cases", "icon": "branch" },
+      { "label": "Grade", "note": "Exact match, rule, rubric or a calibrated judge scores each", "icon": "check" },
+      { "label": "Compare", "note": "Pass rates, and the exact cases that changed", "icon": "chart" },
+      { "label": "Decide", "note": "A regression on a key case blocks the change", "icon": "alert" }
+    ]
+  },
+  "remember": "Judge a prompt change by its held-out pass rate, its regressions and its cost, never by one good example.",
+  "cheat": [
+    {
+      "q": "A new prompt scores higher in the lab but worse in use. Why?",
+      "a": "The likeliest cause is that I tuned on the same cases I scored on, so the score measures memory, not skill. I would check for a held-out set, look for live inputs missing from the test set, and rerun the comparison."
+    },
+    {
+      "q": "What do you do when a model judge seems to favour long answers?",
+      "a": "I calibrate it against human labels on a sample first, then score one criterion at a time. I read the cases where the judge and a person disagree, because that is where the bias shows. If it still rewards length, I stop trusting it for that criterion."
+    },
+    {
+      "q": "Why run each case more than once?",
+      "a": "Outputs vary between runs, so one pass can hide a case that fails half the time. Repeated runs show how much a result moves, and then I can tell a real improvement from a lucky run."
+    },
+    {
+      "q": "How often should a test set be refreshed?",
+      "a": "Whenever the product changes or live feedback shows a new kind of message. I add a dated sample of real inputs on a regular schedule and check that each theme has cases, so the eval stays close to what users actually send."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "OpenAI Evaluations Tutorial: How to Test Your AI Models",
+      "url": "https://www.youtube.com/watch?v=fUv-c57H7qI",
+      "source": "Kody Simpson",
+      "why": "A beginner walkthrough of setting up a test run for model outputs.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Develop tests",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "source": "Claude API docs",
+      "why": "How to write test cases and grade them, step by step.",
+      "level": "deeper"
+    }
+  ]
+}

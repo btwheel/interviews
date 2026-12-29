@@ -1,0 +1,251 @@
+{
+  "id": "observability-incidents",
+  "summary": "Bounded cardinality ile metrikler, trace'ler ve loglar, semptom bazlı alarmlar ve suçlamasız bir postmortem ile biten bir incident süreci.",
+  "signal": "Her sinyali cevapladığı soruyla eşleştirirsin, kullanıcının hissettiğine göre alarm kurarsın ve kimse hata ayıklamaya başlamadan önce rollerle bir incident yönetirsin.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Metrikler sayıları zaman içinde toplar, trace'ler bir isteği servisler arasında izler, loglar tek tek olayları kaydeder.",
+      "Label değerlerinin her benzersiz kombinasyonu ayrı bir time series'tir; kullanıcı ID'leri gibi sınırsız label'lar metrikleri pahalı yapar.",
+      "RED istek odaklı servisleri (rate, errors, duration) kapsar; USE kaynakları (utilisation, saturation, errors) kapsar.",
+      "Head sampling, istek bitmeden karar verir; bu yüzden nadir hata trace'lerini tutmanın yolu tail sampling'dir.",
+      "SLO burn gibi kullanıcıya görünen semptomlarda nöbetçiyi uyar; CPU ya da diski, servisi durdurmadıkça dashboard'a ait nedenler say.",
+      "Suçlamasız bir postmortem koşulları ve aksiyonları kaydeder, ilgili kişilerin adlarını değil."
+    ],
+    "explain": [
+      "Span'larda ve log satırlarında aynı trace ID'nin üç ayrı aracı tek bir incelemeye nasıl dönüştürdüğü.",
+      "Tail sampling'in bellek ve gecikme maliyeti ve bu maliyetin ne zaman ödemeye değdiği.",
+      "Semptom alarmları ile neden alarmları işi nasıl paylaşır: hangisi nöbetçiyi uyandırır, hangisi dashboard'da kalır.",
+      "Bir incident commander ilk on dakikayı nasıl değiştirir ve neden hafifletme kök nedenden önce gelir."
+    ],
+    "lookup": [
+      "Prometheus uygulama rehberindeki metrik ve label adlandırma kuralları.",
+      "HTTP ve veritabanı span'ları için OpenTelemetry semantic conventions'taki attribute adları.",
+      "SRE Workbook'un burn-rate bölümündeki alarm ifadeleri ve pencereleri.",
+      "Sağlayıcının saklama süreleri ve seri başına fiyatlandırması."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Dağıtık sistemleri izlemek",
+      "why": "Dört altın sinyali tanımlar ve çoğu alarm tartışmasının geri döndüğü semptoma dayalı alarmı savunur.",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "source": "Google SRE book"
+    },
+    {
+      "topic": "Çok pencereli, çok burn-rate alarmları",
+      "why": "Bütçe hızlı harcandığında nöbetçinin nasıl uyarılacağını ve yavaş sızıntılara nasıl bilet açılacağını, aritmetiği yazılı olarak gösterir.",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "source": "Google SRE Workbook"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "cardinality",
+      "meaning": "Bir metriğin label değerlerinden oluşturduğu ayrı time series sayısı.",
+      "say": "customer_id'yi histogram'dan çıkardık, çünkü kardinalitesi her yeni müşteriyle birlikte büyüyordu."
+    },
+    {
+      "term": "RED method",
+      "meaning": "İstek odaklı servisler için bir dashboard kalıbı: rate, errors ve duration.",
+      "say": "Orders servisi için ilk dashboard RED'i izler; böylece yük, hatalar ve gecikmeyi birlikte görürüz."
+    },
+    {
+      "term": "USE method",
+      "meaning": "Kaynaklar için bir kalıp: her biri için utilisation, saturation ve errors.",
+      "say": "Connection pool doygunluğu, veritabanı CPU'su meşgul görünmeden önce bizi uyaran sinyaldi."
+    },
+    {
+      "term": "span",
+      "meaning": "Bir trace içinde adı, zamanlaması ve attribute'ları olan tek bir zamanlanmış işlem.",
+      "say": "Ödeme çağrısının span'ı bekleme süresini gösterir; bu yüzden gecikmenin servisimizin dışında olduğunu biliyoruz."
+    },
+    {
+      "term": "trace ID",
+      "meaning": "Tek bir isteğin her span'ı ve log satırının paylaştığı bir tanımlayıcı.",
+      "say": "Her log satırı trace ID'yi taşır; böylece yavaş span'dan hata mesajına geçebilirim."
+    },
+    {
+      "term": "tail sampling",
+      "meaning": "Tüm span'ları tamamlandıktan sonra bir trace'in tutulup tutulmayacağına karar vermek.",
+      "say": "Tail sampling, bir hatası olan her trace'i tutar; geri kalanın yalnızca küçük bir kısmını tutsak bile."
+    },
+    {
+      "term": "OpenTelemetry",
+      "meaning": "Metrikler, loglar ve trace'ler için satıcıdan bağımsız API'ler, SDK'lar ve bir protokol seti.",
+      "say": "OpenTelemetry ile enstrümante ediyoruz; böylece depolama seçimi koda dokunmadan değişebilir."
+    },
+    {
+      "term": "symptom alert",
+      "meaning": "Başarısız istekler ya da hızlı yanan bir hata bütçesi gibi kullanıcının hissettiği bir şeye alarm.",
+      "say": "SLO burn rate'ine göre nöbetçiyi uyarırız, çünkü tek başına dolu bir CPU kimsenin zarar gördüğünü söylemez."
+    },
+    {
+      "term": "incident commander",
+      "meaning": "Bir incident'i koordine eden ve kararları veren kişi; sorunu düzeltmesi şart değildir.",
+      "say": "Incident commander kimin hata ayıkladığına ve müşterilere ne söyleyeceğimize karar verir; böylece mühendisler odaklanabilir."
+    },
+    {
+      "term": "blameless postmortem",
+      "meaning": "Bir incident'in arkasındaki koşulları bulan ve bir kişiyi suçlamadan yazılan bir inceleme.",
+      "say": "Postmortem, kuyruğu kapsayan bir alarm olmadığını buldu; bu bir kişideki değil, sistemdeki bir boşluktu."
+    },
+    {
+      "term": "saturation",
+      "meaning": "Bir kaynağın karşılayabileceğinin ne kadar üstünde talep gördüğü; çoğu zaman bir kuyruk olarak görünür.",
+      "say": "Büyüyen bir kuyruk doygunluktur ve bizi CPU'nun yüzde 100'de okunmasından daha erken uyarır."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir sürümden sonra orders gecikmesi yükseldi ve ekibin yeni kod yolu için bir dashboard'u yok. O tek yol için enstrümantasyonu ve alarmları tasarlamasını bir asistandan isteyeceksin.",
+    "context": [
+      "Rota, çağıranları ve yaptığı aşağı akış çağrıları",
+      "Metrik backend'in ve aktif series için limiti",
+      "Bu yolun SLO'su ve başarısız isteğin neyi kapsadığı",
+      "Kişisel veriler ve token'lar gibi loglarda asla görünmemesi gereken alanlar",
+      "Nöbet rotası ve zaten var olan alarm kuralları"
+    ],
+    "weak": "Orders servisine izleme ekle, neler olduğunu görebilelim.",
+    "strong": "Bir izleme gözden geçiricisi gibi davran. Tüm servisi değil, tek bir yol için enstrümantasyon öner.\n\nYol: orders servisinde POST /orders (Go, OpenTelemetry SDK, Prometheus uyumlu metrikler).\nÇağıranlar: web checkout ve mobil uygulama. Aşağı akışlar: pricing (HTTP), inventory (gRPC), PostgreSQL.\nSLO: POST /orders isteklerinin yüzde 99,9'u 30 gün boyunca 1 sn'nin altında başarılı olmalı.\nSeri bütçesi: bu yol için en fazla 5.000 aktif series.\nAsla loglanmayacak: e-posta adresleri, kart verisi, auth token'ları, tam istek gövdeleri.\n\nÇıktı:\n1. Metrikler: ad, tip, birim ve her label ile izin verilen değerleri. Değerleri sınırsız olan her label'ı reddet.\n2. Span'lar: yavaş adımı görmek için ihtiyacım olan adlar.\n3. Log alanları: istek başına ne loglanacağı ve trace ID alanı.\n4. SLO'ya bağlı iki alarm; her biri için pencere, eşik ve nöbetçi mühendisin attığı adım.\n\nBir bilgi eksikse sor. Bir referans olmadan eşik seçme.",
+    "why": [
+      "Yol, SLO ve seri bütçesi, modele üzerinde tasarım yapacağı gerçek sınırları verir.",
+      "Her label'ın izin verilen değerlerini istemek, kardinalite hatasını daha yayınlanmadan yakalar.",
+      "Asla loglanmayacaklar listesi alanları adlandırır; böylece çıktı satır satır kontrol edilebilir.",
+      "Her alarmın arkasındaki aksiyonu istemek, her alarmın nöbetçi mühendis için faydalı olmasını zorunlu kılar."
+    ],
+    "checks": [
+      "Tüm servisi değil, tek bir yolu adlandırdın mı?",
+      "SLO'yu eşiği ve pencereyle birlikte verdin mi?",
+      "Bir seri bütçesi belirttin mi?",
+      "Asla loglanmaması gereken alanları listeledin mi?",
+      "Her alarmın arkasındaki aksiyonu sordun mu?",
+      "Referans eksikse modele sormasını söyledin mi?"
+    ],
+    "verify": [
+      "Yolu yük testinden geçir ve metrik deposundaki aktif series sayısını say; sayıyı bütçeyle karşılaştır.",
+      "Tek bir test isteği gönder ve aynı trace ID'nin span'da ve log satırında göründüğünü doğrula.",
+      "Diff'te her log ifadesini ara ve alanlarını asla loglanmayacaklar listesiyle karşılaştır.",
+      "Staging'de bir hata oranı enjekte et ve belirlediğin pencere içinde alarmın tetiklendiğini doğrula.",
+      "Ekip dışından birinden alarmın runbook bağlantısını takip etmesini iste ve nerede takıldığını bildirsin."
+    ],
+    "human": [
+      "Hangi arızalar birini uyandırmaya değer, hangileri sabaha kadar beklenebilir?",
+      "Loglar ve trace'ler ne kadar tutulur; bu yasal ve maliyet sınırlarına bağlı bir karardır.",
+      "Müşteri verisi içeren trace'leri kimler okuyabilir?"
+    ]
+  },
+  "find": [
+    {
+      "need": "Metrikler ve label'lar nasıl adlandırılır",
+      "how": "Adlandırma pratiklerini oku ve tasarıma eklemeden önce her önerilen label'ı onlara göre kontrol et.",
+      "url": "https://prometheus.io/docs/practices/naming/",
+      "source": "Prometheus"
+    },
+    {
+      "need": "Her OpenTelemetry sinyali ne için kullanılır",
+      "how": "Sinyallere genel bakışı oku ve tasarımında hangi sinyalin hangi soruyu cevapladığını not et.",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "source": "OpenTelemetry"
+    },
+    {
+      "need": "Hangi alarmlar nöbetçiyi uyandırmalı",
+      "how": "Dağıtık sistemleri izleme bölümünü ve semptomların nedenlere göre önceliğine dair tavsiyesini oku.",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "source": "Google SRE book"
+    },
+    {
+      "need": "Suçlamasız bir incident incelemesi nasıl yazılır",
+      "how": "Postmortem bölümünü oku ve formatını ekibinin şablonuyla karşılaştır.",
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "source": "Google SRE book"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Neye alarm kuracağına nasıl karar verirsin?",
+      "level": "mid",
+      "listening": "Kullanıcının deneyiminden başlarsın ve alarmın bir semptomu korumasına izin verirsin.",
+      "answer": "Kullanıcının yaşadığından başlarım. SLO'su olan bir servis için alarm bir burn rate'tir: servis hata bütçesini ne kadar hızlı harcıyor. Hatalar bütçeyi hızla tüketiyorsa biri hemen harekete geçmeli, bu yüzden o alarm nöbetçiyi uyandırır. Yavaş bir hata sızıntısı acil bir alarm değil bilet alır. CPU, bellek ve disk nedenlerdir ve dashboard'da tutarım, çünkü yüksek bir CPU okuması tek başına zarar değildir. İstisna, bir disk dolması gibi servisi durduran sert bir limittir; sonuç kesin olduğu için bu alarm da nöbetçiyi uyandırır. Her alarm, nöbetçi mühendisin ne yapacağını söyleyen bir runbook'a bağlanır. Bedeli şudur: semptom alarmı bir neden alarmından daha geç tetiklenebilir, bu yüzden neden dashboard'ları teşhis için yararlı kalır.",
+      "followups": [
+        "Bir ay boyunca kimsenin harekete geçmediği bir alarmla ne yaparsın?",
+        "Bir burn-rate alarmının pencerelerini nasıl ayarlarsın?"
+      ],
+      "redflags": [
+        "Her kaynak eşiğinde nöbetçiyi uyandırır",
+        "Alarmları için bir runbook'u yok"
+      ]
+    },
+    {
+      "q": "Bir trace içinde span olmayan 900 ms'lik bir boşluk gösteriyor. Neyi kontrol edersin?",
+      "level": "senior",
+      "listening": "Koddan önce eksik enstrümantasyondan şüphelenirsin.",
+      "answer": "Span'sız bir boşluk genellikle kimsenin enstrümante etmediği bir işin yapıldığı anlamına gelir. Önce servisin bir thread pool'u, bir kilit ya da garbage collector'ı beklediğini kontrol ederim; bunlar giden çağrı üretmez ve çoğu zaman parent span'ın içinde gizlenir. Sonra context propagation'ı kontrol ederim: trace context bir arka plan thread'ine ya da bir kuyruk tüketicisine geçirilmediyse iş ayrı bir trace olarak ya da hiç görünmez olarak çıkar. Ardından o trace ID'nin log satırlarına bakarım; kilidi ya da duraklamayı gösterebilir. Son olarak şüpheli bölümün etrafına bir span koyar ve yük altında yeniden üretirim. Bedeli, ek span'ların yük getirmesidir, bu yüzden onları yalnızca açıklamam gereken sınırda eklerim.",
+      "followups": [
+        "Trace context'i bir kuyruk tüketicisine nasıl geçirirsin?",
+        "Bir duraklama için önce hangi kaynakları kontrol edersin?"
+      ],
+      "redflags": [
+        "Kanıt olmadan ağın yavaş olduğunu varsayar",
+        "Varsayılan olarak her yere span ekler"
+      ]
+    },
+    {
+      "q": "Bir metrik deposunda bir label'ı tehlikeli yapan nedir?",
+      "level": "mid",
+      "listening": "Her label değerinin depolama ve sorgu maliyeti yarattığını anlarsın.",
+      "answer": "Label değerlerinin her benzersiz kombinasyonu, deponun tutması ve sorgulaması gereken ayrı bir time series yaratır. Birkaç değer alan bir label, örneğin durum sınıfı ya da bölge, küçük ve sabit bir maliyet ekler. Milyonlarca değer alan bir label, örneğin bir kullanıcı ID'si, ham bir URL ya da bir sipariş numarası, milyonlarca series yaratır. Depolama büyür, sorgular yavaşlar ve fatura takip eder. Bazı depolar yakın tarihli series'i bellekte tutmakta da zorlanır, bu yüzden tam ihtiyaç duyduğunda dashboard'lar yavaşlar. Çözüm, yüksek kardinaliteli değerleri her olayın taşıdığı trace'lerde ya da loglarda tutmak ve metriklerde /orders/{id} gibi rota şablonlarını kullanmaktır.",
+      "followups": [
+        "Mevcut yüksek kardinaliteli bir metriği nasıl bulursun?",
+        "Yüksek kardinaliteli bir label ne zaman değer?"
+      ],
+      "redflags": [
+        "Label'ların bedava olduğunu düşünür",
+        "Her metriğe kullanıcı ID'lerini koyar"
+      ]
+    },
+    {
+      "q": "Hâlâ açık olan bir incident'i nasıl yönettiğini anlat.",
+      "level": "senior",
+      "listening": "İnsanları koordine edersin ve önce etkiyi azaltırsın, doğru bir zaman çizelgesi tutarsın.",
+      "answer": "Önce bir incident commander olduğundan emin olurum: karar veren ve iletişim kuran bir kişi ve zamanlarla bir zaman çizelgesi yazan bir scribe. Commander'ın hata ayıklaması gerekmez. Yanıt verenlerden kısa bir durum isterim: kullanıcılar ne görüyor, son zamanlarda ne değişti, ne deniyorlar. İlk hedef hafifletmedir: sürümü geri almak, trafiği shed etmek ya da bir flag'i çevirmek; kullanıcı etkisini en hızlı azaltan hangisiyse, kök neden bilinmeden önce bile. İletişim sabit bir aralıkla gider, güncelleme yalnızca hâlâ üzerinde çalıştığımız bile olsa. Etki bittiğinde commander incident'i kapatır ve birkaç gün içinde suçlamasız bir postmortem planlar. Bedeli, hafifletmenin kanıtı gizleyebilmesidir; bu yüzden scribe her değişiklikten önce durumu kaydeder.",
+      "followups": [
+        "Rollback'in kendisi başarısız olursa ne yaparsın?",
+        "Ne zaman ikinci bir ekip çağırırsın?"
+      ],
+      "redflags": [
+        "Kök neden analiziyle başlar",
+        "Kullanıcılarla iletişimin sahibi yok"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "OpenTelemetry documentation",
+      "url": "https://opentelemetry.io/docs/",
+      "source": "OpenTelemetry",
+      "why": "Kavramlar, dil rehberleri ve collector, tek bir yerde."
+    },
+    {
+      "kind": "docs",
+      "title": "Prometheus instrumentation best practices",
+      "url": "https://prometheus.io/docs/practices/instrumentation/",
+      "source": "Prometheus",
+      "why": "Hangi metrikler açığa çıkarılmalı ve depolanıp sorgulanması nasıl ucuz tutulur."
+    },
+    {
+      "kind": "docs",
+      "title": "Alerting on SLOs",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "source": "Google SRE Workbook",
+      "why": "Çok pencereli burn-rate alarmları, aritmetiğiyle birlikte yazılmış."
+    },
+    {
+      "kind": "docs",
+      "title": "OpenTelemetry semantic conventions",
+      "url": "https://opentelemetry.io/docs/concepts/semantic-conventions/",
+      "source": "OpenTelemetry",
+      "why": "Standart attribute adları; böylece span'lar ve loglar servisler arasında eşleşir."
+    }
+  ]
+}

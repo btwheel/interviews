@@ -1,0 +1,103 @@
+{
+  "oneLine": "Bir timeout ne olduğunu söylemez; bu yüzden her adımı henüz göremediğin sonuç için tasarla.",
+  "know": [
+    "Zaman aşımına uğrayan bir istek başarısız olmuş, başarılı olmuş ya da hâlâ çalışıyor olabilir.",
+    "Bir değişiklik sayılmadan önce düğümlerin çoğunluğu aynı fikirde olmalı.",
+    "Fencing token'ı olmayan bir kilit, duraklatılmış bir sahibin geç yazmasını durduramaz."
+  ],
+  "learn": [
+    "Retry'ı yalnızca bir idempotency key ile ya da bir durum kontrolünden sonra yap.",
+    "Her okumanın gerçekte ihtiyaç duyduğu tutarlılık seviyesini adlandır.",
+    "Fencing token'ını yalnızca kilit servisinde değil, storage'da kontrol et.",
+    "Yük altında bir lideri öldürerek arıza yolunu test et."
+  ],
+  "why": {
+    "problem": "Bir worker uzun bir garbage collection sırasında duraklar ve lease'ini kaybeder. İkinci bir worker kilidi alır ve yazar. İlk worker devam ettiğinde, onun geç yazması da yazılır.",
+    "fix": "Her kilit verilişi daha yüksek bir token taşır. Storage ikinci worker'ın 34 numaralı token'ını kabul eder, sonra ilk worker'ın bayat 33 numaralı token'ını reddeder.",
+    "useWhen": [
+      "Worker lease'leri ile bir job kuyruğu tasarlamak",
+      "Bir veritabanı replikasyon modu seçmek",
+      "Veriyi shard'lara bölmek",
+      "Bir ürün sahibine ağ bölünmesini anlatmak"
+    ]
+  },
+  "flow": {
+    "title": "Replikalar arasında tek bir yazma",
+    "steps": [
+      {
+        "label": "Lider kabul eder",
+        "note": "Bir düğüm yazmayı sıralar ve kendi log'una ekler",
+        "icon": "server"
+      },
+      {
+        "label": "Replike et",
+        "note": "Yazma takipçilere gönderilir; ağ onu geciktirebilir ya da düşürebilir",
+        "icon": "queue"
+      },
+      {
+        "label": "Çoğunluk saklar",
+        "note": "Yazma, bir çoğunluk onu aldığında commit edilir; bu yüzden tek bir düğümün kaybı atlatılabilir",
+        "icon": "check"
+      },
+      {
+        "label": "Timeout",
+        "note": "Client yanıt almaz ve yazmanın commit edilip edilmediğini bilemez",
+        "icon": "alert"
+      },
+      {
+        "label": "Retry ya da sorgu",
+        "note": "Bir idempotency key ile tekrar et ya da önce durumu sor",
+        "icon": "search"
+      }
+    ]
+  },
+  "remember": "Her adımın bilinmeyen cevap karşısında ne yaptığına karar ver; çünkü bir timeout sonucu asla söylemez.",
+  "cheat": [
+    {
+      "q": "Bir istek zaman aşımına uğruyor. Client sadece retry yapabilir mi?",
+      "a": "Yalnızca çağrı tekrarlanmasının güvenli olduğunda. Bir timeout, ilk denemenin çalışıp çalışmadığını söylemez. Sunucunun orijinal sonucu döndürmesi için bir idempotency key gönderirim ya da önce durumu sorgularım. Bunlardan biri olmadan bir retry iki kez ücretlendirebilir ya da iki sipariş oluşturabilir."
+    },
+    {
+      "q": "Konsensüs grupları neden tek sayıda düğüm kullanır?",
+      "a": "Her değişiklikte bir çoğunluk anlaşmalıdır. Üç düğüm iki oy ister ve bir arızayı tolere eder. Beş düğüm üç oy ister ve iki arızayı tolere eder. Çift sayı maliyet ekler ama tolerans eklemez, çünkü dört düğümlük bir bölünmede hiçbir taraf çoğunluğu bulamayabilir."
+    },
+    {
+      "q": "CAP gerçekte ne der?",
+      "a": "Bir ağ bölünmesi sırasında sistem, olası bayat veriyle cevap vermek ile bazı istekleri reddetmek arasında seçim yapmalıdır. Bölünme dışında ikisini de sunabilir. Bu yüzden sistemin konumunu adlandırmadan önce bölünme sırasında hangi işlemin önemli olduğunu ve kullanıcının ne gördüğünü sorarım."
+    },
+    {
+      "q": "Duraklatılmış bir worker verileri bozmasın diye nasıl engellersin?",
+      "a": "Kilit servisi, her verilişte artan bir token verir. Worker her yazmayla bu token'ı gönderir ve storage daha eskisini reddeder. Lease tek başına geç yazmayı durduramaz, çünkü duraklatılmış worker kilidi kaybettiğini bilmez."
+    },
+    {
+      "q": "Tüm servisler arasında neden iki fazlı commit kullanılmasın?",
+      "a": "Koordinatör prepare ve commit arasında çökerse bloke olur; katılımcılar beklerken kilitlerini tutar. Az katılımcı ve güvenilir bir ortamda uygundur. Bağımsız arızalanan servisler arasında genellikle idempotent ve yeniden denenen telafilerle bir saga kullanırım."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Designing for Understandability: The Raft Consensus Algorithm",
+      "url": "https://www.youtube.com/watch?v=vYp4LYbnnW8",
+      "source": "Diego Ongaro",
+      "why": "Raft'ın yazarının konsensüs algoritmasının kendisini anlattığı bir konuşma; bir log üzerinde çoğunluk anlaşmasının arkasındaki mekanizma.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "How to do distributed locking",
+      "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "source": "Martin Kleppmann",
+      "why": "Bir lease'in neden kilit olmadığını ve bir fencing token'ının boşluğu nasıl kapattığını duraklatılmış client örneğiyle gösterir.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Consistency models",
+      "url": "https://jepsen.io/consistency",
+      "source": "Jepsen",
+      "why": "Linearizability ve daha zayıf modellerin kesin tanımları; ihtiyacın olan modeli adlandırabilesin diye.",
+      "level": "deeper"
+    }
+  ]
+}

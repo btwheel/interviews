@@ -1,0 +1,242 @@
+{
+  "id": "api-design",
+  "summary": "Resources, status codes, idempotency keys, cursor pagination, error bodies, versioning and webhooks, for APIs that other teams depend on.",
+  "signal": "You design for retries, pages and changes over time before you design the happy path. You pick a status code and an error shape deliberately and can say why.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "PUT is idempotent under RFC 9110; POST is not, so a POST retry needs an idempotency key.",
+      "RFC 9457 defines problem details, the JSON error format with type, title, status, detail and instance; it replaces RFC 7807.",
+      "Offset pagination shifts rows when inserts happen before the offset; cursor pagination does not.",
+      "Webhook delivery is normally at least once, so the receiver must deduplicate by event id.",
+      "The Sunset header (RFC 8594) announces the date an endpoint will be retired."
+    ],
+    "explain": [
+      "How an idempotency key is stored, scoped and expired, and what happens when two identical requests arrive at once.",
+      "Why an additive change is compatible and a rename or type change is not, and how to deprecate safely.",
+      "When cursor pagination is worth its complexity, and what the opaque cursor protects.",
+      "How to choose between REST, GraphQL and gRPC from the clients and the team, not from preference."
+    ],
+    "lookup": [
+      "The exact list of RFC 9110 method properties, such as safe and idempotent.",
+      "The IANA registry of HTTP status codes and their current names.",
+      "The current draft status of the RateLimit header fields.",
+      "The syntax of OpenAPI 3.1 schema keywords."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Idempotency in payment APIs",
+      "why": "Retries are where money is lost. A payment API's idempotency rules show the design in full.",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe docs"
+    },
+    {
+      "topic": "Problem details for HTTP APIs",
+      "why": "A single error format makes clients simpler and errors easier to test. The RFC explains the extension points.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457",
+      "source": "IETF RFC 9457"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "idempotency key",
+      "meaning": "A client-chosen value that lets the server recognise a repeated request and return the first result.",
+      "say": "The client sends an idempotency key, so a retry after a timeout returns the original transfer."
+    },
+    {
+      "term": "cursor pagination",
+      "meaning": "Paging by an opaque position in a stable sort order, not by a row count.",
+      "say": "We moved the feed to cursor pagination, so new posts no longer repeat items on the next page."
+    },
+    {
+      "term": "offset pagination",
+      "meaning": "Paging by skipping a number of rows, which the database must still count.",
+      "say": "Offset pages are fine for the admin table, which is small and rarely changes."
+    },
+    {
+      "term": "problem details",
+      "meaning": "The RFC 9457 JSON shape for HTTP errors, with a machine-readable type.",
+      "say": "Every endpoint returns problem details, so the mobile client has one error parser."
+    },
+    {
+      "term": "versioning",
+      "meaning": "A policy for changing a contract without breaking existing clients.",
+      "say": "We version only breaking changes, and we add new fields to the same version."
+    },
+    {
+      "term": "deprecation",
+      "meaning": "Marking a field or endpoint for removal, with a published date and a replacement.",
+      "say": "The old field stays for two releases, and the response carries a Sunset header."
+    },
+    {
+      "term": "webhook",
+      "meaning": "An HTTP callback that a service sends to a registered URL when an event happens.",
+      "say": "We send a webhook for each payment event, signed, and retried with backoff."
+    },
+    {
+      "term": "rate limit",
+      "meaning": "A cap on how many requests a client may make in a window, enforced before expensive work starts.",
+      "say": "The partner gets a 429 response with a retry hint once its quota is spent."
+    },
+    {
+      "term": "OpenAPI",
+      "meaning": "A machine-readable description of an HTTP API that tools use to generate clients and tests.",
+      "say": "We review the OpenAPI document in the pull request before we write the handler."
+    },
+    {
+      "term": "gRPC",
+      "meaning": "A remote procedure call framework that uses protocol buffers and HTTP/2.",
+      "say": "Our internal services use gRPC for typed calls, and the public API stays REST."
+    },
+    {
+      "term": "GraphQL",
+      "meaning": "A query language where the client chooses which fields to read from one endpoint.",
+      "say": "The mobile app needs many shapes of the same data, which is why we considered GraphQL."
+    }
+  ],
+  "ai": {
+    "scenario": "You are adding a POST endpoint that creates a payment and must be safe to retry. You want the assistant to draft the contract for review before any code is written.",
+    "context": [
+      "The clients who call the endpoint and how they retry",
+      "The existing error format and status codes in the API",
+      "The money rules: currency, minor units and limits",
+      "What must stay compatible for existing clients"
+    ],
+    "weak": "Write a POST endpoint for creating payments in my API.",
+    "strong": "Act as an API reviewer. Draft a contract for review, not code.\n\nEndpoint: POST /v1/payments. Clients: our mobile app and two partner servers. They retry on timeouts.\nAmounts are integers in minor units. Currency is ISO 4217. Errors use RFC 9457 problem details.\nExisting error types are in the pasted list. Do not add a new error format.\n\nTasks:\n1. Define the request and response bodies, with the status code for each outcome: created, replayed, validation error, business rule rejection, and conflict with a different body under the same key.\n2. Specify the Idempotency-Key header: scope, storage time and what the server returns on a repeat.\n3. List the fields that may be added later without a new version, and the ones that would need a new version.\n4. Give one test per outcome that a client author could run.\n\nConstraints: no new dependency. Do not invent header names beyond the ones named here. Keep the draft under 500 words.\nIf a rule depends on a decision I have not made, list it as an open question.",
+    "why": [
+      "Asking for a contract, not code, keeps the review at the level where mistakes are cheapest.",
+      "Listing each outcome forces the model to cover conflicts and replays, not only success.",
+      "Naming the existing error format blocks a new one that the clients cannot parse.",
+      "The open-questions rule stops the model from silently choosing a retention period."
+    ],
+    "checks": [
+      "Did you say who calls the endpoint and how they retry?",
+      "Did you list the outcomes that must each have a status code?",
+      "Did you name the error format and forbid a new one?",
+      "Did you state how money is represented?",
+      "Did you ask which fields may be added without a new version?",
+      "Did you ask for open questions instead of silent decisions?"
+    ],
+    "verify": [
+      "Replay the same request twice with the same key and confirm the second response matches the first.",
+      "Send the same key with a different body and confirm the server rejects it.",
+      "Validate the draft OpenAPI with a linter and read each error code against the RFC.",
+      "Run the client tests from the contract against a staging server."
+    ],
+    "human": [
+      "The retention window for idempotency keys, which balances storage against the longest realistic retry.",
+      "Whether partners accept a new field or need a version bump, which is a relationship decision.",
+      "Which failure is acceptable to show a user and which must be hidden."
+    ]
+  },
+  "find": [
+    {
+      "need": "The meaning of idempotent and safe methods",
+      "how": "Read the method definitions in the HTTP semantics specification, not a blog summary.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF RFC 9110"
+    },
+    {
+      "need": "The error format to use for API errors",
+      "how": "Read the problem details specification and its examples.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457",
+      "source": "IETF RFC 9457"
+    },
+    {
+      "need": "How a mature API documents idempotency",
+      "how": "Read one payment provider's guide and note the scope, the retention and the replay rules.",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A client times out on POST /payments and retries. What must the server guarantee?",
+      "level": "mid",
+      "listening": "You know that the retry is normal and that the server, not the client, must prevent the duplicate.",
+      "answer": "The server must make the retry harmless. The client sends the same idempotency key with the same body. The server keeps the key with the first outcome in the same transaction as the payment, so the key and the payment commit together or not at all. When the retry arrives, the server returns the stored response and does not charge again. If the same key comes with a different body, it rejects the request, because that is a client bug. Keys are scoped to the account and expire after a stated window. The trade-off is storage, and a key that expires too early still allows a duplicate when a very late retry arrives.",
+      "followups": [
+        "What if two identical requests arrive at the same moment?",
+        "How long should a key live?"
+      ],
+      "redflags": [
+        "Relies on the client never retrying",
+        "Stores the key outside the payment transaction"
+      ]
+    },
+    {
+      "q": "You need to remove a field from a public response. How do you do it without breaking clients?",
+      "level": "senior",
+      "listening": "You treat every public field as a promise and plan a deprecation with dates.",
+      "answer": "Removing a field is a breaking change, so I do not remove it in place. I first add the replacement field, document both, and tell clients the date the old one ends. The old field stays for at least one full deprecation window. Responses carry a Sunset header with that date, so client teams see it in their logs and dashboards. I measure which clients still read the old field, using request logs and user agents. Only when usage is near zero, and the announced date has passed, do I remove it. The trade-off is that both fields cost storage and attention for the whole window.",
+      "followups": [
+        "How do you find the clients still using the old field?",
+        "What do you do about a partner who never upgrades?"
+      ],
+      "redflags": [
+        "Removes the field in the next release",
+        "Versions the whole API for one field"
+      ]
+    },
+    {
+      "q": "When would you choose cursor pagination over offset pagination?",
+      "level": "mid",
+      "listening": "You connect the choice to data that changes and to the cost of counting.",
+      "answer": "I choose cursor pagination when the list changes while users read it, or when it is large. With offsets, an insert before the current page shifts every later row, so a user sees duplicates or misses items. Deep offsets also force the database to scan and discard many rows. A cursor encodes the last sort key it returned, and the next query starts after that key. The sort needs a unique tie-breaker, such as an id, so rows with equal timestamps are not lost. The trade-off is that users cannot jump to page forty, and the cursor is opaque, so clients cannot construct one.",
+      "followups": [
+        "What tie-breaker do you add to the sort key, and why?",
+        "When is offset still the right answer?"
+      ],
+      "redflags": [
+        "Says cursors are always faster",
+        "Forgets the tie-breaker"
+      ]
+    },
+    {
+      "q": "How do you choose between REST, GraphQL and gRPC for a new service?",
+      "level": "senior",
+      "listening": "You start from the callers and the contract owners, and you name the cost of each choice.",
+      "answer": "I start from who calls the service. For a public API used by many outside developers, REST over JSON is easy to cache, test and document, and it fits resources well. For internal calls between my own services that need typed contracts and low latency, gRPC with protobuf fits better, at the cost of browser support and heavier tooling. GraphQL helps when many clients need different shapes of the same data, but it moves cost into query planning and makes caching harder. I then ask who will maintain the contract and how it will be versioned. The choice that the team can operate for years usually wins over the one with the best benchmark.",
+      "followups": [
+        "How would you limit the cost of an expensive GraphQL query?",
+        "What would make you choose gRPC for a public API?"
+      ],
+      "redflags": [
+        "Chooses the newest tool without naming the callers",
+        "Ignores who will maintain the contract"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "HTTP Semantics (RFC 9110)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF",
+      "why": "The source for method properties and status code meanings, so you never rely on memory."
+    },
+    {
+      "kind": "docs",
+      "title": "Problem Details for HTTP APIs (RFC 9457)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457",
+      "source": "IETF",
+      "why": "The standard error format, with its extension points and examples."
+    },
+    {
+      "kind": "docs",
+      "title": "Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe docs",
+      "why": "A production example of key scope, retention and replay behaviour."
+    },
+    {
+      "kind": "docs",
+      "title": "OpenAPI Specification",
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "source": "OpenAPI Initiative",
+      "why": "The contract format most API tools read, with its current version."
+    }
+  ]
+}

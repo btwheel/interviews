@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can write a Pod with the right probes, limits and secret references, and say what each part does when the container fails.",
+    "know": [
+      "Containers in one Pod share a network namespace, so they reach each other on localhost and cannot listen on the same port.",
+      "A Service selects Pods by label. A typo in a label leaves the Service with zero endpoints, and traffic fails without an error in the Service itself.",
+      "A container's writable filesystem is lost on restart. Files that must persist belong on a volume, and logs belong on stdout, where the platform collects them.",
+      "CrashLoopBackOff means the container keeps exiting and the kubelet waits longer before each restart. kubectl logs --previous shows the output of the last run.",
+      "A CPU limit of 500m is enforced as a quota per 100 millisecond period, so the container can use about half a core on average. It slows down rather than dies."
+    ],
+    "task": "Write the Deployment for a web service that needs a database URL with a password, and a TLS certificate file. The password must never be in git, the image must be pinned, and the probes must match what the service actually needs. Explain each field.",
+    "strong": "The password lives in a Secret, and the container reads it with secretKeyRef into DATABASE_URL, so the value is not in the manifest. The certificate is a Secret mounted as a read-only file, which the app loads at start. The image is pinned by digest, so every Pod runs the same bytes. The readiness probe calls an endpoint that checks the service can serve, and the liveness probe checks only that the process responds, so a slow database does not restart the Pod. Requests and memory limits are set from measured usage, not guesses. I note that an environment variable does not change when its Secret changes, so a rotation needs a rollout.",
+    "trap": "Using the latest tag, keeping the password in a ConfigMap, or pointing the liveness probe at the database."
+  },
+  "mid": {
+    "bar": "You design a rollout with the numbers that stop it, set disruption and scaling limits, and explain what each setting does during a node drain or a traffic spike.",
+    "know": [
+      "maxSurge and maxUnavailable set the pace of a rolling update. With 10 replicas, maxUnavailable 0 and maxSurge 2 keep all 10 serving while two new Pods start.",
+      "A PodDisruptionBudget limits voluntary evictions such as node drains. It does not stop crashes, and a budget that is too strict can block an upgrade indefinitely.",
+      "The Horizontal Pod Autoscaler waits for a stabilisation window, 300 seconds by default, before it scales down, so a short dip in traffic does not remove capacity.",
+      "terminationGracePeriodSeconds defaults to 30 seconds. A process still running when the period ends is killed, so a long job needs a longer grace period or a clean drain.",
+      "An Ingress or a Service can keep sending traffic to a Pod for a short time after it starts terminating, so a preStop delay or a short drain prevents errors during rollouts."
+    ],
+    "task": "A recommendation model must go to 10 percent of users over 30 minutes. The service runs 10 Pods of the old version. Define the traffic split, the rollout steps, the gate that continues or rolls back, and what you do if the new version is slower but shows no errors.",
+    "strong": "I run the new version as its own Deployment with a small replica count, and I send 10 percent of traffic to it with a weight in the ingress or the mesh, not by replica count, since 10 percent of 10 Pods is not a precise split. The steps are 1, 5 and 10 percent, each held for 10 minutes. The gate compares error rate and p99 latency for the canary and the baseline over the same window, and it rolls back if the canary is worse beyond a set margin. A slower canary with no errors is still a regression, so p99 carries the same weight as errors, and I hold at the current step instead of continuing. I keep the old Deployment running until the window closes.",
+    "trap": "Splitting traffic by replica count, or running a canary with a percentage but no metric, window or threshold."
+  },
+  "senior": {
+    "bar": "You control cost and failure together: size requests from measured percentiles, read canary evidence against the right baseline, and keep every rollback possible with the data you have.",
+    "know": [
+      "A canary compared with yesterday's baseline mixes the traffic shape with the code change. Compare both on the same time window, or a daily peak looks like a regression.",
+      "Detecting a rise in error rate from 0.1 to 0.2 percent needs on the order of 20,000 requests in each arm. A small canary cannot prove a small regression.",
+      "A memory request set well above the 95th percentile of usage strands capacity. A 2 GiB request on a Pod that uses 300 MiB at p95 reserves memory that no other Pod on that node can use.",
+      "A mounted Secret updates in place when Kubernetes syncs it, but an environment variable from a Secret stays the same until the container restarts. The rotation plan depends on which one you use.",
+      "Manifests that use an API version removed in the target cluster fail to apply, so scan the repository against that version before the upgrade starts."
+    ],
+    "task": "Sixty nodes run three services. Each service's memory request is set equal to its limit at 2 GiB, but most of them use about 300 MiB. One batch service peaks at 1.8 GiB at night. The cluster autoscaler added 12 nodes last month, and cost rose 40 percent. Right-size the requests and limits without causing OOM kills.",
+    "strong": "The requests drive the cost, because the scheduler reserves them, and at 2 GiB each a 300 MiB workload strands most of its reservation. I read 14 days of container memory usage and set each request at the 95th percentile plus a margin, with the limit above the observed peak. For the batch service, I move it to its own node pool with a taint, so its night peak does not force scale-up on the shared nodes during the day. I run the Vertical Pod Autoscaler in recommendation mode to check the numbers. I watch OOMKilled events for a week after the change, because the fix is real only if no container restarts.",
+    "trap": "Setting every request equal to its limit as the cost fix, or adding nodes to cover memory that a request reserves for nothing."
+  },
+  "questions": [
+    {
+      "q": "What is the difference between a Deployment and a Pod?",
+      "level": "junior",
+      "listening": "The candidate knows the scheduling unit and the controller that keeps it running.",
+      "answer": "A Pod is the smallest unit that Kubernetes schedules: one or more containers that share a network namespace and volumes, and that live and die together on one node. A Deployment is a controller that keeps a set of identical Pods running. It creates them from a template through a ReplicaSet, and if a Pod disappears, the ReplicaSet creates another. Changing the template creates a new ReplicaSet, and the Deployment moves traffic from the old Pods to the new ones using the rollout settings. You rarely create Pods by hand, because a bare Pod is not rescheduled if its node is lost.",
+      "followups": ["What happens to a bare Pod when its node is lost?", "Where does a Deployment keep its previous version?"],
+      "redflags": ["Says a Pod is the same thing as a container", "Edits Pods by hand in production to fix a Deployment"]
+    },
+    {
+      "q": "What does kubectl rollout undo do, and what does it not undo?",
+      "level": "junior",
+      "listening": "The candidate separates the Kubernetes object from the state that lives outside it.",
+      "answer": "Rollout undo changes the Deployment back to the previous pod template, so the previous ReplicaSet scales up and the new one scales down. It returns the images, environment and resource settings to what they were. It does not undo a database migration, a message the new version already published, a changed external setting, or data the new version wrote. Those need their own rollback, which is why a release with a schema change needs an expand and contract plan. I check the rollout status after the undo and confirm that the error rate returns to its baseline, because a rolled-back template does not prove that the service is healthy.",
+      "followups": ["How many old revisions does Kubernetes keep by default?", "What would you do if the previous image needs a Secret that was removed since?"],
+      "redflags": ["Says rollout undo restores the database", "Does not check the service after the undo"]
+    }
+  ]
+}

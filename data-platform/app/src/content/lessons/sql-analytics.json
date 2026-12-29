@@ -1,0 +1,130 @@
+{
+  "quiz": [
+    {
+      "id": "sql-analytics-q1",
+      "q": "Which query returns users who never made a deposit, and stays correct if deposits.user_id could contain NULL?",
+      "options": ["SELECT id FROM users WHERE id NOT IN (SELECT user_id FROM deposits)", "SELECT u.id FROM users u WHERE NOT EXISTS (SELECT 1 FROM deposits d WHERE d.user_id = u.id)", "SELECT id FROM users EXCEPT ALL SELECT id FROM deposits WHERE user_id = NULL", "SELECT u.id FROM users u JOIN deposits d ON d.user_id = u.id WHERE d.id IS NULL"],
+      "answer": 1,
+      "explain": "NOT EXISTS returns the users with no matching deposit. A NULL in the subquery does not affect it. NOT IN returns no rows when the subquery contains a NULL. The inner join keeps only users who do have deposits, so the IS NULL filter never matches.",
+      "concept": "joins and anti-joins"
+    },
+    {
+      "id": "sql-analytics-q2",
+      "q": "A report needs the number of buy and sell orders per user in one pass over the orders table. Which form is the cleanest?",
+      "options": ["Two separate queries joined on user_id", "A window function with PARTITION BY side", "A subquery in WHERE that returns both counts", "count(*) FILTER (WHERE side = 'buy') and count(*) FILTER (WHERE side = 'sell') in one GROUP BY user_id"],
+      "answer": 3,
+      "explain": "The FILTER clause computes both counts in one aggregation pass and keeps one row per user. Two queries scan the table twice and need a join. A window function does not collapse rows. A WHERE subquery cannot return two counts per user.",
+      "concept": "aggregation filter having"
+    },
+    {
+      "id": "sql-analytics-q3",
+      "q": "Why split a long report query into named CTEs?",
+      "options": ["So each stage can be checked alone by selecting from it, and single-use CTEs can be inlined by the planner", "Because CTEs always run once and cache their results across queries", "Because window functions are only allowed inside a CTE", "Because CTEs make the query run in parallel by default"],
+      "answer": 0,
+      "explain": "A CTE names one step, which makes the query easier to read and debug. Since PostgreSQL 12, a non-recursive CTE used once is inlined. So it is not a cache. Window functions are allowed in the main query. CTEs do not make a query run in parallel by themselves.",
+      "concept": "common table expressions"
+    },
+    {
+      "id": "sql-analytics-q4",
+      "q": "Two deposits for the same user share a created_at timestamp. A running total with the default frame shows the same total on both rows. What fixes it?",
+      "options": ["Add DISTINCT to the select list", "Use RANK instead of ROW_NUMBER", "Write ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW in the OVER clause", "Add GROUP BY created_at to the query"],
+      "answer": 2,
+      "explain": "With ORDER BY and no frame, PostgreSQL uses RANGE. RANGE treats rows with the same ORDER BY value as peers. An explicit ROWS frame counts each row on its own, so each row gets its own running total. DISTINCT and GROUP BY remove rows. RANK does not change the frame.",
+      "concept": "window functions and frames"
+    },
+    {
+      "id": "sql-analytics-q5",
+      "q": "A report needs the top values including ties. The notional values per market are 900, 900, 800 and 700. Which function gives the ranks 1, 1, 2 and 3?",
+      "options": ["ROW_NUMBER", "RANK", "DENSE_RANK", "NTILE"],
+      "answer": 2,
+      "explain": "DENSE_RANK gives tied rows the same number and does not skip the next number. So both 900 rows get 1, and 800 gets 2. ROW_NUMBER gives 1, 2, 3, 4. RANK gives 1, 1, 3, 4, and it skips 2. NTILE splits rows into buckets. It does not rank by value.",
+      "concept": "ranking functions"
+    },
+    {
+      "id": "sql-analytics-q6",
+      "q": "Two trades share the same executed_at for one order. Which ORDER BY makes DISTINCT ON return a stable latest row?",
+      "options": ["ORDER BY order_id, executed_at DESC, id DESC", "ORDER BY executed_at DESC", "ORDER BY order_id", "ORDER BY order_id, qty"],
+      "answer": 0,
+      "explain": "The unique id breaks the tie between rows with the same executed_at. So the result stays the same between runs. Ordering only by executed_at leaves the tie open. Ordering only by order_id picks a random row. Ordering by qty is not a time order.",
+      "concept": "latest row per key"
+    },
+    {
+      "id": "sql-analytics-q7",
+      "q": "A calendar-day gap query reports a break for a user who trades on Friday and again on Monday. Why is that a false break?",
+      "options": ["Monday has no fills in the data", "The Friday fill is stored in UTC and shifted to Saturday", "Window functions cannot count days across a weekend", "Weekends are not trading days, so the calendar gap is not a real gap in trading"],
+      "answer": 3,
+      "explain": "Markets are closed on weekends, so the trading streak continues across them. The fix is to number trading days from a calendar table. The other options describe problems that do not cause this result.",
+      "concept": "gaps and islands"
+    },
+    {
+      "id": "sql-analytics-q8",
+      "q": "A report uses WHERE price <> 0 to exclude zero prices, and market orders disappear. Which filter keeps the market orders and still excludes zero prices?",
+      "options": ["WHERE price = NULL OR price <> 0", "WHERE price <> 0 OR price > 0", "WHERE price IS NULL OR price <> 0", "WHERE coalesce(price, 0) = NULL"],
+      "answer": 2,
+      "explain": "A NULL price makes price <> 0 unknown, so the row is dropped. IS NULL tests for the missing price directly. The second condition keeps the zero exclusion. price = NULL never matches. The last option never matches either.",
+      "concept": "null pitfalls"
+    }
+  ],
+  "interview": [
+    {
+      "id": "sql-analytics-i1",
+      "level": "warm-up",
+      "q": "Walk me through how you approach an SQL question you have not seen before.",
+      "keyPoints": ["States the grain: what one output row should mean", "Checks the join type before writing the aggregation", "Builds the query in CTEs and tests each step", "Names the edge cases: ties, NULLs, duplicates, empty groups", "Checks the result with a row count or a small example worked by hand"],
+      "strongAnswer": "I start by stating the grain of the answer. If the question asks for one row per user per day, I write that down. Most wrong answers come from counting the wrong thing. Then I check the joins. I ask whether each join is one to one, one to many, or many to many. A many join repeats rows. I build the query in CTEs, one per step. I select from each step to check its numbers. Before I trust the result, I look at the edge cases. A filter can drop NULL values without warning. A ranking can have ties. A retry can create duplicate events. Last, I check one number another way. For example, I count trades joined to orders on the primary key. That join cannot repeat rows, so both counts must match.",
+      "followUps": ["How would you check a result when you cannot run the query?", "Which edge case do you check first, and why?"],
+      "mistakes": ["Writing one long query with no stated grain", "Joining several tables before checking whether any join repeats rows", "Reporting a number without testing it another way"]
+    },
+    {
+      "id": "sql-analytics-i2",
+      "level": "core",
+      "q": "Find the top three instruments by notional in each market. Say what you do with ties.",
+      "keyPoints": ["Adds up trades to notional per instrument in a CTE before ranking", "Uses a window function with PARTITION BY market and ORDER BY notional DESC", "Filters the rank in an outer query, since window functions cannot appear in WHERE", "Chooses DENSE_RANK or ROW_NUMBER on purpose and gives the reason", "Mentions the tie behaviour at the cutoff"],
+      "strongAnswer": "First I add up quantity times price for each instrument. I group by market and symbol, in a CTE. Then I rank inside each market with a window function. I order by notional, highest first. I put the rank filter in an outer query, because a window function cannot appear in WHERE. For ties, I choose on purpose. If the report must show exactly three instruments, I use ROW_NUMBER. I add a unique tiebreaker, such as the symbol, so the result stays the same each run. If the report should show every instrument tied at third place, I use DENSE_RANK. Then I filter on rank less than or equal to three. I say which one I chose and why. A tie at the cutoff changes the count the reader sees.",
+      "followUps": ["What is the difference between RANK and DENSE_RANK in this case?", "How would you make the ROW_NUMBER result stable?"],
+      "mistakes": ["Putting the window function in WHERE", "Using RANK without noticing that it skips numbers after a tie", "Ignoring ties and not saying how they are handled"]
+    },
+    {
+      "id": "sql-analytics-i3",
+      "level": "core",
+      "q": "How do you find users who never made a deposit, and which form would you use in production?",
+      "keyPoints": ["Names the anti-join pattern", "Gives NOT EXISTS as the production form", "Explains that NOT IN returns no rows when the subquery contains NULL", "Mentions the LEFT JOIN with IS NULL as a correct alternative", "States that the anti-join is cheap with an index on the join column"],
+      "strongAnswer": "This is an anti-join. I would write it with NOT EXISTS. I select from users where no deposit row matches on user_id. I prefer it to NOT IN. NOT IN gives a surprising result when the subquery returns a NULL. One NULL makes every comparison unknown. So the query returns no rows at all. Nobody notices until a report looks empty. A LEFT JOIN with a filter of IS NULL on the right side is also correct. It reads well, so either form works. For speed, the join column needs an index, usually on deposits.user_id. The database can then check each user with a quick lookup. It does not scan deposits for every user. I confirm the plan with EXPLAIN before I call it fast.",
+      "followUps": ["What index would you add for this query, and why that column order?", "When would the LEFT JOIN version be slower or faster than NOT EXISTS?"],
+      "mistakes": ["Using NOT IN without checking whether the subquery can contain NULL", "Writing an inner join and then filtering for NULL, which never matches", "Ignoring the index on the join column"]
+    },
+    {
+      "id": "sql-analytics-i4",
+      "level": "core",
+      "q": "Explain ROW_NUMBER, RANK and DENSE_RANK with an example that includes ties.",
+      "keyPoints": ["ROW_NUMBER gives a unique number and breaks ties arbitrarily", "RANK gives tied rows the same number and skips the next numbers", "DENSE_RANK gives tied rows the same number with no gaps", "Uses concrete values such as 900, 900, 800 to show the difference", "Connects each function to a use case: deduplication, leaderboards, rankings with ties"],
+      "strongAnswer": "All three number rows inside a partition. They differ only in how they treat ties. Take the values 900, 900, 800 and 700, in descending order. ROW_NUMBER gives 1, 2, 3, 4. So the two 900s get different numbers. Their order is arbitrary unless I add a tiebreaker. RANK gives 1, 1, 3, 4. The tie is shared, and the next number is skipped. DENSE_RANK gives 1, 1, 2, 3. The tie is shared, and no number is skipped. I use ROW_NUMBER to keep exactly one row per key, for example the latest trade per order. I use DENSE_RANK for a top-N report that should include ties at the cutoff. RANK is rarely right in a report. Its skipped numbers confuse readers.",
+      "followUps": ["Which one would you use to deduplicate ingested events, and why?", "How would the answer change if the ORDER BY had a unique tiebreaker?"],
+      "mistakes": ["Describing the three functions without any tie example", "Saying ROW_NUMBER is stable without a tiebreaker", "Choosing RANK for a report with no explanation"]
+    },
+    {
+      "id": "sql-analytics-i5",
+      "level": "deep",
+      "q": "Given trades and a table of trading days, find each user's longest streak of consecutive trading days with at least one fill. Explain the arithmetic that makes it work.",
+      "keyPoints": ["Reduces trades to one row per user and trading day with DISTINCT", "Numbers the trading days from the calendar table, not from calendar dates", "Subtracts a per-user row number from the calendar index to label each streak", "Explains why consecutive values give the same difference", "Groups by user and label, then takes the maximum streak length", "Mentions that a calendar of calendar days gives false breaks over weekends"],
+      "strongAnswer": "First I reduce the trades to one row per user and trading day, using DISTINCT. A day with three fills must count once. Then I number the trading days from the calendar table. The index moves by one for each trading day. So weekends do not create gaps. For each user's active days, I take the calendar index. I subtract a row number ordered by that index. Consecutive active trading days have consecutive indexes and consecutive row numbers. So the difference stays the same across the run. A break in activity makes the difference jump. That starts a new island. I group by user and that difference. I take the first day, the last day and the count. Then I choose the longest streak per user. If I used calendar dates instead, every weekend would split a streak. I would check for that mistake first.",
+      "followUps": ["How would you handle a holiday that is not in the calendar table?", "How would you make this query fast on a large trades table?"],
+      "mistakes": ["Numbering calendar dates instead of trading days", "Skipping the DISTINCT so duplicate days break the arithmetic", "Explaining the trick as a self-join without showing the difference that labels each run"]
+    }
+  ],
+  "task": {
+    "title": "Pass the SQL drill set on a local PostgreSQL 16",
+    "steps": [
+      "Create the six tables from the lesson's Engineering context section in a local PostgreSQL 16 database",
+      "Insert the sample rows from the Code walkthrough, then add one user with no deposits",
+      "Write the anti-join with NOT EXISTS and with a LEFT JOIN, and confirm both return the user with no deposits",
+      "Write the top two instruments per market with ROW_NUMBER, switch to DENSE_RANK, add a tie at the cutoff, and explain the difference",
+      "Write the running total of deposits with an explicit ROWS frame, and add id to the ORDER BY so the result is stable",
+      "Write the latest trade per order with DISTINCT ON and again with ROW_NUMBER, and confirm both return the same rows",
+      "Write the trading-day streak query with a calendar table, add a fill two trading days after the last one, and confirm a new streak starts",
+      "Write the NULL-safe count of market orders and limit orders, and confirm the two counts add up to the total",
+      "Run EXPLAIN (ANALYZE, BUFFERS) on the top-N query with at least 500000 generated trades and name the most expensive node"
+    ],
+    "evidence": "Paste the outputs of the anti-join, the DENSE_RANK query with the tie, the latest-trade query, the streak query and the EXPLAIN output with one sentence naming the most expensive node. Lab reference: lab-sql."
+  }
+}

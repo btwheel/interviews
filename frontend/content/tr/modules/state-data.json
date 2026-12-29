@@ -1,0 +1,237 @@
+{
+  "id": "state-data",
+  "summary": "Local, URL, server ve global state; server state cache'i, rollback'li optimistic update'ler, race condition'lar, sayfalama, formlar ve normalizasyon.",
+  "signal": "Kod yazmadan önce her state'in nerede durduğunu söylersin. Bir yazmanın hata yolunu ve yanıtların hangi sırayla gelebileceğini anlatırsın.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Server state, backend'in sahip olduğu verinin bir cache'idir; key, tazelik ve invalidation gerektirir.",
+      "Stale-while-revalidate okuması, cache'teki değeri hemen döndürür ve arka planda yeniden çeker.",
+      "Optimistic update, eski değerin bir snapshot'ını ister; böylece hata yolu değeri geri yükleyebilir.",
+      "İki istek sıra dışı bitebilir; daha yeni bir istek başladıysa geç gelen yanıt yok sayılmalıdır.",
+      "Cursor sayfalama, araya öğe eklendiğinde kararlı kalır; offset sayfalama ise satırları tekrar edebilir ya da atlayabilir."
+    ],
+    "explain": [
+      "Local state'teki server verisi kopyası neden eskir, bir formu kopyayı sonsuza kadar tutmadan nasıl bir kez başlatırsın.",
+      "Optimistic update ne zaman rollback kodunu hak eder, pessimistic update ne zaman daha güvenli seçimdir.",
+      "Normalize edilmiş bir store bir entity'yi nasıl tek yerde tutar, referanslar neden id kullanır.",
+      "Eski yanıtları AbortController ile ya da istek key'ini karşılaştırarak nasıl yok sayarsın."
+    ],
+    "lookup": [
+      "Belirli bir server state kütüphanesinin tam cache yapılandırma seçenekleri.",
+      "Her kütüphanedeki varsayılan retry ve yeniden çekme zamanlaması.",
+      "Bir form kütüphanesinin tam API'si, alan kayıt kuralları dahil.",
+      "Her cursor sorgusu için gereken veritabanı index'leri."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Server state üzerine düşünmek",
+      "why": "Veri hatalarının çoğu, uzak bir kopyayı local state gibi ele almaktan çıkar. Farkı anlatan kısa bir yazı cache modelini netleştirir.",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/overview",
+      "source": "TanStack Query"
+    },
+    {
+      "topic": "Optimistic update'ler",
+      "why": "Optimistic update'ler basit görünür ama ince yollardan bozulur. Mülakatçıların test ettiği kısım rollback ve mutabakat kurallarıdır.",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+      "source": "TanStack Query"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "server state",
+      "meaning": "Backend'in sahip olduğu veri. İstemci bunu cache'ler ve eskiyebileceğini bilmelidir.",
+      "say": "Ürün listesi server state'tir, bu yüzden onu sorguya göre cache'lerim ve bir yazmadan sonra invalidate ederim."
+    },
+    {
+      "term": "URL state",
+      "meaning": "URL'de tutulan state; kullanıcı paylaşabilir, yenileyebilir ya da geri dönebilir.",
+      "say": "Aktif filtreler query string'de durur; paylaşılan bir link aynı sonuçları açar."
+    },
+    {
+      "term": "stale-while-revalidate",
+      "meaning": "Saklanan değeri hemen döndürüp arka planda yenileyen bir cache politikası.",
+      "say": "Liste cache'ten hemen görünür; yanıt geldiğinde arka plandaki çekme listeyi günceller."
+    },
+    {
+      "term": "invalidation",
+      "meaning": "Cache'teki veriyi eski olarak işaretlemek; böylece bir sonraki okuma taze bir kopya çeker.",
+      "say": "Kayıt başarılı olunca ürün key'ini invalidate ederim; liste bir kez yeniden çekilir."
+    },
+    {
+      "term": "optimistic update",
+      "meaning": "Sunucu onaylamadan önce beklenen sonucu göstermek; başarısız olursa rollback ile.",
+      "say": "Beğen düğmesi hemen güncellenir; istek başarısız olursa bir mesajla geri alınır."
+    },
+    {
+      "term": "rollback",
+      "meaning": "Optimistic değişiklikten önce yerinde olan değeri geri yüklemek.",
+      "say": "Hata olduğunda değişiklikten önce aldığım snapshot'ı geri yüklerim; liste kayıtlı durumu gösterir."
+    },
+    {
+      "term": "race condition",
+      "meaning": "Sonucun, asenkron işlemlerin bitiş sırasına bağlı olduğu bir hata.",
+      "say": "Aramada bir race condition vardı; eski bir yanıt, daha yeni sorgunun sonuçlarının üstüne yazdı."
+    },
+    {
+      "term": "cursor pagination",
+      "meaning": "Sonraki sayfayı bir konum işaretçisinden yüklemek; örneğin görülen son öğenin id'si gibi.",
+      "say": "Cursor kullanırım; böylece üstteki yeni öğeler ikinci sayfayı kaydırmaz."
+    },
+    {
+      "term": "normalisation",
+      "meaning": "Her entity'yi id ile bir kez saklamak ve listelerden ya da başka entity'lerden bu id ile referans vermek.",
+      "say": "Ürün id ile bir kez saklanır; detay ekranındaki bir düzenleme listeyi de günceller."
+    },
+    {
+      "term": "controlled form",
+      "meaning": "Girdi değerleri state'te tutulan ve her değişiklikte inputlara geri verilen bir form.",
+      "say": "Form kontrollüdür; kullanıcı yazarken her alanı doğrulayabilirim."
+    }
+  ],
+  "ai": {
+    "scenario": "Kullanıcı bir listeden siparişi kargolandı olarak işaretleyebiliyor. Değişiklikten sonra liste bazen eski durumu gösteriyor; istek başarısız olduğunda ise öğe hâlâ kargolanmış görünüyor. İkisini de düzelten bir tasarım istiyorsun.",
+    "context": [
+      "Değişikliği gönderen mevcut handler ve listeyi nasıl güncellediği",
+      "Listenin okuduğu sorgu ya da cache key'i",
+      "API endpoint'i ve sunucunun başarıda ve hatada ne döndürdüğü",
+      "Listenin sayfalama kullanıp kullanmadığı ve cursor ya da sayfanın nasıl saklandığı"
+    ],
+    "weak": "Siparişi kargolandı olarak işaretlemek hatalı. Düzelt.",
+    "strong": "Veri akışlarını inceleyen kıdemli bir mühendis gibi davran. Kod yazmadan önce akışı anlat.\n\nBağlam: Bir liste, sayfalı bir endpoint'ten gelen siparişleri gösteriyor. Bir düğme, bir siparişi PATCH isteğiyle kargolandı olarak işaretliyor. Liste, sayfa key'iyle tutulan bir cache'ten okunuyor. Başarılı bir PATCH'ten sonra liste bazen eski durumu gösteriyor. Başarısız bir PATCH'ten sonra öğe hâlâ kargolanmış görünüyor. Handler, cache key'i ve endpoint yanıtı aşağıda yapıştırılmıştır.\n\nGörevler:\n1. Server state olan ve local state olan kısmı adlandır. İkisini karıştıran satırı alıntıla.\n2. Başarılı ve başarısız bir PATCH için olayların sırasını anlat ve eski durumun nereden geldiğini belirt.\n3. Optimistic olan, snapshot tutan, hatada rollback yapan ve başarıda sayfa key'ini invalidate eden bir güncelleme öner. Kodunu göster.\n4. Önceki yavaş liste yanıtının, daha yeni olanın üstüne yazmasını nasıl engellediğini anlat.\n\nKısıtlar: yeni bağımlılık yok, mevcut endpoint değişmez.\nÇıktı: Her görev için kısa bir bölüm; kod tek bir blokta.",
+    "why": [
+      "Server ve local state ayrımını istemek, modeli önce tasarım sorununu adlandırmaya zorlar.",
+      "Olayların sırasını istemek, eski durumun nedenini görünür kılar.",
+      "Snapshot ve rollback dahil optimistic güncellemenin her parçasını listelemek, hata yolu olmayan bir güncellemeyi engeller.",
+      "Race sorusu, üretilen kodun çoğunun yok saydığı durumu test eder."
+    ],
+    "checks": [
+      "Hangi state'in server, hangisinin local olduğunu söyledin mi?",
+      "Handler'ı, cache key'ini ve yanıtı yapıştırdın mı?",
+      "Başarı ve hata yolunu ayrı ayrı istedin mi?",
+      "Snapshot ve rollback istedin mi?",
+      "Geç gelen yanıtların nasıl yok sayılacağını sordun mu?",
+      "Endpoint'i değiştirmeden bıraktın mı?"
+    ],
+    "verify": [
+      "Bir mock ile PATCH'i bilerek başarısız yap ve öğenin önceki durumuna döndüğünü doğrula.",
+      "Network panelinde liste yanıtını geciktir, sayfayı değiştir ve daha yeni sayfanın ekranda kaldığını doğrula.",
+      "Sayfa key'inin her render'da değil, başarılı bir PATCH'ten sonra bir kez invalidate edildiğini kontrol et.",
+      "Aynı akışı yavaş bir bağlantıda çalıştır ve durumun bir gidiş-dönüş içinde güncellendiğini kontrol et."
+    ],
+    "human": [
+      "Hangi durum değişikliği sunucuyu beklemeli, örneğin bir iade? Bu bir iş kararıdır.",
+      "Başarısız bir değişiklik düzeltilirken kullanıcı ne görür?",
+      "Endpoint güncellenmiş öğeyi döndürmeli mi? Bu bir backend sözleşme kararıdır."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir server state kütüphanesinde cache key ve invalidation nasıl çalışır",
+      "how": "Kütüphanenin genel bakışını oku, sonra dokümantasyonda bir sorguyu ve bir mutation'ı takip et.",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/overview",
+      "source": "TanStack Query"
+    },
+    {
+      "need": "Bir optimistic update neyi göstermeli, ne zaman göstermemeli",
+      "how": "Optimistic update rehberini oku, sonra uygulamandaki pessimistic kalması gereken eylemleri listele.",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+      "source": "TanStack Query"
+    },
+    {
+      "need": "Artık gerekmeyen bir istek nasıl iptal edilir",
+      "how": "AbortController sayfasını oku ve signal'ini, her değişiklikte yeni istek başlatan bir aramada kullan.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir ürün listesinin filtre ayarı nerede durmalı?",
+      "level": "junior",
+      "listening": "State'in yerini, kimin ihtiyaç duyduğuna ve paylaşılması gerekip gerekmediğine göre seçersin.",
+      "answer": "Filtre URL'de yaşamalı. Kullanıcı linki paylaşmak, sayfayı yenilemek ya da geri dönmek isteyebilir; filtre query string'deyse üçü de çalışır. Filtreyi bileşen state'inde tutmak yenilemede kaybolur ve listeye link vermeyi imkânsız kılar. Listenin verisi server state'tir; filtre değerleri de key'in parçası olarak cache'lenir. Ödün şu: URL state'i metindir, bu yüzden değerleri okurken parse edip doğrularım. URL'de paylaşılmasını istediğim değerleri tutarım; açık bir menü gibi yalnızca görsel ayrıntılar local state'te kalır.",
+      "followups": [
+        "URL'den okunan bir filtre değerini nasıl doğrularsın?",
+        "Hangi state'i URL'nin dışında tutarsın?"
+      ],
+      "redflags": [
+        "Kolaylık için filtreyi global bir store'da tutar",
+        "Yenilemede filtrenin neden kalması gerektiğini söyleyemez"
+      ]
+    },
+    {
+      "q": "Kaydı anında hissettirmek ama hatadan sonra yanlış veri göstermemek için ne yaparsın?",
+      "level": "mid",
+      "listening": "Yalnızca mutlu yolu değil, hata yolunu da tasarlarsın.",
+      "answer": "Optimistic update kullanırım. İsteği göndermeden önce cache'teki değerin snapshot'ını alırım, değişikliği cache'e uygulayıp render ederim. Sunucu başarılı yanıt verirse kaydı sunucunun sürümüyle değiştiririm; istemcinin hesaplamadığı alanlarda bu sürüm farklı olabilir. İstek başarısız olursa snapshot'ı geri yüklerim ve kaydın yapılmadığını söyleyen bir hata gösteririm. Başarıdan sonra ilgili liste key'ini de invalidate ederim; böylece bir sonraki okuma sunucuyla eşleşir. Ödün, rollback kodu ve istek sürerken kısa bir yanlış durumdur. Bunu yalnızca sık yapılan, düşük riskli eylemler için kullanırım; ödemeleri ve geri alınamayan değişiklikleri pessimistic tutarım.",
+      "followups": [
+        "Aynı öğeye yapılan iki optimistic güncelleme çakışırsa ne yaparsın?",
+        "Yanıt yeni değeri zaten taşıyorsa neden başarıdan sonra yine invalidate ediyorsun?"
+      ],
+      "redflags": [
+        "Arayüzü günceller ama hatada asla geri almaz",
+        "Ödemeler için optimistic update kullanır"
+      ]
+    },
+    {
+      "q": "İki arama isteği devam ediyor ve eski olan en son bitiyor. Daha yeni sonucu nasıl korursun?",
+      "level": "senior",
+      "listening": "Sıra dışı yanıtlara göre tasarlarsın; yanıtların sırayla geleceğini varsaymazsın.",
+      "answer": "Eski yanıtı gelmeden önce geçersiz kılarım. En basit yol, yeni bir sorgu başladığında önceki isteği abort etmektir; böylece promise reddedilir ve sonucu hiç yazılmaz. İkinci güvence, her yanıtla sorguyu birlikte saklayıp state'i yazmadan önce güncel sorguyla karşılaştırmaktır. Bu, abort edilemeyen yanıtlara karşı da korur; örneğin ağa zaten çıkmış bir istek. Ödün, ele alınması gereken ek bir abort yolu ve biraz daha büyük bir state nesnesi. Kontrol, state'in yazıldığı noktada olmalı; istek fonksiyonunun içindeki bir kontrol sonradan gelen değişiklikleri görmez. Bunu, network panelinde ilk isteği geciktirip ikinci sonucun ekranda kaldığını doğrulayarak test ederim.",
+      "followups": [
+        "Abort etmek neden sunucudaki işi her zaman durdurmaz?",
+        "Sorgu karşılaştırmasını bir bileşende nereye koyarsın?"
+      ],
+      "redflags": [
+        "Her isteğin sırayla bittiğine güvenir",
+        "Race'i ele almak yerine daha uzun bir debounce ekler"
+      ]
+    },
+    {
+      "q": "Cursor sayfalama, offset sayfalamadan ne zaman daha iyidir?",
+      "level": "mid",
+      "listening": "Seçimi, kullanıcı okurken verinin nasıl değiştiğiyle ilişkilendirirsin.",
+      "answer": "Liste kullanıcılar okurken değişiyorsa cursor daha iyidir; çünkü cursor, satır sayısı yerine verideki bir konumu işaretler. Offset'te mevcut sayfanın üstüne eklenen yeni bir öğe her satırı aşağı kaydırır; bu yüzden sonraki sayfa, kullanıcının zaten gördüğü bir satırı tekrar eder. Offset daha basittir ve kullanıcının sayfa kırk'a atlamasına izin verir; cursor bunu doğrudan yapamaz. Akış ve aktivite listelerinde cursor, küçük ve sabit tablolarda ise sayfa numarasının işe yaradığı yerlerde offset seçerim. Ödün şu: cursor sabit bir sıralama anahtarı ister ve backend bunu desteklemelidir. Ayrıca ikinci bir güvence olarak istemcide id'ye göre tekilleştiririm.",
+      "followups": [
+        "İyi bir cursor key'ini ne yapar?",
+        "Cursor sayfalamada toplam sayıyı nasıl gösterirsin?"
+      ],
+      "redflags": [
+        "Offset sayfalamanın her zaman yanlış olduğunu söyler",
+        "Cursor'ın sabit bir sıraya ihtiyaç duyduğunu bilmez"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "TanStack Query overview",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/overview",
+      "source": "TanStack",
+      "why": "Server state cache'i, key'leri ve invalidation hakkında net bir model."
+    },
+    {
+      "kind": "docs",
+      "title": "Optimistic updates",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+      "source": "TanStack Query",
+      "why": "Bir optimistic değişiklik için snapshot, rollback ve invalidation adımlarını kodla gösterir."
+    },
+    {
+      "kind": "docs",
+      "title": "AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN",
+      "why": "Artık gerekmeyen istekleri iptal etmek için referans."
+    },
+    {
+      "kind": "docs",
+      "title": "URLSearchParams",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams",
+      "source": "MDN",
+      "why": "URL state'ini güvenle okumak ve yazmak için standart API."
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "id": "evals-and-iteration",
+  "summary": "Sabit test setleri ve geçme kurallarıyla evals: bir prompt değişikliği, görüşe değil gerileme kontrollerini içeren ölçülmüş bir sonuca dönüşür.",
+  "signal": "Bir prompt'u ayarlamadan önce bir test seti istersin. Ayarlama setini ayrılmış seti ayırırsın ve kötüleşen vakaları okursun.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Eval, her prompt ya da iş akışı sürümü için aynı şekilde çalıştırılan, bir geçme kuralı olan sabit bir girdi kümesidir.",
+      "Sürümleri aynı vakalarda karşılaştır ve yalnızca toplamları değil, geçerliyken başarısıza dönen vakaları da listele.",
+      "Bir değerlendirici model olarak kullanılıyorsa, puanları bir anlam taşımadan önce insan etiketleriyle kalibre edilmelidir.",
+      "Değerlendirici modellerin bilinen önyargıları vardır; örneğin daha uzun cevapları ve kendi üslubunu tercih ederler.",
+      "Çıktılar çalıştırmadan çalıştırmaya değişebilir; bu yüzden tek bir geçen çalıştırma bir vaka için zayıf bir kanıttır.",
+      "Setin ayrılmış bir kısmını ayarlama sırasında incelemeden tut; yoksa puan prompt'u olduğundan iyi gösterir."
+    ],
+    "explain": [
+      "Tek bir görev için tam eşleşme, kural kontrolleri, bir puanlama ölçütü ve bir değerlendirici model arasında nasıl seçim yapılacağı.",
+      "Neden en iyi tek puandan çok bir gerileme kontrolünün daha önemli olduğu.",
+      "İki kişinin aynı şekilde puanlayacağı bir puanlama ölçütü nasıl yazılır.",
+      "Maliyet ve gecikme ölçütlerinin kalite puanına nasıl eklendiği ve ne zaman sonucu belirlediği."
+    ],
+    "lookup": [
+      "Belirli bir eval aracının güncel yapılandırma sözdizimi.",
+      "Belirli bir değerlendirici modelin girdi uzunluk sınırları.",
+      "Küçük bir sette iki geçme oranını karşılaştırmanın istatistiksel yöntemleri.",
+      "Belirli bir modelde bir eval çalıştırmanın fiyatı."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Prompt'lar için test yazmak",
+      "why": "Bir prompt'un puanlanabilir test vakalarına nasıl dönüştürüleceğini gösterir; bu modülün ilk becerisidir.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "source": "Claude API docs"
+    },
+    {
+      "topic": "Değerlendirici ve eval tasarımı",
+      "why": "Değerlendiriciler, bir testin geçip geçmediğine nasıl karar verdiğidir. Doğrusunu seçmek, hakkında soru soracağın bir muhakemedir.",
+      "url": "https://platform.openai.com/docs/guides/evals",
+      "source": "OpenAI API docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "eval",
+      "meaning": "Bir model ya da iş akışının girdiler, bir geçme kuralı ve bir puanla tekrarlanabilir bir testi.",
+      "say": "Prompt'u değiştirmeden önce, eval'i aynı altmış mesaj üzerinde çalıştırdım."
+    },
+    {
+      "term": "test set",
+      "meaning": "Bir eval'in üzerinde çalıştığı, beklenen sonuçları ya da kurallarıyla birlikte sabit girdi koleksiyonu.",
+      "say": "Test seti, uydurma örneklerden değil, anonimleştirilmiş gerçek mesajlardan gelir."
+    },
+    {
+      "term": "rubric",
+      "meaning": "Bir çıktıyı tutarlı biçimde puanlamak için kullanılan, net düzeyleri olan yazılı kriter listesi.",
+      "say": "Puanlama ölçütü, eksiksiz bir cevabın ne olduğunu tanımlar; böylece iki gözden geçiren aynı şekilde puanlar."
+    },
+    {
+      "term": "pass rate",
+      "meaning": "Geçme kuralını karşılayan test vakalarının oranı.",
+      "say": "Geçme oranı yüzde 80'den 88'e çıktı, ama yine de kötüleşen vakaları okudum."
+    },
+    {
+      "term": "regression",
+      "meaning": "Eski sürümde geçen, yenisinde başarısız olan bir vaka.",
+      "say": "Yeni prompt üç temayı düzeltti, ama hata raporlarında bir gerilemeye yol açtı."
+    },
+    {
+      "term": "held-out set",
+      "meaning": "Ayarlamadan geri tutulan ve yalnızca son karar için kullanılan test setinin bir parçası.",
+      "say": "İlk seti üzerinde ayarlama yaptım ve ayrılmış seti karar verene kadar dokunulmadan tuttum."
+    },
+    {
+      "term": "model judge",
+      "meaning": "Bir modelin çıktısını bir puanlama ölçütüne göre puanlayan bir model.",
+      "say": "Değerlendirici model ucuzdur, ama puanına yalnızca insan etiketleriyle anlaştıktan sonra güvenirim."
+    },
+    {
+      "term": "calibration",
+      "meaning": "Otomatik bir puanın insan muhakemesiyle ne kadar uyuştuğunu kontrol etmek ve aradaki farkı düzeltmek.",
+      "say": "Değerlendirici modeli kullanmadan önce onu elli insan etiketli vaka üzerinde kalibre ettim."
+    },
+    {
+      "term": "grader",
+      "meaning": "Tek bir çıktının bir vakayı geçip geçmediğine karar veren kural, betik ya da model.",
+      "say": "Değerlendirici, etikette tam eşleşmedir ve tartışmalı vakaları elle incelerim."
+    },
+    {
+      "term": "baseline",
+      "meaning": "Her yeni sürümün karşılaştırıldığı, aynı vakalarda çalışan mevcut sürüm.",
+      "say": "Taban ölçüm mevcut prompt'tur ve her aday, aynı vakalarda ona göre değerlendirilir."
+    }
+  ],
+  "ai": {
+    "scenario": "Ürün ekibin her hafta serbest metin geri bildirim alıyor ve her mesajı altı temadan biriyle etiketlemek için bir asistan istiyor. Yeni bir prompt'un mevcut olandan daha iyi olduğunu, değiştirilmeden önce göstermen gerekiyor.",
+    "context": [
+      "Her biri bir satırlık tanım ve örnek içeren altı tema",
+      "Anonimleştirilmiş, ekibin üzerinde anlaştığı etiketli gerçek mesajlardan bir örneklem",
+      "Mevcut prompt ve aynı mesajlar için çıktısı",
+      "İki temaya uyan ya da hiçbirine uymayan bir mesaj için kural",
+      "Raporlayacakların: geçme oranı, değişen vakalar ve mesaj başına maliyet"
+    ],
+    "weak": "Geri bildirimleri etiketlemek için daha iyi bir prompt yap.",
+    "strong": "Geri bildirim etiketleme prompt'u için küçük bir eval kurmama yardım et. Prompt'u henüz değiştirme.\n\nGörev: model her mesaja altı temadan birini atar: fiyatlandırma, performans, onboarding, eksik özellik, bug, diğer. Temalar ve tanımları themes.md içinde. Birden fazla temaya uyan bir mesaj, themes.md'de belirtildiği gibi müşterinin en çok şikâyet ettiği temayı alır.\n\nDosyalar: labelled_sample.csv, üzerinde anlaşılmış etiketiyle birlikte 60 anonimleştirilmiş mesaj içerir. held_out.csv, biz ayarlama yaparken kimsenin bakmayacağı 20 mesaj daha içerir.\n\nŞunları döndür:\n1. Her tema için bir değerlendirici: etiket üzerinde tam eşleşme, ve etiketin tartışmalı olduğu her vaka için bir not.\n2. Diğer tema için kısa bir puanlama ölçütü; iki kişi onu aynı şekilde puanlasın.\n3. Mevcut prompt ile aday prompt'u her iki dosyada çalıştıran, geçme oranını, geçerliyken başarısıza dönen vakaları ve kullanılan token'ları raporlayan bir betik taslağı.\n4. Değerlendiricinin yanlış yapacağını beklediğin üç vaka ve nedeni.\n\nMesaj ya da etiket uydurma. Bir tema tanımı belirsizse, temayı adlandır ve dur.",
+    "why": [
+      "Ayrılmış dosya ayarlama sırasında adlandırılır ve dokunulmaz; bu, skorun prompt'u olduğundan iyi göstermesini engeller.",
+      "Yalnızca toplamı değil, geçerliyken başarısıza dönen vakaları istemek, toplamın gizleyeceği gerilemeleri yakalar.",
+      "Değerlendiricinin nerede yanılacağını sormak, modeli kendi testinin sınırları üzerine düşündürür.",
+      "'Mesaj ya da etiket uydurma' ifadesi, modelin düzgün görünen sahte bir test seti üretmesini engeller."
+    ],
+    "checks": [
+      "Mevcut etiketleri ve iki temalı mesajlar için kuralı adlandırdın mı?",
+      "Ayarlama setini ayrılmış setten ayırdın mı?",
+      "Yalnızca toplamı değil, değişen vakaları da istedin mi?",
+      "Kaliteyle birlikte token kullanımını ya da maliyeti istedin mi?",
+      "Uydurma örnekleri ve etiketleri yasakladın mı?",
+      "Değerlendiricinin nerede yanılabileceğini sordun mu?"
+    ],
+    "verify": [
+      "Mevcut prompt'u ayrılmış set üzerinde iki kez çalıştır ve çıktının ne kadar değiştiğini görmek için iki çalıştırmayı karşılaştır.",
+      "İkinci bir kişinin ayrılmış mesajları kör biçimde etiketlemesini sağla ve üzerinde anlaşılan etiketlerle uyuşmazlıkları say.",
+      "Adayı kabul etmeden önce geçerliyken başarısıza dönen her vakayı oku.",
+      "Karar vermeden önce adayın geçme oranını yalnızca ayrılmış sette karşılaştır; ayarlama setinde değil."
+    ],
+    "human": [
+      "Hangi hatanın en çok önemli olduğu. Bir hata raporunun 'diğer' olarak etiketlenmesi ciddi bir hatadır ve bu ağırlık bir ürün kararıdır.",
+      "Bir temada küçük bir kaybın, başka bir temadaki kazanca değip değmeyeceği.",
+      "Setin ne zaman güvenilir olduğu. Yalnızca ekip, setin aldıkları mesajları yansıtıp yansıtmadığını söyleyebilir."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir prompt için test vakaları yazmak ve bunları puanlamak",
+      "how": "Eğitimin adımlarını takip et, sonra kendi anonimleştirilmiş girdilerinden beş vaka yaz.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "source": "Claude API docs"
+    },
+    {
+      "need": "Prompt testlerini çalıştırmak ve sürümleri yan yana karşılaştırmak",
+      "how": "Başlangıç sayfasını aç ve örneği kendi prompt'unla çalıştır.",
+      "url": "https://promptfoo.dev/docs/intro",
+      "source": "promptfoo docs"
+    },
+    {
+      "need": "Bir platformun hangi değerlendiricileri sunduğu ve her birinin ne zaman uyduğu",
+      "how": "Eval rehberini oku ve görevinle eşleşen değerlendirici türlerini not et.",
+      "url": "https://platform.openai.com/docs/guides/evals",
+      "source": "OpenAI API docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Yeni bir prompt'un eskisinden daha iyi olduğunu nereden bilirsin?",
+      "level": "mid",
+      "listening": "Sabit vakalarda karşılaştırırsın, ayrılmış bir set tutarsın ve toplamın ötesine bakarsın.",
+      "answer": "İki prompt'u aynı sabit vaka setinde, aynı şekilde puanlanmış olarak karşılaştırırım ve toplamın ötesine bakarım. Set gerçek girdilerden oluşturulur ve bölünür: bir kısmı ayarlama yaparken kullanılır, ayrılmış kısım ise karar verene kadar dokunulmadan kalır. Her biri için geçme oranını, geçerliyken başarısıza dönen vakaları ve öğe başına token ile süreyi raporlarım. Toplam iyileşir ama gerilemeler tek bir temada toplanıyorsa, yeni prompt bizim için daha iyi değildir. Çıktı değiştiği için her vakayı birden fazla çalıştırırım, çünkü tek bir iyi çalıştırma çok az şey kanıtlar. Bedeli baştaki emektir; ama bu olmadan her prompt değişikliği bir görüş olur.",
+      "followups": [
+        "Ayrılmış vakaları nasıl seçersin?",
+        "Aday toplamda kazanıp bir temada kaybettiğinde ne yaparsın?"
+      ],
+      "redflags": [
+        "İki çıktıyı okuyarak prompt'ları karşılaştırır.",
+        "Aynı vakaları hem ayarlamak hem de puanlamak için kullanır."
+      ]
+    },
+    {
+      "q": "Bir değerlendirici modelin çıktıları ne zaman puanlamasına izin verirsin ve önce neyi kontrol etmelisin?",
+      "level": "senior",
+      "listening": "Değerlendirici modeli, kalibrasyona ihtiyaç duyan önyargılı bir araç olarak görürsün.",
+      "answer": "Bir insanın puanlayamayacağı kadar çok çıktı olduğunda ve ölçütler yazılabildiğinde bir değerlendirici model işe yarar. O tarafsız bir hakem değildir. Değerlendirici modeller daha uzun cevapları ve kendi üslubuna benzeyen cevapları tercih etme eğilimindedir, ayrıca puanları çalıştırmadan çalıştırmaya değişebilir. Bu yüzden ona güvenmeden önce insanların bir çıktı örneğini etiketlemesini sağlarım ve değerlendirici modelin onlarla ne sıklıkla uyuştuğunu ölçerim, özellikle uyuşmazlıklarda. Ayrıca değerlendirici modelin her ölçütü bir puanlama ölçütüne göre tek tek puanladığını ve ölçtüğü şey değiştiğinde puanlarının da değiştiğini kontrol ederim. Bedeli, kalibrasyonun insan zamanı gerektirmesidir; değerlendirici modelin kurtarması gereken maliyet de budur.",
+      "followups": [
+        "Uyuşmazlık vakası nedir ve neden onları okursun?",
+        "Bu görev için hangi değerlendirici modeli kullanmaktan kaçınırdın?"
+      ],
+      "redflags": [
+        "Uzman gibi göründüğü için değerlendirici modele güvenir.",
+        "Kendi prompt'unu insan etiketi olmadan puanlaması için değerlendirici modeli kullanır."
+      ]
+    },
+    {
+      "q": "Bu bağlamda gerileme nedir?",
+      "level": "junior",
+      "listening": "Toplamın yükselebileceğini, bireysel vakaların ise kötüleşebileceğini bilirsin.",
+      "answer": "Gerileme, eski sürümde geçen ve yenisinde başarısız olan bir vakadır. Genel geçme oranı yükselirken bazı vakalar kötüleşebilir; bu yüzden yalnızca toplam, zararı gizleyebilir. Bu yüzden değişen vakaları listelerim. Bir gerileme kontrolü, prompt ya da model her değiştiğinde çalışır ve mevcut bir geçişi korunmuş sayar. En çok nadir vakalar için önemlidir; toplam onları neredeyse hiç değiştirmez, ama müşteriler için sıklıkla önemlidirler. Bir geri bildirim etiketleyicisi için, hata raporlarında yaşanan bir gerileme, genel övgüde yaşanan bir kazançtan daha önemlidir.",
+      "followups": [
+        "Gerileme listesini nasıl kısa tutarsın?",
+        "Nadir bir tema için gerileme neyi sayar?"
+      ],
+      "redflags": [
+        "Gerilemeyi yalnızca daha yavaş kod anlamına gelir sanır.",
+        "Daha yüksek bir toplamı gerileme olmadığının kanıtı sayar."
+      ]
+    },
+    {
+      "q": "Kaliteden başka neyi ölçmelisin?",
+      "level": "mid",
+      "listening": "Maliyeti ve format güvenilirliğini kaliteyle yan yana koyar ve önce sınırları belirlersin.",
+      "answer": "Kalite ilk ölçüdür, ama biraz daha iyi ama birkaç kat daha pahalı ya da çok daha yavaş bir prompt yanlış seçim olabilir. Öğe başına token'ı, bir sonuca kadar geçen süreyi ve istenen formatı bozan çıktıların oranını kaydederim; çünkü bir format hatası, bir hattaki bir sonraki adımı bozabilir. Sonra test çalışmadan önce kabul edilebilir bedeli ekiple belirlerim. Her gece çalışan bir etiketleyici için süre pek önemli değildir, maliyet ise çok önemlidir. Bir destek temsilcisinin beklediği bir araç için ise gecikme işi değiştirir. Amaç, sınırları test öncesinde belirlemektir; böylece sonuç bir tercihe uyacak şekilde okunamaz.",
+      "followups": [
+        "Format hatalarını nasıl ölçersin?",
+        "Maliyet sınırını kim belirler?"
+      ],
+      "redflags": [
+        "Yalnızca kaliteye bakar.",
+        "Sonuçları gördükten sonra sınırları değiştirir."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Develop tests",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "source": "Claude API docs",
+      "why": "Test vakalarını nasıl yazıp adım adım nasıl puanlarsın?"
+    },
+    {
+      "kind": "docs",
+      "title": "Evals guide",
+      "url": "https://platform.openai.com/docs/guides/evals",
+      "source": "OpenAI API docs",
+      "why": "Barındırılan bir platformda değerlendiriciler ve evaller nasıl yapılandırılır."
+    },
+    {
+      "kind": "docs",
+      "title": "promptfoo documentation",
+      "url": "https://promptfoo.dev/docs/intro",
+      "source": "promptfoo",
+      "why": "Prompt testleri çalıştırmak ve sürümleri karşılaştırmak için açık kaynaklı bir araç."
+    },
+    {
+      "kind": "repo",
+      "title": "promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "source": "GitHub",
+      "why": "Bu aracın kaynağı; kendi prompt'una karşı çalıştırabileceğin örneklerle birlikte."
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "id": "board-and-owners",
+  "summary": "Kimin sahip olduğunu, kimin denetlediğini ve kimin yönettiğini anla; yönetim kuruluna erken gerçekler ve net kararlar ver.",
+  "signal": "Mülakatçı, denetime saygıyı, kötü haberin erken gelmesini ve yönetim kurulu ile yönetim arasında net bir çizgiyi dinler.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Hissedarlar sahiptir, yönetim kurulu denetler, yönetim işletir.",
+      "Bir yönetim kurulu üyesinin görevi, onu atayan kişiye değil şirkete karşıdır.",
+      "Çıkar çatışmasını tartışmadan önce bildir, sonra değil.",
+      "Kötü haberi erken, gerçekler ve sonraki adımınla birlikte yönetim kuruluna getir.",
+      "Tutanağa geçmeyen bir karar sonradan kanıtlanması zor bir karardır."
+    ],
+    "explain": [
+      "Hangisinin yönetim kuruluna, hangisinin CEO'ya ait olduğu.",
+      "Bir ekibi yönetmek isteyen yönetim kurulu üyesiyle nasıl başa çıkacağın.",
+      "Yönetim kurulu dosyası neden toplantıdan önce gönderilir.",
+      "Küçük bir şirket resmi bir yönetim kurulu olmadan denetim nasıl alabilir?"
+    ],
+    "lookup": [
+      "Ülkende yönetim kurulu üyelerinin görevleri ve bildirim kuralları.",
+      "Ana sözleşmen ve hissedar sözleşmen hangi işler için onay ister?",
+      "Şirketine uygulanan yönetişim kodu."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Birleşik Krallık’ta yönetim kurulu üyesinin görevleri",
+      "why": "Bir yönetim kurulu üyesinin neyden sorumlu olduğuna dair net, resmi bir liste.",
+      "url": "https://www.gov.uk/running-a-limited-company/directors-responsibilities",
+      "source": "GOV.UK"
+    },
+    {
+      "topic": "Yönetişim ilkeleri",
+      "why": "Yönetim kurullarının ne için var olduğuna dair uluslararası bir bakış.",
+      "url": "https://legalinstruments.oecd.org/public/doc/322/322.en.pdf",
+      "source": "OECD"
+    },
+    {
+      "topic": "Uy ya da açıkla",
+      "why": "İyi bilinen bir kodun yapısı.",
+      "url": "https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/",
+      "source": "Financial Reporting Council"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "board of directors",
+      "meaning": "Şirketi hissedarları adına denetleyen grup.",
+      "say": "Yönetim kurulu yıllık planı onaylar."
+    },
+    {
+      "term": "fiduciary duty",
+      "meaning": "Başkasının, burada şirketin, yararını gözetme yasal görevi.",
+      "say": "Benim özen ve sadakat yükümlülüğüm bir yatırımcıya değil, şirkete."
+    },
+    {
+      "term": "conflict of interest",
+      "meaning": "Yargını eğebilecek kişisel bir kazanç.",
+      "say": "Çıkar çatışmamı bildirdim ve oy vermedim."
+    },
+    {
+      "term": "shareholder",
+      "meaning": "Şirkette hisse sahibi olan kişi.",
+      "say": "Büyük bir hissedar görüşme istedi ve bunu başkana söyledim."
+    },
+    {
+      "term": "board pack",
+      "meaning": "Toplantıdan önce yönetim kurulu üyelerine gönderilen belgeler.",
+      "say": "Yönetim kurulu dosyası beş gün önce çıkar."
+    },
+    {
+      "term": "minutes",
+      "meaning": "Bir toplantının yazılı kaydı.",
+      "say": "Tutanaklar teklifi neden reddettiğimizi gösteriyor."
+    },
+    {
+      "term": "audit committee",
+      "meaning": "Raporlamayı ve kontrolleri izleyen yönetim kurulu grubu.",
+      "say": "Denetim komitesi hesapları ve denetçiyi gözden geçirir."
+    },
+    {
+      "term": "resolution",
+      "meaning": "Yönetim kurulu ya da hissedarlar tarafından kaydedilen resmi bir karar.",
+      "say": "Yeni hisse çıkarmak için yönetim kurulu kararına ihtiyacımız var."
+    },
+    {
+      "term": "cap table",
+      "meaning": "Hangi hissenin kime ait olduğunu gösteren liste.",
+      "say": "Her turdan ve opsiyon vermeden sonra ortaklık tablosunu güncelliyorum."
+    },
+    {
+      "term": "comply or explain",
+      "meaning": "Bir kurala uy ya da neden uymadığını söyle.",
+      "say": "Uy ya da açıkla altında, farklı olduğumuzu ve bunun yerine ne yaptığımızı söyleriz."
+    }
+  ],
+  "ai": {
+    "scenario": "İki gün içinde yönetim kurulu dosyası göndermelisin ve gelir plandan geri kaldı.",
+    "context": [
+      "Plan ve gerçekleşen sayılar",
+      "Açığa neyin neden olduğu, bildiğin kadarıyla",
+      "Yaptıkların ve yapacakların",
+      "İhtiyacın olan karar"
+    ],
+    "weak": "Bu yönetim kurulu güncellemesini olumlu gösterir misin?",
+    "strong": "Plan ve gerçekleşen rakamlar: [tablo]. Açık hakkında bildiklerim ve bilmediklerim: [notlar]. Sahip ve tarihli eylemler: [liste].\n\nBir sayfalık bir yönetim kurulu güncellemesi taslağı yaz. Kaçırılan hedefi ve büyüklüğünü ilk üç satırda ver. Gerçekleri ve görüşlerimi ayrı tut. Açık soruları dürüstçe listele. Sonunda ihtiyacım olan tek kararı, iki seçeneği ve önerimi yaz. Rakamları yumuşatma, bana verilmeyen nedenleri ekleme ya da başka şirketlerle karşılaştırma. Yalnızca yukarıdaki rakamları kullan. Her rakamı kaynağıyla karşılaştıracağım. Çalışan ya da müşteri adı ekleme.",
+    "why": [
+      "\"İlk üç satırda kaçırılan hedef\" bunun gömülmesini engeller.",
+      "\"Gerçekleri ve görüşleri ayrı tut\" yönetim kurulu üyelerinin yargı vermesini sağlar.",
+      "\"Bana verilmeyen neden yok\" uydurma açıklamaları durdurur.",
+      "\"Bir karar ve iki seçenek\" senden ne istediğini gösterir."
+    ],
+    "checks": [
+      "Plan ve gerçekleşeni verdin mi?",
+      "Bilmediğini söyledin mi?",
+      "Kötü haberi önce istedin mi?",
+      "İhtiyacın olan kararı adlandırdın mı?",
+      "Uydurma nedenleri yasakladın mı?",
+      "Aracın bu veri için izinli olup olmadığını kontrol ettin mi?"
+    ],
+    "verify": [
+      "Her rakamı hesaplarla eşleştir.",
+      "Mali işlerden birinden taslağı okumasını iste.",
+      "Kanıtlayamadığın her şeyi çıkar.",
+      "En şüpheci yönetim kurulu üyesi gibi oku."
+    ],
+    "human": [
+      "Ne önerdiğin ve neden.",
+      "Başkanı telefonla ne zaman arayacağın.",
+      "Sana güvenen insanlara dürüstçe ne borçlu olduğun."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir yönetim kurulu üyesi ne yapmalı",
+      "how": "Ülken için resmi sayfayı oku.",
+      "url": "https://www.gov.uk/running-a-limited-company/directors-responsibilities",
+      "source": "GOV.UK"
+    },
+    {
+      "need": "Başarıyı teşvik etme görevinin ifadesi",
+      "how": "Kanun metnini aç.",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/172",
+      "source": "legislation.gov.uk"
+    },
+    {
+      "need": "Yönetim kurulu ne için var?",
+      "how": "Yönetim kurulu sorumlulukları bölümünü oku.",
+      "url": "https://legalinstruments.oecd.org/public/doc/322/322.en.pdf",
+      "source": "OECD"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Hissedar, yönetim kurulu üyesi ve yönetici arasındaki fark nedir?",
+      "level": "junior",
+      "listening": "Net roller ve tek bir kişinin birkaç rol taşıyabileceği bilinci.",
+      "answer": "Hissedar şirketin bir parçasına sahiptir ve birkaç büyük konuda oy kullanır. Yönetim kurulu üyesi kurula oturur, yönü belirler, yönetimi denetler ve şirkete karşı yasal görevleri vardır. Yönetici günlük işi yürütür. Küçük bir şirkette bir kişi üçünü de olabilir; o zaman hangi şapkayla konuştuğun önemlidir: sahip olarak kâr alabilirsin, ama yönetim kurulu üyesi olarak şirket için hareket etmelisin; şirket sıkıntıdayken de ve kayıtları tutarak. Sınır, tam görevlerin ve isimlerin ülkeye göre farklı olmasıdır; bu yüzden buna güvenmeden önce yerel hukuku ve şirketin kendi belgelerini kontrol ederim.",
+      "followups": [
+        "Yönetim kurulu üyelerinin görevleri ne zaman değişir?",
+        "Bir yönetim kurulu üyesini kim görevden alabilir?"
+      ],
+      "redflags": [
+        "Şirket parasını kişisel gibi görür",
+        "Yönetim kurulunun kime hizmet ettiğini söyleyemez"
+      ]
+    },
+    {
+      "q": "Önemli bir sonuç planın çok gerisinde. Yönetim kuruluna nasıl söylersin?",
+      "level": "mid",
+      "listening": "Erken, doğrudan ve bir planla.",
+      "answer": "Toplantıdan önce önce başkanı arar, sayıyı, neden olduğunu düşündüğümü ve henüz bilmediğimi söylerim. Yazılı dosyada kaçırılan hedef en üstte olur. Her birinin maliyetiyle iki ya da üç seçenek sunar, birini öneririm. İhtiyacım olan yardımı isterim. Yalnızca piyasayı suçlamam; yanıldığımız noktayı söylerim. Toplantıdan sonra eylemleri kendi belirlediğim bir tarihte raporlarım. Ödünü, erken haberin eksik olabilmesi ve insanları endişelendirmesidir; bu yüzden neyin kesin, neyin olmadığını etiketler ve hızla güncellerim.",
+      "followups": [
+        "Neden belirsizse ne olur?",
+        "Planda neyi değiştirirdin?"
+      ],
+      "redflags": [
+        "Daha iyi haber gelene kadar bekler",
+        "Bir ekte saklar"
+      ]
+    },
+    {
+      "q": "Bir yönetim kurulu üyesi personeline doğrudan talimat veriyor. Ne yaparsın?",
+      "level": "mid",
+      "listening": "Anlayış, net roller ve başkan üzerinden yükseltme.",
+      "answer": "Yönetim kurulu üyesiyle özel konuşur, iyi niyet varsayarım: çoğu zaman endişelidirler ve yardım etmeye çalışırlar. Ekibe ne yaptığını, şimdi iki patronları olduğunu söylerim ve soruların bana gelmesini isterim. Endişelerinin yanıt bulması için düzenli bir zaman öneririm. Ekibe, bir yönetim kurulu üyesi bir şey istediğinde ne yapacaklarını söylerim. Sürerse, yönetim kurulunun davranışından sorumlu olan başkanla konuşurum. Ayrıca bana karşı bir raporlama boşluğuna tepki verip vermediklerini kontrol ederim ve önce onu düzeltirim. Ödünü, rolümü oylayabilecek birinin rahatsızlığıdır.",
+      "followups": [
+        "Yönetim kurulu üyesi en büyük hissedar ise ne olur?",
+        "Sorunla ilgili haklılarsa ne olur?"
+      ],
+      "redflags": [
+        "Çatışmadan kaçınmak için sürmesine izin verir",
+        "Her türlü temasa yasak koyar"
+      ]
+    },
+    {
+      "q": "Yönetim kurulu yanlış bulduğun bir hamle istiyor. Ne yaparsın?",
+      "level": "senior",
+      "listening": "Dürüst tartışma, karara saygı ve asla geçmeyeceğin bir çizgi.",
+      "answer": "Gerçeklerle ona karşı nedenimi yazarım ve her iki görüşü değiştirecek kanıtın ne olacağını sorarım. Karar geri alınabilirse bir test ya da daha küçük bir adım öneririm. Yönetim kurulu karar verirse ve bu yasal ve etik ise, tamamen uygularım ve başta nasıl ölçeceğimizi söylerim. Yasa dışıysa ya da insanları yanıltacaksa reddederim, bunu kaydeder ve hukuki görüş alırım. İstifa son adımdır, tehdit değil. Ödünü, haklı olabilirim ama yine de şüphe duyduğum bir planı uygularım; denetim altında çalışmanın bedeli budur.",
+      "followups": [
+        "Çizgin nerede?",
+        "Ekibini bu konuda dürüst tutmak için ne yaparsın?"
+      ],
+      "redflags": [
+        "Katılıyormuş gibi yapıp sonra yavaşlatır",
+        "Yönetim kurulunun istediği her şeyi yapar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Directors' responsibilities",
+      "url": "https://www.gov.uk/running-a-limited-company/directors-responsibilities",
+      "source": "GOV.UK",
+      "why": "Kısa, resmi ve tek kişilik bir şirkete bile uygulanır."
+    },
+    {
+      "kind": "docs",
+      "title": "G20/OECD Principles of Corporate Governance",
+      "url": "https://legalinstruments.oecd.org/public/doc/322/322.en.pdf",
+      "source": "OECD",
+      "why": "Uluslararası bir metinde yönetim kurulunun görevleri."
+    },
+    {
+      "kind": "docs",
+      "title": "UK Corporate Governance Code",
+      "url": "https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/uk-corporate-governance-code/",
+      "source": "Financial Reporting Council",
+      "why": "Sana uygulanmasa bile pratik bir yapı."
+    },
+    {
+      "kind": "video",
+      "title": "How to Manage your Board",
+      "url": "https://www.youtube.com/watch?v=6z9ltCpuXag",
+      "source": "Carta",
+      "why": "Yönetim kurulu üyeleriyle çalışma üzerine pratik tavsiyeler."
+    }
+  ]
+}

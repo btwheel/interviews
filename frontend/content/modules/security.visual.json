@@ -1,0 +1,81 @@
+{
+  "oneLine": "Name the attack and its sink first, then the control: escaping, a CSP, SameSite cookies or PKCE.",
+  "know": [
+    "XSS happens where untrusted data reaches a sink that parses it as markup or code.",
+    "A token in localStorage can be read by any script on the origin.",
+    "CSRF sends a request the user did not mean to make.",
+    "CORS controls what a page may read, not what the server runs."
+  ],
+  "learn": [
+    "Use textContent or framework escaping, and avoid innerHTML with user data.",
+    "Roll a new CSP out in report-only mode before you enforce it.",
+    "Check event.origin in every postMessage listener.",
+    "Use PKCE, not the implicit flow, for a browser OAuth client.",
+    "Install dependencies from a lockfile with npm ci."
+  ],
+  "why": {
+    "problem": "A comment field writes user text with innerHTML. One comment holds an image with an onerror handler, and the handler runs for every visitor.",
+    "fix": "The field sets textContent, so the browser shows the text as text. A CSP with a nonce would block any injected inline script as a second line of defence.",
+    "useWhen": [
+      "Reviewing user input rendered as HTML",
+      "Choosing where to store a session token",
+      "Writing a Content Security Policy",
+      "Adding a third-party script or tag manager"
+    ]
+  },
+  "flow": {
+    "title": "Layered browser defence",
+    "steps": [
+      { "label": "Input", "note": "Untrusted data arrives from a user, a URL or a third party", "icon": "user" },
+      { "label": "Sink", "note": "innerHTML, an href or eval turns text into markup or code", "icon": "alert" },
+      { "label": "Escape", "note": "textContent and framework escaping keep the value as text", "icon": "code" },
+      { "label": "Policy", "note": "A CSP limits which scripts and frames the page may use", "icon": "lock" },
+      { "label": "Cookies", "note": "SameSite and HttpOnly limit who can send or read the session", "icon": "server" }
+    ]
+  },
+  "remember": "Escape untrusted data at the sink, then add a CSP and cookie rules as layers, never as the only defence.",
+  "cheat": [
+    {
+      "q": "Where should you store a session token in a browser app, and why?",
+      "a": "An HttpOnly cookie with SameSite is my default, because JavaScript cannot read it and browsers send it only where the policy allows. A token in localStorage is readable by any script on the origin, so one XSS leaks it. The cost is that I need CSRF defences for requests."
+    },
+    {
+      "q": "What does a Content Security Policy protect against, and what does it not?",
+      "a": "A CSP limits which scripts, styles and frames the page may load, so injected inline script and unknown hosts fail. It does not sanitise data and does not fix a bug in your own trusted code. I roll it out in report-only mode first, then enforce it."
+    },
+    {
+      "q": "How does an OAuth client in a browser get tokens safely?",
+      "a": "I use the authorization code flow with PKCE, so the token exchange proves the client that started it. The implicit flow is no longer recommended for browser clients. I keep tokens out of localStorage."
+    },
+    {
+      "q": "How do you defend against cross-site request forgery?",
+      "a": "A cross-site request carries the user's cookies, so I set SameSite on the session cookie, which stops most cross-site sends. For state-changing requests I also require a token that the other site cannot read, or a custom header that a simple form cannot send."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Cracking Websites with Cross Site Scripting - Computerphile",
+      "url": "https://www.youtube.com/watch?v=L5l9lSnNMxg",
+      "source": "Computerphile",
+      "why": "Explains how cross-site scripting works, the attack this module starts from.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Content Security Policy (CSP)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
+      "source": "MDN Web Docs",
+      "why": "Covers the policy directives and the report-only mode for testing. Use it when you write a policy.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Lists the output contexts and the escaping rule for each. Use it to check a sink.",
+      "level": "deeper"
+    }
+  ]
+}

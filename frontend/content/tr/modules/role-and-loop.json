@@ -1,0 +1,243 @@
+{
+  "id": "role-and-loop",
+  "summary": "Frontend iş ilanlarının ne istediği, her satırın kanıta nasıl eşleneceği ve mülakattan önce AI kurallarının nasıl sorulacağı.",
+  "signal": "İş ilanını kanıtlanacak iddialar listesi olarak görürsün. Bir sayıyla proje hikâyesi anlatırsın ve bir asistanı kullanmadan önce AI kurallarını sorarsın.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "2026-12-28 tarihinde toplanan, 29 şirketten 68 frontend iş ilanından oluşan bir örneklemde sahiplenme bu ilanların %87'sinde geçer.",
+      "Bu ilanların %78'inde React, %66'sında TypeScript geçer.",
+      "Performans %63'te, ekipler arası iş %54'te, sistem tasarımı ya da mimari %51'de geçer.",
+      "LLM ürün özellikleri ilanların %50'sinde, test %47'sinde, erişilebilirlik %37'sinde geçer.",
+      "Bazı işverenler mülakatta gerçek zamanlı AI kullanımını yasaklar, bu yüzden aday kullanmadan önce sormalı."
+    ],
+    "explain": [
+      "Bir ilanın tek bir satırını, mesela sahiplenmeyi, ölçebileceğin bir sonuçlu hikâyeye nasıl çevireceğini.",
+      "Bir proje hikâyesinin neden bir metriğe, verdiğin karara ve kabul ettiğin ödüne ihtiyaç duyduğunu.",
+      "Piyasa yüzdelerinin neden bir örneklemi anlattığını ve tek bir şirketin işe alım kuralını vermediğini.",
+      "Şirketin söylemediği bir kuralı iddia etmeden AI araçlarıyla ilgili bir soruya nasıl cevap verirsin."
+    ],
+    "lookup": [
+      "Belirli bir şirketin AI politikası; bu politika değişir ve yazılı olarak teyit edilmelidir.",
+      "Henüz okumadığın bir ilanın tam beceri listesi.",
+      "Şehrin ve seviyen için maaş aralıkları.",
+      "Bir şirketin bu çeyrekte hangi aşama formatını uyguladığı; bunu recruiter söyleyebilir."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Teknik mülakatlarda AI araçları",
+      "why": "Bir şirket, teknik mülakatlarında adayların AI araçlarını kullanabileceğini belirtiyor. Politikanın tamamını okumak, kendin doğrulaman gerekeni gösterir.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "topic": "AI destekli bir kodlama aşaması",
+      "why": "Bir şirket AI asistanıyla bir kodlama aşaması yapıyor. Formatını kendi beklentinle karşılaştırmak, mülakatçıların o ortamda neyi test edebildiğini ve edemediğini gösterir.",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "ownership",
+      "meaning": "Bir problemi ilk fikirden çalışan bir sonuca götürmek, kimsenin sana atamadığı kısımlar dahil.",
+      "say": "Son projemde hata bildiriminden sürüm notuna kadar ödeme hata akışının sahibiydim."
+    },
+    {
+      "term": "evidence line",
+      "meaning": "Hikâyendeki, bir değerlendiricinin kontrol edebileceği bir cümle; mesela bir metrik, bir commit ya da bir karar kaydı.",
+      "say": "Bir ilan performans istediğinde, değiştirdiğim metriği ve ölçmek için kullandığım aracı söylerim."
+    },
+    {
+      "term": "cross-functional work",
+      "meaning": "Tamamlanması ürün, tasarım ya da destek gibi mühendislik dışı insanların katılımını gerektiren iş.",
+      "say": "Yayından önce boş durumları yeniden yazmak için destek ve tasarım ekipleriyle çalıştım."
+    },
+    {
+      "term": "system design",
+      "meaning": "Veri, hata ve gereksinimler dahil, bir ürünün parçalarını ve bunların nasıl bağlandığını tasarlamak.",
+      "say": "Feed için kutu çizmeden önce tazelik ve çevrimdışı kullanım hakkında sordum."
+    },
+    {
+      "term": "design system",
+      "meaning": "Ürün ekiplerinin üzerine inşa ettiği, paylaşılan bileşenler, token'lar ve kurallar kümesi.",
+      "say": "Yeni buton varyantını özelliğin içine kopyalamak yerine paylaşılan kütüphaneye eklerdim."
+    },
+    {
+      "term": "LLM product feature",
+      "meaning": "Bir özet ya da asistan gibi büyük bir dil modelini çağıran, kullanıcıya dönük bir özellik.",
+      "say": "Asistan cevabını akış halinde verir; kaynakları ve onu durdurmanın net bir yolunu gösteririm."
+    },
+    {
+      "term": "AI fluency",
+      "meaning": "AI araçlarını yönetme, çıktılarını kontrol etme ve nerede başarısız olduklarını bilme becerisi.",
+      "say": "İlk taslak için bir asistan kullandım, sonra yazdığı her sorguyu şemaya karşı kontrol ettim."
+    },
+    {
+      "term": "accessibility",
+      "meaning": "Bir ürünü yardımcı teknolojilerle, klavyeyle ve düşük görme ile kullanılabilir yapmak.",
+      "say": "Yeni menüyü, birinden review istemeden önce yalnızca klavyeyle test ettim."
+    },
+    {
+      "term": "testing",
+      "meaning": "Birim testlerinden uçtan uca akışlara kadar bir davranışın geçerli olduğunu kanıtlayan kontroller.",
+      "say": "Regresyon testi, hatayı yalnızca UI'da değil, hatanın oluştuğu seviyede yeniden üretir."
+    },
+    {
+      "term": "project story",
+      "meaning": "Ne inşa ettiğinin, neyi seçtiğinin ve neyin değiştiğinin kısa bir anlatımı; kanıtla anlatılır.",
+      "say": "Hikâyeyi üç parçada anlatırım: problem, verdiğim karar ve oynayan sayı."
+    }
+  ],
+  "ai": {
+    "scenario": "Elinde on bir gereksinim satırı olan bir iş ilanı ve iki sayfalık bir CV var. Bir asistanın her gereksinimi, gerçekten gösterebileceğin tek bir kanıta eşlemesini istiyorsun.",
+    "context": [
+      "İş ilanının tamamı, göründüğü gibi yapıştırılmış",
+      "En güçlü üç projen, her birinde bir metrik ve bir karar",
+      "Şimdi kanıtlayabildiğin satırlar ve kanıtlayamadıkların",
+      "Mülakat için şirketin yazılı olarak açıkladığı AI politikası, elinde varsa"
+    ],
+    "weak": "Bu iş ilanına bak ve bana işi nasıl alacağımı söyle.",
+    "strong": "Frontend adaylarını inceleyen bir recruiter gibi davran. Ön yazı yazma.\n\nBağlam: Aşağıda yapıştırılan role başvuruyorum. Her gereksinim satırı, şirketin kanıt istediği bir iddia. Projelerim aşağıda listelendi; her biri bir metrik ve verdiğim bir karar içeriyor.\n\nGörevler:\n1. Her gereksinim satırını onu kanıtlayan projeye eşle; hiçbir proje kanıtlamıyorsa NONE yaz.\n2. Her NONE için, küçük ve dürüst bir projenin bunu iki haftada kapatıp kapatamayacağını söyle ve o projeyi tek cümleyle adlandır.\n3. En güçlü eşleşmem için en fazla 120 kelimelik bir proje hikâyesi taslağı yaz. Metriği yazdığım haliyle aynen koru.\n\nKısıtlar: Notlarımda olmayan bir sayı, şirket adı ya da araç ekleme. Çıkarım yaptığın her şeyi (inferred) ile işaretle.\nÇıktı: gereksinim, kanıt, güç (strong, weak ya da none) sütunlarından oluşan bir tablo.",
+    "why": [
+      "Numaralı görevler satır satır eşleme zorlar; model genel teşvik cümlesiyle cevap veremez.",
+      "NONE, süslü bir eşleşmeden daha çok yardımcı olan dürüst bir boşluğu zorlar.",
+      "Metriği yazıldığı gibi tutmak, modelin daha iyi bir sayı uydurmasını engeller.",
+      "Sabit tablo sütunları çıktıyı ilanla satır satır kontrol etmeyi kolaylaştırır."
+    ],
+    "checks": [
+      "İlanın özetini değil, tamamını yapıştırdın mı?",
+      "Her projeye bir metrik ve bir karar verdin mi?",
+      "Yalnızca eşleşmeleri değil, cevap olarak NONE'u da istedin mi?",
+      "Notlarında olmayan yeni sayıları ve araçları yasakladın mı?",
+      "Çıktıyı satır satır kontrol edebileceğin bir tablo olarak istedin mi?",
+      "Çıkarım yapılan ifadelerin işaretlenmesini istedin mi?"
+    ],
+    "verify": [
+      "Gösterilen her projeyi aç ve metriğinin notlarında ya da depo geçmişinde bulunduğunu doğrula.",
+      "Güçlü diye işaretlenen her satırı, gereksinim satırının tam ifadesine karşı kontrol et.",
+      "Çıktıdaki her rakamı ara ve her birinin kaynak malzemende geçtiğini doğrula.",
+      "Frontend mühendisi işe alan birine hikâyeyi okutup ilk soruyu söylemesini iste."
+    ],
+    "human": [
+      "Hangi projeleri sunacağın; neyi yaptığını ve ekibin neyi yaptığını yalnızca sen bilirsin.",
+      "Hiç başvurup başvurmayacağın. Zorunlu bir satırda zayıf eşleşme senin kararındır, modelin değil.",
+      "Mülakatta AI araçları hakkında ne söylediğin ve recruiter'a önce sorup sormadığın."
+    ]
+  },
+  "find": [
+    {
+      "need": "Belirli bir mülakat aşamasının AI politikası",
+      "how": "Aşamadan önce recruiter'a yazılı sor ve şirketin gönderdiği aday rehberini oku.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "need": "AI destekli bir kodlama aşamasının formatı",
+      "how": "Yayımlanan açıklamayı oku, sonra recruiter'ının söylediğiyle karşılaştır.",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview"
+    },
+    {
+      "need": "Bir ilandaki React becerisinin pratikte neyi kapsadığı",
+      "how": "İlanın adını verdiği özelliğin resmi sayfasını aç (hook'lar ya da Suspense gibi) ve ne yaptığını söylediği kısmı kontrol et.",
+      "url": "https://react.dev/learn",
+      "source": "React"
+    },
+    {
+      "need": "TypeScript'in senden neyi bilmeni beklediği",
+      "how": "İlanın adını verdiği özelliğin el kitabı bölümünü oku (daralma ya da generic gibi).",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "source": "TypeScript"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir iş ilanı on iki gereksinim sayıyor ve sen beşini kanıtlayabiliyorsun. Başvuruyor musun?",
+      "level": "mid",
+      "listening": "Sabit bir eşik yerine kanıtlardan ve her satırın ağırlığından yola çıkarım.",
+      "answer": "Genellikle evet; eksik satırlar ekibin öğretebileceği şeylerse ve kanıtlanmış satırlar rolün çekirdeğindeyse. Önce zorunlu satırları isteğe bağlı olanlardan ayırırım, çünkü eksik bir isteğe bağlı satır çok az şey kaybettirir. Sonra her boşluğu kendi işimle karşılaştırırım. Eksik bir zorunlu satırsa, birkaç haftada bitebilecek küçük bir projenin dürüst bir kanıt verip veremeyeceğini sorarım. Veremeyecekse, geri kalan kanıtım güçlüyse başvururum. Ödün çaba ile şans arasında. Zayıf bir hikâyeyle geniş bir başvuru iki tarafın da zamanını harcar, o yüzden kanıtıma uyan daha kısa bir ilan listesini tercih ederim.",
+      "followups": [
+        "Hangi satırların zorunlu olduğuna nasıl karar verirsin?",
+        "Eşleşmen güçlüyken bir ilanı atlamana ne sebep olur?"
+      ],
+      "redflags": [
+        "Aynı CV'yi her ilana gönderir",
+        "Listelenen her anahtar kelimeyi eşit önemde sayar"
+      ]
+    },
+    {
+      "q": "İşe alan yönetici hatırlasın diye bir proje hikâyesini nasıl anlatırsın?",
+      "level": "senior",
+      "listening": "Hikâyeyi bir görev listesi etrafında değil, bir karar etrafında kurarsın.",
+      "answer": "Yığınla (stack) değil, kararla başlarım. Her iyi projenin iki seçeneğim olduğu ve birini bir sebeple seçtiğim bir noktası vardır; mesela verinin doğru kalmasını sağlayan daha yavaş bir yol. Problemi tek cümleyle, sonra kararı, sonra da sonucu metriğiyle ve nasıl ölçtüğümle anlatırım. Ayrıca şimdi neyi değiştireceğimi de söylerim, çünkü bu hem muhakemeyi gösterir hem istediğim takip sorusunu davet eder. Asıl risk, uydurulmuş temiz bir hikâyedir. Sonuç kısmi kaldıysa bunu söylerim. Mülakatçılar hikâyenin ödün sorusuna dayanıp dayanmadığını test eder, bu yüzden mülakattan önce en olası üç takip sorusunu prova ederim.",
+      "followups": [
+        "Hangi metriğe en az güvendin, neden?",
+        "Ekipteki diğer insanlar ne yaptı?"
+      ],
+      "redflags": [
+        "Bir karar olmadan teknoloji listeler",
+        "Ölçemediği ya da açıklayamadığı bir sonuç iddia eder"
+      ]
+    },
+    {
+      "q": "Bir mülakatçı, canlı bir kodlama aşamasında bir AI asistanını nasıl kullanacağını soruyor. Ne dersin?",
+      "level": "mid",
+      "listening": "Kullanabileceğin şeyi, hâlâ anlaman ve kontrol etmen gerekenlerden ayırırsın.",
+      "answer": "Önce aşamanın AI araçlarına izin verip vermediğini sorarım, çünkü bazı işverenler gerçek zamanlı yardımı yasaklar, bazıları ise bunu bekler. İzin varsa ne için kullanacağımı söylerim: kalıp kodu taslaklamak, bir test senaryosu önermek ya da tanımadığım bir API'yi okumak. Kendime saklayacağım şeyleri de söylerim: problemin çerçevelenmesi, veri yapısının seçimi ve sonucun doğru olduğunun kontrolü. Kodu ve testleri çalıştırır, asistanın yazdığı her satırı okur ve açıklarım. Ödün hız ile anlayış arasında. Mülakatçı yanlış bir cevabı yakalayabildiğimi görmek ister, bu yüzden kontrollerimi yaparken sesli anlatırım.",
+      "followups": [
+        "Asistan emin ama yanlış bir cevap verdiğinde ne yaparsın?",
+        "Bir araca asla neyi yapıştırmazsın?"
+      ],
+      "redflags": [
+        "Kuralları sormadan bir asistan kullanır",
+        "Asistanın yazdığı kodu açıklayamaz"
+      ]
+    },
+    {
+      "q": "Bir frontend iş ilanında ilk neye bakarsın?",
+      "level": "junior",
+      "listening": "İlanı bir araç listesi değil, takımla ilgili bir sinyal olarak okursun.",
+      "answer": "Yalnızca araçları değil, işi anlatan kelimelere bakarım. Sahiplenme, ekipler arası iş ve sistem tasarımı bana taşıyacağım karar yükünü söyler. React ve TypeScript günlük yığını söyler. Performans ve erişilebilirlik bir gözden geçirenin muhtemelen neyi soracağını söyler. Sonra ilanın LLM ürün özelliklerinden söz edip etmediğine bakarım, çünkü o tür bir rol, onsuz olandan farklı bir kanıt ister. Kanıtlayabildiğim satırları ve öğrenmem gereken satırları yazarım ki hazırlığımın net bir sırası olsun. Risk, kısa bir ilanın asıl işi gizlemesi; bu yüzden ilk görüşmede ona dair soru sorarım.",
+      "followups": [
+        "Recruiter'a önce hangi satırı sorarsın?",
+        "Belirsiz bir iş ilanını nasıl fark edersin?"
+      ],
+      "redflags": [
+        "Önce bir araç listesini ezberleyerek başlar",
+        "Sahiplenme ve sistem tasarımı satırlarını yok sayar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "why": "AI araçlarını kullanmasını bekleyen bir şirketin, gerekçesiyle yayımlanmış bir örneği."
+    },
+    {
+      "kind": "article",
+      "title": "Meta AI-enabled coding round",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "why": "Neyin test edileceğini karşılaştırmak için yararlı, tek bir AI destekli kodlama formatının açıklaması."
+    },
+    {
+      "kind": "docs",
+      "title": "React: Learn",
+      "url": "https://react.dev/learn",
+      "source": "React",
+      "why": "Bir ilandaki React becerisinin gerçekte ne anlama geldiğini kontrol edebilmen için resmi rehber."
+    },
+    {
+      "kind": "docs",
+      "title": "TypeScript Handbook",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "source": "TypeScript",
+      "why": "İş ilanlarının en sık adını andığı dil özellikleri için resmi referans."
+    }
+  ]
+}

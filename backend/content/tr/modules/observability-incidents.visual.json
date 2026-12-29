@@ -1,0 +1,111 @@
+{
+  "oneLine": "Canlı bir sistem hakkında yeni sorulara metrikler, trace'ler ve loglardan cevap ver; nöbetçiyi yalnızca kullanıcı etkilendiğinde uyandır.",
+  "know": [
+    "Metrikler bir şeyin yanlış olduğunu, trace'ler nerede olduğunu, loglar ise ne olduğunu gösterir.",
+    "Her benzersiz label değeri ayrı bir time series oluşturur.",
+    "Nöbetçiyi uyandıran bir alarm, bir kullanıcının şu an zarar gördüğü anlamına gelmelidir."
+  ],
+  "learn": [
+    "Metrik label'larını rota şablonları gibi sınırlı kümelerde tut.",
+    "Tek bir trace ID'yi span'lar ve log satırları boyunca taşı.",
+    "Yalnızca CPU'ya değil, hata bütçesinin hızlı tükenmesine göre alarm kur.",
+    "Hata ayıklama başlamadan önce bir incident commander ata."
+  ],
+  "why": {
+    "problem": "Bir ekip customer_id'yi bir request histogram'ına ekliyor. Series sayısı milyonlara çıkıyor, sorgular zaman aşımına uğruyor ve fatura yükseliyor.",
+    "fix": "ID bir span attribute'una ya da bir log satırına taşınır; metrik yalnızca rota şablonlarını, metotları ve durum sınıflarını tutar. Alarmlar hata bütçesinin tükenmesinde çalışır.",
+    "useWhen": [
+      "Yeni bir servis için metrik kurmak",
+      "Servisler arasında yavaş bir isteği araştırmak",
+      "Nöbetçi rotası için alarm yazmak",
+      "Bir kesintiden sonra postmortem yapmak"
+    ]
+  },
+  "flow": {
+    "title": "Yavaş bir isteği takip etmek",
+    "steps": [
+      {
+        "label": "Metrik hareket eder",
+        "note": "Bir histogram, tek bir rota için p99 gecikmesinin yükseldiğini gösterir",
+        "icon": "chart"
+      },
+      {
+        "label": "Trace daraltır",
+        "note": "Tek bir trace, zamanın çoğunun tek bir veritabanı çağrısında geçtiğini gösterir",
+        "icon": "search"
+      },
+      {
+        "label": "Log açıklar",
+        "note": "Aynı trace ID'li log satırı lock timeout'unu gösterir",
+        "icon": "doc"
+      },
+      {
+        "label": "Önce hafifletilir",
+        "note": "Kök nedeni bulmadan önce kullanıcı zararını durdurmak için rollback yap ya da yükü shed et",
+        "icon": "alert"
+      },
+      {
+        "label": "İnceleme",
+        "note": "Suçlamasız bir postmortem zaman çizelgesini, koşulları ve aksiyonları kaydeder",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Alarmı kullanıcının hissettiğine bağla, geri kalanını sinyallerden cevapla ve her sinyali tek bir trace ID ile bağla.",
+  "cheat": [
+    {
+      "q": "Neye alarm kuruyorsun, neyi dashboard'da bırakıyorsun?",
+      "a": "Nöbetçiyi kullanıcı etkisine göre uyandırırım, örneğin hata bütçesi hızlı tükeniyorsa, çünkü bu birinin şu an zarar gördüğü anlamına gelir. CPU ve bellek dashboard'da durur; tek istisna, bir disk dolması gibi servisi durduran sert bir limittir. Gürültülü neden alarmları insanlara kanalı sessize almayı öğretir."
+    },
+    {
+      "q": "Yüksek kardinaliteli bir label neden zarar verir ve ID bunun yerine nereye gider?",
+      "a": "Label değerlerinin her benzersiz kombinasyonu ayrı bir time series'tir; bu yüzden bir kullanıcı ID'si label'ı kullanıcı başına bir series yaratır. Depolama ve sorgu maliyeti bununla birlikte büyür. ID'yi trace span'ında ya da log satırında tutarım, metrik label'larını sınırlı kümelerde tutarım."
+    },
+    {
+      "q": "Nadir hataları ayıklarken head sampling neden sorun?",
+      "a": "Head sampling, isteğin başında, kimse başarısız olup olmayacağını bilmeden karar verir. Yüzde 1'lik bir head sample yüz hatadan yaklaşık birini tutar. Collector'daki tail sampling tüm trace'i bekler; bu yüzden her hatayı ve bazı sağlıklı istekleri tutabilir."
+    },
+    {
+      "q": "Canlı bir incident'i nasıl yönetirsin?",
+      "a": "Erken bir incident commander, bir iletişim lideri ve bir scribe atarım. Commander tek bir zaman çizelgesi tutar ve önce hafifletmeyi ister; örneğin rollback ya da load shedding, çünkü kullanıcılar şu an zarar görüyor. Kök neden, etki durduktan sonra gelir."
+    },
+    {
+      "q": "Bir postmortem'i suçlamasız yapan nedir?",
+      "a": "Zaman çizelgesini, hatanın kullanıcılara ulaşmasına izin veren koşulları ve bunu yakalayacak aksiyonları kaydeder; her biri bir sahip ve bir tarihle. Değişikliği yapan kişinin adını yazmaz, çünkü suçlama ekibin bir sonraki arızasını gizler."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Observability Explained. Logs, Metrics, Traces & OpenTelemetry.",
+      "url": "https://www.youtube.com/watch?v=vyteQT9jwgk",
+      "source": "ABCTechLab",
+      "why": "OpenTelemetry ile birlikte tanıtılan loglar, metrikler ve trace'ler.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "source": "Google SRE book",
+      "why": "Semptomlara alarm bağlamayı savunan ve nedenleri dashboard malzemesi sayan bölüm.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Alerting on SLOs",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "source": "Google SRE Workbook",
+      "why": "Hızlı hata bütçesi tüketiminde nöbetçi nasıl uyarılır, yavaş sızıntılara nasıl bilet açılır; burn-rate aritmetiği yazılı olarak.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Signals",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "source": "OpenTelemetry",
+      "why": "Metrikler, trace'ler ve loglar her birinin neye cevap verdiği ve tek bir protokolün üçünü nasıl taşıdığı.",
+      "level": "start"
+    }
+  ]
+}

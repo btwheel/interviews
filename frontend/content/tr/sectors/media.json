@@ -1,0 +1,334 @@
+{
+  "id": "media",
+  "title": "Medya ve video",
+  "summary": "Video oynatıcılar, sonsuz akışlar, canlı sayaçlar ve yüklemeler. Oynatma kalitesi, kaydırma konumu ve moderasyon durumları insanların neyi göreceğine karar verir.",
+  "different": [
+    {
+      "what": "Oynatma; ağ, kod çözücü ve ekrandan oluşan bir zincirdir",
+      "code": "HLS ya da DASH ile uyarlanabilir akış, ölçülen verime göre render'ları değiştirir ve oynatıcı birkaç saniye ilerisini tamponlar. Kötü bir geçiş takılma olarak görünür. Yalnızca bit hızını değil, başlangıç süresini ve oynatma süresinin ne kadarının yeniden tamponlamaya gittiğini ölç."
+    },
+    {
+      "what": "Akış hiç bitmeyen bir listedir",
+      "code": "Geri dönüştürülen hücreleri ve kararlı öğe anahtarlarını olan pencereli bir liste kullan. Kullanıcı geri döndüğünde yalnızca piksel konumunu değil, öğe indeksini ve o öğenin içindeki ofseti geri yükle; çünkü resimler yüklendikten sonra kart yükseklikleri değişir."
+    },
+    {
+      "what": "Yeni öğeler kullanıcının okuduğu şeyi kaydırır",
+      "code": "Gerçek zamanlı bir ekleme, en üstteki öğeyi başparmağın altından kaydırır. Yeni öğeleri \"12 yeni gönderi\" gibi bir banner'ın arkasında tut ve yalnızca kullanıcı en üstteyse ya da banner'a dokunursa uygula."
+    },
+    {
+      "what": "Otomatik oynatma bir tarayıcı politikasıdır",
+      "code": "Tarayıcılar, kullanıcı sayfayla etkileşene kadar sesi engeller. Videoyu sessiz başlat, bir ses denetimi sun ve play() çağrısının reddedilebilen promise'ini ele al. Ekran dışına kaydıkça oynatıcıları durdur; böylece kod çözücüler görünmeyen videoyla meşgul olmaz."
+    },
+    {
+      "what": "Moderasyon, gösterilebilecek şeyi değiştirir",
+      "code": "Bir videonun durumları vardır: işleniyor, kullanılabilir, yaş kısıtlı, bir politika nedeniyle kaldırılmış ve itiraz altında. Her durumun kendi kartı ve eylemi vardır. Kaldırılmış bir öğe, nedeni ve itiraz yolu ile listedeki yerini korur; iz bırakmadan kaybolmaz."
+    },
+    {
+      "what": "Küçük resimler baytların çoğunu oluşturur",
+      "code": "Kartın ihtiyaç duyduğu küçük resim boyutunu iste, görüş alanının dışındaki kartları tembel yükle ve bitmeden kaydırılıp giden kartların resim isteklerini iptal et. Hızlı bir kaydırma aksi halde yüzlerce indirmeyi kuyruğa alır."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Digital Services Act, Regulation (EU) 2022/2065, Articles 16 and 17",
+      "region": "Avrupa Birliği, barındırma hizmetleri ve platformlar için",
+      "changes": "Bir platform, yasadışı içerik için kolay bulunan ve kullanılan bir bildirim mekanizması sunmalıdır. İçeriği kaldırdığında ya da kısıtladığında kullanıcıya gerekçe bildirimi vermelidir; bu nedenle arayüz, gerekçeyi ve itiraz yolunu gösteren bir kaldırma bildirimi ister.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Audiovisual Media Services Directive 2010/13/EU, Article 28b, as amended by Directive (EU) 2018/1808",
+      "region": "Avrupa Birliği, video paylaşım platformları için",
+      "changes": "Bir video paylaşım platformu, kurallar gerektirdiğinde yaş doğrulaması ya da ebeveyn denetimi gibi önlemlerle reşit olmayanları zararlı içerikten korumalıdır. Oynatıcıda ve akışta yaş kısıtı durumu yalnızca istemcide gizlenmemeli, sunucuda uygulanmalıdır.",
+      "url": "https://eur-lex.europa.eu/eli/dir/2010/13/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Children's Online Privacy Protection Rule, 16 CFR Part 312",
+      "region": "Birleşik Devletler, 13 yaş altı çocuklara yönelik ya da onların gerçekten bilindiği hizmetler için",
+      "changes": "13 yaş altı bir çocuğun kişisel bilgisi, sınırlı istisnalar dışında toplanmadan önce doğrulanabilir ebeveyn rızası gerektirir. Değiştirilen kuralla, uyum tarihi 22 Nisan 2026, bir çocuğun verisini üçüncü taraflarla paylaşmak, hizmetin ayrılmaz bir parçası değilse kendi rızasını ister. Bir çocuk için kayıt, yorum kutusu ya da kişiselleştirilmiş akış, bu rıza var olana kadar kapalı olmalıdır.",
+      "url": "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa",
+      "source": "U.S. Federal Trade Commission"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "adaptive bitrate",
+      "meaning": "Ağ hızı değiştikçe aynı videonun render'ları arasında geçiş yapan bir akış yöntemi.",
+      "say": "Oynatıcı render'ları ölçülen hıza göre seçer; böylece yavaş bir ağ takılmak yerine kaliteyi düşürür."
+    },
+    {
+      "term": "HLS",
+      "meaning": "Videoyu birkaç bit hızında kısa parçalara bölen bir oynatma listesi biçimi olan HTTP Live Streaming.",
+      "say": "HLS oynatma listeleri her render'ı listeler ve oynatıcı parça sınırlarında bunlar arasında geçer."
+    },
+    {
+      "term": "rebuffering ratio",
+      "meaning": "Oynatıcının veri beklemek için harcadığı oynatma süresinin payı.",
+      "say": "Ana oynatma metriğimiz ortalama bit hızı değil, cihaz ve ağ türü başına yeniden tamponlama oranıdır."
+    },
+    {
+      "term": "startup time",
+      "meaning": "Oynat'a basıldığı andan ilk karenin gösterilmesine kadar geçen süre.",
+      "say": "Kullanıcılar önce başlangıç süresini hisseder; bu yüzden oynatıcı düşük bir render ile başlar."
+    },
+    {
+      "term": "windowed list",
+      "meaning": "Yalnızca görüş alanındaki öğeleri render eden ve hücrelerini geri dönüştüren bir liste.",
+      "say": "Akış, kullanıcı ne kadar kaydırırsa kaydırsın yaklaşık otuz hücreyi bellekte tutar."
+    },
+    {
+      "term": "scroll anchor",
+      "meaning": "Kullanıcının baktığı öğe, üstündeki içerik değiştiğinde yerinde kalır.",
+      "say": "Bir banner üstlerine öğe eklediğinde, bir kaydırma çapası başparmağın altındaki gönderiyi yerinde tutar."
+    },
+    {
+      "term": "realtime counter",
+      "meaning": "Sunucu akışından güncellenen beğeni ya da izleyici gibi bir değer.",
+      "say": "Beğeni sayısı akıştan güncellenir, ama bir sonraki tam çekmeye kadar yalnızca bir ipucudur."
+    },
+    {
+      "term": "moderation state",
+      "meaning": "İçeriğin inceleme sürecindeki durumu, örneğin işleniyor, kaldırıldı ya da itiraz altında.",
+      "say": "Her moderasyon durumunun bir kartı vardır; böylece hiçbir içerik nedensiz kaybolmaz."
+    },
+    {
+      "term": "statement of reasons",
+      "meaning": "Bir platformun, kullanıcının içeriğini kısıtladığında ona verdiği açıklama.",
+      "say": "Kaldırma bildirimi gerekçe beyanını ve itiraz bağlantısını içerir."
+    },
+    {
+      "term": "codec",
+      "meaning": "H.264, HEVC ya da AV1 gibi videoyu ve sesi sıkıştıran, cihazın çözmesi gereken yöntem.",
+      "say": "AV1'i yalnızca cihaz donanımsal çözmeyi bildirdiğinde, diğer her yerde H.264 sunarız."
+    },
+    {
+      "term": "poster frame",
+      "meaning": "Oynatma başlamadan önce gösterilen durağan görüntü.",
+      "say": "Poster karesi oynatıcı kutusuyla aynı boyuttadır; böylece oynatmada düzen kaymaz."
+    },
+    {
+      "term": "chunked upload",
+      "meaning": "Büyük bir dosyayı, bir hatadan sonra devam edilebilen parçalar halinde göndermek.",
+      "say": "Parçalı bir yükleme son onaylanan parçadan devam eder; bu yüzden kopan bir bağlantı iki gigabaytlık bir dosyayı baştan başlatmaz."
+    }
+  ],
+  "modules": [
+    {
+      "id": "performance",
+      "twist": "Başlangıç süresini ve yeniden tamponlamayı gerçek cihazlarda ölç; kod çözücüyü sınırlı bir kaynak say. Ekran dışındaki oynatıcıları durdur, kartın ihtiyaç duyduğu küçük resim boyutunu kullan ve ekrandan çıkan kartların indirmelerini iptal et."
+    },
+    {
+      "id": "rendering-strategies",
+      "twist": "Akış kabuğu ve ilk videolar sunucuda render edilir; bu yüzden ilk kare script'ler çalışmadan görünebilir. Akışın geri kalanı kullanıcı kaydırdıkça yüklenir; düzeni sabit tutan bir poster karesiyle."
+    },
+    {
+      "id": "state-data",
+      "twist": "Bir video, sunucunun sahip olduğu bir duruma sahiptir: işleniyor, kullanılabilir, kısıtlı ya da kaldırılmış. İstemci her yüklemede bu durumu okur ve kullanıcı izlerken gelen bir değişikliği, sebepsiz oynatmayı kesmeyen bir bildirimle ele alır."
+    },
+    {
+      "id": "accessibility",
+      "twist": "Altyazılar var olmalı ve kullanıcı seçtiyse varsayılan olarak açık olmalıdır. Oynatma denetimlerinin etiketleri, bir klavye yolu ve bir odak sırası olmalı; hareketli bir akış hareketini durdurma yolu sunmalıdır."
+    },
+    {
+      "id": "security",
+      "twist": "Medya URL'leri imzalı ve kısa ömürlüdür; böylece paylaşılan bir bağlantı kaldırılmış bir videoyu uzun süre sunamaz. Yüklemeler sunucuda tür ve boyut için kontrol edilir; oynatıcı bir altyazıdan ya da yorumdan asla script çalıştırmaz."
+    },
+    {
+      "id": "testing",
+      "twist": "Bant genişliği yarıya düşen bir akışı, kullanıcı kaydırırken yirmi yeni gönderi alan bir akışı, otomatik oynatma politikasıyla engellenen bir oynatmayı ve açıkken kaldırılan bir videoyu test et."
+    },
+    {
+      "id": "system-design",
+      "twist": "Bir videonun yolunu çiz: yükleme, transkodlama, depolama, CDN, manifest, oynatıcı. Sonra hangi hatanın bir poster gösterip hangisinin oynatmayı durduracağına karar ver; çünkü poster, kara bir kutudan daha iyi bir hatadır."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir video mobil veride yaklaşık her yirmi saniyede takılıyor, ama Wi-Fi'de akıcı oynuyor. Olası nedeni açıkla ve önce neyi ölçeceğini söyle.",
+      "strong": "En olası neden, ağın sürdüremeyeceği bir render'ı seçen uyarlanabilir geçiş ya da kısa bir kesintiyi emecek kadar küçük bir tampon. Mobil veride verim daha fazla değişir; bu yüzden oynatıcı çok geç ya da çok sık geçer. Hiçbir şeyi değiştirmeden önce ölçerim: gerçek bir telefonda mobil veriyle yeniden tamponlama oranını, zaman içinde seçilen render'ları ve her takılmadaki tampon seviyesini. Oynatıcı yüksek bir render'da kalıp tampon boşalıyorsa düzeltme daha düşük bir başlangıç render'ı ve daha büyük bir ileri tampon ya da daha çabuk tepki veren bir geçiş kuralıdır. Takılmalar parça sınırlarıyla çakışıyorsa manifestteki parça uzunluğunu kontrol ederim. Düzeltmeyi aynı ağ profilinde aynı testi tekrarlayarak doğrularım.",
+      "followups": [
+        "Parça uzunluğu geçiş davranışını neden değiştirir?",
+        "Yavaş bir ağda önce neyi ölçersin?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Akışın tepesine her birkaç saniyede yeni gönderiler gelir ve kullanıcılar okuduğu gönderiyi kaybeder. Güncelleme davranışını tasarla.",
+      "strong": "Yeni öğeler kullanıcının başparmağının altındaki içeriği kaydırmamalıdır. Akış mevcut kaydırma çapasını, yani kullanıcının baktığı öğeyi korur ve yeni öğeler \"12 yeni gönderi\" gibi bir banner'ın arkasında tutulur. Banner, kullanıcı ona dokunduğunda öğeleri uygular ya da yalnızca kullanıcı zaten en üstteyse hemen uygular. Sayaç canlı güncellenebilir, ama liste okuyucunun altında yeniden sıralanmaz. Listenin ortasındayken yirmi öğelik bir akışı, yukarı kaydırıp banner'a dokunan bir kullanıcıyı ve bekleyen partide olan kaldırılmış bir gönderiyi test ederim. Banner, bir ekran okuyucuyla da erişilebilir olmalı ve yeni gönderi sayısını bir kez duyurmalıdır.",
+      "followups": [
+        "Banner'da beklerken kaldırılan bir gönderiye ne olur?",
+        "Geri gezinmeden sonra konumu nasıl geri yüklersin?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Kullanıcılar ve yetkililer yasadışı videolar hakkında bildirimde bulunur. İstemcideki moderasyon durumlarını ve itiraz akışını tasarla; sunucuda neyin zorunlu kılınması gerektiğini söyle.",
+      "strong": "İstemci her durumu görünür ve hesap verebilir kılmalıdır; bu yüzden önce durumları tanımlarım: kullanılabilir, kısıtlı, bir nedeniyle kaldırılmış, itiraz altında ve yeniden yayına alınmış. Her durumun bir kartı, sade sözlerle bir nedeni ve tek bir sonraki eylemi olmalı. Kaldırma bildirimi, platformun yükleyene borçlu olduğu gerekçe beyanını ve hesap askıya alınsa bile çalışmaya devam eden bir itiraz bağlantısını verir. Zorlama sunucuda olmalı. Kısıtlı bir video, istemcinin tutabileceği imzalı bir URL ile sunulmamalı; kaldırılmış bir video ise sayfa zaten açıkken bile oynatmayı durdurmalıdır. Kullanıcıların bildirimleri kolay bulunmalı ve kolay gönderilmeli. Bedeli daha fazla arayüz işi ve test edilecek daha fazla durumdur. Her gerekçe için itirazların ne sıklıkla kazandığını ölçerdim; çünkü yüksek bir geri dönme oranı ilk kararın güvenilir olmadığı anlamına gelir.",
+      "followups": [
+        "Bir video oynarken istemci kaldırılmayı nasıl öğrenir?",
+        "Yüksek bir itiraz geri dönme oranı sana ne söyler?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Kısa videolu bir uygulamanın mobil ve web istemcisini tasarla: uyarlanabilir bir akış, gerçek zamanlı beğeniler ve yorumlar, yüklemeler, moderasyon durumları ve yaş kısıtlı içerik.",
+    "requirements": [
+      "Orta sınıf bir telefonda iyi Wi-Fi ile bir videonun ilk karesi bir saniye içinde görünür, p75 ölçümüyle",
+      "Birkaç bin yüklü öğeyle akış kare kaybetmeden kayar",
+      "Yeni yorumlar ve beğeniler canlı güncellenir, ama başparmağın altındaki öğeyi kaydırmaz",
+      "Kaldırılmış ya da kısıtlanmış bir video kısa sürede istemcide durum değiştirir",
+      "Bir yükleme ağ kopmasından sağ kurtulur ve devam eder"
+    ],
+    "decisions": [
+      "Düşük bir başlangıç render'ı, bir ileri tampon ve ölçülen verime göre ayarlanmış render geçişiyle HLS",
+      "Geri dönüştürülen hücreler, kararlı öğe anahtarları ve geri yükleme için bir kaydırma çapasıyla pencereli akış",
+      "Gerçek zamanlı olaylar yalnızca sayılara uygulanır ve yeni öğeler bir banner'ın arkasında tutulur",
+      "Her video için sunucunun uyguladığı durum; kısa ömürlü imzalı medya URL'leri ve akışta bir kaldırma olayı",
+      "Tür ve boyut için sunucuda kontrol edilen, transkodlamadan önce bir devam belirteci ile parçalı yükleme"
+    ],
+    "failures": [
+      "Kod çözücü birkaç ekran dışı oynatıcıyla meşgul: yalnızca oynatılan oynatıcı ve bir sonraki kod çözücüyü tutar",
+      "Uzun bir izleme sırasında imzalı medya URL'si süresi dolar: oynatıcı süre dolmadan URL'yi yeniler ve aynı konumdan devam eder",
+      "Bir gerçek zamanlı olay, videonun durumu yüklenmeden önce gelir: olay durum çekiminden sonra uygulanır, önce değil",
+      "Bir yükleme yüzde 90'da başarısız olur: devam belirteci son onaylanan parçadan devam eder"
+    ],
+    "tradeoffs": [
+      "Düşük bir başlangıç render'ı ilk kareyi hızla getirir, ama bir an için bulanık görünür",
+      "Yeni öğeler için bir banner bir dokunuşa mal olur, ama okuma konumunu sabit tutar",
+      "Kısa ömürlü medya URL'leri paylaşılan bir bağlantının ne sunabileceğini sınırlar ve oynatıcıya yenileme mantığı ekler"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Takılmalar, aramalar, bant genişliği düşüşleri ve otomatik oynatma reddi için bir test planı yazmak",
+      "Eksik anahtarlar, sınırsız listeler ve sızdırılmış oynatıcılar için bir akış bileşenini incelemek",
+      "Politika ekibinin incelemesi için sade dilde kaldırma ve itiraz metinleri taslağı yazmak"
+    ],
+    "never": [
+      "Kullanıcı videoları, yüzler, sesler ya da özel mesajlar",
+      "Reşit olmayanlara ait veriler, hesapları ya da izleme geçmişleri",
+      "Gerçek bir kullanıcıyı ya da gerçek bir videoyu adlandıran moderasyon kararları, bildirimler ya da itirazlar"
+    ],
+    "prompt": "Bir oynatıcı kütüphanesi üzerinden HLS kullanan, React ile yazılmış bir video akışını inceliyorsun. Bağlam: akışta bir poster karesi olan kartlar, görünen kart için sessiz otomatik oynatan bir oynatıcı ve beğeniler ile kaldırmalar için gerçek zamanlı bir akış var. Oynatılırken kaldırılan bir kart durmalı ve kaldırılma durumunu göstermelidir. Küçük resimler kartın ihtiyaç duyduğu boyutu kullanır. Aşağıdaki tüm yaratıcılar, video başlıkları ve sayılar uydurmadır.\n\n[akış bileşenini, kart bileşenini ve oynatıcı kancasını yapıştır]\n\nÖnce bir kartın olabileceği durumları listele: yükleniyor, oynatılıyor, politika nedeniyle duraklatıldı, kısıtlı, oynatılırken kaldırıldı ve bir parça indirilirken çevrimdışı. Sonra birden fazla kod çözücüyü meşgul tutabilecek, kart bağlantıdan çıktıktan sonra bir oynatıcıyı sızdırabilecek, bir okuyucunun altındaki listeyi yeniden sıralayabilecek, kaldırılmış bir videoyu oynatılabilir gösterebilecek ya da küçük kartlar için tam boyutlu küçük resimler isteyebilecek her yeri bul. Her bulgu için tam satırı, orta sınıf bir telefonda yeniden üretme adımlarını ve en küçük düzeltmeyi ver. Bileşeni yeniden yazma. Kod sana gerekli bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "300 kartlık bir kaydırmayı profille; etkin oynatıcı sayısını ve kullanımdaki kod çözücüleri say",
+      "Bir videoyu oynarken sunucuda kaldır ve oynatmanın durduğunu ve kartın durum değiştirdiğini kontrol et",
+      "Ağı bant genişliğinin yarısına kıs ve yeniden tamponlamayı ile seçilen render'ları kaydet",
+      "Ortaya kaydırmışken yirmi gerçek zamanlı gönderi ekle ve çapanın kaymadığını kontrol et"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Bit hızı oynatma kalitesinin neden zayıf bir ölçüsüdür ve bunun yerine ne ölçersin?",
+      "level": "junior",
+      "listening": "Aday, izleyicilerin ortalama bit hızını değil, başlangıcı ve takılmaları hissettiğini bilir.",
+      "answer": "Ortalama bit hızı, oynatıcının ne kadar veri aldığını söyler; izlemenin nasıl hissettirdiğini söylemez. Bir video yüksek bir ortalama bit hızına sahip olup yine de sık takılabilir ya da yavaş başlayabilir. Bu yüzden izleyicinin fark ettiğini ölçerim: başlangıç süresini, oynatma süresinin yeniden tamponlamaya giden payını, saat başına takılma sayısını ve zaman içinde seçilen render'ı. Bu sayılar cihaza, ağ türüne ve bölgeye göre ayrılır; çünkü bir pazarda mobil veride yaşanan bir sorun küresel ortalamada gizlenebilir. Ayrıca başarısız başlangıçları da kontrol ederim, çünkü hiç oynamayan bir video en kötü sonuçtur. Bit hızı hedefi yalnızca veri tasarrufu için yararlıdır ve izleyici metriklerinin yerini almamalıdır.",
+      "followups": [
+        "Tarayıcıda bir takılmayı nasıl ölçersin?",
+        "Metrikleri neden cihaza göre ayırırsın?"
+      ],
+      "redflags": [
+        "Yalnızca ortalama bit hızını optimize eder",
+        "Başarısız başlangıçları yok sayar"
+      ]
+    },
+    {
+      "q": "Bir kullanıcı ayrıldığı bir akışa geri kaydırır ve konum yanlış. Bunu nasıl geri yüklersin?",
+      "level": "junior",
+      "listening": "Aday, yükseklikler yükleme sonrası değiştiğinde piksel ofsetlerinin bozulduğunu bilir.",
+      "answer": "Akışta piksel ofseti bozulur, çünkü resimler ve videolar yüklendikten sonra kart yükseklikleri değişir. Ham bir ofseti geri yüklemek kullanıcıyı yanlış yere koyar. Kullanıcının baktığı öğenin indeksini ve o öğenin içindeki ofseti saklarım ve liste yeterli yüksekliğe ulaştığında bu çapayı geri yüklerim. Öğe artık listede değilse, kalan en yakın öğeyi geri yüklerim. Geri yükleme, aynı gönderinin iki kez çizilmemesi için liste anahtarlarını da kararlı tutmalıdır. Uzun bir kaydırmadan sonra, en üste yeni gönderiler eklendikten sonra ve bir gönderi kaldırıldıktan sonra geri gezinmeyi test ederim.",
+      "followups": [
+        "Çapalanmış gönderi kaldırıldıysa neyi geri yüklersin?",
+        "Anahtarlar neden kararlı kalmalı?"
+      ],
+      "redflags": [
+        "Yalnızca piksel kaydırma konumunu geri yükler",
+        "Tüm akışı yeni anahtarlarla yeniden çizer"
+      ]
+    },
+    {
+      "q": "Kullanıcı uzun bir konu okurken yeni yorumlar canlı gelir. Bunları nasıl gösterirsin?",
+      "level": "mid",
+      "listening": "Okuyucunun yerini sabit tutmak ve hangi güncellemelerin hemen uygulanacağına karar vermek.",
+      "answer": "Canlı yorumlar, kullanıcının okuduğu metni kaydırmamalıdır. Yeni bir yorum mevcut konumun üstüne eklenirse okuyucu yerini kaybeder ve yanlış öğeye dokunma olasılığı artar. Bu yüzden yeni yorumlar sayılır ve bir banner'ın arkasında tutulur; kullanıcı ona dokunduğunda uygulanır ya da yalnızca kullanıcı konunun en yeni ucundaysa hemen uygulanır. Yorum sayısı gibi sayaçlar içeriği kaydırmadığı için canlı güncellenebilir. Kaldırılan bir yorum, durumunu yerinde değiştirir, konumunu korur ve kısa bir bildirim gösterir. Uzun bir kaydırma sırasında bir yorum akışını, bir kaldırmadan sonra dokunulan bir banner'ı ve sayıyı bir kez alan bir ekran okuyucuyu test ederim.",
+      "followups": [
+        "Bekleme sırasında düzenlenen bir yorumu nasıl ele alırsın?",
+        "Burada bir sayı ile bir liste güncellemesi arasındaki fark nedir?"
+      ],
+      "redflags": [
+        "Her yeni öğeyi bir anda ekler",
+        "Sayaçlarla listenin sessizce birbirleriyle çelişmesine izin verir"
+      ]
+    },
+    {
+      "q": "Bir kullanıcı izlerken bir video politika nedeniyle kaldırılıyor. İstemci ne yapar ve neden?",
+      "level": "mid",
+      "listening": "Medyayı durdur, nedeni ve itiraz yolunu göster ve asla ölü bir oynatıcı bırakma.",
+      "answer": "İstemci oynatmayı durdurmalıdır, çünkü durum değişikliği sunucudan gelir ve akışın artık oynatılmasına izin yoktur. Kart yerinde kaldırılmış durumuna geçer, konumunu korur ve nedeni sade sözlerle ile itiraz bağlantısını gösterir. Oynatıcı siyah bir kare ya da genel bir hata göstermemelidir, çünkü kullanıcının ne olduğunu bilmesi gerekir. Medya URL'si sunucuda çalışmayı durdurmalıdır; böylece önbelleğe alınmış bir kopya oynatılmaya devam edemez. Ayrıca kaldırmanın kullanıcıya sessiz bir hata yoluyla ulaşmadığından emin olurum. Test, oynatma sırasında gönderilen bir kaldırma, video duraklatılmışken bir kaldırma ve kullanıcının zaten beğendiği bir video için bir kaldırmadır.",
+      "followups": [
+        "Kaldırılmış bir videoda kullanıcının beğenisine ne olur?",
+        "İstemci kaldırılan videoyu önbellekte tutmalı mı?"
+      ],
+      "redflags": [
+        "Genel bir oynatma hatası gösterir",
+        "Kaldırmayı zorunlu kılmak için istemciye güvenir"
+      ]
+    },
+    {
+      "q": "Bir videonun yüklemesi dakikalar sürer ve akış, bozuk bir kart göstermeden yüklemeyi göstermelidir. Her durum nasıl görünür ve kart ne zaman değişir?",
+      "level": "senior",
+      "listening": "Sunucunun sahip olduğu durumlar, düzeni tutan bir poster ve başarısız bir transkodlamanın net bir sonu.",
+      "answer": "Yüklenen bir video, sunucunun sahip olduğu durumlardan geçer: alındı, işleniyor, hazır, başarısız ve kaldırıldı. Kart, hazır durumundan önce oynatılabilir bir oynatıcı göstermemelidir, çünkü manifest henüz olmayabilir. İşleme sırasında poster karesini, başlığı ve sade bir durumu gösterir; video hazır olduğunda liste kaymasın diye düzen önceden ayrılmıştır. İstemci değişikliği, diğer olaylarla aynı gerçek zamanlı akıştan öğrenir ve akış koparsa geri çekilmeli bir yoklamaya döner. Başarısız bir transkodlama, sonsuz bir yükleme simgesi yerine açık bir kart, bir yeniden deneme eylemi ve nedeni alır. Durum makinesi yükleyici ile akış arasındaki sözleşmedir; bu yüzden her geçişi test ederim: iki kez gelen bir hazır olayı ve kısmi bir manifest yazıldıktan sonraki bir başarısızlığı dahil.",
+      "followups": [
+        "Poster saklanmadan önce bir hazır olayı gelirse ne olur?",
+        "Başarısızlığı göstermeden önce işleme durumunu ne kadar sürdürürsün?"
+      ],
+      "redflags": [
+        "Hazır durumundan önce bir oynatıcı gösterir",
+        "Başarısız bir transkodlama için sonsuz bir yükleme simgesi gösterir"
+      ]
+    },
+    {
+      "q": "Platformun reşit olmayanları korumalı ve akışı yine de kişisel kalmalı. Yaş kurallarının her yüzeyde geçerli olması için istemciyi tasarla.",
+      "level": "senior",
+      "listening": "Sunucuda uygulanan yaş durumu, her yüzeyin kullandığı tek bir karar ve bilinmeyen yaş için dürüst bir varsayılan.",
+      "answer": "Yaş kuralı sunucuda, her yüzeyin okuduğu tek bir durumdan karar verilmelidir: akış, arama, oynatıcı, yorumlar ve bildirimler. Her yüzey kendi kararını verirse biri sızdırır. İstemci aldığı durumu gösterir ve yaşı asla cihazdan tahmin etmez. Yaşı bilinmeyen bir kullanıcı için varsayılan daha koruyucu ayardır ve rıza gerektiren bir özellik rıza var olana kadar kapalı kalır. Kişiselleştirilmiş bir akış yalnızca o yaş için kuralın izin verdiği sinyalleri kullanır ve sunucu adayları istemciye ulaşmadan önce süzer. Her yüzeyi kısıtlı bir hesapla, kısıtlı bir başlıkla arama yaparak ve bir oturum sırasında yaş değişikliğiyle test ederim. Önemli ölçüt, kısıtlı bir hesaba ulaşan kısıtlı öğelerin sayısıdır ve bu sıfır olmalıdır.",
+      "followups": [
+        "Doğum tarihini değiştiren bir kullanıcıyı nasıl ele alırsın?",
+        "Hangi yüzey en çok sızdırmaya yatkındır ve neden?"
+      ],
+      "redflags": [
+        "Kısıtlı öğeleri yalnızca istemcide gizler",
+        "Yaşı cihazdan tahmin eder"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "HTTP Live Streaming (RFC 8216)",
+      "url": "https://datatracker.ietf.org/doc/html/rfc8216",
+      "source": "IETF",
+      "why": "Uyarlanabilir oynatıcıların izlediği, render'ların nasıl listelendiği dahil oynatma listesi ve parça biçimi."
+    },
+    {
+      "title": "Media Source Extensions API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API",
+      "source": "MDN",
+      "why": "Bir oynatıcının parçaları bir video öğesine nasıl eklediğini ve tamponu nasıl kontrol ettiğini."
+    },
+    {
+      "title": "Autoplay guide for media and Web Audio APIs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay",
+      "source": "MDN",
+      "why": "Bir videonun sesle ne zaman oynayabileceğine dair tarayıcı kuralları ve play()'in reddi nasıl bildirdiği."
+    },
+    {
+      "title": "HTMLMediaElement: play() method",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play",
+      "source": "MDN",
+      "why": "play() neden reddedilebilen bir promise döndürür ve istemci bununla ne yapmalı."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "cto",
+  "title": "CTO",
+  "also": ["Chief Technology Officer", "VP of Engineering", "Head of Engineering"],
+  "line": "Decides how the product is built, run and changed, and how much of the team's time goes to each.",
+  "real": "They want someone who can see the cost of a bad system before it is visible to customers. A good CTO can explain a slow release in money, risk and people, and knows which problem to leave alone for another year.",
+  "levels": {
+    "junior": "Leads one service or a small team. Writes and reviews code and tests, keeps on-call work small, and learns to say how long a change takes before it is asked.",
+    "mid": "Owns the platform of several teams. Sets the release process, the standards for review and the alerts, and decides what a team must fix before it builds something new.",
+    "senior": "Owns the technology strategy and its cost. Decides when to rebuild, buy or keep a system, and explains that decision to the board in money, risk and hiring."
+  },
+  "rounds": [
+    { "name": "Recruiter call", "tests": "Whether you can name one system you rebuilt, why, and what it changed for customers and people.", "prepare": "Prepare one system you know well, with the traffic it carries, the failures you saw and your own part in the fix." },
+    { "name": "System design round", "tests": "How you split a product into parts, where you put the risk, and what you leave out of the first version.", "prepare": "Draw a booking system for clinics on paper in 30 minutes. Name the data that must never be lost and the part that may fail." },
+    { "name": "Incident and reliability round", "tests": "How you handle a failure that is not yet over, who you tell, and what you change so it does not return.", "prepare": "Learn how to write a short incident update every 30 minutes, and bring one review of a failure you led, with the fix you made." },
+    { "name": "Work with product and finance", "tests": "Whether you can say no to a feature with money and risk, and whether you can plan work that finance can check.", "prepare": "Prepare a case where a product manager asked for a deadline you could not meet. Bring the options you offered and the trade-off each had." },
+    { "name": "Final technical leader round", "tests": "Whether you can explain your technical choices to someone who does not write code, and whether you admit a wrong one.", "prepare": "Know the three biggest technical risks in the company you interview with and the first step you would take to check each." }
+  ],
+  "numbers": [
+    { "name": "Change failure rate", "how": "Failed changes divided by all changes in the same period, for each service and for the whole platform.", "trap": "A low average hides a service that fails half of its changes, because most changes come from a safe service." },
+    { "name": "Time to restore", "how": "The average hours between the start of an outage and the return to normal service, per failure.", "trap": "Measuring time to the final fix instead of time to restore makes a quick, safe patch look like a slow failure." },
+    { "name": "Share of pages", "how": "Pages sent to the on-call engineer from one service, divided by all pages in the same week.", "trap": "A service with few deploys can still take most of the on-call time, so deploy count alone does not show the load." },
+    { "name": "Share of deploys", "how": "Deploys of one service divided by all deploys of the platform in the same period.", "trap": "A small share of deploys can hide a large share of risk, so compare deploys with failures and pages, not alone." }
+  ],
+  "words": [
+    { "term": "Technical debt", "meaning": "Extra work that a quick, messy choice creates, which must be paid later in slower changes." },
+    { "term": "Toil", "meaning": "Manual, repetitive work tied to running a service. It grows with the service and can often be automated." },
+    { "term": "Service level objective (SLO)", "meaning": "A target for how well a service must work, such as the share of requests that succeed in a month." },
+    { "term": "Error budget", "meaning": "The amount of failure a service may have within its target. Spending it allows faster releases." },
+    { "term": "Root cause", "meaning": "The underlying reason for a failure, found after service is restored, so the same failure does not come back." },
+    { "term": "Blast radius", "meaning": "How many users or systems one failure can reach. A smaller radius makes a change safer." },
+    { "term": "Feature flag", "meaning": "A switch in the code that turns a new behaviour on or off without a new release." },
+    { "term": "Rollback", "meaning": "Returning a service to the last working version. A rollback path must be tested before it is needed." },
+    { "term": "On-call", "meaning": "A rota where one engineer answers alerts outside working hours for a service." },
+    { "term": "Post-incident review", "meaning": "A written review after a failure, without blame, that lists the cause and the changes that follow." }
+  ],
+  "questions": [
+    { "level": "junior", "q": "How would you find out why a service fails more often than the others?", "listening": "Starts with data from failures, then reads a few incidents, and does not guess a cause from one event.", "answer": "I would start with the numbers for the last three months: how many changes failed, how long each failure lasted, and who was paged. Then I would read the post-incident reviews for those failures, not only the summary. The reviews show the cause in people's words, and I look for a shared cause. If the same test is skipped each time, the problem is the process. If each failure is different, the problem may be the code design. I would talk to the engineers who work on that service for an hour each, and ask what they avoid changing. Before I suggest a fix I write down what I know, what I guess and what I have not checked. A guess that sounds right can send a team for a month to the wrong place.", "followups": ["What if the post-incident reviews are missing for half of the failures?", "How would you explain the result to a manager who wants a fix this week?"], "redflag": "Proposes a rewrite after reading one incident, or blames the most recent change." },
+    { "level": "junior", "q": "What does it mean to deploy safely, and what do you check before you press the button?", "listening": "A short checklist, a way back, and a clear sign that the change is working after release.", "answer": "Safe means that a bad change can be undone quickly, and that you see the damage before customers do. Before I deploy, I check that the change has tests that cover the path it touches, that there is a rollback path, and that someone is on call who knows the change. During the release I watch the error rate and the slowest 5 percent of requests for the first 15 minutes, not just the average. If one of these moves, I stop and go back. I also deploy small changes. A change that touches five services is hard to judge, and it is hard to roll back without breaking the other four.", "followups": ["What if the rollback is slow because the database changed?", "Who has the right to stop a release?"], "redflag": "Says the tests passed, and does not mention a way back or the first minutes after release." },
+    { "level": "junior", "q": "Tell me about a bug you found late, and what you did in the next hour.", "listening": "Calm steps, clear messages to people, and a fix that stops the same bug from coming back.", "answer": "Build this answer from your own work. First, what you saw: a number, an error, a customer message. Second, what you did in the first ten minutes, such as stopping the release or turning off a feature with a switch. Third, who you told and how often. Fourth, the fix, and the test that now catches the same problem. Last, what you changed in the process, for example a check before every release of that kind. Use a real bug of yours. Interviewers listen for the minutes, not the drama. They want to hear that you did not hide the problem from the team, and that the team learned something it could use next time.", "followups": ["Who did you call first, and why?", "What would you do if the fix was not yet ready?"], "redflag": "Tells the story as a hero's rescue, with no timeline and no test added afterwards." },
+    { "level": "mid", "q": "Two product teams want the same engineers next quarter. How do you decide?", "listening": "A rule for priorities, the cost of each delay, and a choice that someone signs.", "answer": "I start with the company goal that each team supports, and the cost of delay for each project. If one project delays a payment fix, and the other delays a new menu, the choice is easy, but most cases are not that clear. Then I ask each team for the risk if it waits one quarter, and the work it can do with fewer people. I write the trade-off on one page, with the names of the people who would move. The decision goes to the person who owns the outcome, not to the loudest team. I tell the losing team the reason in the same meeting, and I set the date when their request comes back into the plan. Otherwise the request does not go away, it goes underground.", "followups": ["What if both teams say their work is a safety issue?", "How do you check that the people you move are not still needed in the old team?"], "redflag": "Splits the engineers equally between the teams, which means both teams miss the goal." },
+    { "level": "mid", "q": "How do you decide whether a system should be rebuilt or kept?", "listening": "Cost of change, risk of the old system, and a first step that proves the rebuild works.", "answer": "I do not start with the word rebuild. I start with the cost of change: how long does a normal feature take in this system compared with a simple system, and how often do failures come from its old parts. If the cost is high and the failures cluster in one module, I rebuild that module, not the whole system. Before any rebuild I write the first step that proves it works, for example moving one feature behind a new interface and running both versions side by side for a month. A full rewrite without that step can take years and leave the company with two broken systems. I also name the thing we will not rebuild, because it still works and no one should touch it.", "followups": ["What if the team wants a rewrite for career reasons?", "How long is a fair time to run two systems side by side?"], "redflag": "Recommends a rewrite without a cost figure, or says that the old system is simply bad." },
+    { "level": "mid", "q": "Tell me about a time a team said no to a technical plan you wanted. What happened next?", "listening": "What you learned from their no, what you changed, and whether the plan was better afterwards.", "answer": "Describe the plan first, so the interviewer knows what was at stake. Then the team's reason, written in their words. Teams often say no because of a real risk they know better than you, such as a shared database or a release date. Then what you did: did you go back with data, did you run a small test, or did you accept their view? The result matters, even when the result is that you were wrong. Finish with the change you made to your own way of proposing work, for example writing the risk section before the benefit section. This shows that you can be on the team and not only in the room where decisions are made.", "followups": ["What did the team think of you after the disagreement?", "Which part of your plan did you drop?"], "redflag": "The team was wrong and did not understand the plan, and the story has no change in it." },
+    { "level": "senior", "q": "When would you accept a higher risk to ship a feature faster?", "listening": "A specific limit, a time limit, and a plan to pay the risk back.", "answer": "I accept a higher risk only when the reason is worth more than the cost, and the cost is written down. For example, a feature that brings a regulated payment flow to customers before a deadline may be worth a risk on the reporting part, if the reporting can be checked by hand for two weeks. I set the limit before the work starts: which errors are acceptable, how many customers can be touched, and when we must fix the shortcut. I also name the person who pays the risk back, with a date in the next sprint plan. Without that, the shortcut becomes the system, and the next team inherits it without knowing why it exists. A risk that nobody owns is a decision nobody made.", "followups": ["How do you tell the board about a shortcut in a system that holds customer data?", "What would make you cancel the shortcut before the date?"], "redflag": "Says there is no risk, or takes a risk without a limit and without a person who owns it." },
+    { "level": "senior", "q": "How do you plan the platform so that five product teams can release without waiting for you?", "listening": "Self-service with guardrails, a clear interface, and a way for teams to see when a platform change breaks them.", "answer": "I make the safe path the easy path. The platform gives each team a standard way to deploy, test and watch a service, with safe defaults, such as a rollback button and alerts on the error rate. Then I measure how often a team needs help from my people. If that number stays high, the platform is not yet self-service, and I change the platform before I hire more people. I also give each team a clear contract: what the platform promises, and what the team must still do. Without a contract, every change becomes a meeting. I review the platform with the teams every quarter, because a platform that nobody wants to use does not reduce anyone's work.", "followups": ["How do you handle a team that wants to build its own deployment?", "What is your first measure of success?"], "redflag": "Builds a central team that approves every change, which makes each release slower." },
+    { "level": "senior", "q": "What do you tell the board when the technology budget is too low for the plan?", "listening": "A cost for each option, the risk it leaves, and one choice the board must make.", "answer": "I show three options in the same units: cost, the risk of failure, and the time to recover. The first option keeps the plan and uses the same team, so the team has less time for reliability, and I can show the expected effect with the pages from last quarter. The second option cuts part of the plan and keeps the reliability target. The third option moves some work to a partner or buys a service, which costs more now and less later. I say which option I recommend and why. I also say what I would not do with less money, such as skipping security reviews. The board does not need every detail, but it needs the costs in money, risk and people, and one clear decision.", "followups": ["What if the board chooses the first option?", "How do you measure the risk of a cut?"], "redflag": "Says the team will work harder, or gives the board a plan with no option that costs less." }
+  ],
+  "case": {
+    "title": "The service that pages everyone",
+    "minutes": 35,
+    "brief": "You join a company that sells appointment software to clinics. Its main system is five years old. Last quarter the billing service was deployed 8 times, but it caused 4 of the 11 failed changes and 14 of the 25 pages. The team wants a rewrite of billing, which would take a year. The table shows the last quarter for four services.",
+    "ask": "Do you approve the rewrite? What do you do in the next 90 days, and how will you know it works?",
+    "table": {
+      "head": ["Service", "Deploys", "Failed changes", "Average hours to restore", "Pages"],
+      "rows": [
+        ["Booking", "40", "4", "1.5", "6"],
+        ["Billing", "8", "4", "9", "14"],
+        ["Reminders", "25", "2", "0.5", "2"],
+        ["Reports", "6", "1", "3", "3"]
+      ]
+    },
+    "points": [
+      "Calculates the failed change rate for each service: billing 50 percent, booking 10 percent.",
+      "Finds that billing is 10 percent of the deploys but 56 percent of the pages.",
+      "Shows that billing carries 36 of the 46 restore hours, or 78 percent, from four failures.",
+      "Notes that the rewrite takes a year, and that billing keeps paging on-call for the whole year.",
+      "Sets a fix with a target: failures on billing halved, and restore time under three hours.",
+      "Ends with one measure for the board, a guardrail on feature delivery and a review date."
+    ],
+    "trap": "Good candidates see that billing is the worst service and ask for the rewrite at once. They do not count that the old billing keeps paging the team for the whole year the rewrite needs.",
+    "model": "I would not approve the full rewrite now. Billing made 8 of 79 deploys, yet it caused 4 of 11 failed changes, 14 of 25 pages and 36 of 46 hours of restore time. The problem is concentrated, and it is real. A rewrite takes a year, and during that year the old billing keeps paging the team. My first 90 days: find the shared cause of the four failures, add tests for the payment paths, put a feature flag and a tested rollback on every billing change, and write one runbook that any on-call engineer can follow. The target is to cut failed billing changes from 4 of 8 deploys to 2 of 8, and the average restore from 9 hours to under 3. If the failures share a design flaw that a single module cannot fix, a rewrite of that module may be right, and I would approve it with these numbers. The board measure is billing pages per quarter, from 14 to 7. The guardrail is the number of releases on the other services, which must not fall below the current 71 per quarter. I review the result after 90 days."
+  },
+  "proof": [
+    "A short post-incident review you wrote for a failure: timeline, cause, fix, and the change to the process that followed.",
+    "A map of one system you know well, with its parts, data flow and the part you would rebuild first, and why.",
+    "A release checklist you use for your own work, with a rollback path and the first 15 minutes you watch after release."
+  ],
+  "ai": {
+    "helps": "AI reads a long incident log, groups failures by cause, drafts a post-incident review and suggests tests to add. It saves hours of reading, and it helps you see patterns in a large system faster.",
+    "breaks": "It proposes a rewrite as the first answer, misses the coupling between two modules it has not seen, and writes tests that pass by checking the wrong thing. It does not know your on-call rota or the promise you made to a customer.",
+    "prompt": "You are a senior engineer who reviews a technical plan and looks for hidden risk.\n\nContext: our product is [what it does, for whom]. The service [name] had [number] deploys, [number] failed changes, [number] pages and an average restore of [hours] hours last quarter. The team proposes [plan].\n\nDo this in order:\n1. Recalculate the failed change rate, the share of pages and the share of restore hours from the numbers I gave. Show each step.\n2. List the three most likely causes of the failures, based only on the data and the failure reviews I paste: [paste reviews].\n3. Name what the proposed plan would not fix, and what it could break in the next quarter.\n4. Suggest the smallest first step that tests the plan, and the measure that would show it works.\n\nIf a number is missing, ask me. Do not guess a cause that the data does not show.",
+    "check": [
+      "Add the failure counts by hand and compare the rates with the assistant's answer.",
+      "Check that each suggested cause appears in one of the pasted reviews.",
+      "Ask whether the first step could be undone within an hour if it goes wrong."
+    ]
+  },
+  "ask": [
+    { "q": "Which failure in the last year changed how you deploy, and what did you change?", "why": "A clear answer shows that the engineer learns from failures, and does not only fix symptoms." },
+    { "q": "When did you last say no to a feature because of its running cost?", "why": "The answer shows whether the candidate counts running cost as well as build cost." },
+    { "q": "How many pages does your on-call team get in a normal week, and who answers them?", "why": "Teams that do not know this number usually have an on-call problem nobody has measured yet." }
+  ],
+  "plan": [
+    "Day 1: pick one service you know, and count its deploys, failures, pages and restore time for the last three months.",
+    "Day 2: solve the case on this page with a timer, then compare your fix with the points and the four numbers.",
+    "Day 3: write two stories from your own work: one failure you led, and one system you rebuilt or chose not to rebuild.",
+    "Day 4: draw one system on paper in 30 minutes, with its parts, data flow, failure points and a rollback path.",
+    "Day 5: answer three questions aloud in 90 seconds each, record it, and remove any sentence that names a tool without a reason."
+  ],
+  "own": {
+    "line": "You learn to see what a slow or fragile system costs in money, risk and people before customers feel it.",
+    "take": [
+      { "skill": "Failure counts per service", "use": "Count deploys, failed changes, pages and restore hours per service every month. One service often causes most of the pages, and that is the one to fix first." },
+      { "skill": "Ninety day fix plan", "use": "Write a plan for the next ninety days with one measure per fix, such as pages per month. Decide in advance what result would make you stop the plan." },
+      { "skill": "Turning technical risk into money", "use": "Translate a bad release into hours of downtime, lost bookings and support time. A small business owner decides faster when the cost has a number." }
+    ],
+    "gap": "Running a system teaches you the cost of its failures. It does not teach you to find customers, raise money or choose which product bet to stop.",
+    "business": ["niche-software", "office-automation"],
+    "first": "Pick one app or site you use every day and write down its last three failures and what each one cost you in time."
+  },
+  "sources": [
+    { "title": "Technical Debt, Martin Fowler", "url": "https://martinfowler.com/bliki/TechnicalDebt.html", "evidence": "The extra effort that it takes to add new features is the interest paid on the debt", "why": "Explains why cruft slows each new feature, and why debt only pays off when it is managed." },
+    { "title": "Eliminating Toil, Google SRE book", "url": "https://sre.google/sre-book/eliminating-toil/", "evidence": "Toil is the kind of work tied to running a production service", "why": "Defines toil as manual, repetitive work that grows with the service, so it can be measured and reduced." },
+    { "title": "Service Level Objectives, Google SRE book", "url": "https://sre.google/sre-book/service-level-objectives/", "evidence": "insist that SLOs will be met 100% of the time", "why": "Explains why a reliability target below 100 percent leaves room to release new work." },
+    { "title": "DORA, Get Better at Getting Better", "url": "https://dora.dev/", "evidence": "seeks to understand the capabilities that drive software delivery and operations performance", "why": "Presents the research program that studies what drives software delivery and operations performance." }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "merge-intervals",
+  "kind": "algorithm",
+  "title": "Meetingleri gizleyen takvim",
+  "level": "junior",
+  "minutes": 20,
+  "from": "Tomas, frontend lideri",
+  "modules": [
+    "javascript-runtime",
+    "testing"
+  ],
+  "brief": "Takvimimiz, çakışan toplantıları birleştirerek meşgul zamanı çiziyor. Bu fonksiyon bir asistandan geldi ve tek bir örnekten geçti. Kullanıcılar bazı günlerde boş olmayan boş zamanlar gördüklerini söylüyor. Nedenini bul ve düzelt.",
+  "files": [
+    {
+      "path": "busy.ts",
+      "lang": "ts",
+      "code": [
+        "type Block = [start: number, end: number]",
+        "",
+        "// Minutes since midnight. Returns merged busy blocks.",
+        "export function mergeBusy(blocks: Block[]): Block[] {",
+        "  blocks.sort()",
+        "  const merged: Block[] = [blocks[0]]",
+        "  for (const [start, end] of blocks.slice(1)) {",
+        "    const last = merged[merged.length - 1]",
+        "    if (start <= last[1]) {",
+        "      last[1] = end",
+        "    } else {",
+        "      merged.push([start, end])",
+        "    }",
+        "  }",
+        "  return merged",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Çalıştırmadan önce oku. Hangi satırlar yanlış ve hangi girdi bunu gösteriyor?",
+      "issues": [
+        {
+          "file": "busy.ts",
+          "at": "blocks.sort()",
+          "severity": "blocker",
+          "title": "Sıralama metin karşılaştırıyor",
+          "why": "Karşılaştırıcı olmadan `sort` her çifti bir metne çevirir. `\"1\"`, `\"5\"`'ten küçük olduğu için `[1000, 1060]`, `[540, 600]`'den önce gelir. Birleştirme sayısal sıra ister. Aynı çağrı ayrıca çağıranın dizisini de yeniden sıralar.",
+          "fix": "Kopyasını al ve sayıya göre sırala: `[...blocks].sort((a, b) => a[0] - b[0])`."
+        },
+        {
+          "file": "busy.ts",
+          "at": "last[1] = end",
+          "severity": "blocker",
+          "title": "Uzun bir toplantının içindeki kısa bir toplantı bloğu keser",
+          "why": "`[540, 720]` ve `[560, 580]` ile bitiş 580 olur. Takvim 580'den 720'ye kadar boş zaman gösterir. Kullanıcıların bildirdiği sorun budur.",
+          "fix": "Daha geç bitişi tut: `last[1] = Math.max(last[1], end)`."
+        },
+        {
+          "file": "busy.ts",
+          "at": "const merged: Block[] = [blocks[0]]",
+          "severity": "major",
+          "title": "Boş bir gün ve paylaşılan bir çift",
+          "why": "Boş liste için sonuç `[undefined]` olur. Diğer listelerde ilk sonuç çağıranın kendi dizisidir; bu yüzden `last[1] = end` girdiyi değiştirir.",
+          "fix": "Boş bir listeyle başla ve kopyaları ekle."
+        }
+      ],
+      "clean": [
+        {
+          "file": "busy.ts",
+          "at": "if (start <= last[1]) {",
+          "why": "Ardışık toplantıların tek bir blok olması gerekiyorsa bu doğrudur. Sormaya değer, ama bu bir hata değil."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "Düzelt. Kontroller, hata bildirimindeki durumları içermeli.",
+      "file": "busy.ts",
+      "exports": [
+        "mergeBusy"
+      ],
+      "starter": [
+        "type Block = [start: number, end: number]",
+        "",
+        "export function mergeBusy(blocks: Block[]): Block[] {",
+        "  blocks.sort()",
+        "  const merged: Block[] = [blocks[0]]",
+        "  for (const [start, end] of blocks.slice(1)) {",
+        "    const last = merged[merged.length - 1]",
+        "    if (start <= last[1]) {",
+        "      last[1] = end",
+        "    } else {",
+        "      merged.push([start, end])",
+        "    }",
+        "  }",
+        "  return merged",
+        "}"
+      ],
+      "solution": [
+        "type Block = [start: number, end: number]",
+        "",
+        "export function mergeBusy(blocks: Block[]): Block[] {",
+        "  const merged: Block[] = []",
+        "  for (const [start, end] of [...blocks].sort((a, b) => a[0] - b[0])) {",
+        "    const last = merged.at(-1)",
+        "    if (last && start <= last[1]) last[1] = Math.max(last[1], end)",
+        "    else merged.push([start, end])",
+        "  }",
+        "  return merged",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "Uzun bir toplantının içindeki kısa toplantı",
+          "code": "eq(mergeBusy([[540, 720], [560, 580]]), [[540, 720]])"
+        },
+        {
+          "name": "Sabah ve akşam sırası korunur",
+          "code": "eq(mergeBusy([[1000, 1060], [540, 600]]), [[540, 600], [1000, 1060]])"
+        },
+        {
+          "name": "Boş bir gün",
+          "code": "eq(mergeBusy([]), [])"
+        },
+        {
+          "name": "Ardışık toplantılar tek blok olur",
+          "code": "eq(mergeBusy([[600, 660], [540, 600]]), [[540, 660]])"
+        },
+        {
+          "name": "Girdi değişmez",
+          "code": "const input = [[600, 660], [540, 610]]; mergeBusy(input); eq(input, [[600, 660], [540, 610]])"
+        }
+      ],
+      "hints": [
+        "`['1000,1060', '540,600'].sort()` ne döndürür, yaz.",
+        "İki blok çakıştığında hangi bitiş doğrudur?"
+      ],
+      "note": "Sıralama O(n log n) maliyetlidir, birleştirme tek geçiştir. Sunucu toplantıları zaten sırayla dönüyorsa sıralamayı kaldırabilirsin, ama yalnızca sözleşme bunu söylüyorsa."
+    },
+    {
+      "type": "answer",
+      "say": "Fonksiyonun bir testi vardı ve yine bozuldu. Hangi testleri eklerdin ve nasıl seçerdin?",
+      "points": [
+        "Başka bir bloğun içindeki blok",
+        "Farklı basamak sayılı sıralanmamış girdi, örneğin 540 ve 1000",
+        "Boş ve tek öğeli girdi",
+        "Girdi değiştirilmez",
+        "Bir özellik: bir toplantı eklendiğinde toplam meşgul zaman asla küçülmez"
+      ],
+      "model": "Testleri koddaki varsayımlardan seçerim. Sayısal sıra varsayıyor, o yüzden 1000'i 540'tan önce test ederim. Sonraki toplantının daha geç bittiğini varsayıyor, o yüzden kısa bir toplantıyı uzun bir toplantının içine koyarım. En az bir toplantı olduğunu varsayıyor, o yüzden boş bir günü test ederim. Sonra girdinin değişmediğini kontrol ederim. Daha fazla güvence için bir özellik testi eklerdim: bir toplantı eklemek meşgul zamanı asla küçültmez."
+    }
+  ],
+  "debrief": {
+    "strong": "Kodu varsayımlarına göre okur, hiçbir şey çalıştırmadan her birini bozan bir girdi adlandırır ve sonra nedeni düzeltir.",
+    "weak": "Kontroller yeşil olana ya da hangi girdinin başarısız olduğunu söylemeyene kadar fonksiyonu bir asistana yapıştırır."
+  }
+}

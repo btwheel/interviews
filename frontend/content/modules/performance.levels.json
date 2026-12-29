@@ -1,0 +1,61 @@
+{
+  "junior": {
+    "bar": "You can read a performance report, name the metric that fails, and fix one known cause without breaking the page.",
+    "know": [
+      "LCP, INP and CLS measure loading, response and stability. Their good limits are 2.5 seconds, 200 milliseconds and 0.1, taken at the 75th percentile of visits.",
+      "An image without `width` and `height` shifts the text when it arrives, because the browser reserves no space for it.",
+      "JavaScript and input share one main thread, so a handler that runs for 300 ms delays every click that waits behind it.",
+      "`loading=\"lazy\"` belongs on images below the first screen. On the main image it delays the request and makes LCP worse.",
+      "The network panel shows when a request started and how long it took. A late start and a slow download need different fixes."
+    ],
+    "task": "A product page jumps when its photos load, and the main photo appears late. You have the HTML and DevTools. Find both causes and fix them.",
+    "strong": "I open the performance panel and look at the layout shifts first. The photos have no dimensions, so I add `width` and `height` and keep the ratio in CSS. For the main photo I check the network panel: the request starts late because the image is lazy. I remove `loading=\"lazy\"` from that one image and give it `fetchpriority=\"high\"`. Then I record again with the same throttling and compare LCP and CLS before and after. I keep lazy loading on the photos further down.",
+    "trap": "Listing ten tips such as minify, cache and compress, without opening the trace or saying which one this page needs."
+  },
+  "mid": {
+    "bar": "You own the performance of a feature: you split the metric into parts, choose a fix for the largest part, and measure the result on real users.",
+    "know": [
+      "LCP splits into time to first byte, load delay, load duration and render delay. Only the largest part is worth your first change.",
+      "INP splits into input delay, processing time and presentation delay. A fast handler can still give a slow INP when it causes a large layout.",
+      "Reading `offsetHeight` after a style change forces the browser to compute layout at once. In a loop this repeats for every row.",
+      "Splitting a long task helps only when the browser gets a turn in between: yield with `scheduler.yield()`, or with `setTimeout` where it is missing.",
+      "Averages hide slow visits. Compare the 75th percentile by device type and by route, because a slow phone group can disappear in the total.",
+      "A bundle report shows what ships, and the coverage panel shows what runs. Code that ships but does not run on the first route is what you split out."
+    ],
+    "task": "Filtering an orders table with 5,000 rows feels stuck on Android phones. INP on that route is 480 ms at p75. Plan the work for this sprint.",
+    "strong": "I record the interaction with CPU throttling and split the 480 ms. If most of it is rendering rows, I virtualise the table, so only the visible rows exist, and I keep the row count and keyboard access correct for screen readers. If filtering itself is slow, I index the data once, not on every key press. The text field updates first, and the table update runs as a transition. I ship behind a flag to half the users, compare p75 INP on Android between the groups, and check that search in the page still has an alternative.",
+    "trap": "Adding `useMemo` everywhere and reporting that it feels faster, with no profile before and no field number after."
+  },
+  "senior": {
+    "bar": "You make performance a property of the system: attributed field data, budgets with owners, and a decision about what the product gives up for speed.",
+    "know": [
+      "Field data needs attribution to be useful: send the LCP element, the slowest interaction target, the release and the route with each metric, or a regression has no address.",
+      "A percentile can move because the mix of users changed. Check traffic by country, device and cache state before you blame a release.",
+      "Hydration cost grows with the interactive tree, not with the visible content. Server components, islands and delayed hydration all reduce it, and each one moves the server and client boundary that teams must maintain.",
+      "Pages restored from the back/forward cache load almost at once. An `unload` handler can block that cache, so removing one script can beat weeks of bundle work.",
+      "A single-page app that stays open all day fails through memory: detached nodes, unbounded caches and forgotten subscriptions. Compare heap snapshots after the same action is repeated.",
+      "A budget works when it blocks a merge, has an owner and has a written way to buy an exception. A dashboard without these records the decline and does not stop it."
+    ],
+    "task": "Conversion dropped 3% over six months. INP rose from 170 to 260 ms at p75 in the same time, and no release stands out. Four teams ship to this page. What do you do?",
+    "strong": "First I test the link: conversion by INP group inside the same device and country, because slow phones may also mean different buyers. Then I attribute INP by release, route, interaction target and script origin. A slow rise without one bad release suggests accumulation, often third-party tags and growing hydration. I hold one team's tags back for a share of traffic to measure their cost. I bring product a choice with numbers: which scripts to remove, load after interaction, or keep and pay for. Then each team gets a budget for its part, checked in CI and in field data, with a named owner. I would change course if the slow groups convert the same after correction.",
+    "trap": "Presenting the correlation between INP and conversion as proof, or starting a rewrite before you know which script and which interaction cause the delay."
+  },
+  "questions": [
+    {
+      "q": "What is the difference between a slow download and a late request, and why does it matter for LCP?",
+      "level": "junior",
+      "listening": "The candidate separates discovery from transfer, and picks the fix from the evidence.",
+      "answer": "A slow download means the file is large or the connection is poor, so the bar in the network panel is long. A late request means that the browser found out about the file too late, so the bar starts late even if it is short. For the main image this matters because the fixes are different. If the download is slow, I use a smaller size and a better format, and I serve it from a CDN. If the request is late, compression does nothing. I look for the reason: maybe the image is a CSS background, maybe JavaScript inserts it, or maybe it is lazy. Then I put it in the HTML or preload it. After that I record the page again and check that LCP moved.",
+      "followups": ["How would you see in DevTools that the request started late?", "When could a preload make the page slower?"],
+      "redflags": ["Suggests compression for every slow image", "Cannot say where the timing comes from"]
+    },
+    {
+      "q": "The main image on a page uses loading=\"lazy\". A colleague says lazy loading always makes pages faster. What do you answer?",
+      "level": "junior",
+      "listening": "The candidate knows the mechanism and can disagree politely with a reason.",
+      "answer": "I would say that it depends on where the image is. Lazy loading tells the browser to wait until it knows that the image is near the visible area. For images far down the page that saves bandwidth, and it leaves room for the important files. But the main image is visible at once. With lazy loading, the browser first needs the layout, and only then does it request the image, so the most important picture starts late and LCP gets worse. I would remove the attribute from that image and add a high fetch priority, and leave the others lazy. To settle it, I would record the page twice with the same throttling and show my colleague both numbers.",
+      "followups": ["What do you do when you cannot know which image is first, for example in a carousel?", "Does the image need width and height as well?"],
+      "redflags": ["Agrees because lazy loading sounds modern", "Removes lazy loading from every image"]
+    }
+  ]
+}

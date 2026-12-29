@@ -1,0 +1,18 @@
+/* The colours come from the text colour of the panel, because every course app has its own theme. */
+.past-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 6px; }
+.past-bar .past-find { flex: 1; min-width: 0; min-height: 44px; margin: 0; padding: 0 14px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 12px; background: var(--t-bg, var(--card, var(--surface, Canvas))); color: inherit; font: inherit; font-size: 1rem; }
+.past-find::placeholder { color: inherit; opacity: .68; }
+.past-bar button, .past-group button { width: auto; min-height: 0; height: auto; margin: 0; border: 0; border-radius: 10px; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.past-bar .past-all { flex: none; min-height: 44px; padding: 0 10px; font-size: .86rem; } .past-bar .past-all[hidden] { display: none; }
+.past-groups { display: grid; gap: 4px; margin-top: 14px; }
+.past-group h3 { margin: 18px 0 6px; padding: 0 10px; font: inherit; font-size: .86rem; opacity: .72; }
+.past-group .past-head { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 46px; padding: 0 10px; opacity: 1; cursor: pointer; } .past-group .past-head:disabled { cursor: default; opacity: 1; }
+.past-head::before { content: ''; flex: none; width: 7px; height: 7px; margin: 0 3px 2px 2px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(-45deg); transition: transform .18s; } .past-head[aria-expanded='true']::before { transform: rotate(45deg); }
+.past-head strong { font-weight: 600; } .past-head em { font-style: normal; font-size: .8rem; opacity: .72; } .past-head > span { margin-left: auto; font-size: .86rem; font-variant-numeric: tabular-nums; opacity: .72; }
+.past-body { padding-left: 21px; } .past-body:empty { display: none; }
+.past-group .past-chat { display: grid; gap: 3px; width: 100%; padding: 10px; }
+.past-chat b, .past-hit { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; } .past-hit { font-weight: 400; font-size: .88rem; opacity: .85; } .past-hit mark { border-radius: 3px; background: oklch(86% .14 88 / .75); color: oklch(20% .02 255); }
+.past-chat small { font-size: .84rem; opacity: .72; }
+.past-group .past-more { min-height: 40px; padding: 0 10px; font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; }
+.past-group .past-chat:hover, .past-group .past-chat[aria-current], .past-group .past-head:hover:enabled, .past-bar .past-all:hover, .past-group .past-more:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.past-note { margin: 0; padding: 8px 10px; opacity: .8; }

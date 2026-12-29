@@ -1,0 +1,249 @@
+{
+  "id": "llm-interfaces",
+  "summary": "Streaming model output in the UI, cancel and retry, partial Markdown, tool-call states, refusals and untrusted output.",
+  "signal": "You design the states between the first token and the final answer. You treat model output as untrusted input and name the approval step before any action with side effects.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "EventSource sends only GET requests, so a chat that posts its prompt needs fetch with a readable stream.",
+      "Aborting a fetch stops the local reader, but it does not by itself prove that the server stopped generating.",
+      "Model output is untrusted input: rendering it as HTML without a sanitiser turns a prompt into a script injection.",
+      "A retry of a request that creates something must carry an idempotency key, or the retry can create it twice.",
+      "A cut-off answer and a refusal are different results, and the UI should show them as different states."
+    ],
+    "explain": [
+      "How an explicit state machine for a stream prevents a spinner that never ends.",
+      "Why an incremental Markdown renderer must tolerate an open code fence.",
+      "When to show a tool call as a visible step and when to hide it.",
+      "Where human approval belongs in an agent flow, and what the approval must show the user."
+    ],
+    "lookup": [
+      "The exact event names and fields that a given provider streams.",
+      "The stop reasons a provider returns and their meaning in its current API version.",
+      "The proxy settings that turn off response buffering on a given server.",
+      "The browser support details for the readable stream and text decoder APIs."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Server-sent events",
+      "why": "Most model streams are server-sent events or a close relative. Knowing the wire format lets you debug a stream in the network panel.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "source": "MDN"
+    },
+    {
+      "topic": "Streaming responses from the Claude API",
+      "why": "A concrete provider's event model and its stop reasons, the details an interviewer may ask about.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "source": "Anthropic"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "streaming",
+      "meaning": "Delivering the model's answer in parts while it is generated, instead of all at once at the end.",
+      "say": "We stream the answer, so the first words appear quickly and the user can stop it early."
+    },
+    {
+      "term": "server-sent events",
+      "meaning": "A one-way HTTP stream in which the server sends text events that the browser parses by blank lines.",
+      "say": "The chat endpoint returns server-sent events, which the client parses one event at a time."
+    },
+    {
+      "term": "abort",
+      "meaning": "Cancelling an in-flight request with an AbortController, which closes the local side of the stream.",
+      "say": "Pressing Stop calls abort, and the component also aborts when it unmounts."
+    },
+    {
+      "term": "idempotency key",
+      "meaning": "A client-supplied key that lets the server treat repeated requests as one.",
+      "say": "The order request sends an idempotency key, so a retry after a timeout does not create a second order."
+    },
+    {
+      "term": "partial Markdown",
+      "meaning": "Markdown text that is incomplete while streaming, such as an unclosed bold marker or code fence.",
+      "say": "The renderer shows an open code fence as plain code until the closing fence arrives."
+    },
+    {
+      "term": "tool call",
+      "meaning": "A structured request from the model to run a named function with arguments that the app must validate.",
+      "say": "Each tool call shows a pending step, and the app validates its arguments before it runs."
+    },
+    {
+      "term": "human in the loop",
+      "meaning": "A design where a person approves an action before the system performs it.",
+      "say": "Any write to the user's data needs a human in the loop, so the assistant only proposes the change."
+    },
+    {
+      "term": "grounding",
+      "meaning": "Tying an answer to supplied sources, so the claims can be checked against them.",
+      "say": "The answer is grounded in the three retrieved passages, and each citation links to one."
+    },
+    {
+      "term": "stop reason",
+      "meaning": "The field that says why generation ended, such as a natural end, a length limit or a refusal.",
+      "say": "When the stop reason is a length limit, the UI shows that the answer is incomplete."
+    },
+    {
+      "term": "prompt injection",
+      "meaning": "Instructions hidden in content the model reads, which try to override the app's own instructions.",
+      "say": "The page the assistant summarised contained an injection, so the tool that sends email was not exposed to that request."
+    },
+    {
+      "term": "feedback capture",
+      "meaning": "Recording a user's rating of an answer, with the prompt version, so quality can be measured later.",
+      "say": "Thumbs-down events store the prompt version, so we can see which version produced the complaints."
+    }
+  ],
+  "ai": {
+    "scenario": "A help panel streams answers from a model and can create a support ticket through a tool. You have the component and a bug report that the ticket is sometimes created twice.",
+    "context": [
+      "The chat component and the fetch call that starts the stream",
+      "The tool definition for creating a ticket, with its arguments",
+      "The server route that handles the tool call",
+      "The steps to reproduce the duplicate, including the network drop"
+    ],
+    "weak": "Fix the duplicate tickets.",
+    "strong": "Act as a reviewer of a streaming AI feature. Do not change the prompt or the model.\n\nGoal: stop duplicate support tickets when the stream drops and the user retries.\nContext: ChatPanel.tsx starts a POST to /api/chat and reads server-sent events. The model can call create_ticket with title and body. The server route runs the tool immediately and returns the result in the stream. The bug happens when the network drops after the tool call and the user presses Send again.\n\nTasks:\n1. Explain the sequence that creates two tickets, quoting the lines in ChatPanel.tsx and the route that allow it.\n2. Propose a fix on the server: an idempotency key derived from the conversation and the tool call id, checked before the ticket is written.\n3. Name the UI state the panel should show after a drop, and how the user can see the existing ticket.\n\nOutput: the explanation, then the server diff, then the UI change in a short list.\nConstraints: keep the tool schema unchanged, no new dependency, no client-side deduplication alone.\nIf the stream does not expose a tool call id, write UNKNOWN and say what field to add.",
+    "why": [
+      "Asking for the sequence with quoted lines forces the model to locate the cause in the code.",
+      "Naming the tool call id as the key ties the fix to data that the server really receives.",
+      "Ruling out client-side deduplication alone blocks the weak fix a retry can bypass.",
+      "The UNKNOWN exit covers the case where the stream does not carry the id."
+    ],
+    "checks": [
+      "Did you describe the exact user action that leads to the bug?",
+      "Did you give the files and the route that handle it?",
+      "Did you say what the tool is and what it changes?",
+      "Did you rule out the weak fix?",
+      "Did you ask for the state the user sees after the failure?",
+      "Did you allow the model to answer UNKNOWN?"
+    ],
+    "verify": [
+      "Reproduce the drop: throttle the network in devtools, send, cut the connection after the tool result, and resend.",
+      "Count the tickets in the support system after each run; the count must stay at one.",
+      "Send two identical requests with the same key to the route with curl and confirm one write.",
+      "Read the server log for the key check and confirm it runs before the write."
+    ],
+    "human": [
+      "Which tool actions are safe to repeat and which must always ask first.",
+      "What the user should see when a ticket already exists.",
+      "Whether the support team wants the duplicate guard or a different ticket flow."
+    ]
+  },
+  "find": [
+    {
+      "need": "How a streamed response is framed and parsed",
+      "how": "Read the wire format page, then check a raw response in the browser network panel.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "source": "MDN"
+    },
+    {
+      "need": "The event names and stop reasons of one provider",
+      "how": "Read the streaming guide for the provider you use, and pin the SDK version it describes.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "source": "Anthropic"
+    },
+    {
+      "need": "How to cancel a fetch and clean up a reader",
+      "how": "Read the AbortController guide, then test an unmount in the browser to see the request stop.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Design the UI for a streamed answer. What states does it need?",
+      "level": "mid",
+      "listening": "You list the states, not only the happy path.",
+      "answer": "I would model the stream as one state machine. It starts idle, then waits for the first token, which is a visible pending state. While tokens arrive it is streaming, and the stop button is live. A tool call adds a pending step with its name and its arguments, and the step resolves to success or failure. The stream ends in one of three ways: complete, cut off because of a length limit, or refused. A network failure is a separate state with a retry that is safe only for reads. The user can stop at any point, and stopping keeps the partial text with a clear label. The trade-off is more states to design, but each one stops a specific confusion, such as a spinner that never ends or a half answer that looks complete.",
+      "followups": [
+        "What do you show when the stream stops at a tool call?",
+        "When is a retry safe?"
+      ],
+      "redflags": [
+        "Only designs the success state",
+        "Retries every failure without asking why it failed"
+      ]
+    },
+    {
+      "q": "A model's answer contains a link and a code block. How do you render it safely?",
+      "level": "senior",
+      "listening": "You treat the output as untrusted, and you think about the partial state during streaming.",
+      "answer": "I treat the output as untrusted text. I render it through a Markdown parser that does not allow raw HTML, then I sanitise the result with an allowlist of tags and attributes. Links must use an allowed scheme, so javascript: links are dropped. While streaming, the parser must tolerate an open code fence, so I render it as plain code until the closing fence appears, instead of letting the rest of the page change shape. Code blocks get no script execution, and I do not pass model output to innerHTML. The trade-off is that a strict allowlist removes some formatting the model uses, and that is acceptable for a support panel but may not be for a document editor.",
+      "followups": [
+        "What happens if the model writes an image tag?",
+        "How do you test the renderer?"
+      ],
+      "redflags": [
+        "Passes the answer to innerHTML",
+        "Trusts the model to avoid malicious output"
+      ]
+    },
+    {
+      "q": "Why must a write action from the assistant need an approval step?",
+      "level": "mid",
+      "listening": "You separate proposing an action from performing it.",
+      "answer": "A model can propose the wrong action, misread an argument, or be steered by text in a document it read. If the tool writes data at once, the user cannot see the mistake before it happens. So the write should appear as a proposal with its arguments in plain words, and the user approves it with a separate control. The server should also validate the arguments against a schema and check permissions, because the UI approval is not a security boundary on its own. Read-only tools can run without approval. The trade-off is friction, so I approve only the actions that change data or send messages, and I log each approval with the proposal shown.",
+      "followups": [
+        "Where does the approval check run?",
+        "How do you show a proposal that changes many records?"
+      ],
+      "redflags": [
+        "Relies on the UI button as the only control",
+        "Asks for approval on every read"
+      ]
+    },
+    {
+      "q": "What is the difference between an answer that is cut off and one that is refused, and why does the UI need to know?",
+      "level": "junior",
+      "listening": "You know that the user's next step depends on the reason.",
+      "answer": "A cut-off answer ended because it reached a length limit. It is incomplete but the model did not decide to stop. The UI should say the answer is incomplete and offer to continue. A refusal means the model declined, so asking again with the same content will usually fail. The UI should explain that the request was not handled and offer a different approach. Both come back as a stop reason in the stream, and the app must read that field instead of checking whether text arrived. The trade-off is one more state, but without it the user sees a short answer and assumes it is complete.",
+      "followups": [
+        "Where does the stop reason appear in the stream?",
+        "What should a retry do after a refusal?"
+      ],
+      "redflags": [
+        "Treats both as an error with a generic message",
+        "Checks only whether any text arrived"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Using server-sent events",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "source": "MDN",
+      "why": "The wire format and the browser API, with an example of the parser loop."
+    },
+    {
+      "kind": "docs",
+      "title": "AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN",
+      "why": "How cancellation works for fetch and for your own asynchronous code."
+    },
+    {
+      "kind": "docs",
+      "title": "Streaming Messages",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "source": "Anthropic",
+      "why": "One provider's event model, stop reasons and tool events, to compare with any other."
+    },
+    {
+      "kind": "article",
+      "title": "Prompt injection",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "source": "OWASP",
+      "why": "The risk list for applications built on language models, with prompt injection first."
+    },
+    {
+      "kind": "docs",
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "The rules for rendering untrusted text, which apply to model output as much as to user input."
+    }
+  ]
+}

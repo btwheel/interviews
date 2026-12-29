@@ -1,0 +1,86 @@
+{
+  "id": "bookkeeping",
+  "title": "Bookkeeping support for small firms",
+  "line": "Keep the records of small firms clean and on time, and show the owner what the numbers say.",
+  "sell": "Monthly bookkeeping: receipts collected, bank lines matched, open invoices chased, a short report in plain words. The buyer is a tradesperson, a café or a freelancer who dreads the tax deadline. You remove the shoebox of receipts and the surprise bill. Tax returns and advice may need a licence.",
+  "now": "Accounting software already reads receipts and suggests account codes, and a model can draft the question you send the client about an unclear payment. Routine typing shrinks, so clients pay for correct records, a fast answer and a person who notices something odd. Checking the software is now much of the job.",
+  "fit": {
+    "good": [
+      "You have done accounts, payables or office finance and like things to balance.",
+      "You are patient with people who lose receipts and you keep your promises on dates.",
+      "You can learn one accounting package deeply."
+    ],
+    "bad": [
+      "You guess an account code to close the month faster.",
+      "You want to give tax advice that your country reserves for licensed people."
+    ]
+  },
+  "money": {
+    "how": "A monthly fee per client, set by the number of transactions and the reports you give. Costs are software seats, insurance, possible supervision fees and your checking time. Clean-up of old books is a separate fixed price.",
+    "first": "A paid clean-up of three months for one owner, with a short report of what was wrong."
+  },
+  "test": {
+    "do": [
+      "Check whether bookkeeping in your country needs registration, supervision or a licence.",
+      "Ask five owners what happens to a receipt today and what the last deadline cost them.",
+      "Practise on an invented set of 100 transactions until your bank reconciliation is zero.",
+      "Offer one owner a three month clean-up at a fixed price and a list of questions, not opinions.",
+      "Deliver it on the date and ask: would you pay monthly to keep it like this?"
+    ],
+    "pass": "The owner agrees to a monthly fee after seeing the clean-up.",
+    "stop": "Owners only want it at a price under your hourly cost, or the rules forbid the service without a licence."
+  },
+  "steps": [
+    { "title": "First two clients", "do": "Take two clients in one trade and set a fixed day each month for documents.", "ai": "Reads receipts and drafts the list of unclear items.", "you": "Matches every bank line and asks instead of guessing." },
+    { "title": "Write the close checklist", "do": "Make a monthly close list: bank, cards, open invoices, payroll, odd entries.", "ai": "Turns your notes into the checklist and flags unusual amounts.", "you": "Reviews the flags and signs off the month." },
+    { "title": "Collect documents without chasing", "do": "Set one upload place and an automatic reminder for missing items.", "ai": "Writes polite reminders and matches files to transactions.", "you": "Calls the client who ignores reminders." },
+    { "title": "Report in plain words", "do": "Send one page: cash, unpaid invoices, biggest costs, tax set aside.", "ai": "Drafts the text from the figures.", "you": "Checks every number against the ledger before sending." },
+    { "title": "Get a specialist partner", "do": "Agree with an accountant who handles returns and advice you may not give.", "ai": "Prepares a clean handover pack for the accountant.", "you": "Knows where your service ends and says so." },
+    { "title": "Small practice", "do": "Hire a bookkeeper and review a sample of their work each month.", "ai": "Highlights entries that differ from the client's history.", "you": "Carries responsibility for quality and client secrets." }
+  ],
+  "trust": [
+    { "title": "Never move their money", "how": "Ask for view access to the bank, not payment rights. Say this clearly in the first meeting." },
+    { "title": "Deliver on the same day", "how": "Send the month report on a fixed date. Late reports make a client wonder what else is late." },
+    { "title": "Admit an error at once", "how": "Tell the client what was wrong, what it changes and how you corrected it, in writing." }
+  ],
+  "numbers": [
+    { "name": "Days to close", "how": "Days from month end until the client has the report.", "trap": "Closing early with unmatched lines only moves the work to next month." },
+    { "name": "Unmatched items", "how": "Bank lines without a document at close, per client.", "trap": "Posting them to a suspense account makes the number zero and the books wrong." },
+    { "name": "Hours per client", "how": "Time logged per client per month, compared with the fee.", "trap": "Not logging small questions hides your most expensive client." }
+  ],
+  "words": [
+    { "term": "Reconciliation", "meaning": "Checking that the books and the bank statement agree, line by line." },
+    { "term": "Accounts receivable", "meaning": "Money customers owe the business and have not yet paid." },
+    { "term": "Accrual", "meaning": "Recording income or cost when it happens, not when money moves." },
+    { "term": "Chart of accounts", "meaning": "The list of categories where every transaction is placed." },
+    { "term": "Suspense account", "meaning": "A temporary place for entries you cannot yet classify." },
+    { "term": "Month end close", "meaning": "The steps that lock a month so its figures stop changing." },
+    { "term": "Audit trail", "meaning": "The record that shows who changed what and when." },
+    { "term": "Anti-money laundering", "meaning": "Rules that require some firms to check clients and report suspicious money." }
+  ],
+  "risks": [
+    { "title": "Wrong books, wrong tax", "how": "An error repeats for a year. Early sign: you accept software suggestions without opening the documents." },
+    { "title": "Working without supervision", "how": "Some countries require registration before you trade. Early sign: you did not check it." },
+    { "title": "Client fraud you help hide", "how": "A client asks you to reclassify private spending. Early sign: they want to remove the note." },
+    { "title": "Deadline crowding", "how": "All clients close on the same day. Early sign: overtime every month end." }
+  ],
+  "ai": {
+    "helps": "It reads receipts and invoices, proposes account codes, finds duplicates, drafts reminders and turns a ledger export into a plain summary for the owner. It can explain an accounting term while you learn.",
+    "breaks": "It reads a date or a total wrong from a blurry photo. It applies another country's tax rules. It invents a reason for an odd payment. It does not notice that a supplier changed its bank number, which is a common fraud.",
+    "prompt": "Act as a strict senior bookkeeper who checks a junior's work. Do not praise; find mistakes.\n\nCountry: [country]. Software: [package]. Client trade: [trade]. Transactions for the month: [export with personal data removed]. My treatment of unclear items: [notes].\n\nAsk me what is missing first. Then: 1. list entries that look wrong and why; 2. list questions for the client; 3. state which points need a licensed accountant; 4. give the close checklist. Do not state tax rules without a source I can open.",
+    "check": [
+      "Open the original document behind every entry you changed because of a suggestion.",
+      "Confirm that bank and ledger balances match to the cent before you send a report.",
+      "Verify any new supplier bank number by phone using a number you already had.",
+      "Remove names and account numbers before you paste data into a model."
+    ]
+  },
+  "law": "Rules on who may do bookkeeping, tax returns and advice differ by country. In the UK, some accountancy service providers must register for money laundering supervision before trading. In the US, anyone paid to prepare federal tax returns needs a preparer number. Check yours and get insurance. Study material, not legal advice.",
+  "jobs": ["accountant", "financial-analyst", "operations-manager"],
+  "sources": [
+    { "title": "US Bureau of Labor Statistics: bookkeeping clerks", "url": "https://www.bls.gov/ooh/office-and-administrative-support/bookkeeping-accounting-and-auditing-clerks.htm", "why": "Honest picture: routine tasks are automated and the work moves to analysis and advice.", "evidence": "Software innovations have automated many of the tasks performed by bookkeeping, accounting, and auditing clerks" },
+    { "title": "GOV.UK: who needs to register for money laundering supervision", "url": "https://www.gov.uk/guidance/money-laundering-regulations-who-needs-to-register", "why": "Shows that some services may not trade before registration.", "evidence": "A business must not trade without registering with HMRC under the regulations" },
+    { "title": "IRS: recordkeeping", "url": "https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping", "why": "What records a US small business must keep and why.", "evidence": "clearly shows your income and expenses" },
+    { "title": "IRS: PTIN requirements", "url": "https://www.irs.gov/tax-professionals/ptin-requirements-for-tax-return-preparers", "why": "Draws the line where paid tax return work needs a number.", "evidence": "Anyone who prepares or assists in preparing federal tax returns for compensation must have a valid" }
+  ]
+}

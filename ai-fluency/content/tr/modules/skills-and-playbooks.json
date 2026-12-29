@@ -1,0 +1,251 @@
+{
+  "id": "skills-and-playbooks",
+  "summary": "Yeniden kullanılabilir prosedürleri içeren klasörler olarak Agent Skills: bir asistan bunları nasıl bulur, tetikleyen bir açıklama nasıl yazılır ve kullanmadan önce bir skill nasıl gözden geçirilir.",
+  "signal": "Tekrarlanan bir işi kontrollü bir prosedüre çevirirsin ve bir skill'in çalışıp çalışmayacağına hangi kısmının karar verdiğini bilirsin.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "Bir Agent Skill, SKILL.md dosyası bir ad ve açıklama tutan YAML frontmatter ile başlayan bir klasördür.",
+      "Ad klasör adıyla eşleşmelidir ve açıklama en fazla 1024 karakter olabilir.",
+      "Bir asistan, başlangıçta her skill'in yalnızca adını ve açıklamasını okur; bir görev eşleştiğinde tam talimatları yükler.",
+      "Bir skill klasöründeki betikler ve referans dosyaları, yalnızca talimatlar bunları istediğinde okunur ya da çalıştırılır.",
+      "Bir skill içindeki betik asistanın yetkileriyle çalışır; bu yüzden onu okumak incelemenin bir parçasıdır."
+    ],
+    "explain": [
+      "Her sohbete tam prosedürü yapıştırmak yerine bir skill'in neden bağlam tasarrufu sağladığı.",
+      "Tek bir prompt ne zaman yeterlidir ve bir skill ne zaman yalnızca ek yük getirir.",
+      "Tek bir iş için bir skill, bir proje talimat dosyası ve bir MCP sunucusu arasında nasıl seçim yapılır.",
+      "Bir skill'in kurallarla birlikte iyi çıktı örnekleri de neden taşıması gerektiği."
+    ],
+    "lookup": [
+      "Belirli bir asistanın ad ve açıklamanın ötesinde okuduğu tam frontmatter alanları.",
+      "Her asistanın kişisel ve proje skill klasörlerini nerede aradığı.",
+      "Dosyalarını yeniden kullanmadan önce her herkese açık skill deposunun lisansı.",
+      "Bugün hangi araçların açık Agent Skills biçimini desteklediği."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Agent Skills biçimi",
+      "why": "Alan kuralları ve klasör yapısı, her geçerli skill için referanstır. Bir tane yazmadan önce bunları bil.",
+      "url": "https://agentskills.io/specification",
+      "source": "Agent Skills"
+    },
+    {
+      "topic": "Bir satıcının deposundaki gerçek skill'ler",
+      "why": "Yayımlanmış skill'leri okumak, iyi bir açıklamanın nasıl kelimelendiğini gösterir; skill'in çalışıp çalışmayacağına karar veren kısım budur.",
+      "url": "https://github.com/anthropics/skills",
+      "source": "GitHub: anthropics/skills"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "skill",
+      "meaning": "Bir tür iş için talimatları, gerekirse betik ve referans dosyalarıyla paketleyen bir klasör.",
+      "say": "Aylık raporumuz bir skill'dir, bu yüzden prosedür her ay aynıdır."
+    },
+    {
+      "term": "SKILL.md",
+      "meaning": "Bir skill klasöründe frontmatter ve talimatları tutan zorunlu dosya.",
+      "say": "Tetikleyici SKILL.md frontmatter içinde olduğu için önce açıklamayı test ettim."
+    },
+    {
+      "term": "frontmatter",
+      "meaning": "Bir dosyanın başında, ad ve açıklama gibi meta verileri tutan YAML bloğu.",
+      "say": "Frontmatter'daki ad klasörle eşleşmezse skill doğrulanmaz."
+    },
+    {
+      "term": "progressive disclosure",
+      "meaning": "Bir skill'i aşamalı olarak yüklemek; böylece bağlama yalnızca bir görevin ihtiyaç duyduğu ayrıntı girer.",
+      "say": "Aşamalı açma, uzun referans dosyalarını her çalıştırmanın dışında tutar."
+    },
+    {
+      "term": "trigger",
+      "meaning": "Bir skill açıklamasındaki, asistanın o skill'i seçmesini sağlayan ifade.",
+      "say": "Skill hiç tetiklenmedi, çünkü açıklaması kimsenin yazmadığı iç terimler kullanıyordu."
+    },
+    {
+      "term": "reference file",
+      "meaning": "Talimatların işaret ettiği ve yalnızca bir adım ihtiyaç duyduğunda yüklenen destekleyici bir dosya.",
+      "say": "Marka sesi bir referans dosyasında durur, böylece prosedür kısa kalır."
+    },
+    {
+      "term": "playbook",
+      "meaning": "Tekrarlanan bir iş için adımları, sorumluları ve kontrolleri olan yazılı bir prosedür.",
+      "say": "Üç aylık incelemeyi bir skill'e çevirmeden önce bir playbook'a çevirdik."
+    },
+    {
+      "term": "project instruction file",
+      "meaning": "AGENTS.md ya da CLAUDE.md gibi, bir projedeki her şey için kalıcı kurallar veren bir dosya.",
+      "say": "Ton kuralları proje talimat dosyasında durmalı, çünkü her göreve uygulanırlar."
+    },
+    {
+      "term": "supporting script",
+      "meaning": "Bir adımın çalıştırabileceği, bir skill klasörüne paketlenmiş bir program; örneğin bir kontrol ya da dönüşüm.",
+      "say": "Kontrol betiği her rakamı dışa aktarılan dosyayla karşılaştırıyor ve güvenmeden önce onu okudum."
+    },
+    {
+      "term": "third-party skill",
+      "meaning": "Kuruluşunuzun dışındaki biri tarafından yazılıp yayımlanmış bir skill.",
+      "say": "Üçüncü taraf skill dosyasını paylaşılan klasöre koymadan önce dosya dosya inceledik."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir pazarlama lideri, beş pazar için her ay aynı kampanya raporunu üretmeli: beş bölüm, sabit bir marka sesi, tek bir grafik stili ve direktöre gitmeden önce bir kontrol listesi. Her ay yeni bir prompt yazmak beş farklı rapor üretir.",
+    "context": [
+      "Raporun sırasıyla içermesi gereken beş bölüm",
+      "Marka sesi kuralları ve geçen yılın onaylı iki raporu",
+      "Dışa aktarma düzeni ve hangi sütunların harcamayı ve dönüşümleri tuttuğu",
+      "Beş pazar ve her birinin raporladığı para birimi",
+      "Direktörün önce kontrol ettiği şey, böylece rapor onunla başlasın"
+    ],
+    "weak": "Bu ayki kampanya raporunu Almanya pazarı için yaz.",
+    "strong": "Aylık raporumuz için campaign-report adında bir skill klasörü oluştur. Raporun kendisini henüz yazma.\n\nOkuyabileceğin girdiler: report-examples/ (geçen yılın onaylı iki raporu), brand/voice.md ve export-columns.md.\n\nOluşturulacak dosyalar:\n1. SKILL.md. Frontmatter'da klasör adına eşit bir name ve neyi ürettiğini ve ne zaman kullanılacağını söyleyen en fazla 300 karakterlik bir description olsun. Gövde, en fazla 12 numaralı adımlık prosedürü içersin.\n2. template.md: beş bölüm sırasıyla: ana sonuç, harcama, dönüşümler, neyin değiştiği, sonraki eylemler.\n3. voice.md, brand/voice.md'den kopyalanmış, yalnızca rapor için geçerli kurallarla.\n\nUzun örnekleri SKILL.md'ye kopyalama. Yollarıyla işaret et.\nHiçbir dosyaya rakam yazılmasın. Rakamlar çalıştırma anında dışa aktarmadan okunur.\n\nTaslağı çıkardıktan sonra, bir meslektaşının bu raporu istemek için yazabileceği üç ifade listele ve açıklamanın hangilerini eşleştireceğini söyle. Sonra dur ve benim incelememi bekle.",
+    "why": [
+      "Klasörü, frontmatter alanlarını ve uzunluk sınırını adlandırmak, skill'in ilk denemede doğrulanmasını sağlar.",
+      "Örnekleri yoluyla anmak SKILL.md'yi kısa tutar; ayrıntı yalnızca bir adım ihtiyaç duyduğunda yüklenir.",
+      "'Hiçbir dosyaya rakam yazılmasın' ifadesi, tekrarlanan bir raporda en yaygın hatayı engeller: geçen ayın sayıları.",
+      "Üç tetikleyici ifade açıklamayı test eder; skill'in çalışıp çalışmayacağına karar veren tek kısım budur."
+    ],
+    "checks": [
+      "Klasörü adlandırdın ve name alanının buna eşit olması gerektiğini söyledin mi?",
+      "SKILL.md'yi bir prosedürle sınırladın ve ayrıntı için dosyalara işaret ettin mi?",
+      "Bölümleri görünmesi gereken sırayla listeledin mi?",
+      "Sabit kodlanmış rakamları yasakladın mı?",
+      "Açıklamanın, bir kişinin yazacağı ifadelere karşı test edilmesini istedin mi?",
+      "İncelemen için işin nerede durması gerektiğini söyledin mi?"
+    ],
+    "verify": [
+      "Frontmatter'ı kontrol et: name klasör adına eşit ve description 1024 karakterin altında.",
+      "Skill'i geçen ayın dışa aktarımında çalıştır ve iki rakamı kendi elektronik tablonda bir filtreyle karşılaştır.",
+      "Yazmadığın üç ifadeyle tetikle ve yüklendiğini ve diğer skill'lerin boşta kaldığını kontrol et.",
+      "Skill'in başvurduğu her dosyayı aç; asistanın uydurduğu bir yol sessizce başarısız olur."
+    ],
+    "human": [
+      "Raporun neden hakkında hangi iddiaları yapabileceği. Veri neyin değiştiğini gösterir, her zaman neden olduğunu değil.",
+      "Bir pazarın rakamları raporu göndermeden önce kesinleşmiş mi.",
+      "Bir skill'in ekibin paylaşılan klasöründe durup duramayacağı; bu, şirketinin sahiplerinin vereceği bir karardır."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir skill'in kesin alan kuralları ve klasör yapısı",
+      "how": "Belirtimi bir kez oku, sonra SKILL.md'ni satır satır onunla karşılaştır.",
+      "url": "https://agentskills.io/specification",
+      "source": "Agent Skills"
+    },
+    {
+      "need": "Skill'ler neden aşamalı yüklenir",
+      "how": "Genel bakışı oku ve başlangıçta neyin, sonra neyin yüklendiğini not et.",
+      "url": "https://agentskills.io/what-are-skills",
+      "source": "Agent Skills"
+    },
+    {
+      "need": "Bir asistan skill'leri nasıl bulur ve çalıştırır",
+      "how": "Skill sayfasını oku, sonra projenin bir kopyasında bir skill'i tetikleyici bir ifadeyle test et.",
+      "url": "https://code.claude.com/docs/en/skills",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "Kendi açıklamanla karşılaştırmak için gerçek örnekler",
+      "how": "Depodaki iki skill aç ve açıklamalarının ne zaman kullanılacağını nasıl söylediğini karşılaştır.",
+      "url": "https://github.com/anthropics/skills",
+      "source": "GitHub: anthropics/skills"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir prompt'u ne zaman bir skill'e çevirirsin?",
+      "level": "mid",
+      "listening": "Bir skill için tetikleyiciyi adlandırırsın: tekrar, kontrol edilebilir bir biçim ve kendi dosyalarına ihtiyaç.",
+      "answer": "Aynı çok adımlı prosedür tekrar geldiğinde, çıktının bir kişinin kontrol ettiği bir biçimi olduğunda ve prosedürün kendi örneklerine ya da bir betiğe ihtiyaç duyduğunda bir prompt'u skill'e çeviririm. Tek seferlik bir istek bunu gerektirmez. Bir projedeki her göreve uygulanan kural, proje talimat dosyasına aittir. Mekanizma önemlidir: bir skill, tam talimatlarını yalnızca bir görev açıklamasıyla eşleştiğinde yükler, bu yüzden diğer günlerde bağlam küçük kalır. Bedeli bakımdır. Kimsenin güncellemediği bir skill şablondan uzaklaşır; bu yüzden ona bir sorumlu ve bir inceleme tarihi veririm ve sorun gösteren her çalıştırmadan sonra güncellerim.",
+      "followups": [
+        "Açıklamaya ne koyardın?",
+        "Şablon değiştiğinde paylaşılan bir skill'in sahibi kimdir?"
+      ],
+      "redflags": [
+        "Her prompt'un bir skill olması gerektiğini söyler.",
+        "Her kuralı tek bir uzun dosyaya yazar."
+      ]
+    },
+    {
+      "q": "Bir meslektaşın herkese açık bir depodan bir skill indirdi. Ekip kullanmadan önce neyi kontrol edersin?",
+      "level": "senior",
+      "listening": "Betikler dahil tüm klasörü incelersin ve güvenmeden önce bir kopyasında test edersin.",
+      "answer": "Yalnızca açıklamayı değil, tüm klasörü okurum. SKILL.md asistanın ne yapacağını söyler; bu yüzden her adımın istediğimiz bir adım olduğunu ve paylaşmadığımız veriyi istemediğini kontrol ederim. Sonra her betiği ve referans dosyasını açarım, çünkü bir betik asistanın yetkileriyle çalışır ve dosyaları değiştirebilir ya da gönderebilir. Lisansı, kaynağın bakımının yapılıp yapılmadığını ve herhangi bir talimatın dışarıdaki bir adrese işaret edip etmediğini kontrol ederim. Önce verimizin bir kopyasında, her gönderme adımı engellenmiş hâlde test ederim ve ancak ondan sonra paylaşılan klasöre eklerim. Bedeli zamandır, bu yüzden inceleme riskle orantılı olur. Biçimlendirme skill'i müşteri verisine dokunan bir skill'den daha az incelemeye tabidir.",
+      "followups": [
+        "Baktığın ilk kırmızı bayrak nedir?",
+        "Bir kopyada güvenli biçimde nasıl çalıştırırsın?"
+      ],
+      "redflags": [
+        "Açıklama doğru geldiği için kurar.",
+        "Betikleri açmaz."
+      ]
+    },
+    {
+      "q": "Bir skill'de aşamalı açma nedir?",
+      "level": "junior",
+      "listening": "Neyin ne zaman yüklendiğini ve açıklamanın neden tetikleyiciyi taşıması gerektiğini bilirsin.",
+      "answer": "Aşamalı açma, bir asistanın bir skill'i aşamalar hâlinde ortaya koyması demektir. Başlangıçta her skill'in yalnızca adını ve açıklamasını okur; bu, skill'in ilgili olup olmadığına karar vermek için yeterlidir. Bir görev eşleşince, SKILL.md'nin prosedürü içeren gövdesini yükler. Referans dosyaları ve betikler yalnızca bir adım onları istediğinde açılır. Bu, bağlamı küçük tutar; böylece cevaplar odaklı kalır ve maliyet düşer. Ayrıca uzun bir referans belge, ihtiyaç duyulana kadar hiçbir maliyet getirmez. Sana pratik sonuç şudur: açıklama tetikleyiciyi taşımalı ve adımlar bir bağlantının arkasında değil, gövdede durmalı.",
+      "followups": [
+        "Açıklama belirsiz olduğunda ne olur?",
+        "Uzun bir gövde neden bir sorun olabilir?"
+      ],
+      "redflags": [
+        "Her mesajda tüm skill'in yüklendiğini düşünür.",
+        "Fikri açıklamayla ilişkilendiremez."
+      ]
+    },
+    {
+      "q": "Tekrar eden bir rapor sürekli geçen ayın sayılarıyla çıkıyor. Ne değiştirirsin?",
+      "level": "mid",
+      "listening": "Modeli suçlamadan önce bayat çıktıyı kaynağına kadar izlersin.",
+      "answer": "Önce rakamların nereden geldiğini bulurum. Skill ya da prompt bir rakamı, bir yolu ya da bir ayı sabit kodluyorsa, model onu kopyalar ve isteği yeniden ifade etmek bunu düzeltmez. Bu yüzden saklanmış değerleri kaldırır, skill'i çalışma anında dışa aktarımı okutur ve dosyayı bir girdi olarak adlandırırım. Sonra bir kontrol eklerim: rapor kullandığı dönemi ve satır sayısını yazar, ilk adım ise dışa aktarma tarihini istenen ayla karşılaştırır. Eşleşmezlerse durur. Bedeli bir adım daha eklenmesidir, ama sessiz bir hatayı görünür bir hataya çevirir ve direktörün ihtiyacı olan da budur.",
+      "followups": [
+        "Dönem kontrolünü nereye koyardın?",
+        "Dışa aktarmanın tarihi yoksa ne yaparsın?"
+      ],
+      "redflags": [
+        "Modelden daha dikkatli olmasını ister.",
+        "Girdileri kontrol etmeden modeli suçlar."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Agent Skills specification",
+      "url": "https://agentskills.io/specification",
+      "source": "Agent Skills",
+      "why": "Her geçerli skill için alan kuralları ve klasör yapısı."
+    },
+    {
+      "kind": "docs",
+      "title": "What are skills",
+      "url": "https://agentskills.io/what-are-skills",
+      "source": "Agent Skills",
+      "why": "Kavram ve skill'lerin neden aşamalı yüklendiği."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude Code skills",
+      "url": "https://code.claude.com/docs/en/skills",
+      "source": "Claude Code docs",
+      "why": "Bir asistanın skill'leri nasıl bulduğu, yüklediği ve çalıştırdığı."
+    },
+    {
+      "kind": "repo",
+      "title": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "source": "GitHub",
+      "why": "Kendi skill'ini yazmadan önce okunacak yayımlanmış örnek skill'ler."
+    },
+    {
+      "kind": "repo",
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub",
+      "why": "Kodlama agent'ları için bir topluluk skill kütüphanesi. Çalışan bir sürecin adım adım nasıl yazıldığını görmek için oku."
+    }
+  ]
+}

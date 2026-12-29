@@ -1,0 +1,68 @@
+{
+  "why": {
+    "problem": "A small company has its numbers in several places that do not agree. Each owner decision then rests on a guess, and a wrong total can reach the bank or the tax report before anyone notices.",
+    "fix": "One trusted list with stable ids, one repeatable load, one report and a reconciliation with the bookkeeper. The first report is checked before it is used.",
+    "useWhen": [
+      "A company has the same customer or order in two places that disagree",
+      "The owner asks for three weekly numbers and the bookkeeper's totals differ",
+      "Someone proposes a warehouse or streaming before anyone has measured a need"
+    ]
+  },
+  "picture": {
+    "title": "From the shop export to a reconciled number",
+    "steps": [
+      {
+        "label": "Export",
+        "note": "The shop writes one CSV file each night. Keep the file name and the row count.",
+        "icon": "file"
+      },
+      {
+        "label": "Load",
+        "note": "Copy into a staging table, then upsert into orders with the stable order id.",
+        "icon": "server"
+      },
+      {
+        "label": "Report",
+        "note": "Three numbers for complete weeks, one row per week and currency.",
+        "icon": "chart"
+      },
+      {
+        "label": "Reconcile",
+        "note": "Compare a closed month with the bookkeeper. Show each difference and its reason.",
+        "icon": "search"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A shared ledger with one page per fact",
+    "text": "A small company's data is like a paper ledger that every person copies from. One clean page with one entry per order is the source. The copies must match it, and a copy that does not match is shown first, not hidden. The analogy breaks here, because a database can repeat a bad join silently in seconds.",
+    "icon": "file"
+  },
+  "cheat": [
+    {
+      "q": "Do I need a warehouse for a small company?",
+      "a": "Usually not yet. One PostgreSQL database with clear tables is enough until you measure a real limit."
+    },
+    {
+      "q": "What is the first thing to build?",
+      "a": "The three numbers the owner reads each week, with their definitions, agreed in writing."
+    },
+    {
+      "q": "Why use an upsert for the nightly load?",
+      "a": "A repeated run updates the same rows, so a retry does not add duplicate orders."
+    },
+    {
+      "q": "What is the difference between COPY and \\copy?",
+      "a": "COPY reads a file on the database server. \\copy in psql reads a file on the client and sends it to the server."
+    },
+    {
+      "q": "What does a fan-out look like?",
+      "a": "A join to a table with several rows per order repeats the order amount, so totals grow and no error appears."
+    },
+    {
+      "q": "When must a breach be reported under the GDPR?",
+      "a": "Not later than 72 hours after the controller becomes aware of it, unless the breach is unlikely to risk people's rights."
+    }
+  ],
+  "remember": "Show the error first. A report that matches the bookkeeper's numbers, with every difference explained, earns more trust than a clean chart."
+}

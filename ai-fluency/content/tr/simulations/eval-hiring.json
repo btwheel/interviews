@@ -1,0 +1,148 @@
+{
+  "id": "eval-hiring",
+  "kind": "ai-review",
+  "title": "Yüzde 92 doğru, ama sayının sakladığı şey",
+  "level": "senior",
+  "minutes": 20,
+  "from": "Mehmet, işe alım ekibi lideri",
+  "modules": [
+    "evals-and-iteration",
+    "verification"
+  ],
+  "brief": "Eleme ekibi yeni prompt'unun yüzde 92 doğru olduğunu söylüyor ve pazartesiden itibaren otomatik reddetmek istiyor. Kabul etmeden önce test sonuçlarını duyuruyla karşılaştır.",
+  "files": [
+    {
+      "path": "results.txt",
+      "lang": "text",
+      "code": [
+        "SCREENING PROMPT v3: TEST RESULTS",
+        "Test set: 50 applications, labelled by hand.",
+        "  invite    5 cases   (move to interview)",
+        "  reject   45 cases   (do not move)",
+        "",
+        "RESULT",
+        "  Correct: 46 of 50 (92%)",
+        "  Wrong:    4 of 50",
+        "",
+        "BY LABEL",
+        "  reject   45 cases   correct 45",
+        "  invite    5 cases   correct  1",
+        "",
+        "WRONG ANSWERS (all four are invite cases)",
+        "  case 07   predicted reject",
+        "  case 19   predicted reject",
+        "  case 33   predicted reject",
+        "  case 41   predicted reject",
+        "",
+        "TEST SET NOTES",
+        "  Worked examples in prompt v3 (cases 02, 11, 28) are in this test set.",
+        "  Labels set by one reviewer (M. Osei). No second reviewer. No agreement check."
+      ]
+    },
+    {
+      "path": "announcement.md",
+      "lang": "markdown",
+      "code": [
+        "# Screening prompt v3: 92% accurate",
+        "",
+        "Prompt v3 is 92% accurate on our test set of 50 applications.",
+        "That is 46 right answers out of 50.",
+        "The three worked examples in the prompt came from applications outside the test set.",
+        "The labels were checked by the whole team.",
+        "",
+        "From Monday, applications the prompt rejects are closed automatically. The team reviews only the rest.",
+        "",
+        "We recommend it for every new application."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Duyurudaki her sayıyı results.txt ile kontrol et. Kabul etmeyeceğin her iddia için yorum yaz.",
+      "issues": [
+        {
+          "file": "announcement.md",
+          "at": "is 92% accurate on our test set",
+          "severity": "blocker",
+          "title": "Ana sayı nadir sınıfı gizliyor",
+          "why": "50 vakanın 45'i reddetme. Herkese reddet demek yüzde 90 puan alır. 5 davet vakasında prompt yalnızca 1 tanesini buldu; yani sayı, kaçırdığı adaylar hakkında pek bir şey söylemiyor.",
+          "fix": "Sonuçları etikete göre raporla: kaç davet vakası bulundu, kaç reddetme vakası doğru çıktı."
+        },
+        {
+          "file": "announcement.md",
+          "at": "came from applications outside the test set",
+          "severity": "major",
+          "title": "Test vakaları prompt'un içinde de var",
+          "why": "results.txt, 02, 11 ve 28 numaralı vakaları prompt v3'te çalışılmış örnek olarak ve test setinin parçası olarak listeliyor. Prompt bu cevapları görmüş; bu yüzden adil bir test değiller.",
+          "fix": "Yaz: test setinde üç örnek var, bu yüzden sonuçları bunlar olmadan da sayıyoruz ve iki sayıyı da veriyoruz."
+        },
+        {
+          "file": "announcement.md",
+          "at": "The labels were checked by the whole team.",
+          "severity": "major",
+          "title": "Tek bir inceleyici, uyum kontrolü yok",
+          "why": "results.txt tek bir inceleyici adı veriyor, M. Osei, ve ikinci bir inceleyici ile uyum kontrolü olmadığını yazıyor. Ekibin tamamı etiketleri kontrol etmedi.",
+          "fix": "Yaz: etiketleri tek bir inceleyici belirledi. Uyumu ölçmek için ikinci bir inceleyici bir örneklemi etiketleyecek."
+        },
+        {
+          "file": "announcement.md",
+          "at": "applications the prompt rejects are closed automatically",
+          "severity": "blocker",
+          "title": "İnsan incelemesi olmadan insan kararı",
+          "why": "Yanlış çıkan dört cevabın hepsi, prompt'un reddedeceği davet vakalarıydı. Test setindeki beş iyi adayın dördü, kimse okumadan kapatılmış olurdu.",
+          "fix": "Reddetmeler kapanmadan önce bir insana gider. Otomasyon öneride bulunabilir, ama karar bir insanındır."
+        }
+      ],
+      "clean": [
+        {
+          "file": "announcement.md",
+          "at": "That is 46 right answers out of 50.",
+          "why": "50 vakanın 46'sı yüzde 92 eder ve sayı results.txt ile eşleşiyor. Aritmetik doğru. Sayının sakladığı şey sorun."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Ekip pazartesi için otomatik reddetme istiyor. Ne karar verirsin?",
+      "options": [
+        {
+          "text": "Planlandığı gibi onayla. Yüzde 92 güçlü bir sonuç ve ekip çok çalıştı.",
+          "verdict": "bad",
+          "why": "Ana sayıyı kabul ediyor. Aynı sayı, kaçırılan dört davet vakasını gizliyor."
+        },
+        {
+          "text": "Otomatik reddetmeleri tut, ama her hafta bir insan bir örneklemini kontrol etsin.",
+          "verdict": "ok",
+          "why": "Hiç yoktan iyi, ama prompt yine de her adayı önce kapatıyor ve bir örneklem yalnızca bazı kaçırmaları yakalar."
+        },
+        {
+          "text": "Otomatik reddetmeleri duraklat. Daha fazla davet vakası ve iki inceleyiciyle yeni bir test seti kur, sonra sonuçları etikete göre raporla.",
+          "verdict": "best",
+          "why": "Adayların yanlışlıkla kapatılmasını durdurur ve mevcut sayının sakladığı vakaları test eder."
+        },
+        {
+          "text": "Ekipten prompt'u davet vakalarında daha katı yapmasını iste, sonra aynı 50 vakayı yeniden çalıştırıp doğrula.",
+          "verdict": "bad",
+          "why": "Bir test setinde ayar yapıp aynı test setinde yeniden test etmek çok az şey kanıtlar. Çalışılmış örnekler zaten o sette."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Ekip liderine ne dersin? Üç ya da dört cümle, sade ve doğrudan.",
+      "points": [
+        "92 yüzdenin kaçırılan 4 davet vakasını sakladığını söyler",
+        "Örneklerle test setinin örtüşmesini ve tek inceleyiciyi belirtir",
+        "Otomatik reddetmelerin duraklatılmasını ister",
+        "Bir sonraki testi adlandırır: yeni vakalar, iki inceleyici, etikete göre sonuç",
+        "Kararı neyin değiştireceğini söyler"
+      ],
+      "model": "Lütfen pazartesi otomatik reddetmeleri açmayın. Yüzde 92'nin büyük kısmı, 45 kolay reddetme vakasından geliyor. Prompt, 5 davet vakasının yalnızca 1'ini buldu; yani dört iyi aday kapatılmış olurdu. Test örneklerinin üçü de prompt'un içinde ve her etiketi tek bir kişi belirledi. Daha fazla davet vakası ve iki inceleyiciyle yeni bir test seti kuralım ve sonuçları etikete göre raporlayalım. Davet vakalarının çoğunu bulursa, otomasyonu yeniden konuşabiliriz."
+    }
+  ],
+  "debrief": {
+    "strong": "Ana sayının altındaki nadir sınıfı okur, testin adil olup olmadığını kontrol eder ve model ile reddetme arasında bir insanı tutar.",
+    "weak": "92'yi bir sonuç olarak kabul eder, etiketlere güvenir ve ekip özgüvenli olduğu için otomasyonu onaylar."
+  }
+}

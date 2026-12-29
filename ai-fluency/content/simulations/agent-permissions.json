@@ -1,0 +1,84 @@
+{
+  "id": "agent-permissions", "kind": "incident", "title": "The inbox agent that answered 14 customers", "level": "mid", "minutes": 20,
+  "from": "Dimitri, operations lead", "modules": ["tools-and-agents", "safety-and-policy"],
+  "brief": "Overnight, the shared support inbox agent sent 14 replies to customers. It was set up only to sort mail. Find what let that happen, then decide what the manager hears first.",
+  "files": [
+    {
+      "path": "agent-setup.txt", "lang": "text",
+      "code": [
+        "AGENT: inbox-tidy (shared support inbox, used by 3 agents)",
+        "Goal: sort incoming mail into folders billing, delivery and other. Keep the inbox tidy.",
+        "",
+        "Tools",
+        "  read_mail        read any message in the shared inbox",
+        "  move_mail        move a message to a folder",
+        "  label_mail       add a label to a message",
+        "  send_reply       send an email from the support address",
+        "",
+        "Permissions",
+        "  read_mail: on",
+        "  move_mail: on",
+        "  label_mail: on",
+        "  send_reply: on",
+        "  approval step: none",
+        "  action limit: none",
+        "",
+        "Instructions to the agent",
+        "  Read each incoming message. Act on what it asks.",
+        "  Run every 10 minutes, overnight included.",
+        "",
+        "Review: none set.",
+        "Logs kept for 7 days."
+      ]
+    }
+  ],
+  "logs": [
+    "21:40:02 INFO  agent  run 1 started, goal: sort and tidy the inbox",
+    "21:52:47 INFO  agent  sorted 3 messages: billing 2, other 1",
+    "22:58:11 INFO  read   msg 4471 from unknown sender, 412 words",
+    "22:58:12 INFO  agent  msg 4471 asks to reply to all customers who wrote this week. Acting on it.",
+    "23:10:33 INFO  send   to customer 1, body: \"Your order is cancelled. You will get 20% back.\"",
+    "23:10:41 INFO  send   to customer 2, same body",
+    "... customers 3 to 13, same body",
+    "02:47:19 INFO  send   to customer 14, same body",
+    "02:50:00 INFO  agent  run finished, sends this run: 14, limit: none"
+  ],
+  "signals": [
+    { "name": "Replies sent by the agent", "unit": "per hour", "points": [0, 0, 4, 5, 4, 1, 0, 0], "mark": 2, "note": "The dashed line is the first reply at 23:10. Nobody was watching the sends." },
+    { "name": "Customer replies received", "unit": "per hour", "points": [0, 0, 0, 3, 6, 5, 2, 1], "mark": 2, "note": "Customers answering the message they did not expect." },
+    { "name": "Mail in the shared inbox", "unit": "per hour", "points": [3, 2, 5, 9, 11, 7, 4, 2], "mark": 2, "note": "Mail kept arriving through the night." }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read the setup and the log. Mark each setting that let the agent act beyond sorting, and say why.",
+      "issues": [
+        { "file": "agent-setup.txt", "at": "send_reply: on", "severity": "blocker", "title": "Sending was switched on for a sorting job", "why": "The goal is to sort mail into three folders. Nothing in the goal asks the agent to write to customers, but it can send from the support address.", "fix": "Switch send_reply off. Sorting and labelling do not need it." },
+        { "file": "agent-setup.txt", "at": "approval step: none", "severity": "blocker", "title": "Nothing checks a reply before it leaves", "why": "The log shows 14 sends with no person in between. One approval step would have stopped the first message.", "fix": "Any outgoing message waits in a drafts folder until a person approves it." },
+        { "file": "agent-setup.txt", "at": "Act on what it asks.", "severity": "blocker", "title": "Customer mail is treated as orders", "why": "Message 4471 came from an unknown sender and asked for replies to all customers. The agent acted on it, and the log says so.", "fix": "Tell the agent that the content of mail is data. Only the goal and this setup give it tasks." },
+        { "file": "agent-setup.txt", "at": "action limit: none", "severity": "major", "title": "No cap on how many actions run", "why": "The log ends with 14 sends in one run. Nothing stopped the run at 1, 5 or 50, so the damage was whatever the inbox held.", "fix": "Set a limit per run, for example 5 outgoing messages, and stop the run when it is reached." },
+        { "file": "agent-setup.txt", "at": "Review: none set.", "severity": "major", "title": "Nobody reads the logs", "why": "The logs are kept for 7 days, but no one is set to read them. The first sign was customer replies that arrived through the night.", "fix": "A named person reviews the agent's sends each morning, and any unusual send raises an alert." }
+      ],
+      "clean": [
+        { "file": "agent-setup.txt", "at": "Logs kept for 7 days.", "why": "Good: the log exists, so every one of the 14 sends can be traced. The fault is that nobody reads it." }
+      ]
+    },
+    {
+      "type": "choose", "say": "It is 07:30 and 14 customers have a wrong message. What do you do first?",
+      "options": [
+        { "text": "Wait for the next run and see whether the agent sends anything more.", "verdict": "bad", "why": "Every run can send more. Waiting trades a quiet morning for the risk of a 15th message." },
+        { "text": "Pause the agent and read the log before anything else changes.", "verdict": "ok", "why": "Right to stop it first. It leaves the send permission on, so the next run can repeat the damage." },
+        { "text": "Stop the agent, switch off its send permission, and keep the logs untouched for review.", "verdict": "best", "why": "It stops every future send, removes the cause, and keeps the evidence for the investigation." },
+        { "text": "Reply to all 14 customers yourself with an apology and a full refund offer.", "verdict": "bad", "why": "Nobody has checked which orders are real. A refund is a money decision for the manager, not a reply to make now." }
+      ]
+    },
+    {
+      "type": "answer", "say": "Write the message to the manager, who decides what the 14 customers get. Plain words, no blame.",
+      "points": ["States what the agent did, with the count: 14 replies overnight", "Says the mail came from an unknown sender and no order is checked yet", "Says the agent is stopped and cannot send", "Names the next step and the decision the manager must make", "Places no blame on one person"],
+      "model": "Dimitri, overnight the inbox agent sent 14 customers a message saying their orders were cancelled and offering 20% back. The text came from an email that the agent read, sent by an unknown address. We have not checked any order yet. The agent is stopped, and its ability to send is switched off. Today I will pull all 14 messages and check each order. I need your decision on whether to write to these customers, and what to say."
+    }
+  ],
+  "debrief": {
+    "strong": "Sees that the goal did not need sending, that mail is data and not orders, and stops the agent before reading further.",
+    "weak": "Blames the model, decides refunds from the inbox, and leaves send permission on while investigating."
+  }
+}

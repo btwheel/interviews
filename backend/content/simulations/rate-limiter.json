@@ -1,0 +1,102 @@
+{
+  "id": "rate-limiter", "kind": "algorithm", "title": "The limiter that lets 200 requests through", "level": "mid", "minutes": 20,
+  "from": "Rafael, API platform", "modules": ["api-design", "distributed-systems"],
+  "brief": "Our limit is 100 requests per minute per client. A load test sent 200 in two seconds and all of them passed. The limiter runs on four instances behind a load balancer. Find out why, and fix the algorithm.",
+  "files": [
+    {
+      "path": "limiter.ts", "lang": "ts",
+      "code": [
+        "const WINDOW_MS = 60 * 1000",
+        "const LIMIT = 100",
+        "const counts = new Map<string, { window: number; count: number }>()",
+        "",
+        "export function allow(req: { headers: Record<string, string>; ip: string }, now = Date.now()): boolean {",
+        "  const key = req.headers['x-forwarded-for'] ?? req.ip",
+        "  const window = Math.floor(now / WINDOW_MS)",
+        "  const entry = counts.get(key)",
+        "  if (!entry || entry.window !== window) {",
+        "    counts.set(key, { window, count: 1 })",
+        "    return true",
+        "  }",
+        "  if (entry.count >= LIMIT) return false",
+        "  entry.count++",
+        "  return true",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read the limiter as a program that runs on four machines. Which lines let a client exceed 100 in a minute, and which lines grow without limit?",
+      "issues": [
+        { "file": "limiter.ts", "at": "const window = Math.floor(now / WINDOW_MS)", "severity": "major", "title": "A burst across the window edge passes", "why": "The counter resets at each minute boundary. 100 requests at 0:59 and 100 at 1:00 both pass, so 200 get through in about two seconds.", "fix": "Use a rolling limit, such as a token bucket, that refills steadily instead of resetting at the minute." },
+        { "file": "limiter.ts", "at": "const counts = new Map<string", "severity": "blocker", "title": "Each instance counts on its own", "why": "With four instances behind a load balancer, each one allows 100 per client. A client whose requests spread across the four can get up to 400 a minute. In the load test each instance saw about 50 requests, so none of them refused any.", "fix": "Keep the counts in a store that every instance reads and writes atomically, such as Redis with a script." },
+        { "file": "limiter.ts", "at": "counts.set(key, { window, count: 1 })", "severity": "major", "title": "Entries are never removed", "why": "Every new client adds an entry, and nothing deletes the old ones. Memory grows with every client ever seen, and a scanner that rotates addresses fills it quickly.", "fix": "Remove entries that have not been seen for a window, or cap the map size, or use a store with expiry." },
+        { "file": "limiter.ts", "at": "const key = req.headers['x-forwarded-for'] ?? req.ip", "severity": "blocker", "title": "The key comes from a header the client sets", "why": "The code uses the whole header, and the client can send any text in it. A client that changes it on each request gets a new key every time, so the limit never applies to it.", "fix": "Key on something the client cannot choose: the authenticated user or the API key. Read the client address only from the proxy that you trust." }
+      ]
+    },
+    {
+      "type": "choose", "say": "The release is tonight and the team wants one change. Which one do you approve?",
+      "options": [
+        { "text": "Raise the limit to 150 per minute, so the bursts pass without errors", "verdict": "bad", "why": "It hides the test result and makes the bursts 50 percent larger. The problem is the algorithm and the count, not the number." },
+        { "text": "Switch to a token bucket in memory now, and move the counts to shared storage later", "verdict": "ok", "why": "It fixes the burst at the edge, and it is a fair first step. But each instance still counts alone, so the four-instance problem stays until the second step." },
+        { "text": "Give each instance a limit of 25, so the four together make 100", "verdict": "bad", "why": "A client's requests spread unevenly across instances. Some clients get fewer than 100 and some get more, and no single client sees a real limit." },
+        { "text": "Switch to a token bucket, and keep its counts in a shared store that every instance reads", "verdict": "best", "why": "It fixes the burst, the four-instance count and the shared state in one change. The store is the cost, and it is worth it." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Write createLimiter: a token bucket for each key. It allows a burst up to the capacity, then refills at a steady rate.", "file": "create-limiter.ts", "exports": ["createLimiter"],
+      "starter": [
+        "export function createLimiter(capacity: number, refillPerSecond: number, now: () => number) {",
+        "  const counts = new Map<string, { window: number; count: number }>()",
+        "  return {",
+        "    allow(key: string): boolean {",
+        "      const window = Math.floor(now() / 60000)",
+        "      const entry = counts.get(key)",
+        "      if (!entry || entry.window !== window) {",
+        "        counts.set(key, { window, count: 1 })",
+        "        return true",
+        "      }",
+        "      if (entry.count >= capacity) return false",
+        "      entry.count++",
+        "      return true",
+        "    },",
+        "  }",
+        "}"
+      ],
+      "solution": [
+        "export function createLimiter(capacity: number, refillPerSecond: number, now: () => number) {",
+        "  const buckets = new Map<string, { tokens: number; at: number }>()",
+        "  return {",
+        "    allow(key: string): boolean {",
+        "      const time = now()",
+        "      const bucket = buckets.get(key) ?? { tokens: capacity, at: time }",
+        "      const refilled = Math.min(capacity, bucket.tokens + ((time - bucket.at) / 1000) * refillPerSecond)",
+        "      const allowed = refilled >= 1",
+        "      buckets.set(key, { tokens: allowed ? refilled - 1 : refilled, at: time })",
+        "      return allowed",
+        "    },",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        { "name": "A burst up to the capacity passes", "code": "let t = 0; const l = createLimiter(5, 1, () => t); const results = Array.from({ length: 6 }, () => l.allow('a')); eq(results, [true, true, true, true, true, false])" },
+        { "name": "A second burst a second later does not pass", "code": "let t = 0; const l = createLimiter(100, 100 / 60, () => t); let first = 0; for (let i = 0; i < 100; i++) if (l.allow('a')) first++; t = 1000; let second = 0; for (let i = 0; i < 100; i++) if (l.allow('a')) second++; eq(first, 100); eq(second, 1)" },
+        { "name": "Tokens come back over time", "code": "let t = 0; const l = createLimiter(2, 1, () => t); const r = []; r.push(l.allow('a'), l.allow('a'), l.allow('a')); t = 1000; r.push(l.allow('a'), l.allow('a')); eq(r, [true, true, false, true, false])" },
+        { "name": "The bucket never holds more than the capacity", "code": "let t = 0; const l = createLimiter(3, 1, () => t); l.allow('a'); t = 100000; let n = 0; for (let i = 0; i < 10; i++) if (l.allow('a')) n++; eq(n, 3)" },
+        { "name": "Clients are independent", "code": "let t = 0; const l = createLimiter(1, 0, () => t); eq([l.allow('a'), l.allow('b'), l.allow('a')], [true, true, false])" }
+      ],
+      "hints": ["What does a token bucket remember between two calls for one key?", "A new key starts full. Refill by the time since the last call, and never above the capacity."],
+      "note": "A token bucket allows a burst up to the capacity and then a steady rate. With a capacity of 100 and 100 per minute, the first minute can still pass almost 200, so choose a smaller capacity when the limit is strict. This code covers one process. Across four instances the buckets must live in a shared store, and idle keys still need eviction in production."
+    },
+    {
+      "type": "answer", "say": "The client team asks what a limited request gets back, and why. What do you tell them?",
+      "points": ["A 429 status, not a 500, with a short message", "A Retry-After header in whole seconds", "Why: the limit is on their own traffic, not a fault", "Which key we limit by, and why they cannot change it", "What their code should do: wait, then retry with backoff"],
+      "model": "A request over the limit gets status 429 with a short message. It also gets a Retry-After header in whole seconds, which is the time until the next token is available, rounded up. The limit is on their traffic, so it is not an error on our side, and their client should treat 429 as a wait, not a failure. We limit by the API key, not by an address the client can send, so changing a header does not help. Please back off with jitter and retry after the time we give."
+    }
+  ],
+  "debrief": {
+    "strong": "Turns the load test into a list of mechanisms: the window edge, the four counters, the growing map and the forgeable key. Chooses the change that fixes the shared state, not only the number.",
+    "weak": "Raises the limit, or divides it across instances, or starts a rewrite without checking which key the limiter uses."
+  }
+}

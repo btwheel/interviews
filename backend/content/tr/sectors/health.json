@@ -1,0 +1,344 @@
+{
+  "id": "health",
+  "title": "Sağlık",
+  "summary": "Sıkı erişim kuralları, denetim izleri ve bölge sınırları olan hasta ve klinik veriler. Yanlış bir birim ya da eksik bir denetim kaydı bir insana zarar verebilir ya da yasayı ihlal edebilir.",
+  "different": [
+    {
+      "what": "Her okuma bir erişim olayıdır",
+      "code": "Klinik bir kayda yapılan her istek, kullanıcı, rol, kullanım amacı, kayıt id'si ve zamanla birlikte bir denetim olayı yazar. Olay, uygulamanın düzenleyemediği, yalnızca eklemeye açık bir depoya gider. Reddedilen bir istek de bir olay yazar."
+    },
+    {
+      "what": "Erişim bir bakım ilişkisini izler",
+      "code": "Her istekte sunucu, bu kullanıcının bu amaçla bu hastayla güncel bir ilişkisi olduğunu kontrol eder; örneğin hastanın bakım ekibinde olmak. Bu ilişkinin dışındaki bir hasta id'si bulunamadı döndürür, böylece yanıt kaydın var olduğunu açığa çıkarmaz."
+    },
+    {
+      "what": "Birimler ve kodlar veridir",
+      "code": "Her gözlem, testin kodunu (örneğin bir LOINC kodu) ve UCUM'dan bir birim kodunu taşır. Değer alındığı gibi saklanır. Dönüşüm görüntüleme için tek ve test edilmiş bir fonksiyonda yapılır; birim kodu olmayan bir değer işaretlenir, asla bir tahminle dönüştürülmez."
+    },
+    {
+      "what": "Kayıtlar sürümle değişir",
+      "code": "Bir düzeltme, yerine geçtiği sürüme işaret eden, bir neden ve bir zaman taşıyan yeni bir sürüm ekler. Yayın durumu, bir hastanın neyi görebileceğine karar verir ve sunucu bunu arama ve dışa aktarma dahil her endpoint'te uygular."
+    },
+    {
+      "what": "Veri bölgesinde kalır",
+      "code": "Hasta verisi, loglar, kuyruklar, arama index'leri, yedekler ve hata raporları dahil, sözleşmenin adını verdiği bölgede kalır. Bir log satırından hasta tanımlayıcısı alan bir metrik servisi bu sınırı çiğner."
+    },
+    {
+      "what": "Saklama, kayıt türü başına bir kuraldır",
+      "code": "Bazı kayıtlar yasa gereği belirli bir süre tutulmak zorundadır, bu yüzden silme çoğu zaman satırları kaldırmak değil erişimi kısıtlamak anlamına gelir. Saklama kuralı kayıt türüne aittir; zamanlanmış bir iş onu uygular ve kendi denetim kaydını yazar."
+    }
+  ],
+  "rules": [
+    {
+      "name": "HIPAA Security Rule, 45 CFR Part 164, Subpart C",
+      "region": "Amerika Birleşik Devletleri, kapsanan kuruluşlar ve iş ortakları için",
+      "changes": "Elektronik korumalı sağlık bilgisi erişim kontrollerine, denetim kontrollerine ve iletim güvenliğine ihtiyaç duyar. API her istekte rolü kontrol etmeli, her erişim için denetim kaydı yazmalı ve şifreli bağlantılar kullanmalıdır.",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/security/index.html",
+      "source": "U.S. Department of Health and Human Services"
+    },
+    {
+      "name": "General Data Protection Regulation, Regulation (EU) 2016/679, Articles 9 and 32",
+      "region": "Avrupa Birliği",
+      "changes": "Sağlık verisi özel kategori veridir ve işlenmesi Madde 9 kapsamında bir koşul gerektirir. Rıza bu koşulsa, onu amaç ve sürüm başına sakla ve her veri çağrısından önce kontrol et. Madde 32, denetim izi dahil, riske uygun güvenlik önlemlerini gerektirir.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Medical Device Regulation, Regulation (EU) 2017/745, Annex VIII Rule 11",
+      "region": "Avrupa Birliği",
+      "changes": "Bir tanıyı ya da tedavi kararını bilgilendiren yazılım bir tıbbi cihaz olabilir. Backend, her klinik sonucun model sürümünü, girdilerini ve çıktısını saklamalıdır, böylece üretici yazılımın ne yaptığını gösterebilsin. Klinik bir skor eklemeden önce düzenleyici sorumluya sor.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2017/745/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "protected health information",
+      "meaning": "HIPAA kapsamında, bir kişiyi tanımlayan ve bakımı, ödemesi ya da durumuyla ilgili sağlık bilgisi.",
+      "say": "Bir hastayı tanımlayan her alan korumalıdır, bu yüzden metriklerden ve analitik olaylarından uzak tutulur."
+    },
+    {
+      "term": "special category data",
+      "meaning": "GDPR'nin, sağlık verisi dahil, daha sıkı koruduğu veri türleri.",
+      "say": "Sağlık verisi özel kategori veridir, bu yüzden her işleme amacının belirtilmiş bir koşulu olmalıdır."
+    },
+    {
+      "term": "explicit consent",
+      "meaning": "Kişinin geri çekebileceği, tek bir amaca açık ve net bir onay.",
+      "say": "Rıza kaydı amacı, metin sürümünü ve zamanı saklar ve her veri çağrısı bunu okur."
+    },
+    {
+      "term": "audit trail",
+      "meaning": "Verinin kim tarafından erişildiğini ya da değiştirildiğini, ne zaman ve hangi amaçla gösteren, yalnızca eklemeye açık bir kayıt.",
+      "say": "Denetim izini sunucu yazar, bu yüzden bir istemci onu atlayamaz."
+    },
+    {
+      "term": "append-only log",
+      "meaning": "Kayıtların eklenebildiği ama uygulama tarafından değiştirilemeyip silinemediği bir depo.",
+      "say": "Erişim olayları yalnızca eklemeye açık bir loga gider, bu yüzden kayıtları okuyan kişiler kendi izlerini düzenleyemez."
+    },
+    {
+      "term": "break-glass access",
+      "meaning": "Belirtilen bir neden gerektiren, süresi sınırlı ve sonradan gözden geçirilen acil erişim yolu.",
+      "say": "Break-glass erişimi bir neden ister, kısa bir pencere verir ve olayı aynı gün bir denetçiye gönderir."
+    },
+    {
+      "term": "LOINC",
+      "meaning": "Glukoz testi gibi laboratuvar ve klinik gözlemler için standart kod kümesi.",
+      "say": "Gözlem bir LOINC kodu taşır, bu yüzden test laboratuvarın kullandığı isimle değil kodla tanımlanır."
+    },
+    {
+      "term": "UCUM",
+      "meaning": "Ölçü birimleri için Birleşik Kod (UCUM), standart bir birim kodu kümesi.",
+      "say": "UCUM'dan bir birim kodu, dönüştürücüye değerin hangi birimi kullandığını kesin olarak söyler."
+    },
+    {
+      "term": "FHIR Observation",
+      "meaning": "Her ölçümü kodu, değeri, birimi ve durumuyla taşıyan HL7 FHIR kaynağı.",
+      "say": "Bir FHIR Observation, final ya da corrected gibi bir duruma sahiptir ve portal değeri göstermeden önce bu durumu okur."
+    },
+    {
+      "term": "HL7 v2 message",
+      "meaning": "Birçok hastane sisteminin sonuç ve istek göndermek için hâlâ kullandığı, boru karakteriyle ayrılmış bir mesaj formatı.",
+      "say": "Başlıktaki mesaj kontrol id'si, tekrarlanan bir HL7 v2 mesajını atmamızı sağlar."
+    },
+    {
+      "term": "minimum necessary",
+      "meaning": "Sağlık bilgisi isteğinin yalnızca amacının gerektirdiğini kullanması gerektiğini söyleyen HIPAA ilkesi.",
+      "say": "Liste endpoint'i asgari gerekli alanları döndürür, detay endpoint'i geri kalanını yükler."
+    },
+    {
+      "term": "release state",
+      "meaning": "Bir sonucun hastaya gösterilip gösterilemeyeceğine, çoğu zaman klinik incelemeden sonra karar veren durum.",
+      "say": "Bir sonuç, yayın durumu ayarlanana kadar gizli kalır ve hiçbir endpoint onu o zamana kadar döndürmez."
+    }
+  ],
+  "modules": [
+    {
+      "id": "security",
+      "twist": "Her istek hastayı ve amacı taşır ve sunucu her ikisi için de bakım ilişkisini kontrol eder. Başka bir hastanın kaydını adlandıran bir bağlantı bulunamadı döndürür. Paylaşılan bir klinik cihazda oturum zaman aşımı, oturumu yalnızca ekranda değil sunucuda da sonlandırır."
+    },
+    {
+      "id": "data-modeling",
+      "twist": "Bir gözlem kod sistemini, kodu, değeri, birim kodunu, yayın durumunu ve sürümü saklar. Bir düzeltme yeni bir satır ekler ve bir işaretçi her testin güncel sürümünü gösterir, böylece geçmiş asla üzerine yazılmaz."
+    },
+    {
+      "id": "api-design",
+      "twist": "API yalnızca yayımlanmış sürümleri döndürür; her değerin yanında birim kodu ve referans aralığı bulunur. Listeler asgari gerekli alanları taşır, detay çağrıları geri kalanını yükler. Hata gövdeleri hiçbir zaman bir hasta adını tekrarlamaz."
+    },
+    {
+      "id": "queues-events",
+      "twist": "Laboratuvar akışları HL7 v2 mesajı ya da FHIR bildirimi olarak gelir; sırasız ve bazen iki kez gelir. Gönderen sistem ve mesaj kontrol id'sine göre tekilleştir ve bir düzeltmeyi, düzelttiği sürüm var olana kadar beklet."
+    },
+    {
+      "id": "observability-incidents",
+      "twist": "Loglar ve trace'ler rota adlarını, sayıları ve istek id'lerini taşır, asla hasta tanımlayıcılarını taşımaz. Kullanıcı başına erişim artışlarında uyarı kur ve her break-glass olayını aynı gün gözden geçir."
+    },
+    {
+      "id": "cloud-delivery",
+      "twist": "Her bölge kendi depolamasını, kuyruklarını, yedeklerini ve anahtarlarını çalıştırır. Bir deploy aynı anda yalnızca bir bölgeye ulaşır ve bir geri yükleme testi aynı bölgede, aynı anahtarlarla çalışır."
+    },
+    {
+      "id": "testing",
+      "twist": "Bir erişim matrisi kur: her rolü her yayın durumuna ve her rıza durumuna karşı. Temizlenmiş logların hiçbir hasta tanımlayıcısı içermediğini kontrol eden bir kontrol ve bir hekim tarafından onaylanmış bir birim dönüşüm test seti ekle."
+    },
+    {
+      "id": "system-design",
+      "twist": "Önce veri sınırını çiz: hangi sistemler hasta verisini tutuyor, hangileri yalnızca sayıları görüyor ve hangi tedarikçiler herhangi bir olay alıyor. Bir sınırdaki arıza, diğer sınırlarda veriyi açığa çıkarmamalıdır."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir hekim, bir entegrasyon güncellemesinden sonra bir laboratuvar sonucunun yanlış birimi gösterdiğini bildiriyor. Nedeni nasıl bulacağını ve backend'in neyi saklaması gerektiğini açıkla.",
+      "strong": "Akış büyük ihtimalle eşlemenin bilmediği bir birim kodu gönderdi ya da kod sistemini değiştirdi, bu yüzden değer varsayılana düştü. Backend değeri, birim kodunu ve kod sistemini alındığı gibi saklamalı; dönüştürmeyi yalnızca tek ve test edilmiş bir eşlemeyle bir okuma modelinde yapmalı. Nedeni bulmak için güncellemeden sonra alınan satırları birim koduna ve kod sistemine göre gruplar, varsayılan değeri ararım. Bilinmeyen kodu olan satırlar işaretlenir ve biri eşleyene kadar grafiklerin dışında kalır. Satıcının gönderdiği her biçimde birimi içeren bir akışla ve eksik bir kodla test ederim. Erişim logu, etkilenen sonuçları hangi hekimlerin gördüğünü gösterebilir, böylece düzeltme onlara ulaşır.",
+      "followups": [
+        "Yanlış birimi gören hastaları nasıl bulursun?",
+        "Dönüştürülmüş değeri değil de neden orijinal kodu saklarsın?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Aynı ağdaki başka bir hastaneden bir hasta kaydını açması gereken bir hekim. Erişim kontrolünü ve denetimi tasarla.",
+      "strong": "Erişim, sunucunun sakladığı bir ilişkiden gelir: bu hekim bu hasta için bir bakım ekibindedir, bir başlangıç ve bitiş zamanıyla; kullanım amacı istekte yer alır. API bu ilişkiyi yalnızca giriş anında değil her okumada kontrol eder ve bilinmeyen bir ilişki bulunamadı döndürür. İş acil bir yol gerektiriyorsa, bu bir break-glass eylemidir: kullanıcı bir neden verir, erişim kısa bir pencere sürer ve olay aynı gün bir denetçiye gider. Her okuma, kullanıcı, hasta, amaç ve zamanla birlikte yalnızca eklemeye açık bir depoya bir denetim olayı yazar. Dünden beri biten bir ilişkiyi, başka bir hastanenin hasta id'sini ve kontrolü atlayabilecek bir arama endpoint'ini test ederim.",
+      "followups": [
+        "Bakım ilişkisini kim düzenler ve bu değişiklik nasıl denetlenir?",
+        "Break-glass penceresi nasıl sona erer?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Bölgesel sağlık kurulu, tüm hasta verisinin tek bir ülkede kalmasını istiyor, ama tedarikçinin logları ve hata takibi başka bir bölgede çalışıyor. Veri sınırını tasarla.",
+      "strong": "Bir envanterle başlarım. Hasta verisi sözleşmenin dediği yerde kalır ve bu loglar, trace'ler, yedekler, kuyruklar, arama index'leri ve destek dışa aktarımlarını da kapsar. Hata takibi, tanımlayıcıları test edilmiş bir temizleyici tarafından kaldırılmış olayları alır; tam yük bölgede kalır. Metrik servisi rota adlarını ve sayıları görür, hasta tanımlayıcılarını değil. Yedekler bölgede kalır, anahtarları da orada tutulur ve her çeyrek bir geri yükleme tatbikatı yapılır. Alt işleyiciler sözleşmede adlandırılır ve yeni biri, herhangi bir olay almadan önce bir inceleme ister. Bedeli, daha küçük bir gözlemlenebilirlik yığını ve daha yavaş olay çalışmasıdır. Her yayından, bölge dışında hiçbir hasta tanımlayıcısı görülmediğini gösteren giden trafik ve log örneğini isterim.",
+      "followups": [
+        "Bir log satırında hasta tanımlayıcısı olmadığını nasıl kanıtlarsın?",
+        "Tedarikçinin destek ekibi verinin bir kopyasını isterse ne değişir?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Oturum açma, rıza, hastane akışlarından yayımlanmış laboratuvar sonuçları, ilaç listeleri, güvenli mesajlar ve bir erişim denetimi içeren bir hasta portalının backend'ini tasarla.",
+    "requirements": [
+      "Yalnızca yayımlanmış sonuçlar bir hastaya ulaşır ve bir yayın değişikliği bir dakika içinde etkili olur",
+      "Klinik bir kaydın her okuması, yanıt gönderilmeden önce bir denetim olayı yazar",
+      "Rıza, her veri çağrısında amacına göre ve rıza sürümüyle kontrol edilir",
+      "Tekrarlanan ya da sırası karışmış akış mesajları yinelenen sonuç oluşturmaz",
+      "Bir hastanın verisi, yedekler ve loglar dahil, sözleşmedeki bölgede kalır"
+    ],
+    "decisions": [
+      "Sürümü, durumu ve yayın durumu olan gözlem deposu; her test için tek bir güncel işaretçi",
+      "Yayın durumunu ve rızayı uygulama kodunda değil veritabanı sorgusunun içinde filtreleyen okuma yolu",
+      "Ayrı bir yazıcı rolü tarafından yalnızca eklemeye açık bir tabloya yazılan denetim olayları",
+      "Akış mesajları gönderen sistem ve mesaj kontrol id'siyle anahtarlanır ve yazmadan önce tekilleştirilir",
+      "Yedekleri ve anahtarları bölgede tutan bölgesel bir dağıtım; loglar servisten çıkmadan önce temizlenir"
+    ],
+    "failures": [
+      "Bir akış, düzeltmeyi orijinalinden önce gönderir: düzeltme orijinal sürüm var olana kadar bekler, sonra ikisi de sırayla saklanır",
+      "Bir hekim yayımlanmış bir sonucu geri çeker: okuma yolu onu hemen döndürmeyi bırakır ve denetim önceki görüntülemeyi gösterir",
+      "Denetim deposuna ulaşılamıyor: okuma güvenli tarafta kapanır ve denetim kaydı olmadan hiçbir klinik veri döndürülmez",
+      "Bir rıza geri çekilmesi önbelleğe alınmış bir yanıtla yarışır: cache anahtarı rıza sürümünü tutar, bu yüzden eski yanıt sunulmaz"
+    ],
+    "tradeoffs": [
+      "Güvenli tarafta kapanmak veriyi korur ve denetim kesintisi sırasında portalı kullanılamaz kılar",
+      "Veritabanında filtrelemek tek bir kuralı tek bir yerde tutar ve her sorgu bu kuralı taşımak zorundadır",
+      "Her sürümü saklamak bakım ve inceleme için geçmişi korur, ama depolama ve sorgu karmaşıklığına mal olur"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Bir hekimin onayladığı bir tablodan birim dönüşüm test senaryoları yazmak",
+      "Eksik bir yayın ya da rıza filtresi için SQL incelemek",
+      "Periyodik bir erişim denetimi incelemesi için kontrol listesi taslağı yazmak"
+    ],
+    "never": [
+      "Hasta adları, doğum tarihleri, tanımlayıcılar, adresler ya da sigorta numaraları",
+      "Gerçek laboratuvar sonuçları, tanılar, klinik notlar ya da reçeteler",
+      "Gerçek personeli ya da hastaları adlandıran denetim kayıtları ya da erişim logları"
+    ],
+    "prompt": "Bir hasta portalı backend'inin okuma yolunu incelersin. Bağlam: PostgreSQL 16. observations(id, patient_id, code_system, code, value, unit_code, version, release_state, consent_version) tablosu ve consents(patient_id, purpose, version, granted_at, withdrawn_at) tablosu. Bir hasta bir gözlemi yalnızca yayın durumu released ise, portal_view amacı için rıza aktifse ve önce bir denetim satırı yazılmışsa okuyabilir. Aşağıdaki bütün adlar ve id'ler uydurmadır.\n\n[depo metodunu, HTTP handler'ı ve denetim yazıcısını buraya yapıştır]\n\nYayın filtresi ya da rıza kontrolü olmadan bir gözlem döndüren ya da denetim satırını yanıttan sonra yazan her yolu listele. Bir arama endpoint'ini, önbelleğe alınmış yanıtlı bir liste endpoint'ini ve kısmi veri döndüren bir hata yolunu dahil et. Her bulgu için dosyayı, satırı, onu tetikleyen isteği ve en küçük düzeltmeyi ver. Sonra her log ve metrik çağrısını bir patient_id ya da ad değeri için kontrol et. Yeni bir mimari önerme. Kod sana gereken bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Hasta olarak geri çekilmiş bir gözlemi iste ve bulunamadı bekle",
+      "Denetim yazıcısını başarısız kıl ve okumanın veri olmadan bir hata döndürdüğünü kontrol et",
+      "Bir test çalıştırmasının log çıktısında hasta tanımlayıcılarını ara ve hiç bulunmamasını bekle",
+      "Erişim matrisini çalıştır: her rolü her yayın durumuna ve her rıza durumuna karşı"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Klinik bir değer neden birim kodu ve kod sistemiyle birlikte saklanmalı?",
+      "level": "junior",
+      "listening": "Aday, çıplak bir sayının büyük bir çarpanla yanlış olabileceğini ve dönüştürülmüş değerin kaynak olmadığını bilir.",
+      "answer": "Çıplak bir sayı belirsizdir. 5,5 bir glukoz değeri mmol/L'de normaldir, ama aynı rakamlar mg/dL'de çok farklı bir ölçümü anlatır. Bu yüzden her değer birim koduyla ve testin kod sistemiyle birlikte saklanır, orijinal değer asla değişmez. Görüntüleme dönüşümü tek ve test edilmiş bir fonksiyonda yapılır; birim kodu olmayan bir değer, bir tahminle dönüştürülmek yerine birim belirtilmedi olarak gösterilir. Ölçümün zamanı da saklanır, çünkü tarihsiz bir değeri yorumlamak zordur. Bir akış kod sistemini değiştirdiğinde, saklanan kodlar hangi satırların akışın hangi sürümünden geldiğini gösterir ve düzeltmeyi izlenebilir kılan da budur.",
+      "followups": [
+        "Dönüştürmeden sonra orijinal değeri neden tutarsın?",
+        "Birim kodu eksik olduğunda ne gösterirsin?"
+      ],
+      "redflags": [
+        "Çıplak bir sayı saklar ve birimi bir etiket olarak ekler",
+        "Birimi değerin büyüklüğünden tahmin eder"
+      ]
+    },
+    {
+      "q": "Bir denetim olayı neyi içermeli ve nerede saklanır?",
+      "level": "junior",
+      "listening": "Aday kimin, neyin, neden ve ne zaman olduğunu sayar ve deponun düzenlemeye direnmesi gerektiğini bilir.",
+      "answer": "Bir denetim olayı, kimin, hangi kayıt üzerinde, hangi amaçla, ne zaman ve hangi sonuçla işlem yaptığını kaydeder. Bir okuma için sonuç izin verildi ya da reddedildi olur ve olay içeriği değil kayıt id'sini adlandırır. Olay, yanıt çıkmadan önce sunucu tarafından yazılır, bu yüzden bir istemci onu atlayamaz. Uygulamanın düzenleyemediği, yalnızca eklemeye açık bir depoya gider ve kayıtları okuyan kişilerin izi değiştirme yetkisi yoktur. Ayrıca istek id'sini de kaydederim; böylece bir olay, hasta verisini loglara kopyalamadan o isteğin loglarına bağlanabilir. İzin kaydının saklama süresi kayıt türünün kurallarını izler ve bir inceleme süreci onu bir takvime göre okur.",
+      "followups": [
+        "Denetim deposu kapalıysa ne olur?",
+        "Denetim izini kim, ne sıklıkla gözden geçirir?"
+      ],
+      "redflags": [
+        "Denetim kaydını tarayıcıdan yazar",
+        "Denetim olayına tam kayıt içeriğini koyar"
+      ]
+    },
+    {
+      "q": "Bir laboratuvar, hasta sonucu okuduktan sonra onu düzeltiyor. Sürümleri nasıl saklar ve gösterirsin?",
+      "level": "mid",
+      "listening": "Sürümlü sonuçlar, görünür bir bildirim ve eski sayıyı tutmayan bir cache.",
+      "answer": "Bir düzeltme sonucun üzerine yazmamalıdır, çünkü önceki değer bakım ve inceleme için önemli olabilir. Sunucu her sürümü zamanı, nedeni ve değişikliği yapan kişinin kimliğiyle saklar. Bir işaretçi güncel sürümü gösterir. Hasta güncel sürümü görür ve bir bildirim, sonucun düzeltildiğini tarihiyle birlikte, bir hekim tarafından gözden geçirilmiş sade bir dille söyler. Hasta önceki değeri okuduysa denetim izi bu görüntülemeyi gösterir. Düzeltme geldiğinde cache önceki sürümü atar, böylece hiçbir endpoint eski sayıyı güncel olarak sunmaz. Birimi değiştiren bir düzeltmeyi, sırasız gelen iki düzeltmeyi ve önbelleğe alınmış bir sonuç için düzeltmeyi test ederim.",
+      "followups": [
+        "Uygulama kapalıyken hasta düzeltmeyi nasıl öğrenir?",
+        "Denetim, önceki görüntüleme için neyi gösterir?"
+      ],
+      "redflags": [
+        "Değeri yerinde üzerine yazar",
+        "Düzeltilmiş değeri hiçbir bildirim olmadan gösterir"
+      ]
+    },
+    {
+      "q": "Bir hasta, kayıtlarını bir yakınıyla paylaşma rızasını geri çeker. Backend neyi durdurur ve neyi geri alamaz?",
+      "level": "mid",
+      "listening": "Aday gelecekteki işlemeyi hemen durdurur, cache'lere saygı duyar ve zaten paylaşılmış olanlar konusunda dürüst davranır.",
+      "answer": "Geri çekme, gelecekteki işleme için etkili olur. Sunucu geri çekmeyi zamanı ve rıza metninin sürümüyle birlikte kaydeder ve o amaç için her veri çağrısı veri döndürmeden önce rızayı kontrol eder. Cache'ler ve dışa aktarmalar rıza sürümüne uymalıdır, böylece değişiklikten önce üretilmiş saklanan bir yanıt, değişiklikten sonra sunulmaz. Yakınına veri gönderen zamanlanmış işler, gönderim anındaki rıza durumunu okumalıdır, zamanlama anındakini değil. Backend, yakının zaten aldıklarını geri alamaz. Sistem bunu hastaya açıkça söylemeli ve geri çekilmeden önce paylaşılanların bir kaydını tutmalıdır. Geri çekmeden önce zamanlanmış bir işi ve geri çekmeden sonra okunan önbelleğe alınmış bir yanıtı test ederim.",
+      "followups": [
+        "Geri çekme, zaten paylaşılmış verileri siler mi?",
+        "Geri çekilmeden önce zamanlanmış bir işi nasıl ele alırsın?"
+      ],
+      "redflags": [
+        "Geri çekmenin geçmiş paylaşımı kaldırdığına inanır",
+        "Rızayı yalnızca işi zamanlarken kontrol eder"
+      ]
+    },
+    {
+      "q": "Bir hastane akışı aynı sonucu farklı birimlerle iki kez gönderiyor. Hangi değerin doğru olduğuna nasıl karar verirsin ve bunu kim verir?",
+      "level": "senior",
+      "listening": "Aday tespiti kararlardan ayırır, iki değeri de tutar ve kararı bir hekime bırakır.",
+      "answer": "Backend hangi değerin klinik olarak doğru olduğuna karar veremez, bu yüzden tasarım tahmin yürütmesine izin vermez. Önce durumu tespit ederim: aynı test, aynı hasta ve aynı numune zamanı, iki değerle. İkisini de alındığı gibi, her biri birim kodu, kaynağı ve mesaj kontrol id'siyle saklarım. Sonra sistem sonucu çelişkili olarak işaretler ve bir hekim ya da laboratuvar çözene kadar hastaya yayımlanmasını durdurur. Bir kural önceliklendirmeye yardımcı olabilir; örneğin birimi eksik ya da bilinmeyen bir değer asla otomatik seçilmez. Çözüm, nedeni ve inceleyeni içeren yeni bir sürüm oluşturur. Akış sahibine çiftin neden var olduğunu sorarım, çünkü kaynaktaki bir düzeltme, portaldaki bir kuraldan iyidir. Çakışmaların akış başına ne sıklıkta olduğunu ölçerim, çünkü artan bir sayı entegrasyon ekibi için bir incident'tir.",
+      "followups": [
+        "Hangi kurallar, varsa, bir değeri otomatik seçebilir?",
+        "Bir çakışma uzun süre tutulduğunda kime haber verilir?"
+      ],
+      "redflags": [
+        "İlk mesajı otomatik seçer",
+        "İki değerden birini kayıt olmadan atar"
+      ]
+    },
+    {
+      "q": "Bir tedarikçinin destek mühendisi, bir hatayı ayıklamak için bir hastanın kaydının kopyasını istiyor. Backend neye izin verir ve neyi kaydeder?",
+      "level": "senior",
+      "listening": "Aday geniş bir kopyayı reddeder, kapsamlı ve loglanmış bir yol sunar ve tedarikçiyi bir alt işleyici olarak ele alır.",
+      "answer": "Varsayılan cevap kopya yoktur. Destek mühendisi, klinik içerik olmadan hata bağlamını gösteren bir destek görünümü kullanmalıdır: istek id'leri, hata kodları, süreler ve maskelenmiş değerli alan adları. Bu yetmezse klinik, süresi sınırlı ve amaca bağlı bir erişimi onaylamalıdır; bu erişim destek rolü altında erişim logunda kaydedilir ve veri sözleşmedeki bölgede kalır. Mühendis yalnızca onayda adı geçen kaydı görür. Her dışa aktarma bölgede üretilir, dosya adında hiçbir tanımlayıcı taşımaz ve süresi dolar. Onay, erişim ve dışa aktarmanın silinmesi her biri bir olay yazar. Ayrıca tedarikçinin sözleşmesinin bu rolü bir alt işleyici yolu olarak listelediğini doğrularım, çünkü amaç iyi olsa bile sözleşme dışında bir kopya bir ihlaldir.",
+      "followups": [
+        "Onay ne kadar sürebilir ve onu kim uzatabilir?",
+        "Destek oturumundan sonra kliniğe ne gösterirsin?"
+      ],
+      "redflags": [
+        "Destek ekibine bir veritabanı dökümü gönderir",
+        "Tedarikçiye üretim kayıtlarına kalıcı erişim verir"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "HIPAA for Professionals",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/index.html",
+      "source": "U.S. Department of Health and Human Services",
+      "why": "HIPAA kurallarının klinik ve hasta yazılımına uygulanan birincil giriş noktası."
+    },
+    {
+      "title": "HL7 FHIR Release 4: Observation",
+      "url": "https://hl7.org/fhir/R4/observation.html",
+      "source": "HL7",
+      "why": "Bir FHIR gözleminin alanları ve durum değerleri; kodlar ve birimiyle birlikte değer dahil."
+    },
+    {
+      "title": "LOINC",
+      "url": "https://loinc.org/",
+      "source": "Regenstrief Institute",
+      "why": "Akışların kullanması gereken laboratuvar ve klinik gözlemler için kod sistemi."
+    },
+    {
+      "title": "UCUM: Unified Code for Units of Measure",
+      "url": "https://ucum.org/",
+      "source": "UCUM",
+      "why": "Birim kodları ve bunlar arasında dönüştürme kuralları."
+    },
+    {
+      "title": "Logging Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Bir log satırı bir hasta tanımlayıcısı taşıyabildiğinde önemli olan, logda ne tutulacağı ve neyin dışarıda bırakılacağı."
+    }
+  ]
+}

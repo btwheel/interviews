@@ -1,0 +1,224 @@
+{
+  "quiz": [
+    {
+      "id": "batch-orchestration-q1",
+      "q": "In a DAG, what does an edge from task A to task B mean?",
+      "options": [
+        "A and B run at the same time on the same worker",
+        "B can start only after A has succeeded",
+        "A is retried whenever B fails",
+        "B copies its output into A's storage before it starts"
+      ],
+      "answer": 1,
+      "explain": "An edge means B waits for A. The orchestrator marks B ready when all of its upstream tasks succeed. An edge does not mean parallel work, retrying A, or copying data.",
+      "concept": "DAG and dependencies"
+    },
+    {
+      "id": "batch-orchestration-q2",
+      "q": "A nightly task adds today's rows to a table. It fails at minute 40, after it wrote 60 percent of the rows. The orchestrator retries it. What is the risk, and what is the fix?",
+      "options": [
+        "No risk, the orchestrator rolls back the partial append automatically",
+        "The rows are only duplicated if the retry runs on a different worker",
+        "The retry is blocked by the scheduler, so the table is never updated",
+        "Duplicates appear on retry; overwrite the date partition or upsert by key instead"
+      ],
+      "answer": 3,
+      "explain": "Adding rows is not idempotent. A retry writes the first 60 percent again, so the table holds duplicates. Overwriting the date partition, or upserting by key, gives the same final state after a retry. Orchestrators do not roll back arbitrary side effects.",
+      "concept": "idempotent tasks"
+    },
+    {
+      "id": "batch-orchestration-q3",
+      "q": "Why does a retry policy usually include exponential backoff and jitter?",
+      "options": [
+        "To spread retries over time so many failed tasks do not hit the same source at once",
+        "To make the task run slower so it uses less CPU",
+        "To guarantee that the task always succeeds on the third attempt",
+        "To avoid writing logs for each attempt"
+      ],
+      "answer": 0,
+      "explain": "Many tasks that retry at the same moment create a retry storm. That storm can keep the source down. Backoff makes the waits longer. Jitter makes them random. Neither makes the task succeed, and neither is about logs or CPU.",
+      "concept": "retry and backoff"
+    },
+    {
+      "id": "batch-orchestration-q4",
+      "q": "A DAG with catchup enabled was paused for three days. What happens when it is unpaused?",
+      "options": [
+        "Nothing; missed runs are always dropped",
+        "The three missed daily runs are created, so the source may be hit by all of them at once",
+        "Only the latest run is created, and the others are skipped forever",
+        "The DAG runs once for the whole three-day range in one task"
+      ],
+      "answer": 1,
+      "explain": "With catchup on, the scheduler makes one run for each missed logical date. All of them can flood the source. Most production DAGs turn catchup off. They run a planned backfill with a rate limit instead. Catchup does not drop missed runs, and it does not merge them into one task.",
+      "concept": "catch-up and backfill"
+    },
+    {
+      "id": "batch-orchestration-q5",
+      "q": "A downstream DAG must start when an upstream producer publishes a Kafka event. Which mechanism fits best?",
+      "options": [
+        "A sensor that polls the producer's database every second",
+        "An event trigger that starts the DAG when the event arrives, with idempotent handling of duplicates",
+        "A cron schedule set to run every minute, with no dependency",
+        "A manual run that an engineer starts after reading the Slack channel"
+      ],
+      "answer": 1,
+      "explain": "The producer already publishes an event, so an event trigger is the direct fit. An event can arrive twice, so the handler must be idempotent. A polling sensor works, but it adds load and delay. A schedule every minute ignores the dependency.",
+      "concept": "sensors vs event triggers"
+    },
+    {
+      "id": "batch-orchestration-q6",
+      "q": "A batch job pages through a 50-million-row table with OFFSET. The page number grows. Why does each later page take longer, and what is the fix?",
+      "options": [
+        "The table grows during the job, so each page has more rows to read",
+        "The orchestrator adds a delay after each page automatically",
+        "OFFSET is slower only on replicas, so the job should run on the primary",
+        "The database must scan and discard the skipped rows on every page; page by key instead"
+      ],
+      "answer": 3,
+      "explain": "OFFSET reads and throws away every skipped row before it returns the page. So the cost grows with the offset. Keyset pagination (WHERE id > last ORDER BY id LIMIT n) starts from the last key and reads through the index. Running on the primary does not fix the cost. Orchestrators do not add delays by default.",
+      "concept": "keyset pagination"
+    },
+    {
+      "id": "batch-orchestration-q7",
+      "q": "A knowledge base refresh must not re-embed unchanged tables. What must the job compare, and which field should it leave out of the hash?",
+      "options": [
+        "Compare a content hash of the output-relevant fields with the stored snapshot; leave out a last-touched timestamp",
+        "Compare the row count only; hash nothing",
+        "Compare the file names only; hash the full table data",
+        "Re-embed every table and compare the vectors afterwards"
+      ],
+      "answer": 0,
+      "explain": "A hash of the fields that affect the output, compared with the previous snapshot, finds real changes. A last-touched timestamp changes on every touch. It would mark every table as changed. Row counts miss edits. Re-embedding everything defeats the purpose of the diff.",
+      "concept": "snapshot diffing"
+    },
+    {
+      "id": "batch-orchestration-q8",
+      "q": "A single task processes 20 million records and fails at hour five. Why is it better to split it into one task per date partition and write each output to storage?",
+      "options": [
+        "It makes the DAG graph larger, which the scheduler prefers",
+        "It prevents any failure from ever happening",
+        "A failure reruns only the failed partitions, and small outputs stay out of the orchestrator metadata",
+        "It removes the need for idempotent tasks"
+      ],
+      "answer": 2,
+      "explain": "Split tasks let a failure rerun only the part that failed. Writing outputs to storage keeps large values out of the orchestrator metadata. Splitting does not stop failures. It does not remove the need for idempotent tasks. A larger graph is not a goal.",
+      "concept": "task granularity"
+    }
+  ],
+  "interview": [
+    {
+      "id": "batch-orchestration-i1",
+      "level": "warm-up",
+      "q": "What is a DAG in a data pipeline, and what do the orchestrator and the tasks each do?",
+      "keyPoints": [
+        "A DAG is a set of tasks with dependencies and no cycles, plus a schedule",
+        "The orchestrator decides when tasks run, retries them and records each run",
+        "Tasks do the data work, and their outputs define the result",
+        "A run is one execution for one logical date"
+      ],
+      "strongAnswer": "A DAG is the graph of work in a pipeline. Each node is a task. Each edge says one task must succeed before the next one starts. The graph has no cycles, so it can always finish. The DAG also has a schedule. The orchestrator reads the graph. It starts a task when its upstream tasks succeed. It retries failed tasks and keeps a record of every run. The tasks do the real work, such as extracting, transforming and writing data. The orchestrator should not hold large data itself. Each run is tied to a logical date, which is the period the run covers. So a rerun for a past date uses the same input and gives a precise result.",
+      "followUps": [
+        "What is the difference between a logical date and the time a run actually starts?",
+        "Why should the orchestrator not pass large datasets between tasks?"
+      ],
+      "mistakes": [
+        "Calling the orchestrator a data processing engine",
+        "Describing a DAG as a cron job with several lines"
+      ]
+    },
+    {
+      "id": "batch-orchestration-i2",
+      "level": "core",
+      "q": "A nightly task failed halfway and the orchestrator will retry it. How do you make sure the retry is safe?",
+      "keyPoints": [
+        "The task must be idempotent: running it twice gives the same final state",
+        "Overwrite the partition for the logical date, or upsert by business key",
+        "Side effects outside the database need their own idempotency key",
+        "Retry with exponential backoff and jitter, and with a timeout"
+      ],
+      "strongAnswer": "A retry is safe only when the task is idempotent. First I check what the task writes. If it appends rows, the retry duplicates the rows written before the failure. I would change it to overwrite the partition for that logical date. Or I would upsert by the business key with a version check. Then the second run gives the same final state. Any side effect outside the database, such as a notification or an API call, needs its own idempotency key. Then the external system ignores the repeat. For the retry policy, I would set a small number of attempts. I would use exponential backoff with jitter, so retries do not arrive together. I would also set an execution timeout, so a stuck task does not block the run. Finally, the failure should alert the owner after the last retry, not after the first.",
+      "followUps": [
+        "How would you test that a task is idempotent?",
+        "When is a retry itself harmful?"
+      ],
+      "mistakes": [
+        "Adding retries to an append job and expecting the duplicates to be cleaned up later",
+        "Retrying with a fixed one-second delay against a source that is already overloaded"
+      ]
+    },
+    {
+      "id": "batch-orchestration-i3",
+      "level": "core",
+      "q": "How would you backfill three months of a daily metric without double counting and without overloading the source database?",
+      "keyPoints": [
+        "Backfill by logical date with the same code as the daily run",
+        "Use idempotent writes per partition so re-running a date is safe",
+        "Limit concurrency and page size against the source, and schedule outside peak hours",
+        "Order dependent dates, parallelize independent ones, and verify row counts afterwards"
+      ],
+      "strongAnswer": "I would run the backfill with the same DAG and code as the daily job. It runs once for each logical date in the range. Each date overwrites its own partition, so running a date again does not double count. To protect the source, I would limit how many backfill runs run at once. I would use max active runs and a pool for the replica. I would also read the source in pages by key, not by offset. If a metric depends on the previous day, such as a running balance, I run the dates in order. If the dates are independent, I run them in parallel within the limit. After the backfill, I compare the row counts and sums for each month with the raw input for the same period. A double count shows up as more rows than the source has. A gap shows up as fewer rows.",
+      "followUps": [
+        "What do you do if the backfill is still running when the daily job is due?",
+        "How do you handle a metric definition change that affects three months of data?"
+      ],
+      "mistakes": [
+        "Writing a separate backfill script that drifts from the daily job",
+        "Running all three months in parallel against the OLTP primary during business hours"
+      ]
+    },
+    {
+      "id": "batch-orchestration-i4",
+      "level": "core",
+      "q": "When do you use a sensor, and when do you use an event trigger to start a downstream job?",
+      "keyPoints": [
+        "A sensor waits for a condition, such as a partition existing, and polls or reschedules",
+        "An event trigger starts the job when a message arrives",
+        "Prefer events when the producer publishes them; use sensors when you cannot change the producer",
+        "Sensors occupy slots while waiting unless they are deferrable"
+      ],
+      "strongAnswer": "A sensor is a task that waits until a condition becomes true. An example is a file that lands, or a partition that appears in a table. It checks again on an interval. It holds a worker slot while it waits, unless it is deferrable. I use a sensor when the producer has no event to publish, and I cannot change that. An event trigger starts the downstream run when a message arrives. An example is a Kafka event or a dataset update. This has lower delay and costs less. But it needs a reliable event source. The handler must also handle duplicate events. If the producer already publishes an event, I prefer the trigger. If a sensor is my only option, I make it deferrable or reschedule it. Then it does not hold a slot for hours.",
+      "followUps": [
+        "What happens to a downstream job if the upstream event is delivered twice?",
+        "How do you alert when the upstream never arrives?"
+      ],
+      "mistakes": [
+        "Using a fixed delay between two DAGs instead of a dependency",
+        "Running a sensor in poke mode for hours and exhausting the worker pool"
+      ]
+    },
+    {
+      "id": "batch-orchestration-i5",
+      "level": "deep",
+      "q": "Design a nightly knowledge base refresh that embeds the metadata of about 20,000 tables. It must be cheap to rerun, safe after a partial failure, and must not change the live index until the run is complete. Walk through the design.",
+      "keyPoints": [
+        "Read the catalog in pages by key, not by offset",
+        "Hash the output-relevant fields per table and diff against the previous snapshot",
+        "Re-embed and upsert only the changed tables, keyed by table id",
+        "Checkpoint per page in the same transaction as the snapshot rows, so a crash resumes near the failure",
+        "Move the live pointer or switch only after the run succeeds, or keep a versioned index",
+        "Bound concurrency and retries against the embedding service and the catalog"
+      ],
+      "strongAnswer": "I would split the refresh into small steps. First, I read the catalog export in pages by key. Then the read stays fast on any page. For each table, I compute a hash over the fields that affect the document. These are the description, the columns and the owner. I compare the hash with the snapshot from the previous run. Only the changed tables go to the embedding step, in small batches. Each upsert is keyed by table id, so a retry replaces the same document. I save a checkpoint after each page, in the same transaction as the snapshot rows. So a crash resumes from the last saved page. The live index must not show a half-finished run. So I either write to a new index version and switch an alias when the run succeeds, or I keep the previous snapshot as the active pointer until the end. Retries are limited. The embedding client uses backoff and a concurrency limit. The job alerts when the run misses its SLA, or when the number of changed tables is far above normal.",
+      "followUps": [
+        "How do you remove documents for tables that were deleted from the catalog?",
+        "How would you choose between updating in place and building a new index version?"
+      ],
+      "mistakes": [
+        "Re-embedding all 20,000 tables each night because it is simpler",
+        "Moving the live pointer before every batch has succeeded, so users see a half-built index"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Checkpointed batch job with keyset pagination and snapshot diff",
+    "steps": [
+      "Start a local PostgreSQL 16 instance. Create catalog_export, kb_snapshot and batch_checkpoint from the walkthrough. Insert 1,200 rows into catalog_export with generate_series",
+      "Write the upsert callback so each call adds one line to a log file. Then count the lines",
+      "Run runKbRefresh once. Record changed, unchanged and the upsert count (expect 1,200 changed)",
+      "Run it again without data changes. Confirm zero changed and no new upsert calls",
+      "Change the description of 10 tables and run again. Confirm exactly 10 changed and 10 upsert calls",
+      "Make upsert throw for table id 700 and run the job. Note the batch_checkpoint row. Remove the throw and run again. Confirm the job resumes from the saved id and completes"
+    ],
+    "evidence": "The three summary objects from the runs in steps 3 to 5, the upsert line count from step 5, and the batch_checkpoint row seen after the crash in step 6"
+  }
+}

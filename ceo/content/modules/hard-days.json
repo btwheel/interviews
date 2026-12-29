@@ -1,0 +1,125 @@
+{
+  "id": "hard-days",
+  "summary": "Prepare for the bad day with one person in charge, known legal duties, tested backups and plain words.",
+  "signal": "The interviewer listens for order under pressure, early protection of people, and what you changed afterwards.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Stop the harm and protect people before you explain.",
+      "One person runs the response.",
+      "Legal notice periods can be as short as days or hours.",
+      "A backup that has never been restored is not yet a backup.",
+      "After the crisis, review causes without hunting a person to blame."
+    ],
+    "explain": [
+      "How you decide whether to take a service down.",
+      "What you tell customers before you know the cause.",
+      "Which single points of failure matter most in a small firm.",
+      "How you keep the team from burning out."
+    ],
+    "lookup": [
+      "Breach notification duties in your countries.",
+      "Insurance terms and who to call.",
+      "Contract clauses on incidents and service levels.",
+      "Emergency contacts for bank, host and key suppliers."
+    ]
+  },
+  "deepen": [
+    { "topic": "Breach notification", "why": "The legal text behind a well known 72 hour rule.", "url": "https://gdpr-info.eu/art-33-gdpr/", "source": "GDPR text" },
+    { "topic": "Small business security", "why": "A short official guide for companies without a security team.", "url": "https://www.ncsc.gov.uk/collection/small-business-guide", "source": "UK National Cyber Security Centre" },
+    { "topic": "Continuity planning", "why": "Government templates for keeping a business running.", "url": "https://www.ready.gov/business", "source": "Ready.gov" }
+  ],
+  "keywords": [
+    { "term": "incident commander", "meaning": "The one person who runs the response.", "say": "Deniz is incident commander until we stand down." },
+    { "term": "breach notification", "meaning": "Telling a regulator or people about a data breach.", "say": "Breach notification has a deadline, so counsel joins now." },
+    { "term": "business continuity", "meaning": "Keeping essential work going through a disruption.", "say": "Our business continuity plan covers payroll if the system is down." },
+    { "term": "triage", "meaning": "Sorting problems by urgency and harm.", "say": "Triage first: who is affected right now?" },
+    { "term": "holding statement", "meaning": "A short first message with known facts and next update time.", "say": "We send a holding statement within the first hour." },
+    { "term": "cash preservation", "meaning": "Stopping non-essential spending to protect money.", "say": "After losing the customer we moved to cash preservation." },
+    { "term": "root cause", "meaning": "The underlying reason that let the failure happen.", "say": "The root cause was that only one person knew the server." },
+    { "term": "single point of failure", "meaning": "One part whose loss stops everything.", "say": "Our accountant was a single point of failure for filings." },
+    { "term": "wartime CEO", "meaning": "A leader who acts directly and fast under threat.", "say": "For two weeks I acted as a wartime CEO and then handed decisions back." }
+  ],
+  "ai": {
+    "scenario": "A staff member's account was broken into and you must act in the next hour.",
+    "context": [
+      "What happened and when you noticed",
+      "What the account can access",
+      "Which country's rules apply",
+      "What you have already done"
+    ],
+    "weak": "We got hacked, what do we do?",
+    "strong": "A staff account for [system] was accessed by someone else. Noticed at [time]. It can reach [list, no personal data]. We are in [country] and our customers are in [places]. Done so far: [steps].\n\nGive an ordered checklist for the next 60 minutes, then for 72 hours. For each step say why and what evidence to keep before changing it. List legal notification questions to ask a lawyer and link the official source for each, saying if you are unsure. Draft a holding statement using only the facts above. Do not tell me to delete logs. Do not ask for passwords or customer records.",
+    "why": [
+      "\"Next 60 minutes\" orders action by urgency.",
+      "\"Keep evidence before changing\" protects the investigation.",
+      "\"Link the official source\" lets you check deadlines.",
+      "\"No passwords or records\" stops a second leak."
+    ],
+    "checks": [
+      "Did you say when you noticed?",
+      "Did you say what the account reaches?",
+      "Did you name the countries?",
+      "Did you ask to keep evidence?",
+      "Did you ask for official links?",
+      "Did you keep personal data out?"
+    ],
+    "verify": [
+      "Open each official link and read the deadline.",
+      "Confirm the account is locked and sessions ended.",
+      "Call your lawyer or insurer.",
+      "Have someone else read the statement."
+    ],
+    "human": [
+      "Who is in charge.",
+      "Whether to take a service down.",
+      "What to say to people affected."
+    ]
+  },
+  "find": [
+    { "need": "The deadline for reporting a data breach in the EU", "how": "Read the article text and check your national guidance.", "url": "https://gdpr-info.eu/art-33-gdpr/", "source": "GDPR text" },
+    { "need": "Basic protection for a small firm", "how": "Work through the short guide and tick each item.", "url": "https://www.ncsc.gov.uk/collection/small-business-guide", "source": "UK National Cyber Security Centre" },
+    { "need": "Recovery after a disaster", "how": "Read what support and planning exist.", "url": "https://www.sba.gov/business-guide/manage-your-business/recover-disasters", "source": "US Small Business Administration" },
+    { "need": "Data breach rules in Turkey", "how": "Read Article 12 of Law 6698, then check the authority's current deadlines.", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf", "source": "Official legislation database" }
+  ],
+  "questions": [
+    {
+      "q": "Your website with customer orders is down. What do you do first?",
+      "level": "junior",
+      "listening": "Calm order: check, inform, fix, follow up.",
+      "answer": "I check what is broken and since when, and whether any data is at risk or only the service is down. I tell waiting customers honestly that orders are not working, what they can do instead, such as phone or email, and when I will update them. I contact whoever can fix it, and write down what we try. Once it works, I test an order, tell customers and check for lost ones. Afterwards I note the cause and one change, such as a second way to take orders. The trade-off is time spent talking while you want to fix, so one person fixes and one person talks.",
+      "followups": ["What if you work alone?", "What would you prepare for next time?"],
+      "redflags": ["Says nothing to customers", "Changes things without noting them"]
+    },
+    {
+      "q": "Your largest customer, 40 percent of revenue, gives notice. What do you do?",
+      "level": "mid",
+      "listening": "Facts, cash view, retention and a plan with dates.",
+      "answer": "I talk to them first to learn why and whether anything can change, including the notice period and the handover. Then I recompute cash for the next months without them and find the date we have a problem. I move to cash preservation: stop spending that does not serve the next goal. I put leaders on new and existing customers, and tell the board early. I tell the team what is true, without promising jobs. I review why one customer was that large. The trade-off is moving fast on cost while still keeping the capacity to win new work, so I cut in order of what brings revenue back.",
+      "followups": ["How do you tell the team?", "How would you avoid this next time?"],
+      "redflags": ["Offers a huge discount at once", "Waits to see"]
+    },
+    {
+      "q": "A breach may have exposed customer data. Walk me through the first day.",
+      "level": "senior",
+      "listening": "Containment, evidence, duties, clear roles and honest words.",
+      "answer": "I name an incident commander and stop the harm while preserving evidence. We work out what data, whose and how long. Counsel joins at once, because notice deadlines such as 72 hours under GDPR start when we are aware. We decide who must be told and draft a plain holding statement with what is known and when we update. Staff hear it before the public. I keep a timeline of actions. After containment we find the cause and fix it, and I report to the board. The trade-off is speed against accuracy, so we say what is uncertain rather than guess.",
+      "followups": ["When is the clock started?", "What if you find no evidence of theft?"],
+      "redflags": ["Deletes logs", "Waits weeks to be sure"]
+    },
+    {
+      "q": "How do you prepare for problems you cannot predict?",
+      "level": "mid",
+      "listening": "You reduce fragile points and practise.",
+      "answer": "I cannot predict them, but I can make the company less fragile. I list what would stop us: one person who knows something, one supplier, one account, one server. For the worst three I add a second way. I keep written contacts and steps where they can be reached if systems are down. I test restoring a backup on a schedule. I keep some cash reserve and know the insurance terms. Once a year we rehearse one scenario and fix what confused us. The cost is time and money for events that may never happen, so I choose by how bad and how likely each one is.",
+      "followups": ["What did your last rehearsal show?", "What did you choose not to protect?"],
+      "redflags": ["Relies on one person", "Has never restored a backup"]
+    }
+  ],
+  "resources": [
+    { "kind": "docs", "title": "Small business guide", "url": "https://www.ncsc.gov.uk/collection/small-business-guide", "source": "UK National Cyber Security Centre", "why": "Simple steps that prevent many common problems." },
+    { "kind": "docs", "title": "Ready Business", "url": "https://www.ready.gov/business", "source": "Ready.gov", "why": "Plans and templates for disruption." },
+    { "kind": "docs", "title": "Article 33 GDPR", "url": "https://gdpr-info.eu/art-33-gdpr/", "source": "GDPR text", "why": "The exact wording of the notification duty." },
+    { "kind": "article", "title": "Peacetime CEO, Wartime CEO", "url": "https://a16z.com/peacetime-ceo-wartime-ceo/", "source": "Andreessen Horowitz", "why": "How leading changes when the company is under threat." }
+  ]
+}

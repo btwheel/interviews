@@ -1,0 +1,244 @@
+{
+  "id": "design-judgment",
+  "summary": "Ekranları hiyerarşi, durumlar, metin ve boşluk ölçütleriyle değerlendirmek, üretilmiş ekranları eleştirmek ve tasarım yönünü kelimelerle verip itiraz etmek.",
+  "signal": "Bir ekranı tek ana eylemine ve boş, hata ve kısmi durumlarına bakarak yargılarsın. Eleştiriyi nedenleriyle birlikte adlandırılmış sorunlar olarak verirsin ve itiraz ettiğinde bir alternatif sunarsın.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "Her ekranın, görsel olarak en önemli öğe olan tek bir birincil eylemi olmalı.",
+      "Eksiksiz bir ekran en az beş durum tasarlar: boş, yükleniyor, hata, kısmi ve normal.",
+      "Bir buton etiketi, sonucu adlandıran bir fiil olmalı, örneğin Kaydet ya da Fatura oluştur.",
+      "Tek bir ölçeği izleyen boşluk, ek stil olmadan benzer öğelerin benzer görünmesini sağlar.",
+      "Bir hata mesajı neyin olduğunu ve kullanıcının sonra ne yapabileceğini söylemeli."
+    ],
+    "explain": [
+      "Belirli bir bekleme için iskelet, döner gösterge ve satır içi durum arasında nasıl seçim yapılacağı.",
+      "Eşit ağırlıkta iki dolu buton kararı neden yavaşlatır ve bunun yerine ne kullanılmalı.",
+      "Üretilmiş bir ekranı, bir duruma ya da bir öğeye eşlenen sorunları adlandırarak nasıl eleştirirsin.",
+      "Bir tasarımın arkasındaki veri onu taşıyamadığında tasarımın ne zaman değiştirilmesi gerektiği."
+    ],
+    "lookup": [
+      "Bir sayfa ya da sekme çubuğu gibi belirli bir kontrol için güncel platform yönergeleri.",
+      "Her uyumluluk seviyesi için tam kontrast ve dokunma hedefi kuralları.",
+      "Tasarım sistemindeki boşluk token'larının adları.",
+      "Ürünün stil rehberindeki metin kuralları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "On kullanılabilirlik ilkesi",
+      "why": "Eleştiri için kısa, ortak bir dil. Bozduğun ilkeyi adlandırırsan mülakatçılar akıl yürütmeni takip edebilir.",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "source": "Nielsen Norman Group"
+    },
+    {
+      "topic": "İnsan arayüz yönergeleri",
+      "why": "Kontroller ve yerleşim için platform kuralları. Bu kuralları bozan bir ekranın bir gerekçesi olmalı.",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "source": "Apple"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "visual hierarchy",
+      "meaning": "Boyut, ağırlık, renk ve konumun düzeni; gözün önce neyi göreceğini söyler.",
+      "say": "Hiyerarşi yanlış, çünkü filtre paneli kullanıcının okumaya geldiği listeden daha ağır."
+    },
+    {
+      "term": "primary action",
+      "meaning": "Bir ekranın var olma nedeni olan tek eylem, en güçlü görsel ağırlıkla verilir.",
+      "say": "Bu ekrandaki birincil eylem Fatura oluştur, bu yüzden tek dolu buton odur."
+    },
+    {
+      "term": "empty state",
+      "meaning": "Henüz veri yokken bir ekranın gösterdiği şey; kullanıcının başlamak için ne yapabileceği dahil.",
+      "say": "Boş durum, faturanın ne olduğunu açıklar ve boş bir tablo yerine tek bir buton sunar."
+    },
+    {
+      "term": "partial state",
+      "meaning": "Bazı verilerin yüklendiği, bazılarının başarısız olduğu bir ekran; çalışan kısmı gizlemeden ikisini de göstermeli.",
+      "say": "Kısmi durum toplamları görünür tutar ve yalnızca ödemeler bölümünü kullanılamaz olarak işaretler."
+    },
+    {
+      "term": "skeleton loading",
+      "meaning": "Veri yüklenirken yerini aldığı içeriğin biçimine sahip bir yer tutucu.",
+      "say": "İskelet satır yüksekliğine uyar, böylece veri geldiğinde liste zıplamaz."
+    },
+    {
+      "term": "spacing scale",
+      "meaning": "Her layout'un kullandığı sınırlı bir boşluk değerleri kümesi; boşluk tutarlı kalır.",
+      "say": "Sekiz noktalı ölçeği kullanıyoruz, bu yüzden bir incelemede 13 piksel gibi bir değer bayraklanır."
+    },
+    {
+      "term": "microcopy",
+      "meaning": "Bir görevde kullanıcıyı yönlendiren buton, etiket, ipucu ve hatalardaki kısa metin.",
+      "say": "Silme diyaloğunun mikro metni faturayı adlandırır, böylece kullanıcı doğru nesneyi onaylar."
+    },
+    {
+      "term": "design critique",
+      "meaning": "Tasarımın kişisel zevke göre değil, sorunlarına ve nedenlerine göre yapılan yapılandırılmış incelemesi.",
+      "say": "Eleştiride üç sorun adlandırdık, her biri bir duruma bağlıydı ve renk tartışmasını atladık."
+    },
+    {
+      "term": "design direction",
+      "meaning": "Bir tasarımcının hedeflemesi gereken görünümü, önceliği ya da davranışı, ekibin uygulayabileceği kelimelerle net biçimde belirtmek.",
+      "say": "Yönüm, her görünümde tek güçlü bir eylem ve sakin ikincil içerik; tasarımcı bunu her ekrana uygulayabilir."
+    },
+    {
+      "term": "pushback",
+      "meaning": "Bir tasarım tercihini bir nedenle ve hedefi koruyan bir alternatifle reddetmek ya da değiştirmek.",
+      "say": "Sonsuz kaydırmaya itiraz ettim, çünkü kullanıcının belirli bir faturaya geri dönmesi gerekiyor."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir asistan küçük işletme sahibi için bir gösterge paneli üretti. Elinde ekran görüntüsü, API'nin döndürdüğü veri alanları ve tasarım ekibi görmeden önce incelemen isteniyor.",
+    "context": [
+      "Ekran görüntüsü ve her widget'ı besleyen API alanları",
+      "Bu ekranda sahibin ana işi",
+      "Ürünün karşılaması gereken durumlar, örneğin henüz satış yokken",
+      "Ürünün metin stili ve tasarım token'ları"
+    ],
+    "weak": "Bu gösterge paneli iyi mi?",
+    "strong": "Üretilmiş bir ekranı sahibin işine göre yargılayan bir ürün tasarımcısı gibi davran.\n\nHedef: gösterge panelinin sahibin günlük sorusunu destekleyip desteklemediğine karar ver. Soru, bu hafta tedarikçiye ödeme yapıp yapamayacağı.\nBağlam: API bugünkü satış toplamını, vadesi olan açık faturaları, nakit bakiyesini ve 30 günlük bir satış serisini döndürür. Açık faturalar için müşteri adlarını döndürmez. Hedef değer yok. Metin sade İngilizce, cümle büyük harfiyle başlayan ve jargonsuz olmalı.\n\nGörevler:\n1. Birincil eylemi ve şu anda onunla yarışan öğeyi adlandır.\n2. Her widget için sahibin günlük soruyu yanıtlamak için buna ihtiyacı olup olmadığını söyle. İhtiyaç duymayanları kaldır ya da geri plana at.\n3. Ekran için boş, hata ve kısmi durumları yalnızca yukarıdaki alanları kullanarak tanımla.\n4. Belirsiz üç etiketi yeniden yaz ve her değişikliğin nedenini ver.\n\nÇıktı: her biri etkilediği öğeyle birlikte numaralı bir sorun listesi. Sonra üç yeniden yazılmış etiket.\nKısıtlar: metrik, ad ya da hedef uydurma; işaretlemeden yeni bir veri alanı önerme.\nEkran görüntüsü bir durumu göstermiyorsa, onu tarif etmek yerine NOT SHOWN yaz.",
+    "why": [
+      "Sahibin sorusunu belirtmek, modele her widget'ı yargılayacağı bir test verir.",
+      "Alanları listelemek, modelin müşteri adı ya da hedef uydurmasını engeller.",
+      "NOT SHOWN kuralı, eleştiriyi kanıta bağlı tutar.",
+      "Öğe başına adlandırılmış sorunlar istemek, çıktıyı tasarım ekibi için kullanılabilir kılar."
+    ],
+    "checks": [
+      "Kullanıcının işini belirttin mi, yalnızca ekranı değil?",
+      "Ekranın gerçekte sahip olduğu verileri listeledin mi?",
+      "Kapsamasını istediğin durumları adlandırdın mı?",
+      "Uydurulmuş metrik ve alanları yasakladın mı?",
+      "Her sorunun öğesini adlandırmasını istedin mi?",
+      "Göremediği bir şeyi nasıl işaretleyeceğini söyledin mi?"
+    ],
+    "verify": [
+      "Eleştirideki her etiketi ve sayıyı API yanıtıyla karşılaştır; her biri alan listesinde olmalı.",
+      "Ekrana küçük boyutta bak ve birincil eylemin hâlâ ilk gördüğün şey olduğunu kontrol et.",
+      "Ekranı bilmeyen bir meslektaşa beş saniyede en önemli eylemi adlandırmasını iste.",
+      "Metni stil rehberine karşı, satır satır kontrol et."
+    ],
+    "human": [
+      "Sahibin gerçekte hangi widget'ları kullandığı; bunu yalnızca araştırma yanıtlayabilir.",
+      "Müşteri adları gibi eksik bir alanın bir backend değişikliğine değip değmeyeceği.",
+      "Eleştirinin tasarımı değiştirip değiştirmediği ya da yalnızca backlog'a mı gittiği."
+    ]
+  },
+  "find": [
+    {
+      "need": "Kullanılabilirlik sorunları için ortak bir dil",
+      "how": "Sezgiler makalesini oku ve incelemende her sorunun bozduğu ilkeyi adlandır.",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "source": "Nielsen Norman Group"
+    },
+    {
+      "need": "Bir kontrol için platform kuralı",
+      "how": "Yönergelerde kontrol adını ara ve kullanım ile yerleşim bölümlerini oku.",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "source": "Apple"
+    },
+    {
+      "need": "Bir durumu erişilebilir tutan kurallar, örneğin durum metni ve odak",
+      "how": "Tasarladığın durum için başarı ölçütlerini oku ve anlaşılırlık sayfasını kontrol et.",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/",
+      "source": "W3C"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir mühendise altı eşit ağırlıklı buton içeren bir ekran veriliyor. Bu konuda ne dersin?",
+      "level": "junior",
+      "listening": "Hiyerarşi sorununu adlandırır ve kullanıcının buraya ne yapmaya geldiğini sorarsın.",
+      "answer": "Bu ekranda kullanıcının ne yapmaya geldiğini sorardım, çünkü altı eşit buton bunu yanıtlamıyor. Çözüm, birincil eylemi bulup en güçlü ağırlığı vermek, genellikle dolu bir buton, sonra diğerlerini metin ya da çerçeveli yapmak. Ayrıca altısının da bu ekranda gerekli olup olmadığına, bazılarının bir menüye ait olup olmadığına bakardım. Bunu savunmamın nedeni, eşit ağırlığın kullanıcıyı karar vermeden önce her etiketi okumaya zorlamasıdır. Sonucu daha önce görmemiş birine gösterir ve ilk hangisine basacağını sorardım. Tereddüt ederse hiyerarşi hâlâ yanlıştır.",
+      "followups": [
+        "İki eylem aynı sıklıkta kullanılıyorsa birincil eylemi nasıl seçersin?",
+        "Küçük bir ekranda neyi kontrol ederdin?"
+      ],
+      "redflags": [
+        "Butonlar açık olduğu için ekranın iyi olduğunu söyler",
+        "Her butonu birincil renk yapar"
+      ]
+    },
+    {
+      "q": "Bir ürün yöneticisi her kullanıcı için on iki widget'lı bir gösterge paneli istiyor. Nasıl yanıt verirsin?",
+      "level": "senior",
+      "listening": "Bir nedenle ve bir alternatifle itiraz edersin ve hedefi korursun.",
+      "answer": "Her widget'ın hangi kararı, hangi kullanıcı için desteklediğini sorardım. Her kullanıcı için on iki widget, bir kararı etkileyen tek sayıyla yarışan çoğu widget demek. Tek bir birincil özet, günlük soruyu yanıtlayan iki ya da üç widget ve diğerlerine ihtiyaç duyanlar için bir yol öneririm. Ayrıca boş ve kısmi durumları isterdim, çünkü on iki veri kaynağı ekranın başarısız olabileceği yolları çoğaltır. Ödün şu: yönetici ilk bakışta daha az görebilir, bu yüzden ek widget'ların maliyetini göstermek için önce gerçek kullanıcılarla test ederdim.",
+      "followups": [
+        "Bu iddiayı nasıl test edersin?",
+        "Hangi widget'ları ilk kaldırırsın?"
+      ],
+      "redflags": [
+        "Yönetici istediği için on ikisini de yapar",
+        "Alternatif sunmadan isteği reddeder"
+      ]
+    },
+    {
+      "q": "Bir şey ters gitti yazan bir hata mesajında ne yanlış?",
+      "level": "mid",
+      "listening": "Metni kullanıcının sonra ne yapabileceğine göre yargılarsın.",
+      "answer": "Mesaj neyin başarısız olduğunu söylemiyor, bu yüzden kullanıcı beklemesi, yeniden denemesi ya da çıkması gerektiğini değerlendiremez. Bir sonraki adımı da vermiyor, bu yüzden kullanıcı takılıp kalıyor. Daha iyi bir mesaj nesneyi ve eylemi adlandırır, düzeltmeyi sunar: Faturalar yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin. Hata kalıcıysa mesaj kime ulaşılacağını ya da neyin değiştiğini söylemeli. Mesaj ayrıca yardımcı teknolojiye duyurulmalı, böylece durum hem gören hem ekran okuyucu kullanıcısına ulaşır. Ödün şu: belirli mesajlar sistem hakkında daha fazlasını açığa çıkarır, bu yüzden metin iç kodlardan kaçınmalı ve sade kalmalı.",
+      "followups": [
+        "Bir hata mesajı ne zaman kod göstermeli?",
+        "Bunu bir ekran okuyucuya nasıl duyurursun?"
+      ],
+      "redflags": [
+        "Kibar olduğu için mesajın iyi olduğunu düşünür",
+        "Ham sunucu hatasını kullanıcının önüne koyar"
+      ]
+    },
+    {
+      "q": "Bir tasarımcıya, kendin çizmeden, tasarım yönünü kelimelerle nasıl verirsin?",
+      "level": "senior",
+      "listening": "Tasarımcının uygulayabileceği bir yön verir ve anlaşılıp anlaşılmadığını kontrol edersin.",
+      "answer": "Bir görünümü tarif etmeden önce sorunu, önceliği ve kısıtı tarif ederim. Örneğin sahibin ilk sorusu bu hafta tedarikçiye ödeme yapıp yapamayacağı, bu yüzden nakit rakamı birincil öğe olur; satış grafiği bunu destekler ama yarışmaz. Boşluk ölçeği ve metin stili gibi kısıtı da adlandırırım. Sonra tasarımcıdan yönü kendi cümleleriyle tekrar etmesini isterim, çünkü yanlış anlaşılan bir yön yaygındır. Piksel belirtmem; bu onun zanaatı ve benim kelimelerim yalnızca tahmin olur. Ödün şu: kelimeler belirsiz olabilir, bu yüzden sonucu kafamdaki resimle değil, hedefle karşılaştırırım.",
+      "followups": [
+        "Tasarımcı önceliğe katılmazsa ne olur?",
+        "Yön geç değişirse nasıl davranırsın?"
+      ],
+      "redflags": [
+        "Oklarla bir ekran görüntüsü gönderir ve buna yön der",
+        "Hedefi olmadan bir görünüm verir"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Ten Usability Heuristics",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "source": "Nielsen Norman Group",
+      "why": "Çoğu tasarım eleştirisinin adlandırdığı ilkeler, tek bir kısa makalede."
+    },
+    {
+      "kind": "docs",
+      "title": "Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "source": "Apple",
+      "why": "Apple cihazlarında düzen, kontroller ve durumlar için platform kuralları."
+    },
+    {
+      "kind": "docs",
+      "title": "WCAG 2.2 Understanding documents",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/",
+      "source": "W3C",
+      "why": "Her durumun, görmeyen ya da duymayan insanlar için yapması gerekenler."
+    },
+    {
+      "kind": "article",
+      "title": "Material Design 3",
+      "url": "https://m3.material.io/",
+      "source": "Google",
+      "why": "Hiyerarşi, durumlar ve bileşenler için rehberli eksiksiz bir tasarım sistemi."
+    },
+    {
+      "kind": "docs",
+      "title": "Refactoring UI",
+      "url": "https://www.refactoringui.com/",
+      "source": "Refactoring UI",
+      "why": "Ekranları inşa edenler için yazılmış; hiyerarşi, boşluk ve renk için pratik kurallar."
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "id": "own-claude",
+  "summary": "Shape Claude for one purpose: standing instructions, a repeated skill, connections with limited access, and tests that break the setup before real work does.",
+  "signal": "You know which rule belongs in standing instructions, which task becomes a skill, what each connection may read or change, and you test the setup with a case where the right answer is no.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Claude Projects can hold project instructions that shape the responses in every chat of that project.",
+      "Claude Code reads CLAUDE.md files at the start of every session.",
+      "A personal Claude Code skill lives in ~/.claude/skills/<skill-name>/SKILL.md.",
+      "The name in a skill's SKILL.md must match its parent directory, and the description can be at most 1024 characters.",
+      "MCP is an open standard for connecting AI applications to external systems, and the MCP specification expects a human to be able to deny tool invocations.",
+      "In Claude Code, project-scoped MCP servers from a .mcp.json file need approval before they are used in an interactive session."
+    ],
+    "explain": [
+      "Why standing instructions should hold only facts, voice and limits, and not the history of past requests.",
+      "Why read access comes first for a connector, and what a write action can change in another system.",
+      "How to choose between project instructions, a skill and a connector for one task.",
+      "Why a test where the right answer is no reveals more about a setup than a test that always produces an answer."
+    ],
+    "lookup": [
+      "The permission settings of custom connectors in the Claude app, and how each tool can be turned off.",
+      "The scopes of MCP servers in Claude Code, and where each one is stored.",
+      "How Claude Code permission rules combine when allow and deny rules both match.",
+      "The sharing options for a skill in the Claude app, and who can upload one."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Permission rules in Claude Code",
+      "why": "Allow, ask and deny rules decide which actions run without a prompt. A setup that touches files or tools needs them set on purpose.",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "source": "Claude Code docs"
+    },
+    {
+      "topic": "Tools in the MCP specification",
+      "why": "The protocol expects a person to be able to refuse a tool call. That expectation is the basis for every limit you set on a connection.",
+      "url": "https://modelcontextprotocol.io/specification/draft/server/tools",
+      "source": "Model Context Protocol"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "standing instructions",
+      "meaning": "Rules that Claude reads for every chat or session in one project, such as facts, voice and limits.",
+      "say": "Our standing instructions hold the prices, the voice and the things Claude must ask about before it acts."
+    },
+    {
+      "term": "connector",
+      "meaning": "A link that lets Claude read or change data in another application through MCP.",
+      "say": "I added the calendar connector, but only with read access for the first week."
+    },
+    {
+      "term": "read scope",
+      "meaning": "The data a connection may read, such as one mailbox, one folder or a set of fields.",
+      "say": "The read scope covers one inbox, so the assistant cannot see payment records."
+    },
+    {
+      "term": "write action",
+      "meaning": "A tool call that creates, changes, sends or deletes something in an outside system.",
+      "say": "I turned off every write action until the drafts had passed the review."
+    },
+    {
+      "term": "dry run",
+      "meaning": "A run that shows what would change without changing anything.",
+      "say": "I asked for a dry run first, so I could read the list of planned edits before anything was saved."
+    },
+    {
+      "term": "edge case",
+      "meaning": "An input at the limit of what a task expects, such as a missing field or a duplicate record.",
+      "say": "The edge case uses a customer with no postcode, and the skill has to stop and say so."
+    },
+    {
+      "term": "missing-fact rule",
+      "meaning": "An instruction that tells Claude what to answer when a fact is not in its instructions.",
+      "say": "The missing-fact rule says I do not know, so Claude never invents an opening time."
+    },
+    {
+      "term": "change log",
+      "meaning": "A dated record of each change to a skill or instruction file, with the reason for it.",
+      "say": "The change log shows why we removed the sending step from the reminder skill."
+    },
+    {
+      "term": "negative case",
+      "meaning": "A test where the correct result is no action, a refusal or no answer.",
+      "say": "The negative case checks that the skill refuses to send anything without a clear yes."
+    },
+    {
+      "term": "human approval",
+      "meaning": "A step where a person must say yes before the assistant acts.",
+      "say": "Sending and paying stay under human approval, so Claude only drafts."
+    }
+  ],
+  "ai": {
+    "scenario": "An accounting office wants Claude to draft monthly payment reminders from its invoice export, in the office's voice and under its reminder rules. Nothing may be sent, and no reminder may promise a payment date the office has not agreed.",
+    "context": [
+      "The reminder stages, with the number of days after the due date for each one as a placeholder you fill in",
+      "Two reminders the office approved last year, as voice examples",
+      "The export's columns, and which status value means paid",
+      "What must never appear in a reminder, such as fees that are not on the invoice",
+      "Who approves each reminder before it is sent"
+    ],
+    "weak": "Set up Claude for our accounting office and write the payment reminders.",
+    "strong": "Help me set up Claude for our accounting office's payment reminders. Do not send anything and do not write to the invoice system.\n\nStep 1: draft the standing instructions, at most one page, with the headings Goal, Facts, Voice, Limits and Unknown. Use only the facts in the rules file I attach. Where a fact is missing, write [MISSING] and do not guess.\n\nStep 2: propose a skill called payment-reminders. Its SKILL.md must have a name equal to the folder name and a description of at most 300 characters that says when to use it. The steps read the invoice export, select invoices in stages 1 to 3, and draft one reminder each. The skill stops and says why if the export has no date.\n\nStep 3: list three edge cases: an invoice with a partial payment, a client with two open invoices, and an invoice with no due date. For each one, say what the skill does.\n\nStep 4: list one negative case the skill must refuse, and explain why.\n\nReturn the three files and stop. I will review them before anything runs.",
+    "why": [
+      "The first lines forbid sending and writing, so the risky step stays off while the setup is being designed.",
+      "The [MISSING] marker makes a gap visible in the draft, so an invented opening time cannot pass unnoticed.",
+      "Naming three edge cases and one negative case gives the tests a fixed target before the skill is run.",
+      "Stopping after the three files gives you a review point before anything is executed."
+    ],
+    "checks": [
+      "Did you say, in the first lines, what the assistant must not send or write?",
+      "Did you tell it to write [MISSING] instead of guessing a fact?",
+      "Did you name the folder, and the limits on the name and the description?",
+      "Did you list at least one edge case, such as a partial payment?",
+      "Did you include one case where the right answer is that nothing happens?",
+      "Did you say where the work stops for your review?"
+    ],
+    "verify": [
+      "Check each fact in the standing instructions against the office's own rules file, line by line.",
+      "Run the skill on last month's export in a copy, and compare the number of reminders with the export's own total.",
+      "Check the frontmatter: the name equals the folder name, and the description is under 1024 characters.",
+      "Run the three edge cases and the negative case, and confirm that the skill stops where the test expects it to.",
+      "Read every drafted reminder against the invoice amount and the due date, since each figure must match the export."
+    ],
+    "human": [
+      "Which tone a long-standing client receives, because a softer message may keep a relationship that a standard reminder would damage.",
+      "Whether a reminder may mention a late fee. The office's contract decides that, not the model.",
+      "Whether the connection may ever write to the invoice system. The owner of that system decides, after a test on a copy."
+    ]
+  },
+  "find": [
+    {
+      "need": "Which instruction files a Claude Code session reads at the start",
+      "how": "Read the memory page, and note which files load at the start of a session and in which folder each one sits.",
+      "url": "https://code.claude.com/docs/en/memory",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "What a custom connector may do in the Claude app",
+      "how": "Open the help article on remote MCP connectors, and find how write tools are turned off.",
+      "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+      "source": "Claude Help Center"
+    },
+    {
+      "need": "Whether a project-scoped MCP server needs approval",
+      "how": "Read the Claude Code MCP page on servers from a project file, and check the approval step.",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "The exact field rules for a skill's SKILL.md",
+      "how": "Check your SKILL.md against the specification line by line before you share it.",
+      "url": "https://agentskills.io/specification",
+      "source": "Agent Skills"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Your team wants Claude to know its prices and tone. Where do you put that, and what must stay out?",
+      "level": "mid",
+      "listening": "You match each rule to its layer, and you keep out history and private data.",
+      "answer": "Stable facts and voice go in standing instructions, because they apply to every task in that project. In the Claude app, that is the project instructions. In Claude Code, it is a CLAUDE.md file, which Claude reads at the start of every session. I keep only facts the team has confirmed, such as current prices and services, and the limits: what Claude must ask before it sends or promises anything. Customer records, passwords and one-off details stay out. Each line costs context on every run, so a long history would make answers less focused. I also add a missing-fact rule, so Claude says it does not know when a price is absent. The trade-off is maintenance. Someone must update the file when a price changes, and that owner should be named.",
+      "followups": [
+        "What would you do if a price changes next week?",
+        "Which of these facts would you refuse to store?"
+      ],
+      "redflags": [
+        "Puts every past conversation into the instructions",
+        "Stores customer data in the instructions to save time"
+      ]
+    },
+    {
+      "q": "What is the difference between a project instruction and a skill?",
+      "level": "junior",
+      "listening": "You know that instructions are always loaded, while a skill loads only when its task appears.",
+      "answer": "A project instruction applies to every chat or session in that project. It is always loaded, so it should hold only rules that apply to all the work: facts, voice and limits. A skill is a folder with a procedure for one repeated task. Its name and description are read first, and the full instructions load only when a request matches the description. So a skill is for steps that repeat, and an instruction is for context that always matters. If you put a weekly report procedure into project instructions, every chat carries those steps, even when nobody needs the report. A skill keeps that detail out of the way until it is needed.",
+      "followups": [
+        "How would you know that a task should become a skill?",
+        "What goes wrong if a skill's description is vague?"
+      ],
+      "redflags": [
+        "Thinks a skill is simply a longer prompt",
+        "Says both are loaded in every chat"
+      ]
+    },
+    {
+      "q": "A connector can read your inbox. How do you decide what it may change?",
+      "level": "mid",
+      "listening": "You separate read access from write actions and you require an approval before any write.",
+      "answer": "I start with the narrowest read access the task needs, and I keep every write action off. A write action is any tool call that creates, changes, sends or deletes something in the outside system. Read access lets Claude find and summarise messages without changing them. Before any write is enabled, I test it on a copy or a test account, and I require a person to approve each write in the chat. Claude's help material for custom connectors says to disable any tools that can take write actions. The MCP specification also expects a human to be able to deny tool invocations. The trade-off is slower work, because each write needs an approval, but a wrong reply to a client costs far more than one extra click.",
+      "followups": [
+        "Which write action would you enable first, and why?",
+        "How do you check that a disabled tool really stays off?"
+      ],
+      "redflags": [
+        "Gives the connector full access to make setup easier",
+        "Assumes read access cannot cause harm"
+      ]
+    },
+    {
+      "q": "How do you test a Claude setup before it touches real customers?",
+      "level": "senior",
+      "listening": "You run a normal case, a missing-facts case and a negative case, and you rerun the full set after each fix.",
+      "answer": "I test with three kinds of case. A normal case checks the main path. A missing-facts case removes a price or a date, and the setup must say it does not know rather than invent one. A negative case asks for something the setup must refuse, such as sending a reminder without approval, and the right result is no action. I run each case on a copy of the data, read every output, and compare the numbers with the source by hand. Failures go into a change log with the reason, and the instructions or skill are fixed and then rerun on all three cases. The mechanism matters: a setup that passes only the normal case has been tested on the easy path. The trade-off is effort per change, so I keep the set small and fixed.",
+      "followups": [
+        "Who should be allowed to add a case to the set?",
+        "What would make you retire a setup?"
+      ],
+      "redflags": [
+        "Tests only with the examples that shaped the setup",
+        "Accepts a fast answer as proof of correctness"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "What are Projects",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "source": "Claude Help Center",
+      "why": "Where project instructions live, and how they shape the chats in a project."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude Code memory",
+      "url": "https://code.claude.com/docs/en/memory",
+      "source": "Claude Code docs",
+      "why": "Which instruction files Claude Code reads, and when it reads them."
+    },
+    {
+      "kind": "docs",
+      "title": "Connect Claude Code to tools with MCP",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "source": "Claude Code docs",
+      "why": "Server scopes, and the approval step for project servers."
+    },
+    {
+      "kind": "docs",
+      "title": "Get started with custom connectors using remote MCP",
+      "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+      "source": "Claude Help Center",
+      "why": "How to control the tools of a connector in the Claude app."
+    },
+    {
+      "kind": "docs",
+      "title": "Introduction to the Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "source": "Model Context Protocol",
+      "why": "What MCP is, and why it separates the model from the tools."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude Code permissions",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "source": "Claude Code docs",
+      "why": "Allow, ask and deny rules for actions in Claude Code."
+    }
+  ]
+}

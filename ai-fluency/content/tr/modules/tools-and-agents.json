@@ -1,0 +1,250 @@
+{
+  "id": "tools-and-agents",
+  "summary": "Sohbet, araçlı asistanlar ve agent'lar: her birinin ne yaptığı, agent döngüsünün nasıl işlediği ve sabit bir iş akışının ne zaman daha iyi seçim olduğu.",
+  "signal": "Cevap veren bir modeli eylem yapan bir modelden ayırırsın. Bir döngünün ihtiyaç duyduğu yetkileri adlandırırsın ve hiç agent kurmamanın ne zaman doğru olduğunu bilirsin.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Bir sohbet modeli, konuşmadaki metinden cevap verir. Bir araç bağlanmadıkça dosyalarını okuyamaz ya da mesaj gönderemez.",
+      "Bir araç çağrısı, modelin yazdığı yapılandırılmış bir istektir. Uygulama bunu alır, çalıştırıp çalıştırmamaya karar verir ve sonucu döndürür.",
+      "Bir agent bu döngüyü tekrarlar, her sonucu bağlama geri verir; hedef karşılanana ya da bir adım sınırı durdurana kadar.",
+      "Her sonuç context window içinde kalır, bu yüzden uzun bir çalışma ilerledikçe yavaşlar ve pahalılaşır.",
+      "Model Context Protocol, tek bir araç sunucusunun birden fazla AI istemcisine hizmet etmesini sağlayan açık bir standarttır."
+    ],
+    "explain": [
+      "Sabit bir iş akışının açık bir agent'tan neden çoğu zaman daha güvenli olduğu ve açık agent'ın karşılığında ne sağladığı.",
+      "Her aracın açıklamasının, modelin onu doğru çağırıp çağırmayacağına neden karar verdiği.",
+      "Bir sandbox neyi durdurur, örneğin bir klasörün dışına yazmayı, ve neyi değerlendiremez, örneğin gönderilen bir mesajın doğru olup olmadığını.",
+      "Paralel agent'lar arasında bir görevi, çıktıları çakışmadan birleştirilebilecek şekilde nasıl bölersin."
+    ],
+    "lookup": [
+      "Bir satıcının araç kullanım API'sinin tam istek ve yanıt alanları.",
+      "Belirli bir agent ürününün güncel hız sınırları ve çalıştırma başına maliyetleri.",
+      "Bugün hangi MCP sunucuları var ve hangi istemciler bunları destekliyor.",
+      "Her kodlama ya da ofis asistanının varsayılan izin modu."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Araç kullanımı, adım adım",
+      "why": "İstek ve sonuç döngüsü, araç kullanan her asistanın temelidir. Bunu sade biçimde açıklamak güçlü bir işarettir.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "source": "Claude API docs"
+    },
+    {
+      "topic": "Model Context Protocol kavramları",
+      "why": "Bir sunucu araçlar, kaynaklar ve prompt'lar sunar. Mülakatçılar, hangisinin bir göreve uyduğunu bilip bilmediğini test eder.",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "source": "Model Context Protocol"
+    },
+    {
+      "topic": "Alt agent'lar ve kapsamları",
+      "why": "Bir ana agent, sınırlı bir görevi kendi bağlamı olan bir alt agent'a verir. Güvenli paralel çalışmanın temeli budur.",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "source": "Claude Code docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "agent loop",
+      "meaning": "Bir modelin bir eylem önerdiği, bir harness'in onu çalıştırdığı ve sonucun modele döndüğü döngü.",
+      "say": "Agent döngüsünün doğal bir sonu yoktur, bu yüzden bir adım sınırı ve bir hedef kontrolü koyarım."
+    },
+    {
+      "term": "tool call",
+      "meaning": "Modelin belirli argümanlarla adlandırılmış bir fonksiyonu çalıştırma yönündeki yapılandırılmış isteği.",
+      "say": "Model dosyayı okumak için bir araç çağırdı, ama aracı çalıştıran model değil, bizim uygulamamızdı."
+    },
+    {
+      "term": "harness",
+      "meaning": "İstekleri gönderen, araçları çalıştıran ve sınırları uygulayan uygulama kodu.",
+      "say": "Güvenliğin çoğu prompt'ta değil, harness'te durur."
+    },
+    {
+      "term": "MCP",
+      "meaning": "Bir araç sunucusunun araçlar, kaynaklar ve prompt'lar sunduğu, AI istemcilerine açık bir protokol.",
+      "say": "Depoyu bir MCP sunucusuna sardık, böylece iki farklı asistan onu kullanabiliyor."
+    },
+    {
+      "term": "tool description",
+      "meaning": "Modele bir aracın ne zaman doğru seçim olduğunu söyleyen ad ve metin.",
+      "say": "Asistan yanlış aracı seçti, bu yüzden açıklamasını tek ve net bir kullanımla yeniden yazdım."
+    },
+    {
+      "term": "permission",
+      "meaning": "Bir aracın bir kişiye sormadan çalışıp çalışamayacağına karar veren kural.",
+      "say": "Okumalara varsayılan olarak izin verilir, her gönderme için açık bir izin gerekir."
+    },
+    {
+      "term": "sandbox",
+      "meaning": "Bir çalıştırmanın belirli klasörler ya da ağ gibi neye dokunabileceğini sınırlayan bir ortam.",
+      "say": "Sandbox, proje dışına yazmayı durdurur, ama bir mesajın içeriğini kontrol etmez."
+    },
+    {
+      "term": "human checkpoint",
+      "meaning": "Çalıştırmanın, bir kişi sonucu inceleyene kadar durduğu bir nokta.",
+      "say": "Taslaklar bir kontrol noktasında durur ve ben listeyi onaylayana kadar hiçbir şey gönderilmez."
+    },
+    {
+      "term": "subagent",
+      "meaning": "Bir ana agent'ın kendi bağlamı ve dar bir görevle başlattığı yardımcı bir agent.",
+      "say": "Araştırma alt agent'ına yalnızca kaynaklar klasörünü verdim, bu yüzden özeti değiştiremez."
+    },
+    {
+      "term": "context window",
+      "meaning": "Araç sonuçları dahil, bir modelin tek bir istekte okuyabildiği metin miktarı.",
+      "say": "Çalışma bağlam sınırına ulaştı, bu yüzden bulguları özetleyip yeni bir oturum başlattım."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir lojistik koordinatörü, geçen hafta teslim penceresini kaçıran sevkiyatların, etkilenen her müşteri için bir taslak bildirimin ve listeyi kontrol edene kadar hiçbir şeyin gönderilmemesini istiyor. Asistan paylaşılan sürücüyü ve kargo dışa aktarımını okuyabilir, ama e-posta gönderemez.",
+    "context": [
+      "Dışa aktarma dosyası, sütunları ve bir geç satırı tanımlayan kural",
+      "Bağlı olan araçlar ve her birinin yapabilecekleri",
+      "Gönderme ya da silme gibi, önce bir kişinin gerektireceği eylemler",
+      "Bildirim şablonu ve şirketin kullandığı ton",
+      "Tamamlanmanın görünümü; bir satır eşleşmediğinde neyin raporlanacağı dahil"
+    ],
+    "weak": "Geç sevkiyatları bul ve müşterilere e-posta gönder.",
+    "strong": "Hedef: geçen hafta teslim sözü verilen pencereyi kaçıran her sevkiyatı listele ve etkilenen her müşteri için bir bildirim taslağı yaz. Hiçbir şey gönderme.\n\nBağlam:\n- Kargo dışa aktarımı paylaşılan sürücüde shipments_week.csv adıyla duruyor. Bir satır, delivered_at değeri promised_by değerinden sonra olduğunda geçtir. delivered_at değeri boş olan satır hâlâ yoldadır ve geç sayılmaz.\n- Sürücüyü ve elektronik tabloyu okuyabilirsin. E-posta gönderemez, dışa aktarımı düzenleyemez ve dosya silemezsin.\n- templates/late-notice.md'deki bildirimi kullan. Tonunu koru: bir özür, dışa aktarımın belirttiği şekliyle nedenle ilgili bir cümle ve sonraki adımla ilgili bir cümle.\n\nAdımlar halinde çalış ve her adımdan sonra dur:\n1. Dışa aktarımı oku ve bana kaç satırın geç, kaçının yolda olduğunu söyle.\n2. Geç satırları order_id, customer, promised_by ve delivered_at sütunlarıyla bir tablo olarak göster.\n3. Hiçbir şey yazmadan önce onayımı bekle.\n4. Onayımdan sonra her satır için bir taslağı, yeni bir klasör olan drafts-week içine yaz.\n\nBir müşteri adı birden fazla hesapla eşleşirse satırı işaretle ve tahmin yürütme. Dışa aktarımın belirtmediği bir neden uydurma.\nSonunda raporla: sayımlar, taslak sayısı ve işaretlediğin satırlar.",
+    "why": [
+      "Dışa aktarımı okuyup 1. adımda durmak, senin kendi elektronik tablonda bir filtreyle kontrol edebileceğin bir sayım verir.",
+      "İzin satırı asistanın yapamayacağı şeyi söyler; bu yüzden gönderme adımı hiçbir zaman varsayılmaz.",
+      "'Neden uydurma' ifadesi, gecikme bildirimlerindeki yaygın uydurmayı durdurur.",
+      "Belirsiz müşterileri işaretlemek, bir tahmini bir kişinin karar verebileceği bir listeyle değiştirir."
+    ],
+    "checks": [
+      "Hangi araçların kullanılabileceğini ve hangilerinin kullanılamayacağını, özellikle göndermeyi, söyledin mi?",
+      "Geç satırı tanımladın mı, böylece model kendi kuralını seçmez?",
+      "Taslaklar yazılmadan önce bir kontrol noktası istedin mi?",
+      "Çalışmanın kullandığı dosyayı ve şablonu adlandırdın mı?",
+      "Eşleşmeyen satırlarla ne yapılacağını söyledin mi?",
+      "Elektronik tablonda bir filtreyle kontrol edebileceğin bir çıktı istedin mi?"
+    ],
+    "verify": [
+      "Dışa aktarımı kendin delivered_at değeri promised_by değerinden sonra olacak şekilde filtrele ve sayıyı asistanın sayısıyla karşılaştır.",
+      "İki taslak aç ve sipariş numarasını ve tarihi tablodaki satırla karşılaştır.",
+      "Gönderilmiş klasörüne bak: çalıştırmadan sonra yeni bir mesaj olmamalı.",
+      "Taslaklarda her neden cümlesini ara ve dışa aktarımın o nedeni belirttiğini doğrula."
+    ],
+    "human": [
+      "Bazı geç siparişler bir kişinin ele aldığı bilinen istisnalar olduğu için, belirli bir müşterinin hiç bildirim alıp almayacağı.",
+      "Özürün neyi vaat ettiği. Yalnızca teslimat ekibi bir iade ya da yeni bir tarih için söz verebilir.",
+      "İlk gönderim. Toplu gönderim çıkmadan önce her taslağı kendin oku."
+    ]
+  },
+  "find": [
+    {
+      "need": "Protokolde bir sunucu, bir istemci ve bir aracın ne olduğu",
+      "how": "Herhangi bir sunucuyu bağlamadan önce girişi ve kavramlar sayfasını oku.",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "source": "Model Context Protocol"
+    },
+    {
+      "need": "Bir model bir aracı nasıl ister ve sonuç nasıl geri gelir",
+      "how": "Araç kullanımına genel bakışı oku ve bir isteği ile bir sonucu baştan sona takip et.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "source": "Claude API docs"
+    },
+    {
+      "need": "Bir kodlama asistanında izinler ve sandboxing nasıl çalışır",
+      "how": "İzinler sayfasını oku ve ilk çalıştırmadan önce izin ver ve reddet kurallarını ayarla.",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "Bir agent nedir, sabit bir iş akışıyla karşılaştırıldığında",
+      "how": "Satıcının agent'lar üzerine rehberini oku, sonra bir dizi sabit adımın işi görüp görmeyeceğine karar ver.",
+      "url": "https://platform.openai.com/docs/guides/agents",
+      "source": "OpenAI API docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir sohbet botu, araçlı bir asistan ve bir agent arasındaki fark nedir?",
+      "level": "mid",
+      "listening": "Üç düzeyi pazarlama adlarına göre değil, döngünün ne yaptığına göre ayırırsın.",
+      "answer": "Bir sohbet botu, önündeki metinden cevap verir. Araçlı bir asistan, bir arama ya da bir elektronik tablonun okunması gibi adlandırılmış bir fonksiyonu da çağırabilir ve sonucu cevabında kullanabilir. Bir agent bir adım daha ileri gider. Bir sonraki eylemi seçer, çalıştırır, sonucu okur ve hedef karşılanana ya da bir sınır durdurana kadar tekrarlar. Bunları ayıran mekanizma döngüdür. Ödün kontroldür. Her düzeyde model daha fazla erişim ve hata için daha fazla yol kazanır; bu yüzden işi yapan en düşük düzeyi seçer ve geri alınamayacak her şeyden önce bir kontrol noktası koyarım.",
+      "followups": [
+        "Hangi durumda hiç agent kurmayı reddederdin?",
+        "Bir adım sınırı neye karşı korur?"
+      ],
+      "redflags": [
+        "Her AI özelliğine agent der.",
+        "Modelin aracı kendisinin çalıştırdığını söyler."
+      ]
+    },
+    {
+      "q": "Bir müşteri destek ekibi, iadeleri baştan sona yöneten bir agent istiyor. Kapsamını nasıl belirlersin?",
+      "level": "senior",
+      "listening": "Kuralları yargıdan ayırır ve bir hatanın pahalı olduğu yere insanı koyarsın.",
+      "answer": "Önce hangi kısmın yargı, hangi kısmın kural olduğunu sorarım. Bir siparişi aramak, iade politikasını kontrol etmek ve tutarı hesaplamak kurala dayanır; bunları bir araç yapabilir. Bir istisnayı onaylamak ya da parayı ödemek sonuçları olan bir karardır; bu adımı bir kişi tutar. Agent'a siparişlere ve politikaya okuma erişimi, iadeler için bir taslak eylem ve bir destek liderinin onayladığı bir kontrol noktası verirdim. Sonra hiçbir şeyi genişletmeden önce, taslakların ne sıklıkla değişiklik gerektirdiğini ölçerdim. Bedeli hızdır. Her kontrol noktası zaman alır, ama yanlış bir iade pahalı ve geri alınması zordur; bu yüzden taslaklardaki hata oranı bilinene kadar bu maliyete katlanırım.",
+      "followups": [
+        "Kontrol noktasının kaldırılabileceğini hangi ölçü gösterirdi?",
+        "Politikanın kapsamadığı bir iadeyi nasıl ele alırsın?"
+      ],
+      "redflags": [
+        "Agent'a ilk günden ödeme yetkisi verir.",
+        "Agent'ın ne yapmasına izin verildiğini söyleyemez."
+      ]
+    },
+    {
+      "q": "Bir araç çağrısı nedir?",
+      "level": "junior",
+      "listening": "Eylemin nerede gerçekleştiğini bilirsin, bu da kontrolün nerede durması gerektiğini söyler.",
+      "answer": "Bir araç çağrısı, modelden gelen yapılandırılmış bir istektir. Bir fonksiyonu adlandırır ve argümanları verir; örneğin okunacak dosyanın adını. Model fonksiyonu kendisi çalıştırmaz. Uygulama isteği alır, aracın izinli olup olmadığını kontrol eder, çalıştırır ve sonucu konuşmaya geri gönderir. Model bu sonucu bir sonraki adımında kullanır. Bu pratikte önemlidir, çünkü izinleri uyguladığın, neyin olduğunu kaydettiğin ve kötü giden bir çalışmayı durdurduğun yer uygulamadır. Bunu biliyorsan, bir güvenlik kontrolünün nerede durması gerektiğini söyleyebilirsin.",
+      "followups": [
+        "Her çağrıyı nerede kaydederdin?",
+        "Araç bir hata döndürdüğünde ne olur?"
+      ],
+      "redflags": [
+        "Modelin kendi makinesinde kod çalıştırdığına inanır.",
+        "İzinlerin nerede uygulandığını adlandıramaz."
+      ]
+    },
+    {
+      "q": "Asistan başına tek bir özel entegrasyon yazmakla karşılaştırıldığında Model Context Protocol ne ekler?",
+      "level": "mid",
+      "listening": "Yeniden kullanım faydasını ve bununla gelen yeni riski adlandırırsın.",
+      "answer": "MCP, istemciler, yani asistanlar ile araçları, kaynakları ve prompt'ları sunan sunucular arasında ortak bir protokoldür. Faydası yeniden kullanımdır. Bir ekip sipariş sistemi için bir sunucu yazar ve protokolü konuşan her istemci, uygulama başına ayrı bir entegrasyon yerine bunu kullanabilir. Tek başına araçları daha güvenli yapmaz. Bir sunucu bir silme eylemi sunabilir, bu yüzden izinlerin yine tasarlanması gerekir. Ayrıca sunucuyu kimin yazdığını, neye erişebildiğini ve araç açıklamalarının doğru olup olmadığını kontrol ederim; çünkü model bir araç seçerken bu açıklamalara güvenir. Bedeli, çalıştırılıp güvenliği sağlanması gereken bir bileşen daha olmasıdır.",
+      "followups": [
+        "MCP'de bir araç ile bir kaynak arasındaki fark nedir?",
+        "Şirketinizde bir sunucuyu kimin yayımlamasına izin verilmeli?"
+      ],
+      "redflags": [
+        "MCP'nin her eylemi güvenli yaptığını söyler.",
+        "Protokolü bir model ya da bir satıcı ürünüyle karıştırır."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Model Context Protocol introduction",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "source": "Model Context Protocol",
+      "why": "Sunucuların, istemcilerin ve aralarında alışveriş yapılan şeylerin resmi açıklaması."
+    },
+    {
+      "kind": "docs",
+      "title": "Tool use overview",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "source": "Claude API docs",
+      "why": "Araç kullanan asistanların ortak olarak kullandığı istek ve sonuç döngüsü."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude Code permissions",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "source": "Claude Code docs",
+      "why": "İzin ver ve reddet kurallarının, hangi eylemlerin sormadan çalışacağını nasıl kontrol ettiği."
+    },
+    {
+      "kind": "repo",
+      "title": "Claude Cookbooks",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "source": "GitHub",
+      "why": "Okuyup çalıştırabileceğin, araç kullanımı ve agent kalıplarının çalışılmış örnekleri."
+    }
+  ]
+}

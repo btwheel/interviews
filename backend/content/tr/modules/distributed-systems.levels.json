@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir timeout'un neden bir arıza olmadığını, saatlerin makineler arasında olayları neden sıralayamadığını ve bir job'ın birden fazla sunucuda neden bir kez çalışacağını nasıl sağlayacağını açıklayabilirsin.",
+    "know": [
+      "Yanıt vermeyi durduran bir düğüm, yavaş bir düğümle aynı görünür; bu yüzden bir arıza dedektörü bir düğümden şüphelenebilir ama öldüğünü kanıtlayamaz.",
+      "Heartbeat aralığı ve timeout, bir arızanın ne kadar hızlı fark edileceğini belirler; normal bir meşgul süreç duraklamasından kısa bir timeout yanlış alarm üretir.",
+      "Bir TCP bağlantısı hata vermeden uzun süre sessiz kalabilir. Linux varsayılan olarak ilk keepalive probe'undan önce iki saat bekler; bu yüzden uygulamanın her uzak çağrıda kendi timeout'una ihtiyacı vardır.",
+      "Bir süreç, uzun bir garbage collection, dolu bir disk ya da bir CPU throttle sırasında saniyelerce donabilir; diğer makineler yalnızca sessizlik görür, tıpkı bir çökme gibi.",
+      "Her makinenin saati kayar; bu yüzden farklı sunucularda 4 milisaniye arayla loglanan iki olay, hangi sırayla gerçekleştiği belli olmadan olmuş olabilir."
+    ],
+    "task": "Üç uygulama sunucusu, her biri bir makbuz özetini e-postalayan günlük bir job çalıştırır. Üçü de 08:00'de başlatır, bu yüzden her kullanıcı üç e-posta alır. Tek bir PostgreSQL veritabanın var ve başka bir servis yok. Her gün tam olarak bir sunucunun göndermesini sağla ve job'ı yapan sunucu yarıda çökerse ne olacağını söyle.",
+    "strong": "Job_runs tablosuna (job_name, run_date) üzerinde bir unique key koyarım. Her sunucu önce bugün için INSERT ... ON CONFLICT DO NOTHING çalıştırır ve yalnızca bir satır dönen sunucu özeti gönderir. Seçimi veritabanı atomik olarak yapar; böylece tam olarak bir sunucu kazanır. Kazanan insert'ten sonra çökerse, o gün için özet gönderilmez, çünkü satır zaten vardır. Mükerrer göndermeye karşı bir gün kaçırmayı tercih ederim; bu yüzden bir run satırı 30 dakika başlatıldı durumunda kalırsa alarm kurar ve bir kişinin yeniden çalıştırmasını sağlarım. Session düzeyinde bir advisory lock çökmede serbest kalır, ama çalıştırma hakkında hiçbir şey kaydetmez; bu yüzden satırı tutarım.",
+    "trap": "Her sunucu job'ı çalıştırmadan önce rastgele bir gecikme ya da sleep eklemek ve kopyalar nadiren çakıştığı için bunu sabit saymak."
+  },
+  "mid": {
+    "bar": "Belirtilen bir arıza için replikasyon ve quorum tasarımı seçersin; hangi okumaların eski veri dönebileceğini ve bir bölünme sırasında bir client'ın ne gördüğünü söyleyebilirsin.",
+    "know": [
+      "N replika ile yazma quorum'u W ve okuma quorum'u R, R + W, N'den büyük olduğunda her zaman örtüşür; böylece başarılı bir yazmadan sonraki bir okuma en az bir yeni kopyaya dokunur.",
+      "Örtüşme tek başına okumaları linearizable yapmaz: bir quorum okuması, seçtiği değeri geri yazmadığı sürece önce yeni, sonra eski bir değer dönebilir.",
+      "İki fazlı commit, her katılımcıda prepare oyundan koordinatörün kararı gelene kadar kilit tutar; bu yüzden prepare'den sonra çöken bir koordinatör o satırları bloke eder.",
+      "Lider lease'i, lider'in okumaları bir round trip olmadan yanıtlamasına izin verir; ama yalnızca saat kayması lease'in varsaydığı sınır içinde kaldığı sürece güvenlidir.",
+      "Vektör saatleri iki yazmanın eşzamanlı olduğunu gösterir. Kazananı seçmezler; bu yüzden çakışabilecek her alanın bilerek yazılmış bir birleştirme kuralına ihtiyacı vardır."
+    ],
+    "task": "İki bölge, 100 koltuklu bir gösteri için bilet satar. 300 ms'lik bir ağ bölünmesi sırasında her iki bölge de 100 numaralı koltuğu satar ve bugün tek düzeltme manuel iadedir. Hiçbir bölgenin başka bir bölgenin zaten sattığı koltuğu satamayacağı şekilde veri sahipliğini tasarla ve bir bölünme sırasında müşterinin ne göreceğini söyle.",
+    "strong": "100 koltuğu bloklara bölerim ve her bloğa bir ev bölgesi veririm; örneğin 60'ı A bölgesine, 40'ı B bölgesine. Bir bölge yalnızca kendi bloğundan satar; böylece iki taraf aynı koltuk üzerinde anlaşmak zorunda kalmaz. Bir blok neredeyse tükendiğinde, ev bölgesi konsensüs yazmasıyla diğer bloktan koltuk alır ve bu tek transaction kısa bir beklemeyi kabul eder. Bir bölünme sırasında boş koltuğu olmayan bölgenin müşterisi 'tükendi' görür; hâlâ koltuğu olan bölgenin müşterisi satın alabilir. Bölünmeler sırasında 'tükendi' cevabının ne sıklıkla çıktığını ölçerim ve blok boyutlarını her bölgenin gördüğü trafiğe göre ayarlarım.",
+    "trap": "Envanter için last-writer-wins seçmek ya da bölünme sırasında hangi satın almaların duracağını söylemeden tasarımı CP olarak nitelemek."
+  },
+  "senior": {
+    "bar": "Bölgeler arası para ya da stok için bir tutarlılık ve arıza tasarımı seçersin, bunun getirdiği gecikmeyi belirtir ve kabul ettiğin arızayı ile onu nasıl tespit edeceğini adlandırırsın.",
+    "know": [
+      "PACELC, her gün önemli olan durumu ekler: bölünme yokken ödün gecikme ile tutarlılık arasındadır, çünkü daha güçlü bir okuma ya da yazma daha fazla replikayı bekler.",
+      "En yeni değeri döndüren ve bir çoğunluğa geri yazan bir quorum okuması ABD pattern'idir (ABD kalıbı). Okumayı linearizable yapar; bunun bedeli ikinci bir round trip'tir.",
+      "Üç siteye iki, iki ve bir olarak bölünmüş beş oy hakkı olan üye, iki üyeli sitelerden biri kaybedildiğinde çoğunluğu korur. İki siteye dağılmış üç üye ise iki üyeli site arızalandığında quorum'u kaybeder.",
+      "Raft ve etcd üyeliği tek seferde bir düğüm değiştirerek ya da joint consensus ile değiştirir; çünkü üç üyeden beş üyeye tek adımlık bir geçiş iki ayrık çoğunluk yaratabilir.",
+      "Spanner, commit sırasında saat belirsizlik sınırını bekler; böylece zaman damgaları makine saatlerinin tam olarak aynı olduğuna güvenmeden gerçek zaman sırasına uyar."
+    ],
+    "task": "Settlement, 70 ms uzaklıktaki iki aktif bölgede çalışmalı. Onaylanmış hiçbir ödeme kaybolmamalı ve bakiye okuması her onaylanmış yazmayı yansıtmalı. Hesapların çoğu esas olarak tek bir bölgede kullanılır. Replikasyon tasarımını, yazma yolunu ve kabul ettiğin arızayı seç.",
+    "strong": "Hesapları ev bölgesine göre bölerim; her bölümde bir konsensüs grubu olur. Her grubun beş oy hakkı olan üyesi vardır: A bölgesinde iki, B bölgesinde iki ve üçüncü bir sitede bir; böylece herhangi bir bölgenin kaybı çoğunluğu korur. Yazma, çoğunluk onayladığında commit edilir; bu yüzden her yazma kendi bölgesi dışındaki bir siteyi bekler, bu da yaklaşık 70 ms maliyetlidir, üçüncü site daha yakınsa daha az. Bakiye okumaları bir lease ya da read index altında lider'e gider; böylece her onaylanmış yazmayı yansıtırlar. Çoğunluktan kopmuş bir bölgenin, hesaplarına ait ödemeleri kabul etmeyi durdurduğunu kabul ediyorum ve bunu ürüne söylerim. Bir grubun çoğunluğunu kaybettiğinde ya da lider'in bir saatte birden fazla değiştiğinde alarm kurarım.",
+    "trap": "Hangi okumaların bir bölünme sırasında durduğunu adlandırmadan sistemi tutarlı saymak ya da para için çok lider'li last-writer-wins kullanmak."
+  },
+  "questions": [
+    {
+      "q": "Heartbeat timeout neden bir tahmindir ve çok kısa olduğunda ne bozulur?",
+      "level": "junior",
+      "listening": "Aday arıza tespitini bir şüphe olarak ele alır ve yanlış alarmın bedelini bilir.",
+      "answer": "Heartbeat timeout bir düğümün öldüğünü söylemez. Yalnızca pencere içinde heartbeat gelmediğini söyler. Uzun bir garbage collection, dolu bir ağ kuyruğu ya da meşgul bir CPU heartbeat'i bir saniye geciktirebilir ve dedektör bunu bir çökmeden ayıramaz. Timeout çok kısaysa sistem sağlıklı düğümleri ölü ilan eder, bir failover ya da seçim başlatır ve onların yükünü diğerlerine taşır. Bu ek yük, gerçek yavaşlığı daha da kötüleştirebilir. Timeout'u, hızlı görünen en küçük değerden değil, sağlıklı bir düğümün gözlemlenen duraklamalarından belirlerim; mümkün olduğunda bir şüpheye verilen tepkiyi geri alınabilir yaparım.",
+      "followups": [
+        "Uzun batch'ler yapan bir lider için timeout'u nasıl seçersin?",
+        "Şimdi ölü ilan edilen bir düğüme gönderilmiş bir isteğe ne olmalı?"
+      ],
+      "redflags": [
+        "Kaçırılan bir heartbeat'i bir çökmenin kanıtı sayar",
+        "Daha hızlı failover için timeout'u en düşük değere koyar"
+      ]
+    },
+    {
+      "q": "İki sunucuda 4 ms arayla iki olay loglandı. Hangisinin önce olduğunu söyleyebilir misin?",
+      "level": "junior",
+      "listening": "Aday duvar saatlerinin kaydığını ve yerel bir zaman damgasının küresel bir sıra olmadığını bilir.",
+      "answer": "Yalnızca zaman damgalarından değil. Her sunucunun saati bir zaman kaynağına yakın tutulur, ama yakın olmak aynı olmak değildir; bu yüzden 4 ms'lik bir fark birçok kurulumun hatası içinde kalabilir. Olayları sıralamak için nedensel bir bağa ihtiyacım var: bir sıra numarasıyla bir sunucudan diğerine giden bir mesaj ya da kaydın sahibi tek bileşenin atadığı bir versiyon. Bu bağ olmadan iki olayın zamanda yakın olduğunu söyleyebilirim, o kadar. İş bir sıraya ihtiyaç duyuyorsa, veri yoluna bir sıra koyar ve log zaman damgalarına bunun için güvenmem.",
+      "followups": [
+        "Hibrit mantıksal bir saat burada nasıl yardımcı olur?",
+        "Bir panoda her iki olayı gören bir kullanıcıya hangi sırayı gösterirsin?"
+      ],
+      "redflags": [
+        "Log zaman damgasına göre olayları bir uyarı olmadan sıralar",
+        "Zaman senkronizasyonunun saatleri aynı yaptığını varsayar"
+      ]
+    }
+  ]
+}

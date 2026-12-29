@@ -1,0 +1,103 @@
+{
+  "oneLine": "İlandaki her tekrar eden satırı kanıtlayabileceğin bir hikâyeyle eşleştir ve önce AI kurallarını sor.",
+  "know": [
+    "Sahiplik ve güvenilirlik, backend ilanlarında hangi dilden daha sık tekrar eder.",
+    "Her aşama tek bir şeyi test eder; bu yüzden tekrar eden her satır bir aşamaya işaret eder.",
+    "Sayılı bir hikâye, her aşamada bir teknoloji listesinden daha çok işe yarar."
+  ],
+  "learn": [
+    "Tekrar eden her satırı sonucu olan bir hikâyeye çevir.",
+    "Her proje için sayısı olan bir satır tut; sayıyı bildiğin zaman yaz.",
+    "Bir ilanı atlamadan önce tekrar eden satırları say.",
+    "Her aşamada AI kullanımı hakkında recruiter'a yazılı sor."
+  ],
+  "why": {
+    "problem": "Bir aday “sahip olduğun bir sistemi anlat” sorusuna araç listesi ve sıfatlarla cevap verir. Mülakatçı ne kadar olduğunu sorar ve hikâyede kontrol edilebilecek hiçbir şey yoktur.",
+    "fix": "Aday bir satır bağlam, kararı ve neden o kararın kendisine ait olduğunu, öncesi ve sonrası sayıyı ve bir sonraki değişikliği verir. Her iddia kendi kayıtlarına dayanır.",
+    "useWhen": [
+      "Bir backend döngüsüne hazırlanmak",
+      "Başvurmadan önce bir iş ilanını okumak",
+      "Davranışsal bir aşama için sistem hikâyesi yazmak",
+      "Bir aşamada AI araçlarına izin verilip verilmediğine karar vermek"
+    ]
+  },
+  "flow": {
+    "title": "İş ilanından aşamaya",
+    "steps": [
+      {
+        "label": "İlanı oku",
+        "note": "Sahiplik ya da güvenilirlik gibi tekrar eden her satırı not et",
+        "icon": "doc"
+      },
+      {
+        "label": "Bir aşama eşleştir",
+        "note": "Her satır bir aşamaya işaret eder, örneğin sistem tasarımı ya da davranışsal aşama",
+        "icon": "branch"
+      },
+      {
+        "label": "Kanıt bul",
+        "note": "Savunabileceğin bir incident, tasarım ya da lansman seç",
+        "icon": "search"
+      },
+      {
+        "label": "Hikâyeyi kur",
+        "note": "Bağlam, karar, öncesi ve sonrası sayı ve bir sonraki değişiklik",
+        "icon": "chart"
+      },
+      {
+        "label": "Kuralları kontrol et",
+        "note": "O aşamada AI araçlarına izin verilip verilmediğini yazılı sor",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Tekrar eden her satır için kanıtlanmış bir hikâye, savunabileceğin bir sayı ile hazırla ve aşamadan önce AI kuralını sor.",
+  "cheat": [
+    {
+      "q": "Sahip olduğun bir sistemi anlat.",
+      "a": "Bağlamı tek cümlede başlatırım. Sonra verdiğim kararı ve neden o kararın bana ait olduğunu söylerim. Öncesi ve sonrası sayıyı veririm, örneğin ayda kaç sayfa, ve bir sonraki değişikliği anlatırım. 60 ila 90 saniyede tutarım."
+    },
+    {
+      "q": "Hangi hikâyeleri hazırlayacağını nasıl seçersin?",
+      "a": "İstediğim ilanlar arasındaki tekrar eden satırları sayarım, sonra her satırı bir kayıtla destekleyebildiğim bir hikâyeyle eşleştiririm. Kaydı olmayan hikâye kesilir, çünkü bir takip sorusu onu ortaya çıkarır."
+    },
+    {
+      "q": "Bir aday teknik bir aşamada AI araçlarını istiyor. Ne yapmalı?",
+      "a": "Aday, kullanmayı planladığı araçlarla birlikte aşamadan önce recruiter'a yazılı sorar. Cevap kuralları belirler. Net bir soru, adayın kuralları okuduğunu ve oturumu başlamadan planladığını gösterir."
+    },
+    {
+      "q": "Sahiplik çoğu backend ilanında geçiyor. Hazırlık için bu ne anlama geliyor?",
+      "a": "Ekipler, lansmandan sonra bir servisi sağlıklı tutan kişiyi işe alır; bu yüzden bir incident'ı yönettiğim, bir tasarımı savunduğum ve bir lansmanı baştan sona sahiplendiğim hikâyeleri hazırlarım. Dil, yaptığım şeyi çalıştırabildiğimin kanıtı kadar önemli değildir."
+    },
+    {
+      "q": "Bir mülakatçıyı proje hikâyesinden şüphelendiren nedir?",
+      "a": "Kaynağı olmayan bir sayı, arkasında karar olmayan bir sonuç ya da bir eğitimden kopyalanmış adımlar. Her iddiayı kendi notlarımla kontrol ederim ve gece 3'te eğitim açık değilken ne yapacağımı cevaplarım."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Behavioral Interview Discussion with Ex-Meta Hiring Committee Member",
+      "url": "https://www.youtube.com/watch?v=bBvPQZmPXwQ",
+      "source": "Hello Interview",
+      "why": "Bir işe alım komitesinde oturmuş biriyle konuşulan davranışsal aşama.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "AI in technical interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "why": "Bir şirketin AI'ı mülakatlarında nasıl ele aldığına dair yazılı görüşü. Açık ve kamuya açık bir politikanın nasıl göründüğünü gösterir.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Service Level Objectives",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "source": "Google SRE book",
+      "why": "Güvenilirliği bir SLI, bir hedef ve bir hata bütçesine dönüştüren bölüm; güçlü cevapların kullandığı ölçülebilir biçim.",
+      "level": "deeper"
+    }
+  ]
+}

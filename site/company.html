@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The company map | Break the Wheel</title>
+<meta name="description" content="Every department of a company on one map: the words, the questions, the sources and the prompts you need to start your own business with AI.">
+<meta name="theme-color" content="#192036">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/company.css">
+<script type="module" src="/company.js"></script>
+</head>
+<body>
+<a class="skip" href="#start">Skip the map</a>
+<header class="site-head night"><!--NAV--></header>
+<main>
+  <section class="town" id="map" aria-label="Company map">
+    <div class="plots">
+<!--TOWN-->
+      <svg class="roads" aria-hidden="true"></svg>
+    </div>
+  </section>
+  <div class="side">
+    <section class="intro" id="start">
+      <h1>Nobody shows you the whole company.</h1>
+      <p>You work in one room for years. The rooms where the money is made stay dark. A developer who understands growth might start a company, so nobody offers to explain it.</p>
+      <p>Turn the lights on. Anyone can learn how these rooms work. You do not have to do every job yourself. Know the words, the sources and the right question, and AI helps you with the rest. One day the building can be yours.</p>
+      <div class="tools" hidden>
+        <label>Where do you work today?<select data-work><option value="">Choose your room</option><!--OPTIONS--></select></label>
+        <label>Heard a word at work?<input type="search" data-find placeholder="For example: churn" autocomplete="off"></label>
+      </div>
+      <ul class="found" data-found aria-live="polite" hidden></ul>
+      <p class="lit" data-lit data-left="Rooms lit: {lit} of {all}" data-all="Every room is lit. You can talk to the whole company." aria-live="polite" hidden></p>
+    </section>
+<!--ROOMS-->
+  </div>
+</main>
+<!--ONWARD-->
+</body>
+</html>

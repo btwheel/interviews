@@ -1,0 +1,242 @@
+{
+  "id": "caching",
+  "summary": "Cache-aside, delete on write, TTLs, stampede control, hot keys, HTTP and CDN caching, and when not to cache at all.",
+  "signal": "You state the staleness each key may have, you name the write path that invalidates it, and you prevent a stampede before someone asks.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Cache-aside reads the cache first, loads the source on a miss, and deletes the key on a write.",
+      "Setting a key after a write can leave an old value in the cache when two operations interleave; a delete avoids that.",
+      "A TTL bounds how long a stale value can survive, but it does not invalidate anything on a write.",
+      "A stampede happens when a hot key expires and many readers miss at the same moment.",
+      "Cache-Control private or no-store keeps user-specific responses out of shared caches, and Vary names the request headers that change the response."
+    ],
+    "explain": [
+      "Why delete on write is safer than set on write, using an interleaving you can draw.",
+      "How request coalescing works within one process and across instances, and why it needs a lock.",
+      "Why a hot key needs a different fix from a large keyspace.",
+      "When a stale value is acceptable, and how to write its bound down."
+    ],
+    "lookup": [
+      "The eviction policy names and their defaults in your cache server.",
+      "The exact syntax of conditional set and expiry options in your cache client.",
+      "The directives of Cache-Control for shared and private caches.",
+      "How your CDN handles purging and cache keys."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "HTTP caching",
+      "why": "Most web caching is HTTP caching. Its validation rules explain why an ETag saves bandwidth but not a round trip.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "source": "MDN"
+    },
+    {
+      "topic": "Cache stampede",
+      "why": "It names the failure mode and the usual prevention patterns, which is the vocabulary a design round expects.",
+      "url": "https://en.wikipedia.org/wiki/Cache_stampede",
+      "source": "Wikipedia"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "cache-aside",
+      "meaning": "A pattern where the application loads a value into the cache on a miss and manages all cache writes itself.",
+      "say": "We use cache-aside, so the product service decides when a value is stored or removed."
+    },
+    {
+      "term": "write-through",
+      "meaning": "A pattern where each write updates the cache and the source together before it returns.",
+      "say": "The inventory count uses write-through, so a reader never sees the old quantity after an order."
+    },
+    {
+      "term": "TTL",
+      "meaning": "Time to live: how long a cached value may be served before it expires.",
+      "say": "The TTL is five minutes, which is the longest staleness the product team accepts."
+    },
+    {
+      "term": "invalidation",
+      "meaning": "Removing or replacing a cached value when its source changes.",
+      "say": "Invalidation happens on the write path, so the cache key goes away in the same request."
+    },
+    {
+      "term": "cache stampede",
+      "meaning": "Many simultaneous misses on one expired key, which all load the source at once.",
+      "say": "A stampede hit the database every five minutes, so we coalesce loads and jitter the TTL."
+    },
+    {
+      "term": "request coalescing",
+      "meaning": "Letting one in-flight load serve every caller waiting on the same key.",
+      "say": "Coalescing turned two hundred concurrent misses into one database query."
+    },
+    {
+      "term": "hot key",
+      "meaning": "A single key that receives a disproportionate share of reads or writes.",
+      "say": "One hot key saturated its shard, so we serve it from a small in-process cache."
+    },
+    {
+      "term": "eviction policy",
+      "meaning": "The rule a cache uses to remove entries when memory is full, such as least recently used.",
+      "say": "We run Redis with an LRU policy limited to keys that have a TTL."
+    },
+    {
+      "term": "ETag",
+      "meaning": "An HTTP validator that lets a client ask whether its copy is still current.",
+      "say": "The client sends If-None-Match, and an unchanged resource returns 304 with no body."
+    },
+    {
+      "term": "Vary header",
+      "meaning": "An HTTP header that lists the request headers a cached response depends on.",
+      "say": "We set Vary on Authorization, so a shared cache never serves one user's response to another."
+    },
+    {
+      "term": "CDN",
+      "meaning": "A network of caches close to users that serve static or public responses from the edge.",
+      "say": "Public product images come from the CDN, and we purge by path when an image changes."
+    }
+  ],
+  "ai": {
+    "scenario": "A product detail endpoint is read 2,000 times per second. Prices change a few times a day. You want the assistant to design a caching approach with a stated staleness bound.",
+    "context": [
+      "The endpoint, its response size and its read-to-write ratio",
+      "Every write path that changes a price or stock value",
+      "The staleness each field may have, in seconds",
+      "The cache server, its eviction policy and its memory limit"
+    ],
+    "weak": "Add caching to my product endpoint.",
+    "strong": "Act as a reviewer of a caching design. Propose a design and list where it could return a wrong value.\n\nEndpoint: GET /v1/products/{id}, read 2,000 times per second, mostly for about 300 hot products. Prices change a few times a day through three write paths: the admin API, the import job and the promotions service.\nFields and their allowed staleness: price up to 60 seconds, description up to 10 minutes, stock must never be shown as available when sold out.\nCache: Redis 7 with maxmemory-policy allkeys-lru.\n\nTasks:\n1. Choose one pattern for each field group, and quote the staleness it allows.\n2. For each of the three write paths, state the invalidation step and where it runs.\n3. Describe the stampede risk for the hot products, and the prevention you propose.\n4. List the interleavings of a read and a write that could leave a stale value, and how the design handles each.\n5. Say which field must not be cached and why.\n\nConstraints: no new service, no change to the response shape. Keep the answer under 500 words.\nIf a write path is unknown to you, list it as an open question.",
+    "why": [
+      "Asking for staleness per field turns 'add caching' into a correctness decision.",
+      "Listing each write path forces the design to cover every writer, not only the admin API.",
+      "Asking for interleavings targets the classic race that a TTL alone does not fix.",
+      "Naming a field that must not be cached gives the model a rule it cannot skip."
+    ],
+    "checks": [
+      "Did you state the read rate and the hot set?",
+      "Did you list every write path that changes the cached data?",
+      "Did you give the allowed staleness per field, in seconds?",
+      "Did you ask for the stampede risk and its prevention?",
+      "Did you ask for the interleavings of read and write?",
+      "Did you name a field that must never be stale?"
+    ],
+    "verify": [
+      "Write a test that interleaves a read miss with a write and asserts the final cached value matches the database.",
+      "Measure the cache hit ratio and the database query rate before and after the change.",
+      "Expire a hot key in a load test and check that the database sees one query, not hundreds.",
+      "Check the sold-out case explicitly, with stock set to zero, and confirm the response is never available."
+    ],
+    "human": [
+      "The staleness each field may have, which is a product decision.",
+      "Whether the promotions service can call the cache invalidation, which depends on its owner.",
+      "Whether a caching bug in stock is acceptable for a few seconds, which the business must decide."
+    ]
+  },
+  "find": [
+    {
+      "need": "How HTTP caches decide whether to reuse a response",
+      "how": "Read the guide on HTTP caching, then trace one response through the headers.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "source": "MDN"
+    },
+    {
+      "need": "Which eviction policies a Redis server offers",
+      "how": "Read the eviction section of the Redis documentation for your version.",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "source": "Redis docs"
+    },
+    {
+      "need": "What a conditional set with an expiry means in Redis",
+      "how": "Read the reference page for the SET command and its options.",
+      "url": "https://redis.io/docs/latest/commands/set/",
+      "source": "Redis docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Why do you delete the cache key on write instead of setting the new value?",
+      "level": "mid",
+      "listening": "You can describe an interleaving, not just a rule.",
+      "answer": "If the writer sets the new value, two operations can interleave badly. A reader misses the cache and loads the old row. The writer commits the new row and sets the new value. Then the reader sets its old value, which overwrites the new one. The cache now holds a stale value until the TTL expires. A delete avoids this, because whichever value the reader stores, the next reader misses and loads the committed row. The trade-off is one extra miss after each write, which is cheap compared with a wrong value that lasts for minutes.",
+      "followups": [
+        "Does a delete fix every race?",
+        "What is the role of a short TTL here?"
+      ],
+      "redflags": [
+        "Says the race cannot happen",
+        "Sets the value after each write without thinking about it"
+      ]
+    },
+    {
+      "q": "A hot key expires and the database load spikes. How do you prevent it?",
+      "level": "senior",
+      "listening": "You treat the spike as a concurrency problem and pick a mechanism with its cost.",
+      "answer": "A stampede happens when many requests miss at the same moment. I would first jitter the TTL, so keys loaded together do not expire together. Then I coalesce loads: one caller fetches the value and the others wait for it. Inside one process, a single-flight helper does this. Across instances, I use a short lock in the shared cache, taken with a conditional set that has an expiry, so a crashed holder does not block forever. For the hottest keys, I can serve the stale value while one caller refreshes it. The trade-off is that waiters see latency, and a lock needs a timeout and a fallback.",
+      "followups": [
+        "What happens if the lock holder crashes?",
+        "When would you serve a stale value on purpose?"
+      ],
+      "redflags": [
+        "Suggests raising the database size only",
+        "Locks without an expiry"
+      ]
+    },
+    {
+      "q": "When should you not cache a response?",
+      "level": "mid",
+      "listening": "You start from correctness, not from latency.",
+      "answer": "I do not cache data that must always be current and cannot tolerate a stale window, such as a balance a customer is about to spend. I do not cache responses that are specific to one user unless the cache is private and keyed by that user. Write-heavy keys are poor candidates, because every write invalidates the copy, so the cache adds work without saving reads. A query that is already cheap, with an index and a small result, gains little. Finally, if the keyspace is unbounded and the hit rate would be low, the cache mostly holds data nobody reads again. The trade-off is that without a cache, the source must handle the full read load.",
+      "followups": [
+        "How do you measure whether a cache is worth it?",
+        "What is the risk of caching a personalised page publicly?"
+      ],
+      "redflags": [
+        "Caches everything for speed",
+        "Ignores the hit rate"
+      ]
+    },
+    {
+      "q": "How do HTTP caching headers protect user data behind a shared CDN?",
+      "level": "senior",
+      "listening": "You know that a shared cache serves the same response to many users unless told otherwise.",
+      "answer": "A shared cache keys responses by URL and the headers named in Vary. If a response depends on the user, I mark it private or no-store, so a shared cache does not keep it. If the response is public but varies by a header such as Accept-Language, I list that header in Vary, so the cache keeps one copy per language. For an authenticated endpoint, I also make sure the Authorization header is either part of the key or the response is not stored. I check these rules with a test that sends two users through the same cache and confirms that each receives its own body. The trade-off is that private responses are not shared, so each user's requests go to the origin.",
+      "followups": [
+        "What does ETag add on top of max-age?",
+        "How do you purge a CDN when an image changes?"
+      ],
+      "redflags": [
+        "Marks an authenticated page public",
+        "Never mentions Vary"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "HTTP caching",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "source": "MDN",
+      "why": "A clear guide to Cache-Control, validators and Vary, with examples."
+    },
+    {
+      "kind": "docs",
+      "title": "Key eviction",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "source": "Redis docs",
+      "why": "The exact eviction policies a Redis server can use, and when each applies."
+    },
+    {
+      "kind": "article",
+      "title": "Cache stampede",
+      "url": "https://en.wikipedia.org/wiki/Cache_stampede",
+      "source": "Wikipedia",
+      "why": "Defines the failure and lists the usual prevention patterns in one place."
+    },
+    {
+      "kind": "docs",
+      "title": "SET command",
+      "url": "https://redis.io/docs/latest/commands/set/",
+      "source": "Redis docs",
+      "why": "The reference for conditional sets and expiry options used in lock patterns."
+    }
+  ]
+}

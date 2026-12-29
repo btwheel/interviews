@@ -1,0 +1,238 @@
+{
+  "id": "live-round",
+  "summary": "AI ile altmış dakikalık canlı bir tur: ilk beş dakika, bir zaman planı, yönlendirilmiş prompt'lar, doğrulama ve neyi bıraktığını gösteren bir kapanış.",
+  "signal": "Prompt yazmadan önce kuralları sorar ve görevi yeniden ifade edersin. Kabul ettiğin her değişikliği sesli anlatırsın, süre azaldığında kapsamı sesli olarak kısarsın ve neyi doğruladığınla kapatırsın.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Canva, adayların belirsiz gereksinimleri nasıl ayrıştırdığına, teknik kararlar verdiklerine ve AI tarafından üretilmiş koddaki sorunları nasıl bulup düzelttiklerine baktığını söylüyor.",
+      "Meta'nın AI destekli kodlama turu hakkında aday raporları, önce mevcut kodu okumanın yardımcı olduğunu söylüyor.",
+      "Aynı raporlar, tüm çözümü istemek yerine küçük yönlendirilmiş prompt'ların daha iyi işe yaradığını söylüyor.",
+      "Aynı raporlara göre bu yaklaşım, görevin her bölümünü bitirmekten daha fazla önem taşıyor.",
+      "Bazı işverenler mülakatlarda gerçek zamanlı AI kullanımını yasaklar; bu yüzden aracı açmadan önce kuralları sormalısın."
+    ],
+    "explain": [
+      "AI çalışırken seçimlerini pasif görünmeden nasıl anlatırsın.",
+      "Prompt'u ne zaman bırakıp kararı elle vermelisin.",
+      "Süre azaldığında kapsamı sesli olarak nasıl kısarsın ve bu neden sessiz bir kaçırmaya göre daha iyi puan alır.",
+      "Üretilen bir cevap yanlış olduğunda nasıl toparlanırsın ve düzeltmeyi nasıl açıklarsın."
+    ],
+    "lookup": [
+      "Belirli bir işverenin turunun tam kuralları; işe alım uzmanının bunları yazılı olarak doğrulaması gerekir.",
+      "Belirli bir işverenin hangi AI araçlarına ve sürümlerine izin verdiği.",
+      "Belirli bir rol ve seviye için soru bankası.",
+      "Bir işverenin kayıt ya da ekran paylaşımı politikası."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "AI kullanımına izin verildiğinde bir şirketin neye baktığı",
+      "why": "Bir AI dostu turda değerlendirilen becerilerin, bunu yürütenlerden alınmış birinci elden bir anlatımı.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "topic": "AI destekli bir kodlama turundan aday raporları",
+      "why": "Adayların yardımcı olduğunu ve olmadığını söylediği alışkanlıkları gösterir; böylece bunları pratik edebilirsin.",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "live round",
+      "meaning": "Bir görevi, bir mülakatçının önünde, AI ile ya da AI olmadan çözdüğün zamanlı bir mülakat.",
+      "say": "Canlı turda aracı açmadan önce görevi yeniden ifade ettim."
+    },
+    {
+      "term": "think aloud",
+      "meaning": "Mülakatçının takip edebilmesi için muhakemeni çalışırken sesli anlatmak.",
+      "say": "İlk öneriyi neden kabul edip ikincisini neden reddettiğimi mülakatçı görsün diye düşüncelerimi sesli söylüyorum."
+    },
+    {
+      "term": "guided prompt",
+      "meaning": "Tek bir adım isteyen ve ihtiyaç duyduğu bağlamı veren küçük, belirli bir istek.",
+      "say": "Modülün tamamını istemek yerine, her seferinde bir fonksiyon için yönlendirilmiş prompt'lar kullandım."
+    },
+    {
+      "term": "time box",
+      "meaning": "Görevin bir bölümü için sabit bir süre.",
+      "say": "Veri kontrolüne on dakikalık bir süre koydum, sonra ilerledim."
+    },
+    {
+      "term": "scope cut",
+      "meaning": "Kasıtlı olarak görevin bir kısmını bırakmak, geri kalanını iyi bitirmek için ve bunu sesli söyleyerek.",
+      "say": "Dışa aktarma özelliğini kestim ve bunu söyledim, böylece temel akış test edilebilirdi."
+    },
+    {
+      "term": "checkpoint",
+      "meaning": "Durup sonucu kontrol ettiğin ve bir sonraki adıma karar verdiğin an.",
+      "say": "İlk sorgudan sonra bir kontrol noktası koydum; devam etmeden önce sayıları doğruladım."
+    },
+    {
+      "term": "recovery",
+      "meaning": "Bir cevap ya da bir adım yanlış gittiğinde verdiğin tepki.",
+      "say": "Toparlanmam, önce hatayı okumak ve sonra başarısız olan tek satırı istemek oldu."
+    },
+    {
+      "term": "ambiguity",
+      "meaning": "Birden fazla makul şekilde okunabilen bir gereksinim.",
+      "say": "Brief iadelerle ilgili olarak belirsizdi, bu yüzden hiçbir şey kurmadan önce hangi okumanın kastedildiğini sordum."
+    },
+    {
+      "term": "disclosure",
+      "meaning": "Mülakatçıya hangi AI aracını ve nasıl kullandığını söylemek.",
+      "say": "Başta aracı açıkladım ve her prompt'u göstereceğimi söyledim."
+    },
+    {
+      "term": "verify by running",
+      "meaning": "Bir çıktıyı yalnızca okuyarak değil, çalıştırarak ya da yeniden sayarak kontrol etmek.",
+      "say": "Üretilen fonksiyonu bir uç durumda çalıştırana kadar ona güvenmedim."
+    }
+  ],
+  "ai": {
+    "scenario": "Mülakatçı, yaklaşık iki bin destek bilet içeren bir elektronik tabloyu paylaşıyor ve en büyük üç sorunu ve önce neyin düzeltilmesi gerektiğini istiyor. Altmış dakikan var, AI'a izin veriliyor ve her seçimini ilerlerken açıklamalısın.",
+    "context": [
+      "Aldığın soru, kelimesi kelimesine, ve süre sınırı",
+      "Dosyanın sütunları ve her birinin anlamı, örneğin kategori, tarih ve durum",
+      "Bir sorunun neyi ifade ettiği: bilet sayısı, gecikme ya da müşterilere verilen zarar",
+      "Hangi araçlara izin verildiği ve mülakatçının prompt'larını görüp göremeyeceği",
+      "Mülakatçının neyi görmesi gerektiği: adımlar, kontroller ve neyi bıraktığın"
+    ],
+    "weak": "Bu bilet dosyasına bak ve bana en büyük sorunları söyle.",
+    "strong": "Hedef: destek biletlerindeki en büyük üç sorun alanını bulmama yardım et, böylece neyin önce düzeltilmesi gerektiğini önerebileyim. Adım adım çalış ve her adımdan sonra durup kontrol edebileyim.\n\nBağlam: tickets.csv dosyasında bilet başına bir satır var; sütunlar created_at, category, status, product_area, first_reply_hours ve text. Bir sorunu, kaç bilete sahip olduğuna ve yedi gün sonra hâlâ kaç tanesinin açık kaldığına göre ölçün. Müşteri adlarını kullanma.\n\nAdım 1: Sütun adlarını ve satır sayısını oku. Sonra dosyanın müşteri zararını değerlendirmek için neyi eksik bıraktığını söyle. Henüz analiz yapma.\nAdım 2: Biletleri kategoriye ve product_area'ya göre say ve her birinin ilk on değerini tablo olarak göster.\nAdım 3: İlk üç kategori için her birinden on rastgele metin oku. Şikâyeti bir cümlede özetle ve metinden kısa bir ifade alıntıla.\nAdım 4: Üç sorunu, her biri için kanıtıyla birlikte sırayla öner ve okumamı yanlış yapabilecek bir şeyi belirt.\n\nDosyada olmayan bir kategori uydurma. Bir sayı tutmuyorsa bunu söyle.",
+    "why": [
+      "Adım 1, model analiz etmeden önce neyi anladığını belirtir; böylece yanlış bir okumayı erken düzeltebilirsin.",
+      "Kategoriye göre sayılar, birkaç dakikada bir pivot tabloyla yeniden üretebileceğin sayılardır.",
+      "Rastgele alıntılar, her özeti gerçek metne bağlar; böylece okumanın uydurulmadığı görülür.",
+      "Okumayı yanlış yapabilecek bir şeyi istemek, turun görmek için tasarlandığı türden bir muhakemedir."
+    ],
+    "checks": [
+      "Hedefi ve onu destekleyeceği kararı belirttin mi?",
+      "Sütunları ve neyin bir sorun sayıldığını anlattın mı?",
+      "İşi adımlara böldün mü ve modelden her adımdan sonra durmasını istedin mi?",
+      "Kendi yeniden üretebileceğin bir sonuç istedin mi?",
+      "Uydurma kategorileri yasakladın mı?",
+      "Sonucu neyin yanlış yapabileceğini sordun mu?"
+    ],
+    "verify": [
+      "Aynı sayımı elektronik tablende bir pivot tabloyla yap ve en üstteki kategorileri modelin verdiği tabloyla karşılaştır.",
+      "Alıntılanan ifadelerden ikisini dosyada bul ve gerçek olduklarını doğrula.",
+      "Modelin bildirdiği satır sayısını dosyanın kendi sayısıyla karşılaştır.",
+      "Açık bilet kuralı on dört güne çıkarsa hangi sonucun değişeceğini sesli söyle."
+    ],
+    "human": [
+      "Önce hangi sorunun düzeltileceği. Bu öncelikler sana bağlıdır; varsaymak yerine onları sormalısın.",
+      "Ciddi zarar veren küçük bir kategorinin, hafif etkileri olan büyük bir kategoriden öncelikli olup olmayacağı.",
+      "Verinin karar vermeye yeterli olduğu zaman, ve yeterli olmadığını ne zaman söylemek gerektiği."
+    ]
+  },
+  "find": [
+    {
+      "need": "İşverenin neye izin verdiği ve AI kullanımını nasıl değerlendireceği",
+      "how": "Yazılı olarak işe alım uzmanına hangi araçlara izin verildiğini, prompt'ların gösterilip gösterilmeyeceğini ve neyin puanlandığını sor.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "need": "AI destekli kodlama turlarından adayların bildirdikleri",
+      "how": "Raporları oku, neyin yardımcı olduğunu not et ve bunlardan birini kendin belirlediğin bir görevde pratik et.",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview"
+    },
+    {
+      "need": "Bir kodlama asistanıyla çalışmanın günlük döngüsü",
+      "how": "Yaygın iş akışları sayfasını oku, sonra bir döngüyü pratik et: oku, prompt yaz, kontrol et, karar ver.",
+      "url": "https://code.claude.com/docs/en/common-workflows",
+      "source": "Claude Code docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Canlı bir kodlama ya da analiz turunda AI'ı nasıl kullanırsın?",
+      "level": "mid",
+      "listening": "Kuralları önce sorarsın, prompt yazmadan önce okursun ve kararları kendinde tutarsın.",
+      "answer": "Önce AI'ın ve hangi araçların izinli olduğunu sorarım, çünkü bazı işverenler gerçek zamanlı kullanımı yasaklar. İzin varsa, prompt yazmadan önce mevcut malzemeyi okurum. AI destekli kodlama turlarının raporları, önce kodu okumanın yardımcı olduğunu söylüyor. Sonra küçük yönlendirilmiş adımlarla çalışırım: bir istek, sonucun kontrolü ve kendi kararım. Tüm çözümü tek seferde istemekten kaçınırım, çünkü onu açıklayamam ve mülakatçı da muhakememi göremez. Neyi kabul ettiğimi ve nedenini anlatırım. Bedeli, belki daha azını bitirmemdir. Bunu kabul ederim, çünkü yaklaşım her parçayı kapsamaktan daha önemlidir.",
+      "followups": [
+        "Araç var olmayan bir fonksiyon önerirse ne yaparsın?",
+        "Mülakatçıya yaklaşım değiştirdiğini nasıl söylersin?"
+      ],
+      "redflags": [
+        "Tüm soruyu yapıştırır ve çıktıyı olduğu gibi kabul eder.",
+        "Kurallar hakkında hiç sormaz."
+      ]
+    },
+    {
+      "q": "Mülakatçı neden bir yaklaşımı diğerine tercih ettiğini sorar. Nasıl cevap verirsin?",
+      "level": "senior",
+      "listening": "Cevabı bir ödünle verirsin ve reddettiğin seçeneği adlandırabilirsin.",
+      "answer": "Cevabı aracla değil, bir ödünle veririm. İki seçeneği, her birinin maliyetini ve neyi seçtiğimi adlandırırım. Örneğin, modelin tüm modülü yeniden yazmasına izin verebilirdim. Bu hızlıdır, ama incelemem gereken mantığı gizler. Ya da tek bir küçük değişiklik yapıp onu test edebilirdim. Bu daha yavaştır, ama değişiklik açıklanabilecek kadar küçük kalır. İkincisini seçtim, çünkü gereksinim belirsizdi ve önce soruları gündeme getirmek istedim. Mülakatçı itiraz ederse, fikrimi neyin değiştireceğini söylerim. İlk cevabı yaklaşık bir dakikada tutarım ve daha derine inmeyi teklif ederim.",
+      "followups": [
+        "İlk seçeneği hangi durumda seçerdin?",
+        "Sonucu kontrol ettiğini nasıl gösterirsin?"
+      ],
+      "redflags": [
+        "Kararı aracın hakkı sayar.",
+        "Reddettikleri seçeneği adlandıramaz."
+      ]
+    },
+    {
+      "q": "İlk beş dakikada ne yapmalısın?",
+      "level": "junior",
+      "listening": "Araca dokunmadan önce görevin çerçevesini çizer ve tamamlanmanın nasıl görüneceğini söylersin.",
+      "answer": "Görevi kendi kelimelerimle yeniden ifade ederim ve yaklaşımı değiştirecek soruları sorarım. Hangi araçlara izin verildiği, prompt'larımın görünür olup olmadığı, tamamlanmanın nasıl görüneceği ve hangi ayrıntıları varsayabileceğim. Sonra aracı açmadan önce malzemeyi okurum. Burada sinyalin çoğu yatar, çünkü mülakatçılar çerçeveyi arar: başlamadan önce başarının ne anlama geldiğini biliyor musun? Kısa bir yeniden ifade ayrıca farklı bir sorunu çözmekten de koruyor. Bedeli harcanan birkaç dakikadır ve bu boşa gidiyor gibi hissettirebilir. Ama saatin en ucuz dakikalarıdır.",
+      "followups": [
+        "Sesli olarak hangi varsayımı belirtirsin?",
+        "Soru belirsizse ne yaparsın?"
+      ],
+      "redflags": [
+        "Herhangi bir şey sormadan AI aracını açar.",
+        "Başarının ne anlama geldiğini hiç doğrulamaz."
+      ]
+    },
+    {
+      "q": "Üretilen kod son on dakikada bir testte başarısız oluyor. Şimdi ne yaparsın?",
+      "level": "mid",
+      "listening": "Bir şeyi değiştirmeden önce hatayı okursun ve açıklayabileceğin en küçük düzeltmeyi yaparsın.",
+      "answer": "Bir şeyi değiştirmeden önce hatayı okurum. Mesaj çoğu zaman bozulan satırı ya da varsayımı adlandırır. Modele tam hatayı ve ilgili kısmı veririm, tüm dosyayı değil, ve düzeltme önermeden önce hatayı açıklamasını isterim. Sonra açıklayabileceğim en küçük değişikliği uygular ve testi yeniden çalıştırırım. Süre neredeyse bittiyse bunu söylerim. Bilinen kısmi bir düzeltmeyi, ne kaldığına dair bir notla göstermeyi, doğrulamadığım büyük bir değişikliğe tercih ederim. Bedeli, düzeltmenin eksik kalabilmesidir; bunu açıkça belirtirim.",
+      "followups": [
+        "En küçük değişikliği nasıl seçersin?",
+        "Kapanışta ne söylersin?"
+      ],
+      "redflags": [
+        "Tüm dosyayı yeniden üretir ve umut eder.",
+        "Hatayı mülakatçıdan gizler."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "why": "Bir şirket, adaylar AI kullanabildiğinde neyi değerlendirdiğini söylüyor."
+    },
+    {
+      "kind": "article",
+      "title": "Meta AI-enabled coding round: candidate reports",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "why": "Adayların turla ilgili anlatımları; neyin yardımcı olduğu ve neyin olmadığı dahil."
+    },
+    {
+      "kind": "docs",
+      "title": "Common workflows",
+      "url": "https://code.claude.com/docs/en/common-workflows",
+      "source": "Claude Code docs",
+      "why": "Pratik için faydalı, bir kodlama asistanıyla çalışmanın günlük döngüleri."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude API documentation",
+      "url": "https://platform.claude.com/docs",
+      "source": "Claude API docs",
+      "why": "Pratik bir turda karşılaşabileceğin özellikler için satıcının referansı."
+    }
+  ]
+}

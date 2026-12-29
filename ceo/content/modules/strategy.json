@@ -1,0 +1,124 @@
+{
+  "id": "strategy",
+  "summary": "Name the real problem, choose one way through it, and say what you will not do.",
+  "signal": "The interviewer listens for a diagnosis before a plan, a real choice with a cost, and a signal that would change your mind.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "Goals say what you want. A strategy says how you will get there against a specific obstacle.",
+      "Rumelt's three parts are diagnosis, guiding policy and coherent actions.",
+      "A choice that excludes nothing is not a choice.",
+      "Each action needs one owner, a date and a signal that tells you if it works.",
+      "Money already spent does not change what the best next step is."
+    ],
+    "explain": [
+      "Why a narrow segment can win against a bigger rival.",
+      "How you tell a feature from an advantage that lasts.",
+      "When you would change the strategy and when you would hold it.",
+      "How a budget shows the real strategy of a company."
+    ],
+    "lookup": [
+      "Market size figures for your sector.",
+      "Names of strategy frameworks and their exact steps.",
+      "Competitor pricing pages.",
+      "Industry regulation that shapes which choices are legal."
+    ]
+  },
+  "deepen": [
+    { "topic": "Diagnosis and coherent action", "why": "Most weak strategies fail at the diagnosis, before any plan.", "url": "https://www.youtube.com/watch?v=4uWKEG0s9Kc", "source": "Lenny's Podcast, interview with Richard Rumelt" },
+    { "topic": "Finding a problem worth solving", "why": "For a new company the strategy starts with which problem you take on.", "url": "https://paulgraham.com/startupideas.html", "source": "Paul Graham" }
+  ],
+  "keywords": [
+    { "term": "diagnosis", "meaning": "A short, honest account of what is really going on and why it is hard.", "say": "Before a plan I want a diagnosis: what blocks growth, and how do we know?" },
+    { "term": "guiding policy", "meaning": "The general way you will deal with the problem.", "say": "Our guiding policy is to serve small clinics only until onboarding works." },
+    { "term": "coherent actions", "meaning": "A few actions that support each other instead of pulling apart.", "say": "These actions are coherent: the price, the sales motion and the product all aim at the same buyer." },
+    { "term": "focus", "meaning": "Putting most effort on few things and refusing the rest.", "say": "Focus for us means no custom projects this year." },
+    { "term": "competitive advantage", "meaning": "A reason buyers choose you that rivals cannot quickly copy.", "say": "Our advantage is not the feature, it is that clinics already trust us with their data." },
+    { "term": "market segment", "meaning": "A group of buyers with the same problem and similar way of buying.", "say": "I would start with one market segment where the pain is weekly." },
+    { "term": "opportunity cost", "meaning": "What you give up when you choose one use of money or time over another.", "say": "The opportunity cost of the second shop is the weekend stall we will not open." },
+    { "term": "positioning", "meaning": "How you want a buyer to see you next to the other options.", "say": "Our positioning is the simplest tool for a shop with no accountant." },
+    { "term": "moat", "meaning": "Something that protects your advantage over time.", "say": "I do not see a moat yet, so speed and service matter most." },
+    { "term": "milestone", "meaning": "A visible point that shows progress by a date.", "say": "The first milestone is fifty paying shops by June, or we rethink the segment." }
+  ],
+  "ai": {
+    "scenario": "Your repair shop has flat sales and you want to decide the direction for next year.",
+    "context": [
+      "Sales by service and month, with customer names removed",
+      "What you tried last year and what happened",
+      "Your people, hours and money limits",
+      "Two or three competitors and their public prices"
+    ],
+    "weak": "Make a business strategy for my repair shop.",
+    "strong": "I run a repair shop with [4] people. Here are sales by service and month, with names removed: [paste]. Here is what we tried last year: [paste]. Limits: [hours, cash, location].\n\nStep 1: write a diagnosis in under 120 words. For each claim, give the line of my data that supports it. Mark anything you guess as [GUESS]. Stop and wait.\nStep 2: after I answer, give two guiding policies that exclude each other. For each, three actions that support each other, what we stop, what it costs, and the signal that would show it is wrong within three months.\nDo not recommend new locations or loans. I will check the figures against my books.",
+    "why": [
+      "\"Give the line of my data\" ties the diagnosis to facts you can check.",
+      "\"Two guiding policies that exclude each other\" forces a real choice.",
+      "\"What we stop\" makes the cost visible.",
+      "\"Signal within three months\" turns a plan into a test."
+    ],
+    "checks": [
+      "Did you give data and last year's results?",
+      "Did you ask for diagnosis before the plan?",
+      "Did you force at least two exclusive options?",
+      "Did you ask what to stop?",
+      "Did you state your limits?",
+      "Did you ask for a signal and a date?"
+    ],
+    "verify": [
+      "Recalculate the sales totals used in the diagnosis.",
+      "Ask two customers if the problem you named is real for them.",
+      "Check competitor prices on their own pages with today's date.",
+      "Test the cheapest action for two weeks before you commit."
+    ],
+    "human": [
+      "Which customers you want to serve.",
+      "What risk your family and staff can carry.",
+      "The moment to stop something you like."
+    ]
+  },
+  "find": [
+    { "need": "How to define a problem before a plan", "how": "Listen to the author of the best known book on the topic.", "url": "https://www.youtube.com/watch?v=4uWKEG0s9Kc", "source": "Lenny's Podcast" },
+    { "need": "A simple outline for a business plan", "how": "Use the headings investors expect and cut what you cannot prove.", "url": "https://www.sequoiacap.com/article/writing-a-business-plan/", "source": "Sequoia Capital" },
+    { "need": "Market research basics", "how": "Start with a government guide, then talk to buyers.", "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis", "source": "US Small Business Administration" }
+  ],
+  "questions": [
+    {
+      "q": "What is the difference between a goal and a strategy?",
+      "level": "junior",
+      "listening": "You can give an example, and your strategy includes an obstacle and a choice.",
+      "answer": "A goal is a result I want, such as doubling sales. A strategy is how I plan to get there against the thing that stops me. If my shop loses money because half the weekday bread is thrown away, a goal of more sales does not help. A strategy says: bake to preorder on weekdays, push weekend sales, and do not open a second shop. It has a diagnosis, a choice and actions that fit together. The trade-off is that a clear choice closes doors. I accept that, because trying everything spreads a small team so thin that nothing improves.",
+      "followups": ["What would you stop doing first?", "How would you know the diagnosis is wrong?"],
+      "redflags": ["Defines strategy as vision or mission", "Gives only a target"]
+    },
+    {
+      "q": "A bigger rival enters your market with a lower price. What do you do?",
+      "level": "mid",
+      "listening": "You diagnose before reacting and do not just cut your price.",
+      "answer": "First I find out who is at risk. I look at which customers buy on price and which buy for service or trust, and at their share of our profit, not only revenue. If the price sensitive group is small, I leave the price and protect the rest. If it is large, a price war against a bigger firm usually ends with them lasting longer. I would then narrow to the buyers who need what they cannot do quickly, and check that with those buyers. The trade-off is losing some volume. I set a limit for how much loss we accept and a date to look again.",
+      "followups": ["How do you find out why customers choose you?", "What if the rival copies your narrow offer?"],
+      "redflags": ["Matches the price immediately", "Says our quality will win without asking customers"]
+    },
+    {
+      "q": "How do you decide what to say no to?",
+      "level": "mid",
+      "listening": "You use the policy and opportunity cost, not taste or who asked loudest.",
+      "answer": "I check the request against the guiding policy. If our policy is to serve small clinics until setup works, a large custom project fails that test even if it pays well. Then I ask what we would not do if we said yes, in people and weeks, because that is the real price. I write the reason so the person who asked understands it and can challenge it. The trade-off is that sometimes the no is wrong and a rival takes the deal. I keep a list of what we refused and review it each quarter, so the policy can change with evidence and not with one loud request.",
+      "followups": ["Who can overrule you on a no?", "Tell me about a yes you regret."],
+      "redflags": ["Says yes to all paying customers", "Cannot name anything refused"]
+    },
+    {
+      "q": "When do you change a strategy?",
+      "level": "senior",
+      "listening": "You separate weak execution from a wrong diagnosis.",
+      "answer": "I separate two failures. If the actions were not done, the strategy has not been tested, so I fix ownership and time first. If they were done and the signal did not move, the diagnosis or the policy is likely wrong. I set those signals in advance with a date, because afterwards it is easy to move the line. I also watch for a change outside, such as a new law or a new tool that lowers the price of what we sell. The trade-off is between patience and waste. I accept a short period of doubt, but not an open one. At the review date we continue, change or stop, and I say which and why.",
+      "followups": ["What signal did you set last time?", "How do you keep staff with you through a change?"],
+      "redflags": ["Changes direction every quarter", "Never changes because of money already spent"]
+    }
+  ],
+  "resources": [
+    { "kind": "video", "title": "Good Strategy, Bad Strategy | Richard Rumelt", "url": "https://www.youtube.com/watch?v=4uWKEG0s9Kc", "source": "Lenny's Podcast", "why": "The author explains diagnosis, policy and action with examples." },
+    { "kind": "article", "title": "How to Get Startup Ideas", "url": "https://paulgraham.com/startupideas.html", "source": "Paul Graham", "why": "How to spot problems that real people have." },
+    { "kind": "article", "title": "Writing a Business Plan", "url": "https://www.sequoiacap.com/article/writing-a-business-plan/", "source": "Sequoia Capital", "why": "A short outline that makes you state the problem and why now." },
+    { "kind": "docs", "title": "Market research and competitive analysis", "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis", "source": "US Small Business Administration", "why": "Plain steps for studying demand before you commit." }
+  ]
+}

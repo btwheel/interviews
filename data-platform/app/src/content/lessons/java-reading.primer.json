@@ -1,0 +1,30 @@
+{
+  "oneLine": "This lesson teaches you to read Java and Spring code in data platforms, and to explain what fails and when.",
+  "know": [
+    "What a database transaction is: a group of writes that commit or roll back together",
+    "What Kafka is: a system that stores messages in topics",
+    "Basic TypeScript or JavaScript, such as async functions and promises"
+  ],
+  "learn": [
+    "Explain which layer runs a @Transactional, @KafkaListener or @Scheduled method",
+    "Find the self-invocation bug, where a transactional call skips the proxy",
+    "Explain why a database commit and a Kafka send are not atomic",
+    "Describe why a blocking call on a Netty event loop is a problem",
+    "Use BigDecimal for money and bound every batch read"
+  ],
+  "words": [
+    {"word": "Proxy", "meaning": "A wrapper object that Spring puts around a bean to add behaviour, such as transactions."},
+    {"word": "Self-invocation", "meaning": "A method in a class calls another method of the same class, so the proxy is skipped."},
+    {"word": "Outbox", "meaning": "A table where events are saved in the same transaction, then sent to Kafka later."},
+    {"word": "At-least-once", "meaning": "A delivery rule where a message may arrive more than once, but never zero times."},
+    {"word": "Idempotent", "meaning": "Running the same operation twice gives the same result as running it once."},
+    {"word": "Virtual thread", "meaning": "A cheap Java thread that the JVM pauses and resumes while it waits for I/O."}
+  ],
+  "tips": [
+    "For each annotated method, ask which layer runs it: a proxy, a listener container or a timer.",
+    "Say the rollback rule out loud: runtime exceptions roll back, checked exceptions commit by default.",
+    "Check every call inside one class. A @Transactional method called from there runs without a transaction.",
+    "Always name the guarantee: at-least-once delivery, plus idempotent consumers. Avoid saying exactly-once without a boundary.",
+    "Interviewers check whether you can name the failure, the cause and the fix in that order."
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "id": "how-models-work",
+  "summary": "How a language model reads tokens, why it forgets and invents, and why the same prompt can give different answers.",
+  "signal": "You explain behaviour with mechanisms, such as the context window, sampling and the training cutoff, and you never treat the model as a database or as a colleague who has checked.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "A model reads and writes tokens, pieces of text that are often part of a word, so limits and prices count tokens, not pages.",
+      "Everything the model can use in one request must fit inside its context window, and text outside that window is not seen.",
+      "Training data ends at a cutoff date, so newer laws, prices and versions are unknown unless a tool supplies them.",
+      "Each output token is picked from a probability distribution, so the same prompt can produce different wording or different conclusions.",
+      "A confident answer is not evidence, because the model generates likely text and does not check a database while it writes.",
+      "Reasoning models spend extra tokens on intermediate steps before the final answer, which helps multi-step tasks and adds time and cost."
+    ],
+    "explain": [
+      "Why a long chat loses early instructions, and how restating or restarting fixes it.",
+      "Why lower randomness gives repeatable output but cannot make a wrong fact correct.",
+      "Why asking for sources does not create sources, and what a retrieval tool changes.",
+      "When a reasoning model is worth its cost, and when a standard model is enough."
+    ],
+    "lookup": [
+      "The context window size of each model, which changes with each release.",
+      "Current prices per token, which change often.",
+      "Which tokeniser each model family uses, and how it splits text in languages other than English.",
+      "The training cutoff date of each model."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Context windows",
+      "why": "The limit decides what a model can see, and it matters most for long documents.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source": "Anthropic docs"
+    },
+    {
+      "topic": "Reasoning models",
+      "why": "Explains when extra reasoning tokens help and how they are billed.",
+      "url": "https://platform.openai.com/docs/guides/reasoning",
+      "source": "OpenAI docs"
+    },
+    {
+      "topic": "How text splits into tokens",
+      "why": "Paste your own sentences and watch where the split falls. It builds intuition quickly.",
+      "url": "https://platform.openai.com/tokenizer",
+      "source": "OpenAI"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "token",
+      "meaning": "The unit of text a model reads and writes, often part of a word.",
+      "say": "The contract is long, so the token count matters more to me than the page count."
+    },
+    {
+      "term": "context window",
+      "meaning": "The total text a model can use in one request, including its reply.",
+      "say": "The earlier attachment fell outside the context window, so the model never saw that clause."
+    },
+    {
+      "term": "training cutoff",
+      "meaning": "The date after which the model has no training data.",
+      "say": "The cutoff predates the amendment, so I pasted the new text and asked for that text only."
+    },
+    {
+      "term": "sampling",
+      "meaning": "Choosing the next token from the probabilities the model assigns.",
+      "say": "Sampling explains why two runs of the same prompt differ in wording."
+    },
+    {
+      "term": "temperature",
+      "meaning": "A setting that controls how much sampling varies.",
+      "say": "I lowered the temperature so the field names stayed the same across the whole batch."
+    },
+    {
+      "term": "hallucination",
+      "meaning": "A fluent output that states something false, often an invented source.",
+      "say": "The citation looked real, but it was a hallucination, so I checked the official database before using it."
+    },
+    {
+      "term": "reasoning model",
+      "meaning": "A model that spends extra tokens on intermediate steps before it answers.",
+      "say": "A reasoning model suits the multi-step budget, but it is wasteful for a one-line rewrite."
+    },
+    {
+      "term": "multimodal input",
+      "meaning": "Input other than text, such as images, scans or charts, that the model converts before it reads them.",
+      "say": "The chart text was small, so the model may have misread the axis labels."
+    },
+    {
+      "term": "system prompt",
+      "meaning": "Standing instructions that the product or developer gives the model before your messages.",
+      "say": "The system prompt sets the tone, and my message adds the task."
+    },
+    {
+      "term": "grounding",
+      "meaning": "Tying an answer to a source you supplied or retrieved, so that it can be checked.",
+      "say": "I asked for grounding, so every figure has to point to a line in the table I pasted."
+    }
+  ],
+  "ai": {
+    "scenario": "You want a model to summarise a 90-page supplier contract for a procurement review. You plan to do it in the same chat where you discussed a different supplier this morning.",
+    "context": [
+      "The full contract, or the page range you want covered",
+      "Clauses you know are missing from the paste",
+      "Whether the earlier discussion should be ignored, or a new chat started",
+      "The review question, such as renewal, liability and termination",
+      "The date the contract was signed and the governing law"
+    ],
+    "weak": "Summarise this supplier contract for me.",
+    "strong": "Summarise only the contract text pasted below, for a procurement review. Ignore everything we discussed earlier in this chat about another supplier.\n\nThe pasted text is pages 1 to 30 and 88 to 90 of a 90-page services agreement, signed in March. Pages 31 to 87 are not included, so do not guess what they say.\n\nTasks:\n1. Renewal and termination terms, with clause numbers.\n2. Liability caps and exclusions, with clause numbers.\n3. Anything in the pasted text that depends on a page I did not paste.\n\nOutput: a table with the columns Topic, Clause, Summary and Missing context, then a paragraph of under 120 words for the team lead.\n\nBefore you answer, check that every clause number you cite appears in the pasted text. If one does not, write not found and leave it out of the summary.",
+    "why": [
+      "Telling the model to ignore the other supplier removes an unrelated topic it might otherwise mix in.",
+      "The page list states what the model can see, so it cannot pretend to have read pages 31 to 87.",
+      "Clause numbers can be checked in seconds, which turns the output into evidence you can verify.",
+      "The final check makes the model test its own citations against the pasted text before it answers."
+    ],
+    "checks": [
+      "Did you say which pages or sections the model actually has?",
+      "Did you tell it to ignore earlier unrelated material, or start a new chat?",
+      "Did you name the review question, not only the word summarise?",
+      "Did you ask for a reference, such as a clause number, for each claim?",
+      "Did you say what to write when a clause is missing?",
+      "Did you state the output shape, including a column for missing context?"
+    ],
+    "verify": [
+      "Open the original PDF and find each clause number the model cites.",
+      "Compare the pages the model covered with the page list you pasted.",
+      "Ask the lawyer on your team to read the liability row before anyone relies on it.",
+      "Run the same prompt in a new chat and compare the clause numbers, not the wording."
+    ],
+    "human": [
+      "Whether a clause is an acceptable risk. The legal team decides, not the summary.",
+      "Whether to sign or renegotiate, which depends on a supplier relationship the model cannot see.",
+      "What to paste. You decide what is confidential and whether the contract may go into an AI tool at all."
+    ]
+  },
+  "find": [
+    {
+      "need": "How much text a model can see at once",
+      "how": "Read the context window page and note the limit for the model you use.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source": "Anthropic docs"
+    },
+    {
+      "need": "What a token is, with live examples",
+      "how": "Paste a sentence into the tokeniser and watch where it splits.",
+      "url": "https://platform.openai.com/tokenizer",
+      "source": "OpenAI"
+    },
+    {
+      "need": "How a reasoning model spends its tokens",
+      "how": "Read the reasoning guide and note how the extra tokens are counted.",
+      "url": "https://platform.openai.com/docs/guides/reasoning",
+      "source": "OpenAI docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is a token, and why does it matter to a business user?",
+      "level": "junior",
+      "listening": "You connect a technical unit to limits, cost and what the model can see.",
+      "answer": "A token is a piece of text that the model reads and writes, often part of a word. It matters for two practical reasons. Every model has a context window measured in tokens, so a long contract may not fit, and the part that does not fit never reaches the model. Many products also price usage by tokens, so a long prompt and a long answer cost more. Counts differ across languages and formats, so the same meaning can take more tokens in one language than in another. Before I paste a large document, I check its size against the limit. If it is close, I split it into sections. I also remove material I do not need, because irrelevant text uses the same window as the text that matters.",
+      "followups": [
+        "How would you find out whether a document fits in the window?",
+        "Why might the same meaning cost different amounts in two languages?"
+      ],
+      "redflags": [
+        "Thinks a token is always one word",
+        "Says the model reads the whole file no matter how large it is"
+      ]
+    },
+    {
+      "q": "Why did the same question get two different answers from the same model on two days?",
+      "level": "mid",
+      "listening": "You explain variation with sampling and state, and you check the inputs before blaming the model.",
+      "answer": "The model writes its reply one token at a time, and each token is sampled from a probability distribution. A small change in the input, or the randomness of sampling, can move the reply onto a different path, so the wording and sometimes the conclusion change. The product may also have changed the model or its system instructions since yesterday. I do not pick the answer I like. First I check whether the question, the attachments and the conversation history were the same. If the difference matters, I make the task more repeatable: I lower the randomness where the product allows it, fix the output format, and check the conclusion against the source. If the answer still moves, the question is probably ambiguous, and I rewrite it.",
+      "followups": [
+        "When would you want variation rather than repeatable output?",
+        "How would you test whether a result is stable?"
+      ],
+      "redflags": [
+        "Picks one answer as true without checking the inputs",
+        "Says the model remembers yesterday's conversation"
+      ]
+    },
+    {
+      "q": "A model gives a confident legal citation that does not exist. How do you explain the failure, and what do you change in your process?",
+      "level": "senior",
+      "listening": "You name the mechanism and change the process, not only the prompt.",
+      "answer": "The model did not look the case up. It generated text with the shape of a citation, because that shape is likely for the question. This is hallucination, and it follows from the generation process, so it is not a rare bug that a careful prompt removes. The fix is in the process. I supply the source, such as a pasted judgment or a retrieved passage, and I ask for quotations I can find. Every citation is checked in the official database before anyone relies on it. For high-stakes work, a person who knows the field reviews the result as well. The trade-off is time. Verification is slower than drafting, but a fabricated citation in a filing costs far more than the minutes saved.",
+      "followups": [
+        "How would you design a retrieval step for case law?",
+        "Who signs off the final document in your team?"
+      ],
+      "redflags": [
+        "Blames the user for asking badly",
+        "Says newer models do not hallucinate"
+      ]
+    },
+    {
+      "q": "When do you pick a reasoning model over a standard one?",
+      "level": "mid",
+      "listening": "You weigh cost and time against a measured gain.",
+      "answer": "I pick a reasoning model when the task has several dependent steps, where an early mistake spoils everything after it. A multi-scenario budget with linked assumptions is an example, and so is a plan that must satisfy many constraints at once. The extra tokens add time and cost, and they do not always improve the answer. For a short rewrite, a summary of one page or a list of options, a standard model is faster and usually as good, so the extra cost buys nothing. I decide with a small sample. I run the hard cases on the standard model first. If it makes the same mistake, I try a reasoning model and compare the result and the cost. A longer answer is not automatically better, so I still verify the conclusion.",
+      "followups": [
+        "How would you measure whether the reasoning model was worth it?",
+        "What would make you avoid a reasoning model even for a hard task?"
+      ],
+      "redflags": [
+        "Uses the most expensive model for every task",
+        "Believes the visible reasoning is always accurate"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Context windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source": "Anthropic docs",
+      "why": "The limit on what a model can see, explained by the vendor that runs the model."
+    },
+    {
+      "kind": "docs",
+      "title": "Tokenizer",
+      "url": "https://platform.openai.com/tokenizer",
+      "source": "OpenAI",
+      "why": "A safe place to see how your own text splits into tokens."
+    },
+    {
+      "kind": "docs",
+      "title": "Reasoning models",
+      "url": "https://platform.openai.com/docs/guides/reasoning",
+      "source": "OpenAI docs",
+      "why": "When extra reasoning helps, and how its tokens are counted."
+    },
+    {
+      "kind": "repo",
+      "title": "Prompt Engineering Guide",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "source": "GitHub",
+      "why": "An open reference on how models behave and how to prompt them."
+    }
+  ]
+}

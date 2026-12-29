@@ -1,0 +1,101 @@
+{
+  "oneLine": "Stream edilen bir cevap güvenilmeyen metindir; bu yüzden arayüz ilerlemeyi göstermeli, durdurmaya izin vermeli ve her eylemi kapıdan geçirmelidir.",
+  "know": [
+    "Cevap, tek bir yanıt üzerinden küçük parçalar halinde gelir.",
+    "EventSource yalnızca GET gönderir, bu yüzden bir sohbet POST'u fetch ve bir reader ister.",
+    "Reader'ı iptal etmek yerel çıktıyı durdurur, sunucunun üretimini değil.",
+    "Model çıktısı güvenilmezdir ve render edilmeden önce sanitize edilmelidir."
+  ],
+  "learn": [
+    "Her stream için açık bir durum tut: akıyor, tamamlandı, kesildi ya da başarısız.",
+    "İlk token'dan itibaren görünür bir iptal kontrolü göster.",
+    "Yalnızca yeniden denemenin düzeltebileceği hataları yeniden dene; anahtarı olmayan bir yazmayı asla.",
+    "Asistan herhangi bir veriyi değiştirmeden önce onay iste.",
+    "Her eyleme, sunucunun kontrol ettiği bir idempotency key ver."
+  ],
+  "why": {
+    "problem": "Bir sohbet asistanı yirmi saniye boyunca spinner gösterir, sonra yarım kalmış bir tablo. Kullanıcı durduramaz ve yeniden deneme ikinci bir sipariş oluşturur.",
+    "fix": "Arayüz ilk token'dan itibaren metni ve bir Stop düğmesini gösterir. Yeniden deneme bir idempotency key taşır, böylece sunucu tek bir sipariş oluşturur ve ilk sonucu döndürür.",
+    "useWhen": [
+      "Metin akıtan bir sohbet paneli yapmak",
+      "Veri yazan bir araç çağrısı eklemek",
+      "Model çıktısını bir sayfa içinde render etmek",
+      "Bir asistanın hata ve yeniden deneme yönetimini incelemek"
+    ]
+  },
+  "flow": {
+    "title": "Tek bir akan cevap",
+    "steps": [
+      {
+        "label": "İsteği gönder",
+        "note": "Bir POST, AbortController sinyali eklenmiş olarak gider",
+        "icon": "app"
+      },
+      {
+        "label": "Parçaları oku",
+        "note": "Bir reader her parçayı çözer ve mesaja ekler",
+        "icon": "queue"
+      },
+      {
+        "label": "Durumu izle",
+        "note": "Mesaj akıyor, araç bekliyor, tamamlandı ya da kesildi arasında ilerler",
+        "icon": "branch"
+      },
+      {
+        "label": "Temizle",
+        "note": "Çıktı zengin metin olarak render edilmeden önce temizlenir",
+        "icon": "lock"
+      },
+      {
+        "label": "Eylemi onayla",
+        "note": "Bir yazma, kullanıcı sunucuda onaylamadan çalışmaz",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Model çıktısını güvenilmeyen metin say, stream'in her durumunu göster ve veriyi değiştirmeden önce her eylemi onayla.",
+  "cheat": [
+    {
+      "q": "Prompt gönderen bir sohbet için neden EventSource kullanılmasın?",
+      "a": "EventSource yalnızca GET isteği yapar ve bir JSON gövdesi gönderemez. Mesajlarını gönderen bir sohbet, yanıtta okunabilir bir stream ile POST gövdeli fetch ister. Stream'i bir reader ile okurum. İptal, aynı fetch üzerinde bir AbortController ile yapılır."
+    },
+    {
+      "q": "Durdur ne yapar, ne yapmaz?",
+      "a": "Durdur yerel reader'ı iptal eder, böylece arayüz güncellenmeyi durdurur ve kısmi cevabı kesildi olarak gösterir. Sunucunun üretmeyi durdurduğunu kanıtlamaz, bu yüzden backend yukarı akış çağrısını da iptal etmelidir. Bir yazma sırasında durdurma yine de başarılı olmuş olabilir, bu yüzden sunucuyu kontrol et."
+    },
+    {
+      "q": "Yeniden denemenin bir eylemi tekrarlamasını nasıl önlersin?",
+      "a": "Her araç eylemine, istemcinin isteğle birlikte gönderdiği bir idempotency key veririm ve sunucu sonucu bu anahtar altında saklar. Kopan bağlantıdan sonraki bir yeniden deneme ilk sonucu döndürür. Yeniden denemeler yalnızca yeniden denemenin düzeltebileceği hatalarla sınırlıdır."
+    },
+    {
+      "q": "Model çıktısı neden doğrudan innerHTML'e gitmemeli?",
+      "a": "Çıktı, bir onerror işleyicisi olan bir resim gibi işaretleme içerebilir ve innerHTML bunu çalıştırır. Önce çıktıyı sanitize ederim ya da ham HTML'i kaçışlayan bir Markdown renderer ile metin olarak render ederim. Ayrıca her bağlantıyı güvenilmeyen sayarım."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Bringing React Components to AI",
+      "url": "https://www.youtube.com/watch?v=br2d_ha7alw",
+      "source": "Vercel",
+      "why": "Vercel'in, bir model yanıtından yalnızca metin değil React component'lerinin de arayüze gönderilmesine dair yazısı.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Streaming Messages",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "source": "Claude Platform docs",
+      "why": "Stream edilen bir yanıtın olaylar olarak nasıl geldiği, böylece arayüz her parçayı işleyebilir. Reader'ı yazmadan önce oku.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Using readable streams",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams",
+      "source": "MDN Web Docs",
+      "why": "Bir reader ile yanıt gövdesini parça parça nasıl okuyacağın. Stream döngüsü için yararlı.",
+      "level": "deeper"
+    }
+  ]
+}

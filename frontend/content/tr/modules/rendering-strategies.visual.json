@@ -1,0 +1,101 @@
+{
+  "oneLine": "Rendering modunu route başına; içeriğin ne sıklıkla değiştiğine, kimin gördüğüne ve ne kadar hızlı görünmesi gerektiğine göre seç.",
+  "know": [
+    "CSR bir shell gönderir; içerik görünmeden önce script'i çalıştırır.",
+    "SSR istek başına HTML döndürür; ardından hydration handler'ları bağlar.",
+    "SSG CDN'den bir dosya sunar; yalnızca son build kadar tazedir.",
+    "Streaming önce shell'i gönderir, yavaş bölümleri sonra doldurur."
+  ],
+  "learn": [
+    "Karar route başına verilir, uygulama başına değil; içeriği kimin gördüğüne göre.",
+    "Bir cache seçmeden önce tazelik penceresini adlandır.",
+    "Kişisel yanıtları hiçbir paylaşılan cache'in dışında tut.",
+    "Bir component state ya da handler gerektirmedikçe sunucuda kalsın.",
+    "Sunucu ve istemci çıktısını ilk render'da aynı tut."
+  ],
+  "why": {
+    "problem": "Sepet sayfası herkes için cache'lenmiş; bu yüzden bir ziyaretçi başka bir ziyaretçinin ürünlerini görüyor. Aynı ekip statik ürün sayfasını istek başına render ediyor; bu yüzden her ziyaretçi bekliyor.",
+    "fix": "Ürün sayfası bir kez build edilir ve CDN'den sunulur; fiyat değişince revalidate edilir. Sepet sunucuda render edilir ve asla paylaşılan bir cache'e girmez.",
+    "useWhen": [
+      "Yeni bir route için mod seçmek",
+      "Kişisel veriyi cache'leyen bir sayfayı incelemek",
+      "Bir hydration uyuşmazlığında hata ayıklamak",
+      "Statik bir sayfanın ne kadar eski olabileceğini belirlemek"
+    ]
+  },
+  "flow": {
+    "title": "HTML nerede üretilir",
+    "steps": [
+      {
+        "label": "Build zamanı",
+        "note": "Statik sayfalar bir kez render edilir ve dosya olarak CDN'e deploy edilir",
+        "icon": "server"
+      },
+      {
+        "label": "İstek zamanı",
+        "note": "SSR HTML'i istek başına render eder; bu yüzden veri güncel olur",
+        "icon": "clock"
+      },
+      {
+        "label": "Tarayıcı",
+        "note": "CSR önce script'i çalıştırır; bu yüzden içerik indirme ve veri için bekler",
+        "icon": "browser"
+      },
+      {
+        "label": "Hydrate et",
+        "note": "Bağlanan handler'lar sunucu HTML'iyle eşleşmeli; yoksa React uyuşmazlık bildirir",
+        "icon": "check"
+      },
+      {
+        "label": "Stream",
+        "note": "Yavaş bölümler bir sınırın arkasında beklerken geri kalanı gönderilir",
+        "icon": "queue"
+      }
+    ]
+  },
+  "remember": "Her route'un modunu içeriğinin ne sıklıkla değiştiğine ve kimin gördüğüne göre seç; sonra sağladığı tazeliği adlandır.",
+  "cheat": [
+    {
+      "q": "Bir sayfa için SSR ile statik üretim arasında nasıl seçim yaparsın?",
+      "a": "İçeriğin ziyaretçiye bağlı olup olmadığını ve ne sıklıkla değiştiğini sorarım. Herkes için aynı olan, günde birkaç kez değişen bir sayfa revalidation'lı statik üretime uyar. Kişisel bir sayfa istek başına sunucuda render edilmeli ve paylaşılan cache'lerin dışında kalmalı. Ödün, tazelik ile sunucu işi arasındadır."
+    },
+    {
+      "q": "Hydration uyuşmazlığı nedir ve nasıl düzeltirsin?",
+      "a": "Hydration, handler'ları sunucu HTML'ine bağlar. İstemcinin ilk render'ı farklıysa, örneğin bir zaman damgasıyla, React uyuşmazlık bildirir. Böyle bir değeri bir kez hesaplar, prop olarak geçerim ya da yalnızca mount'tan sonra bir effect'te render ederim; böylece ilk istemci render'ı sunucuyla eşleşir."
+    },
+    {
+      "q": "Bir veri çağrısı yavaş olduğunda streaming nasıl yardımcı olur?",
+      "a": "Sunucu önce shell'i ve hızlı parçaları gönderir; bir Suspense sınırı yavaş bölümü verisi gelene kadar tutar. Sınır olmadan tüm yanıt en yavaş istek için bekler. Kullanıcı sayfayı daha erken görür, yavaş bölüm sonra dolar."
+    },
+    {
+      "q": "Statik bir sayfa eski bir fiyat gösteriyor. Ne yaparsın?",
+      "a": "Önce tazelik penceresini belirtirim, sonra bir düzeltme seçerim: zamana dayalı bir revalidation ya da fiyat değiştiğinde isteğe bağlı bir purge. Eski pencere statik üretimin ödünüdür; bu yüzden ekip, bir ziyaretçinin eski fiyatı ne kadar görebileceği konusunda anlaşmalıdır."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "React Server Components Change Everything",
+      "url": "https://www.youtube.com/watch?v=rGPpQdbDbwo",
+      "source": "Web Dev Simplified",
+      "why": "React Server Component'lere bir giriş; bir component'i sunucuda tutan seçenek.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Suspense",
+      "url": "https://react.dev/reference/react/Suspense",
+      "source": "React docs",
+      "why": "Bir sınırın, geri kalan render edilirken sayfanın yavaş bir parçasını nasıl tuttuğu. Streaming örüntüsü için oku.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "hydrateRoot",
+      "url": "https://react.dev/reference/react-dom/client/hydrateRoot",
+      "source": "React docs",
+      "why": "React'i sunucuda render edilmiş HTML'e bağlamak için referans; uyuşmazlığın ortaya çıktığı adım.",
+      "level": "deeper"
+    }
+  ]
+}

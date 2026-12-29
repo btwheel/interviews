@@ -1,0 +1,233 @@
+{
+  "id": "search-race",
+  "kind": "review",
+  "title": "Yanlış sonuçları gösteren arama kutusu",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Priya, kıdemli mühendis",
+  "modules": [
+    "react-model",
+    "state-data",
+    "accessibility"
+  ],
+  "brief": "Bir ekip arkadaşı, bir asistanın yardımıyla arama kütüphanemizi 30 satırlık kodla değiştirdi. Kendi makinesinde çalışıyor. Destek ekibinde zaten bir talep var: \"london yazdım ve lon için sonuçlar geldi\". Yayınlanmadan önce pull request'i incele.",
+  "files": [
+    {
+      "path": "src/SearchBox.tsx",
+      "lang": "tsx",
+      "before": [
+        "import { useSearch } from '@acme/search'",
+        "",
+        "export function SearchBox() {",
+        "  const { query, setQuery, results } = useSearch('/api/places')",
+        "  return (",
+        "    <div>",
+        "      <label htmlFor=\"q\">Search places</label>",
+        "      <input id=\"q\" value={query} onChange={(e) => setQuery(e.target.value)} />",
+        "      <ResultList items={results} />",
+        "    </div>",
+        "  )",
+        "}"
+      ],
+      "code": [
+        "import { useEffect, useState } from 'react'",
+        "import { recordSearch } from './analytics'",
+        "",
+        "export function SearchBox() {",
+        "  const [query, setQuery] = useState('')",
+        "  const [results, setResults] = useState<Place[]>([])",
+        "  const [loading, setLoading] = useState(false)",
+        "",
+        "  useEffect(() => {",
+        "    if (!query) return",
+        "    setLoading(true)",
+        "    fetch(`/api/places?q=${query}`)",
+        "      .then((r) => r.json())",
+        "      .then((data) => {",
+        "        setResults(data.items)",
+        "        setLoading(false)",
+        "      })",
+        "  }, [query])",
+        "",
+        "  const submit = () => recordSearch(query, results.length)",
+        "",
+        "  return (",
+        "    <div>",
+        "      <input",
+        "        placeholder=\"Search places\"",
+        "        value={query}",
+        "        onChange={(e) => setQuery(e.target.value)}",
+        "        onBlur={submit}",
+        "      />",
+        "      {loading && <Spinner />}",
+        "      <ResultList items={results} />",
+        "    </div>",
+        "  )",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Diff'e bak. Engelleyeceğin ya da sorgulayacağın her satıra yorum yaz ve kullanıcının ne gördüğünü söyle.",
+      "issues": [
+        {
+          "file": "src/SearchBox.tsx",
+          "at": ".then((data) => {",
+          "span": 2,
+          "severity": "blocker",
+          "title": "Eski yanıtlar yenilerinin üzerine yazabilir",
+          "why": "Her tuş vuruşu bir istek başlatır ve hiçbir şey önceki isteği iptal etmez. `lon` için yanıt, `london` yanıtından sonra gelirse liste `lon` gösterir. Destek talebi budur.",
+          "fix": "Effect'e bir `AbortController` oluştur ve temizlemede `abort()` çağır ya da sorgusu artık güncel olmayan bir yanıtı yok say."
+        },
+        {
+          "file": "src/SearchBox.tsx",
+          "at": "fetch(`/api/places?q=${query}`)",
+          "severity": "major",
+          "title": "Sorgu kodlanmamış",
+          "why": "`bed & breakfast` araması `q=bed ` ve ikinci bir parametre gönderir. Kullanıcı başka bir soruya ait sonuçları alır.",
+          "fix": "Adresi `URLSearchParams` ya da `encodeURIComponent(query)` ile oluştur."
+        },
+        {
+          "file": "src/SearchBox.tsx",
+          "at": ".then((r) => r.json())",
+          "severity": "major",
+          "title": "Başarısız istekte yükleme dönerken kalıyor",
+          "why": "`fetch` 500 durumunda reddetmez ve bir `catch` yoktur. Ağ hatası ya da HTML hata sayfası `setLoading(false)` çağrısını atlar; bu yüzden yükleme göstergesi hiç durmaz.",
+          "fix": "`r.ok` kontrol et, reddi ele al, bir hata durumu göster ve yükleme durumunu `finally` içinde temizle."
+        },
+        {
+          "file": "src/SearchBox.tsx",
+          "at": "if (!query) return",
+          "severity": "minor",
+          "title": "Kutu temizlenince eski sonuçlar kalıyor",
+          "why": "Effect hiçbir şeyi sıfırlamadan döner. Kutu boştur ama liste hâlâ yerleri gösterir.",
+          "fix": "`query` boşken hiçbir şey render etme. Türetilebilecek bir şeyi saklama."
+        },
+        {
+          "file": "src/SearchBox.tsx",
+          "at": "placeholder=\"Search places\"",
+          "severity": "major",
+          "title": "Etiket kayboldu",
+          "why": "Eski sürümde bir `label` vardı. Yer tutucu, yazmaya başlayınca kaybolur ve zayıf bir erişilebilir addır. Bu, hiçbir tür kontrolünün bildirmediği bir gerilemedir.",
+          "fix": "`label`'ı geri getir ve `htmlFor` ile bağla."
+        }
+      ],
+      "clean": [
+        {
+          "file": "src/SearchBox.tsx",
+          "at": "}, [query])",
+          "why": "Bağımlılık listesi doğru: effect `query`'yi okur ve değişen başka bir şeyi okumaz."
+        },
+        {
+          "file": "src/SearchBox.tsx",
+          "at": "onBlur={submit}",
+          "why": "`submit`, son render'ın değerlerini kapatır ve o render güncel değerlere sahiptir. Sorun yok."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Bu geceki sürümden önce bir değişiklik isteyebilirsin. Hangisi?",
+      "options": [
+        {
+          "text": "Girdiyi 300 ms geciktir, böylece üst üste binen istek sayısı azalsın",
+          "verdict": "bad",
+          "why": "Yarışı daha seyrek ve yeniden üretilmesi zor yapar. Yine de iki yavaş yanıt yanlış sırada gelebilir."
+        },
+        {
+          "text": "Effect'in temizlemesinde önceki isteği iptal et ve sıra için bir kontrol ekle",
+          "verdict": "best",
+          "why": "Nedeni kaldırır: yalnızca güncel sorgu sonuçları ayarlayabilir. Kontrol bunu böyle tutar."
+        },
+        {
+          "text": "Eski kütüphaneyi bu gece geri koy ve yeniden yazımı gelecek hafta gözden geçir",
+          "verdict": "ok",
+          "why": "Bugün kimse düzeltmeyi doğrulayamazsa güvenli ve dürüst bir seçenek. Ama değişikliğin nedenini çözmez."
+        },
+        {
+          "text": "Eski sonuçlar yeniden render edilmesin diye listeyi `useMemo` ile sar",
+          "verdict": "bad",
+          "why": "Sorun listenin ne sıklıkla render edildiği değil, hangi verinin en son geldiği."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "Göster. Bu, React olmadan aynı mantık. Yalnızca en son sorgunun `show`'u çağırabildiğinden emin ol.",
+      "file": "latest.ts",
+      "exports": [
+        "createSearch"
+      ],
+      "starter": [
+        "type Load = (query: string, signal: AbortSignal) => Promise<string[]>",
+        "",
+        "export function createSearch(load: Load, show: (items: string[]) => void) {",
+        "  return async function search(query: string) {",
+        "    const controller = new AbortController()",
+        "    const items = await load(query, controller.signal)",
+        "    show(items)",
+        "  }",
+        "}"
+      ],
+      "solution": [
+        "type Load = (query: string, signal: AbortSignal) => Promise<string[]>",
+        "",
+        "export function createSearch(load: Load, show: (items: string[]) => void) {",
+        "  let current: AbortController | undefined",
+        "  return async function search(query: string) {",
+        "    current?.abort()",
+        "    const controller = (current = new AbortController())",
+        "    if (!query) return show([])",
+        "    try {",
+        "      const items = await load(query, controller.signal)",
+        "      if (!controller.signal.aborted) show(items)",
+        "    } catch (error) {",
+        "      if (!controller.signal.aborted) throw error",
+        "    }",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "Yavaş bir eski yanıt yeni yanıtın yerini almaz",
+          "code": "const seen = []; const s = createSearch(async (q) => { await sleep(q === 'lon' ? 40 : 5); return [q] }, (x) => seen.push(x)); s('lon'); s('london'); await sleep(80); eq(seen, [['london']])"
+        },
+        {
+          "name": "Eski istek bir abort sinyali alır",
+          "code": "const signals = []; const s = createSearch(async (q, signal) => { signals.push(signal); await sleep(5); return [q] }, () => {}); s('a'); s('b'); await sleep(20); eq(signals.map((x) => x.aborted), [true, false])"
+        },
+        {
+          "name": "Boş sorgu, istek yapmadan listeyi temizler",
+          "code": "let calls = 0; const seen = []; const s = createSearch(async (q) => { calls++; return [q] }, (x) => seen.push(x)); await s(''); eq(calls, 0); eq(seen, [[]])"
+        },
+        {
+          "name": "Gerçek bir hata çağırana ulaşır",
+          "code": "const s = createSearch(async () => { throw new Error('offline') }, () => {}); let message = ''; try { await s('a') } catch (e) { message = e.message } eq(message, 'offline')"
+        }
+      ],
+      "hints": [
+        "`search` fonksiyonu her sorgu için bir kez çalışır. Neyin dışarıda durması gerekir?",
+        "Önce önceki denetleyiciyi iptal et. `await`'ten sonra, `show`'u çağırmadan önce kendi sinyalini kontrol et."
+      ],
+      "note": "Abort kaydı kazandırır, ama sırayı garanti eden `await`'ten sonraki kontroldür: abort ettiğinde bir yanıt zaten geri yolda olabilir."
+    },
+    {
+      "type": "answer",
+      "say": "Ekip arkadaşın diyor ki: \"Asistan yazdı ve bütün testler geçti.\" İncelemede ne cevap verirsin?",
+      "points": [
+        "Testler aynı anda uçuşta olan iki isteği kapsamıyordu",
+        "Yalnızca deseni değil, kullanıcının gördüğü etkiyi adlandırır",
+        "Düzeltmeden önce başarısız olan bir test ister",
+        "Eski kütüphanenin bizim için ne yaptığını söyler: sıra, hatalar, etiket",
+        "Koda bağlı kalır, kişiyi ya da aracı suçlamaz"
+      ],
+      "model": "Testler geçiyor, çünkü her biri tek bir istek gönderiyor. Hata iki istek gerektirir. İlk yanıt en son geldiğinde başarısız olan, eski isteği iptal ettiğimizde geçen bir test ekle. Kütüphane hataları, kodlamayı ve etiketi de yönetiyordu; bu yüzden kaldırmadan önce neyi yaptığını listeleyelim. Daha küçük bağımlılıktan memnunum. Önce aynı davranışı istiyorum."
+    }
+  ],
+  "debrief": {
+    "strong": "Destek talebinden başlar, yarışı bulur, bunu zaman içinde bir sıra olarak açıklar ve sonra yeni sürümün kaybettiği eski davranışı fark eder.",
+    "weak": "Stil ve adlandırma üzerine yorum yapar, debounce önerir ve diff'i talebe hiç bağlamaz."
+  }
+}

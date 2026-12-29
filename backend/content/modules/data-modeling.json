@@ -1,0 +1,242 @@
+{
+  "id": "data-modeling",
+  "summary": "Facts, keys and constraints first, then the access pattern, then a migration that old and new code can both survive.",
+  "signal": "You put the invariants in the database, you name the queries before the store, and you ship schema changes in steps that can be rolled back.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Foreign keys, UNIQUE and CHECK constraints hold for every writer, including scripts and bugs that skip the application.",
+      "Third normal form stores each fact once, so an update cannot leave two copies that disagree.",
+      "PostgreSQL 11 and later add a column with a constant default without rewriting the table.",
+      "CREATE INDEX CONCURRENTLY builds an index without blocking writes, at the cost of a slower build.",
+      "A CHECK constraint added NOT VALID applies to new rows at once, and VALIDATE CONSTRAINT checks old rows later."
+    ],
+    "explain": [
+      "Why a denormalised counter must change in the same transaction as its source, or be recomputed.",
+      "How expand and contract lets old and new code run together during a rollout.",
+      "Why a document store fits one aggregate read whole, and fails when the access pattern becomes relational.",
+      "Which constraints the database must enforce, and which rules can stay in code."
+    ],
+    "lookup": [
+      "The full list of PostgreSQL column types and their storage sizes.",
+      "The exact syntax and locks of each ALTER TABLE form in your version.",
+      "The partition key rules of your wide-column store.",
+      "The query language options and limits of your search index."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Parallel change, also called expand and contract",
+      "why": "It is the pattern behind every safe schema change, and interviewers ask for it by name.",
+      "url": "https://martinfowler.com/bliki/ParallelChange.html",
+      "source": "Martin Fowler"
+    },
+    {
+      "topic": "Constraints in PostgreSQL",
+      "why": "Most data bugs in production are rules that were never written as constraints.",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "source": "PostgreSQL docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "normalisation",
+      "meaning": "Arranging tables so each fact is stored once, which prevents update anomalies.",
+      "say": "I normalised the address table, so a customer's address changes in one row."
+    },
+    {
+      "term": "denormalisation",
+      "meaning": "Storing a derived or copied value on purpose to make a read cheaper.",
+      "say": "We denormalised the order total, and a transaction keeps it in step with the line items."
+    },
+    {
+      "term": "foreign key",
+      "meaning": "A constraint that a column's value must match an existing row in another table.",
+      "say": "The foreign key stops a transfer from pointing at an account that was deleted."
+    },
+    {
+      "term": "unique constraint",
+      "meaning": "A rule that a value or combination of values appears at most once in a table.",
+      "say": "The unique constraint on the client reference is what makes a repeated request safe."
+    },
+    {
+      "term": "check constraint",
+      "meaning": "A rule on a row, such as an amount being positive, that the database enforces on every write.",
+      "say": "I put a check constraint on the amount, because validation in code can be bypassed."
+    },
+    {
+      "term": "expand and contract",
+      "meaning": "A migration method that adds the new shape first, moves the data, and removes the old shape last.",
+      "say": "We ship the column in expand and contract steps, so a rollback stays possible."
+    },
+    {
+      "term": "backfill",
+      "meaning": "Filling a new column or table with values for existing rows, usually in batches.",
+      "say": "The backfill runs in batches of five thousand rows, with a pause, so the primary keeps up."
+    },
+    {
+      "term": "access pattern",
+      "meaning": "The reads and writes a system performs most often, with their shape and frequency.",
+      "say": "Before I pick the store, I list the three queries that dominate traffic."
+    },
+    {
+      "term": "aggregate",
+      "meaning": "A group of related data that is read and written together as one unit.",
+      "say": "The order and its lines form one aggregate, so one document read serves the screen."
+    },
+    {
+      "term": "partition key",
+      "meaning": "The value that decides which node or shard stores a row in a distributed store.",
+      "say": "A poor partition key sends most writes to one shard, so the throughput gain disappears."
+    },
+    {
+      "term": "NOT VALID",
+      "meaning": "A PostgreSQL option that adds a constraint for new rows without checking existing ones at once.",
+      "say": "We added the check as NOT VALID, then validated it in a separate step during low traffic."
+    }
+  ],
+  "ai": {
+    "scenario": "A payments table needs a new currency field that every row must have. The table has 200 million rows and the service runs with two versions during the rollout.",
+    "context": [
+      "The table definition and its current indexes",
+      "The row count and the write rate",
+      "The application versions that will run during the rollout",
+      "The rollback window the team accepts"
+    ],
+    "weak": "How do I add a required currency column to my payments table?",
+    "strong": "Act as a reviewer of a PostgreSQL migration plan. Write the plan, not the final code.\n\nTable: payments, 200 million rows, about 400 inserts per second. PostgreSQL 16. Current columns and indexes are pasted below.\nDuring the rollout, version 41 and version 42 of the service run side by side for about a day. Rollback must stay possible until version 42 is stable for seven days.\n\nTasks:\n1. Split the change into expand, backfill, switch, enforce and contract steps. For each step, state what runs, what locks it takes, and what old code does during it.\n2. Give the backfill as batches keyed on the primary key, with a batch size and a pause, and say how to resume after a failure.\n3. Say which constraint enforces the new field, and how to add it without a long lock.\n4. Name the one step that cannot be rolled back, and when it may run.\n\nConstraints: no downtime, no new dependency, no table rewrite under an exclusive lock.\nIf a lock level is uncertain for my version, say so and name the documentation section to check.",
+    "why": [
+      "Splitting into five named steps forces an answer for each one, not a single ALTER TABLE.",
+      "Asking what old code does during each step reflects the two-version rollout.",
+      "Naming the irreversible step puts the risk where a reviewer can see it.",
+      "The rule about uncertain lock levels stops the model from quoting lock details it may have wrong."
+    ],
+    "checks": [
+      "Did you state the row count and the write rate?",
+      "Did you name the versions that run together?",
+      "Did you describe the rollback window?",
+      "Did you ask for each step to list its locks?",
+      "Did you ask for the backfill to be batched and resumable?",
+      "Did you name the step that cannot be undone?"
+    ],
+    "verify": [
+      "Run the migration on a copy of the production table and time each batch.",
+      "Check the lock level of each statement in the PostgreSQL documentation for version 16.",
+      "Insert a row with a null currency using plain SQL after enforcement and confirm it is rejected.",
+      "Compare row counts and a checksum of the currency column between old and new versions after backfill."
+    ],
+    "human": [
+      "The batch size and pause, which depend on the load the team accepts during the day.",
+      "Whether the rollback window is long enough for this business.",
+      "When to run the contract step, which is the point of no return."
+    ]
+  },
+  "find": [
+    {
+      "need": "Which ALTER TABLE forms take which locks",
+      "how": "Read the ALTER TABLE page for your exact PostgreSQL version, and check the lock section of each form.",
+      "url": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "source": "PostgreSQL docs"
+    },
+    {
+      "need": "How to enforce a rule in the database",
+      "how": "Read the constraints chapter and list which of your business rules it can express.",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "source": "PostgreSQL docs"
+    },
+    {
+      "need": "The pattern behind a safe schema change",
+      "how": "Read the parallel change article, then map each step onto your own migration.",
+      "url": "https://martinfowler.com/bliki/ParallelChange.html",
+      "source": "Martin Fowler"
+    }
+  ],
+  "questions": [
+    {
+      "q": "When do you denormalise, and how do you keep the copy correct?",
+      "level": "mid",
+      "listening": "You denormalise for a measured read path and you own the update path.",
+      "answer": "I denormalise when a measured read path is too expensive with joins, and the copy is read far more often than it changes. An order total stored on the order is a common example. The hard part is the update path. I change the copy in the same transaction as its source, so both commit together or neither does. Where that is not possible, such as a count across services, I accept eventual consistency and add a recompute job that compares the copy with the source and reports any difference. The trade-off is that every write path must maintain the copy, and a new path that forgets it creates silent drift.",
+      "followups": [
+        "What happens when a new code path forgets to update the copy?",
+        "How do you detect drift in production?"
+      ],
+      "redflags": [
+        "Denormalises before measuring a query",
+        "Updates the copy in a separate job with no check"
+      ]
+    },
+    {
+      "q": "You must add a NOT NULL column to a table with 200 million rows while the service is live. Walk me through it.",
+      "level": "senior",
+      "listening": "You separate schema change from data change and you plan for two code versions.",
+      "answer": "I would not add the constraint in one step. First I add the column as nullable, which is cheap on modern PostgreSQL when no default rewrites the table. I deploy code that writes both the old and new value, so new rows are never null. Then I backfill old rows in batches keyed on the primary key, with a pause between batches, and make it resumable. When every row has a value, I add a CHECK constraint as NOT VALID, which applies to new rows at once, and then VALIDATE it. Only after reads move to the new column and the rollback window closes do I drop the old one. The trade-off is time, but each step can be reversed until the last.",
+      "followups": [
+        "What if the backfill slows the primary?",
+        "Which step can you no longer undo?"
+      ],
+      "redflags": [
+        "Runs ALTER TABLE with NOT NULL in one deploy",
+        "Ignores the old code still running"
+      ]
+    },
+    {
+      "q": "How do you choose between a relational store and a document store?",
+      "level": "mid",
+      "listening": "You start from the access pattern, not from the shape of the JSON.",
+      "answer": "I start from the reads and writes that dominate. If the data is related and must stay consistent across several entities, a relational database with constraints and transactions is the default, because it protects invariants in one place. A document store fits when the application reads and writes one aggregate as a whole, and rarely needs joins across aggregates. The mistake is choosing the document store because the API returns JSON, and then joining in application code once the access pattern changes. The trade-off is that documents make some changes easier and most cross-entity rules harder.",
+      "followups": [
+        "What would make you move data out of a document store?",
+        "How do you enforce a unique email across documents?"
+      ],
+      "redflags": [
+        "Chooses by the JSON shape alone",
+        "Says a document store has no need for constraints"
+      ]
+    },
+    {
+      "q": "Which rules should live in the database, and which in the application?",
+      "level": "senior",
+      "listening": "You protect invariants at the lowest layer that every writer passes through.",
+      "answer": "Anything that must hold for every writer belongs in the database: keys, uniqueness, foreign references, and simple value rules such as a positive amount. Those rules hold even when a script, a second service or a bug writes directly. Rules that depend on external state or on slow checks, such as a fraud score, stay in the application or a workflow, where they can call other systems. I write the database rule first and let the application report the same error for a nicer message. The trade-off is that database rules are harder to change quickly, so I keep them to the invariants that are expensive to break.",
+      "followups": [
+        "Give an example of a rule you would not put in the database.",
+        "How do you keep the application message and the database rule in step?"
+      ],
+      "redflags": [
+        "Puts every rule in the application",
+        "Believes validation in code is enough"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Parallel Change",
+      "url": "https://martinfowler.com/bliki/ParallelChange.html",
+      "source": "Martin Fowler",
+      "why": "The clearest short description of expand and contract, with its named steps."
+    },
+    {
+      "kind": "docs",
+      "title": "Constraints",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "source": "PostgreSQL docs",
+      "why": "The exact behaviour of keys, uniqueness and checks in the database you will use."
+    },
+    {
+      "kind": "docs",
+      "title": "ALTER TABLE",
+      "url": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "source": "PostgreSQL docs",
+      "why": "Shows which forms take which locks, the detail that decides whether a migration is safe."
+    },
+    {
+      "kind": "docs",
+      "title": "Create index: CONCURRENTLY",
+      "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+      "source": "PostgreSQL docs",
+      "why": "Explains how to build an index on a live table and what it costs."
+    }
+  ]
+}

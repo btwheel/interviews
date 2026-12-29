@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Her tarayıcıda aynı davranan layout ve token kuralları yazarsın; hesaplanan bir değerin neden o şekilde çıktığını açıklayabilirsin.",
+    "know": [
+      "`var(--name, fallback)`, fallback'i yalnızca özellik elemanda ya da bir üst elemanda ayarlı değilse kullanır. Bu yüzden bir fallback eksik bir token'ı gizleyebilir; token'ları hesaplanmış değer panelinde kontrol et.",
+      "Custom property miras alır; bu yüzden `:root` üzerindeki bir değer her elemana ulaşır, bir container üzerindeki değer ise yalnızca o container'ın alt öğeleri için geçersiz kılar.",
+      "`var(--color-action)` tanımsız bir token'a işaret eder ve fallback yoksa, tanım hesaplama zamanında geçersizdir. Özellik o zaman `unset` gibi davranır: `color` miras alır, `background` ise başlangıç değerini alır.",
+      "`rem`, kullanıcıların tarayıcı ayarlarında değiştirdiği kök font boyutunu izler; `px` izlemez. Metni `px` ile boyutlandıran bir layout bu tercihi yok sayar.",
+      "Dikey margin'ler normal akışta bitişik blok kardeşler arasında çöker, ama flex ya da grid container'ların içinde çökmez; bu yüzden bir component bir flex satırına taşındığında aynı dikey boşluk büyüyebilir."
+    ],
+    "task": "Bir sürümden sonra üç düğme şeffaf metin gösteriyor. Token dosyası `--color-action` adını `--color-accent` olarak değiştirmiş. CSS hatasız derleniyor ve düğmeler hâlâ eski adı kullanıyor.",
+    "strong": "Şeffaf metin, custom property'nin o noktada tanımsız olduğu anlamına gelir; bu yüzden tanım geçersiz olur ve tarayıcı `unset`'e düşer. Depoda `--color-action` aramasını yaparım; üç düğmeyi ve bir vendor geçersiz kılmasında kalmış bir örneği bulurum. Her birini `--color-accent`'e güncellerim. Sonra, bir `var()` adı token dosyasında eksikse başarısız olan bir CI kontrolü eklerim. Tarayıcının hesaplanmış değer panelinde metin renginin artık token değerine çözüldüğünü doğrularım. Son olarak açık ve koyu temaları kontrol ederim; çünkü iki kapsam da yeni adı tanımlamalıdır.",
+    "trap": "Her düğmeye sabit kodlu bir hex değeri eklemek; bu eksik token'ı gizler ve koyu temayı bozar."
+  },
+  "mid": {
+    "bar": "Bir component'in stilinin olması gereken yerde kazanması için selector'leri ve layer'ları seçersin; tek bir component'in iki yerde çalışması için container'ları ve token'ları kullanırsın.",
+    "know": [
+      "`:where()` sıfır specificity'ye sahiptir; bu yüzden `:where(button)` olarak yazılmış bir reset asla bir component kuralını geçmez. `:is()` ise en specific argümanının specificity'sini alır.",
+      "`color-mix(in oklch, var(--brand) 80%, white)`, bir token'dan çalışma zamanında bir ton türetir; böylece bir tema değişikliği tonu, senkron tutulacak ikinci bir token olmadan günceller.",
+      "`@property --accent { syntax: '<color>'; inherits: false; initial-value: #0a7; }`, bir custom property'ye tip verir. Geçersiz bir değer o zaman başlangıç değerine düşer ve özellik animasyonlanabilir.",
+      "`container-type: inline-size`, inline-size containment uygular; böylece container'ın genişliği artık çocuklarına bağlı değildir. `cqi` gibi container birimleri de bu genişliği ölçer.",
+      "`text-wrap: balance`, tarayıcıdan bir başlığın satır uzunluklarını dengelemesini ister; dar kartlardaki kısa başlıklara yardımcı olur ve işaretlemede hiçbir değişiklik gerektirmez."
+    ],
+    "task": "Bir ürün kartı 320 px'lik bir kenar çubuğunda ve 960 px'lik bir grid'de kullanılıyor. Düzeni 768 px'de bir viewport media query kullanıyor. Masaüstü pencerede kartın kenar çubuğundaki kopyası iki sütun gösteriyor ve fiyat kırpılıyor.",
+    "strong": "Kart sayfaya değil, kendi kutusuna bağlıdır; bu yüzden düzeni bir container query'ye ait olmalıdır. Sarmalayıcıya `container-type: inline-size` koyarım ve kartın kurallarına `@container (min-width: 30rem)` yazarım. Kenar çubuğu tek sütun kalır, grid iki sütun alır. Bu kart için viewport media query'yi kaldırırım. Fiyat, sabit bir sütun içinde `white-space: nowrap` alır; başlık `text-wrap: balance` alır. Kartı 320 px ve 960 px'de render eden tek bir sayfada, açık ve koyu modda test ederim; pencereyi yeniden boyutlandırarak kartın container'ın breakpoint'inde değiştiğini kontrol ederim.",
+    "trap": "Kenar çubuğunun genişliği için ikinci bir viewport media query eklemek; aynı kart geniş bir ekranda dar bir sütunda göründüğü anda başarısız olur."
+  },
+  "senior": {
+    "bar": "On kadar ekibin değiştirebileceği bir token ve layer sistemi tasarlarsın; her değişikliği hangi tüketicileri bozduğuna göre değerlendirirsin.",
+    "know": [
+      "Önceki bir cascade layer'daki bir `!important` tanımı, sonraki bir layer'daki normal bir tanımı geçer. İki `!important` tanım arasında layer sırası tersine döner; bu yüzden önceki layer kazanır. Bu yüzden sonraki bir layer'daki önemli override kaybeder.",
+      "`@container style(--density: compact)` gibi bir style sorgusu, container üzerindeki bir custom property'yi okur. Bir üst eleman böylece class adı olmadan bir varyant seçebilir; ama özellik, hedeflediğin her tarayıcı için bir destek kontrolü ister.",
+      "`inherits: false` ile kaydedilmiş bir özellik alt öğelere geçmez. Bir kart üzerinde ayarlanan bir token, bu yüzden iç içe bir düğmeyi yanlışlıkla değiştiremez.",
+      "`:has()` bir üst elemanı çocuklarına göre seçer; böylece `.form:has(:user-invalid)` bir formu geçersiz alanlarına göre stillendirebilir. Büyük bir alt ağaçta bu selector, her alan değiştiğinde tarayıcının stilleri yeniden kontrol etmesine yol açar.",
+      "Layer'lara geçmeden önce dosya başına her `!important` ve layer'a alınmamış kuralı say. Her biri layer sırasının kontrol etmediği bir kuraldır; bu yüzden sayı işin gerçek kapsamını belirler."
+    ],
+    "task": "On iki ürün ekibi paylaşılan bir `Card` import ediyor. Tasarım ekibi, yeni bir markaya uymak için varsayılan `--space-3` değerini `0.75rem`'den `1rem`'e yükseltiyor. İki ekip, token'ın yanında `12px` padding'i sabit kodluyor ve değişiklikten sonra bir üründe bir kenar çubuğu kartı taşıyor.",
+    "strong": "Token adı değişmemiş olsa da bu bir breaking change'dir; çünkü tüketiciler layout'a bağlıdır. Kullanımdan başlarım. On iki depoda `--space-3`, sabit kodlanmış `12px` değerleri ve sabit kenar çubuğu genişliklerini ararım; böylece yeni değeri kimin aldığını ve sabit sayıların nerede durduğunu bilirim. `Card` için görsel regresyon testleri üç container genişliğini ve iki renk şemasını kapsar. Sabit değerleri olan iki ekip önce kodunu düzeltir. Değişikliği bir tarihle duyururum ve eski değeri bir tema kapsamının arkasında bir sürüm boyunca tutarım; böylece bir ekip isterse devre dışı bırakabilir.",
+    "trap": "Hiçbir token yeniden adlandırılmadığı için buna patch demek ve eski değere bağlı layout'ların listesi olmadan on iki ekibe göndermek."
+  },
+  "questions": [
+    {
+      "q": "Bir kart 16px padding ile 300px genişliğe ayarlanmış ve 332 px genişlikte render ediliyor. Bunun nedeni nedir ve bir düğme satırında gap özelliği ne yapar?",
+      "level": "junior",
+      "listening": "Aday box model varsayılanını bilir ve gap'i öğeler arasındaki boşluk olarak, kenar boşluğu olarak değil, anlatabilir.",
+      "answer": "Varsayılan box model, tanımlanan genişliğin üstüne padding ve border ekler; bu yüzden 300 px içerik artı her iki yanda 16 px, 332 px verir. Olağan düzeltme `box-sizing: border-box`'tır; bu genişliği padding'i de içerecek hale getirir. Bir düğme satırı için flex ya da grid container'da `gap` kullanırım. Gap yalnızca öğeler arasına boşluk ekler; böylece ilk ve son düğme container'ın kenarında kalır. Gap yaygın desteklenmeden önce ekipler, son hariç her öğeye margin verirdi; satır alt satıra geçtiğinde bu kural bozulurdu. Gap ile satır sarıldığında da boşluk doğru kalır; ben last-child selector'larından tamamen kaçınırım.",
+      "followups": [
+        "Content-box boyutlandırmayı neden tutardın?",
+        "Flex öğeleri ikinci bir satıra sarıldığında gap nasıl davranır?"
+      ],
+      "redflags": [
+        "Genişliği telafi etmek için karta margin ekler",
+        "Gap'in satırın her iki kenarına da boşluk ekleyeceğini bekler"
+      ]
+    },
+    {
+      "q": ":focus-visible ne yapar ve bir düğme stili için neden genellikle :focus'tan daha iyidir?",
+      "level": "junior",
+      "listening": "Aday, odak halkasının klavye yardımcısı olduğunu bilir ve onu her kullanıcı için kaldırmaz.",
+      "answer": "`:focus` herhangi bir elemanın odak aldığı her durumda eşleşir; mouse tıklaması da buna dahildir. `:focus-visible` ise tarayıcı bir odak halkasının görünmesi gerektiğine karar verdiğinde eşleşir; bu genellikle klavye girişinden sonradır. Yani `:focus-visible` ile stillenmiş bir düğme, klavye kullanıcısına bir halka gösterir ve fare kullanıcısı için temiz kalır. Yaygın hata, `:focus` üzerinde `outline: none` kullanmaktır; bu, klavye kullanıcılarının da halkasını kaldırır. Yeterli kontrasta sahip görünür bir gösterge tutarım, `:focus-visible` kullanarak; bunu sayfada Tab ile gezinerek test ederim, çünkü klavyeyle ulaştığım her kontrolde halka görünmelidir.",
+      "followups": [
+        "WCAG, bir odak halkasının kontrastını neden önemser?",
+        "Özel bir input, fare ile odaklandığında ne göstermeli?"
+      ],
+      "redflags": [
+        "Odak stillerinin yalnızca bir tasarım ayrıntısı olduğunu söyler",
+        "Outline'ı outline none ile kaldırır ve yerine bir şey eklemez."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,912 @@
+{
+  "slug": "frontend",
+  "title": "Frontend Engineer",
+  "role": "Web interfaces, from the browser to the design round",
+  "tagline": "Build interfaces that hold up, and direct AI to build them with you.",
+  "intro": "Code is cheap to produce now. Employers pay for the person who frames the problem, knows the right words, picks between options and notices when the generated answer is wrong. This track teaches the frontend knowledge behind those decisions, and how to get real work out of AI in this field.",
+  "accent": {
+    "light": "oklch(50% 0.17 250)",
+    "dark": "oklch(76% 0.12 245)"
+  },
+  "phases": [
+    {
+      "n": 1,
+      "title": "The platform",
+      "note": "What the browser and the language do. Every later answer rests on this."
+    },
+    {
+      "n": 2,
+      "title": "Building interfaces",
+      "note": "React, state, rendering, styling and accessibility: the daily work."
+    },
+    {
+      "n": 3,
+      "title": "Making it hold up",
+      "note": "Speed, safety and tests: where generated code fails first."
+    },
+    {
+      "n": 4,
+      "title": "Direction and judgement",
+      "note": "Design rounds, AI features and taste: what you are hired for when code is cheap."
+    }
+  ],
+  "modules": [
+    {
+      "id": "role-and-loop",
+      "title": "The role and the interview loop",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "browser-network",
+      "title": "Browser and network",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "javascript-runtime",
+      "title": "JavaScript at runtime",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript that catches bugs",
+      "phase": 1,
+      "prereqs": [
+        "javascript-runtime"
+      ]
+    },
+    {
+      "id": "react-model",
+      "title": "How React thinks",
+      "phase": 2,
+      "prereqs": [
+        "javascript-runtime"
+      ]
+    },
+    {
+      "id": "state-data",
+      "title": "State and server data",
+      "phase": 2,
+      "prereqs": [
+        "react-model"
+      ]
+    },
+    {
+      "id": "rendering-strategies",
+      "title": "Rendering strategies",
+      "phase": 2,
+      "prereqs": [
+        "browser-network",
+        "react-model"
+      ]
+    },
+    {
+      "id": "css-design-systems",
+      "title": "CSS and design systems",
+      "phase": 2,
+      "prereqs": [
+        "browser-network"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "phase": 2,
+      "prereqs": [
+        "css-design-systems"
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Web performance",
+      "phase": 3,
+      "prereqs": [
+        "browser-network",
+        "react-model"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Frontend security",
+      "phase": 3,
+      "prereqs": [
+        "browser-network"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing and quality",
+      "phase": 3,
+      "prereqs": [
+        "react-model"
+      ]
+    },
+    {
+      "id": "forms-and-checkout",
+      "title": "Forms and checkout",
+      "phase": 3,
+      "prereqs": [
+        "security",
+        "testing"
+      ]
+    },
+    {
+      "id": "llm-interfaces",
+      "title": "Interfaces for AI features",
+      "phase": 4,
+      "prereqs": [
+        "state-data",
+        "security"
+      ]
+    },
+    {
+      "id": "system-design",
+      "title": "Frontend system design",
+      "phase": 4,
+      "prereqs": [
+        "state-data",
+        "rendering-strategies",
+        "performance"
+      ]
+    },
+    {
+      "id": "design-judgment",
+      "title": "Design judgement",
+      "phase": 4,
+      "prereqs": [
+        "css-design-systems",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "own-business",
+      "title": "Take it to your own business",
+      "phase": 4,
+      "prereqs": [
+        "system-design",
+        "design-judgment"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "name": "Recruiter and hiring manager call",
+      "tests": "Scope of your past work, how clearly you explain it, and whether you ask about the product.",
+      "prepare": "Two stories with a problem, your decision, a number and what you would change. One of them should involve AI and how you checked its output.",
+      "ai": "Have a model interview you on your own notes and point at vague claims. Do not let it write the story: follow-up questions expose borrowed words.",
+      "modules": [
+        "role-and-loop"
+      ]
+    },
+    {
+      "name": "JavaScript and coding",
+      "tests": "Closures, the event loop, async control flow and clean small functions, often as utilities such as debounce or a promise pool.",
+      "prepare": "Write the common utilities without help until you can explain each line, then ask for harder variants.",
+      "ai": "Ask the recruiter if AI is allowed. If it is, expect a larger task and questions about code you did not type.",
+      "modules": [
+        "javascript-runtime",
+        "typescript"
+      ]
+    },
+    {
+      "name": "Build a component or small app",
+      "tests": "State placement, async states, keyboard support and how the code reads after 45 minutes.",
+      "prepare": "Practise autocomplete, data table, modal, and file upload. For each, list loading, empty, error, slow and keyboard behaviour before the first line.",
+      "ai": "Say the plan and the edge cases aloud first, then generate in small steps and review each one.",
+      "modules": [
+        "react-model",
+        "state-data",
+        "accessibility",
+        "testing"
+      ]
+    },
+    {
+      "name": "Frontend system design",
+      "tests": "Requirements, component and data model, API contract, rendering choice, performance, failure and rollout.",
+      "prepare": "Run three designs end to end: a feed, a collaborative editor, a chat with streamed AI answers.",
+      "ai": "Use a model as a sceptical interviewer who changes one requirement halfway through.",
+      "modules": [
+        "system-design",
+        "rendering-strategies",
+        "performance",
+        "llm-interfaces"
+      ]
+    },
+    {
+      "name": "Code review or debugging",
+      "tests": "Reading unfamiliar code, forming a hypothesis, and ranking problems by impact.",
+      "prepare": "Review generated pull requests: find the race, the missing cleanup, the unlabelled control and the unsafe HTML.",
+      "ai": "This round grows as more code is generated. Practise judging output, not only producing it.",
+      "modules": [
+        "testing",
+        "security",
+        "performance"
+      ]
+    },
+    {
+      "name": "Product and behavioural",
+      "tests": "Ownership, disagreement, working with design and choosing what not to build.",
+      "prepare": "Bring one interface you improved and the reason for every change, in the language of users.",
+      "ai": "Explain where you trust AI, where you do not, and how the team knows your work is checked.",
+      "modules": [
+        "design-judgment",
+        "role-and-loop"
+      ]
+    }
+  ],
+  "market": {
+    "collected": "2026-12-28",
+    "ads": 68,
+    "companies": 29,
+    "names": [
+      "affirm",
+      "algolia",
+      "anthropic",
+      "attio",
+      "brex",
+      "cloudflare",
+      "coinbase",
+      "databricks",
+      "datadog",
+      "faire",
+      "harvey",
+      "hellofresh",
+      "langchain",
+      "lovable",
+      "lyft",
+      "notion",
+      "okta",
+      "openai",
+      "perplexity",
+      "ramp",
+      "reddit",
+      "robinhood",
+      "roblox",
+      "samsara",
+      "sierra",
+      "stripe",
+      "sumup",
+      "synthesia",
+      "verkada"
+    ],
+    "note": "Counted from public job posts on company career boards (Greenhouse and Ashby), collected on 2026-12-28. A row counts posts whose text mentions the subject, so it shows what employers talk about, not a strict requirement. The sample leans towards well-known technology companies that post in English.",
+    "rows": [
+      {
+        "k": "Ownership",
+        "ads": 59,
+        "pct": 87,
+        "companies": 29,
+        "means": "You take a problem from a vague request to a shipped, measured result.",
+        "modules": [
+          "role-and-loop"
+        ]
+      },
+      {
+        "k": "React",
+        "ads": 53,
+        "pct": 78,
+        "companies": 24,
+        "means": "You can predict when a component renders and why, not only write hooks.",
+        "modules": [
+          "react-model",
+          "state-data"
+        ]
+      },
+      {
+        "k": "TypeScript",
+        "ads": 45,
+        "pct": 66,
+        "companies": 22,
+        "means": "Types model the domain, so impossible states do not compile.",
+        "modules": [
+          "typescript"
+        ]
+      },
+      {
+        "k": "Performance",
+        "ads": 43,
+        "pct": 63,
+        "companies": 23,
+        "means": "You measure real users first, then fix the largest cause.",
+        "modules": [
+          "performance"
+        ]
+      },
+      {
+        "k": "Cross-functional work",
+        "ads": 37,
+        "pct": 54,
+        "companies": 23,
+        "means": "You settle trade-offs with design, product and backend people.",
+        "modules": [
+          "design-judgment",
+          "role-and-loop"
+        ]
+      },
+      {
+        "k": "System design / architecture",
+        "ads": 35,
+        "pct": 51,
+        "companies": 16,
+        "means": "You choose boundaries, data flow and rendering, and defend the cost.",
+        "modules": [
+          "system-design"
+        ]
+      },
+      {
+        "k": "LLM product features",
+        "ads": 34,
+        "pct": 50,
+        "companies": 17,
+        "means": "You build streaming, uncertainty, approval and failure states around a model.",
+        "modules": [
+          "llm-interfaces"
+        ]
+      },
+      {
+        "k": "Testing",
+        "ads": 32,
+        "pct": 47,
+        "companies": 17,
+        "means": "Tests describe what the user does and survive a refactor.",
+        "modules": [
+          "testing"
+        ]
+      },
+      {
+        "k": "JavaScript",
+        "ads": 27,
+        "pct": 40,
+        "companies": 13,
+        "means": "You know the runtime under the framework.",
+        "modules": [
+          "javascript-runtime"
+        ]
+      },
+      {
+        "k": "Security",
+        "ads": 26,
+        "pct": 38,
+        "companies": 12,
+        "means": "You know what the browser protects, and what it does not.",
+        "modules": [
+          "security"
+        ]
+      },
+      {
+        "k": "Accessibility",
+        "ads": 25,
+        "pct": 37,
+        "companies": 17,
+        "means": "Keyboard and screen reader use work from the start.",
+        "modules": [
+          "accessibility"
+        ]
+      },
+      {
+        "k": "Design systems",
+        "ads": 22,
+        "pct": 32,
+        "companies": 17,
+        "means": "You build components other teams can use without asking you.",
+        "modules": [
+          "css-design-systems"
+        ]
+      },
+      {
+        "k": "AI tools in daily work",
+        "ads": 21,
+        "pct": 31,
+        "companies": 15,
+        "means": "You direct agents, review their output and own the result.",
+        "modules": [
+          "role-and-loop",
+          "testing"
+        ]
+      },
+      {
+        "k": "CSS",
+        "ads": 20,
+        "pct": 29,
+        "companies": 15,
+        "means": "You reach for the right layout model and avoid specificity fights.",
+        "modules": [
+          "css-design-systems"
+        ]
+      },
+      {
+        "k": "Observability",
+        "ads": 20,
+        "pct": 29,
+        "companies": 12,
+        "means": "You see errors and slow pages from real users before they report them.",
+        "modules": [
+          "performance",
+          "testing"
+        ]
+      },
+      {
+        "k": "Mentoring",
+        "ads": 20,
+        "pct": 29,
+        "companies": 12,
+        "means": "You raise the work of others through review and clear writing.",
+        "modules": [
+          "role-and-loop"
+        ]
+      },
+      {
+        "k": "WebSockets / realtime",
+        "ads": 19,
+        "pct": 28,
+        "companies": 6,
+        "means": "You handle order, reconnects and conflicting updates.",
+        "modules": [
+          "browser-network",
+          "state-data"
+        ]
+      },
+      {
+        "k": "HTML",
+        "ads": 11,
+        "pct": 16,
+        "companies": 8,
+        "means": "Native elements first, because they bring behaviour for free.",
+        "modules": [
+          "accessibility"
+        ]
+      },
+      {
+        "k": "A/B experiments",
+        "ads": 11,
+        "pct": 16,
+        "companies": 6,
+        "means": "You can ship behind a flag and read the result honestly.",
+        "modules": [
+          "design-judgment"
+        ]
+      },
+      {
+        "k": "Next.js",
+        "ads": 9,
+        "pct": 13,
+        "companies": 7,
+        "means": "You know where each piece of code runs, and what gets cached.",
+        "modules": [
+          "rendering-strategies"
+        ]
+      },
+      {
+        "k": "State management",
+        "ads": 7,
+        "pct": 10,
+        "companies": 6,
+        "means": "You separate server data, URL state and local state.",
+        "modules": [
+          "state-data"
+        ]
+      },
+      {
+        "k": "GraphQL",
+        "ads": 6,
+        "pct": 9,
+        "companies": 3,
+        "means": "You know what it solves for clients, and what it costs.",
+        "modules": [
+          "state-data",
+          "browser-network"
+        ]
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Fluency in using AI-assisted and agentic development tools as part of day-to-day software engineering, including critically reviewing, validating, and improving generated code",
+        "role": "Frontend Engineer, UI Platform",
+        "company": "Stripe",
+        "url": "https://stripe.com/jobs/search?gh_jid=8226890"
+      },
+      {
+        "text": "You use AI tools daily in your own work and have ideas about where they should go next.",
+        "role": "Design Engineer",
+        "company": "Faire",
+        "url": "https://boards.greenhouse.io/faire/jobs/8970110002?gh_jid=8970110002"
+      }
+    ]
+  },
+  "method": [
+    {
+      "step": "Frame",
+      "you": "State the user, the goal, what must not change and how you will know it works.",
+      "ai": "Asks the questions you missed and lists unknowns.",
+      "evidence": "A short brief with acceptance criteria."
+    },
+    {
+      "step": "Gather",
+      "you": "Pick the files, tokens, API types and screenshots that matter.",
+      "ai": "Maps the existing patterns and names the closest component to copy.",
+      "evidence": "File paths, not summaries from memory."
+    },
+    {
+      "step": "Decide",
+      "you": "Choose state placement, rendering and component boundaries.",
+      "ai": "Offers two or three options with costs.",
+      "evidence": "One sentence on why the others lost."
+    },
+    {
+      "step": "Build small",
+      "you": "Cut the work into slices you can review in minutes.",
+      "ai": "Writes one slice, runs types and lint, stops.",
+      "evidence": "A diff you can explain line by line."
+    },
+    {
+      "step": "Break it",
+      "you": "Try the keyboard, a slow network, long text, an empty list and an error.",
+      "ai": "Drives the browser and reports what it saw.",
+      "evidence": "Screenshots, a trace, a failing test that now passes."
+    },
+    {
+      "step": "Keep",
+      "you": "Decide what the team should never repeat by hand.",
+      "ai": "Drafts the rule, the lint check or the skill.",
+      "evidence": "A change in AGENTS.md, a skill or CI."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "design-to-component",
+      "title": "Turn a design into a component that fits your codebase",
+      "when": "You have a mock and an existing design system, and generated code keeps inventing new styles.",
+      "youDecide": "Which parts are new, which states exist, and whether the design should change to fit the system.",
+      "steps": [
+        {
+          "title": "Point at a neighbour",
+          "detail": "Name the most similar component by path. Copying a real pattern beats any style description."
+        },
+        {
+          "title": "List the states before the code",
+          "detail": "Default, hover, focus, loading, empty, error, long text, right-to-left. A mock usually shows one of them."
+        },
+        {
+          "title": "Ask for a token map",
+          "detail": "Every colour, space and font size maps to an existing token, or is reported as missing."
+        },
+        {
+          "title": "Build, then look",
+          "detail": "Render each state in the browser and compare with the mock at two widths."
+        }
+      ],
+      "prompt": "Build the <SettingsRow> component from the attached mock.\n\nContext\n- Closest existing component: [src/components/ListRow.tsx]. Follow its structure and naming.\n- Tokens: [src/styles/tokens.css]. Primitives: [src/ui].\n- It is used in: [settings page, dialog].\n\nBefore writing code, reply with:\n1. A table that maps every colour, space, radius and font size in the mock to a token. Mark anything with no match as MISSING. Do not invent a token.\n2. The list of states, including the ones the mock does not show.\n3. Questions that change the API of the component.\n\nThen wait for my answer.\n\nConstraints\n- Native elements first. The whole row is one control only if it has one action.\n- No new dependency. No inline styles.\n- Works at 320px wide and with text at 200%.\n\nDone means: type-check and lint pass, every state is rendered on a preview page, and you show a screenshot of each at 375px and 1280px.",
+      "proof": [
+        "No raw colour or pixel value outside the token file in the diff",
+        "Tab reaches each action once, with a visible focus ring",
+        "Long text and an empty value do not break the row"
+      ],
+      "traps": [
+        "The model matches the mock but skips focus, loading and error.",
+        "A clickable div replaces a button or link.",
+        "A new token appears with almost the same value as an old one."
+      ],
+      "skill": "frontend-design"
+    },
+    {
+      "id": "debug-with-evidence",
+      "title": "Debug from evidence, not guesses",
+      "when": "A UI bug appears sometimes, and the assistant keeps proposing plausible fixes that do not hold.",
+      "youDecide": "Which hypothesis is worth testing first, and when the cause is proven.",
+      "steps": [
+        {
+          "title": "Reproduce",
+          "detail": "Write exact steps, the expected result, the actual result and how often it happens."
+        },
+        {
+          "title": "Ask for hypotheses, not a fix",
+          "detail": "Three causes, each with a prediction that could prove it false."
+        },
+        {
+          "title": "Run the cheapest test",
+          "detail": "A log, a breakpoint or a delayed response usually separates two causes."
+        },
+        {
+          "title": "Fix the cause and lock it",
+          "detail": "One failing test that describes the bug, then the smallest change."
+        }
+      ],
+      "prompt": "Help me find the cause of a bug. Do not propose a fix yet.\n\nSymptom: [search results sometimes show the previous query].\nSteps: [type \"rea\", then quickly \"react\", on a slow connection].\nExpected: [results for the last query].\nHow often: [about 1 in 5 with 3G throttling].\nRelevant code: [useSearch.ts, SearchBox.tsx].\n\nGive me three possible causes, most likely first. For each one:\n- the mechanism in two sentences,\n- the line that makes you suspect it,\n- a prediction: \"if this is the cause, then doing X will show Y\",\n- the cheapest way to test that prediction.\n\nSay what you cannot tell from the code. After I send you the results, write a failing test for the confirmed cause, and only then the smallest fix.",
+      "proof": [
+        "The test fails before the fix and passes after it",
+        "You can say why the bug was intermittent",
+        "The same pattern was searched for in the rest of the code"
+      ],
+      "traps": [
+        "A timeout or an extra state flag hides the race.",
+        "The assistant fixes a different bug that it noticed on the way.",
+        "You accept the first hypothesis because it sounds right."
+      ],
+      "skill": "systematic-debugging"
+    },
+    {
+      "id": "review-generated-ui",
+      "title": "Review generated UI code like a senior",
+      "when": "An agent opened a large diff and it looks fine at first sight.",
+      "youDecide": "What blocks the merge, what is a follow-up, and what is only taste.",
+      "steps": [
+        {
+          "title": "Read the intent first",
+          "detail": "Compare the diff with the acceptance criteria before you read any line."
+        },
+        {
+          "title": "Use a fresh reviewer",
+          "detail": "A new session has not seen the reasoning that produced the code, so it defends nothing."
+        },
+        {
+          "title": "Ask for failures, not opinions",
+          "detail": "Each finding needs an input and the wrong result it causes."
+        },
+        {
+          "title": "Check the claims",
+          "detail": "Reproduce the top two findings yourself. Reviewers invent problems too."
+        }
+      ],
+      "prompt": "Review this diff as a senior frontend engineer who did not write it.\n\nIntent: [one paragraph from the ticket].\nDiff: [git diff main...HEAD].\nRules of this repo: [AGENTS.md].\n\nLook for, in this order:\n1. Behaviour that does not match the intent.\n2. Races, stale closures, missing cleanup, effects that should be derived values or event handlers.\n3. Missing loading, empty, error and slow states.\n4. Keyboard, focus and labelling problems.\n5. Unsafe HTML, unsafe URLs, secrets in client code.\n6. Bundle cost of every new dependency.\n\nFor each finding give: file and line, the exact user action or input that triggers it, what goes wrong, and the smallest fix. Label it blocking or follow-up. Leave out style preferences. If a category has no findings, say so. Do not pad the list.",
+      "proof": [
+        "Each blocking finding has a reproduction",
+        "You can explain every changed file without looking at it",
+        "Unrelated edits are removed from the diff"
+      ],
+      "traps": [
+        "Reviewing in the same session that wrote the code.",
+        "Twenty small comments hide the one real problem.",
+        "Green tests that only assert what the code already does."
+      ],
+      "skill": "code-review-and-quality"
+    },
+    {
+      "id": "accessibility-pass",
+      "title": "Do an accessibility pass that finds real problems",
+      "when": "The automated checker is clean, and nobody has used the page without a mouse.",
+      "youDecide": "The intended reading order, what gets announced, and what is acceptable to ship.",
+      "steps": [
+        {
+          "title": "Automated scan",
+          "detail": "It catches missing labels and contrast. It cannot judge meaning or order."
+        },
+        {
+          "title": "Keyboard path",
+          "detail": "Write the sequence of keys for the main task, then follow it."
+        },
+        {
+          "title": "Screen reader",
+          "detail": "Listen to the same task. Note what you hear at every step."
+        },
+        {
+          "title": "Fix with native elements",
+          "detail": "Each ARIA attribute needs a reason why HTML was not enough."
+        }
+      ],
+      "prompt": "Audit [the checkout page at http://localhost:3000/checkout] for accessibility against WCAG 2.2 AA. Use the browser tool, do not judge from source code alone.\n\n1. Run an automated scan and list the results.\n2. Complete the purchase with the keyboard only. Write a table: key pressed, element that received focus, what a screen reader should announce, problem if any.\n3. Trigger a validation error. Report where focus goes and how the error is announced.\n4. Check at 400% zoom and with reduced motion.\n\nFor each problem give the success criterion, who it blocks, and a fix that prefers a native element over ARIA. Separate \"blocks the task\" from \"makes it harder\". Tell me what still needs a real screen reader and a person.",
+      "proof": [
+        "The main task works with the keyboard alone",
+        "You listened to it in VoiceOver or NVDA",
+        "Error messages are linked to their fields and announced"
+      ],
+      "traps": [
+        "ARIA roles without the keyboard behaviour they promise.",
+        "Labels that repeat the icon name instead of the action.",
+        "A clean scan reported as \"accessible\"."
+      ],
+      "skill": "accessibility-engineering"
+    },
+    {
+      "id": "performance-fix",
+      "title": "Find and fix a slow page",
+      "when": "Real users see a slow page, and generic advice lists twenty things to try.",
+      "youDecide": "Which metric matters to the business and what you accept to lose for it.",
+      "steps": [
+        {
+          "title": "Start from field data",
+          "detail": "Pick the metric, the page type and the device where users suffer."
+        },
+        {
+          "title": "Split the time",
+          "detail": "Break the metric into its parts and find the largest one."
+        },
+        {
+          "title": "Change one thing",
+          "detail": "A trace before and after, same settings, several runs."
+        },
+        {
+          "title": "Guard it",
+          "detail": "A budget in CI stops the slow return of the problem."
+        }
+      ],
+      "prompt": "Find why LCP is slow on [the product page] and propose one change.\n\nEvidence\n- Field data, mobile, 75th percentile: [LCP 4.1 s, TTFB 0.7 s].\n- Trace: [trace.json]. Page: [URL]. Framework and hosting: [details].\n\nDo this in order:\n1. Name the LCP element and quote where the trace shows it.\n2. Split LCP into time to first byte, load delay, load time and render delay, with numbers from the trace.\n3. State the largest part and the cause. Quote the evidence. If the trace does not prove it, say what to record next.\n4. Propose one change for that part, with the expected gain and its risk.\n\nDo not list general performance tips. Do not touch anything outside the critical path of this page. Define how we measure the result: same device profile, five runs, median before and after.",
+      "proof": [
+        "Before and after traces with the same settings",
+        "The field metric moves after release, not only the lab score",
+        "A budget fails the build when the gain is lost"
+      ],
+      "traps": [
+        "Lazy-loading the LCP image.",
+        "Memoising every component without a profile.",
+        "Celebrating a lab score that users never feel."
+      ],
+      "skill": "core-web-vitals"
+    },
+    {
+      "id": "ai-feature-ui",
+      "title": "Design the interface for an AI feature",
+      "when": "You add a chat, a summary or an agent to a product, and the demo only shows the happy path.",
+      "youDecide": "What the model may do alone, what needs approval, and how a user recovers from a wrong answer.",
+      "steps": [
+        {
+          "title": "Write the states",
+          "detail": "Waiting, streaming, stopped, failed halfway, refused, wrong, out of quota."
+        },
+        {
+          "title": "Show the basis",
+          "detail": "Sources, inputs used and the edit path matter more than a confidence number."
+        },
+        {
+          "title": "Gate actions",
+          "detail": "Reading is free. Sending, paying and deleting need a clear preview and a yes."
+        },
+        {
+          "title": "Treat output as untrusted",
+          "detail": "Sanitise rendered Markdown and never run what comes back."
+        }
+      ],
+      "prompt": "Plan the interface for [an assistant that drafts replies to support tickets]. Users: [support agents, 60 tickets a day]. Stack: [React, streaming endpoint over SSE].\n\nReturn:\n1. A state table: state, what the user sees, what they can do, what is saved. Include stop, network loss halfway, refusal, empty context and a wrong draft.\n2. The event contract between server and client: event names, payloads, order, and how the client resumes or gives up.\n3. The approval rule for each action the assistant can take, with the exact preview text.\n4. Accessibility: what a screen reader announces while text streams, and where focus stays.\n5. What to log so we can learn which drafts were edited or rejected.\n\nTreat model output and ticket text as untrusted. Name the two riskiest assumptions in this plan and the cheapest way to test each one. No code yet.",
+      "proof": [
+        "You killed the network mid-answer and the UI recovered",
+        "Rendered output cannot run a script or load a tracking image",
+        "A user can undo or edit everything the feature did"
+      ],
+      "traps": [
+        "A spinner for ten seconds instead of a first token or a real step.",
+        "Announcing every token to a screen reader.",
+        "An approval dialog that never shows what will be sent."
+      ],
+      "skill": "frontend-ui-engineering"
+    }
+  ],
+  "skills": [
+    {
+      "name": "frontend-design",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "use": "Pushes generated interfaces away from the default look."
+    },
+    {
+      "name": "webapp-testing",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+      "use": "Lets an agent open your local app in a browser and check it."
+    },
+    {
+      "name": "react-best-practices",
+      "repo": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "use": "React and Next.js performance rules an agent can apply in review."
+    },
+    {
+      "name": "core-web-vitals",
+      "repo": "addyosmani/web-quality-skills",
+      "url": "https://github.com/addyosmani/web-quality-skills",
+      "use": "Diagnosis order for LCP, INP and CLS."
+    },
+    {
+      "name": "frontend-ui-engineering",
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "use": "Component structure, states and review checklists for UI work."
+    },
+    {
+      "name": "code-review-and-quality",
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "use": "A review order: correctness, readability, architecture, security, speed."
+    },
+    {
+      "name": "accessibility-engineering",
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "use": "Keyboard, focus and screen reader checks for an agent."
+    },
+    {
+      "name": "systematic-debugging",
+      "repo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "use": "Forces a cause before a fix. Also planning and verification skills."
+    },
+    {
+      "name": "impeccable",
+      "repo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "use": "Vocabulary and commands to critique and refine interface design."
+    }
+  ],
+  "repos": [
+    {
+      "name": "bulletproof-react",
+      "repo": "alan2207/bulletproof-react",
+      "url": "https://github.com/alan2207/bulletproof-react",
+      "use": "A readable reference for the structure of a production React app."
+    },
+    {
+      "name": "front-end-interview-handbook",
+      "repo": "yangshun/front-end-interview-handbook",
+      "url": "https://github.com/yangshun/front-end-interview-handbook",
+      "use": "Question lists and answers for the classic frontend rounds."
+    },
+    {
+      "name": "javascript-testing-best-practices",
+      "repo": "goldbergyoni/javascript-testing-best-practices",
+      "url": "https://github.com/goldbergyoni/javascript-testing-best-practices",
+      "use": "What to test and why, with good and bad examples."
+    },
+    {
+      "name": "playwright-mcp",
+      "repo": "microsoft/playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "use": "Gives an agent a real browser through the accessibility tree."
+    },
+    {
+      "name": "chrome-devtools-mcp",
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "use": "Gives an agent traces, network data and console output."
+    },
+    {
+      "name": "context7",
+      "repo": "upstash/context7",
+      "url": "https://github.com/upstash/context7",
+      "use": "Brings current library documentation into the context."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "used": "What an AI-assisted technical interview looks for."
+    },
+    {
+      "title": "Meta AI-enabled coding interview",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "used": "Format of the round and candidate reports."
+    },
+    {
+      "title": "Frontend roadmap",
+      "url": "https://roadmap.sh/frontend",
+      "source": "roadmap.sh",
+      "used": "Checked our topic list against a community roadmap."
+    },
+    {
+      "title": "Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev",
+      "used": "Metric names and thresholds."
+    },
+    {
+      "title": "React documentation",
+      "url": "https://react.dev/learn",
+      "source": "React",
+      "used": "Rendering, state and effect guidance."
+    },
+    {
+      "title": "ARIA Authoring Practices Guide",
+      "url": "https://www.w3.org/WAI/ARIA/apg/",
+      "source": "W3C",
+      "used": "Keyboard behaviour of common widgets."
+    },
+    {
+      "title": "Agent Skills",
+      "url": "https://agentskills.io",
+      "source": "agentskills.io",
+      "used": "The format of the skills listed in this track."
+    }
+  ]
+}

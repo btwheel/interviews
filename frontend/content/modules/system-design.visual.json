@@ -1,0 +1,101 @@
+{
+  "oneLine": "Ask about requirements first, then design the data contract, components, state and failure modes, in that order.",
+  "know": [
+    "The UI follows the data, so draw the response shape before the boxes.",
+    "A late answer for an old input must never overwrite a newer one.",
+    "Keyboard focus stays in the input while the list updates.",
+    "Accessibility and failure states belong in the design, not at the end."
+  ],
+  "learn": [
+    "Ask three clarifying questions before you draw anything.",
+    "Name one place where state lives and one where it does not.",
+    "Abort or ignore a request when a newer one starts.",
+    "Bound the cache by size so a long session stays in memory.",
+    "Pick two deep dives and explain each failure and its fix."
+  ],
+  "why": {
+    "problem": "A candidate draws a component tree in the first minute. Later the interviewer asks about latency, and the design has no answer for a slow query.",
+    "fix": "The candidate asks about users, devices and freshness, then sketches the data contract. The deep dive covers the race between two queries and the keyboard model.",
+    "useWhen": [
+      "Preparing a frontend design round",
+      "Designing an autocomplete or search box",
+      "Reviewing a design doc for failure paths",
+      "Explaining a trade-off to a product team"
+    ]
+  },
+  "flow": {
+    "title": "One round, in order",
+    "steps": [
+      {
+        "label": "Requirements",
+        "note": "Users, devices, freshness, and what happens when the network fails",
+        "icon": "user"
+      },
+      {
+        "label": "Data contract",
+        "note": "Response shape and endpoints, drawn before any component",
+        "icon": "doc"
+      },
+      {
+        "label": "Components",
+        "note": "Boundaries for input, list and selection, with one owner per state",
+        "icon": "app"
+      },
+      {
+        "label": "Deep dive",
+        "note": "Pick the race or the keyboard model and explain its failure and fix",
+        "icon": "search"
+      },
+      {
+        "label": "Trade-off",
+        "note": "Name the choice you would revisit at scale and why",
+        "icon": "chart"
+      }
+    ]
+  },
+  "remember": "Ask before you draw, draw the data contract first, and go deep on one race or failure rather than listing features.",
+  "cheat": [
+    {
+      "q": "How would you design an autocomplete field?",
+      "a": "I start with requirements: result count, latency and offline needs. Then the request: debounce keystrokes, abort the previous request, and bound a cache by size. The list is a listbox with aria-activedescendant, so focus stays in the input. A late response for an old query never replaces the current list."
+    },
+    {
+      "q": "What is the most likely failure in a search UI, and how do you prevent it?",
+      "a": "A slow response for an earlier query arrives after a newer one and overwrites the list. I prevent it by aborting the older request when a new query starts, and by comparing the query before setting state. I keep previous results visible while the new ones load."
+    },
+    {
+      "q": "How do you keep the keyboard working in a combobox?",
+      "a": "Focus stays in the input, and arrow keys move a virtual pointer through the options using aria-activedescendant. Enter selects, and Escape closes the list. The list announces its count through a live region, so a screen reader user hears the change without losing their place."
+    },
+    {
+      "q": "What would you revisit at scale?",
+      "a": "I would measure the request rate and the cache hit rate first, then decide whether server-side ranking is worth a round trip per query. I would also check whether the list needs virtualisation before it grows. Each change needs a number behind it."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Frontend System Design Mock Interview (build Google Search)",
+      "url": "https://www.youtube.com/watch?v=jVMqj8A7Fpk",
+      "source": "theSeniorDev",
+      "why": "A mock frontend design round on a search page. Compare its order of work with the flow above.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Combobox Pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+      "source": "W3C WAI-ARIA Authoring Practices",
+      "why": "The keyboard and ARIA pattern for an autocomplete field. Use it to check the focus model in your design.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN Web Docs",
+      "why": "How to cancel a fetch when a newer query starts. The reference for the race fix in the design.",
+      "level": "deeper"
+    }
+  ]
+}

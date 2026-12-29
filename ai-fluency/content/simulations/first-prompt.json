@@ -1,0 +1,65 @@
+{
+  "id": "first-prompt", "kind": "design", "title": "The prompt that asks for everything and knows nothing", "level": "junior", "minutes": 15,
+  "from": "Priya, customer success manager", "modules": ["prompt-anatomy", "context-engineering"],
+  "brief": "Priya wants our Pro customers invited to a call about the new prices. A colleague is about to send this prompt to the assistant. Find what is missing before it goes.",
+  "files": [
+    {
+      "path": "request.txt", "lang": "text",
+      "code": [
+        "From: Priya, customer success",
+        "Task: invite our Pro customers to a call about the price change.",
+        "",
+        "We are changing Pro prices from 1 March. Around 40 accounts are on Pro. Most are small",
+        "shops and clinics. They are used to a personal tone, so keep it warm.",
+        "",
+        "Can you get the invitation out this week? Thanks."
+      ]
+    },
+    {
+      "path": "prompt.md", "lang": "markdown",
+      "code": [
+        "You are a helpful assistant. Write an email inviting our customers to a call about the new prices.",
+        "Make it friendly and professional.",
+        "Include the date and the time of the call.",
+        "Also write the following, in this order:",
+        "- three subject lines",
+        "- the email in full",
+        "- a reminder for the day before",
+        "- ten FAQ questions with answers",
+        "- a summary of what changes for each plan",
+        "- arguments for when people push back",
+        "Keep it short."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read the request, then the prompt. Mark each line of the prompt that would make the result worse.",
+      "issues": [
+        { "file": "prompt.md", "at": "Include the date and the time of the call.", "severity": "blocker", "title": "It asks for facts nobody gave", "why": "request.txt has no date, no time and no new prices. The assistant cannot know them, so it will invent a date and a time, and the invitation goes out with them.", "fix": "Put the call date, time and link in the prompt, and the new Pro price. Tell the assistant to use only those facts." },
+        { "file": "prompt.md", "at": "Write an email inviting our customers", "severity": "major", "title": "No audience", "why": "\"Our customers\" is every account we have. request.txt says about 40 Pro accounts, mostly small shops and clinics, and the email should suit them.", "fix": "Name the audience: about 40 Pro accounts, mostly small shops and clinics." },
+        { "file": "prompt.md", "at": "Make it friendly and professional.", "severity": "minor", "title": "No example of the tone", "why": "request.txt asks for a personal tone. Two adjectives give the assistant no example, so the result will read like a generic letter.", "fix": "Add one sentence the way you would write it to a customer you know, and say to match it." },
+        { "file": "prompt.md", "at": "Also write the following, in this order:", "severity": "major", "title": "Six outputs in one reply", "why": "The reply would hold three subject lines, an email, a reminder, ten FAQ answers, a summary and arguments. The email cannot be checked before the FAQ and the arguments are written with it.", "fix": "Ask for the email first. Ask for the rest only after you have approved it, one item at a time." },
+        { "file": "prompt.md", "at": "Keep it short.", "severity": "major", "title": "No limit", "why": "Short is not a measure. The assistant cannot tell whether 80 or 400 words is short, and ten FAQ answers multiply any length.", "fix": "Give a number: the email under 150 words, each FAQ answer under 40 words." }
+      ]
+    },
+    {
+      "type": "choose", "say": "Which piece of context matters most for this invitation?",
+      "options": [
+        { "text": "The history of the company and its founding mission, from the website.", "verdict": "bad", "why": "It adds words and no facts about this price change." },
+        { "text": "A sample email from last year's price change, so the tone is clear.", "verdict": "ok", "why": "Good for tone, but the date, the time and the new prices still have to be in the prompt." },
+        { "text": "The new Pro price, the call date, the time and the link, all confirmed by Priya.", "verdict": "best", "why": "Without these the assistant invents them. The files do not contain them, so they must come from Priya and go in the prompt." },
+        { "text": "The full list of 40 customer names and email addresses, so it can be personal.", "verdict": "bad", "why": "Names do not change the invitation, and personal data should not go into a tool that does not need it." }
+      ]
+    },
+    {
+      "type": "answer", "say": "Write the prompt yourself. Give the context first, then one request.",
+      "points": ["Says who the audience is: about 40 Pro accounts, mostly small shops and clinics", "Gives the facts: new Pro price, call date, time and link", "Shows the tone with one example sentence", "Asks for the email first, and nothing else yet", "Sets a limit on length"],
+      "model": "Write an invitation email to about 40 Pro customers, mostly small shops and clinics. Use only these facts: the new Pro price is [new price] from 1 March; the call is on [date] at [time], link [link]. Do not add any other date, price or promise. Tone: warm and direct, like this sentence: Thanks for being with us since the start. Write the email only, under 150 words, with one clear subject line. Wait for my next request before you write anything else."
+    }
+  ],
+  "debrief": {
+    "strong": "Names the audience, supplies the facts the assistant cannot know, and asks for one output at a time with a limit.",
+    "weak": "Polishes the adjectives, lets the assistant fill the date, and asks for ten things in one message."
+  }
+}

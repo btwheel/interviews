@@ -1,0 +1,31 @@
+{
+  "oneLine": "This lesson shows how Kubernetes keeps apps running and safe during updates, scaling and node maintenance, which interviewers test a lot.",
+  "know": [
+    "What a container is and how an app runs in one",
+    "What an API and a database connection are",
+    "Basic YAML: keys, values and indentation"
+  ],
+  "learn": [
+    "Write a Deployment with probes, resources and a Secret",
+    "Explain readiness and liveness, and which one controls traffic",
+    "Explain requests, limits and the QoS class of a Pod",
+    "Explain why a CPU autoscaler can fail for a queueing service",
+    "Explain how a PodDisruptionBudget affects a node drain",
+    "Debug CrashLoopBackOff and OOMKilled from kubectl output"
+  ],
+  "words": [
+    {"word": "Pod", "meaning": "The smallest unit Kubernetes runs. It holds one or more containers."},
+    {"word": "Deployment", "meaning": "An object that keeps a set number of Pods running and manages updates."},
+    {"word": "Readiness probe", "meaning": "A health check that decides whether a Pod can receive traffic."},
+    {"word": "Liveness probe", "meaning": "A health check that restarts a container when it is stuck."},
+    {"word": "Requests and limits", "meaning": "Requests are CPU and memory reserved for a Pod. Limits are the maximum it may use."},
+    {"word": "PodDisruptionBudget", "meaning": "A rule that limits how many Pods can be stopped at once during maintenance."},
+    {"word": "Endpoints", "meaning": "The list of ready Pod IPs that a Service sends traffic to."}
+  ],
+  "tips": [
+    "Study the readiness and liveness split first. Most interview questions depend on it.",
+    "Say which signal you would scale on, and why CPU might not show the problem.",
+    "Name the command you run first when a Pod fails, such as kubectl describe.",
+    "Avoid putting database checks in liveness. A short outage would restart every Pod."
+  ]
+}

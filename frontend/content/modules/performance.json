@@ -1,0 +1,249 @@
+{
+  "id": "performance",
+  "summary": "Core Web Vitals, what really delays them, and how to prove a fix with field data.",
+  "signal": "You ask for the metric and the measurement before you offer a fix. You split a slow page into phases instead of listing tips.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Good thresholds at the 75th percentile: LCP 2.5 s, INP 200 ms, CLS 0.1.",
+      "INP replaced FID as a Core Web Vital in March 2024.",
+      "JavaScript shares one main thread with layout and paint; a task over 50 ms is a long task and delays input.",
+      "Field data gives the verdict, lab data helps you find the cause.",
+      "Never lazy-load the LCP image, and always reserve space for images and embeds."
+    ],
+    "explain": [
+      "The four phases of LCP and which fix belongs to each phase.",
+      "Why hydration can make a page look ready while it ignores clicks.",
+      "When memoisation costs more than the render it saves.",
+      "How a performance budget stops regressions, and what it cannot catch."
+    ],
+    "lookup": [
+      "Exact syntax for `scheduler.yield()` and its browser support.",
+      "Bundler options for manual chunks.",
+      "The full list of resource hint attributes.",
+      "How to configure Lighthouse CI for your pipeline."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Optimise LCP by phase",
+      "why": "Most candidates know the metric. Few can say which of its four phases is slow.",
+      "url": "https://web.dev/articles/optimize-lcp",
+      "source": "web.dev"
+    },
+    {
+      "topic": "Break up long tasks",
+      "why": "INP problems come from the main thread, and senior interviews go there quickly.",
+      "url": "https://web.dev/articles/optimize-long-tasks",
+      "source": "web.dev"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "LCP",
+      "meaning": "The time until the largest image or text block in the viewport is painted.",
+      "say": "Our LCP is slow because of load delay: the hero image is only discovered after the JavaScript runs."
+    },
+    {
+      "term": "INP",
+      "meaning": "How long the page takes to show a visual response to interactions across the visit.",
+      "say": "INP got worse after we added the filter panel, so I recorded a trace of that click."
+    },
+    {
+      "term": "CLS",
+      "meaning": "A score for how much visible content moves without the user causing it.",
+      "say": "The late banner caused the CLS, so we reserved its height."
+    },
+    {
+      "term": "TTFB",
+      "meaning": "The time from starting the navigation until the first byte of the response arrives.",
+      "say": "TTFB is most of the LCP here, so no frontend change will fix it alone."
+    },
+    {
+      "term": "field data",
+      "meaning": "Measurements from real users on real devices and networks.",
+      "say": "The lab run is fine, but field data at p75 is red on mid-range Android phones."
+    },
+    {
+      "term": "p75",
+      "meaning": "The value that 75 percent of visits are at or below.",
+      "say": "I look at p75 and not the average, because the average hides the slow visits."
+    },
+    {
+      "term": "long task",
+      "meaning": "Main-thread work that runs for more than 50 ms without a break.",
+      "say": "I split the long task so the browser can handle input between the chunks."
+    },
+    {
+      "term": "code splitting",
+      "meaning": "Shipping the JavaScript in parts that load when they are needed.",
+      "say": "We split by route, so the editor code no longer loads on the landing page."
+    },
+    {
+      "term": "hydration",
+      "meaning": "Attaching event handlers and state to HTML that the server rendered.",
+      "say": "The page paints early, but hydration keeps the main thread busy for another second."
+    },
+    {
+      "term": "performance budget",
+      "meaning": "A limit on size or timing that fails the build when a change passes it.",
+      "say": "We set a performance budget of 170 KB of compressed JavaScript for this route."
+    },
+    {
+      "term": "RUM",
+      "meaning": "Real user monitoring: collecting timing data from production visits.",
+      "say": "Our RUM data splits INP by route, so we know which page to open first."
+    }
+  ],
+  "ai": {
+    "scenario": "The product page has a p75 LCP of 4.1 seconds on mobile. You have a trace and want help to find the cause and plan a fix.",
+    "context": [
+      "The LCP breakdown: TTFB, load delay, load duration, render delay",
+      "The HTML of the head and the hero element",
+      "The framework, the rendering mode and the CDN",
+      "What you may not change, such as the image size or the tag manager"
+    ],
+    "weak": "My product page is slow, how can I make it faster?",
+    "strong": "Act as a reviewer of my diagnosis. Do not give general tips.\n\nPage: product detail, Next.js, server rendered, mobile traffic.\nField data, p75: LCP 4.1 s. TTFB 0.6 s, load delay 2.2 s, load duration 0.9 s, render delay 0.4 s.\nThe LCP element is the hero image. I pasted the <head> and the hero markup below.\n\nTasks:\n1. Name the phase that dominates and quote the line in my markup that causes it.\n2. Give at most two changes, ordered by expected effect. For each: the exact diff, the risk, and which phase it reduces.\n3. Say how to confirm each change in a DevTools trace before release and in field data after it.\n\nConstraints: no new dependency, the image must keep its size, the tag manager stays.\nIf the data does not support a conclusion, say what is missing. Do not estimate a speed-up that nobody measured.",
+    "why": [
+      "It gives the phase breakdown, so the model has to reason about the 2.2 s load delay.",
+      "\"Quote the line\" ties every claim to evidence you can check.",
+      "\"At most two changes\" forces a priority order and stops a list of tips.",
+      "The last sentence gives the model a safe way to admit that data is missing."
+    ],
+    "checks": [
+      "Did you name the page, the metric and the percentile?",
+      "Did you give the LCP phases and not only the total?",
+      "Did you include the markup of the LCP element?",
+      "Did you state what must not change?",
+      "Did you ask for a way to confirm each change?",
+      "Did you limit the number of suggestions?"
+    ],
+    "verify": [
+      "Record a DevTools Performance trace before and after, on the same throttling profile, and compare the LCP phases.",
+      "Check the waterfall: the hero request must start right after the HTML.",
+      "Release to part of the traffic and compare p75 LCP between the groups.",
+      "Check that CLS and INP did not get worse."
+    ],
+    "human": [
+      "Whether this page is worth the effort: only you know its traffic and value.",
+      "Which third-party scripts the business can lose.",
+      "When the result is good enough to stop."
+    ]
+  },
+  "find": [
+    {
+      "need": "The current definition and threshold of a metric",
+      "how": "Read the metric's own page. Blog posts keep old numbers.",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev"
+    },
+    {
+      "need": "Real-user numbers for a public site",
+      "how": "Run the URL in PageSpeed Insights and read the field section first.",
+      "url": "https://pagespeed.web.dev/",
+      "source": "PageSpeed Insights"
+    },
+    {
+      "need": "What blocks the main thread",
+      "how": "Record a trace in the DevTools Performance panel and open the longest task.",
+      "url": "https://developer.chrome.com/docs/devtools/performance",
+      "source": "Chrome for Developers"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A product manager says the page feels slow. What do you do first?",
+      "level": "mid",
+      "listening": "You turn a feeling into a metric and a segment before you touch code.",
+      "answer": "First I find out what slow means. Slow to appear, slow to react, or jumpy are three different problems with three different metrics. I ask which page and which users, then I look at field data at p75, split by device and route. If LCP is red, I split it into TTFB, load delay, load duration and render delay, because each part has its own fix. If INP is red, I record a trace of the slow interaction and look for the long task. Then I change one thing, release it to part of the traffic and compare the two groups. The trade-off is time: this takes longer than applying a checklist. But I know whether it worked, and I do not add complexity that does nothing.",
+      "followups": [
+        "What if you have no field data yet?",
+        "How would you explain p75 to that product manager?"
+      ],
+      "redflags": [
+        "Starts with a list of optimisations",
+        "Uses one Lighthouse score as the whole truth"
+      ]
+    },
+    {
+      "q": "Lighthouse gives 98 but the INP in the field is poor. How can that be?",
+      "level": "senior",
+      "listening": "You know what each tool can and cannot measure.",
+      "answer": "A normal Lighthouse run loads the page and stops. Nobody clicks, so it cannot measure INP. It reports Total Blocking Time as a rough stand-in. INP comes from real interactions over the whole visit, on real phones, with real data in the page. So I would look at field data with attribution and find which element and which event is slow. Then I would reproduce that interaction with CPU throttling and record it. Usual causes are a heavy handler, a state update that renders a large tree, or a third-party script that owns the thread. The fix depends on the part. For long processing I yield to the browser or show feedback first and do the rest later. For slow presentation I reduce the DOM or the render scope.",
+      "followups": [
+        "How do you split a handler that takes 300 ms?",
+        "Who owns the third-party scripts in your team?"
+      ],
+      "redflags": [
+        "Says the field data must be wrong",
+        "Mixes up FID and INP"
+      ]
+    },
+    {
+      "q": "When is memoisation in React a mistake?",
+      "level": "mid",
+      "listening": "You treat it as a cost with a benefit, and you use a profiler.",
+      "answer": "Memoisation has a price. React keeps the old value, compares dependencies on every render, and the code gets harder to read. It is a mistake when the work is cheap, or when a dependency changes on every render, because then you pay and never win. I start with the profiler. If a component renders often and slowly with the same props, memo can help. Before that, I check the structure: moving state down, or passing children through, often removes the render without any memo. If the project uses React Compiler, it adds most of this automatically, and hand-written memoisation becomes the exception. So my rule is: profile, fix the structure, then memoise what is still slow.",
+      "followups": [
+        "What breaks memo when you pass an object literal?",
+        "How does moving state down help?"
+      ],
+      "redflags": [
+        "Wraps every function in useCallback by default",
+        "Cannot say how they would measure the effect"
+      ]
+    },
+    {
+      "q": "How do you stop performance from getting worse again after a fix?",
+      "level": "senior",
+      "listening": "You think about the team and the process, and not only the patch.",
+      "answer": "I use three layers. In CI, a budget on JavaScript size for each important route fails the build, because size is stable and easy to test. For timing I run a lab check on a fixed profile and look at the trend, since single runs are noisy. In production, real user monitoring splits the vitals by route and release, with an alert on p75. The third layer is ownership: every route has a team, and each third-party script has a person who can justify it. The trade-off is friction. A budget that is too strict gets ignored or raised without thought, so I set it slightly above today's value and lower it after each improvement.",
+      "followups": [
+        "Who may raise the budget?",
+        "How do you handle noisy lab results?"
+      ],
+      "redflags": [
+        "Relies on people remembering to check",
+        "Only measures on a fast laptop"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev",
+      "why": "The definitions and thresholds, kept up to date by the team that owns them."
+    },
+    {
+      "kind": "docs",
+      "title": "Optimize Interaction to Next Paint",
+      "url": "https://web.dev/articles/optimize-inp",
+      "source": "web.dev",
+      "why": "Shows how to find a slow interaction and which part of it to fix."
+    },
+    {
+      "kind": "docs",
+      "title": "Web performance",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+      "source": "MDN",
+      "why": "A vendor-neutral reference for the browser side."
+    },
+    {
+      "kind": "repo",
+      "title": "web-vitals",
+      "url": "https://github.com/GoogleChrome/web-vitals",
+      "source": "GitHub",
+      "why": "The small library that collects these metrics from real users, with attribution."
+    },
+    {
+      "kind": "repo",
+      "title": "Web quality skills",
+      "url": "https://github.com/addyosmani/web-quality-skills",
+      "source": "GitHub",
+      "why": "Agent skills for Core Web Vitals and performance. Read them to see how an expert writes instructions."
+    }
+  ]
+}

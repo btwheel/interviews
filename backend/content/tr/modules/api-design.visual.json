@@ -1,0 +1,103 @@
+{
+  "oneLine": "Kaynakları modelle, idempotency key'lerle retry'ları güvenli kıl ve her değişikliği güncelleyemediğin istemcilerle uyumlu tut.",
+  "know": [
+    "Bir zaman aşımından sonraki retry, işi iki kez yapmamalıdır.",
+    "Hatalar ve sayfalar, her istemcinin ayrıştırabileceği tek bir biçime sahip olmalıdır.",
+    "Yayınlandıktan sonra her alan, her istemciye verilmiş bir sözdür."
+  ],
+  "learn": [
+    "İdempotency key'i ilk sonucuyla birlikte sakla.",
+    "Satır offset'iyle değil, kararlı bir cursor ile sayfala.",
+    "Sonuca uyan durum kodunu döndür.",
+    "Önce yeni alanları ekle, sonra eskilerini tarihli olarak emekliye ayır."
+  ],
+  "why": {
+    "problem": "Bir mobil uygulama bir ödemede zaman aşımına uğrar ve yeniden dener. Sunucunun ilk denemeye dair kaydı yoktur; bu yüzden müşteri iki kez tahsil edilir ve destek ekibine şikâyet gelir.",
+    "fix": "İstemci her denemeyle bir Idempotency-Key başlığı gönderir. Sunucu bu anahtarı ilk yanıtla kaydeder; böylece retry kayıtlı sonucu alır ve ikinci bir tahsilat yapılmaz.",
+    "useWhen": [
+      "Bir ödeme ya da transfer endpoint'i tasarlamak",
+      "Bir API'yi partner ekiplere yayınlamak",
+      "Eski mobil istemcilerin okuduğu bir alanı değiştirmek",
+      "Kullanıcılar okurken değişen bir akış için sayfalama seçmek"
+    ]
+  },
+  "flow": {
+    "title": "Tek bir güvenli oluşturma isteği",
+    "steps": [
+      {
+        "label": "Anahtarla gönder",
+        "note": "İstemci POST'a bir Idempotency-Key başlığı ekler",
+        "icon": "user"
+      },
+      {
+        "label": "Anahtara bak",
+        "note": "Sunucu herhangi bir iş başlamadan önce bu hesap için anahtarı kontrol eder",
+        "icon": "lock"
+      },
+      {
+        "label": "İşi bir kez yap",
+        "note": "Transfer ve saklanan anahtar tek bir transaction içinde yazılır",
+        "icon": "db"
+      },
+      {
+        "label": "Yanıtı kaydet",
+        "note": "Yanıt, belirtilen bir pencere boyunca anahtara karşılık tutulur",
+        "icon": "cache"
+      },
+      {
+        "label": "Retry'da tekrar oynat",
+        "note": "Aynı anahtar ikinci bir transfer değil, kayıtlı yanıtı döndürür",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Her oluşturma çağrısını tekrar güvenli, her değişikliği henüz yükseltmemiş istemciler için güvenli kıl.",
+  "cheat": [
+    {
+      "q": "Bir POST retry'ını nasıl güvenli hale getirirsin?",
+      "a": "İstemci her denemeyle bir Idempotency-Key gönderir. Sunucu bu anahtarı ilk yanıtla, yazımla aynı transaction içinde saklar. Aynı anahtar ve gövdeyle yapılan tekrar, saklanan yanıtı döndürür. Farklı bir gövdeyle yapılan tekrar reddedilir, çünkü bu farklı bir istektir."
+    },
+    {
+      "q": "Değişen bir akış için offset sayfalama neden sorun?",
+      "a": "Offset satırları baştan sayar; bu yüzden en üst yakınında yapılan bir ekleme sonraki her satırı bir kaydırır. Sonraki sayfayı yükleyen kullanıcı bir öğeyi iki kez görebilir ya da birini kaçırabilir. Cursor, son satırın sıralama konumunu tutar; bu yüzden sonraki sayfa tam orada başlar."
+    },
+    {
+      "q": "Bir alanın tipinin değişmesi gerekiyor. Ne yaparsın?",
+      "a": "Yeni alanı eskisinin yanına ekler ve ikisini de belirtilen bir süre tutarım. RFC 8594'teki Sunset başlığı bitiş tarihini duyurur ve hâlâ eski adı okuyan istemcileri kontrol ederim. Ancak o zaman kaldırırım; istemciler bozulacaksa yeni bir sürümde."
+    },
+    {
+      "q": "İş kuralı bir isteği reddettiğinde hangi durum kodunu döndürürsün?",
+      "a": "İstek biçimce doğru ama bir iş kuralı reddettiğinde, örneğin yetersiz bakiye, 422. 400 bozuk bir istek içindir. 409 ise mevcut durumla çakışma içindir. Her hata gövdesi aynı problem details biçimini kullanır."
+    },
+    {
+      "q": "Ne zaman REST yerine gRPC'yi seçersin?",
+      "a": "API'yi kimin çağırdığını ve ne kadar hızlı yanıt vermesi gerektiğini sorarım. Kendi servislerim arasındaki tipli, düşük gecikmeli çağrılar gRPC'ye uyar. Halka açık ya da partner API'leri REST'e uyar, çünkü istemcilerinin düz HTTP ve JSON'a ihtiyacı vardır. Kararı tercihe göre değil, istemcilere göre veririm."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Build a robust Payments service using Idempotency Keys",
+      "url": "https://www.youtube.com/watch?v=m6DtqSb1BDM",
+      "source": "Arpit Bhayani",
+      "why": "Bu modülün dönüp baktığı örnek olan bir ödeme servisine uygulanmış idempotency key'ler.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Problem Details for HTTP APIs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457",
+      "source": "IETF RFC 9457",
+      "why": "type, title, status, detail ve instance içeren standart hata biçimi. Alan adlarını birebir kopyalamak için oku.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe docs",
+      "why": "Anahtar kapsamı, tekrar ve çakışmalar için bir ödeme sağlayıcısının kuralları. Canlı bir üretim API'sinde tasarımı gösterir.",
+      "level": "deeper"
+    }
+  ]
+}

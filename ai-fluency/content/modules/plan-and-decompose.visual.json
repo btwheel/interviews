@@ -1,0 +1,72 @@
+{
+  "oneLine": "Write the outcome, scope, limits and yes or no tests first, then split the work into steps you check before continuing.",
+  "know": [
+    "A vague request gets a confident, generic result.",
+    "A spec says what is in, what is out, and how done is tested.",
+    "Each step should produce one thing you can inspect."
+  ],
+  "learn": [
+    "Ask the questions that would change the plan before you build.",
+    "Write out-of-scope items before the scope itself.",
+    "Turn each acceptance criterion into a yes or no test.",
+    "Review the first step before the model runs the second.",
+    "Keep decisions about people, money and commitments yourself."
+  ],
+  "why": {
+    "problem": "A director asks for a dashboard by Friday. The model builds charts for every metric it can find, and nobody can say which ones were needed.",
+    "fix": "Before building, the team writes the three questions the dashboard must answer, what is out of scope, and a test for each. Only those charts get built.",
+    "useWhen": [
+      "Starting a project from a vague brief",
+      "Splitting work across several sessions",
+      "Deciding what to hand to an agent",
+      "Reviewing a plan that grew without limits"
+    ]
+  },
+  "flow": {
+    "title": "From brief to checked steps",
+    "steps": [
+      { "label": "Questions", "note": "List what would change the answer, and wait", "icon": "user" },
+      { "label": "Spec", "note": "Outcome, scope, out of scope and yes or no tests", "icon": "doc" },
+      { "label": "Steps", "note": "Small pieces, each producing one thing to inspect", "icon": "branch" },
+      { "label": "Check", "note": "Run each step's test before the next one starts", "icon": "check" },
+      { "label": "Decide", "note": "People, money and commitments stay with a person", "icon": "alert" }
+    ]
+  },
+  "remember": "A spec with yes or no tests, checked step by step, keeps an assistant's plan from drifting past the brief.",
+  "cheat": [
+    {
+      "q": "Why write the out-of-scope list before the scope?",
+      "a": "Most drift comes from things nobody excluded. If the exclusions are empty, the model fills the gap with sections nobody asked for. Writing what is out first forces a decision about the boundary, which keeps the rest of the plan honest."
+    },
+    {
+      "q": "How would you handle a step whose check says the plan looks good?",
+      "a": "I would reject that as a check, because nothing can fail it. I would replace it with a test that can fail, such as every source having a named owner, or every role having a start month. If the test fails, the step is not done."
+    },
+    {
+      "q": "What do you do with assumptions the model made up?",
+      "a": "I ask it to mark every assumption and say who can confirm it. Then I treat marked assumptions as open items, not requirements. Anything unconfirmed stays out of the budget and the timeline until someone with the facts signs it off."
+    },
+    {
+      "q": "How do you stop an agent drifting during a long run?",
+      "a": "I set checkpoints where I read the output before the next step starts, and each checkpoint compares the result with the spec. If the agent changed the spec on its own, I see it there, before later steps depend on the change."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Spec-Driven Development: AI Assisted Coding Explained",
+      "url": "https://www.youtube.com/watch?v=mViFYTwWvcM",
+      "source": "IBM Technology",
+      "why": "How a written spec drives AI-assisted coding, with checks at each stage. The same discipline works for any plan.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "source": "GitHub",
+      "why": "A toolkit for spec-driven development, with examples of specs that agents can plan from.",
+      "level": "deeper"
+    }
+  ]
+}

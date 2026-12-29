@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir sonucu kimin onayladığını, neyi beslediğini ve ne zaman teslim edileceğini sorarsın; sonra işi böler ve ikinci parçaya başlamadan önce ilk parçayı kontrol edebilirsin.",
+    "know": [
+      "Adlandırılmış bir sorumlusu ya da son tarihi olmayan bir istek, bir spesifikasyonun ihtiyaç duyduğu iki alanı eksik bırakır. Kapsamda anlaşmadan önce sonucu kimin ve ne zamana kadar onaylayacağını sor.",
+      "Hedef kitlesiyle tanımlanan bir çıktı kontrol edilebilir. Planlama komitesi için bir sayfa kontrol edilebilir bir hedeftir; uzun bir rapor öyle değildir.",
+      "Kapsam dışı listesini kapsam kadar dikkatle yaz. Dışarıda bırakıldığı yazılmamış bir iş, sessizce geri döner.",
+      "Modelin kullandığı her rakama bir tarih ve bir kaynak ver. Tarihi olmayan bir rakam, geçen yıldan olsa bile güncel gibi okunma eğilimindedir.",
+      "Sonraki bir adım önceki bir çıktıya bağlıysa, önce o çıktıyı iste ve kontrol et. Birinci adımdaki bir hata, aksi halde sonraki her adımda görünür."
+    ],
+    "task": "Bir mimarlık bürosunun asistanısın. Büro lideri, pazartesi teslim edilecek, 12 derslikli bir okul eklentisi için oda veri programı istiyor. Brief iki satır ve bütçe henüz belli değil. Model programı taslaklamadan önce ihtiyacın olan spesifikasyonu yaz ve ilk kontrol noktanı adlandır.",
+    "strong": "Liderden üç şeyi yazılı olarak sorarım: programı kimin onayladığı, programın neyi beslediği ve bütçe tavanı. Spesifikasyon oda tiplerini, brief'teki ölçüleri ve büronun kullandığı alan standardını, tarihiyle birlikte listeler. Kapsam dışı: mobilya, maliyetler ve mevcut bina. Önce modelden yalnızca alanlarıyla birlikte oda listesini taslaklamasını isterim; kaynağını bulamadığı her alanı VARSAYIM diye işaretlemesini söylerim. İlk kontrol noktam bu oda listesidir; onu brief'e oda oda karşılaştırırım. Ancak geçtikten sonra toplamları isterim ve onları kendim yeniden hesaplarım.",
+    "trap": "Brief'ten tam bir oda programı istemek ve uydurulmuş alanlarla dolu tabloyu liderine iletmek."
+  },
+  "mid": {
+    "bar": "Bir isteği, ekibin üzerinde çalışabileceği bir spesifikasyona dönüştürürsün ve işi her biri bir kontrolle ve adlandırılmış bir gözden geçirenle biten adımlarda yürütürsün.",
+    "know": [
+      "Her kararı, tek satırda nedeniyle birlikte yaz. Okuyucu bir kısıtın neden var olduğunu görür ve nedenin hâlâ geçerli olup olmadığını anlayabilir.",
+      "Spesifikasyona sürüm ver ve her değişikliği tarihi ve onaylayan kişiyle işaretle. Kimsenin duyurmadığı bir değişiklik, ortak planlarda yeniden yapılan işin sık görülen bir kaynağıdır.",
+      "İşi harcanan saatlere göre değil, içerdiği kararlara göre böl. Her parça, bir yapı seçimi ya da bir bütçe kalemi gibi, birinin gözden geçirebileceği bir kararla bitmeli.",
+      "Paralel taslaklanan iki parçanın ortak bir ad, birim ve tarih listesine ihtiyacı var. İki kişi ayrı ayrı taslak çizerken metre ile fit gibi karışık birimler tipik bir hatadır.",
+      "Her adımın harcadığı süreyi kontrolüyle birlikte kaydet. Her zaman aşılan bir adım, çoğu zaman ayrı olması gereken iki kararı gizler."
+    ],
+    "task": "Konut projeleri için planlama paketleri hazırlayan dört kişilik bir ekibe liderlik ediyorsun: saha kısıtları, oda programları ve bir maliyet aralığı. Paketler üç hafta sürüyor ve gözden geçirenler sürekli geri gönderiyor. Planlama işini, her adımın bir kontrolü ve bir gözden geçireni olacak şekilde yeniden tasarla ve değişikliği nasıl ölçeceğini söyle.",
+    "strong": "Her paketi önce bir sayfalık spesifikasyona dönüştürürüm: saha kısıtları, alınmış kararlar ve kabul ölçütleri; örneğin her odanın alanının brief'ten alınmış metrekare cinsinden bir değeri olması gibi. İşi karara göre bölerim; saha incelemesi, oda programı ve maliyet aralığı her biri tek bir imzalı kararla biter. Her parçanın adlandırılmış bir gözden geçireni ve kısa bir kontrolü var. Birimler ve adlar tek bir ortak listeden gelir. Her adımın kaç gün sürdüğünü kontrolüyle birlikte kaydederim. Bir sonraki çeyrekte geri gönderilen paket sayısını ve onaya kadar geçen ortalama süreyi karşılaştırırım; ikisi de iyileşirse yeni bölmeyi tutarım.",
+    "trap": "Tüm paketi tek istekle modele istemek, sonra gözden geçirmeyi cuma günü zamanı olan birine vermek."
+  },
+  "senior": {
+    "bar": "Bir kurumun büyük bir AI destekli projeyi kontroller ve sorumlularla aşamalara nasıl böleceğine, işin yanlış gittiğinde bir akışın ne zaman durması gerektiğine karar verirsin.",
+    "know": [
+      "Bir aşama kapısı, başarısız olduğunda planı değiştirdiğinde değerini kazanır. Her zaman geçilen bir kapı, hataları yakalamadan işi geciktiren bir formaliteye dönüşür.",
+      "Her kontrolü, bir hatanın düzeltilmesinin ucuz olduğu yere ya da pahalı bir taahhüdün önüne koy. Bir taahhütten hemen önceki kontrol en çok dikkat isteyen kontroldür; erken olan kontrol hafif kalabilir.",
+      "Aynı projedeki paralel agent akışları tek bir spesifikasyon dosyası ve her karar için tek bir sorumlu paylaşmalı. Aksi halde her akış farklı varsayımlar üzerine kurar ve birleştirme ilk test olur.",
+      "Her varsayım için bir sorumlu, çözüm tarihi ve bağlı olduğu iş ile birlikte bir varsayım kaydı tut. Kimsenin sahiplenmediği bir varsayım, bir sonraki aşamada sessizce bir gerçeğe dönüşür.",
+      "Bir akışı neyin durduracağını önceden kararlaştır: belli sayıda başarısız kontrol, bir bütçe aşımı ya da sahibi olmayan bir karar. Önceden konmuş bir durdurma kuralı, bir akışın ortasında batık maliyet üzerine tartışmayı önler."
+    ],
+    "task": "60 kişilik bir mimarlık bürosu, her birinde ayrı bir AI destekli planlama olan sekiz projeyi aynı anda yürütüyor. Planları saptıktan sonra üç proje izin aşamasını kaçırdı. Ortaklar tek bir çalışma biçimi istiyor. Yapıyı, aşama kapılarını ve her ortağın neyi imzalayacağını belirle.",
+    "strong": "Tüm büro için tek bir planlama spesifikasyon şablonu tutardım; ama her proje kendi spesifikasyonuna ve varsayım kaydına sahip olur. Üç aşama kapısı var: brief, tasarım dondurma ve izin başvurusu. Her kapının imzalayan adlandırılmış bir ortağı var ve başarısız bir kapı, sahibi çözene kadar o projenin agent işini durdurur. Bir şey değiştirmeden önce geçen yılın saptamasını ölçerim: dondurmadan sonra kaç karar değişti ve her değişikliğin kaç gün maliyeti oldu. İki çeyrek sonra yeni çalışma biçimini aynı ölçüte ve kilometre taşına ulaşma oranına göre değerlendiririm. Hiçbir kararı değiştirmeyen kapıyı kaldırırım.",
+    "trap": "Sekiz projenin hepsine zorunlu tek bir şablon ve kırk sayfalık bir süreç vermek; sahipsiz bir yapıyla ve saptamanın azalıp azalmadığını ölçmeden."
+  },
+  "questions": [
+    {
+      "q": "Bir planın kaç adımdan oluşması gerektiğine ve kontrol noktasının nereye konacağına nasıl karar verirsin?",
+      "level": "junior",
+      "listening": "Aday adımları neyin incelenebildiğine göre boyutlandırır ve yanlış bir çıktının sonraki işi bozacağı yere kontrol koyar.",
+      "answer": "Bir adım, birkaç dakikada incelenebilecek bir şeyle bitmeli: bir liste, bir tablo ya da tek bir karar. Bir adım koca bir rapor üretirse, hatanın nerede olduğunu göremem; bu yüzden bölerim. Yanlış bir çıktının, ondan sonra gelen işi geçersiz kılacağı her yere bir kontrol koyarım. Yanlış bir veri kaynağı ya da bütçe hakkında yanlış bir varsayım buna örnektir, çünkü sonraki her adım bunu devralır. Her cümlenin ardına kontrol koymam; plan yavaşlar. Tek bir iş için her biri kontrolü olan beş ila yedi adım genelde yeterlidir. Bir adımın kontrolünü adlandıramıyorsam, adlandırabilene kadar adımı yeniden yazarım.",
+      "followups": [
+        "Bir adımın belli bir kontrolü yoksa ne yaparsın?",
+        "Bir kontrol noktası başarısız olursa planı nasıl değiştirirsin?"
+      ],
+      "redflags": [
+        "Tek bir kontrol noktasını yalnızca en sona koyar.",
+        "Plandaki bir adım için kontrolü adlandıramaz."
+      ]
+    },
+    {
+      "q": "Tek bir planlama spesifikasyonu, farklı müşterilere ait beş projeye hizmet etmeli. Ne karar verirsin?",
+      "level": "senior",
+      "listening": "Aday yeniden kullanımı gizlilik ve projeye özgü kısıtlarla tartar.",
+      "answer": "Şablonu ve kuralları paylaşırım, ama içeriği paylaşmam. Şablon yapıyı, aşama kapılarını ve kabul ölçütlerini kapsar ve büroya aittir. Her proje kendi spesifikasyonunu tutar; çünkü müşteri adları, bütçeler ve saha kısıtları başka bir projenin belgelerine ya da asistan oturumlarına taşınmamalı. Herhangi bir ortak araç kullanılmadan önce her müşterinin sözleşmesindeki gizlilik şartlarını kontrol ederim. Bedeli, projeler arasında biraz tekrardır. Bir spesifikasyonu tekrar yazmak tek bir sızıntıdan daha ucuzdur ve ortak şablon yine de gözden geçirenlere her yerde aynı kontrolleri verir. Şablonun zaman kazandırıp kazandırmadığını ölçerim ve yalnızca birçok proje aynı değişikliğe ihtiyaç duyarsa değiştiririm.",
+      "followups": [
+        "Herkes için hangi şablon değişikliğinin yapılmaya değer olduğuna nasıl karar verirsin?",
+        "Ortak bir araç kullanmadan önce bir müşteri sözleşmesinde neyi kontrol ederdin?"
+      ],
+      "redflags": [
+        "Çaba tasarrufu için tüm müşterilerle tek bir spesifikasyonu paylaşır.",
+        "İş yalnızca bir plan olduğu için gizliliği yok sayar."
+      ]
+    }
+  ]
+}

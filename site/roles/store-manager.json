@@ -1,0 +1,116 @@
+{
+  "id": "store-manager",
+  "title": "Store Manager",
+  "also": ["Retail Manager", "Shop Manager", "Store Operations Manager"],
+  "line": "Keeps a shop's stock, people and money in balance, and finds where the goods disappear.",
+  "real": "They do not hire a store manager to smile at customers. They want someone who can read a stock count, see that a shelf is empty before the till shows it, and staff a Saturday without paying for hours nobody works.",
+  "levels": {
+    "junior": "Runs a shift, opens and closes the till, and counts one section of stock each week. Reports the numbers as they are, even when a count is wrong.",
+    "mid": "Owns the rota and the weekly count for one category. Finds why a product sells out early and changes the order or the shelf, not only the complaint.",
+    "senior": "Owns the store's result: sales, shrink, labour cost and margin. Decides when to cut hours, when to mark down, and when a shop cannot pay for its own staff and should close."
+  },
+  "rounds": [
+    { "name": "Recruiter call", "tests": "Whether you can name a number that moved in a shop you ran, and what you did about it.", "prepare": "Two stories with a starting number, the change you made, the final number and one thing you got wrong." },
+    { "name": "Stock case", "tests": "How you read a stock count and a sales table, and what you check before you blame a person.", "prepare": "Solve a small shrink table aloud. Explain why the total can look normal while one department loses goods." },
+    { "name": "Rota and people", "tests": "How you staff a busy weekend with fewer hours, and how you handle a worker who is always late.", "prepare": "Prepare one rota problem you solved. Say who you asked, what you changed and what the team said afterwards." },
+    { "name": "Area manager round", "tests": "How you work with head office when their plan and the shop's reality do not match.", "prepare": "Prepare a case where a head office rule hurt sales. Say what you proposed, what you did and how you reported it." },
+    { "name": "Owner round", "tests": "Whether you think about margin and cash, not only about a busy floor.", "prepare": "Know the store's gross margin, its biggest cost after stock, and one honest guess about where money leaks." }
+  ],
+  "numbers": [
+    { "name": "Shrink rate", "how": "Stock that should be on the shelf but is missing, divided by sales at cost in the same month.", "trap": "Counting only till losses hides damaged goods, supplier errors and stock moved to the wrong place." },
+    { "name": "Labour cost ratio", "how": "Total wages of the store in a month, divided by its sales in the same month.", "trap": "Leaving out overtime, managers' pay or agency staff makes the store look cheaper than it is." },
+    { "name": "Gross margin", "how": "Sales minus the cost of the goods sold, divided by sales.", "trap": "Forgetting markdowns makes the margin look higher than the shop really earns." },
+    { "name": "Stock turn", "how": "Sales at cost in a month, divided by the average stock at cost in that month.", "trap": "A high turn can mean the best sellers are out of stock, not that the shop sells well." }
+  ],
+  "words": [
+    { "term": "Shrink", "meaning": "Stock that is missing from the count, because of theft, damage, errors or faults from the supplier." },
+    { "term": "Par level", "meaning": "The smallest stock a shelf may have before a new order goes out." },
+    { "term": "Cycle count", "meaning": "Counting a small part of the stock every day or week, instead of one big count once a year." },
+    { "term": "Planogram", "meaning": "A plan that shows where each product sits on the shelf and how much space it gets." },
+    { "term": "Open-to-buy", "meaning": "The amount a buyer may still spend on new stock in a period, set by the budget." },
+    { "term": "Markdown", "meaning": "A price cut on stock that does not sell at the planned price, to make space or cash." },
+    { "term": "Gross margin", "meaning": "What is left from sales after the cost of the goods, before wages and rent." },
+    { "term": "Receiving", "meaning": "Checking a delivery against the order and the invoice before the goods reach the shelf." },
+    { "term": "Sales per labour hour", "meaning": "Sales in a period divided by the paid hours worked in the same period." },
+    { "term": "Loss prevention", "meaning": "The work that finds and stops the causes of shrink, such as theft and receiving errors." }
+  ],
+  "questions": [
+    { "level": "junior", "q": "A shelf is empty, but the system says the item is in stock. What do you do?", "listening": "Checks the shelf and the back room first, then the system, and writes down the gap.", "answer": "I would check the shelf, the back room and the place where the item usually goes wrong, before I touch the system. If the item is in the back room, the system is right but the restock is slow, so I would move it to the shelf now and tell the person who orders. If it is not there, the stock count is wrong. I would count that product and the two products next to it, because one missing scan often means a wider problem. I would write the difference and the time in the log, so the next count shows whether it is a habit or an accident. I would not blame the shift before I know the cause. Then I would ask the team what happened at the last delivery, because the answer is usually there.", "followups": ["How many items would you count before you decide it is a system problem?", "The same product is empty every Monday. What is your first guess?"], "redflag": "Changes the system count without a recount, or blames the person on shift at once." },
+    { "level": "junior", "q": "How do you run a stock count for a shop with 3,000 products?", "listening": "Plans the count by section and risk, with a small team, and checks the count before it changes the books.", "answer": "I would not count everything at once on a busy day. I count by section while the shop stays open, and close only when the store has no other way. I start with the high-value and high-loss items, such as small electronics or perfume, and count them twice, by two people, in different orders. I keep a clear rule: the first count and the second count must match, or we count a third time. Only then do I change the figure in the system. I give the team a simple sheet and no bonus tied to the result, because people who fear the count hide problems. At the end I compare the count with last month, section by section, and write the three largest differences for the owner on one page.", "followups": ["What do you do if the two counts differ by one item?", "Who should not count the section they sell in?"], "redflag": "Counts once, trusts the system, or plans to count everything on a busy Saturday." },
+    { "level": "junior", "q": "What would you check before you move a product to the front table?", "listening": "Looks at stock, price and space, then tests the move for one week against the same week before.", "answer": "A product sells well when customers can find it, touch it and buy it without waiting. Before I move something to the front table, I check three things: is there enough stock for a week, is the shelf price the same as the till price, and does the product fit the space it will take. Then I move it for a week and compare its sales with the same week before, not with the average month. If sales rise but the front table takes the space of two fast sellers, I count that as a loss. I also ask two staff members what customers ask about, because they hear questions I do not hear.", "followups": ["What if the product sells well but the stock runs out on day three?", "How do you ask a customer why they did not buy?"], "redflag": "Moves products by gut feeling, with no comparison week and no check of the stock." },
+    { "level": "mid", "q": "Your shop's shrink rose from 1 to 3 percent in two months. How do you find the cause?", "listening": "Separates the kinds of loss and checks receiving before it blames staff or customers.", "answer": "I start by splitting the loss. Shrink is more than theft. It also includes damage, supplier errors, wrong prices at the till and stock moved to the wrong place. I compare the counts by category, by shift and by delivery day. If the rise is in one category, such as small leather goods, I look for the cause there, perhaps a display near the exit or a supplier who sends short deliveries. I check receiving first, because a short delivery looks like theft in the count. Then I walk the store with the team and ask where things go missing. I would not install cameras before I know the kind of loss, since cameras do not stop a supplier from sending fewer items. Last, I set a target for the next two counts and write down what I will do if the rise continues.", "followups": ["What if the rise only happens on the late shift?", "How does head office react to a shrink report?"], "redflag": "Blames customers or one team member without splitting the kinds of loss first." },
+    { "level": "mid", "q": "How do you plan a rota for a busy Saturday with a fixed labour budget?", "listening": "Works from sales by hour and the peak times, then protects the shifts that customers feel most.", "answer": "I start with the sales by hour from the last six Saturdays, not with the average day. The peaks often come at lunch and in the last hour before closing, while the morning is quiet. I put the most experienced people on the peak, and I keep one person free to restock and to help at the till. I check the labour budget before I publish the rota, because a rota that is perfect and too expensive will be cut later by someone who does not know why. I ask the team for their availability early, since a rota that breaks a promise to a parent will not survive the month. When the budget is tight, I cut the shoulder hours first, not the peak. After each weekend I compare sales per labour hour with the same weekend the year before.", "followups": ["A worker is always late for the opening shift. What do you do?", "The area manager wants fewer hours. What do you show them?"], "redflag": "Copies the same shifts for every day, or cuts the peak hours to meet the budget." },
+    { "level": "mid", "q": "Tell me about a time you disagreed with head office. What happened?", "listening": "A clear rule, evidence from the shop, a test instead of an argument, and a result the person owns.", "answer": "Build this answer from your own shop, in this order. First the rule: head office wanted the same display in every shop for a month, and the customers in your shop were buying something else. Then your evidence: sales by product for two weeks, next to the old display. Then what you did: you asked for a test in your shop only, with a fixed end date, and you kept a record of the results. Then the decision and what changed: head office accepted a pilot, or you followed the rule and wrote down the cost. End with what you do differently now, such as checking local sales before a national change. Use a real case from your work. An invented one falls apart at the second follow-up question.", "followups": ["What did head office say afterwards?", "What would have made you stop arguing earlier?"], "redflag": "Says they always followed head office without a reason, or blames head office for everything." },
+    { "level": "senior", "q": "A store makes a small profit but ties up too much stock. Would you close it?", "listening": "Uses margin, stock cost, rent and the cost of closing, and names what would change the answer.", "answer": "I do not decide from the profit line alone. First I compare the store's contribution, which is gross margin minus its own wages, rent and shrink, with the cost of closing it. If the store covers its own staff and rent, closing it moves those costs to the other shops, and head office will not see a saving. Second, I look at the stock. A store that holds three months of slow lines has money locked on its shelves that could work elsewhere, so the answer may be to cut the range, not to close. Third, I ask what closing costs: lease exit, redundancy, stock transfers and the customers who go to a competitor. I would only recommend closure if the store cannot cover its own costs after the range and staffing changes, and if the owner accepts the loss of that neighbourhood.", "followups": ["What number tells you the stock is too high?", "The lease ends in six months. What changes?"], "redflag": "Closes it at once because of one bad month, or keeps it because the manager likes the team." },
+    { "level": "senior", "q": "Stock budgets are cut by 15 percent for next season. How do you decide which lines get less?", "listening": "Ranks categories by margin, sell-through and stock age, not by the buyer's favourite.", "answer": "I start with the margin and the speed of sale for each category, and I look at the age of the stock on the shelf. A line that sells fast and earns a good margin keeps its budget. A line that sells slowly, with old stock and a small margin, loses the most. I do not cut evenly, because an even cut leaves the slow lines fully stocked and starves the best sellers. Then I sit down with the buyers and ask what each category does for the shop: some lines bring customers who buy other things, and that can change the order. I write the new plan by category, with a target sell-through and the date we review it. I tell the owner which sales I expect to lose, because a cut is a decision with a cost and the owner should see that cost.", "followups": ["A slow line brings in customers who buy other things. How do you prove it?", "How often would you review the plan?"], "redflag": "Cuts every category by the same percentage, or protects a favourite line with no numbers." },
+    { "level": "senior", "q": "You manage three shops. One manager has strong sales, but his counts are always late. How do you handle him?", "listening": "Separates the result from the habit, and fixes the system and the person in the right order.", "answer": "First I separate what he does well from what he does late. The sales are good, which means customers trust his shop, and I do not want to lose that. The late counts are a habit with a cost, because I cannot see the shrink until after the next order. I would sit with him and ask what makes the count late. Often it is a shift plan that leaves him no time, or a count sheet that is hard to use. If it is his habit, I set a fixed date in the calendar and a check on the first day of each month, in writing, so the expectation is clear. I would not let the good sales hide the problem, and I would not let one late count become a verdict on him. I would tell him what I need, by when, and what happens if it does not come.", "followups": ["He says the count sheet is wrong. What do you check?", "When do you take this to the area manager?"], "redflag": "Treats the sales as proof that the counts do not matter, or dismisses him for one late count." }
+  ],
+  "case": {
+    "title": "The shrink that looks small",
+    "minutes": 35,
+    "brief": "You join a clothing shop with four departments. The head office saw a total shrink last month that looked normal, and the owner wants to know where to act. The table shows the monthly counts, at cost. Use only this table.",
+    "table": {
+      "head": ["Department", "Sales at cost", "Expected stock", "Counted stock"],
+      "rows": [
+        ["Shoes", "120,000 €", "85,000 €", "82,000 €"],
+        ["Jackets", "90,000 €", "60,000 €", "52,000 €"],
+        ["Accessories", "45,000 €", "30,000 €", "29,800 €"],
+        ["Basics", "150,000 €", "70,000 €", "70,000 €"]
+      ]
+    },
+    "ask": "Which department do you check first, and how will you know that your fix worked?",
+    "points": [
+      "Calculates shrink per department as expected stock minus counted stock: 3,000, 8,000, 200 and 0 euros.",
+      "Turns each figure into a percentage of sales at cost: 2.5, 8.9, 0.4 and 0 percent.",
+      "Notices that the total, 2.8 percent, looks ordinary because the basics line dilutes the jackets.",
+      "Says that a total hides where the loss sits, so the first step is the category, not the whole shop.",
+      "Names the first check: a recount and the receiving of jackets, before any change to people or cameras.",
+      "Ends with one change, one main metric, a guardrail and a date."
+    ],
+    "model": "Jackets lose the most. Their shrink is 8,000 euros on 90,000 euros of sales at cost, which is 8.9 percent. Shoes lose 3,000 euros, or 2.5 percent. Accessories lose 200 euros, or 0.4 percent, and basics count exactly. The shop total is 11,200 euros on 405,000 euros, which is 2.8 percent. That total looks ordinary only because basics sell 150,000 euros and count perfectly. My first step is a blind recount of the jackets by a second person in the same week, and a check of the deliveries of the last two months against their invoices. If the gap stays, I look at returns, because a return that never went back on the shelf looks like a loss. My main metric is shrink as a share of sales at cost for jackets, every two weeks. My guardrail is jacket sales at cost, which must not fall. I decide after two counts. I also tell the owner that cameras or bag checks for all staff would cost money and would not fix a receiving error.",
+    "trap": "Many candidates ask for cameras or stricter bag checks for everyone. The table shows the loss sits in one category and one count, so start with the count and the receiving."
+  },
+  "proof": [
+    "A one-page stock review of a shop you know or once worked in: the count, the gap, the cause you found and the fix. Hide real names and figures you are not allowed to share.",
+    "A mapped shelf: photograph and list one shelf in a public shop, explain its planogram logic, name three gaps, and say what you cannot see from outside.",
+    "A rota you planned for a real week, with sales by hour, labour hours and the one change you made after a bad day."
+  ],
+  "ai": {
+    "helps": "AI is quick at summing tables, checking a count sheet for errors, drafting a rota from a template and turning a weekly sales report into three points for the owner. It saves hours on the paperwork around the decision.",
+    "breaks": "It invents shrink benchmarks, forgets that a delivery is missing from the sheet, and suggests cameras for every problem. It does not know that the till was down on Tuesday or that a supplier changed its pack size.",
+    "prompt": "You are an experienced store operations manager who checks numbers before anyone acts on them.\n\nContext: our shop sells [products] in [number] departments. Last month's stock table, at cost, is below: [paste per department: sales at cost, expected stock, counted stock]. Our shrink target is [number] percent.\n\nDo this in order:\n1. Calculate shrink per department as expected stock minus counted stock, and as a percentage of sales at cost. Show each step.\n2. Name the department with the largest gap in euros and the one with the largest percentage. Explain why they may differ.\n3. List the three most likely causes that fit the data, and one check for each that takes less than a day.\n4. Write one change, one main metric, one guardrail and a review date.\n\nIf a number is missing, ask me. Do not use a benchmark unless I give you its source.",
+    "check": [
+      "Recalculate the department gaps by hand from the table, and compare the result with the AI's numbers.",
+      "Check that every department in the table is in the count sheet and that no line is missing.",
+      "Ask whether the first check would still make sense if every count were exactly right."
+    ]
+  },
+  "ask": [
+    { "q": "Which stock count changed a decision in this shop in the last year?", "why": "If nobody can name one, the counts here are only paperwork, and you will spend your first months on the same arguments." },
+    { "q": "Who signs off a stock write-off, and how often does that happen?", "why": "A quick answer tells you who holds the money and who can stop a loss. A vague one tells you where the trouble starts." },
+    { "q": "How are deliveries checked before the goods reach the shelf?", "why": "Receiving is where many losses start. If the answer is vague, expect the shrink numbers to be unreliable for a while." }
+  ],
+  "plan": [
+    "Day 1: Walk through a shop you use as a customer, and write down every place where you could not find a product or waited for help.",
+    "Day 2: Solve the case on this page with a timer, then compare your answer with the points. Do the arithmetic again without looking.",
+    "Day 3: Write two stories from your own work, one that worked and one that failed. Each needs a number, a change and a result.",
+    "Day 4: Make a one-page rota for a busy Saturday in a shop you know, and explain the peak hours aloud to someone who has never worked in retail.",
+    "Day 5: Answer three questions aloud in 90 seconds each, record yourself, and remove every sentence that says nothing."
+  ],
+  "own": {
+    "line": "A store teaches you to count what is real, staff the busy hours and see where the money leaks.",
+    "take": [
+      { "skill": "Counting before blaming", "use": "Before you blame a person for missing stock, count the shelf twice. A shop of your own loses money quietly, and a wrong blame costs you a good worker." },
+      { "skill": "Reading margin per line", "use": "Know the margin of each line before you buy more. Many sales at a low margin may not pay the rent, and you see that only if you look." },
+      { "skill": "Rota for a small team", "use": "Build the weekly rota for a small team around the peak hours. A two-person shop still has a busy Saturday, and the person who staffs it well keeps the customers." }
+    ],
+    "gap": "Store work does not teach you to find a supplier, sign a lease, or set the price of a product that you alone make.",
+    "business": ["import-resale", "online-shop"],
+    "first": "Pick one shelf of your own products, or of a friend's shop, and count it twice this week against a list of what should be there."
+  },
+  "sources": [
+    { "title": "Retail loss prevention, Wikipedia", "url": "https://en.wikipedia.org/wiki/Retail_loss_prevention", "evidence": "Modern loss prevention now involves training staff on best practices", "why": "Shows that loss prevention is mostly about how the shop is run, not only about cameras and guards." },
+    { "title": "Shrinkage (accounting), Wikipedia", "url": "https://en.wikipedia.org/wiki/Shrinkage_(accounting)", "evidence": "shrinkage or shrink occurs when a retailer has fewer items in stock than were expected by the inventory list", "why": "Defines shrink as the gap between expected and counted stock, the number you calculate in the case." },
+    { "title": "Planogram, Wikipedia", "url": "https://en.wikipedia.org/wiki/Planogram", "evidence": "Planograms are a central tool of visual merchandising and category management", "why": "Explains how the shelf plan links to sales and stock, which a store manager has to balance." }
+  ]
+}

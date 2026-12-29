@@ -1,0 +1,94 @@
+{
+  "id": "data",
+  "sources": [
+    { "title": "How Not To Run an A/B Test, Evan Miller", "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html", "evidence": "Repeated significance testing always increases the rate of false positives" },
+    { "title": "Correlation does not imply causation, Wikipedia", "url": "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation", "evidence": "refers to the inability to legitimately deduce a cause-and-effect relationship" },
+    { "title": "Sample size determination, Wikipedia", "url": "https://en.wikipedia.org/wiki/Sample_size_determination", "evidence": "the need for it to offer sufficient statistical power" }
+  ],
+  "links": [
+    { "to": "growth", "en": "Growth asks which step loses people. Data gives the count at each step.", "tr": "Büyüme, insanların hangi adımda kaybolduğunu sorar. Veri her adımdaki sayıyı verir." },
+    { "to": "product", "en": "Product decides what to change. Data tells you whether the change helped.", "tr": "Ürün neyin değişeceğine karar verir. Veri, değişikliğin işe yarayıp yaramadığını söyler." },
+    { "to": "legal", "en": "Legal says which personal data you may store, and for how long.", "tr": "Hukuk, hangi kişisel veriyi ne kadar süreyle saklayabileceğini söyler." },
+    { "to": "engineering", "en": "Engineering builds the events. Ask for each name to be fixed once, in one shared list.", "tr": "Mühendislik olayları kurar. Her olay adının tek bir ortak listede bir kez sabitlenmesini iste." }
+  ],
+  "en": {
+    "name": "Data",
+    "question": "What do we measure, and can we trust what the numbers say?",
+    "blind": "Other teams report numbers. Data checks what each number means, how it was counted, whether the sample is big enough, and whether a change caused the result or only came along with it.",
+    "own": [
+      "Write the definition of each metric before you look at it. 'Active user' must mean one thing for the whole company.",
+      "A chart that goes up is not proof of a cause. Compare with a group that did not get the change.",
+      "A small sample gives a noisy number. Decide the sample size before the test, not when the result looks good.",
+      "Bad data looks like good data until someone checks it. Compare your counts with an independent source every month."
+    ],
+    "words": [
+      { "term": "Metric", "meaning": "A number that tracks a goal, with a written definition of what is counted, over which period and from which data." },
+      { "term": "Event", "meaning": "One recorded action in the product, such as sign-up completed. Each event needs a clear name, a time and an owner." },
+      { "term": "Funnel", "meaning": "The steps a user takes toward a goal, with the count at each step. It shows where most people leave." },
+      { "term": "Segment", "meaning": "A part of the users chosen by a rule, such as country, plan or first source. Results can differ a lot between segments." },
+      { "term": "Sample size", "meaning": "How many users or events a test needs before its result can be trusted. It depends on how small a change you want to detect." },
+      { "term": "Statistical significance", "meaning": "How often a difference this large would appear by chance alone. It does not tell you the change is big or useful." },
+      { "term": "Confounder", "meaning": "A third factor that affects both the change and the result. It can make a change look like the cause when it is not." },
+      { "term": "Correlation", "meaning": "A relation where two numbers move together. It does not show which one causes the other." },
+      { "term": "Data quality", "meaning": "How complete, correct and current the data is. Duplicates, missing values and wrong time zones are common faults." },
+      { "term": "Dashboard", "meaning": "A page of metrics for a decision. A dashboard with no owner and no question tends to be ignored." }
+    ],
+    "start": [
+      "Write the definition of your three main metrics: what is counted, from which event, over which period. Put it next to the dashboard.",
+      "Pick one change you plan to test. Write the number it should move, the sample size you need and the end date, before you start.",
+      "Compare one number from your analytics with the same number from your payment or store record. Write the gap and its likely cause."
+    ],
+    "talk": [
+      { "ask": "How is each of our main metrics defined, and who owns that definition?", "listen": "Written definitions with an owner, not a shared feeling about what 'active' means." },
+      { "ask": "How did you set the sample size, and what result would have made you stop?", "listen": "A calculation or rule set before the test, with the stop condition written down." },
+      { "ask": "Which other factor could explain this change, and how did you rule it out?", "listen": "A named alternative, such as a seasonal effect or a price change, and a check against it." }
+    ],
+    "prompt": "You are a senior data analyst who has set up metrics and experiments for small product teams. My product: [what it does, for whom]. My main goal metric and its exact definition: [definition, with the event, the period and any filter]. Events I record and where: [list, with the tool]. The change I want to test and the number I expect it to move: [describe, with the current value and the date range]. Users or visits per week: [number].\n1. Check my metric definition for gaps such as duplicates, time zones and test accounts. List each gap.\n2. Calculate the sample size needed to detect my expected change. Show the formula and each input.\n3. Name three other factors that could explain a change in this number, and how I can check each one.\n4. Write the stop rule: when the test ends, which result I accept, and what I do if the result is unclear.\nIf a number is missing, ask me for it. Name the source of any statistical formula or benchmark you use.",
+    "check": [
+      "Recalculate the sample size with a separate calculator or a textbook formula. Two different answers mean one input is wrong.",
+      "Ask the AI what would happen if you checked the result every day. A correct answer warns you against stopping early.",
+      "Compare its metric definition with the one in your tool. If the words differ, the numbers will differ too."
+    ],
+    "call": "When a money or legal decision depends on a result, when you publish numbers to investors or customers, or when the data holds personal information. A privacy specialist should review it."
+  },
+  "tr": {
+    "name": "Veri",
+    "question": "Neyi ölçüyoruz ve sayıların söylediğine güvenebilir miyiz?",
+    "blind": "Diğer ekipler sayı bildirir. Veri ise her sayının ne anlama geldiğini, nasıl sayıldığını, örneklemin yeterince büyük olup olmadığını ve bir değişikliğin sonucu gerçekten yaratıp yaratmadığını ya da yalnızca onunla birlikte geldiğini kontrol eder.",
+    "own": [
+      "Her metriğe bakmadan önce tanımını yaz. 'Aktif kullanıcı' tüm şirket için tek bir şey anlamalı.",
+      "Yukarı çıkan bir grafik nedenin kanıtı değildir. Değişikliği almayan bir grupla karşılaştır.",
+      "Küçük örneklem gürültülü bir sayı verir. Örneklem büyüklüğünü, sonuç iyi göründüğünde değil, testten önce belirle.",
+      "Kötü veri, biri kontrol edene kadar iyi veri gibi görünür. Sayılarını her ay bağımsız bir kaynakla karşılaştır."
+    ],
+    "words": [
+      { "term": "Metric (metrik)", "meaning": "Bir hedefi izleyen sayı; neyin sayıldığı, hangi dönem ve hangi veriden alındığı yazılı olmalı." },
+      { "term": "Event (olay)", "meaning": "Üründe kaydedilen tek bir eylem, örneğin kaydın tamamlanması. Her olayın net bir adı, zamanı ve sahibi olmalı." },
+      { "term": "Funnel (huni)", "meaning": "Bir hedefe doğru kullanıcının attığı adımlar ve her adımdaki sayı. Çoğu insanın nerede ayrıldığını gösterir." },
+      { "term": "Segment (segment)", "meaning": "Kullanıcıların ülke, plan ya da ilk kaynak gibi bir kurala göre seçilmiş bir parçası. Segmentler arasında sonuçlar çok farklı olabilir." },
+      { "term": "Sample size (örneklem büyüklüğü)", "meaning": "Bir testin sonucuna güvenilebilmesi için kaç kullanıcı ya da olay gerektiği. Ne kadar küçük bir değişikliği görmek istediğine bağlıdır." },
+      { "term": "Statistical significance (istatistiksel anlamlılık)", "meaning": "Bu büyüklükte bir farkın yalnızca şansla ne sıklıkla çıkacağı. Değişikliğin büyük ya da faydalı olduğunu söylemez." },
+      { "term": "Confounder (karıştırıcı etken)", "meaning": "Hem değişikliği hem sonucu etkileyen üçüncü bir faktör. Değişiklik aslında neden değilken neden gibi görünmesine yol açabilir." },
+      { "term": "Correlation (korelasyon)", "meaning": "İki sayının birlikte hareket ettiği bir ilişki. Hangisinin diğerine neden olduğunu göstermez." },
+      { "term": "Data quality (veri kalitesi)", "meaning": "Verinin ne kadar eksiksiz, doğru ve güncel olduğu. Tekrarlı kayıtlar, eksik değerler ve yanlış saat dilimleri sık görülen hatalardır." },
+      { "term": "Dashboard (gösterge paneli)", "meaning": "Bir karar için metrik sayfası. Sahibi ve sorusu olmayan bir gösterge paneli genelde görmezden gelinir." }
+    ],
+    "start": [
+      "Üç ana metriğinin tanımını yaz: neyin sayıldığı, hangi olaydan, hangi dönemde. Bunu gösterge paneliyle yan yana koy.",
+      "Test etmeyi planladığın bir değişiklik seç. Başlamadan önce değişmesi gereken sayıyı, gereken örneklem büyüklüğünü ve bitiş tarihini yaz.",
+      "Analitikteki bir sayıyı, ödeme ya da mağaza kaydındaki aynı sayıyla karşılaştır. Farkı ve muhtemel nedenini yaz."
+    ],
+    "talk": [
+      { "ask": "Ana metriklerimizin her birinin tanımı ne ve o tanımın sahibi kim?", "listen": "Sahibi olan yazılı tanımlar; 'aktif' ne demek sorusuna ortak bir his değil." },
+      { "ask": "Örneklem büyüklüğünü nasıl belirledin ve hangi sonuç testi durdurmana neden olurdu?", "listen": "Testten önce yapılmış bir hesap ya da kural ve yazılı durdurma koşulu." },
+      { "ask": "Bu değişikliği başka hangi faktör açıklayabilir ve bunu nasıl eledin?", "listen": "Mevsimsel etki ya da fiyat değişikliği gibi adlandırılmış bir alternatif ve ona karşı yapılmış bir kontrol." }
+    ],
+    "prompt": "Küçük ürün ekipleri için metrik ve deney kurmuş kıdemli bir veri analistisin. Ürünüm: [ne yaptığı, kimin için]. Ana hedef metriğim ve tam tanımı: [tanım; olay, dönem ve varsa filtreyle]. Kaydettiğim olaylar ve nerede: [liste, aracıyla]. Test etmek istediğim değişiklik ve bu sayının oynamasını beklediğim değer: [anlat; mevcut değer ve tarih aralığıyla]. Haftada kullanıcı ya da ziyaret sayısı: [sayı].\n1. Metrik tanımımda tekrarlı kayıtlar, saat dilimleri ve test hesapları gibi boşlukları kontrol et. Her boşluğu listele.\n2. Beklediğim değişikliği yakalamak için gereken örneklem büyüklüğünü hesapla. Formülü ve her girdiyi göster.\n3. Bu sayıdaki bir değişikliği açıklayabilecek üç başka faktör adlandır ve her birini nasıl kontrol edebileceğimi söyle.\n4. Durdurma kuralını yaz: test ne zaman biter, hangi sonucu kabul ederim ve sonuç belirsizse ne yaparım.\nEksik bir sayı varsa bana sor. Kullandığın istatistik formülünün ya da kıyas değerinin kaynağını göster.",
+    "check": [
+      "Örneklem büyüklüğünü ayrı bir hesap makinesiyle ya da ders kitabı formülüyle yeniden hesapla. İki farklı cevap bir girdinin yanlış olduğunu gösterir.",
+      "Yapay zekâya sonucu her gün kontrol etseydin ne olacağını sor. Doğru bir cevap erken durmaya karşı uyarır.",
+      "Metrik tanımını aracındakiyle karşılaştır. Kelimeler farklıysa sayılar da farklı olur."
+    ],
+    "call": "Bir para ya da hukuki karar bir sonuca bağlıysa, yatırımcıya ya da müşteriye sayı yayımlıyorsan ya da veride kişisel bilgi varsa. Bir veri koruma uzmanı kurulumu incelemeli."
+  }
+}

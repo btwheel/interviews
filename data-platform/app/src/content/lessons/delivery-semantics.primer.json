@@ -1,0 +1,31 @@
+{
+  "oneLine": "How a consumer reads events safely, so a crash never loses a payment or applies it twice. Interviewers ask this often.",
+  "know": [
+    "What a Kafka topic and a partition are",
+    "What an offset is: the position number of a message",
+    "What a database transaction is: a group of changes that save or cancel together"
+  ],
+  "learn": [
+    "Explain at-most-once, at-least-once and effectively-once by commit order",
+    "Build a consumer that skips duplicate events with a processed_events table",
+    "Explain what Kafka exactly-once does and does not cover",
+    "Design retries and a dead-letter queue, and say how to replay safely",
+    "Find the gaps in an outbox setup that claims exactly-once"
+  ],
+  "words": [
+    {"word": "offset", "meaning": "The position number of a message in a partition."},
+    {"word": "idempotent", "meaning": "Safe to repeat: running it twice gives the same result as once."},
+    {"word": "deduplication", "meaning": "Skipping an event that the consumer has already handled."},
+    {"word": "outbox", "meaning": "A table that stores events in the same transaction as the business change."},
+    {"word": "at-least-once", "meaning": "Each event arrives one or more times, so duplicates can happen."},
+    {"word": "DLQ", "meaning": "Dead-letter queue: holds events that failed every retry."},
+    {"word": "poison pill", "meaning": "A message that always fails, so it blocks the partition."}
+  ],
+  "tips": [
+    "Start with the commit order. Ask: does the offset save before or after the side effect?",
+    "Say the exact guarantee out loud. Atomic write and at-least-once delivery are different claims.",
+    "Name the stable event id. Without it, a deduplication check cannot work.",
+    "Expect a trap: Kafka exactly-once does not cover a PostgreSQL write.",
+    "Replay a DLQ record with its original event id, after the bug is fixed."
+  ]
+}

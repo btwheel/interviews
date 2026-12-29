@@ -1,0 +1,244 @@
+{
+  "id": "testing",
+  "summary": "Her testin seviyesini seçmek, kullanıcının gördüğü role göre sorgulamak, ağ katmanında mock'lamak ve test paketini güvenilir tutmak.",
+  "signal": "Test seviyesini riske göre seçersin. Ekranı bir kullanıcının yaptığı gibi sorgularsın ve kararsız (flaky) testlerin ve AI'ın yazdığı testlerin sahte güven vermesini nasıl önlediğini anlatabilirsin.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Bir component testi, bir birimi gerçek alt öğeleriyle render eder ve onu role ve erişilebilir adlarla sorgular.",
+      "Sabit bir bekleme, zamanlamaya dair bir tahmindir. Web öncelikli bir assertion ise görünür koşul sağlanana kadar bekler.",
+      "Ağ sınırında mock'lamak, component'in gerçek fetch kodunu testte tutar. Modül mock'u ise bunu kaldırır.",
+      "İç durumu ya da çağrı sayısını doğrulayan bir test, davranışta hiçbir değişiklik olmadan refactor'da bozulur.",
+      "Mutation testi, kodu bilerek değiştirir ve en az bir testin başarısız olduğunu kontrol eder."
+    ],
+    "explain": [
+      "Tek bir risk için unit, component ve uçtan uca test arasında nasıl seçim yapılır.",
+      "Test edilen component'in mock'u neden yalnızca mock'un kendisini kanıtlar?",
+      "Contract testler, mock'lanmış bir yanıtı sunucunun şemasıyla nasıl uyumlu tutar?",
+      "Snapshot testi neden diff'i okuyan bir incelemeciye ihtiyaç duyar ve ne zaman assertion'larla değiştirilmeli?"
+    ],
+    "lookup": [
+      "Test kütüphanelerinin kabul ettiği role adlarının tam listesi.",
+      "Playwright trace viewer'ın tam seçenekleri.",
+      "Bir test runner'ın paralel worker'ları için yapılandırma bayrakları.",
+      "Belirli bir mock kütüphanesi, hata döndüren request handler'larını nasıl işler?"
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Kullanıcı davranışına göre test",
+      "why": "Component testinin yol gösterici fikri. Bunu ifade edip bir sorguda gösterebilen adaylar iyi puan alır.",
+      "url": "https://testing-library.com/docs/guiding-principles",
+      "source": "Testing Library"
+    },
+    {
+      "topic": "Playwright en iyi uygulamaları",
+      "why": "Locator'ları, izolasyonu ve beklemeyi kapsar. Uçtan uca testlerde kararsızlığın tipik kaynakları bunlardır.",
+      "url": "https://playwright.dev/docs/best-practices",
+      "source": "Playwright"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "test level",
+      "meaning": "Bir testin kapsamı: tek bir fonksiyondan tarayıcıda tam bir akışa kadar.",
+      "say": "Test seviyesini riske göre seçerim. Bu yüzden checkout akışı bir uçtan uca test, fiyat yuvarlaması ise bir unit testi alır."
+    },
+    {
+      "term": "role query",
+      "meaning": "Bir öğeyi ARIA role'ü ve erişilebilir adıyla aramak; yardımcı teknolojinin onu bulduğu yol.",
+      "say": "Testlerimiz kaydet düğmesini role ve adıyla bulur, bu yüzden bozuk bir etiket testi başarısız kılar."
+    },
+    {
+      "term": "flaky test",
+      "meaning": "Kod değişmeden bazen geçen bazen kalan bir test. Genellikle zamanlamadan ya da paylaşılan durumdan kaynaklanır.",
+      "say": "Kararsız test sabit bir timeout'u bekliyordu. Bunu görünür sonucu bekleyen bir beklemeyle değiştirdim."
+    },
+    {
+      "term": "network mock",
+      "meaning": "Ağ katmanında isteği yakalayan, API yerine geçen bir araç. Böylece istemci kodu değişmeden çalışır.",
+      "say": "API'yi ağ katmanında mock'luyoruz, böylece fetch sarmalayıcısı hâlâ test edilir."
+    },
+    {
+      "term": "contract test",
+      "meaning": "Bir tüketicinin beklentilerinin, sağlayıcının yanıtlarıyla eşleştiğini kontrol eden test.",
+      "say": "Sunucu, sepetin bağlı olduğu bir alanı yeniden adlandırdığında contract testi başarısız olur."
+    },
+    {
+      "term": "snapshot test",
+      "meaning": "Render çıktısını saklayan ve değiştiğinde başarısız olan bir test. Bu yüzden bir incelemeci değişikliği kabul etmelidir.",
+      "say": "Burada snapshot'lar küçük tutulur, çünkü büyük bir snapshot okunmadan onaylanır."
+    },
+    {
+      "term": "mutation testing",
+      "meaning": "Kodu bilerek değiştiren ve testlerin bu değişikliği yakaladığını doğrulayan bir kontrol.",
+      "say": "Fiyatlandırma modülünde mutation testi çalıştırıyoruz, çünkü yeşil bir paket tek başına testlerin gerçekten yakaladığını kanıtlamaz."
+    },
+    {
+      "term": "test isolation",
+      "meaning": "Her test kendi verisini kurar ve temizler, böylece tek başına da herhangi bir sırayla da geçer.",
+      "say": "Her uçtan uca test kendi hesabını oluşturur, böylece hiçbir test başkasının girişine bağlı değildir."
+    },
+    {
+      "term": "web-first assertion",
+      "meaning": "Koşul doğru olana ya da timeout dolana kadar yeniden deneyen bir Playwright assertion'ı.",
+      "say": "Assertion metnin görünmesini bekler, böylece test yanıt süresini tahmin etmez."
+    },
+    {
+      "term": "visual regression",
+      "meaning": "Render edilmiş bir ekran görüntüsünü kayıtlı bir referansla karşılaştıran ve beklenmeyen değişiklikte başarısız olan test.",
+      "say": "Görsel regresyon testi paylaşılan düğme üzerinde çalışır, çünkü orada bir padding değişikliği birçok ekranı bozar."
+    }
+  ],
+  "ai": {
+    "scenario": "Checkout component'inin indirim kodu alanı için testlere ihtiyacı var. Elinde component, API'nin yanıt biçimi ve geçersiz bir kodun bir mesaj göstermesi gerektiği gereksinimi var.",
+    "context": [
+      "Component kodu ve aldığı props",
+      "Geçerli ve geçersiz kod için API yanıt biçimi",
+      "Kullanıcının gördüğü biçimde yazılmış gereksinim",
+      "Repoda zaten bulunan test araçları"
+    ],
+    "weak": "İndirim component'i için testler yaz.",
+    "strong": "Bir test mühendisi gibi davran. Uygulama ayrıntılarını değil, davranış testlerini yaz.\n\nHedef: Checkout'taki indirim kodu alanı için testler.\nBağlam: React, Testing Library ve Vitest kurulu. Alanın etiketi Discount code, bir Apply düğmesi var. Geçerli bir kod toplamı günceller ve Code applied metnini gösterir. Geçersiz bir kod That code is not valid metnini gösterir ve toplamı değiştirmez. API POST /api/discounts, 200 ile { total } ya da 422 ile { error } döndürür. Ağı test/mocks içindeki mevcut MSW kurulumuyla mock'la.\n\nGörevler:\n1. Her yol için dört test yaz: geçerli kod, geçersiz kod, boş alan ve ağ hatası.\n2. Her öğeyi role ve erişilebilir adıyla sorgula. Test id kullanma.\n3. Her testin üstüne, koruduğu gereksinimi tek satırda yaz.\n\nÇıktı: bir test dosyası, sonra test edilmeyen davranışların listesi ve nedenleri.\nKısıtlar: iç fonksiyonlarda spy yok, snapshot yok, sabit timeout yok.\nComponent gereken bir label ya da role'ü açmıyorsa UNKNOWN yaz ve orada dur.",
+    "why": [
+      "Davranış testleri istemek ve spy'ı yasaklamak, modeli uygulama ayrıntılarından uzak tutar.",
+      "Tam API yanıtları ve görünür metin, modelin gerçekten başarısız olabilecek assertion'lar yazmasını sağlar.",
+      "Her testin üstündeki gereksinim satırı, her testi bir incelemecinin kontrol edebileceği bir iddiaya bağlar.",
+      "UNKNOWN çıkışı, modelin component'te olmayan bir etiketi uydurmasını engeller."
+    ],
+    "checks": [
+      "Kullanıcının gördüğü görünür metni verdin mi?",
+      "Her yol için API yanıtlarını adlandırdın mı?",
+      "Hangi mock kurulumunun kullanılacağını söyledin mi?",
+      "Zayıf testler üreten kısayolları yasakladın mı?",
+      "Her testin arkasındaki gereksinimi istedin mi?",
+      "Markup eksikse UNKNOWN demesine izin verdin mi?"
+    ],
+    "verify": [
+      "Yeni testleri mevcut kodda çalıştır ve geçtiklerini doğrula.",
+      "Component'i bilerek boz, örneğin hata mesajını kaldırarak, ve geçersiz kod testinin başarısız olduğunu doğrula.",
+      "Kararsızlığı yakalamak için dosyayı arka arkaya beş kez çalıştır ya da CI'da retry sayısı sıfır olacak şekilde çalıştır.",
+      "Dosyada data-testid ve spyOn'u ara; sonuç boş olmalı."
+    ],
+    "human": [
+      "Her yolun iş değerine bakarak hangi indirim kurallarının test edilmeye değdiği.",
+      "Mesaj metninin, testin sabitlemesi gereken bir ürün kararı olup olmadığı.",
+      "Bu sürüm için kapsamın ne zaman yeterli olduğu."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir öğe için hangi sorgu kullanılmalı",
+      "how": "Kütüphanenin rehberindeki sorgu önceliğini izle, role ve addan başla.",
+      "url": "https://testing-library.com/docs/queries/about/",
+      "source": "Testing Library"
+    },
+    {
+      "need": "Bir tarayıcı testinde asenkron sonucu nasıl beklersin",
+      "how": "Locator ve assertion rehberlerini oku ve anlatılan web öncelikli assertion'ları kullan.",
+      "url": "https://playwright.dev/docs/best-practices",
+      "source": "Playwright"
+    },
+    {
+      "need": "Bir API'yi ağ katmanında nasıl mock'larsın",
+      "how": "Mock kütüphanesinin başlangıç rehberini oku ve request handler kalıbını kopyala.",
+      "url": "https://mswjs.io/docs/",
+      "source": "Mock Service Worker"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Ödeme adımı olan yeni bir özellikte neyi test edeceğine nasıl karar verirsin?",
+      "level": "mid",
+      "listening": "Bir kapsam yüzdesinden değil, riskten ve kullanıcıdan başlarsın.",
+      "answer": "Bozulunca kullanıcıya neyin zarar vereceğinden başlarım. Bir ödeme adımında bu şu demek: toplam doğru, hata görünüyor ve kullanıcı iki kez ödeyemiyor. Her risk, onu gösterebilecek en düşük seviyeyi alır. Fiyat yuvarlaması saf bir fonksiyondur, bu yüzden unit testi. Formun hata durumları, mock'lanmış ağla bir component testidir. Sepetten onaya giden tam yol tek bir uçtan uca testtir, çünkü sayfaları ve staging'deki gerçek backend'i geçer. Her alan için düzinelerce uçtan uca test yazmam, çünkü yavaş ve kararsız olurlar. Ödün şu: bir component testi, sayfanın tarayıcıda çalıştığını kanıtlayamaz, bu yüzden bir uçtan uca yol mutlaka kalmalı.",
+      "followups": [
+        "Hangi testi önce yazarsın?",
+        "Adımı bir ödeme sağlayıcısının sandbox'ına karşı nasıl test edersin?"
+      ],
+      "redflags": [
+        "Her satırın tam kapsanmasını ister",
+        "Her şeyi uçtan uca test eder"
+      ]
+    },
+    {
+      "q": "Kararsız bir uçtan uca paket, sürümü iki günde bir engelliyor. Ne yaparsın?",
+      "level": "senior",
+      "listening": "Retry eklemeden önce nedeni bulursun ve ekibin pakete olan güvenini korursun.",
+      "answer": "Retry ile başlamam, çünkü retry nedeni gizler ve her çalıştırmayı yavaşlatır. Başarısız çalıştırmaların trace'lerini toplar ve nedene göre gruplarım. Olağan nedenler şunlardır: sabit bir bekleme, başka bir testin değiştirdiği paylaşılan bir hesap, iki öğeyle eşleşen bir locator ya da geç yanıt veren bir mock. Her birini kaynağından düzeltirim. Bir kural da koyarım: kod değişikliği olmadan başarısız olan bir test aynı gün karantinaya alınır, bir sahibi olur ve yalnızca tekrar tekrar geçtiğinde geri döner. Ana pipeline'da retry sayısı sıfır kalır, böylece her hata görülür. Ödün şu: düzeltme birkaç gün sürer ve ekibin geçici bir boşluğu kabul etmesi gerekir.",
+      "followups": [
+        "Retry ne zaman kabul edilebilir?",
+        "Aynı kararsızlığın geri gelmesini nasıl önlersin?"
+      ],
+      "redflags": [
+        "Üç retry ekler ve düzeltildi sayar",
+        "Trace'i okumadan test runner'ı suçlar"
+      ]
+    },
+    {
+      "q": "Bir AI aracı ilk çalıştırmada geçen bir paket yazıyor. Bu neden yetmez?",
+      "level": "mid",
+      "listening": "Geçen bir testin yine de işe yaramaz olabileceğini bilirsin.",
+      "answer": "İlk çalıştırmada geçen bir test yalnızca kodun ve testin uyuştuğunu göstermiştir. Davranış bozulduğunda testin başarısız olacağını göstermemiştir. Bunu iki şekilde kontrol ederim. Önce yeni testleri eski kodda ya da bilerek bozulmuş bir sürümde çalıştırırım ve bir hata beklerim. İkincisi, önemli mantık için modülde mutation testi çalıştırır ve hayatta kalan mutant'lara bakarım. Üretilmiş bir test çoğu zaman uygulamayı, örneğin çağrı sayısını doğrular, bu yüzden yanlış nedenle geçer. Ayrıca her testi gereksinime karşı okur ve hangi hatayı yakalayacağını sorarım. Ödün zamandır, bu yüzden bunu yalnızca riskli yollara uygularım.",
+      "followups": [
+        "Hayatta kalan bir mutant sana ne söyler?",
+        "Önce başarısız olan testleri istemek için nasıl bir prompt yazarsın?"
+      ],
+      "redflags": [
+        "Yeşil bir çalıştırmayı kanıt sayar",
+        "Kapsamı tek hedef olarak ölçer"
+      ]
+    },
+    {
+      "q": "Bir unit testinin component testinin vermediği neyi verir ve bu ne zaman değer?",
+      "level": "junior",
+      "listening": "Her seviyenin maliyetini ve her birinin hangi tür hatayı bulduğunu bilirsin.",
+      "answer": "Bir unit testi, bir fonksiyonu girdilerle çağırır ve çıktıyı kontrol eder. Hızlıdır, render ve ağ yoktur, yuvarlama, tarih aralığı ya da doğrulama gibi kuralları sabitler. Hiçbir şey render edilmediği için düğmenin gizli olduğunu, etiketin yanlış olduğunu ya da hatanın hiç görünmediğini söyleyemez. Bir component testi, parçayı alt öğeleriyle render eder ve kullanıcının neyi görebildiğini ve neler yapabildiğini kontrol eder. Daha yavaştır ve mock'lanmış ağ ister, ama durumları, formları ve klavye kullanımını kapsar. Mantıkta listelemeye değer uç durumlar varsa unit testi, risk kullanıcının gördüğü şeyde ise component testi yazarım. Birçok ekip ikisini de yazar ve component testi akışı zaten kapsadığı için unit testi küçük kalır.",
+      "followups": [
+        "Bir unit testini tamamen ne zaman atlarsın?",
+        "Bir unit testinin component testini tekrarlamasını nasıl önlersin?"
+      ],
+      "redflags": [
+        "Unit testlerin UI'ı kapsadığını söyler",
+        "Her getter için unit testi yazar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Guiding principles",
+      "url": "https://testing-library.com/docs/guiding-principles",
+      "source": "Testing Library",
+      "why": "Role'e göre sorgulama ve davranışa göre test etme fikri, kısa bir sayfada."
+    },
+    {
+      "kind": "docs",
+      "title": "Playwright best practices",
+      "url": "https://playwright.dev/docs/best-practices",
+      "source": "Playwright",
+      "why": "Locator'lar, izolasyon ve bekleme: uçtan uca paketleri istikrarlı tutan üç alışkanlık."
+    },
+    {
+      "kind": "docs",
+      "title": "Mock Service Worker",
+      "url": "https://mswjs.io/docs/",
+      "source": "Mock Service Worker",
+      "why": "Aynı handler'larla hem testlerde hem tarayıcıda çalışan ağ mock'lama."
+    },
+    {
+      "kind": "article",
+      "title": "Mutation testing",
+      "url": "https://stryker-mutator.io/docs/",
+      "source": "Stryker",
+      "why": "Yaygın kullanılan bir mutation testi aracının, kavramları açıklanmış dokümanı."
+    },
+    {
+      "kind": "docs",
+      "title": "Pact documentation",
+      "url": "https://docs.pact.io/",
+      "source": "Pact",
+      "why": "Tüketici odaklı contract testler; mock'ları dürüst tutmak için örneklerle."
+    }
+  ]
+}

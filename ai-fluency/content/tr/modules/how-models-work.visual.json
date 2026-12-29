@@ -1,0 +1,92 @@
+{
+  "oneLine": "Bir model, penceresindeki metinden bir sonraki token'ı tahmin eder. Bu yüzden emin konuşabilir ve yine de yanılabilir.",
+  "know": [
+    "Metni sayfa bütünlüğünde değil, token'lar hâlinde okur.",
+    "Yalnızca bağlam penceresine sığanı görür.",
+    "Bir kesim tarihine kadarki veriden öğrenmiştir.",
+    "Bir seferde bir token yazar ve biraz rastgelelikle."
+  ],
+  "learn": [
+    "Penceresinin bir sınırı olduğu için yapıştırdığın materyali say.",
+    "Zamana duyarlı bilgileri güncel bir kaynakla karşılaştır.",
+    "Kaynağı yoksa akıcı bir cevabın yanlış olabileceğini varsay.",
+    "Uzun bir sohbette önemli her kuralı yeniden söyle."
+  ],
+  "why": {
+    "problem": "Bir avukat uzun bir sözleşmeyi yapıştırır, tek bir madde sorar ve belgede hiç bulunmayan ifadeleri alıntılayan özgüvenli bir cevap alır.",
+    "fix": "Yalnızca ilgili bölümü yapıştırır, maddenin kelimesi kelimesine yazılmasını ister ve alıntıyı orijinalle karşılaştırır. Model artık gözünün önündeki metinle çalışır.",
+    "useWhen": [
+      "Hızlı bir model ile akıl yürüten bir model arasında seçim yaparken",
+      "Yanlış bir cevabı bir meslektaşa açıklarken",
+      "Bir sohbete ne yapıştıracağına karar verirken",
+      "Bir rakamın kaynak kontrolü gerektirip gerektirmediğini değerlendirirken"
+    ]
+  },
+  "flow": {
+    "title": "Metninden tek bir cevaba",
+    "steps": [
+      {
+        "label": "İsteğin",
+        "note": "Talimatlar, yapıştırılan dosyalar ve sorun birlikte",
+        "icon": "user"
+      },
+      {
+        "label": "Token'lara ayır",
+        "note": "Metin, modelin sayabileceği parçalara bölünür",
+        "icon": "doc"
+      },
+      {
+        "label": "Pencereye sığdır",
+        "note": "Her şey tek bir pencereye sığmalı, yoksa eksik kalır",
+        "icon": "cache"
+      },
+      {
+        "label": "Bir sonraki token'ı tahmin et",
+        "note": "Olası sonraki parçalar üzerinden olasılıklar hesaplanır",
+        "icon": "ai"
+      },
+      {
+        "label": "Seç ve tekrarla",
+        "note": "Bir parça örneklenir, döngü bitene kadar sürer",
+        "icon": "branch"
+      }
+    ]
+  },
+  "remember": "Model, penceresindekilere dayanarak olası metin yazar. Bu yüzden her iddiayı açabileceğin bir kaynakla karşılaştır.",
+  "cheat": [
+    {
+      "q": "Bir yönetici aracın sadece bir veri tabanı olduğunu söylüyor. Nasıl cevap verirsin?",
+      "a": "Araç gerçekleri aramadığını söylerdim. Kendisine gösterilenlere bakarak olası metni yazar. Çoğu zaman doğrudur ama kontrol edebileceği bir kaydı yoktur. Gerçekler için kaynağı verir ve alıntılanan satırı isterim."
+    },
+    {
+      "q": "Bağlam penceresi nedir, sohbet uzadığında ne olur?",
+      "a": "Bağlam penceresi, modelin bir istekte gördüğü her şeydir: talimatlar, önceki mesajlar ve yapıştırılan dosyalar. Sohbet sınırı geçtiğinde en eski metin düşer ya da daha az ağırlık alır, bu yüzden başta konulan bir kural artık izlenmeyebilir."
+    },
+    {
+      "q": "Bir model neden bazen uzun bir rakam listesini yanlış yapar?",
+      "a": "Varsayılan olarak hesap yapmaz. Genelde gelen rakamları tahmin eder. Bu kısa toplamlarda işe yarar, uzun listelerde bozulur. Hesap yapan bir araç kullanırım ya da toplamı kendim ekleyip modelin sonucuyla karşılaştırırım."
+    },
+    {
+      "q": "Sıcaklık ne işe yarar ve ne zaman düşürürsün?",
+      "a": "Sıcaklık, bir sonraki token seçiminin ne kadar değiştiğini belirler. Düşük değerler daha istikrarlı çıktı verir; bu, notları tabloya çevirmek gibi başka bir aracın ayrıştıracağı bir adım için uygundur. Yüksek değerler daha çeşitli ifade verir; seçenek istediğinde işe yarar."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Large Language Models, Explained Briefly",
+      "url": "https://www.youtube.com/watch?v=WMcwoIyK4DA",
+      "source": "Computer History Museum",
+      "why": "Bir modelin metni nasıl tahmin ettiğine dair kısa, animasyonlu bir anlatım. Teknik bir şeyden önce iyi bir ilk resim.",
+      "level": "start"
+    },
+    {
+      "kind": "video",
+      "title": "Deep Dive into LLMs like ChatGPT",
+      "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+      "source": "Andrej Karpathy",
+      "why": "Bu modellerle çalışmış bir araştırmacının eğitim, tahmin ve sınırlar üzerine uzun ve dikkatli anlatımı. İlk bölümle başla.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "oneLine": "This lesson shows how to move a tested change safely to production, including database schema changes, which matters for a data platform role.",
+  "know": [
+    "What a Git commit and a pull request are",
+    "What a database table, column and index are",
+    "Basic SQL: SELECT, UPDATE and ALTER TABLE",
+    "What Docker containers are, at a basic level"
+  ],
+  "learn": [
+    "Explain why an artifact is built once and promoted by digest",
+    "Write a GitHub Actions workflow with test, build and push jobs",
+    "Plan a backward-compatible schema change with expand, migrate and contract",
+    "Explain GitOps promotion from staging to production, and how to roll it back",
+    "Write a data test that returns violation counts"
+  ],
+  "words": [
+    {"word": "Artifact", "meaning": "The built package that moves through each environment, such as a container image."},
+    {"word": "Digest", "meaning": "A fixed fingerprint of one image. It never changes, unlike a tag."},
+    {"word": "Integration test", "meaning": "A test that runs your code with real services, such as a real database."},
+    {"word": "Backward-compatible", "meaning": "Old code and new code both still work with the change."},
+    {"word": "Backfill", "meaning": "Filling in a new column's values for rows that already exist."},
+    {"word": "GitOps", "meaning": "Git holds the desired state of the system. A controller makes the cluster match it."},
+    {"word": "Revert commit", "meaning": "A new commit that undoes an earlier commit. The history stays visible."}
+  ],
+  "tips": [
+    "Read the expand, migrate and contract steps in order. Ask why each step is safe for the old code.",
+    "Interviewers check whether you name one artifact built once. Say it early in your answer.",
+    "A common trap is a contract migration in the same release as the code change. It removes your rollback path.",
+    "Practise the failing test. Break the expand step on purpose and read the error message."
+  ]
+}

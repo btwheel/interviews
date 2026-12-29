@@ -1,0 +1,74 @@
+{
+  "junior": {
+    "bar": "Sabit bir kapsam ve yazılı bir bitiş tarihiyle ilk teklifi yazabilir ve ne yapmayacağını söyleyebilirsin.",
+    "know": [
+      "Sabit bir kapsam bir girdiyi, bir çıktıyı, işin çalıştığı tek bir yeri ve kapsam dışında kalanları adlandırır.",
+      "Ücretli bir pilot, tam sistemi kurmadan önce alıcının ödeyip ödemeyeceğini test eder.",
+      "Erişim, müşterinin şirket hesabına ait olmalı, böylece sen uzaktayken işletme kontrolünü kaybetmez.",
+      "Yazılı bir devir teslim, hesapları, alan adını, yedekleri ve desteğin bittiği tarihi listeler.",
+      "Yedeklerin iki farklı ortamda üç kopyası olmalı ve bunlardan biri site dışında tutulmalı. Yedekler ancak geri yükleme testleriyle kanıtlanır.",
+      "Bir asistanın bir yasa, fiyat veya özellik hakkında yaptığı iddia, müşteriye ulaşmadan önce açtığın bir kaynakla doğrulanmalı."
+    ],
+    "task": "Yerel bir ofis, aylık fatura hatırlatmalarını otomatikleştirmeni istiyor. İlk teklifi tek paragrafta yaz ve ne yapmayacağını belirt.",
+    "strong": "Teklif tek bir adımı kapsar. Ofis, ödenmemiş faturaları her ayın ilk iş gününde bir CSV dosyası olarak dışa aktarır ve script her fatura için bir hatırlatma e-postası taslağı hazırlar. Girdi bu CSV dosyasıdır. Çıktı bir log ve incelenmek üzere bir dizi taslak e-postadır, hiçbir şey otomatik gönderilmez. Ofis örnek dosyaları, adı belirli bir irtibat kişisini ve e-posta metninin onayını sağlar. Muhasebe yazılımlarını değiştirmem, onayları olmadan mesaj göndermem ve devirden sonra müşteri verilerini saklamam. Pilot, geçen ayın dosyasıyla çalışır. Başarı, taslakların personelin elle yazdığı hatırlatmalarla eşleşmesidir. Durdurma sonucu, script'in eşleştiremediği herhangi bir faturadır.",
+    "trap": "Ofisin isteyebileceği her şeyi vaat etmek, yeni entegrasyonlar ve 7/24 destek gibi, böylece ilk ay istekler yüzünden geçer."
+  },
+  "mid": {
+    "bar": "İlk yapıdan önce erişim, yedekleme ve destek modelini belirlersin ve her birinin sana neye mal olduğunu söylersin.",
+    "know": [
+      "Erişim rollere ayrılır: müşteri hesapların sahibidir, sen ise yalnızca işin gerektirdiği haklarla adlandırılmış bir rol tutarsın.",
+      "Bir geri yükleme testi, bir yedeğin çalıştığının tek kanıtıdır, bu yüzden planda bunu kimin yaptığı ve ne sıklıkla yapıldığı yazılır.",
+      "Yabancı biri için runbook, geri yükleme adımlarını, hesapları ve sahiplerini ve bir iş başarısız olduğunda ilk kontrol edilecek şeyi listeler.",
+      "Destek penceresi, yanıt verdiğin saatleri ve kapsamadıklarını belirtir, böylece müşteri sana ne zaman ulaşılabileceğini bilir.",
+      "Bir bildirim süresi, desteğin sonunu planlı bir olaya çevirir ve devir ile verilerin geri teslimi yazılı olur.",
+      "Senin yokluğun tek bir arıza noktasıdır, bu yüzden erişim ve runbook ile hareket edebilecek ikinci adlandırılmış bir kişi olmalı."
+    ],
+    "task": "Eski bir yüklenicinin yaptığı küçük bir rezervasyon sistemini devralıyorsun. Sahibi aylık bir ücret karşılığında canlı tutulmasını istiyor. Kabul etmeden önce erişim, yedekleme ve destek koşullarını belirle.",
+    "strong": "Kabul etmeden önce, yönetici hesaplarının sahibin şirket hesabına taşınmasını, benim de adlandırılmış bir rolde olmamı istiyorum. Tam bir dışa aktarma alır ve ayrı bir makinede geri yükleme testi yaparım. Sunucunun reklam ettiği süreyi değil, ölçtüğüm geri yükleme süresini yazarım. Yedekleme planı, iki farklı ortamda üç kopya, bir kopya site dışında ve her çeyrek bir geri yükleme testidir. Sözleşme, mesai saatleri içinde yanıt süresi hedefini, kapsam dışı kalanların listesini ve destek bitmeden önce yazılı bir bildirim süresini belirtir. Ayrıca ikinci adlandırılmış bir kişinin takip edebileceği bir runbook yazarım. Sahip erişim değişikliğini reddederse işi reddederim.",
+    "trap": "Eski yüklenicinin girişi hâlâ kullanılırken bakım ücretini kabul etmek, böylece ilk kesinti aynı zamanda ilk erişim sorunu olur."
+  },
+  "senior": {
+    "bar": "Bir alıcının beklentileri ile kendi sınırların aynı anda karşılanamadığında bunu yargılarsın ve bu yargıyı bir sözleşmeye ve bir durdurma kuralına dönüştürürsün.",
+    "know": [
+      "Test edemediğin bir söz, sessizce taşıdığın bir risktir, bu yüzden teklifteki her sözün müşterinin çalıştırabileceği bir kontrolü olmalı.",
+      "YZ taslakları hızlandırır, ama sorumluluğu taşıyamaz, bu yüzden yazdığı her iddia çıkmadan önce bir kaynakla karşılaştırılır.",
+      "Kişisel veriye ilişkin yükümlülükler, çalıştığın yerin yasalarına ve müşterinin sektörüne bağlıdır, bu yüzden herhangi bir dosya paylaşılmadan önce bunları kontrol edersin.",
+      "Bir iş sözleşmesi yan işi, dış müşterileri veya geliştirdiğin şeyin sahipliğini sınırlayabilir, bu yüzden ilk satıştan önce onu okursun.",
+      "Bir müşteriyi bırakmak işin bir parçasıdır: uyum yanlış olduğunda yazılı bir son ve temiz bir devir iki tarafı da korur.",
+      "Küçük bir sistem ancak biri onu geri yükleyebilirse değerini korur, bu yüzden geri yükleme testi özellik listesinden daha önemlidir."
+    ],
+    "task": "Bir müşteri, üç departman arasında sabit fiyatlı tek bir otomasyon istiyor, 24 saatte yanıt ve yazılı bir sonu yok. Tam zamanlı bir işin var. Ne sunacağına ve neyi reddedeceğine karar ver ve durdurma kuralını belirle.",
+    "strong": "Önce tek bir departmanı, sabit kapsamla, bir girdi, bir çıktı ve daha geniş işten önce ücretli bir pilotla sunarım. Bu fiyata üç departmanlı vaadi reddederim, çünkü bir işim varken bunu tek başıma yapamam ve birçok rolün verisine dokunur. 24 saatlik yanıtı reddederim, bunun yerine belirtilmiş bir mesai saati penceresi sunarım. Açık sonu reddederim ve devirli bir bildirim süresi yazarım. Herhangi bir işten önce iş sözleşmemi yan iş kısıtları için okur ve dosyaların hangi kişisel verileri içerdiğini sorarım. Durdurma kuralım: pilot personelin elle hazırladığı sonuçla eşleşmezse ya da müşteri güvenle tutamayacağım bir erişim isterse, dururum ve yaptığım şeyi geri veririm.",
+    "trap": "İlk müşteriyi kazanmak için geniş bir kapsamı kabul etmek ve sonra kimsenin tutamayacağı bir sözü düzeltmek için ücretsiz çalışmak."
+  },
+  "questions": [
+    {
+      "q": "Tek bir ofis için ilk teklif, tek satır kod yazılmadan önce ne söylemelidir?",
+      "level": "junior",
+      "listening": "Aday, alıcının kontrol edip reddedebileceği bir kapsam yazar.",
+      "answer": "İlk teklif tek bir iş akışını, girdisini, çıktısını, nerede ve ne sıklıkla çalıştığını adlandırır. Kapsam dışında kalanları belirtir, örneğin yeni entegrasyonlar veya ofisin kendi yazılımındaki değişiklikler. Alıcının kim olduğunu, alıcının neyi sağlaması gerektiğini, örneğin örnek dosyalar ve adlandırılmış bir irtibat kişisini ve gerçek dosyalarla bir testte başarının neye benzediğini söyler. Ayrıca devri, destek penceresini ve bittikten sonra ne olacağını belirtir. Bunları tek sayfada görünce alıcı evet ya da hayır diyebilir. Bu olmadan her istek ekstra iş olur ve ilk ay, ne vaat edildiği üzerine tartışmalarla geçer. Bunun bedeli, dar bir teklifin daha az satmasıdır, ama tek bir kişinin teslim edip sürdürebileceği boyut budur.",
+      "followups": [
+        "Sabit bir kapsamın fiyatına nasıl karar verirsin?",
+        "Alıcı daha fazlasını istediğinde ne yaparsın?"
+      ],
+      "redflags": [
+        "Açık uçlu bir kapsam sunar",
+        "Devri ve destek penceresini dışarıda bırakır"
+      ]
+    },
+    {
+      "q": "Bir müşteri, aracının yönetici girişi olarak senin kişisel hesabını istiyor. Ne dersin?",
+      "level": "junior",
+      "listening": "Aday, müşterinin hesaplarını aracı yapan kişiden ayırır ve kontrolü müşteride tutar.",
+      "answer": "Nazikçe hayır derim ve daha güvenli sürümü öneririm. Yönetici girişi müşterinin kendi şirket hesabına ait olmalı, böylece ben ulaşılamadığımda işletme kontrolü elinde tutar. İş için gereken en az yetkiyle adlandırılmış bir rol tutabilirim ve hangi hesabı kullandığımı yazarım. Girişe ihtiyaçları olursa, iki faktörlü kimlik doğrulamalı kendi hesabımı kullanırım ve destek penceresi bitince onu kaldırırım. Aynı kural alan adı, barındırma ve yedeklemeler için de geçerlidir. Bunun bedeli, başta bir kurulum adımı daha, ama hastalandığımda ya da müşteriyle çalışmayı bıraktığımda müşteriyi bir krizden korur.",
+      "followups": [
+        "Devirde erişime ne olur?",
+        "Yedekleme anahtarlarını kim tutar?"
+      ],
+      "redflags": [
+        "Tek yönetici girişini elinde tutar",
+        "Her şey için paylaşılan bir parolaya razı olur"
+      ]
+    }
+  ]
+}

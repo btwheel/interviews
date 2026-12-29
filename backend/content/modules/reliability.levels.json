@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You put a timeout and a bounded retry on every outbound call, and you can explain why each one is needed and how a test shows that it works.",
+    "know": [
+      "Set a timeout on every outbound call, because many HTTP client defaults wait without limit. One stalled dependency then holds threads until the process runs out.",
+      "A retry adds load during a failure. One retry can double the requests a failing dependency receives, so a retry is a bet that the failure is short.",
+      "A 503 says the service is temporarily unavailable and may carry Retry-After. A 500 says something unexpected failed, and a client should not assume that a repeat will succeed.",
+      "A p99 latency of 800 ms means one request in a hundred takes longer. An average can look healthy while some users wait far longer than it suggests.",
+      "A bounded pool makes waiting explicit. When it is full, a request either waits up to a limit or fails at once, and both are better than an unbounded queue."
+    ],
+    "task": "An internal service calls a currency API with no timeout. One day the API stops answering. Every request hangs for minutes, the service runs out of worker threads, and its health checks fail. Add the protection, and describe the test that proves it works.",
+    "strong": "I set a connect timeout and a read timeout on the client, short enough that a healthy call with its p99 finishes well inside them. A failed call gets one retry with jitter, and only for timeouts and 503 responses, since those may succeed on a second attempt. I keep the retry count at one, so the load on the failing API stays under double. The test starts a local stub that accepts connections and never answers. I expect each request to fail within the timeout, the thread count to stay flat, and the health check to report the dependency as failed instead of hanging.",
+    "trap": "Setting a 60-second timeout to be safe, or adding three retries and calling the service resilient."
+  },
+  "mid": {
+    "bar": "You size pools, timeouts and shed thresholds from measured arrival rate and call time, and you say what capacity you give up during a slowdown.",
+    "know": [
+      "Little's law sizes a pool: 300 requests a second at 0.4 seconds each keep about 120 connections busy on average, so a pool of 100 queues the rest.",
+      "Hedged requests send a second copy after the p95 delay. They cut tail latency and add load, so cap them to a small share of traffic.",
+      "Priority shedding drops low-value work first, such as background sync, so checkout keeps its capacity when the service is over its limit.",
+      "A concurrency limiter that lowers its limit when latency rises stops accepting work earlier than a fixed rate limit can, which keeps queues short.",
+      "A bulkhead needs headroom above the healthy concurrency. Its throughput cap is its size divided by the slow call time, and that cap is the price of isolation."
+    ],
+    "task": "A recommendation service has 40 instances with 50 worker threads each. It peaks at 3,000 requests a second, and its store call takes 120 ms when the store is healthy. Set the store bulkhead size, the store timeout and the shed behaviour, and say what throughput you keep when the store slows to one second per call.",
+    "strong": "Healthy load needs 3,000 times 0.12 seconds, so about 360 calls in flight, or nine per instance. I give each instance a store bulkhead of 24, about 2.5 times the healthy need. The store timeout is 300 ms, so a stuck call fails fast instead of holding a thread. When the bulkhead is full, the request is shed at once and answers from cached recommendations. If the store slows to one second per call, the fleet can run 40 times 24 calls, about 960 a second, and the rest are shed. I accept that, because queueing 2,000 requests would give every user a late answer.",
+    "trap": "Keeping one large thread pool and a long store timeout, so a slow store stalls all 50 threads on every instance."
+  },
+  "senior": {
+    "bar": "You design for failures that amplify themselves, name the conditions that end them, and set budgets across a call chain that match the user's patience.",
+    "know": [
+      "A metastable failure outlasts its trigger. Retries and timeouts keep demand above capacity after the original fault is gone, so the exit is load shedding or a retry budget, not a restart.",
+      "In an M/M/1 queue the average wait is the service time times utilisation divided by one minus utilisation. At 50 percent busy the wait is one service time, and at 90 percent it is nine.",
+      "Gray failure hides from health checks. A node that passes its own probe but fails a fifth of requests from one zone is found only by the callers' error rate, split by zone.",
+      "A cell-based design gives each cell a fixed share of tenants and its own stack, so a bad deploy or a hot tenant reaches only its cell. The blast radius becomes a number you can state.",
+      "An automatic failover needs a witness or a consensus group. Two nodes alone cannot tell a partition from a dead peer, so both may promote and accept writes."
+    ],
+    "task": "Checkout handles 9,000 requests a second at peak. The payment provider's p99 rose from 300 ms to 2.5 seconds for 15 minutes. Afterwards, retries kept the order service overloaded for 40 minutes. Design the limits, retries, breakers and recovery so that this does not happen again, and state the numbers.",
+    "strong": "Normal demand is 9,000 times 0.3 seconds, so about 2,700 calls in flight. At 2.5 seconds the same demand needs about 22,500, far more than any sane pool, so the limit must cap the calls and let the rest fail fast. I set a payment bulkhead of about 3,000 and a 2-second deadline that shrinks down the chain, and I shed low-priority traffic first. The bulkhead admits about 1,200 payments a second at 2.5 seconds each, and the rest are shed. Retries are limited to connection errors with the idempotency key, and extra retry load is capped at about 10 percent. A breaker per payment operation opens on sustained errors and probes every 30 seconds. After recovery I drain the queued retries slowly, so demand stays below capacity.",
+    "trap": "Adding a retry on every layer and a longer timeout, which turns a 15-minute provider slowdown into a 40-minute outage of the order service."
+  },
+  "questions": [
+    {
+      "q": "A 503 arrives with Retry-After: 30. What should the client do?",
+      "level": "junior",
+      "listening": "The candidate follows the server's instruction and avoids creating a retry storm.",
+      "answer": "The client should wait at least 30 seconds before its next attempt, and it should not retry at once in a loop. Retry-After is the server's own estimate of when it may recover, so it is more reliable than a guess. The client should also add jitter, so the many clients that got the same header do not return in the same second. It should retry only if the operation is safe to repeat, such as a read, or a create with an idempotency key. After a few attempts it should stop and show a clear error. It should not treat a 503 as permanent, and it should not ignore the header in favour of its own fixed backoff.",
+      "followups": ["What if the header holds a date instead of a number of seconds?", "How many attempts should the client make before it gives up?"],
+      "redflags": ["Retries immediately in a loop", "Ignores Retry-After and uses a fixed delay"]
+    },
+    {
+      "q": "Why set a timeout on a call that usually takes 50 ms?",
+      "level": "junior",
+      "listening": "The candidate knows that rare stalls matter more than the average speed.",
+      "answer": "The average says nothing about the rare call that never returns. Without a timeout, one hung call holds a thread or a connection until the peer closes it, which can take minutes. Enough hung calls empty the pool, and then every request fails, including those that do not use the stalled dependency. A timeout turns a hang into a fast error that the code can handle. I set it from the measured high percentile plus headroom, so normal calls never reach it, and I check that a timeout produces a logged error rather than a blind retry. A client timeout does not stop the work on the server, so I check that side too.",
+      "followups": ["How would you choose the number if you have no measurements?", "Should the timeout be the same for every route?"],
+      "redflags": ["Sets 60 seconds because it feels safe", "Thinks the client timeout makes the server stop the work"]
+    }
+  ]
+}

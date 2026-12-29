@@ -1,0 +1,139 @@
+{
+  "id": "board-reply",
+  "kind": "review",
+  "title": "Endişeli bir yönetim kurulu üyesine yanıt",
+  "level": "senior",
+  "minutes": 15,
+  "from": "Jonas, kurmay başkanı",
+  "modules": [
+    "board-and-owners",
+    "trust-and-communication",
+    "financial-statements"
+  ],
+  "brief": "Bir yönetim kurulu üyesi gelirin neden hedefin altında kaldığını ve güvende olup olmadığımızı soruyor. Göndermen için bir yanıt taslağı hazırladım. Önce gerçek rakamlarla karşılaştır.",
+  "files": [
+    {
+      "path": "draft-reply.md",
+      "lang": "markdown",
+      "code": [
+        "Thank you for your question.",
+        "",
+        "Revenue for the quarter was slightly below plan, about 5% short.",
+        "The gap is mainly due to the market, which slowed for everyone.",
+        "We have a comfortable runway of 12 months, so there is no concern.",
+        "We expect to recover fully next quarter.",
+        "Happy to discuss at the next board meeting in two months."
+      ]
+    },
+    {
+      "path": "actuals.txt",
+      "lang": "text",
+      "code": [
+        "Quarter revenue plan        300,000",
+        "Quarter revenue actual      255,000",
+        "Lost renewal (one customer)  30,000",
+        "Two deals slipped to next quarter, not signed  15,000",
+        "Cash in bank                540,000",
+        "Monthly burn                 90,000",
+        "No market data was collected."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Taslağı yönetim kurulu üyesi gibi oku. İmzalamayacağın her satıra yorum yap.",
+      "issues": [
+        {
+          "file": "draft-reply.md",
+          "at": "about 5% short",
+          "severity": "blocker",
+          "title": "Kaçırılan hedefin büyüklüğü yanlış",
+          "why": "255.000, 300.000'e karşı 45.000 eksik; bu %5 değil %15 demektir.",
+          "fix": "Tutarı ve %15'i belirt."
+        },
+        {
+          "file": "draft-reply.md",
+          "at": "mainly due to the market",
+          "severity": "blocker",
+          "title": "Kimsenin ölçmediği bir neden",
+          "why": "Piyasa verisi yok. Bilinen nedenler, 30.000'lik bir yenilemenin kaybı ve 15.000'lik kayan anlaşmalar.",
+          "fix": "Bu iki nedeni adlandır."
+        },
+        {
+          "file": "draft-reply.md",
+          "at": "runway of 12 months",
+          "severity": "blocker",
+          "title": "Nakit süresi gerçeğin iki katı",
+          "why": "540.000, 90.000'e bölününce 6 ay eder.",
+          "fix": "Altı ay de ve ne yapacağını yaz."
+        },
+        {
+          "file": "draft-reply.md",
+          "at": "recover fully next quarter",
+          "severity": "major",
+          "title": "Desteksiz bir söz",
+          "why": "Anlaşmalar imzalanmadı, bu yüzden toparlanmanın ne olacağı bilinmiyor.",
+          "fix": "Neyin olması gerektiğini ve ne zaman rapor vereceğini yaz."
+        },
+        {
+          "file": "draft-reply.md",
+          "at": "in two months",
+          "severity": "major",
+          "title": "Altı aylık nakit için çok geç",
+          "why": "Endişeli bir yönetim kurulu üyesi, altı ay nakdi olan bir şirket için iki ay beklememeli.",
+          "fix": "Bu hafta bir görüşme teklif et."
+        }
+      ],
+      "clean": [
+        {
+          "file": "draft-reply.md",
+          "at": "Thank you for your question",
+          "why": "Kısa ve sıcak bir giriş uygun."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Herhangi bir şey göndermeden önce ilk hamlen ne?",
+      "options": [
+        {
+          "text": "Taslağı düzelt, bugün gönder ve diğer yönetim kurulu üyelerini de ekle.",
+          "verdict": "ok",
+          "why": "Düzeltilirse hızlı ve gerçekçi olur; ama bütün yönetim kurulu için sert bir sayı, başkanla yapılacak bir telefonla açılmalı."
+        },
+        {
+          "text": "Bugün başkanı ve yönetim kurulu üyesini gerçek rakamlar ve planınla ara, sonra hepsine yazılı olarak gönder.",
+          "verdict": "best",
+          "why": "Erken, doğrudan ve adil: herkes aynı gerçekleri alır ve yönetim kurulu üyesi soru sorabilir."
+        },
+        {
+          "text": "Jonas'tan tonu yumuşatmasını ve taslağı olduğu gibi göndermesini iste; rakamlar yeterince yakın.",
+          "verdict": "bad",
+          "why": "Rakamlar yakın değil. Bunları göndermek yönetim kurulunu yanıltabilir ve güvenini bitirebilir."
+        },
+        {
+          "text": "İki kayan anlaşmanın kapanmasını bekle, sonra yönetim kurulu üyesine daha iyi bir güncelleme ile yanıt ver.",
+          "verdict": "bad",
+          "why": "Nakit azalırken bilinen gerçekleri gizler."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Göndereceğin yanıtı yaz. 130 kelimenin altında tut.",
+      "points": [
+        "255.000'i 300.000'e karşı ve %15'lik açığı verir",
+        "Kaybedilen yenilemeyi ve kayan anlaşmaları adlandırır",
+        "Altı ay nakit süresini belirtir",
+        "Neyin belirsiz olduğunu söyler",
+        "Bu hafta bir görüşme ve gereken kararları teklif eder"
+      ],
+      "model": "Gelir 255.000 oldu, plan 300.000'di; %15 eksik. Bir müşteri yenilemedi, 30.000. İki anlaşma (toplam 15.000) henüz imzalanmadı. Bankada 540.000 ve aylık 90.000 yakım ile altı ay nakit süremiz var. Kayan anlaşmaları saymıyorum. İki seçenek hakkında tavsiyeni istiyorum: şimdi yakımı kısmak mı, yoksa daha az kısıp bu ay yatırım toplamaya başlamak mı? Bu hafta konuşabilir miyiz? Aynı rakamlarla bütün yönetim kuruluna da yazacağım."
+    }
+  ],
+  "debrief": {
+    "strong": "Her rakamı yeniden hesaplar, kanıtlanmamış nedenleri ve vaatleri çıkarır ve toplantı takvimine göre daha hızlı hareket eder.",
+    "weak": "Taslağın tonunu iyileştirir ama yanlış rakamları olduğu gibi bırakır."
+  }
+}

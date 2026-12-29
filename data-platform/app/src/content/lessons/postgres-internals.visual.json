@@ -1,0 +1,82 @@
+{
+  "why": {
+    "problem": "Without good design, a deep page of a user list makes the database read and throw away every earlier row. If a payment connector stops, its replication slot can keep WAL until the disk is full.",
+    "fix": "Keyset pagination starts from the last row you saw, so page 5000 costs about the same as page 1. Slot alerts warn you before the disk fills.",
+    "useWhen": [
+      "Paging through large lists, like users or orders",
+      "Choosing an index for a filter and a sort",
+      "Debugging a slow query with EXPLAIN ANALYZE",
+      "Running a change-data-capture connector such as Debezium"
+    ]
+  },
+  "picture": {
+    "title": "How one write reaches Kafka",
+    "steps": [
+      {
+        "label": "App transaction commits",
+        "note": "The app writes and commits its change in PostgreSQL.",
+        "icon": "app"
+      },
+      {
+        "label": "WAL record",
+        "note": "The change is logged at commit. Data pages are written later.",
+        "icon": "file"
+      },
+      {
+        "label": "Logical decoding",
+        "note": "pgoutput turns WAL records into row change events.",
+        "icon": "gear"
+      },
+      {
+        "label": "Replication slot",
+        "note": "Keeps WAL until the connector has read it.",
+        "icon": "queue"
+      },
+      {
+        "label": "Debezium to Kafka",
+        "note": "The connector publishes each event to a Kafka topic.",
+        "icon": "stream"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A replication slot is like a hold on a library book",
+    "text": "The library keeps your copy until you return it, so nothing is lost while you are away. The picture stops working here: WAL is one sequence that cannot be split or lent out as a second copy.",
+    "icon": "file"
+  },
+  "cheat": [
+    {
+      "q": "Why is OFFSET slow for a deep page?",
+      "a": "OFFSET reads and throws away every earlier row, so the cost grows with the page number. Keyset pagination seeks from the last row seen, so each page costs about the same."
+    },
+    {
+      "q": "How do you order the columns of a composite index?",
+      "a": "Put equality columns first, then one range or sort column. The index works from the leftmost column, so a filter on a later column alone cannot seek."
+    },
+    {
+      "q": "What is write skew?",
+      "a": "Two transactions each read rows, check a rule, then update different rows. Neither sees the other's write, so the rule breaks. REPEATABLE READ still allows it. SERIALIZABLE prevents it, with a retry."
+    },
+    {
+      "q": "Why does a long transaction make a table grow?",
+      "a": "MVCC keeps old row versions while a snapshot can still see them. An open long transaction holds that snapshot, so VACUUM cannot reclaim dead tuples."
+    },
+    {
+      "q": "How do you prevent a deadlock?",
+      "a": "Lock rows in one consistent order, such as by primary key. PostgreSQL aborts one transaction with SQLSTATE 40P01, and the application retries it."
+    },
+    {
+      "q": "What does FOR UPDATE SKIP LOCKED do?",
+      "a": "It returns only unlocked rows, so several workers take different batches from one table without waiting. The table then works as a job queue."
+    },
+    {
+      "q": "Why can an inactive replication slot fill the disk?",
+      "a": "A slot keeps every WAL segment its consumer still needs, even when the consumer is offline. Alert on retained WAL and on inactive logical slots."
+    },
+    {
+      "q": "What is the difference between READ COMMITTED and REPEATABLE READ?",
+      "a": "READ COMMITTED takes a new snapshot for each statement. REPEATABLE READ uses one snapshot for the whole transaction, so a re-read returns the same value."
+    }
+  ],
+  "remember": "Keep transactions short: an open one keeps old row versions and locks alive."
+}

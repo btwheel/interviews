@@ -1,0 +1,237 @@
+{
+  "id": "rendering-strategies",
+  "summary": "CSR, SSR, static generation, incremental regeneration, streaming, Server Components, hydration mismatches, islands, and how to pick per route.",
+  "signal": "You choose a rendering mode per route from how often the content changes and who sees it. You name the freshness trade-off and the hydration cost of each choice.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Client-side rendering sends an empty shell, and the content appears only after the JavaScript runs and fetches its data.",
+      "Static generation produces HTML at build time, so the page is only as fresh as its last build or revalidation.",
+      "Streaming sends the page in parts, and a Suspense boundary lets a slow section arrive after the rest.",
+      "Server Components run on the server, so their code and data access do not reach the browser.",
+      "A hydration mismatch happens when the server and the first client render produce different output for the same props."
+    ],
+    "explain": [
+      "Why server rendering makes the first HTML depend on the slowest request on that page.",
+      "When incremental regeneration is the right trade-off between freshness and build cost.",
+      "Why personal responses must not sit in a shared cache, even when they are rendered on the server.",
+      "Where to draw the boundary between server and client components, and what moves across it."
+    ],
+    "lookup": [
+      "The exact cache and revalidation options of each framework version.",
+      "The current hydration error messages and their recovery behaviour in each React version.",
+      "The list of hosting platforms and which caching features each one supports.",
+      "The bundle size tooling for an islands framework."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Rendering on the web",
+      "why": "The article compares the modes with the same page in each, which is the comparison interviewers ask for.",
+      "url": "https://web.dev/articles/rendering-on-the-web",
+      "source": "web.dev"
+    },
+    {
+      "topic": "Server Components and client boundaries",
+      "why": "The boundary decides what ships to the browser. Reading the framework's own explanation makes the design question concrete.",
+      "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+      "source": "Next.js"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "CSR",
+      "meaning": "Client-side rendering, where the browser builds the page from JavaScript after the shell arrives.",
+      "say": "The dashboard is CSR, because it sits behind a login and nothing in it needs to be indexed."
+    },
+    {
+      "term": "SSR",
+      "meaning": "Server-side rendering, where the server produces the HTML for each request.",
+      "say": "The product page uses SSR, so the price is in the first HTML and not added by a script later."
+    },
+    {
+      "term": "SSG",
+      "meaning": "Static site generation, where HTML is produced at build time and served as files.",
+      "say": "The landing pages are SSG, so they come from the CDN and never wait for a database."
+    },
+    {
+      "term": "ISR",
+      "meaning": "Incremental static regeneration, which rebuilds a static page after a time or an explicit event.",
+      "say": "The catalogue pages use ISR, so a price change appears after the next revalidation."
+    },
+    {
+      "term": "streaming",
+      "meaning": "Sending the HTML in parts, so the rest of the page can arrive after a slow part.",
+      "say": "I wrap the reviews in a Suspense boundary, so the product details appear before the reviews load."
+    },
+    {
+      "term": "Server Component",
+      "meaning": "A component that renders only on the server and sends no code for itself to the browser.",
+      "say": "The order history is a Server Component, so its data access never ships to the client."
+    },
+    {
+      "term": "hydration",
+      "meaning": "Attaching event handlers and state to HTML that the server already rendered.",
+      "say": "The page is visible early, but hydration keeps the buttons inactive until the handlers are attached."
+    },
+    {
+      "term": "hydration mismatch",
+      "meaning": "A difference between the server HTML and the first client render, which React reports and recovers from by re-rendering.",
+      "say": "A timestamp caused the hydration mismatch, so I now compute it once and pass it as a prop."
+    },
+    {
+      "term": "islands",
+      "meaning": "Static HTML with small interactive components that hydrate separately.",
+      "say": "Most of the article is static, so the islands approach keeps the search box as the only script."
+    },
+    {
+      "term": "revalidation",
+      "meaning": "Refreshing cached content after a set time or when a source signals a change.",
+      "say": "On a price change I trigger revalidation for that product page, so the stale window closes early."
+    }
+  ],
+  "ai": {
+    "scenario": "A marketing site with a product catalogue is built as a fully client-rendered app. Its pages are slow to show content on phones, search engines index only the empty shell, and the price shown sometimes lags behind the database.",
+    "context": [
+      "The list of routes and which ones show personal data",
+      "How often the content changes, and who edits it",
+      "The current framework and its version, and the hosting setup",
+      "The performance numbers you have for the first content on a mid-range phone"
+    ],
+    "weak": "My catalogue is slow and Google does not index it. What should I use?",
+    "strong": "Act as an engineer who plans rendering modes per route. Decide route by route and justify each choice with the content's change rate and audience.\n\nContext: the catalogue has three route types: a public category page, a product page and an account page with order history. Prices change a few times a day. The account page is personal. The current build is client-rendered for every route, and the first content appears late on mid-range phones. Route list and framework version are below.\n\nTasks:\n1. For each route type, name the rendering mode, and state the content that depends on the visitor.\n2. For the product page, say how a price change reaches the visitor, and how stale a visitor may see the price.\n3. For the account page, say where the personal data may and may not be cached.\n4. List what you cannot decide from this information, such as traffic or cost.\n\nConstraints: stay within the current framework and do not suggest a new hosting platform.\nOutput: a table with route, mode, reason and freshness, then short notes for each task.",
+    "why": [
+      "Asking for the dependence on the visitor forces each route to be decided on its own facts.",
+      "Asking how a price change reaches the visitor makes the freshness trade-off explicit.",
+      "The caching question for the personal route guards against a leak through a shared cache.",
+      "Asking what cannot be decided stops the model from inventing traffic or cost figures."
+    ],
+    "checks": [
+      "Did you list the routes and say which show personal data?",
+      "Did you state how often the content changes?",
+      "Did you give the framework and its version?",
+      "Did you ask for a freshness statement for each route?",
+      "Did you ask where personal data must not be cached?",
+      "Did you ask what cannot be decided from the information given?"
+    ],
+    "verify": [
+      "Fetch each route with and without a session cookie, and confirm that personal content appears only in the private response.",
+      "Check the cache headers of each route at the CDN and confirm that the personal route is not stored in a shared cache.",
+      "Change a price in the source and measure how long the public page takes to show it.",
+      "Record first content on a throttled mid-range profile before and after the change."
+    ],
+    "human": [
+      "How stale a price may be before it misleads a customer, which is a business and legal question.",
+      "Whether the marketing team can accept a rebuild for each catalogue change.",
+      "Whether the hosting cost of server rendering is acceptable for the expected traffic."
+    ]
+  },
+  "find": [
+    {
+      "need": "What each rendering mode costs and gives",
+      "how": "Read the rendering article, then mark each route of your own site with the mode that fits its change rate and audience.",
+      "url": "https://web.dev/articles/rendering-on-the-web",
+      "source": "web.dev"
+    },
+    {
+      "need": "Where a Server Component may use a client-only API",
+      "how": "Read the framework's page on server and client components, and check each component's imports before you add a hook.",
+      "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+      "source": "Next.js"
+    },
+    {
+      "need": "What causes a hydration mismatch and how to fix it",
+      "how": "Read the React reference for hydration, then reproduce a mismatch with a timestamp in a development build.",
+      "url": "https://react.dev/reference/react-dom/client/hydrateRoot",
+      "source": "React"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Which rendering mode would you pick for a public article that changes once a week?",
+      "level": "junior",
+      "listening": "You match the mode to the change rate and the audience.",
+      "answer": "I would use static generation, and revalidate the page when the article changes. The content is the same for every visitor, so there is nothing personal to compute per request. A static file on a CDN is fast to serve, does not depend on the database at request time, and is fully visible to search engines. The trade-off is that an edit takes effect only after a rebuild or a revalidation. For a weekly change, that delay is acceptable. If editors needed an edit visible in seconds, I would look at on-demand revalidation instead of rebuilding the site.",
+      "followups": [
+        "What triggers the revalidation?",
+        "How would a comment section change the choice?"
+      ],
+      "redflags": [
+        "Picks client-side rendering for a public article",
+        "Uses server rendering for content that never changes"
+      ]
+    },
+    {
+      "q": "What is a hydration mismatch, and what causes one?",
+      "level": "mid",
+      "listening": "You know that the server and the first client render must match.",
+      "answer": "A hydration mismatch means the HTML the server sent differs from what the client renders for the first time with the same props. React reports it, and it recovers by rendering again on the client, which throws away the benefit of the server HTML for that part. Typical causes are a value that changes between renders, such as the current time or a random id, and a branch on window or localStorage during the first render. I fix it by computing such values once and passing them down, or by rendering them only after mount in an effect. The trade-off is that the first paint may show an empty placeholder for that part.",
+      "followups": [
+        "Why does a random id cause a mismatch?",
+        "What does a placeholder cost in layout stability?"
+      ],
+      "redflags": [
+        "Calls it a warning that can be ignored",
+        "Blames the network for the difference"
+      ]
+    },
+    {
+      "q": "A product page waits two seconds for its reviews before it sends any HTML. How do you fix it, and what does the fix cost?",
+      "level": "senior",
+      "listening": "You know that streaming moves the wait from the whole page to one section.",
+      "answer": "The whole page waits because the server renders everything before it sends the first byte. I would wrap the reviews in a Suspense boundary and let the rest of the page stream first, with a fallback for the reviews. The product details and price appear at once, and the reviews fill in when their data arrives. The cost is a loading state to design and test, and a risk of layout shift when the reviews appear, which I prevent by reserving the space. I would also ask whether the reviews need to be on the server at all, or whether they can load after the page is interactive.",
+      "followups": [
+        "How do you reserve the space for the reviews?",
+        "When is it better to fetch the reviews on the client instead?"
+      ],
+      "redflags": [
+        "Moves the whole page to client rendering to avoid the wait",
+        "Does not mention the loading state"
+      ]
+    },
+    {
+      "q": "Why must personal responses not be cached in a shared cache, even if they are rendered on the server?",
+      "level": "senior",
+      "listening": "You separate where rendering happens from where a response can be stored.",
+      "answer": "Rendering location and cache location are different questions. A page can be rendered on the server for each visitor and still be stored by a shared cache, such as a CDN. If the response contains one person's data and the cache keys only on the URL, the next visitor requesting that URL receives the first person's page. That is a data leak. The fix is to mark personal responses as private, or to send no-store, and to make sure the cache key includes the session where it matters. The trade-off is more origin load for personal pages, which is the right price. I verify the rule by requesting the page with two sessions and comparing the cache status.",
+      "followups": [
+        "Which header marks a response as private?",
+        "How would you test this in staging before a release?"
+      ],
+      "redflags": [
+        "Assumes server rendering means the cache cannot leak",
+        "Caches every route for speed without checking the content"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Rendering on the Web",
+      "url": "https://web.dev/articles/rendering-on-the-web",
+      "source": "web.dev",
+      "why": "Compares the modes with the same example, which makes the trade-offs easy to see."
+    },
+    {
+      "kind": "docs",
+      "title": "Server and Client Components",
+      "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+      "source": "Next.js",
+      "why": "Shows where the server and client boundary sits and what each side can use."
+    },
+    {
+      "kind": "docs",
+      "title": "hydrateRoot",
+      "url": "https://react.dev/reference/react-dom/client/hydrateRoot",
+      "source": "React",
+      "why": "The reference for hydration, including what happens when the markup does not match."
+    },
+    {
+      "kind": "docs",
+      "title": "HTTP caching",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+      "source": "MDN",
+      "why": "The header rules a CDN and the browser both follow, needed to keep personal pages private."
+    }
+  ]
+}

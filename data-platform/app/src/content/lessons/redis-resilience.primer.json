@@ -1,0 +1,32 @@
+{
+  "oneLine": "This lesson shows how to keep a service working when Redis is slow or fails over, which matters in most backend interviews.",
+  "know": [
+    "Redis is an in-memory store that holds data by key",
+    "A cache is a fast copy of data that lives in front of a database",
+    "A timeout is the longest time you wait for an answer",
+    "A primary node takes writes, and a replica copies the primary"
+  ],
+  "learn": [
+    "Explain what a client sees during a Redis Cluster failover",
+    "Set a command timeout that stays below the request time limit",
+    "Write a retry with full jitter and a total deadline",
+    "Use cache-aside and a lock to stop a cache stampede",
+    "Pick Pub/Sub, Streams or Kafka for a given messaging need"
+  ],
+  "words": [
+    { "word": "failover", "meaning": "When a replica takes over from a primary node that has failed." },
+    { "word": "hash slot", "meaning": "One of 16384 parts of the keyspace, assigned to a primary node." },
+    { "word": "full jitter", "meaning": "Retry delay picked at random, so many clients do not retry together." },
+    { "word": "idempotent", "meaning": "Safe to repeat: running it twice gives the same result as once." },
+    { "word": "circuit breaker", "meaning": "A wrapper that stops calls to a failing dependency for a cool-down period." },
+    { "word": "stampede", "meaning": "Many requests miss a cache at once and all hit the database." },
+    { "word": "TTL", "meaning": "Time to live: how long a key stays before Redis removes it." },
+    { "word": "dedup", "meaning": "Skipping an event that was already processed, using a stored key." }
+  ],
+  "tips": [
+    "Read the timeout table first. For each setting, say which failure it limits.",
+    "Practise the retry formula until you can write it from memory and explain each term.",
+    "Interviewers check whether you set a timeout and a deadline. Always mention both.",
+    "A common trap: saying Pub/Sub is reliable. It sends only to subscribers connected at that moment."
+  ]
+}

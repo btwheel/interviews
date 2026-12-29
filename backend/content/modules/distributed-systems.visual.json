@@ -1,0 +1,83 @@
+{
+  "oneLine": "A timeout does not say what happened, so design each step for the outcome you cannot see yet.",
+  "know": [
+    "A timed-out request may have failed, succeeded, or still be running.",
+    "A majority of nodes must agree before a change counts.",
+    "A lock without a fencing token cannot stop a paused holder's late write."
+  ],
+  "learn": [
+    "Retry only with an idempotency key or after a status check.",
+    "Name the consistency level each read actually needs.",
+    "Check the fencing token at the storage, not only at the lock service.",
+    "Test the failure path by killing a leader under load."
+  ],
+  "why": {
+    "problem": "A worker pauses during a long garbage collection and loses its lease. A second worker takes the lock and writes. When the first resumes, its late write lands too.",
+    "fix": "Each lock grant carries a higher token. The storage accepts the second worker's token 34, then rejects the first worker's stale token 33.",
+    "useWhen": [
+      "Designing a job queue with worker leases",
+      "Choosing a database replication mode",
+      "Splitting data across shards",
+      "Explaining a network partition to a product owner"
+    ]
+  },
+  "flow": {
+    "title": "One write across replicas",
+    "steps": [
+      { "label": "Leader accepts", "note": "One node orders the write and appends it to its log", "icon": "server" },
+      { "label": "Replicate", "note": "The write is sent to followers, and the network can delay or drop it", "icon": "queue" },
+      { "label": "Majority stores", "note": "The write commits once a majority has it, so one lost node is survivable", "icon": "check" },
+      { "label": "Timeout", "note": "The client gets no reply and cannot tell whether the write committed", "icon": "alert" },
+      { "label": "Retry or query", "note": "Repeat with an idempotency key, or ask for the status first", "icon": "search" }
+    ]
+  },
+  "remember": "Decide what each step does when the answer is unknown, because a timeout never tells you the outcome.",
+  "cheat": [
+    {
+      "q": "A request times out. Can the client simply retry?",
+      "a": "Only if the call is safe to repeat. A timeout does not say whether the first attempt ran. I send an idempotency key so the server returns the original result, or I query the status first. Without one of those, a retry can charge twice or create two orders."
+    },
+    {
+      "q": "Why do consensus groups use an odd number of nodes?",
+      "a": "A majority must agree on each change. Three nodes need two votes and tolerate one failure. Five nodes need three and tolerate two. An even count adds cost without adding tolerance, because a split of four can leave neither side with a majority."
+    },
+    {
+      "q": "What does CAP really say?",
+      "a": "During a network partition, a system must choose between answering with possibly stale data and refusing some requests. Outside a partition it can offer both. So I ask which operation matters during a partition, and what the user sees, before I name the system's position."
+    },
+    {
+      "q": "How do you stop a paused worker from corrupting data?",
+      "a": "The lock service issues a token that increases with each grant. The worker sends that token with each write, and the storage rejects an older one. A lease alone cannot stop a late write, because the paused worker does not know it lost the lock."
+    },
+    {
+      "q": "Why not use two-phase commit across all services?",
+      "a": "It blocks when the coordinator fails between prepare and commit, and participants keep their locks while they wait. It suits few participants in a trusted environment. Across services that fail independently, I usually use a saga, with compensations that are idempotent and retried."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Designing for Understandability: The Raft Consensus Algorithm",
+      "url": "https://www.youtube.com/watch?v=vYp4LYbnnW8",
+      "source": "Diego Ongaro",
+      "why": "A talk by Raft's author about the consensus algorithm itself, the mechanism behind majority agreement on one log.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "How to do distributed locking",
+      "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "source": "Martin Kleppmann",
+      "why": "Shows why a lease is not a lock and how a fencing token closes the gap, with the paused-client example.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Consistency models",
+      "url": "https://jepsen.io/consistency",
+      "source": "Jepsen",
+      "why": "Exact definitions of linearizability and the weaker models, so you can name the model you need.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,969 @@
+{
+  "slug": "backend",
+  "title": "Backend Engineer",
+  "role": "Arızaya dayanan API'ler, veri ve sistemler",
+  "tagline": "Düzgün arıza veren sistemler tasarla ve AI'a iş verirken onların kontrolünü elden bırakma.",
+  "intro": "Bir asistan bir endpoint'i saniyeler içinde yazabilir. Ama nöbeti o tutamaz; trafiğini, verini ya da bir retry'da ne olacağını bilmez. Bu parkur, bu kararların arkasındaki backend bilgisini ve onların çevresindeki işte AI'ı nasıl kullanacağını öğretir.",
+  "accent": {
+    "light": "oklch(48% 0.12 155)",
+    "dark": "oklch(80% 0.14 152)"
+  },
+  "phases": [
+    {
+      "n": 1,
+      "title": "Servisler ve sözleşmeler",
+      "note": "Rol, runtime ve diğer insanların bağlı olduğu API."
+    },
+    {
+      "n": 2,
+      "title": "Veri",
+      "note": "Backend kararlarının çoğunun geri alınmasının zorlaştığı yer."
+    },
+    {
+      "n": 3,
+      "title": "Ölçekte çalıştırmak",
+      "note": "Kısmi arıza, güvenilirlik ve incident'lar: iş ilanlarında en çok istenen beceriler."
+    },
+    {
+      "n": 4,
+      "title": "Yayınlama ve yön",
+      "note": "Güvenlik, teslimat, testler, AI özellikleri ve tasarım aşaması."
+    }
+  ],
+  "modules": [
+    {
+      "id": "role-and-loop",
+      "title": "Rol ve mülakat döngüsü",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "runtime-concurrency",
+      "title": "Runtime ve eşzamanlılık",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "api-design",
+      "title": "API tasarımı",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "data-modeling",
+      "title": "Veri modelleme",
+      "phase": 2,
+      "prereqs": []
+    },
+    {
+      "id": "indexes-transactions",
+      "title": "Index'ler ve transaction'lar",
+      "phase": 2,
+      "prereqs": [
+        "data-modeling"
+      ]
+    },
+    {
+      "id": "caching",
+      "title": "Önbellekleme",
+      "phase": 2,
+      "prereqs": [
+        "data-modeling"
+      ]
+    },
+    {
+      "id": "queues-events",
+      "title": "Kuyruklar ve olaylar",
+      "phase": 2,
+      "prereqs": [
+        "api-design"
+      ]
+    },
+    {
+      "id": "distributed-systems",
+      "title": "Dağıtık sistemler",
+      "phase": 3,
+      "prereqs": [
+        "indexes-transactions",
+        "queues-events"
+      ]
+    },
+    {
+      "id": "reliability",
+      "title": "Güvenilirlik",
+      "phase": 3,
+      "prereqs": [
+        "runtime-concurrency"
+      ]
+    },
+    {
+      "id": "payments-webhooks",
+      "title": "Ödemeler ve webhook'lar",
+      "phase": 3,
+      "prereqs": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "observability-incidents",
+      "title": "Gözlemlenebilirlik ve incident'lar",
+      "phase": 3,
+      "prereqs": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Backend güvenliği",
+      "phase": 4,
+      "prereqs": [
+        "api-design"
+      ]
+    },
+    {
+      "id": "cloud-delivery",
+      "title": "Bulut ve teslimat",
+      "phase": 4,
+      "prereqs": []
+    },
+    {
+      "id": "testing",
+      "title": "Test ve kalite",
+      "phase": 4,
+      "prereqs": [
+        "api-design"
+      ]
+    },
+    {
+      "id": "llm-backends",
+      "title": "AI özellikleri için backend'ler",
+      "phase": 4,
+      "prereqs": [
+        "api-design",
+        "caching"
+      ]
+    },
+    {
+      "id": "system-design",
+      "title": "Sistem tasarımı",
+      "phase": 4,
+      "prereqs": [
+        "caching",
+        "queues-events",
+        "distributed-systems",
+        "reliability"
+      ]
+    },
+    {
+      "id": "own-business",
+      "title": "Kendi işine taşı",
+      "phase": 4,
+      "prereqs": [
+        "system-design"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "name": "Recruiter ve hiring manager görüşmesi",
+      "tests": "Kapsam, sahiplik ve arızadan nasıl söz ettiğin.",
+      "prepare": "Çalıştırdığın bir sistem: yükü, en kötü incident'ı ve bugün olsa değiştireceğin karar.",
+      "ai": "Her iddianın bir sayısı ya da gerekçesi olana kadar bir modelin notlarını sorgulamasına izin ver.",
+      "modules": [
+        "role-and-loop"
+      ]
+    },
+    {
+      "name": "Kodlama",
+      "tests": "Veri yapıları, açık kod, uç durumlar ve karmaşıklık.",
+      "prepare": "Yüksek sesle çöz. Döngüden önce invariant'ı söyle ve küçük bir durumla elle test et.",
+      "ai": "AI'ın izinli olup olmadığını sor. AI ile birlikte birkaç dosya, testler ve üretilen kodu açıklamanın istenmesini bekle.",
+      "modules": [
+        "runtime-concurrency",
+        "testing"
+      ]
+    },
+    {
+      "name": "Uygulamalı API ya da servis görevi",
+      "tests": "Küçük çalışan bir serviste sözleşme, doğrulama, hatalar, idempotency, transaction'lar ve testler.",
+      "prepare": "Retry'a karşı güvenli, ödemeye benzer bir endpoint kur. Her durum kodunu açıkla.",
+      "ai": "İskeleti üret. Invariant'ları ve hata durumlarını kendin yaz.",
+      "modules": [
+        "api-design",
+        "data-modeling",
+        "security"
+      ]
+    },
+    {
+      "name": "Sistem tasarımı",
+      "tests": "Gereksinimler, tahminler, veri modeli, darboğaz, hata biçimleri ve ödünler.",
+      "prepare": "Sayılarla pratik yap. Yükün on katında ilk neyin bozulacağını söyle.",
+      "ai": "Bir bileşeni çıkaran ya da bir gereksinimi değiştiren mülakatçı olarak bir modeli kullan.",
+      "modules": [
+        "system-design",
+        "caching",
+        "queues-events",
+        "distributed-systems"
+      ]
+    },
+    {
+      "name": "Hata ayıklama ya da incident aşaması",
+      "tests": "Sinyalleri okumak, nedenleri daraltmak ve suçlu aramadan önce servisi geri getirmek.",
+      "prepare": "Bir gecikme grafiği, bir log satırı ve yakın bir deploy ile pratik yap. Önce neyi kontrol ettiğini ve nedenini söyle.",
+      "ai": "Bir modelin sistemi oynamasını sağla: yalnızca senin sorgunun göstereceği şeyleri yanıtlar.",
+      "modules": [
+        "observability-incidents",
+        "reliability",
+        "indexes-transactions"
+      ]
+    },
+    {
+      "name": "Davranışsal",
+      "tests": "Baskı altında muhakeme, anlaşmazlık ve uzun vadeli sahiplik.",
+      "prepare": "Bir incident, bir migration ve bir tasarıma hayır dediğin bir an.",
+      "ai": "Üretilen kodu üretime ulaşmadan önce nasıl gözden geçirdiğini anlatmaya hazır ol.",
+      "modules": [
+        "role-and-loop"
+      ]
+    }
+  ],
+  "market": {
+    "collected": "2026-12-28",
+    "ads": 268,
+    "companies": 55,
+    "names": [
+      "affirm",
+      "airbnb",
+      "anthropic",
+      "asana",
+      "attio",
+      "brex",
+      "chime",
+      "cloudflare",
+      "cohere",
+      "coinbase",
+      "databricks",
+      "datadog",
+      "dropbox",
+      "duolingo",
+      "elastic",
+      "elevenlabs",
+      "epicgames",
+      "faire",
+      "figma",
+      "gitlab",
+      "grafanalabs",
+      "gusto",
+      "harvey",
+      "hellofresh",
+      "intercom",
+      "klaviyo",
+      "langchain",
+      "lovable",
+      "mercury",
+      "modal",
+      "mongodb",
+      "monzo",
+      "okta",
+      "openai",
+      "perplexity",
+      "pinterest",
+      "plaid",
+      "railway",
+      "ramp",
+      "reddit",
+      "robinhood",
+      "roblox",
+      "sierra",
+      "squarespace",
+      "stripe",
+      "sumup",
+      "supabase",
+      "toast",
+      "trivago",
+      "twilio",
+      "vercel",
+      "verkada",
+      "wolt",
+      "zapier",
+      "zscaler"
+    ],
+    "note": "Şirketlerin kariyer sayfalarındaki (Greenhouse ve Ashby) herkese açık iş ilanlarından, 2026-12-28 tarihinde sayıldı. Bir satır, metni konuyu anan ilanları sayar; bu yüzden işverenlerin neyi konuştuğunu gösterir, katı bir şartı değil. Örneklem, İngilizce ilan veren tanınmış teknoloji şirketlerine doğru eğilimli.",
+    "rows": [
+      {
+        "k": "Sahiplik",
+        "ads": 230,
+        "pct": 86,
+        "companies": 49,
+        "means": "Kurduğun şeyi, gece üçte bile, kendin işletirsin.",
+        "modules": [
+          "role-and-loop"
+        ]
+      },
+      {
+        "k": "Güvenilirlik",
+        "ads": 214,
+        "pct": 80,
+        "companies": 51,
+        "means": "İyi servisin ne anlama geldiğini tanımlarsın ve arıza için tasarlarsın.",
+        "modules": [
+          "reliability"
+        ]
+      },
+      {
+        "k": "Ölçeklenebilirlik",
+        "ads": 202,
+        "pct": 75,
+        "companies": 48,
+        "means": "İlk neyin bozulacağını ve bu sınırı kaldırmanın maliyetini bilirsin.",
+        "modules": [
+          "system-design",
+          "distributed-systems"
+        ]
+      },
+      {
+        "k": "Sistem tasarımı / mimari",
+        "ads": 179,
+        "pct": 67,
+        "companies": 49,
+        "means": "Sınırları çizersin ve ödünü savunursun.",
+        "modules": [
+          "system-design"
+        ]
+      },
+      {
+        "k": "Güvenlik",
+        "ads": 167,
+        "pct": 62,
+        "companies": 45,
+        "means": "Yetkilendirme, girdi ve gizli bilgiler tasarımın parçasıdır.",
+        "modules": [
+          "security"
+        ]
+      },
+      {
+        "k": "Performans",
+        "ads": 165,
+        "pct": 62,
+        "companies": 44,
+        "means": "Kodu değiştirmeden önce bir profili ya da sorgu planını okursun.",
+        "modules": [
+          "indexes-transactions",
+          "runtime-concurrency"
+        ]
+      },
+      {
+        "k": "Gözlemlenebilirlik",
+        "ads": 159,
+        "pct": 59,
+        "companies": 45,
+        "means": "Üretim hakkında yeni bir soruyu deploy yapmadan yanıtlayabilirsin.",
+        "modules": [
+          "observability-incidents"
+        ]
+      },
+      {
+        "k": "Dağıtık sistemler",
+        "ads": 134,
+        "pct": 50,
+        "companies": 38,
+        "means": "Kısmi arıza, sıra ve tekrarlar üzerine akıl yürütürsün.",
+        "modules": [
+          "distributed-systems"
+        ]
+      },
+      {
+        "k": "On-call / incident'lar",
+        "ads": 132,
+        "pct": 49,
+        "companies": 37,
+        "means": "Önce geri getirirsin, sonra suçlamadan öğrenirsin.",
+        "modules": [
+          "observability-incidents"
+        ]
+      },
+      {
+        "k": "Python",
+        "ads": 127,
+        "pct": 47,
+        "companies": 39,
+        "means": "Eşzamanlılık modelini ve nerede ölçeklenmeyi bıraktığını bilirsin.",
+        "modules": [
+          "runtime-concurrency"
+        ]
+      },
+      {
+        "k": "API tasarımı",
+        "ads": 120,
+        "pct": 45,
+        "companies": 39,
+        "means": "Sözleşmeler açık, sürümlü ve retry'a karşı güvenli kalır.",
+        "modules": [
+          "api-design"
+        ]
+      },
+      {
+        "k": "Bulut sağlayıcıları: AWS / GCP / Azure",
+        "ads": 118,
+        "pct": 44,
+        "companies": 41,
+        "means": "Yönetilen servisleri, sınırlarını ve maliyetlerini bilerek seçersin.",
+        "modules": [
+          "cloud-delivery"
+        ]
+      },
+      {
+        "k": "Kubernetes",
+        "ads": 115,
+        "pct": 43,
+        "companies": 35,
+        "means": "Probe'ları, limitleri, rollout'ları ve bir pod'un neden yeniden başladığını anlarsın.",
+        "modules": [
+          "cloud-delivery"
+        ]
+      },
+      {
+        "k": "Mentorluk",
+        "ads": 115,
+        "pct": 43,
+        "companies": 38,
+        "means": "Review'lar ve tasarım dokümanları yoluyla başkalarını geliştirirsin.",
+        "modules": [
+          "role-and-loop"
+        ]
+      },
+      {
+        "k": "Go",
+        "ads": 109,
+        "pct": 41,
+        "companies": 38,
+        "means": "Goroutine'ler, channel'lar, context iptali ve basit arayüzler.",
+        "modules": [
+          "runtime-concurrency"
+        ]
+      },
+      {
+        "k": "Test",
+        "ads": 102,
+        "pct": 38,
+        "companies": 34,
+        "means": "Testler sözleşmeleri, gerçek bağımlılıkları ve arızayı kapsar.",
+        "modules": [
+          "testing"
+        ]
+      },
+      {
+        "k": "LLM ürün özellikleri",
+        "ads": 92,
+        "pct": 34,
+        "companies": 32,
+        "means": "Modelleri timeout'lar, bütçeler, eval'ler ve yedek yollarla sunarsın.",
+        "modules": [
+          "llm-backends"
+        ]
+      },
+      {
+        "k": "Günlük işte AI araçları",
+        "ads": 87,
+        "pct": 32,
+        "companies": 34,
+        "means": "Agent'ları kullanırsın ve doğruluğun sorumluluğunu yine sen taşırsın.",
+        "modules": [
+          "role-and-loop",
+          "testing"
+        ]
+      },
+      {
+        "k": "Kafka / olay akışları",
+        "ads": 63,
+        "pct": 24,
+        "companies": 24,
+        "means": "Partition'lar, consumer lag'i, sıralama ve yeniden oynatmalar.",
+        "modules": [
+          "queues-events"
+        ]
+      },
+      {
+        "k": "CI/CD",
+        "ads": 61,
+        "pct": 23,
+        "companies": 32,
+        "means": "Otomatik kontrollerle küçük, geri alınabilir yayınlar.",
+        "modules": [
+          "cloud-delivery"
+        ]
+      },
+      {
+        "k": "PostgreSQL",
+        "ads": 58,
+        "pct": 22,
+        "companies": 21,
+        "means": "Index'ler, izolasyon seviyeleri, lock'lar ve güvenli migration'lar.",
+        "modules": [
+          "indexes-transactions",
+          "data-modeling"
+        ]
+      },
+      {
+        "k": "Terraform / IaC",
+        "ads": 58,
+        "pct": 22,
+        "companies": 32,
+        "means": "Altyapı gözden geçirilir ve tekrarlanabilir.",
+        "modules": [
+          "cloud-delivery"
+        ]
+      },
+      {
+        "k": "Java",
+        "ads": 56,
+        "pct": 21,
+        "companies": 26,
+        "means": "Thread'ler, bellek ve büyük bir runtime'ın davranışı.",
+        "modules": [
+          "runtime-concurrency"
+        ]
+      },
+      {
+        "k": "Redis / önbellekleme",
+        "ads": 42,
+        "pct": 16,
+        "companies": 23,
+        "means": "Invalidation, süre dolumu ve önbellek boşken ne olduğu.",
+        "modules": [
+          "caching"
+        ]
+      },
+      {
+        "k": "Veri modelleme",
+        "ads": 42,
+        "pct": 16,
+        "companies": 17,
+        "means": "Şema yanlış veriyi saklamayı zorlaştırır.",
+        "modules": [
+          "data-modeling"
+        ]
+      }
+    ],
+    "quotes": [
+      {
+        "text": "You have demonstrated ability to use AI coding tools in day-to-day workflows and validate, critique, and refine AI-generated output",
+        "role": "Senior Software Engineer, Distributed Systems",
+        "company": "Datadog",
+        "url": "https://careers.datadoghq.com/detail/4599111/?gh_jid=4599111"
+      },
+      {
+        "text": "Use AI tools and agents daily to build, test, and review code more efficiently without lowering code quality.",
+        "role": "Backend Engineer (Go)",
+        "company": "GitLab",
+        "url": "https://job-boards.greenhouse.io/gitlab/jobs/8962191002"
+      },
+      {
+        "text": "We ask that you complete interviews and assessments on your own, without real-time AI tools, recording, or transcription bots, unless we tell you otherwise in advance.",
+        "role": "Backend Software Engineer II",
+        "company": "Toast",
+        "url": "https://careers.toasttab.com/jobs?gh_jid=8472679"
+      }
+    ]
+  },
+  "method": [
+    {
+      "step": "Çerçevele",
+      "you": "Invariant'ları yaz: bir çökmeden, bir retry'dan ya da bir race'ten sonra bile doğru kalması gereken şeyler.",
+      "ai": "Invariant'ların kapsamadığı durumları arar.",
+      "evidence": "Invariant'lar ve sınırların listesi."
+    },
+    {
+      "step": "Topla",
+      "you": "Şemayı, trafiği, sorgu planlarını, logları ve geçmiş incident'ları topla.",
+      "ai": "Çağıranları, bağımlılıkları ve yan etkileri haritalar.",
+      "evidence": "Gerçek sayılar ve dosya yolları."
+    },
+    {
+      "step": "Karar ver",
+      "you": "Sözleşmeyi, veri modelini ve neyin eski kalabileceğini seç.",
+      "ai": "Seçenekleri karşılaştırır ve senin favorine karşı argüman üretir.",
+      "evidence": "Tek sayfalık bir tasarım notu."
+    },
+    {
+      "step": "Küçük inşa et",
+      "you": "Adımları, her biri geri alınabilecek şekilde sırala.",
+      "ai": "Tek bir adımı testlerle yazar ve durur.",
+      "evidence": "Küçük bir diff ve gerçek bir veritabanında geçen testler."
+    },
+    {
+      "step": "Boz",
+      "you": "Bir bağımlılığı öldür, bir mesajı tekrar et, iki isteği aynı anda gönder.",
+      "ai": "Arıza ve yük script'lerini yazar.",
+      "evidence": "İddia değil, arıza testinin sonucu."
+    },
+    {
+      "step": "İzle",
+      "you": "Hangi sinyalin durdurma anlamına geldiğine karar ver.",
+      "ai": "Dashboard'u, uyarıyı ve runbook'u taslak olarak hazırlar.",
+      "evidence": "Bir geri alma kuralı olan bir rollout."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "spec-before-endpoint",
+      "title": "Endpoint'ten önce sözleşmeyi yaz",
+      "when": "Yeni bir endpoint'e ihtiyacın var ve üretilen kod, yalnızca bir kez çalışan bir handler'a doğrudan atlıyor.",
+      "youDecide": "Kaynak, invariant'lar, kimin çağırabileceği ve tekrarlanan bir çağrının ne anlama geldiği.",
+      "steps": [
+        {
+          "title": "Invariant'ları belirt",
+          "detail": "Örneğin: istemci ne yaparsa yapsın, bir sipariş en fazla bir kez tahsil edilir."
+        },
+        {
+          "title": "Hata tablosunu iste",
+          "detail": "Yazmadan önce, yazma sırasında ve yazmadan sonra timeout. Aynı key, farklı gövde. Aynı anda iki çağrı."
+        },
+        {
+          "title": "Sözleşmeyi dondur",
+          "detail": "Şema, durum kodları ve hata biçimi; henüz bir handler yokken gözden geçirilir."
+        },
+        {
+          "title": "Sözleşmeye göre üret",
+          "detail": "Testler koddan değil, sözleşmeden gelir."
+        }
+      ],
+      "prompt": "[POST /refunds] için sözleşmeyi tasarla. Handler'ı henüz yazma.\n\nInvariant'lar\n- [İade edilen toplam hiçbir zaman tahsil edilen tutarı aşmaz.]\n- [Bir istemci her isteği güvenle yeniden deneyebilir.]\n- [Yalnızca aynı tenant'taki, iade yetkisi olan bir kullanıcı çağırabilir.]\n\nBağlam: [schema.sql], [mevcut endpoint POST /payments], [hata biçimi dokümanı]. Beklenen yük: [saniyede 20 istek, 200'lük patlamalar].\n\nDöndür:\n1. İstek, yanıtlar ve hata kodlarını içeren bir OpenAPI parçası.\n2. Bir hata tablosu: durum, istemcinin gördüğü, saklanan şey ve retry'da ne olduğu. Veritabanı yazması ile sağlayıcı çağrısı arasındaki bir çökmeyi kapsa.\n3. Idempotency key'in nasıl kapsamlandığı, saklandığı ve süresinin dolduğu ve aynı key farklı bir gövdeyle geldiğinde ne olduğu.\n4. Her invariant'ı zorunlu kılan veritabanı constraint'i ya da bunu kodun yapması gerektiğinin nedeni.\n5. Tasarımı değiştirecek açık sorular.\n\nSonda kendi tasarımına karşı üç cümlede itiraz et.",
+      "proof": [
+        "Aynı anda gelen iki özdeş istek tek bir iade oluşturur",
+        "Başka bir tenant'tan gelen bir istek bir testte başarısız olur",
+        "Sözleşme kontrolü CI'da çalışır"
+      ],
+      "traps": [
+        "Unique constraint olmadan önce okuyup sonra yazan bir idempotency kontrolü.",
+        "Açık bir transaction içinde bir ağ çağrısı.",
+        "İçinde hata olan bir 200 yanıtı."
+      ],
+      "skill": "api-and-interface-design"
+    },
+    {
+      "id": "slow-query",
+      "title": "Yavaş bir sorguyu planı elinde tutarak düzelt",
+      "when": "Bir sorgu üretimde yavaş ve asistan yalnızca SQL'i okuduktan sonra bir index öneriyor.",
+      "youDecide": "Sorgunun bu biçimde var olması gerekip gerekmediği ve ek index'in her yazmaya maliyeti.",
+      "steps": [
+        {
+          "title": "Planı getir",
+          "detail": "Gerçekçi boyutta veriden, ANALYZE ve BUFFERS ile EXPLAIN."
+        },
+        {
+          "title": "Tahmini gerçekle karşılaştır",
+          "detail": "Tahmin edilen ile gerçek satırlar arasındaki büyük fark çoğu zaman asıl hikâyedir."
+        },
+        {
+          "title": "En küçük değişikliği seç",
+          "detail": "Sorgu biçimi, istatistikler, index, sonra şema; bu sırayla."
+        },
+        {
+          "title": "Güvenle yayınla",
+          "detail": "Index'i yazmaları bloklamadan kur ve planlayıcının onu kullandığını kontrol et."
+        }
+      ],
+      "prompt": "Bu sorgunun neden yavaş olduğunu açıkla ve tek bir değişiklik öner.\n\nVeritabanı: [PostgreSQL 16]. Tablo boyutları: [orders 40 milyon satır, saniyede 300 yazma].\nSorgu: [SQL].\nPlan: [EXPLAIN (ANALYZE, BUFFERS) çıktısı].\nMevcut index'ler: [liste]. İstatistikler: [filtre kolonları için pg_stats satırları].\n\n1. Planı en iç düğümden başlayarak yürü. Zamanın nereye gittiğini, plandaki sayılarla söyle.\n2. Tahmin edilen ve gerçek satırların on kattan fazla farklı olduğu düğümleri göster ve nedenini açıkla.\n3. Tek bir değişiklik öner. Beklediğin yeni planı, yazma ve depolama maliyetini ve hangi mevcut index'i gereksiz kıldığını belirt.\n4. Yazmaları bloklamayan migration'ı ve nasıl geri alınacağını ver.\n5. Sonucu üretimde nasıl doğrulayacağımı söyle.\n\nPlan bir sonuca destek vermiyorsa eksik veriyi iste. Donanım ya da cache önerme.",
+      "proof": [
+        "Üretim boyutundaki veride yeni plan",
+        "Yazma gecikmesi yükselmedi",
+        "pg_stat_statements, yayından sonra düşüşü gösterir"
+      ],
+      "traps": [
+        "WHERE yan tümcesindeki her kolon için bir index.",
+        "Yüz satırlık bir tabloda yapılan bir test.",
+        "Yoğun bir tabloda yazmaları bloklayan bir CREATE INDEX."
+      ],
+      "skill": "supabase-postgres-best-practices"
+    },
+    {
+      "id": "incident-copilot",
+      "title": "Bir incident sırasında AI'ı durumu kötüleştirmeden kullan",
+      "when": "Gecikme yükselir, insanlar izler ve kendinden emin bir yanlış cevap dakikalara mal olur.",
+      "youDecide": "Hafifletme, iletişim ve üretimi değiştiren her komut.",
+      "steps": [
+        {
+          "title": "Önce hafiflet",
+          "detail": "Geri al, yükü azalt ya da özelliği kapat. Nedeni bulmak bekleyebilir."
+        },
+        {
+          "title": "Salt okunur erişim ver",
+          "detail": "Asistan log'ları ve metrikleri sorgulayabilir. Hiçbir şeyi değiştiremez."
+        },
+        {
+          "title": "Bir zaman çizelgesi iste",
+          "detail": "Sinyalleri ve deploy'ları sırala. Korelasyon bir ipucudur, neden değil."
+        },
+        {
+          "title": "Yazıya dök",
+          "detail": "Aynı kayıt, bilinmeyenler işaretlenmiş olarak review'a dönüşür."
+        }
+      ],
+      "prompt": "Bir incident'a destek veriyorsun. Salt okunur erişimin var. CHANGES PRODUCTION etiketi ve geri alma planı olmadan durumu değiştiren bir komut önerme.\n\nEtki: [checkout hataları %12, 14:05 UTC'de başladı].\nSon değişiklikler: [deploy 14:01, yapılandırma değişikliği 13:50].\nSinyaller: [bağlantılar ya da yapıştırılmış grafikler, loglar, trace'ler].\nSistem haritası: [servisler ve bağımlılıklar].\n\nŞimdi:\n1. UTC'de bir zaman çizelgesi çıkar. Her kaydı gözlemlenen ya da çıkarılan olarak işaretle.\n2. En fazla üç hipotez ver. Her biri için: lehte kanıt, aleyhte kanıt ve onu diğerlerinden ayıracak tek sorgu.\n3. En güvenli hafifletmeyi öner ve beş dakika içinde işe yaradığını nasıl göreceğimizi söyle.\n4. Bilmediğimiz şeyleri listele.\n\n200 kelimenin altında tut. Yeni veri yapıştırdığımda aynı formatı güncelle. Veri bir hipotezle çeliştiğinde o hipotezi açıkça geri çek.",
+      "proof": [
+        "Hata oranı, aynı grafikte görüldüğü gibi normal seviyesine döndü",
+        "Doğrulanmış neden güvenli bir ortamda yeniden tetiklenebilir",
+        "Review'ın yalnızca metin değil, sorumluları ve tarihleri var"
+      ],
+      "traps": [
+        "Onaylanmamış bir araca müşteri verisi ya da gizli bilgi yapıştırmak.",
+        "Kullanıcılar hâlâ hata görürken kök nedenin peşine düşmek.",
+        "Akıcı bir hikâyeyi kanıt saymak."
+      ],
+      "skill": "observability-and-instrumentation"
+    },
+    {
+      "id": "safe-migration",
+      "title": "Kesintisiz bir şema değişikliğini planla",
+      "when": "Yoğun kullanılan bir tablo değişmek zorunda ve üretilen migration'lar kimsenin onu okumadığını varsayar.",
+      "youDecide": "İki şeklin ne kadar süre birlikte yaşadığı ve bundan sonra geri dönemeyeceğin nokta.",
+      "steps": [
+        {
+          "title": "Expand",
+          "detail": "Yeni şekli ekle. Eski kod çalışmaya devam eder."
+        },
+        {
+          "title": "İkisini de yaz, backfill et",
+          "detail": "Küçük partiler, devam noktası ve replica gecikince bir bekleme."
+        },
+        {
+          "title": "Karşılaştır ve okumaları değiştir",
+          "detail": "Yeni kolona güvenmeden önce farkları say."
+        },
+        {
+          "title": "Contract",
+          "detail": "Eski şekli aynı sürümde değil, bir sürüm sonra kaldır."
+        }
+      ],
+      "prompt": "Kesintisiz bir migration planla.\n\nDeğişiklik: [users.name kolonunu first_name ve last_name olarak böl].\nVeritabanı: [PostgreSQL 16, users 25 milyon satır, 2 replica]. Deploy: [sırayla, eski ve yeni kod yaklaşık 10 dakika birlikte çalışır].\nKolonu okuyan ve yazan yerler: [liste, ya da repoyu şu yolda ara: path].\n\nAdımların bir tablosunu döndür. Her adım için: değişiklik, hangi kod sürümleriyle çalışabileceği, aldığı kilit ve ne kadar süreyle, nasıl doğrulanacağı ve nasıl geri alınacağı. Geri dönüşün kalmadığı noktayı işaretle.\n\nSonra şunları ver:\n- Replica gecikmesi [5 saniyeyi] geçtiğinde yavaşlayan, durdurulup devam ettirilmesi güvenli, partiler halinde backfill,\n- Eski ve yeni değerleri karşılaştıran sorgu,\n- Temiz dönüştürülemeyecek satırlar ve onlarla ne yapacağımız.\n\nHer adımın yarıda başarısız olabileceğini varsay. Zaman kazanmak için iki adımı tek bir sürümde birleştirme.",
+      "proof": [
+        "Üretim boyutundaki bir kopyada prova",
+        "Karşılaştırma sorgusu sıfır fark döndürür",
+        "Geri dönüşsüz noktadan önce her adımın geri alınışını test ettin"
+      ],
+      "traps": [
+        "Ağır bir kilit altında tüm tablo kontrolüyle NOT NULL.",
+        "25 milyon satır için tek bir UPDATE.",
+        "Eski kolonu, onu kullanmayı bırakan sürümün içinde silmek."
+      ],
+      "skill": "spec-driven-development"
+    },
+    {
+      "id": "attack-the-design",
+      "title": "Mülakatçıdan önce AI'ın tasarımına saldırmasını sağla",
+      "when": "Tasarımın sana doğru görünüyor ve asistan söylediğin her şeye katılıyor.",
+      "youDecide": "Hangi riskleri kabul ettiğin ve bilerek neyi dışarıda bıraktığın.",
+      "steps": [
+        {
+          "title": "Sayıları ver",
+          "detail": "İstekler, veri boyutu, büyüme, bütçe ve gecikme hedefi."
+        },
+        {
+          "title": "Düşmanca bir rol ver",
+          "detail": "Geri bildirim değil, ilk bozulacak şeyi iste."
+        },
+        {
+          "title": "Bir bileşeni çıkar",
+          "detail": "Önbellek olmadan ayakta kalan bir tasarım, önbelleğin neden orada olduğunu öğretir."
+        },
+        {
+          "title": "Kararı yaz",
+          "detail": "Neyi seçtiğin, neyi reddettiğin ve fikrini neyin değiştireceği."
+        }
+      ],
+      "prompt": "Bu tasarımı onaylaması gereken ve daha önce arızalarını görmüş bir baş mühendis gibi davran.\n\nTasarım: [bir sayfayı yapıştır].\nSayılar: [zirvede saniyede 2.000 yazma, günde 50 GB, p99 200 ms'nin altında, üç mühendis].\nKaçınmak istediğim şey: [kadrosunu dolduramayacağımız bir işletme yükü].\n\n1. Bu yükün on katında ilk bozulan bileşeni, hesabıyla birlikte adlandır.\n2. Şu arızaları adım adım incele: kuyruk 10 dakika kapalı, bir consumer bir mesajı iki kez işliyor, bir replica 30 saniye geride, bir deploy geri alınıyor. Her biri için: kullanıcı ne görür, hangi veri yanlış olur, nasıl iyileşir.\n3. Bir bileşeni çıkar ve neyi kaybettiğimizi söyle. Cevap \"az\" ise bunu açıkça söyle.\n4. Bana, en az hazır olduğum üç soruyu sor. Cevaplarımı bekle ve değerlendir.\n\nTasarımı övme. Yukarıdaki bir sayı gerektirmedikçe bir teknoloji ekleme.",
+      "proof": [
+        "Kapasite tahminini kağıt üzerinde yeniden yapabilirsin",
+        "Her riskin bir kararı var: düzelt, kabul et ya da izle",
+        "Daha basit bir sürüm ciddi biçimde değerlendirildi"
+      ],
+      "traps": [
+        "Bir gerekçe yerine bir teknoloji listesi.",
+        "İki sistem arasında tam bir kez garantileri.",
+        "Modelin onayını review saymak."
+      ],
+      "skill": "grill-me"
+    },
+    {
+      "id": "llm-service",
+      "title": "Bir modeli güvenebileceğin bir API'nin arkasına koy",
+      "when": "Bir modeli çağıran bir prototip dizüstü bilgisayarında çalışır; şimdi kullanıcılara, limitlere ve bir bütçeye ihtiyacı var.",
+      "youDecide": "Kalite çıtası, harcama limiti ve model yanlış olduğunda ya da ulaşılamadığında ne olduğu.",
+      "steps": [
+        {
+          "title": "İyiyi tanımla",
+          "detail": "Prompt akıllanmadan önce, beklenen sonuçlu otuz gerçek örnek gelir."
+        },
+        {
+          "title": "Çağrıyı sar",
+          "detail": "Timeout, sınırlı retry, çıktı doğrulama, tenant başına maliyet."
+        },
+        {
+          "title": "Sınırla",
+          "detail": "Getirilen metin ve araç çıktısı veridir. İzinler prompt'ta değil, kodda yaşar."
+        },
+        {
+          "title": "Bir bağımlılık gibi yayınla",
+          "detail": "Model sürümünü sabitle, örneklerde karşılaştır, sonra trafiği taşı."
+        }
+      ],
+      "prompt": "Bu LLM özelliğini üretim için gözden geçir.\n\nÖzellik: [PDF metninden fatura alanlarını çıkarır]. Yük: [günde 5.000 belge]. Bütçe: [belge başına tutar]. Yanlış bir toplamın maliyeti: [anlat].\nKod: [yollar]. Prompt: [yol]. Örnek seti: [yol, beklenen çıktısıyla 30 durum].\n\nDosya ve satır belirterek kontrol et ve raporla:\n1. Her çağrının bir timeout'u, backoff ve jitter içeren bir retry sınırı ve başarısız olduğunda tanımlı bir sonucu var mı.\n2. Çıktı kullanılmadan önce bir şemaya karşı doğrulanıyor mu. Geçersiz çıktıya ne olduğunu söyle.\n3. Yalnızca prompt'ta duran bir izin ya da iş kuralı var mı; olmamalı.\n4. Belgelerdeki metin bir araç çağrısını tetikleyebilir ya da talimatları değiştirebilir mi. Test etmek için bir injection örneği ver.\n5. Log'lar model, prompt sürümü, token'lar, gecikme ve sonucu, kişisel veri olmadan tutuyor mu.\n6. Bir belgenin tekrarlı ya da eşzamanlı işlenmesi güvenli mi.\n\nSonra build'i kıran bir eval öner: metrik, eşik ve hangi hataların iki kez sayılacağı. Kodda gördüğün gerçekleri tahminlerden ayır.",
+      "proof": [
+        "Eval CI'da çalışır ve kötü bir prompt onu başarısız kılar",
+        "Ağ kablosunu çektin ve yedek yolu gördün",
+        "Tenant başına maliyet görünür ve sınırlı"
+      ],
+      "traps": [
+        "Maliyeti ve yükü çarpan üç katmanda retry.",
+        "Hiç kimsenin insan etiketleriyle karşılaştırmadığı bir değerlendirici model.",
+        "Geçerli JSON'un doğru değerler sanılması."
+      ],
+      "skill": "promptfoo"
+    }
+  ],
+  "skills": [
+    {
+      "name": "api-and-interface-design",
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "use": "Önce sözleşmeler; hata ve sürüm kontrolleriyle."
+    },
+    {
+      "name": "observability-and-instrumentation",
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "use": "Ne loglanacağı, ölçüleceği ve izleneceği ve nedeni."
+    },
+    {
+      "name": "spec-driven-development",
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "use": "Koddan önce spec, plan ve küçük adımlar."
+    },
+    {
+      "name": "supabase-postgres-best-practices",
+      "repo": "supabase/agent-skills",
+      "url": "https://github.com/supabase/agent-skills",
+      "use": "PostgreSQL için index, sorgu ve kilit kuralları."
+    },
+    {
+      "name": "database-skills",
+      "repo": "planetscale/database-skills",
+      "url": "https://github.com/planetscale/database-skills",
+      "use": "MySQL, Postgres ve diğerleri için şema ve sorgu rehberliği."
+    },
+    {
+      "name": "systematic-debugging",
+      "repo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "use": "Düzeltmeden önce neden; plan ve doğrulama becerileriyle birlikte."
+    },
+    {
+      "name": "differential-review",
+      "repo": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills",
+      "use": "Bir güvenlik şirketinden, bir değişikliğin güvenlik incelemesi."
+    },
+    {
+      "name": "terraform",
+      "repo": "hashicorp/agent-skills",
+      "url": "https://github.com/hashicorp/agent-skills",
+      "use": "Terraform kodu ve modülleri için kurallar."
+    },
+    {
+      "name": "grill-me",
+      "repo": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "use": "Boşluklar görünene kadar bir agent'a planını sorgulatır."
+    }
+  ],
+  "repos": [
+    {
+      "name": "system-design-primer",
+      "repo": "donnemartin/system-design-primer",
+      "url": "https://github.com/donnemartin/system-design-primer",
+      "use": "Sistem tasarımına klasik, açık bir giriş."
+    },
+    {
+      "name": "system-design-101",
+      "repo": "ByteByteGoHq/system-design-101",
+      "url": "https://github.com/ByteByteGoHq/system-design-101",
+      "use": "Hızlı tekrar için kısa görsel açıklamalar."
+    },
+    {
+      "name": "awesome-scalability",
+      "repo": "binhnguyennus/awesome-scalability",
+      "url": "https://github.com/binhnguyennus/awesome-scalability",
+      "use": "Gerçek şirketlerin nasıl ölçeklendiğine dair mühendislik makaleleri."
+    },
+    {
+      "name": "restful-api-guidelines",
+      "repo": "zalando/restful-api-guidelines",
+      "url": "https://github.com/zalando/restful-api-guidelines",
+      "use": "Gerçek bir şirketten, görüşlü ve eksiksiz bir API standardı."
+    },
+    {
+      "name": "CheatSheetSeries",
+      "repo": "OWASP/CheatSheetSeries",
+      "url": "https://github.com/OWASP/CheatSheetSeries",
+      "use": "Konuya göre kısa güvenlik rehberi."
+    },
+    {
+      "name": "pg-aiguide",
+      "repo": "timescale/pg-aiguide",
+      "url": "https://github.com/timescale/pg-aiguide",
+      "use": "Agent'lar için PostgreSQL dokümantasyonu ve beceriler."
+    },
+    {
+      "name": "promptfoo",
+      "repo": "promptfoo/promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "use": "Prompt'lar ve LLM servisleri için eval'ler ve red-team testleri."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "used": "AI destekli bir teknik mülakatın neye baktığı."
+    },
+    {
+      "title": "Meta AI-enabled coding interview",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "used": "Aşamanın formatı ve aday raporları."
+    },
+    {
+      "title": "Backend roadmap",
+      "url": "https://roadmap.sh/backend",
+      "source": "roadmap.sh",
+      "used": "Konu listemizi bir topluluk yol haritasıyla karşılaştırdık."
+    },
+    {
+      "title": "Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "source": "Google",
+      "used": "Servis seviyeleri, aşırı yük ve incident uygulaması."
+    },
+    {
+      "title": "PostgreSQL documentation",
+      "url": "https://www.postgresql.org/docs/current/",
+      "source": "PostgreSQL",
+      "used": "Planlar, izolasyon, lock'lar ve index oluşturma."
+    },
+    {
+      "title": "The Amazon Builders' Library",
+      "url": "https://aws.amazon.com/builders-library/",
+      "source": "Amazon",
+      "used": "Timeout'lar, retry'lar, idempotency ve yük atma."
+    },
+    {
+      "title": "Agent Skills",
+      "url": "https://agentskills.io",
+      "source": "agentskills.io",
+      "used": "Bu parkurda listelenen becerilerin biçimi."
+    }
+  ]
+}

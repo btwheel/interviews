@@ -1,0 +1,339 @@
+{
+  "id": "sales-engineer",
+  "title": "Sales Engineer",
+  "also": [
+    "Solutions Engineer",
+    "Satış Öncesi Mühendis",
+    "Çözüm Danışmanı"
+  ],
+  "line": "Ürünün müşterinin teknik sorununu çözdüğünü kanıtlar ve nerede çözmediğini açıkça söyler.",
+  "real": "Cilalı bir demo verebilen birini aramıyorlar. Müşterinin mimarları ve güvenlik ekibiyle oturup anlaşmayı bitirecek gereksinimi bulabilen ve bunu, kavram kanıtı (proof of concept) herkesin zamanını tüketmeden önce, erken söyleyebilen birini istiyorlar.",
+  "levels": {
+    "junior": "Demoları bir senaryodan yürütür ve teknik soruları dokümantasyon açıkken yanıtlar. Müşterinin sorduğu her soruyu kaydeder ve ekibin henüz cevaplamadığı sorularda takibi yapar.",
+    "mid": "Bir dizi hesap için teknik keşfe (technical discovery) ve PoC'lere liderlik eder. Başarı kriterlerini müşteriyle birlikte yazar, güvenlik anketlerini kanıtlara dayanarak yanıtlar ve açığı net bir gerekçeyle ürün ekibine iletir.",
+    "senior": "Hangi teknik anlaşmaları alıp hangilerini reddedeceğine karar verir. Şirketin yol haritasını ve eksiklerini müşterilere nasıl anlatacağını belirler ve satış, ürün ile müşterinin güvenlik ekibi arasındaki anlaşmazlıkları çözer."
+  },
+  "rounds": [
+    {
+      "name": "Şüpheci bir mühendise demo",
+      "tests": "Ürünü mühendisin kendi sorunu üzerinden gösterip gösteremediğin ve bluff yapmadan cevaplayamayacağın bir soruya nasıl cevap verdiğin.",
+      "prepare": "Bir iş arkadaşından API'yi görmek isteyen bir mühendisi canlandırmasını iste. Bilmediğin bir soruyu yanıtla ve bunu nasıl öğreneceğini söyle."
+    },
+    {
+      "name": "PoC planı",
+      "tests": "Belirsiz bir istek listesini, iki tarafın da kabul ettiği başarı kriterlerine, bir zaman çizelgesine ve günlük bir kontrole nasıl çevirdiğin.",
+      "prepare": "Kurgusal bir bankadan altı gereksinim al. Her birini zorunlu ya da olsa iyi olur olarak işaretle ve her zorunlu gereksinim için bir test yaz."
+    },
+    {
+      "name": "Güvenlik anketi",
+      "tests": "Hangi cevapları kanıtla destekleyebildiğin ve ne zaman hayır deyip bir plan eklediğin.",
+      "prepare": "Örnek bir anketten beş soruyu yanıtla. Her biri için onu kanıtlayan belgeyi yaz ya da hayır yaz."
+    },
+    {
+      "name": "Eksiğin açıklanması",
+      "tests": "Eksik bir özelliği müşteriye, anlaşmayı kaybetmeden ya da fazla vaat etmeden nasıl anlattığın.",
+      "prepare": "Bir eksikliği, bunun müşterinin sürecine etkisini ve dürüst bir tarihle birlikte geçici çözümü belirten kısa bir e-posta yaz."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Zorunlu gereksinimlerin karşılanma oranı",
+      "how": "Geçici çözüm olmadan desteklenen zorunlu gereksinimlerin, PoC'deki tüm zorunlu gereksinimlere bölünmesi.",
+      "trap": "Geçici çözümleri karşılanmış saymak, müşterinin kendi süreci değişmişken bile PoC'nin geçmiş gibi görünmesine yol açar."
+    },
+    {
+      "name": "PoC geçme oranı",
+      "how": "Bir yılda başlatılan tüm PoC'lere bölünen, bitiş tarihine kadar tüm zorunlu gereksinimleri karşılayan PoC'ler.",
+      "trap": "Yüksek bir geçme oranı, testlerin ürünün zaten iyi yaptığı şeylerle sınırlandırıldığı anlamına gelebilir."
+    },
+    {
+      "name": "Kazanılan anlaşma başına mühendislik günü",
+      "how": "PoC'lere ve anketlere harcanan çözüm mühendisliği günlerinin, aynı dönemde kazanılan anlaşmalara bölünmesi.",
+      "trap": "Anket işini hesaba katmazsan satış öncesi ucuz görünür, oysa mühendislerin takvimi ücretsiz işle dolar."
+    },
+    {
+      "name": "Teknik ilk cevaba kadar süre",
+      "how": "Müşterinin teknik sorusundan, kısmi de olsa bizden gelen ilk yazılı cevaba kadar geçen saat.",
+      "trap": "Ölçümü cevap kesinleştiği andan başlatırsan, sorunun bir mühendis için beklediği günler gizlenir."
+    }
+  ],
+  "words": [
+    {
+      "term": "Proof of concept (kavram kanıtı)",
+      "meaning": "Bu fikrin bu müşteri için çalışıp çalışamayacağını gösteren sınırlı bir test. Genellikle yazılı başarı kriterlerine göre yapılır."
+    },
+    {
+      "term": "Proof of value (değer kanıtı)",
+      "meaning": "Ürünün çalıştığını kontrol etmek yerine, saat tasarrufu gibi müşterinin kazancını ölçen bir test."
+    },
+    {
+      "term": "Success criteria (başarı kriterleri)",
+      "meaning": "Bir PoC'nin geçip geçmediğine karar veren yazılı koşullar. İlk test çalışmadan önce kararlaştırılırlar."
+    },
+    {
+      "term": "Workaround (geçici çözüm)",
+      "meaning": "Ürünün doğrudan desteklemediği bir ihtiyacı karşılama yolu. Müşteriye geçici çözüm olarak açıkça adlandırılmalıdır."
+    },
+    {
+      "term": "Must-have requirement (zorunlu gereksinim)",
+      "meaning": "Müşterinin onsuz imzalamayacağı bir ihtiyaç. Ürün bunu karşılayamazsa anlaşma durur ya da şekil değiştirir."
+    },
+    {
+      "term": "Technical discovery (teknik keşif)",
+      "meaning": "Herhangi bir demodan önce, satış mühendisinin müşterinin sistemlerini, verilerini ve güvenlik kurallarını öğrendiği ilk görüşme."
+    },
+    {
+      "term": "Security questionnaire (güvenlik anketi)",
+      "meaning": "İmzadan önce müşterinin güvenlik ekibinin gönderdiği uzun soru listesi. Her cevabın arkasında kanıt olmalıdır."
+    },
+    {
+      "term": "Data residency (veri yerleşimi)",
+      "meaning": "Müşteri verilerinin hangi ülkede ya da bölgede saklanacağına dair kural. Çoğu zaman yasa ya da müşterinin kendi politikası belirler."
+    },
+    {
+      "term": "Customer-managed keys (müşteri yönetimli anahtarlar)",
+      "meaning": "Satıcı değil müşterinin kontrol ettiği şifreleme anahtarları. Bazı müşteriler bunu şart koşar ve her ürün bunu desteklemez."
+    },
+    {
+      "term": "Roadmap commitment (yol haritası taahhüdü)",
+      "meaning": "Tarihi olan bir gelecek özelliği hakkında verilmiş söz. Mühendislik onayı yoksa bu bir taahhüt değil, bir umuttur."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Demo ile PoC arasındaki fark nedir?",
+      "listening": "Demonun ürünü gösterdiğini, PoC'nin ise müşterinin kendi durumunu yazılı kriterlere göre test ettiğini bilir.",
+      "answer": "Demo, ürünün kendi örnek verimizle ve bizim seçtiğimiz sırayla neler yapabildiğini gösterir. Bir hikâyedir ve müşteri izler. PoC ise ürünün bu müşterinin ihtiyacını karşılayıp karşılayamayacağını test eder. Bunu kendi verileri ya da yakın bir kopyasıyla yapar ve ilk testten önce birlikte yazdığımız başarı kriterlerine göre değerlendirir. İşi müşteri yapar, ben destek olurum. Fark önemlidir, çünkü bir demo bir haftada cilalanabilir, PoC ise haftalar sürer ve müşterinin zamanını kullanır. Adını verdiği bir iş sahibi, zorunlu gereksinimlerin listesi ve ikimizin de geçti ya da kaldı diyeceği bir tarih olmadan başlatmam. Bunlar olmadan test hiç bitmez ve kimse bir şey öğrenmez.",
+      "followups": [
+        "Müşteri önce demo isterse ne yaparsın?",
+        "Başarı kriterlerini kim yazar?"
+      ],
+      "redflag": "PoC'yi kriter ve bitiş tarihi olmadan uzun bir demo olarak tanımlamak."
+    },
+    {
+      "level": "junior",
+      "q": "Bir potansiyel müşteri ürünün güvenli olup olmadığını soruyor. Ne dersin?",
+      "listening": "Kanıta işaret eder, sertifikalı olanla planlanan olanı ayırır ve asla 'tamamen güvenli' demez.",
+      "answer": "Ürünün tamamen güvenli olduğunu söylemem. Dürüst hiç kimse bunu hiçbir ürün için söyleyemez. Elimizde ne olduğunu söylerim ve kanıtı gösteririm: bağımsız denetim raporunu, şifreleme ayarlarını, erişim kontrollerini ve olay sürecini. Hangi maddelerin kimin tarafından sertifikalandığını, hangilerinin planlandığını ve ne zaman hazır olacaklarını söylerim. Sahip olmadığımız bir kontrol sorulursa, olmadığını söyler ve güvenlik anketi için not alırım. Sonra güvenlik mühendisimizle görüşmelerini ayarlamayı teklif ederim, çünkü personelimizin veriye nasıl eriştiğiyle ilgili sorular, o süreci yöneten kişi tarafından daha iyi yanıtlanır.",
+      "followups": [
+        "Sahip olmadığın bir sertifika isterlerse ne olur?",
+        "Denetim raporunu kim görmeli?"
+      ],
+      "redflag": "Ürünün tamamen güvenli olduğunu söylemek ya da bir sertifikayı hafızadan iddia etmek."
+    },
+    {
+      "level": "junior",
+      "q": "Görmediğin bir müşterinin verisi üzerinde demoyu nasıl hazırlarsın?",
+      "listening": "Gerçekçi bir örnek kurar, neyi göstermediğini söyler ve gerçek formatı erken ister.",
+      "answer": "Önce gerçek veri formatından küçük bir örnek isterim, isimler ve sayılar çıkarılmış. Müşteri paylaşamazsa, aynı sütunlara, aynı tarih biçimlerine ve eksik değerler ya da mükerrer faturalar gibi aynı tuhaf durumlara sahip sentetik bir veri seti kurarım. Demonun bir örnek kullandığını başta söylerim ve hangi alanları değiştirdiğimi gösteririm. Böylece ürünün kendi verilerini işlediğini varsaymazlar, oysa işlememişti. Sonra mümkün olan en erken zamanda tek bir gerçek dosya isterim, çünkü PoC'lerin çoğu ilk haftasını örnek ile gerçek veri arasındaki farkta kaybeder.",
+      "followups": [
+        "Müşteri demoda gerçek verisini isterse ne olur?",
+        "Eksik bir alanı nasıl açıklarsın?"
+      ],
+      "redflag": "Demoyu uydurma veriyle yapıp müşterinin kendi verisiymiş gibi sunmak."
+    },
+    {
+      "level": "mid",
+      "q": "Bir müşteri yol haritasında olan ama tarihi olmayan bir özellik istiyor. Ne dersin?",
+      "listening": "Durumu dürüstçe anlatır, tarih vermez ve isteğin arkasındaki ihtiyacı bulur.",
+      "answer": "Özelliğin yol haritasında olduğunu, mühendisliğin bir tarih taahhüt etmediğini ve ben bir tarih tahmin etmeyeceğimi söylerim. Benden gelen bir tarih, karşılayamayacağım bir taahhüt olur ve satın alma incelemesinde geri döner. Sonra müşteriye özelliği neden istediğini sorarım: hangi rapor, hangi süreç, hangi son tarih. Çoğu zaman bugün sahip olduğumuz bir özellik aynı ihtiyacı farklı bir yolla karşılar. Karşılamazsa, ihtiyacı kendi sözleriyle tam olarak yazar ve anlaşmanın büyüklüğü ile karar tarihiyle birlikte ürün yöneticisine gönderirim. Müşteri bugün neyin mümkün olduğuna dair net bir cevap alır, ürün ekibi karar verince de ona haber vereceğime dair bir söz.",
+      "followups": [
+        "Müşteri anlaşmanın o özelliğe bağlı olduğunu söylerse ne olur?",
+        "Ekip hayır derse bunu onlara nasıl söylersin?"
+      ],
+      "redflag": "Anlaşmayı canlı tutmak için bir çeyreği tarih olarak vermek."
+    },
+    {
+      "level": "mid",
+      "q": "Bir güvenlik anketi, tüm müşteri verilerinin müşteri yönetimli anahtarlarla şifrelenip şifrelenmediğini soruyor. Bizde bu desteklenmiyor. Ne yazarsın?",
+      "listening": "Gerçeklerle birlikte hayır yazar, en yakın gerçek kontrolü ekler ve açığı bir evetin içine saklamaz.",
+      "answer": "Hayır yazarım. Dipnotla evet yazmam, çünkü güvenlik ekibi cevabı okur, dipnotu değil. Sonra elimizde olanı yazarım: veriler, bulut sağlayıcımızın yönettiği anahtarlarla durağan halde şifrelenir, bir takvime göre döndürülür ve anahtarlara erişim kayda alınır. Müşteri yönetimli anahtarların yol haritasında olup olmadığını eklerim ve bir tarih veremeyeceğimi söylerim. Cevap ayrılmadan önce, ifadenin ürünün yaptığıyla uyuşması gerektiği için ürün yöneticisine onaylatırım. Müşterinin politikası müşteri yönetimli anahtarları zorunlu kılıyorsa bunu erken söylerim, çünkü bu anlaşmayı bitirebilir. Bu, son haftada gelecek bir sürprizden iyidir.",
+      "followups": [
+        "Müşterinin politikası bunu zorunlu bir gereksinim yaparsa ne olur?",
+        "Gönderilmeden önce ifadeyi kim kontrol eder?"
+      ],
+      "redflag": "Özellik bir ortak üründe ya da planlanan bir sürümde var diye evet yazmak."
+    },
+    {
+      "level": "mid",
+      "q": "Dört haftalık bir kavram kanıtının teknik tarafını nasıl yönetirsin?",
+      "listening": "Birinci haftada kapsamı ve kriterleri belirler, her gün eşitler ve iki tarafın imzalayacağı bir kapanış raporu yazar.",
+      "answer": "İlk iki günde başarı kriterlerini müşterinin teknik lideri ve iş sahibiyle birlikte yazarım. Her zorunlu gereksinime geçebilecek ya da kalabilecek bir test verilir, olsa iyi olur gereksinimleri de bu şekilde işaretlenir. Sonra veriyi, kullanıcıları ve ortamı kararlaştırırız. Her gün kısa bir güncelleme paylaşırım: neyin geçtiğini, neyin kaldığını, neyin takıldığını ve kimin kimi beklediğini. Takılmalar gerçek risktir, bu yüzden bir takılma bir günden eskiyse müşteriyi ararım. Son haftada, her gereksinimin geçti, geçici çözüm ya da kaldı olarak işaretlendiği bir tablo ve her geçici çözümün arkasındaki çabayla birlikte bir kapanış raporu yazarım. Ticari görüşmeler başlamadan önce iki taraf da imzalar.",
+      "followups": [
+        "Müşteri üçüncü haftada yeni bir gereksinim eklerse ne olur?",
+        "Bir zorunlu gereksinim ikinci günde kalırsa ne yaparsın?"
+      ],
+      "redflag": "Başarı kriteri olmadan teste başlamak ve müşteri çoktan karar verdikten sonra raporu yazmak."
+    },
+    {
+      "level": "senior",
+      "q": "Teknik olarak zor bir anlaşmayı alıp almayacağına nasıl karar verirsin?",
+      "listening": "Mühendislik maliyetini ve ürün riskini anlaşmaya karşı tartar ve evet için koşulları söyler.",
+      "answer": "Zorunlu gereksinimlerle başlarım. Ürün onları müşterinin yazılı olarak kabul ettiği bir geçici çözümle karşılıyorsa, genelde anlaşmayı alabilirim. Bir zorunlu gereksinim yeni ürün işi gerektiriyorsa üç soru sorarım: Aynı işe kaç müşterinin ihtiyacı olacak, ne kadar sürecek ve iş diğerleri için ürünü iyileştirecek mi? Cevap tek müşteri ve uzun bir geliştirmeyse hayır derim ya da daha dar bir kapsam öneririm. Ayrıca anlaşmanın harcayacağı mühendislik günlerini sayarım, çünkü bunlar ücretli müşterilere hizmet veren aynı ekipten gelir. Destek kuyruğunu riske atan bir evet, tahminde büyük görünse bile kötü bir anlaşmadır. Evetin koşullarını yazarım, böylece account executive'in (AE) ekibin kabul ettiğinden fazlasını vaat etmesi mümkün olmaz.",
+      "followups": [
+        "Hayır demeye son sözü kim söyler?",
+        "Kıdemli bir yöneticiye nasıl hayır dersin?"
+      ],
+      "redflag": "Her anlaşmayı alıp sonra mühendislikten vaat edileni inşa etmesini istemek."
+    },
+    {
+      "level": "senior",
+      "q": "Kavram kanıtı teknik olarak geçti, ama müşterinin güvenlik ekibi projeyi engelliyor. Ne yaparsın?",
+      "listening": "Engelin arkasındaki gerçek itirazı bulur ve bizim tarafımızdan doğru kişiyi müşterinin güvenlik ekibine getirir.",
+      "answer": "Teknik bir geçiş, güvenlik ekibinin onayladığı anlamına gelmez ve satış görüşmesinde onlarla tartışmam. Güvenlik liderine projeyi hangi kuralın engellediğini sorarım: veri yeri, satıcı incelemesi, eksik bir rapor ya da hiç yazılmamış bir politika. Çoğu zaman bu, müşterinin henüz tanımlamadığı bir süreçtir ve çözüm ortak bir kontrol listesidir. Bir sonraki toplantıya account executive'i değil, güvenlik mühendisimizi getiririm, çünkü sorular kontrollerle ilgilidir. Hangi kanıta, ne zamana kadar ihtiyaçları olduğunu birlikte kararlaştırırız. Engel, müşterinin değiştirmeyeceği bir politikaysa account executive'e anlaşmanın riskte olduğunu söylerim ve müşterinin neyi değiştirmesi gerektiğini yazarım. Projenin engelini kaldırmak için sahip olmadığım bir kontrol vaat etmem.",
+      "followups": [
+        "Güvenlik lideri bizimle görüşmeyi reddederse ne olur?",
+        "Engeli tahmin için nasıl kayda geçirirsin?"
+      ],
+      "redflag": "Projeyi açmak için ürünün sahip olmadığı bir kontrolü vaat etmek."
+    },
+    {
+      "level": "senior",
+      "q": "Bir şirket yol haritasını ve eksiklerini müşterilere nasıl anlatmalı?",
+      "listening": "Taahhüt edilmiş işi, niyet edilmiş işten ayırır ve satış ekibinin bozamayacağı bir kural koyar.",
+      "answer": "Üç kategoriyi ayırırım ve asla karıştırmam: Müşterinin bugün test edebileceği yayımlanmış özellikler, mühendislik tarafından bir tarihle planlanmış taahhüt edilmiş işler ve tarihi olmayan niyet edilmiş işler. Teklife yalnızca ilk ikisi girebilir. Üçüncüsü bir ilgi olarak konuşulabilir, asla bir söz olarak değil. Her eksik, onu isteyen müşterilerin ve etkilenen anlaşmaların olduğu ortak bir listeye girer, böylece ürün ekibi maliyeti gelirde görür. Listeyi her ay ürün ve satışla birlikte gözden geçiririm. Kural, bir anlaşma mühendislik hiç kabul etmediği bir tarihe bağlı olduğunda şirketi korur ve account executive'i tutamayacağı bir sözden korur.",
+      "followups": [
+        "Bir konferans konuşmasında özelliği görmüş bir müşteriyle nasıl başa çıkarsın?",
+        "Bir taahhüdü değiştirme yetkisi kimde?"
+      ],
+      "redflag": "Anlaşmayı kapatmaya yardımcı olduğu için satışın niyet edilmiş işi taahhüt edilmiş gibi sunmasına izin vermek."
+    }
+  ],
+  "case": {
+    "title": "Üç saat süren içe aktarma",
+    "minutes": 35,
+    "brief": "Sen bir raporlama platformunda satış mühendisisin. Bölgesel bir banka imzalamadan önce dört haftalık bir PoC istiyor. Tablo, bankanın gereksinimlerini ve bugüne kadar kontrol ettiğimiz şeyleri listeliyor. Zorunlu, bankanın onsuz imzalamayacağı anlamına gelir. Olsa iyi olur ise varsa bankanın kullanacağı anlamına gelir. Ekip PoC için 20 mühendislik günü ayırabilir.",
+    "table": {
+      "head": [
+        "Gereksinim",
+        "Öncelik",
+        "Destekleniyor mu",
+        "Geçici çözüm",
+        "Çaba (gün)"
+      ],
+      "rows": [
+        [
+          "Bankanın kimlik sağlayıcısıyla SSO",
+          "Zorunlu",
+          "Evet",
+          "Gerekmiyor",
+          "1"
+        ],
+        [
+          "Veriler yalnızca AB bölgesinde saklanır",
+          "Zorunlu",
+          "Evet",
+          "Gerekmiyor",
+          "0"
+        ],
+        [
+          "Her dışa aktarımın denetim kaydı, yedi yıl saklanır",
+          "Zorunlu",
+          "Yalnızca bir yıl",
+          "Bankanın kendi depolamasına gece dışa aktarımı",
+          "8"
+        ],
+        [
+          "1 saatte 4.000.000 işlem içe aktarma",
+          "Zorunlu",
+          "Hayır, saatte yaklaşık 1.200.000",
+          "Yaklaşık 3,3 saatlik gece toplu işlemi",
+          "3"
+        ],
+        [
+          "İş kullanıcılarının oluşturduğu gösterge panelleri",
+          "Olsa iyi olur",
+          "Evet",
+          "Gerekmiyor",
+          "2"
+        ],
+        [
+          "Şube yöneticileri için mobil uygulama",
+          "Olsa iyi olur",
+          "Hayır",
+          "Uyarlanabilir web sayfası",
+          "5"
+        ]
+      ]
+    },
+    "ask": "PoC'ye başlayıp başlamayacağına karar ver, yazılı olarak koyacağın başarı kriterlerini say ve içe aktarma açığı hakkında göndereceğin cümleyi yaz.",
+    "points": [
+      "4.000.000 işlemin saatte 1.200.000 ile yaklaşık 3,3 saat sürdüğünü ve bir saatlik gereksinimin karşılanmadığını hesaplar.",
+      "Bankaya bu bir saatin neyi koruduğunu sorar: Veri sabaha hazır olmalıysa, gece toplu işlemi ihtiyacı karşılar.",
+      "Zorunlu çabayı toplar: 1 + 0 + 8 + 3 = 12 gün. Olsa iyi olur kalemleri 7 gün daha ekler, toplam 19 gün eder ve 20 güne sığar.",
+      "Denetim kaydını, geçici çözümü bankanın yazılı olarak kabul etmesi gereken ikinci bir açık olarak adlandırır.",
+      "İlk testten önce kararlaştırılmış, geçip kalabilen yazılı başarı kriterleri yazar ve iki tarafın imzaladığı bir kapanış raporu öngörür.",
+      "Açığı sade bir dille söyler ve gece toplu işlemini bir saatlik gereksinimi karşılıyormuş gibi tarif etmez."
+    ],
+    "model": "PoC'ye iki koşulla başlamayı öneririm, ama her zorunlu gereksinime evet demem. Dört zorunlu gereksinimin ikisinde açık var. İlki içe aktarma. Saatte yaklaşık 1.200.000 işlem yüklüyoruz, yani 4.000.000 işlem yaklaşık 3,3 saat sürer. Banka bir saat istedi ve bunu gizlemeyeceğim. Bu saatin neyi koruduğunu sorarım. Veri şube açıldığında hazır olmalıysa, gece toplu işlemi ihtiyacı karşılar ve banka bunu yazılı olarak kabul eder. Gerçekten bir saate ihtiyaçları varsa bu hayırdır ve bunu şimdi söylerim. İkinci açık denetim kaydı: Biz bir yıl tutuyoruz, banka yedi yıl istiyor. Her dışa aktarımın bankanın kendi depolamasına gece gönderilmesi bunu kapatır ve 8 gün çalışma gerektirir. Zorunlu çaba 12 gün, olsa iyi olur kalemlerle birlikte 20 günün 19'una ulaşıyoruz. Başarı kriterleri başlamadan önce yazılır: 4.000.000 satırlık bir dosyanın içe aktarımı kararlaştırılan pencere içinde biter, her dışa aktarım 24 saat içinde denetim kaydına ulaşır ve SSO pilot gruptaki her kullanıcı için çalışır. Göndereceğim cümle şu: Yükleme hızımız saatte yaklaşık 1.200.000 işlem, yani tam dosya yaklaşık 3,3 saat sürer. Gece başlarsa sabaha hazır olur, ama bir saat gereksinimini karşılamaz.",
+    "trap": "Birçok aday her zorunlu gereksinime evet der ve bunu müşteriye sonra söyler ya da bankanın kabul etmediği bir geçici çözümü destek sayar."
+  },
+  "proof": [
+    "Müşteriye benzeyen bir veri setiyle yaptığın bir demo; neyi göstermediğine dair bir not ve dinleyicilere bunu nasıl söylediğin.",
+    "Başarı kriterleri, zaman çizelgesi ve günlük kontrolle yazdığın bir PoC planı; artık değiştireceğin tek gereksinimle birlikte.",
+    "Kanıtlarla cevapladığın bir güvenlik anketi: her cevabın arkasındaki belge ve hayır yazdığın bir cevap."
+  ],
+  "ai": {
+    "helps": "Yapay zekâ, şirketin politika belgelerinden bir güvenlik anketine ilk cevabı taslaklar, bir PoC planında eksik başarı kriterlerini kontrol eder ve uzun bir görüşme metnini açık teknik sorular listesine çevirir.",
+    "breaks": "Yapay zekâ, bir politika belgesi bir kontrolün planlandığını söylediği için, ürünün sahip olmadığı o kontrole evet yazar. Bu ay hangi sürümün yayımlandığını ya da müşterinin güvenlik ekibinin bir bulut bölgesini reddettiğini bilmez.",
+    "prompt": "Sen, PoC planlarını ve güvenlik cevaplarını ürünün destekleyemeyeceği iddialara karşı kontrol eden kıdemli bir çözüm mühendisisin.\n\nBağlam: Ürünümüz [ne yapıyor, kime yönelik]. Müşteri [müşteri türü, bölgesi ve kurallarıyla]. Zorunlu gereksinimleri şunlar: [listele].\n\nMevcut yeteneklerimiz şunlar: [destekleniyor, geçici çözüm ve çaba sütunlarıyla gereksinim tablosunu yapıştır].\n\nŞu sırayla yap:\n1. Her gereksinimi destekleniyor, geçici çözümle destekleniyor ya da desteklenmiyor olarak sırala ve bunu belirleyen satırı alıntıla.\n2. Zorunlu gereksinimlerin çabasını gün olarak topla ve toplamı göster. Olsa iyi olur gereksinimlerin çabasını ekle ve toplamın [kullanılabilir gün sayısı] içine sığıp sığmadığını kontrol et.\n3. Her zorunlu gereksinim için bir geçti ya da kaldı testi yaz.\n4. Müşteri için, her boşluğu ve geçici çözümünü belirten tek bir cümle yaz. Verebileceğimiz bir tarih olmasın.\n\nBir yetenek eksik ya da belirsizse bana sor. Tabloda görünmeyen bir kontrolü ya da tarihi iddia etme.",
+    "check": [
+      "Destekleniyor her satırını ürünün kendi belgeleriyle karşılaştır, çünkü planlanmış bir özellik yayımlanmış gibi görünebilir.",
+      "Çaba toplamlarını bir tabloda yeniden hesapla ve bir zorunlu gereksinim yüzde 50 büyüdüğünde toplamın hâlâ kullanılabilir günlere sığıp sığmadığına bak.",
+      "Müşterinin güvenlik ekibinin her cevabı yazıldığı gibi kabul edip etmeyeceğini sor ve kanıtın gösterdiğinden fazlasını söyleyen her cevabı çıkar."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Ekip teknik bir açık yüzünden hangi anlaşmayı reddetti ve bu neye mal oldu?",
+      "why": "Reddedilen bir anlaşmanın adı söylenemiyorsa, açıklar sonradan başarısız olan evet cevaplarının içinde saklanıyor demektir."
+    },
+    {
+      "q": "Geçen yıl kaç PoC geçti ve kaçı zaten yaptığımız şeylerle sınırlıydı?",
+      "why": "Cevap, ekibin sonuçları mı yoksa yalnızca faaliyeti mi ölçtüğünü gösterir."
+    },
+    {
+      "q": "Bir yol haritası tarihinin bir müşteriye verilip verilmeyeceğine kim karar verir ve bu en son ne zaman değişti?",
+      "why": "Açık bir sahip, tarihlerin kontrol altında olduğunu gösterir. Omuz silkmek ise her satıcının kendi tarihini uydurduğu anlamına gelir."
+    }
+  ],
+  "plan": [
+    "1. gün: İyi bildiğin bir ürün özelliği seç ve sınırlarını, müşteriye sürpriz yapmamak için yazdığın gibi bir paragrafta yaz.",
+    "2. gün: Örnek bir anketten beş güvenlik sorusunu yanıtla; her cevabın kanıtını gösteren belgeyi adlandır ya da hayır yaz.",
+    "3. gün: Altı gereksinimli kurgusal bir PoC için başarı kriterleri yaz ve her birini zorunlu ya da olsa iyi olur olarak işaretle.",
+    "4. gün: Eksik değerleri ve yinelenen kayıtları olan bir örnek veri setiyle demo yap ve dinleyicilere hangi alanları değiştirdiğini söyle.",
+    "5. gün: Vakadaki boşluk e-postasını yaz, sonra satış dışından birine sesli oku ve hiçbir tarih vaat etmediğini kontrol et."
+  ],
+  "own": {
+    "line": "Satış yapmadan önce, müşterinin mimarlarının ve güvenlik ekibinin hangi şartın anlaşmayı öldüreceğini bulmayı öğrenirsin.",
+    "take": [
+      { "skill": "Zorunluyu istenenden ayırmak", "use": "Ürününü bir firmaya anlatmadan önce istediklerini zorunlu (olmadan imzalamayacakları) ve istenen (olursa iyi olur) diye ayır; zorunluları ilk görüşmede sor." },
+      { "skill": "Güvenlik sorularına dürüst cevap", "use": "Bir müşterinin anketinde ürününün desteklemediği bir şifreleme sorusu varsa 'henüz desteklemiyoruz' yaz ve eklemeyi planladığın tarihi ayrıca belirt." },
+      { "skill": "Örnek dosyayla deneme", "use": "Müşteriden kullandığı alanları içeren bir örnek dosya iste, içe aktarmayı bir kopyada kendin dene ve süresini ölçmeden 'evet' deme." }
+    ],
+    "gap": "Satış ekibi ve ürün ekibi arkanda durur. Bu iş sana anlaşmayı tek başına kapatmayı ya da bozulan bir sözün yükünü yalnız taşımayı öğretmez.",
+    "business": ["consulting", "niche-software"],
+    "first": "Küçük bir dükkan işleten bir tanıdığına, kullandığı bir araçta vazgeçemeyeceği üç şeyi sor ve cevabını bir kağıda yaz."
+  },
+  "sources": [
+    {
+      "title": "Sales Engineers, O*NET OnLine, US Department of Labor",
+      "url": "https://www.onetonline.org/link/summary/41-9031.00",
+      "evidence": "Plan and modify product configurations to meet customer needs.",
+      "why": "Teknik sunumlardan bir müşteri için ürünü yapılandırmaya kadar işin ölçülen görevlerini listeler."
+    },
+    {
+      "title": "TechTarget, proof of concept (POC)",
+      "url": "https://www.techtarget.com/searchcio/definition/proof-of-concept-POC",
+      "evidence": "The purpose of a proof of concept is to help decide whether the idea is feasible and to ensure it will work as intended.",
+      "why": "Bir kavram kanıtını prototipten ayırır, böylece müşteri testin neyi yanıtladığını bilir."
+    },
+    {
+      "title": "Cloud Security Alliance, What is the CAIQ",
+      "url": "https://cloudsecurityalliance.org/articles/what-is-caiq",
+      "evidence": "Therefore, CAIQ is best used for documentation and auditing.",
+      "why": "Standart bir güvenlik anketinin belgeleme ve denetim için olduğunu açıklar. Bu yüzden her cevabın arkasında kanıt olmalıdır."
+    }
+  ]
+}

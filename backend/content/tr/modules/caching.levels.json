@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir cache isabetinin neyi kazandırdığını, bir değerin nasıl bayatladığını ve cache'in her an eksik olabilecek bir kopya gibi ele alınması gerektiğini açıklayabilirsin.",
+    "know": [
+      "Hit oranı, isabetlerin tüm okumalara bölümüdür. Yüzde 90 hit oranında kaynak her on okumadan birini görür; oran yüzde 80'e düşerse bu yük iki katına çıkar.",
+      "Bellek limiti olan bir cache, politikasına göre key çıkarır ya da yazmayı reddeder; bu yüzden eksik bir key normaldir ve her okuma yolu bunu ele almalıdır.",
+      "Cache key, değeri değiştiren her girdiyi içermelidir; örneğin tenant, locale ve kuralın versiyonu. Yoksa bir kullanıcı başka bir kullanıcının değerini alır.",
+      "Cache bir kopyadır. Değeri kaynaktan yeniden üretemiyorsan, cache tek kopya olur ve yedek ile başka bir plana ihtiyaç duyar.",
+      "Bir nesneyi cache'e serileştirmek iki tarafta da CPU ve bayt harcar; büyük bir değer, yerine geçtiği sorgudan daha uzun sürede gelebilir."
+    ],
+    "task": "Bir ürün sayfası fiyatı 1 saatlik TTL'li bir cache'ten okur. Bir mağaza yöneticisi, her fiyat değişikliğinden sonra sayfada bir saat boyunca eski fiyatın göründüğünü söylüyor. Fiyat tek bir tabloda duruyor ve tüm sayfa da cache'leniyor. Bunun neden olduğunu açıkla ve bu hafta gönderebileceğin bir düzeltme öner.",
+    "strong": "Değeri kaldıran tek şey TTL olduğu için eski fiyat süresi dolana kadar kalır; bu da bir saatlik gecikmeyi açıklar. Fiyat işlemi commit olduktan sonra, aynı istekte ürünün ilgili cache anahtarlarını silerdim; böylece bir sonraki okuma yeni değeri yükler. Fiyatı gösteren sayfa parçası ve kategori listesi de silinmeli, bu yüzden fiyatı içeren her anahtarı listeleyip hepsini silerim. Yedek olarak TTL'i 60 saniyeye de indirirdim. Değişiklikten sonra hit oranını kontrol ederim, çünkü daha fazla silme oranı düşürür.",
+    "trap": "TTL'i düşürüp sorunu çözülmüş saymak, her fiyat yazmasında cache'teki kopyaları silmeden."
+  },
+  "mid": {
+    "bar": "Her rota için cache kalıbını tazelik ihtiyacına ve trafiğine göre seçersin; tarayıcı, CDN ve origin için başlıkları belirlersin ve bir purge'ün her kopyaya nasıl ulaştığını anlatırsın.",
+    "know": [
+      "RFC 5861'de tanımlanan stale-while-revalidate, bir cache'in yeni yanıtı alırken eski yanıtı sunmasına izin verir; herkese açık içerikte miss trafiğinin çoğunu ortadan kaldırır.",
+      "Koşullu yazma, örneğin SQL'de compare-and-set ya da versiyon kontrolü, okumadan sonra değişen bir değeri tespit eder; böylece yavaş bir okuyucu daha yeni bir değerin üzerine yazamaz.",
+      "Negatif caching, bulunamadı sonucunu kısa süreliğine saklar; böylece olmayan bir key her istekte veritabanına gitmez. Satır oluşturulunca bu girdinin purge edilmesi gerekir.",
+      "If-None-Match ile gelen ETag, gövdesiz 304 döner. Bant genişliği kazandırır, ama origin isteği yine çalıştırır; bu yüzden origin CPU'sunu azaltmaz.",
+      "Bir CDN'in her Vary ettiği başlık, cache'lenmiş varyant sayısını çarpar; nadir kullanılan bir başlık üzerinde Vary, hit oranını sessizce düşürür."
+    ],
+    "task": "Herkese açık bir makale sayfası saniyede 4.000 istek alıyor ve günde yaklaşık 20 kez düzenleniyor. Tarayıcı, CDN ve origin için cache başlıklarını seç ve bir editörün değişikliğinin her edge konumunda 30 saniye içinde nasıl göründüğünü anlat.",
+    "strong": "Sayfa her okuyucu için aynıdır, bu yüzden CDN'de durabilir. Origin için CDN'e kısa bir s-maxage, tarayıcı için kısa bir max-age ve değişmemiş sayfaların 304 dönmesi için bir ETag koyarım. Tazelik için yayımlama, makale ve listeleme sayfaları için CDN purge'ünü çağırır; asıl yol purge'dür, TTL değil. Yavaş bir origin'in miss dalgasına dönüşmemesi için stale-while-revalidate eklerim. Tarayıcı max-age'i kısa kalır, çünkü tarayıcıyı purge edemem. Yayımlamadan yeni içeriği sunan ilk edge'e kadar geçen süreyi ölçerim ve her düzenlemeden sonra origin istek oranını kontrol ederim.",
+    "trap": "Makalede bir günlük max-age koyup CDN'i hızlı yapmak, sonra da düzenlemelerin anında görüneceğini vaat etmek."
+  },
+  "senior": {
+    "bar": "Cache destekli bir servisi kendi hata modlarından korursun: sırası değişen fill'ler, metastable aşırı yük, bir kilidin maliyeti ve cache kesintisinin veritabanı kesintisine dönüşmesi.",
+    "know": [
+      "Gecikmeli bir replica'dan okuyan bir cache fill, invalidation'dan sonra eski veriyi yazabilir; bu yüzden yakın bir yazmayı izleyen bir fill primary'den okumalı ya da bir versiyon taşımalıdır.",
+      "Metastable hata, bir cache flush'ı veritabanını kapasitenin üzerine ittiğinde başlar. Timeout'lar ve retry'lar cache ısındıktan sonra da aşırı yükü sürdürür; çıkış yolu daha büyük bir cache değil, yük atmadır (load shedding).",
+      "Little yasası bir birleştirme kilidini boyutlandırır: tek bir key için 50 ms'lik yükle saniyede 2.000 istek, aynı anda yaklaşık 100 isteği bekletir; bu yüzden bekleyenlerin sınırlı bir bekleme süresi ve bir yedek yolu olmalı.",
+      "Soğuk verinin tek bir taraması, sık kullanılan veriyi bir LRU cache'ten çıkarabilir. Redis allkeys-lfu, yalnızca yakınlığa değil erişim sıklığına baktığı için sık kullanılan key'leri tutar.",
+      "Cache da timeout'u olan bir bağımlılıktır. 2 saniye bekleyip başarısız olan bir cache çağrısı, cache kesintisini istek gecikmesine dönüştürür; bu yüzden timeout kısa olmalı ve yedek yolun bütçesi çıkarılmalıdır."
+    ],
+    "task": "Bir katalog, bölgesel bir cache üzerinden saniyede 30.000 okuma sunuyor ve hit oranı yüzde 98. Bir fiyat değişikliğinin her kullanıcıya 5 saniye içinde ulaşması gerekiyor. Bugün cache, 10 dakikalık TTL'li cache-aside kullanıyor, bu yüzden bazı kullanıcılar 10 dakikaya kadar eski fiyat görüyor. Geçersiz kılma ve doldurma yolunu tasarla ve garanti edebileceğin bayatlık sınırını belirt.",
+    "strong": "Yüzde 98 hit oranında bile saniyede 600 okuma hâlâ veritabanına ulaşır; bu yüzden her fill yolu ucuz ve doğru olmalıdır. Commit'ten sonra outbox üzerinden bir fiyat-değişti olayı yayımlarım ve her bölge olay geldiğinde kendi key'lerini siler. Silmeden önce başlamış bir fill, eski fiyatı sonradan yazabilir; bu yüzden yakın zamanda değişmiş bir key için fill primary'den okur ya da bir versiyon saklayıp daha eski olanı reddeder. Sınır, olayın ölçülen teslim süresidir, bir vaat değil; bu yüzden olay her bölgede 5 saniye içinde uygulanmazsa alarm kurarım. 10 dakikalık TTL, kaybolmuş bir olay için yedek olarak kalır.",
+    "trap": "Veritabanı yükünü düzeltmek için TTL'i yükseltmek ya da daha büyük bir cache eklemek; veritabanını aşırı yükte tutan restart ve retry davranışına bakmadan."
+  },
+  "questions": [
+    {
+      "q": "Cache key nedir ve çok küçük olursa ne bozulur?",
+      "level": "junior",
+      "listening": "Aday, key'i değerin bağlı olduğu her şeyin bir beyanı olarak görür.",
+      "answer": "Cache key tek bir saklı değeri adlandırır. Bu değeri değiştiren her girdiyi içermelidir: kayıt ID'si, tenant, dil, format versiyonu ve yanıtı şekillendiren her izin. Key çok küçükse iki farklı değer tek bir girdiyi paylaşır. Okuyucu başka biri için üretilmiş bir cevap alır; bu yavaş bir cevaptan daha kötüdür, çünkü hiçbir şey hata vermez. Her key için, bir girdi değişseydi değerin değişip değişmeyeceğini sorarak kontrol ederim. Değişiyorsa girdi key'e girmelidir. Bir versiyon öneki de ekip formatı flush olmadan değiştirebilsin diye işe yarar; eski key'ler artık okunmaz.",
+      "followups": [
+        "Her girdiyi kullanıcıya özel benzersiz yapmadan bir izni key'e nasıl koyarsın?",
+        "Versiyon artırıldıktan sonra eski key'lere ne olur?"
+      ],
+      "redflags": [
+        "Çok kiracılı bir cache'te yalnızca kayıt ID'sini kullanır",
+        "Cache key'i bir görüntüleme etiketi gibi ele alır"
+      ]
+    },
+    {
+      "q": "Bir cache'in hit oranı yüzde 90, ekip de çoğu okumanın cache'lendiği için veritabanının güvende olduğunu söylüyor. Risk nedir?",
+      "level": "junior",
+      "listening": "Aday oranı yüke çevirir ve küçük bir düşüşün büyük bir değişim olduğunu görür.",
+      "answer": "Yüzde 90 hit'te veritabanı yine her on okumadan birini alır. Oran yüzde 80'e düşerse her beşte birini alır; yani hit oranı yalnızca on puan değişse bile yük iki katına çıkar. Risk seviyede değil, değişimde. Bir key formatını değiştiren bir deploy, cache'i boşaltan bir restart ya da hiç cache'lenmeyen yeni bir rota oranı hızla değiştirebilir. Hit oranını veritabanı okuma sayısının yanında çizerim ve yalnızca veritabanı CPU'suna değil, oranın düşmesine de alarm kurarım; çünkü CPU, hasar başladıktan sonra yükselir.",
+      "followups": [
+        "Oran bir deploy'dan hemen sonra düşerse önce neyi kontrol edersin?",
+        "Veritabanı CPU'su üzerindeki bir alarm neden çok geç kalır?"
+      ],
+      "redflags": [
+        "Yüksek hit oranının her yük altında veritabanını güvende tuttuğunu söyler",
+        "Cache restart durumunu yok sayar"
+      ]
+    }
+  ]
+}

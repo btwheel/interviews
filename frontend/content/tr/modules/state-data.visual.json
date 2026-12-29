@@ -1,0 +1,101 @@
+{
+  "oneLine": "Önce her state'in nerede durduğunu söyle, sonra sunucu kopyasının eskimesini, yarışlarını ve hata yolunu ele al.",
+  "know": [
+    "Çoğu client state; bir URL değeri, bir sunucu verisi kopyası ya da yerel arayüzdür.",
+    "Server state cache'i anahtarlı ve zamanlıdır; eşzamanlı okumalar tek bir isteği paylaşır.",
+    "Optimistic yazmanın, hatada geri dönebilmesi için bir snapshot'a ihtiyacı vardır.",
+    "Yanıtlar sıra dışı gelebilir; bu yüzden en son istek kazanmalıdır."
+  ],
+  "learn": [
+    "Kullanıcılar paylaşacaksa filtreleri ve sayfa numarasını URL'e koy.",
+    "Her başarılı yazmadan sonra etkilenen liste key'ini invalidate et.",
+    "Optimistic update'in hata dalında snapshot'ı geri yükle.",
+    "Kullanıcılar okurken değişen bir liste için cursor kullan.",
+    "Bir formu bir kez başlat, kaynağı değiştiğinde sıfırla."
+  ],
+  "why": {
+    "problem": "Bir kullanıcı yeni bir fiyat kaydeder. Liste hâlâ eskisini gösterir; çünkü yazmadan sonra cache kopyası hiç invalidate edilmemişti.",
+    "fix": "Yazma başarılı olunca liste key'i invalidate edilir; böylece bir sonraki okuma kaydedilmiş fiyatı çeker. Hata olursa optimistic değişiklik snapshot'a geri döner.",
+    "useWhen": [
+      "Diğer ekranların da düzenlediği bir listeyi tasarlamak",
+      "Bir toggle'a optimistic update eklemek",
+      "Offset ya da cursor sayfalamayı seçmek",
+      "Sunucu verisini kopyalayan bir formu incelemek"
+    ]
+  },
+  "flow": {
+    "title": "Tek bir yazma, baştan sona",
+    "steps": [
+      {
+        "label": "Snapshot",
+        "note": "Hata olursa geri yüklenebilmesi için cache'teki değeri tut",
+        "icon": "cache"
+      },
+      {
+        "label": "Yerel olarak uygula",
+        "note": "Sunucu yanıt vermeden değişikliği hemen göster",
+        "icon": "app"
+      },
+      {
+        "label": "Yazmayı gönder",
+        "note": "İstek kendi key'i ve abort signal'iyle gider",
+        "icon": "server"
+      },
+      {
+        "label": "Sonuçlandır",
+        "note": "Başarıda kayıt değişir; hatada snapshot geri yüklenir ve bir hata gösterilir",
+        "icon": "check"
+      },
+      {
+        "label": "Invalidate",
+        "note": "Etkilenen liste key'leri yeniden çekilir; böylece diğer ekranlar kaydedilen değeri gösterir",
+        "icon": "branch"
+      }
+    ]
+  },
+  "remember": "Server state'i cache'te tut, optimistic yazmadan önce snapshot al ve en son isteğin kazanmasını sağla.",
+  "cheat": [
+    {
+      "q": "Her state parçası nerede durmalı?",
+      "a": "Önce ayırırım. Tek bir bileşenin sahip olduğu arayüz ayrıntısı local state'te kalır. Kullanıcının paylaşması ya da yenilemesi gereken her şey URL'e gider. Backend'in sahip olduğu veri server state'tir; key ile ve bir durumla cache'lenir. Yalnızca birbirinden bağımsız parçalar arasında paylaşılan nadir bir değer global state olur."
+    },
+    {
+      "q": "Optimistic update ile bir yazmayı nasıl yönetirsin?",
+      "a": "Cache'teki değerin snapshot'ını alırım, değişikliği uygularım ve isteği gönderirim. Başarıda kaydı sunucunun yanıtıyla değiştiririm. Hatada snapshot'ı geri yükler ve hatayı gösteririm. Her iki durumda da etkilenen liste key'lerini invalidate ederim; böylece cache sunucunun verisine yakınsar."
+    },
+    {
+      "q": "Kullanıcı hızlı yazıyor ve eski bir sorgunun sonuçlarını görüyor. Neden olur ve nasıl düzeltirsin?",
+      "a": "Yanıtlar sıra dışı gelebilir; bu yüzden eski bir yanıt yeni olanın üstüne yazabilir. Yeni bir sorgu başladığında önceki isteği abort ederim ve state'i yazmadan önce sorguyu kontrol ederim. Yanıtlar hangi sırada gelirse gelsin en yeni sorgu kazanır."
+    },
+    {
+      "q": "Büyüyen bir akış için offset mi cursor mı?",
+      "a": "Cursor. Bir sonraki sayfa yüklenmeden önce araya yeni bir öğe gelirse offset sayfaları kayar ve bir satır tekrar edebilir. Cursor, en son görülen öğeyi işaret eder. Bunun bedeli, kullanıcıların bir sayfa numarasına doğrudan atlayamamasıdır."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "React Query in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=novnyCaa7To",
+      "source": "Fireship",
+      "why": "React'te bir server state cache'ine çok kısa bir bakış. Cache kütüphanelerini karşılaştırmadan önce bunu izle.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Preserving and Resetting State",
+      "url": "https://react.dev/learn/preserving-and-resetting-state",
+      "source": "React docs",
+      "why": "State'in bir yeniden render'da nasıl kaldığını ve bir key ile nasıl sıfırlanacağını anlatır. Server verisini kopyalayan formlarla ilgilidir.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "useOptimistic",
+      "url": "https://react.dev/reference/react/useOptimistic",
+      "source": "React docs",
+      "why": "Bir güncelleme sürerken optimistic bir değeri gösterir. Gösterilen değerin nasıl yerleştiğini okumak için izle.",
+      "level": "deeper"
+    }
+  ]
+}

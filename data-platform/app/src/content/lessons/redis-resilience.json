@@ -1,0 +1,227 @@
+{
+  "quiz": [
+    {
+      "id": "redis-resilience-q1",
+      "q": "A client sends SET to the old primary just after a Redis Cluster failover. Which statement is correct?",
+      "options": [
+        "The write is safe, because Redis Cluster copies every write to replicas before it confirms it",
+        "The client sees no error, because the cluster holds commands during failover",
+        "The command is sent to the new node at once, and the client's slot map is never wrong",
+        "The command may fail or time out until the client updates its view. A write the old primary confirmed but did not copy can be lost"
+      ],
+      "answer": 3,
+      "explain": "Replication is asynchronous. So a confirmed write can be lost on failover. The client keeps a wrong slot map until it updates or follows a redirect. So errors and timeouts are expected during this window. Options A and C assume synchronous replication and instant updates. Option B assumes a hold that Redis Cluster does not provide.",
+      "concept": "Cluster slots and failover"
+    },
+    {
+      "id": "redis-resilience-q2",
+      "q": "A Tomcat request thread calls Redis with the library default command timeout of 60 seconds. What is the main risk?",
+      "options": [
+        "A stuck command holds the request thread for up to a minute. The thread pool runs out, and healthy requests wait",
+        "Redis deletes keys after 60 seconds, so reads return empty",
+        "The connection closes and any unsent data is lost",
+        "Replicas are promoted only after 60 seconds, so failover is slow"
+      ],
+      "answer": 0,
+      "explain": "The command timeout limits how long one call can keep a thread busy. A Tomcat thread pool shows this well. Option B mixes up command timeout with key expiry. Option C is about lost connections, not the timeout. Option D mixes up the client timeout with cluster failover timing.",
+      "concept": "Client timeouts"
+    },
+    {
+      "id": "redis-resilience-q3",
+      "q": "Ten thousand clients retry after the same fixed one-second delay following a failover. What is the problem, and what does full jitter change?",
+      "options": [
+        "No problem. Fixed delays are the best practice for Redis clients",
+        "Full jitter makes each retry slower on average, which removes the overload",
+        "The retries arrive together and overload the new primary. Full jitter picks each sleep at random from zero up to a capped exponential, so retries spread out",
+        "Fixed delays cause data loss, and full jitter writes pending commands to disk"
+      ],
+      "answer": 2,
+      "explain": "Retries that line up create a thundering herd. Full jitter picks the sleep at random from a range that grows with the attempt number, up to a cap. So the retries do not line up. Option B mistakes a longer average delay for the fix. Option D invents a disk behaviour that the algorithm does not have.",
+      "concept": "Retries with full jitter"
+    },
+    {
+      "id": "redis-resilience-q4",
+      "q": "A circuit breaker wraps a Redis call that has no timeout. The server hangs and never replies. What happens?",
+      "options": [
+        "The breaker opens after the first failure, because a hang counts as a failure",
+        "The breaker never sees a failure, so it never opens. The call needs a timeout to end with an error",
+        "The breaker retries the call forever in the half-open state",
+        "The breaker closes, because a call that is still running counts as success"
+      ],
+      "answer": 1,
+      "explain": "A breaker counts failures that finish. A hung call never finishes, so nothing is counted, and the breaker cannot protect the caller. The timeout inside the operation turns a hang into a failure. Option D is the opposite of the rule. A call that is still running is not a success.",
+      "concept": "Circuit breakers"
+    },
+    {
+      "id": "redis-resilience-q5",
+      "q": "A hot cache key expires and 2,000 requests miss at once. Which fix addresses the stampede directly?",
+      "options": [
+        "Set a shorter TTL on every key",
+        "Switch to write-behind caching",
+        "Remove the cache and read from the database every time",
+        "Use a single-flight lock. One request rebuilds the value while the others wait or read the cache again"
+      ],
+      "answer": 3,
+      "explain": "A single-flight lock lets only one request rebuild the value. This is the direct fix for a storm of misses. A shorter TTL makes expiry happen more often. Write-behind changes write safety, not read misses. Removing the cache sends the full load to the database.",
+      "concept": "Cache patterns"
+    },
+    {
+      "id": "redis-resilience-q6",
+      "q": "A consumer dedups events with SET key 1 NX, where key is a SHA-256 hash of the payload and no TTL is set. Which problems apply?",
+      "options": [
+        "Different events with the same payload collide, and the keys never expire",
+        "The SET command is not atomic, so two consumers can both succeed",
+        "NX means the key is never written, so every event is processed",
+        "Hashing makes the key too short to be unique"
+      ],
+      "answer": 0,
+      "explain": "Two events with the same content make the same key. So the second one is treated as a duplicate. Without a TTL, the keys pile up forever. SET NX is atomic in Redis. NX means set only if the key does not exist yet. So the key is written on the first call.",
+      "concept": "Dedup keys and TTL"
+    },
+    {
+      "id": "redis-resilience-q7",
+      "q": "A chat pod restarts and is offline for 30 seconds. Which messaging mechanism lets the pod catch up on messages sent during the outage?",
+      "options": [
+        "Redis Pub/Sub, because subscribers keep messages while they are offline",
+        "Any Pub/Sub channel, because the server sends missed messages again on reconnect",
+        "Redis Streams or Kafka. They save entries, and a consumer resumes from its last position",
+        "None. A restarted consumer always loses messages sent during its downtime"
+      ],
+      "answer": 2,
+      "explain": "Streams and Kafka save entries. A consumer resumes from a saved position. Pub/Sub sends only to current subscribers. Option D is wrong for the saved options. Option B describes a behaviour that Pub/Sub does not have. A chat resend comes from a saved store, not from Pub/Sub.",
+      "concept": "Pub/Sub vs Streams vs Kafka"
+    },
+    {
+      "id": "redis-resilience-q8",
+      "q": "Which command pair uses the right Redis type for a per-game leaderboard that needs ranks?",
+      "options": [
+        "STRING with GET and SET of a JSON blob for all scores",
+        "Sorted set with ZADD to set scores and ZRANGE to read ranks",
+        "List with LPUSH and LPOP only",
+        "HyperLogLog with PFADD, which stores exact scores per player"
+      ],
+      "answer": 1,
+      "explain": "A sorted set keeps members in score order. So ZADD and ZRANGE give ranks directly. A JSON blob makes the client read and sort the whole list. A list has no score order. HyperLogLog estimates a count of unique items. It does not store scores.",
+      "concept": "Redis data types"
+    }
+  ],
+  "interview": [
+    {
+      "id": "redis-resilience-i1",
+      "level": "warm-up",
+      "q": "What is the cache-aside pattern, and what goes wrong when a hot key expires?",
+      "keyPoints": [
+        "The application reads the cache first, loads from the database on a miss, then writes the cache with a TTL",
+        "On write, the application updates the database and deletes the cache key",
+        "A hot key expiring causes a stampede: many concurrent misses all query the database",
+        "Fixes include single-flight locks, TTL jitter and early refresh",
+        "The cache is an optimisation; the database stays the source of truth"
+      ],
+      "strongAnswer": "With cache-aside, the application runs the cache logic. A read checks Redis first. On a miss, it reads the database, saves the value with a TTL, and returns it. On a write, I update the database and delete the cache key. I delete instead of updating, so a racing read cannot put a stale value back. The main failure is a hot key expiring. Every request that arrives at that moment misses and hits the database together. That is a stampede. I would protect it with a single-flight lock. One request rebuilds the value, and the others wait briefly or read the cache again. I would also add jitter to the TTL, so keys saved together do not expire together. The cache is only an optimisation. If Redis is down, the database must still handle the load. Otherwise the outage just moves.",
+      "followUps": [
+        "How would you choose the TTL for an account-limits cache?",
+        "What happens to the lock if the process holding it crashes?"
+      ],
+      "mistakes": [
+        "Updating the cache on write instead of deleting it, and not mentioning the race",
+        "Ignoring what happens to the database when the cache is down"
+      ]
+    },
+    {
+      "id": "redis-resilience-i2",
+      "level": "core",
+      "q": "What does a client see during a Redis Cluster failover, and which client settings bound the impact?",
+      "keyPoints": [
+        "Commands to the failed primary fail or time out during detection and election",
+        "The client's slot map is stale until a redirect or a topology refresh",
+        "Asynchronous replication means an acknowledged write can be lost",
+        "Connect timeout, command timeout and keep-alive bound how long each call and socket can hang",
+        "Periodic and adaptive topology refresh shorten the stale window; node filtering avoids dead nodes"
+      ],
+      "strongAnswer": "During failover, the client sees a window of errors. Commands to the failed primary fail or time out while the cluster detects the failure and promotes a replica. After promotion, the client's slot map is wrong until it follows a MOVED redirect or refreshes its topology. Redis Cluster copies writes to replicas asynchronously. So a write the old primary confirmed may not have reached the replica, and that write is lost. The client settings limit the impact. A connect timeout stops a dead address from using up the request budget. A command timeout stops one stuck call from holding a thread. Keep-alive and the TCP user timeout find dead sockets. Periodic refresh, and adaptive refresh on MOVED or reconnect failures, shorten the wrong-map window. With Lettuce, a node filter can also remove failed nodes before a connection opens.",
+      "followUps": [
+        "How would you measure the real failover window in your environment?",
+        "When is a lost write acceptable, and when does it need a different store?"
+      ],
+      "mistakes": [
+        "Saying the cluster hides failover from the client",
+        "Describing the timeouts without saying which failure each one limits"
+      ]
+    },
+    {
+      "id": "redis-resilience-i3",
+      "level": "core",
+      "q": "Why use full jitter for retries? Give the formula and the rules you apply before retrying.",
+      "keyPoints": [
+        "Synchronised retries create a thundering herd against the recovering primary",
+        "Full jitter: sleep equals a uniform random value between zero and min(cap, base times 2 to the attempt)",
+        "Retry only errors that can clear, such as timeouts, resets and failover redirects",
+        "Retry only idempotent commands, or commands protected by an idempotency key",
+        "Bound the total time with a deadline, not only the attempt count"
+      ],
+      "strongAnswer": "If every client retries after the same delay, the retries arrive together and overload the new primary. Full jitter spreads them out. The sleep is picked at random from zero up to a capped exponential. That is the smaller of a cap and the base times two to the power of the attempt number. Before I retry, I check three things. First, the error must be temporary. Timeouts, connection resets and failover redirects qualify. A wrong-type or syntax error does not. Second, the command must be safe to repeat. An INCR retried after an unclear timeout may count twice, so I use an idempotency key or check the state first. Third, I limit the total time. Five attempts with growing sleeps can go past the request budget. So I stop when the next sleep would pass the deadline. A Lettuce configuration might use a lower bound of 100 ms and an upper bound of 10 s. It is a variant I would compare with the formula.",
+      "followUps": [
+        "What changes if the retry is across regions instead of within a cluster?",
+        "How would you test that the retries spread out?"
+      ],
+      "mistakes": [
+        "Retrying every error, including permanent ones",
+        "Retrying INCR or a non-idempotent write without checking the state"
+      ]
+    },
+    {
+      "id": "redis-resilience-i4",
+      "level": "core",
+      "q": "Compare Redis Pub/Sub, Redis Streams and Kafka for fan-out of live chat messages across several pods.",
+      "keyPoints": [
+        "Pub/Sub delivers only to current subscribers and does not persist messages",
+        "Streams persist entries and support consumer groups with acknowledgement",
+        "Kafka persists partitioned logs with replay across a longer retention window",
+        "Pods hold connections, so routing to the owning pod can use Pub/Sub; durability can come from Kafka or a store",
+        "A cursor lets a reconnecting client resume without losing messages"
+      ],
+      "strongAnswer": "The three differ on durability and scale. Pub/Sub is fire and forget. A subscriber that is offline misses the message. That is fine for a live routing signal to a pod that is connected right now. Streams keep entries and support consumer groups with acknowledgement. That suits smaller work queues or backlogs inside one Redis setup. Kafka keeps partitioned logs with replay. It is built for many services and large volume. In a chat system with several pods, a message can arrive at a pod that does not hold the user's connection. Redis Pub/Sub can route it to the pod that does. Durable delivery is a separate need. A chat backend can use Kafka for agent events and Redis Pub/Sub for routing. If messages sent during downtime must arrive again, you need a durable store and a cursor, not Pub/Sub alone. I would keep the durable path and the live routing path separate.",
+      "followUps": [
+        "What happens if a pod receives a Kafka event and no pod holds the connection?",
+        "How would you size the retention for the cursor window?"
+      ],
+      "mistakes": [
+        "Calling Pub/Sub reliable because the chat seems to work in testing",
+        "Using Pub/Sub as the only store for messages that must survive a restart"
+      ]
+    },
+    {
+      "id": "redis-resilience-i5",
+      "level": "deep",
+      "q": "A consumer checks Redis for duplicate events before a side effect. Redis is slow for two minutes during an incident. Design the behaviour.",
+      "keyPoints": [
+        "Set a command timeout below the consumer's processing budget so the check fails fast",
+        "Decide the failure policy explicitly: fail closed (retry later) or fail open (process and risk a duplicate)",
+        "Make the side effect idempotent on the event id so a fail-open duplicate is safe",
+        "Use a circuit breaker so a slow Redis does not stall the consumer loop, with a half-open probe",
+        "Keep the dedup TTL longer than the redelivery window, and key on the event id, not a payload hash"
+      ],
+      "strongAnswer": "I start with the failure policy, because the check and the side effect are two steps. For a payment-like effect, I would fail closed. If Redis cannot confirm the event is new, the consumer skips the side effect and retries later. So the Kafka offset is not committed. For a notification, I might fail open and accept a rare duplicate. But only if the side effect is safe to repeat on the event id. Next, the check gets a command timeout well below the consumer's budget per record. So a slow Redis does not stall the poll loop. A circuit breaker wraps the check. While it is open, the consumer takes the policy branch and does not call Redis. A half-open probe checks for recovery. The key is the event id, with a TTL longer than the redelivery window. In a two-minute incident, the key metric is the backlog and the age of the oldest unprocessed event. So I would alert on that, not on error counts.",
+      "followUps": [
+        "What exactly does the consumer do with the offset while the breaker is open?",
+        "How would you test the fail-closed path without a real outage?"
+      ],
+      "mistakes": [
+        "Choosing fail open without checking whether the side effect is safe to repeat",
+        "Letting the Redis check block the consumer with no timeout"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Redis failover and retry drill",
+    "steps": [
+      "Start a local Redis Cluster with three primaries and three replicas. For the retry steps only, a single Redis is enough. Confirm the cluster state is ok.",
+      "Implement fullJitterDelay as in the lesson. Print 10 delays for attempts 0 to 4 with a fixed random seed. Confirm every delay is at most the cap.",
+      "Wrap a GET in withRetry with maxAttempts 5 and deadlineMs 3000. Stop the server during a loop of 100 calls. Record how long the loop takes.",
+      "Add a dedup write with SET key 1 PX 86400000 NX using the event id. Send the same id twice and confirm the second reply is null.",
+      "In a replicated cluster, kill the primary for one slot range. Time the first successful GET from the client.",
+      "Record the cluster and client settings you used. Name the one timeout you would change first for your application, and say why."
+    ],
+    "evidence": "Paste the 10 delays, the loop duration from the retry test, the two SET replies, the measured failover time with the settings used, and the one-line timeout change with its reason."
+  }
+}

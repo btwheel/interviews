@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Callback'lerin sırasını önceden tahmin edebilir, eksik bir await'i ya da tarayıcının varsayılan eylemini fark edebilir ve sayfayı bozmadan tek bir sebebi düzeltebilirsin.",
+    "know": [
+      "Bir `await` yalnızca kendi async fonksiyonunu durdurur. Çağıran hemen devam eder, fonksiyon promise sonuçlandığında bir microtask olarak devam eder.",
+      "`typeof null`, tarayıcıların uyumluluk için koruduğu eski bir hata yüzünden `'object'` döner; bu yüzden null'ı `=== null` ile kontrol et.",
+      "`==`, karşılaştırmadan önce tipleri dönüştürür; bu yüzden `0 == ''` true'dur, `===` ise dönüşüm yapmadan tip ve değeri karşılaştırır.",
+      "`[10, 9, 1].sort()` `[1, 10, 9]` döner, çünkü varsayılan sıralama değerleri string olarak karşılaştırır. Sayılar için bir karşılaştırma fonksiyonu ver.",
+      "`event.preventDefault()`, form gönderimi ya da link atlaması gibi tarayıcının varsayılan eylemini durdurur. Event'in üst listener'lara ulaşmasını durdurmaz."
+    ],
+    "task": "Bir formun submit handler'ı `fetch` çağırır, sonra `response.json()`'u loglar ve veri yerine `Promise {<pending>}` görür. Sayfa ayrıca her tıklamada yeniden yükleniyor. İkisini de tek bir fonksiyonda düzelt.",
+    "strong": "Önce yeniden yüklemeyle başlarım, çünkü varsayılan eylemin hâlâ çalıştığını gösterir. Handler'ın ilk satırında `event.preventDefault()` çağırırım, böylece tarayıcı formu göndermez. Sonra log: `response.json()` bir promise döner, bu yüzden handler'ı `async` yapar ve `const data = await response.json()` yazar, sonra `data`'yı loglarım. Gövdeyi okumadan önce `response.ok`'u kontrol ederim, çünkü 500 cevabı da fetch'i çözümler. Son olarak bir kez tıklar, network panelinde tek bir isteği izler ve konsolun bir promise değil nesneyi gösterdiğini doğrularım.",
+    "trap": "Log'u bir `setTimeout` içine almak ya da promise'lerin asenkron olduğunu söylemek; eksik await'i ve varsayılan eylemi düzeltmeden."
+  },
+  "mid": {
+    "bar": "Sahibinden uzun yaşayan timer'ı, listener'ı ya da isteği bulur ve heap snapshot'ında doğrulayabildiğin bir cleanup ile durdurursun.",
+    "know": [
+      "`addEventListener(type, fn, { once: true })`, listener'ı ilk çağrıdan sonra kaldırır; ilk click gibi tek seferlik bir handler'a uygundur.",
+      "`passive: true`, bir touch ya da wheel listener'ının `preventDefault()` çağırmayacağını tarayıcıya söyler; böylece kaydırma handler'ın dönmesini beklemez.",
+      "`AbortSignal.timeout(ms)`, bir fetch'i `AbortError` değil `TimeoutError` ile reddeder; yalnızca `AbortError`'ı kontrol eden bir catch bloğu zaman aşımını bir çökme gibi ele alır.",
+      "`AbortSignal.any([controller.signal, AbortSignal.timeout(5000)])`, kullanıcı iptal ettiğinde ya da beş saniye geçtiğinde abort eder; böylece tek bir signal iki durumu da kapsar.",
+      "`addEventListener`'a `{ signal }` vermek, signal abort olduğunda o listener'ı kaldırır; böylece tek bir controller, bir component'in eklediği her listener'ı kaldırabilir."
+    ],
+    "task": "Bir yükleme dialog'u, `setInterval` ile `/api/progress?id=...` adresini her 500 ms'de bir yoklar. Kullanıcı dialog'u kapatıp yeni bir yükleme açtığında Network panelinde eski id için de bir yoklama daha görünür; her 500 ms'de iki yoklama olur. Her açılışta bellek büyür.",
+    "strong": "Önce sahibi bulurum. Interval, open handler'ında oluşturulur ve id'si hiç saklanmaz; bu yüzden dialog kapansa bile temizlenemez. Id'yi yüklemeye ait bir değişkende tutarım ve dialog kapandığında ya da yükleme bittiğinde temizlerim. Fetch'e bir AbortController verir, kapanışta abort ederim; böylece geç bir cevap state'i güncelleyemez. Doğrulamak için dialog'u beş kez açıp kapatır, Network panelinde aynı anda tek bir yoklama olduğunu görürüm; sonra heap snapshot'larını karşılaştırır, serbest bırakılmamış yeni dialog nesnelerini ararım.",
+    "trap": "Çift yoklamayı gizlemek için bir `useRef` guard'ı ya da debounce eklemek; temizlenmemiş interval'i bulmadan."
+  },
+  "senior": {
+    "bar": "Ana thread işinin nerede çalıştığına ve input'un nasıl duyarlı kaldığına karar verirsin; her değişikliği bir trace ve tutulan bellek kontrolüyle kanıtlarsın.",
+    "know": [
+      "Sürekli microtask ekleyen bir promise zinciri, kontrolü tarayıcıya geri vermez; zincir durana kadar sayfa boyanamaz.",
+      "`scheduler.postTask(fn, { priority: 'background' })`, işi kullanıcıya görünür task'ların altına kuyruğa alır; böylece arka plandaki bir indeks oluşturma, elle yazılmış bir timer döngüsü olmadan click'lere yer açar.",
+      "Bir DOM elementiyle anahtarlanmış bir `WeakMap`, element çöp toplanınca girdisini düşürür; böylece node başına bir cache kaldırılmış node'ları asla canlı tutmaz.",
+      "Bir `FinalizationRegistry` callback'i, toplamadan sonra motorun seçtiği bir zamanda çalışır; bu yüzden temizlik için bir yedektir, bir socket'i zamanında kapatmanın yolu değildir.",
+      "Heap snapshot karşılaştırma görünümü, iki snapshot arasında ayrılan nesneleri listeler. Bir eylemi beş kez tekrarla ve hangi constructor sayısının her seferinde arttığına bak."
+    ],
+    "task": "Bir canvas editörü her `pointermove`'dan sonra 40.000 şekil nesnesi üzerinde bir doğrulama geçişi çalıştırıyor. Bir stylus saniyede yaklaşık 120 event gönderiyor, geçiş 35 ms sürüyor ve editör rotasında INP p75'te 280 ms.",
+    "strong": "İşi input'tan ayırırım. Pointer handler'ı yalnızca en son koordinatları saklar ve hassasiyetin önemli olduğu yerlerde `getCoalescedEvents()` okurum. Şekil güncellemesi `requestAnimationFrame` ile her animasyon karesinde bir kez çalışır. Doğrulama geçişinin her harekette çalışmasına gerek yok; bu yüzden onu arka plan önceliğiyle `scheduler.postTask`'e taşırım, yaklaşık 2.000 şekillik parçalar halinde, böylece click'ler parçalar arasında çalışır. Bu API yoksa bir `MessageChannel` ya da `setTimeout` yield'i aynı işi görür. Bir performance trace ile ölçerim: handler süresi düşmeli, uzun task'lar kaybolmalı ve INP atfı yeni maliyeti göstermeli. Bellek için yirmi sürükleme hareketinden sonra nesne sayısına bakarım.",
+    "trap": "Aynı 35 ms'lik döngüyü, 40.000 şekli worker'a kopyalama maliyetini ölçmeden bir web worker'a taşımak ya da trace hâlâ uzun bir task gösterirken sayfayı düzeltildi saymak."
+  },
+  "questions": [
+    {
+      "q": "Bir listede delege edilmiş bir click handler, kullanıcı bir button içindeki bir ikona tıkladığında bir span loglar. `event.target` ile `event.currentTarget` arasındaki fark nedir ve button'u nasıl bulursun?",
+      "level": "junior",
+      "listening": "Aday, tıklanan element ile listener'ı tutan elementi ayırır ve index kontrolleriyle tahmin yürütmez.",
+      "answer": "`event.target`, tıklamanın gerçekleştiği en içteki elementtir. Burada bu, bir button'un içinde duran ikondur. `event.currentTarget` ise listener'ın bağlı olduğu elementtir; yani listedir. Bu yüzden çocuklarından click alan bir liste handler'ında `target`'ı doğrudan okumamalıyım. `event.target.closest('button')` çağırırım. Tıklanan node'dan yukarı çıkar ve en yakın button'u döner; tıklama başka yerdeyse null döner. Sonucu kullanmadan önce null kontrolü yaparım. Test ederim: ikona, metne ve button'un boş kısmına tıklayarak, çünkü her biri farklı bir target ile başlar.",
+      "followups": [
+        "Click zaten neden listeye ulaşıyor?",
+        "Listener doğrudan button'un üzerinde olsaydı ne değişirdi?"
+      ],
+      "redflags": [
+        "Çocuk node'lar üzerinde index kontrolleri kullanır",
+        "target ile currentTarget'ın her zaman aynı olduğunu söyler"
+      ]
+    },
+    {
+      "q": "Bir takım arkadaşı, sayfanın çok fazla promise kullandığı için yavaş olduğunu söylüyor. Bir şeyi değiştirmeden önce bu iddiayı nasıl kontrol edersin?",
+      "level": "senior",
+      "listening": "Aday, sürenin nerede durduğunu ölçer ve promise sayısını ana thread süresinden ayırır.",
+      "answer": "Promise'ler tek başına ucuzdur, bu yüzden iddia önce bir trace ister. Yavaş etkileşimi CPU throttling açık performance panelinde kaydederim ve onu içeren task'a bakarım. Süre uzun bir microtask zinciri içeren tek bir uzun task'ta duruyorsa, zincir sebeptir ve call stack bunu gösterir. Süre render ya da style recalculation'da duruyorsa, promise'ler yanıltıcıdır ve onları değiştirmek metriği hareket ettirmezdi. Ayrıca etkileşim için Event Timing'i okurum, çünkü input gecikmesini, işlemeyi ve sunum gecikmesini ayırır. Ancak ondan sonra işi toplu hâle getirmeye, bir scheduler önceliğine taşımaya ya da kaldırmaya karar veririm. INP'yi p75 olarak önce ve sonra raporlarım.",
+      "followups": [
+        "Uzun bir task'ı hangi trace olayı işaretler ve bir task hangi süreden sonra uzun sayılır?",
+        "Düz bir setTimeout yerine scheduler.postTask'i ne zaman seçersin?"
+      ],
+      "redflags": [
+        "Promise'leri trace olmadan callback'lere çevirir",
+        "Uzun bir task ile yavaş render'ı ayıramaz"
+      ]
+    }
+  ]
+}

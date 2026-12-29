@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can explain tokens, context limits and why every model call needs a budget, and you can keep a model feature from costing more than it is worth.",
+    "know": [
+      "A model reads and writes tokens, not characters, and billing follows tokens. A long input costs more even when the answer is one word.",
+      "The context window limits input and output together, so a request that fills the window fails before the model writes anything. The cause is the prompt size.",
+      "A low temperature reduces variation, but output is not guaranteed to repeat on every provider or model version. Test behaviour with several runs, not one.",
+      "A chat API keeps no memory between calls, so the model sees only the history you send again. A long conversation must be trimmed or summarised on your side.",
+      "Vectors from one embedding model cannot be compared with vectors from another, so changing the model means re-embedding every document."
+    ],
+    "task": "A search box calls the model on every keystroke, and the bill rose overnight. Make the feature cheaper, and say what you measure to prove it.",
+    "strong": "I first count the calls per session in the logs, because the cause is the number of calls, not the price per call. I add a debounce, so a call waits until typing pauses for a short time, and a minimum length of three characters before any call. I normalise the input and cache the answer for that normalised query, so repeated searches cost nothing. I cap the output tokens and set a timeout. I measure calls per session, tokens per call and the cache hit share before and after the change, and I check that suggestions still appear for real queries.",
+    "trap": "Switching to a cheaper model without measuring calls per session, so the same spam now costs less but still runs on every key press."
+  },
+  "mid": {
+    "bar": "You put a model behind a gateway with limits and fallbacks, make each answer checkable against its sources, and measure a change before it ships.",
+    "know": [
+      "A retry repeats the cost and may return different text. If the user has already seen the first answer, the new one must replace it, not be appended after it.",
+      "A cross-encoder reranker scores each query and passage together. It is more accurate and slower than embedding similarity, so apply it only to the top 20 to 50 candidates.",
+      "A grounding check asks the model to cite chunk IDs, then verifies in code that each ID was retrieved for this request and that the quoted text appears in that chunk.",
+      "Prompt caching reuses the processed start of a repeated prompt. Put static instructions first and per-request content last, or the cache never matches.",
+      "A small overlap between chunks keeps a sentence that crosses a boundary whole in at least one chunk, at the cost of more chunks to store and rank."
+    ],
+    "task": "An internal tool summarises 40-page contracts for lawyers. Reviewers found that some summaries leave out a payment clause. Design the pipeline so that every summary point cites its source, and so that a missing clause is caught before a lawyer reads the summary.",
+    "strong": "I split each contract by its section headings, summarise each section into a fixed schema of obligations with section and page references, and merge the results in code, not in one large prompt. Each obligation must cite a section ID that exists in the document. A separate check looks for the clause types that this kind of contract must contain, such as payment terms, and flags any type with no entry. A missing field becomes a review item, never a silent blank. I sample twenty contracts a week, compare the summaries with a lawyer's list, and track misses per clause type.",
+    "trap": "Asking for one summary of the whole contract and trusting that it covered every clause."
+  },
+  "senior": {
+    "bar": "You run a model feature as a cost and quality system: budgets per tenant, evals that can detect a small change, routing with proof, and retrieval you can audit.",
+    "know": [
+      "A two-point gain on 60 eval cases is about one case, which is inside the noise. Grow the set until the change you care about is detectable at the confidence you chose.",
+      "A judge model tends to favour longer answers and its own style. Calibrate it against a human-labelled sample before its scores decide a release.",
+      "Quotas should count tokens, not requests. One 100 KB context costs far more than fifty short prompts, so reserve the estimated tokens before the call and reconcile after it.",
+      "A route to a smaller model needs its own eval results, because a route that passes on average can fail a class of inputs, such as long or multilingual questions.",
+      "Approximate vector search trades recall for speed. Measure its recall against exact search on a sample, or it will miss relevant chunks without raising any error."
+    ],
+    "task": "A support assistant answers from 2 million help-center chunks for 300 concurrent users, with a 2-second p95 target. Monthly spend is three times the plan. Redesign the path for cost and latency without lowering answer quality, and state how you prove it.",
+    "strong": "I start by measuring tokens per request in each part: system prompt, retrieved chunks, history and output. The largest part decides the change. I rerank the top 40 candidates and keep 6 chunks instead of 20, and I put the static instructions first so prompt caching applies. Simple intents go to a smaller model only after its eval results match on those intents. A semantic cache keys on the normalised question, the tenant and the document version, and it is invalidated when a source changes. Each tenant gets a token budget that is reserved before each call. I agree with product that the 2-second target means the first streamed token. The proof is the same eval set, scored before and after, with a confidence interval.",
+    "trap": "Using a smaller model for everything, or raising the quota to fix spend, without measuring quality on the same eval set."
+  },
+  "questions": [
+    {
+      "q": "Why does streaming not make a response finish sooner?",
+      "level": "junior",
+      "listening": "The candidate separates time to the first token from the total time to generate the answer.",
+      "answer": "Streaming sends each token to the client as the model produces it. The total time depends on how many output tokens the model writes, so the last token arrives at about the same time. What streaming changes is the time to the first visible text, which is what a user feels as speed. It also makes errors harder: a stream can fail after part of the answer has been shown, so the client must handle a partial answer and a broken stream. I stream for a chat screen. I do not stream when my code must parse the whole result before it can act, because the streamed parts are not useful on their own.",
+      "followups": ["How would you show a partial answer that later fails?", "When is a shorter output a better fix than streaming?"],
+      "redflags": ["Claims streaming cuts the total cost", "Ignores how a stream fails partway through"]
+    },
+    {
+      "q": "What is a token, and why does a longer prompt cost more even when the answer is short?",
+      "level": "junior",
+      "listening": "The candidate knows the billing unit and the context limit it shares with the answer.",
+      "answer": "A token is a piece of text that the model's tokenizer produces, often part of a word, so a token is not a character or a word. Providers bill input tokens and output tokens. The prompt is read on every call, so a long context costs more even if the answer is short. The context window limits input and output together, so a prompt that fills it leaves no room for the answer. I count tokens with the provider's own tokenizer or counting endpoint, because a count estimated from characters can be far off on code and on non-English text.",
+      "followups": ["How would you estimate the cost of a feature before you ship it?", "What do you cut first when a prompt is too long?"],
+      "redflags": ["Thinks a token is a word", "Estimates cost from characters without measuring"]
+    }
+  ]
+}

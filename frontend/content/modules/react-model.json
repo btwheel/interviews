@@ -1,0 +1,237 @@
+{
+  "id": "react-model",
+  "summary": "Render and commit, state snapshots, keys, effects versus derived values, refs, composition, context cost, transitions and error boundaries.",
+  "signal": "You predict what a component renders and why, from the snapshot it reads. You ask for a profile before you add memoisation and you can say which effect synchronises with what.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "A render calls the component function to describe the UI; commit applies the differences to the DOM.",
+      "State is a snapshot for one render, so two setState calls that read the same value in one handler both add one unless the updater form is used.",
+      "A key identifies an item among its siblings, and changing a key remounts the subtree and resets its state.",
+      "Effects run after commit and are the place to synchronise with systems outside React.",
+      "An error boundary catches errors from rendering and lifecycle of its children, but not errors in event handlers or async code."
+    ],
+    "explain": [
+      "Why an effect that only sets derived state adds an extra render, and what to compute during render instead.",
+      "When a context value causes every consumer to re-render, and how to split or memoise it.",
+      "Why reading ref.current during render breaks the model, and what refs are for.",
+      "How startTransition trades immediate feedback for responsiveness when an update is expensive."
+    ],
+    "lookup": [
+      "The exact rules of the React Compiler and which patterns it skips.",
+      "The full list of Strict Mode development checks in the current release.",
+      "The option set of each hook in the react-dom package.",
+      "The differences between server components and client components in each framework."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "State as a snapshot",
+      "why": "This is the model that explains most stale-value bugs. A short read makes the behaviour of handlers and timers predictable.",
+      "url": "https://react.dev/learn/state-as-a-snapshot",
+      "source": "React"
+    },
+    {
+      "topic": "You might not need an effect",
+      "why": "Most effects in real code compute values or respond to events. The page lists the patterns that should not use an effect.",
+      "url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "source": "React"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "render",
+      "meaning": "Calling a component function to compute the UI description for the current state and props.",
+      "say": "The render only reads state, so logging inside it runs every time React calls the component."
+    },
+    {
+      "term": "commit",
+      "meaning": "Applying the changes from a render to the DOM and running the effects that follow.",
+      "say": "The layout effect runs after the commit, so it can measure the DOM it just received."
+    },
+    {
+      "term": "state snapshot",
+      "meaning": "The value of a state variable fixed for one render, which does not change until the next render.",
+      "say": "The handler reads the snapshot from the click, so a second setCount call still sees the old value."
+    },
+    {
+      "term": "key",
+      "meaning": "An identity that tells React which child is which among its siblings.",
+      "say": "I use the record id as the key, so reordering the list keeps each row's input state."
+    },
+    {
+      "term": "effect",
+      "meaning": "A function that runs after commit to synchronise the component with an external system.",
+      "say": "The effect opens the socket and closes it in the cleanup, so each mount has one connection."
+    },
+    {
+      "term": "ref",
+      "meaning": "A mutable value kept across renders that does not cause a render when it changes.",
+      "say": "I store the timer id in a ref, so clearing it does not trigger another render."
+    },
+    {
+      "term": "context",
+      "meaning": "A way to pass a value down the tree without passing props through each level.",
+      "say": "The theme lives in context, but I memoise its value so unrelated updates do not re-render every consumer."
+    },
+    {
+      "term": "transition",
+      "meaning": "An update marked as non-urgent, which React may interrupt so that input stays responsive.",
+      "say": "The filter update is a transition, so typing in the search field stays smooth while the list rebuilds."
+    },
+    {
+      "term": "error boundary",
+      "meaning": "A component that catches rendering errors in its children and shows a fallback instead of unmounting the whole tree.",
+      "say": "I wrap the chart in an error boundary, so a failed render does not take down the whole dashboard."
+    },
+    {
+      "term": "React Compiler",
+      "meaning": "A build-time tool that adds memoisation automatically when the code follows the rules of React.",
+      "say": "With the compiler on, I stop hand-writing memo wrappers and keep only the ones a profile still justifies."
+    }
+  ],
+  "ai": {
+    "scenario": "A dashboard re-renders slowly when a user types in a filter field. The filter state lives in a parent component above a large table, and the table receives a new options object on every render.",
+    "context": [
+      "The component tree from the filter down to the table, with the props each level passes",
+      "The profiler output for one keystroke, with the components that re-rendered",
+      "Whether the project uses the React Compiler, and the lint rules it enables",
+      "The React version and whether Strict Mode is on"
+    ],
+    "weak": "My React dashboard is slow when I type. Make it faster.",
+    "strong": "Act as a React reviewer. Diagnose before you change code, and do not add memo wrappers without a profile that supports them.\n\nContext: typing in the filter field re-renders a long table. The filter state lives in Dashboard, which passes a new options object to Table on every render. The profiler shows Table and its row components re-rendering for each key press. The React version is current, and Strict Mode is on. Pasted below are Dashboard, Table and the profiler summary.\n\nTasks:\n1. Name the prop or value that changes identity on each render, and quote its line.\n2. Say which component re-renders because of that change, and why the typed text would not require the table to re-render.\n3. Propose the smallest structural fix first, such as moving state down or passing children. Show the diff.\n4. Only if a memo is still needed after the structural fix, name the component and the prop it compares, and explain why it helps.\n\nConstraints: no new dependency and no change to the table's rendered output.\nOutput: a short section for each task.",
+    "why": [
+      "Asking for the changing identity makes the model find the real cause in the props.",
+      "Asking for a structural fix first stops the reflex to add memo everywhere.",
+      "Making the memo conditional on a remaining cost turns it into a decision with evidence.",
+      "The constraint on the rendered output stops the model from changing behaviour to get speed."
+    ],
+    "checks": [
+      "Did you paste the component that owns the state and the one that renders the rows?",
+      "Did you include the profiler output for one keystroke?",
+      "Did you ask for the cause before a fix?",
+      "Did you ask for a structural fix before any memo?",
+      "Did you forbid changes to the rendered output?",
+      "Did you say which React version and mode the project uses?"
+    ],
+    "verify": [
+      "Record a profile with the React DevTools profiler for a single keystroke before and after, and compare the render counts of Table and its rows.",
+      "Log the table's render count in a test that types into the filter, and confirm it drops after the fix.",
+      "Check the Strict Mode development build for warnings after the change.",
+      "Compare the rendered DOM of the table before and after, for the same filter value."
+    ],
+    "human": [
+      "Whether a table this long belongs on one page, or should be paged or virtualised. That is a product and data decision.",
+      "Whether the team wants the React Compiler, which changes how memoisation is written.",
+      "Which filter behaviour is acceptable while the list rebuilds."
+    ]
+  },
+  "find": [
+    {
+      "need": "What a render is allowed to do",
+      "how": "Read the page on state and rendering, then check each side effect in your code against the rule that renders must be pure.",
+      "url": "https://react.dev/learn/state-as-a-snapshot",
+      "source": "React"
+    },
+    {
+      "need": "When an effect is the wrong tool",
+      "how": "Read the page on effects that do not need to exist, and rewrite one of your effects with the listed pattern.",
+      "url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "source": "React"
+    },
+    {
+      "need": "How a transition differs from an urgent update",
+      "how": "Read the useTransition reference, then test a slow list with and without the transition in the profiler.",
+      "url": "https://react.dev/reference/react/useTransition",
+      "source": "React"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Why does logging the count twice after two setCount calls in one handler show the old value?",
+      "level": "junior",
+      "listening": "You explain the snapshot, not only the result.",
+      "answer": "The count in the handler is a constant that belongs to the render that created the handler. Calling setCount does not change that constant. It asks React for a new render, which reads a new snapshot later. So both calls in the same handler use the old count plus one, and the result is one increment. If I need two increments, I pass an updater function, because each updater receives the latest queued value. The same rule explains why a timer created in an old render can see an old value, and why the updater form is the fix in that case too.",
+      "followups": [
+        "What does an updater function receive?",
+        "How would a timer created in one render see the newest value?"
+      ],
+      "redflags": [
+        "Says React is slow to update the variable",
+        "Does not know that a handler captures a render's value"
+      ]
+    },
+    {
+      "q": "When should you not use an effect?",
+      "level": "mid",
+      "listening": "You separate synchronising with the outside world from computing values.",
+      "answer": "I do not use an effect to compute a value from props or state. Computing it during render is simpler and avoids an extra render with stale data. I also do not use an effect to respond to a user action such as a click, because the event handler is the right place for that work. An effect is for synchronising with something outside React: a subscription, a socket, a DOM measurement or a timer. Each effect needs a cleanup that undoes what it started, and its dependency list must be complete. The trade-off is that moving logic out of effects requires care about where the state lives. I check the result in Strict Mode, which runs the effects twice in development to expose a missing cleanup.",
+      "followups": [
+        "How do you decide whether a value is derived or stored?",
+        "What does Strict Mode do to effects in development?"
+      ],
+      "redflags": [
+        "Uses an effect to set state from props after every render",
+        "Removes a dependency to silence the linter"
+      ]
+    },
+    {
+      "q": "A large list is slow to update after a filter change. What options do you have, and which do you pick?",
+      "level": "senior",
+      "listening": "You choose by the behaviour the user needs and you measure the cost first.",
+      "answer": "I first profile to see whether the cost is the render of the list, the work in the filter, or the layout after commit. If the list render is expensive and the input must stay responsive, I mark the list update as a transition, so React can keep the input updates urgent and interrupt the list render. The result may show older items for a moment, which is an acceptable trade-off for a filter. If the cost is the data preparation, I move that work out of render, or I memoise its result on the query. Memoising the list component alone helps only when its props stay equal. The risk is a transition that hides a real loading state, so I show a pending indicator when the list takes long.",
+      "followups": [
+        "How do you know a transition is working?",
+        "When would you virtualise the list instead?"
+      ],
+      "redflags": [
+        "Adds memo wrappers without measuring",
+        "Cannot tell render cost from layout cost"
+      ]
+    },
+    {
+      "q": "An error in a child component blanks the whole page. What do you change, and what does a boundary not catch?",
+      "level": "mid",
+      "listening": "You know the boundary's scope and its limits.",
+      "answer": "An uncaught render error unmounts the tree up to the nearest error boundary, and without one the whole app unmounts. I add an error boundary around the feature that can fail, so the rest of the page keeps working and the feature shows a fallback. The boundary must be a class component, because it uses lifecycle methods that have no hook equivalent. It does not catch errors in event handlers, in async code or in the boundary itself. For those I use try and catch, and I store the error in state so a boundary or a message can show it. The trade-off is more fallback UI to design. I also log the error, so the fallback does not hide a bug.",
+      "followups": [
+        "Why must an error boundary be a class component?",
+        "How do you reset a boundary after the user retries?"
+      ],
+      "redflags": [
+        "Expects a boundary to catch errors from a click handler",
+        "Wraps the whole app and nothing else"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Learn React",
+      "url": "https://react.dev/learn",
+      "source": "React",
+      "why": "The official guide, with the render and commit model explained in its own terms."
+    },
+    {
+      "kind": "docs",
+      "title": "You might not need an effect",
+      "url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "source": "React",
+      "why": "Patterns for replacing effects with render logic and event handlers."
+    },
+    {
+      "kind": "docs",
+      "title": "useTransition",
+      "url": "https://react.dev/reference/react/useTransition",
+      "source": "React",
+      "why": "The reference for marking updates as non-urgent, with its limits."
+    },
+    {
+      "kind": "docs",
+      "title": "React Compiler",
+      "url": "https://react.dev/learn/react-compiler",
+      "source": "React",
+      "why": "What the compiler memoises for you and which code patterns it cannot optimise."
+    }
+  ]
+}

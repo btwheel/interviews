@@ -1,0 +1,251 @@
+{
+  "id": "context-engineering",
+  "summary": "Bir modelin neyi göreceğini seçmek: kaynak belgelerden ve proje dosyalarından devir teslim notlarına, geri getirmeye ve gizli verilere kadar.",
+  "signal": "Bağlama neyin gireceğine, neden girdiğine ve neyin dışarıda kalması gerektiğine sen karar verirsin; her şeyi yapıştırıp modelin doğru kısmı bulmasını ummazsın.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Model yalnızca context window içindeki şeylerden cevap verir; bu yüzden cevabın kalitesi oraya ne koyduğuna bağlıdır.",
+      "Uzun oturumlar bozulur: eski ve gürültülü malzeme önemli olanı dışarı iter. İnsanlar buna bağlam çürümesi der.",
+      "AGENTS.md ya da CLAUDE.md gibi bir proje talimat dosyası, o klasördeki iş için kalıcı bağlam olarak yüklenir; farklı araçlar farklı dosya adlarını okur.",
+      "Geri getirme, belgeleri parçalara böler, bir soruya en yakın parçaları bulur ve yalnızca bunları bağlama yerleştirir.",
+      "Barındırılan bir araca yapıştırdığın her şey kuruluşunun dışına çıkabilir; bu yüzden gizli malzemeyi yapıştırmadan önce veri kurallarını kontrol et."
+    ],
+    "explain": [
+      "Kısa ve belirli bir bağlamın, elindeki her şeyin uzun bir dökümünden genellikle neden daha iyi olduğu.",
+      "Yeni bir oturumun tartışmayı tekrarlamadan işe devam edebilmesi için devir teslim özeti nasıl yazılır.",
+      "Geri getirmenin karmaşıklığına ne zaman değer, tek bir yapıştırılmış belge ne zaman daha basit ve daha güvenli olur.",
+      "Neyin dışarıda bırakılacağına, örneğin eski bir taslağa ya da yerine geçmiş bir politikaya nasıl karar verileceği ve bu dışlamanın nasıl adlandırılacağı."
+    ],
+    "lookup": [
+      "Her modelin context window boyutu ve bir ürünün eski mesajları nasıl kırptığı.",
+      "Her aracın talimatlar için okuduğu dosya adları ve bunları yükleme sırası.",
+      "Bir geri getirme ürününün parça boyutu ve örtüşme ayarları.",
+      "Satıcının kurumsal hesaplar için sunduğu veri saklama seçenekleri."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "AI agent'ları için etkili bağlam mühendisliği",
+      "why": "Doğru küçük token kümesinin, agent işinden örneklerle, büyük bir kümeden neden daha iyi olduğunu açıklar.",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "source": "Anthropic Engineering"
+    },
+    {
+      "topic": "AGENTS.md",
+      "why": "Bir projenin kalıcı talimatları için açık format ve içine ne girmesi gerektiği.",
+      "url": "https://agents.md",
+      "source": "agents.md"
+    },
+    {
+      "topic": "Claude Code bellek özelliği",
+      "why": "Kalıcı talimatların nasıl yüklendiği ve hangi dosyanın öncelik taşıdığı.",
+      "url": "https://code.claude.com/docs/en/memory",
+      "source": "Claude Code docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "context window",
+      "meaning": "Bir modelin tek bir istekte, yanıtı dahil, kullanabildiği toplam metin.",
+      "say": "Onaylı rakamlar context window'un dışında kalmıştı, bu yüzden notun dayandığı sekmeyi yapıştırdım."
+    },
+    {
+      "term": "context rot",
+      "meaning": "Eski ya da gürültülü malzemeyle uzun bir oturum dolduğunda cevap kalitesinin düşmesi.",
+      "say": "İki yüz mesajdan sonra model erken yaptığı bir hatayı tekrarlamaya başladı; bu bağlam çürümesidir, bu yüzden bir devir teslimle yeniden başladım."
+    },
+    {
+      "term": "handoff",
+      "meaning": "Yeni bir oturumun işe devam edebilmesi için hedeflerin, kararların ve açık işlerin kısa bir özeti.",
+      "say": "Devir teslim notum kararı, kullanılan kaynakları ve hâlâ açık olan iki soruyu listeler."
+    },
+    {
+      "term": "retrieval",
+      "meaning": "Bir belge deposunda bir soruyla eşleşen pasajları aramak ve bu pasajları modele vermek.",
+      "say": "Politika kütüphanesi yapıştırmak için çok büyük olduğu için geri getirme kullandım ve dönen pasajları kontrol etmek için yazdırdım."
+    },
+    {
+      "term": "chunk",
+      "meaning": "Saklanıp aranabilecek bir boyuta kesilmiş bir belge parçası.",
+      "say": "İhtiyacım olan madde iki parçaya bölünmüştü, bu yüzden arama onu kaçırdı."
+    },
+    {
+      "term": "AGENTS.md",
+      "meaning": "AI araçlarına o klasördeki iş için kalıcı talimat veren bir proje dosyası.",
+      "say": "AGENTS.md dosyamız derleme komutunu ve ekibin stilini tutar; böylece her oturum bunlarla başlar."
+    },
+    {
+      "term": "CLAUDE.md",
+      "meaning": "Claude Code'un proje için kalıcı talimat olarak okuduğu bir proje dosyası.",
+      "say": "Yayın adımlarını CLAUDE.md'ye taşıdım; artık hafızaya bağlı değiller."
+    },
+    {
+      "term": "source of truth",
+      "meaning": "Kaynaklar çeliştiğinde yetkili olan tek belge ya da kayıt.",
+      "say": "Onaylı karar sayfası bizim doğruluk kaynağımız; e-posta zincirleri yalnızca arka plan."
+    },
+    {
+      "term": "redaction",
+      "meaning": "Belge paylaşılmadan önce ona ait tanımlayıcı ya da gizli ayrıntıların çıkarılması.",
+      "say": "Dışa aktarılan dökümü araca yapıştırmadan önce müşteri adlarını maskeledim."
+    },
+    {
+      "term": "data retention",
+      "meaning": "Bir satıcının gönderdiğiniz veriyi ne kadar tuttuğu ve eğitimde kullanılıp kullanılmadığı.",
+      "say": "Sözleşmeyi yapıştırmadan önce satıcının kurumsal hesaplar için saklama şartlarını kontrol ettim."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir tüketici uygulamasındaki fiyat değişikliği hakkında yönetim kurulu notu hazırlıyorsun. 40 sayfa notun, bir elektronik tablon ve üç e-posta zincirin var; taslağın yalnızca doğru malzemeyi kullanmasını istiyorsun.",
+    "context": [
+      "Onaylı fiyat kararı, tek sayfa ve tarihiyle",
+      "Yalnızca notu destekleyen elektronik tablo sekmeleri, adlarıyla",
+      "Notun hedef kitlesi ve onların zaten bildikleri",
+      "Dışarıda bırakılacak şeyler, örneğin yerine geçmiş Mart önerisi",
+      "Notların, önce çıkarılması gereken müşteri kişisel verisi içerip içermediği"
+    ],
+    "weak": "Notlarımın ve e-postalarımın hepsi burada. Fiyatlandırma hakkında bir yönetim kurulu notu yaz.",
+    "strong": "Tüketici uygulamamız için yeni fiyatlandırma hakkında tek sayfalık bir yönetim kurulu notu taslağı yaz. Hedef kitle: fiyatlandırma çalışmasını görmemiş yönetim kurulu üyeleri.\n\nYalnızca bu kaynakları kullan: (1) aşağıdaki, 3 Kasım tarihli onaylı karar sayfası; (2) aşağıda yapıştırılan, Q3 revenue adlı elektronik tablo sekmesi. E-posta zincirlerini kullanma. Notlarda geçse bile yerine geçmiş Mart önerisini kullanma.\n\nYapı: karar, iki cümlelik gerekçe, sekmedeki rakam ve dönemiyle beklenen etki, risk, açık soru. 350 kelimenin altında.\n\nKaynaklarda bir rakam eksikse MISSING yaz ve eksik unsuru adlandır. Tahmin yürütme.\n\nSon olarak nota giren her rakamın listesini ve geldiği satır ya da hücreyi ver.",
+    "why": [
+      "Kaynakları adlandırmak ve yerine geçmiş öneriyi dışarıda bırakmak, modele sürümleri karıştırmak için bir neden vermez.",
+      "Sabit yapı, izleyiciye her seferinde aynı bölümleri verir.",
+      "MISSING, modelin boşluğu doldurmak yerine bir bilginin yokluğunu söylemesini sağlar.",
+      "Rakamların listesi, elektronik tabloyla karşılaştırabileceğin bir iz verir."
+    ],
+    "checks": [
+      "Modelin kullanabileceği kaynakları listeledin mi?",
+      "Kullanmaması gereken malzemeyi adlandırdın mı?",
+      "Bir belgenin hangi sürümünün güncel olduğunu söyledin mi?",
+      "Yapıştırmadan önce kişisel veriyi kaldırdın mı?",
+      "Her rakamın kaynağını istedin mi?",
+      "Bilgi eksik olduğunda ne yazılacağını söyledin mi?"
+    ],
+    "verify": [
+      "Nottaki her rakamı elektronik tablodaki hücresine kadar izle.",
+      "Hiçbir cümlenin yerine geçmiş Mart önerisine bağlı olmadığını kontrol et.",
+      "Karar tarihinin onaylı sayfayla eşleştiğini doğrula.",
+      "Fiyatlandırma kararının sahibinden risk paragrafını okumasını iste."
+    ],
+    "human": [
+      "Yönetim kuruluna ne söylenmeli. Not bir kararı şekillendirir, karar ise senindir.",
+      "Hangi notların gizli olduğu ve onaylı araçlarda kalması gerektiği.",
+      "Açık sorunun gösterilmeye hazır olup olmadığı; bu, modelin bilmediği kurum içi siyasete bağlıdır."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir modelin aynı anda görebildiği metin miktarı",
+      "how": "Context window sayfasını oku ve kullandığın model için sınırı not et.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source": "Anthropic docs"
+    },
+    {
+      "need": "Bir proje talimat dosyasının nasıl yüklendiği",
+      "how": "Bellek sayfasını oku ve dosyaların okunma sırasını not et.",
+      "url": "https://code.claude.com/docs/en/memory",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "AGENTS.md dosyasının ne için olduğu",
+      "how": "Format sayfasını oku, sonra bir açık kaynak projenin dosyasıyla karşılaştır.",
+      "url": "https://agents.md",
+      "source": "agents.md"
+    }
+  ],
+  "questions": [
+    {
+      "q": "300 sayfalık bir belgen ve bir maddeyle ilgili bir sorun var. Hepsini mi yapıştırırsın, yoksa gönderilecek kısmı mı seçersin?",
+      "level": "mid",
+      "listening": "Eksiksizlik ile gürültüyü tartarsın ve neyi kontrol ettiğini adlandırırsın.",
+      "answer": "Önce maddeyi belgede kendim bularak işe başlarım; böylece sorunun hangi bölümle yanıtlandığını bilirim. Belge pencereye rahatça sığıyorsa ve madde başka yerdeki tanımlara bağlıysa, tüm belgeyi yapıştırırım; çünkü seçilen bir kısım, anlamı değiştiren bir tanımı gizleyebilir. Sığmazsa tanımlı terimleri, maddeyi ve çapraz referanslarını yapıştırırım. Her iki durumda da modelden madde numarasını göstermesini ve cümleyi alıntılamasını isterim. Bedeli eksiksizlik ile odak arasında bir denge: her şeyi yapıştırmak maddeyi gömebilir, çok az seçmek ise önemli tanımı düşürebilir. Alıntı kontrolü hangi yönde yanıldığımı gösterir.",
+      "followups": [
+        "Çapraz referansları nasıl bulursun?",
+        "Ne zaman geri getirmeye geçersin?"
+      ],
+      "redflags": [
+        "Pencereyi düşünmeden her zaman her şeyi yapıştırır.",
+        "Alıntılanan maddenin gerçekten kaynakta olup olmadığını hiç kontrol etmez."
+      ]
+    },
+    {
+      "q": "Uzun bir proje sohbeti güvenilmez hale geldi. Çalışmayı kaybetmeden nasıl kurtarırsın?",
+      "level": "mid",
+      "listening": "Neyin korunması gerektiğini, neyin atılabileceğinden ayırırsın.",
+      "answer": "Sohbete eklemeyi bırakır ve bir devir teslim yazarım. Hedefi, verilen kararları ve nedenlerini, kullanılan kaynakları tarihleriyle, açık soruları ve sonraki adımı içerir. Sohbete karşı kendim kontrol ederim; böylece önemli bir şey eksik kalmaz ve yanlış bir şey taşınmaz. Sonra yeni bir oturum açar, devir teslimi ve güncel kaynak malzemesini yapıştırır ve model devam etmeden önce hedefi yeniden ifade etmesini isterim. Hedefi yanlış yeniden ifade ederse devir teslim eksiktir ve düzeltirim. Bedeli emektir: iyi bir devir teslimi yazmak zaman alır, ama modelin yerleşmiş bir tartışmayı tekrar etmesini durdurur.",
+      "followups": [
+        "İnsanların genellikle unuttuğu, devir teslime ne girmeli?",
+        "Yeni oturumun görevi anladığını nereden bilirsin?"
+      ],
+      "redflags": [
+        "Aynı sohbete süresiz olarak eklemeye devam eder.",
+        "Tüm geçmişi yeni oturuma taşır."
+      ]
+    },
+    {
+      "q": "Bir asistan, yapıştırdığın bir belgeden neden bazen kendinden emin cevap verip önemli maddeyi kaçırır?",
+      "level": "senior",
+      "listening": "Geri getirmenin ve kalabalık bağlamın hata biçimlerini bilirsin.",
+      "answer": "İki olası neden var. Birincisi, madde hiç bağlamda değildi: bir geri getirme adımı genel pasajlar döndürmüş ya da yapıştırma kesilmiş. İkincisi, madde oradaydı ama uzun, benzer bir metinde boğulmuştu; bu yüzden model komşu bir pasajdan cevap verdi. Modelin gerçekte ne aldığını yazdırarak ve her iddia için kaynağı alıntılamasını isteyerek teşhis ederim. Madde yoksa geri getirmeyi düzeltirim; örneğin daha küçük parçalarla ya da bölümü doğrudan yapıştırarak. Varsa bağlamı kısaltır ve ilgili kısmı öne koyarım. Bedeli şudur: daha fazla bağlam daha güvenli değildir. Doğru pasajı kullanmayı zorlaştırabilir.",
+      "followups": [
+        "Bir geri getirme kurulumunu güvenmeden önce nasıl test edersin?",
+        "Bunu teşhis etmek için bir üretim sisteminde ne kaydederdin?"
+      ],
+      "redflags": [
+        "Modelin ne aldığını kontrol etmeden modeli suçlar.",
+        "Daha fazla yapıştırılmış metnin cevabı her zaman iyileştirdiğine inanır."
+      ]
+    },
+    {
+      "q": "Barındırılan bir AI aracına neyin asla girmemesi gerekir ve bunu nasıl karar verirsin?",
+      "level": "senior",
+      "listening": "Veri kurallarını kolaylıktan önce koyar ve kararı veren sahibi adlandırırsın.",
+      "answer": "Kuruluşun ya da bir sözleşmenin onaylı sistemlerin dışına çıkmasını yasakladığı her şey dışarıda kalır. Kişisel veri, müşteri kayıtları, yayımlanmamış mali bilgiler ve gizlilik maddesi kapsamındaki malzeme olağan örneklerdir. Kullandığımız hesap türü için satıcının veri koşullarını kontrol ederim: saklama ve verinin modelleri eğitip eğitmediği dahil. Kendi politikamızı da kontrol ederim; o daha katı olabilir. Politika belirsizse, yapıştırmadan önce veri sahibine ya da hukuk ekibine danışırım. Ayrıca kaldırabildiğimi de maskelerim: adlar, hesap numaraları ve adresler malzeme kullanılmadan önce çıkarılır. Bedeli hızdır, çünkü maskelenmiş bir belge hazırlamak daha yavaştır; ama bir veri olayının maliyeti bu gecikmeden çok daha yüksektir.",
+      "followups": [
+        "Bir elektronik tabloyu hızlı ve güvenli biçimde nasıl maskelersin?",
+        "Bir satıcının gizli veri için onaylı olup olmadığına kim karar verir?"
+      ],
+      "redflags": [
+        "Önce malzemeyi yapıştırır, kuralları sonra kontrol eder.",
+        "Ücretli bir planın her verinin güvenle yapıştırılabileceğini varsayar."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "source": "Anthropic Engineering",
+      "why": "Bir agent için en küçük yararlı bağlam kümesini seçmenin pratik bir açıklaması."
+    },
+    {
+      "kind": "docs",
+      "title": "AGENTS.md",
+      "url": "https://agents.md",
+      "source": "agents.md",
+      "why": "Proje talimatlarının biçimi; kendi örneklerinle karşılaştırabileceğin örnekleriyle."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude Code memory",
+      "url": "https://code.claude.com/docs/en/memory",
+      "source": "Claude Code docs",
+      "why": "Kalıcı talimatların nasıl yüklendiği; böylece modelin başlangıçta ne gördüğünü bilirsin."
+    },
+    {
+      "kind": "docs",
+      "title": "Context windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source": "Anthropic docs",
+      "why": "Satıcının sınırın ne olduğunu ve uzun girdileri nasıl etkilediğini açıklaması."
+    },
+    {
+      "kind": "repo",
+      "title": "Superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub",
+      "why": "Bir talimat dosyasının nasıl iyi yazıldığını gösteren, kapsamı iyi belirlenmiş agent skill'lerinden oluşan bir koleksiyon."
+    }
+  ]
+}

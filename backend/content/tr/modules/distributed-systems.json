@@ -1,0 +1,242 @@
+{
+  "id": "distributed-systems",
+  "summary": "Kısmi hata, doğru ifade edilmiş CAP, tutarlılık modelleri, replikasyon gecikmesi, partitioning, konsensüs, saga'lar ve fencing token'ları.",
+  "signal": "Bir timeout'tan sonra çağıranın neyi bilemeyeceğinden başlarsın. Her okumanın hangi tutarlılığa ihtiyaç duyduğunu adlandırırsın ve kilitleri ile lider'leri umutla değil fencing ile korursun.",
+  "minutes": 60,
+  "depth": {
+    "cold": [
+      "Zaman aşımına uğrayan bir istek başarısız olmuş, başarılı olmuş ya da hâlâ çalışıyor olabilir; çağıran bunu yalnızca timeout'tan anlayamaz.",
+      "CAP, ağ bölünmesi sırasında geçerlidir: sistem, etkilenen işlemler için erişilebilirlik ile tutarlılık arasında seçim yapmalıdır.",
+      "Linearizability, her işlemin başlangıcı ile bitişi arasında tek bir anda etki ettiği görünmesi demektir.",
+      "Düğümlerin çoğunluğu, azınlık arızalarına dayanır: üç düğüm bir arızayı, beş düğüm iki arızayı atlatır.",
+      "Her kilit verildiğinde artan bir fencing token'ı, kiralama süresi dolmuş bir sahibin yazmasını storage'ın reddetmesini sağlar."
+    ],
+    "explain": [
+      "Idempotent olmayan bir çağrının her retry'ından önce neden bir idempotency key ya da durum sorgusu gelmeli.",
+      "Replikasyon gecikmesi bayat okumalara nasıl yol açar ve read-your-writes yönlendirmesi, tek bir kullanıcı için bu belirtiyi nasıl kaldırır.",
+      "Hash mod N yeniden sharding'i neden çoğu anahtarı taşır ve consistent hashing taşımayı nasıl sınırlar.",
+      "Bir saga neden global rollback'e sahip değildir ve telafi adımlarının neyi garanti etmesi gerekir."
+    ],
+    "lookup": [
+      "Veritabanının replikasyon modlarının tam tutarlılık garantileri ve ayarları.",
+      "Konsensüs sisteminin sürümünün düğüm sayısı ve quorum kuralları.",
+      "Kilit servisinin varsayılan lease süreleri.",
+      "Jepsen analizlerindeki tutarlılık modellerinin güncel tanımları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Dağıtık kilitleme nasıl yapılır",
+      "why": "Lease'in tek başına neden kilit olmadığını ve fencing token'ının boşluğu nasıl kapattığını açıklar.",
+      "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "source": "Martin Kleppmann"
+    },
+    {
+      "topic": "Tutarlılık modelleri",
+      "why": "Kullanılacak kesin tanımları verir; böylece mülakat cevabı bir his değil bir model adlandırır.",
+      "url": "https://jepsen.io/consistency",
+      "source": "Jepsen"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "partial failure",
+      "meaning": "Sistemin bazı parçaları arızalanırken diğerleri çalışmaya devam eder; bu yüzden çağıran durumu bilemez.",
+      "say": "Timeout bir kısmi hatadır, dolayısıyla retry bir idempotency key taşımalıdır."
+    },
+    {
+      "term": "linearizability",
+      "meaning": "Her işlemin başlangıç ile bitiş arasında tek bir anda gerçekleşmiş gibi göründüğü güçlü bir tutarlılık modeli.",
+      "say": "Bakiye okuması linearizable olmalı; yoksa bir kullanıcı zaten gitmiş parayı harcayabilir."
+    },
+    {
+      "term": "eventual consistency",
+      "meaning": "Yazmalar durduktan sonra kopyaların yakınsayacağını garanti eder; bir okumanın ne kadar bayat olabileceğine dair bir sınır yoktur.",
+      "say": "Takipçi sayıları eventually consistent'tır; beğeni gösterimi için bu sorun değildir."
+    },
+    {
+      "term": "replication lag",
+      "meaning": "Lider'deki bir yazma ile takipçide görünmesi arasındaki gecikme.",
+      "say": "Replikasyon gecikmesi yüzünden, kaydetmeden sonraki okumalar kısa bir pencere için lider'e gider."
+    },
+    {
+      "term": "quorum",
+      "meaning": "Bir okuma ya da yazmanın sayılması için aynı fikirde olması gereken en az replika sayısı.",
+      "say": "Üç replika ve üçte ikisi yazma ile her okuma quorum'u en son yazmayla örtüşür."
+    },
+    {
+      "term": "consensus",
+      "meaning": "Raft ya da Paxos gibi, bir çoğunluğun sıralı bir log üzerinde anlaşmasını sağlayan bir uzlaşma protokolü.",
+      "say": "Lider seçimi konsensüs üzerinden yürür; bu yüzden iki düğüm aynı anda lider olduğunu iddia edemez."
+    },
+    {
+      "term": "split brain",
+      "meaning": "Bir kümenin iki parçasının her birinin aktif lider olduğuna inanıp yazma kabul ettiği bir arıza: split brain.",
+      "say": "Çoğunluk kuralı split brain'i önler, çünkü azınlık taraf yazmayı kabul etmeyi durdurur."
+    },
+    {
+      "term": "fencing token",
+      "meaning": "Bir kilitle birlikte verilen, korunan kaynağın eski sahipleri reddetmek için kullandığı artan bir sayı.",
+      "say": "Storage, kabul ettiği son token'dan düşük bir token ile gelen her yazmayı reddeder."
+    },
+    {
+      "term": "saga",
+      "meaning": "Global bir transaction'ın yerini alan, her biri bir telafi eylemi olan yerel transaction'lar dizisi.",
+      "say": "Sipariş sagası stok ayırır, kartı çeker ve kargo başarısız olursa rezervasyonu telafi eder."
+    },
+    {
+      "term": "two-phase commit",
+      "meaning": "Bir koordinatörün katılımcılardan hazırlanmalarını isteyip sonra hepsini birlikte commit ya da abort ettiği bir protokol.",
+      "say": "İki fazlı commit, prepare'den sonra koordinatör çökerse bloke olur; bu yüzden servisler arasında onu kullanmayız."
+    },
+    {
+      "term": "consistent hashing",
+      "meaning": "Anahtarları düğümlere öyle atayan bir yöntem ki bir düğüm eklenmesi ya da çıkarılması yalnızca anahtarların bir kısmını taşısın.",
+      "say": "Consistent hashing, bir düğüm eklemenin anahtarların çoğunu değil yaklaşık bir payını taşıdığı anlamına gelir."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir arka plan job'ı, fatura başına bir kez, üç worker instance arasında çalışmalı. Ekip 30 saniyelik lease'li bir Redis kilidi öneriyor. Asistandan tasarımın doğruluğunu gözden geçirmesini istiyorsun.",
+    "context": [
+      "Job, yan etkileri ve bir tekrarın zararlı olup olmadığı",
+      "Kilit servisi, lease süresi ve kilidi nasıl verdiği",
+      "Job'ın yazdığı storage ve token'ı kontrol edip edemediği",
+      "Bir worker'ın yaşayabileceği en uzun duraksama, örneğin bir garbage collection ya da yavaş bir çağrı"
+    ],
+    "weak": "30 saniyelik lease'li bir Redis kilidi, bir job'ı bir kez çalıştırmak için iyi mi?",
+    "strong": "Bir dağıtık kilitleme tasarımının gözden geçiricisi gibi davran. Doğruluğu değerlendir, hızı değil.\n\nJob: charge-invoice; fatura başına bir çalıştırma, üç worker instance. Yan etki: tekrarlanmaması gereken bir kart çekimi.\nKilit: Redis SET key token NX PX 30000, compare-and-delete ile bırakılır. Çekim PostgreSQL'e yazılır.\nGözlemlenen en uzun worker duraklaması bir garbage collection sırasında 12 saniye; yavaş bir çağrı 20 saniye daha ekleyebilir.\n\nGörevler:\n1. İki worker'ın ikisinin de çekimi çalıştırdığı sırayı anlat. Buna izin veren satırları alıntıla.\n2. Yalnızca kilidin, duraklama rakamlarını kullanarak mükerrer çekimi engelleyip engelleyemeyeceğini ve nedenini söyle.\n3. Saatlere güvenmeden çalışan bir düzeltme öner. Token'ı, nerede verildiğini ve nerede kontrol edildiğini adlandır.\n4. Çekimin kendisini idempotent yapan veritabanı kısıtını ya da koşullu yazmayı ve kullandığı key'i adlandır.\n5. Tasarımın hangi kısmının hâlâ bir varsayıma dayandığını söyle ve onu adlandır.\n\nKısıtlar: yeni servis yok; Redis kilidi yalnızca hız için kalacaksa kalsın.\nBir iddia, göstermediğim Redis failover davranışına bağlıysa bunu söyle ve kontrol edilecek ayarın adını ver.",
+    "why": [
+      "Kilidi ve duraklama rakamlarını alıntılamak, modeli tasarımı gerçek sayılara karşı test etmeye zorlar.",
+      "Saatsiz bir düzeltme istemek, duraklamalar altında yanlış olan yaygın cevabı eler.",
+      "Veritabanı düzeyinde bir idempotency key istemek, son koruma noktasını mükerrer kaydın reddedilebileceği yere koyar.",
+      "Kalan varsayımı sormak, cevabı hâlâ kanıtlanmamış olan şeyler hakkında dürüst tutar."
+    ],
+    "checks": [
+      "Kilit komutunu ve lease süresini alıntıladın mı?",
+      "Gözlemlenen duraklama ve yavaş çağrı rakamlarını verdin mi?",
+      "Yalnızca kilidin yeterli olup olmadığını sordun mu?",
+      "Saatlere dayanmayan bir düzeltme istedin mi?",
+      "Son korumanın storage katmanında olmasını istedin mi?",
+      "Kalan varsayımı sordun mu?"
+    ],
+    "verify": [
+      "Bir testte kilit sahibini lease'in ötesinde duraklat ve ikinci çalıştırmanın veritabanı tarafından reddedildiğini doğrula.",
+      "Charge tablosunda fatura id ve deneme key'i üzerinde bir unique kısıt olduğunu ve yinelenen bir insert'in başarısız olduğunu kontrol et.",
+      "Sürümün için Redis dokümantasyonunda failover ve kilit üzerindeki sonuçlarını gözden geçir.",
+      "Üç worker'lı job'ı bir worker'ı duraklatan bir fault injector'a karşı çalıştır ve fatura başına çekimleri say."
+    ],
+    "human": [
+      "Nadir bir mükerrer çekimin hiç kabul edilebilir olup olmadığı; bu bir iş ve hukuk kararıdır.",
+      "Operasyon ekibinin hangi Redis failover davranışını kabul ettiği.",
+      "Job'ı dağıtık bir kilit yerine tek bir zamanlanmış runner'a taşıyıp taşımayacağın."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir kilit lease'inin ne yaptığı ve ne garanti etmediği",
+      "how": "Dağıtık kilitleme analizini oku ve duraklatılmış bir client örneğini izle.",
+      "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "source": "Martin Kleppmann"
+    },
+    {
+      "need": "Adı verilen bir sistemde tutarlılık modelinin anlamı",
+      "how": "Tutarlılık sözlüğünü, sonra sorulan sistemin analizini oku.",
+      "url": "https://jepsen.io/consistency",
+      "source": "Jepsen"
+    },
+    {
+      "need": "Replike bir veritabanı failover'ı nasıl yönetir",
+      "how": "Veritabanının kendi dokümantasyonunda sürümün replikasyon ve failover bölümünü oku.",
+      "url": "https://www.postgresql.org/docs/current/high-availability.html",
+      "source": "PostgreSQL docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir kullanıcı profil değişikliğini kaydeder ve sayfayı yeniler. Bazen eski değer görünür. Ne oluyor ve nasıl düzeltirsin?",
+      "level": "mid",
+      "listening": "Replikasyon gecikmesini adlandırır ve her okumayı güçlü yapmadan kullanıcının deneyimini düzeltirsin.",
+      "answer": "Yazma lider'e gitti, ama okuma henüz uygulamamış bir takipçiye gitti. Bu, asenkron replikasyonun normal bir özelliği olan replikasyon gecikmesidir. Her okumayı lider'e yönlendirmek belirtiyi ortadan kaldırır, ama her yerde yük ve gecikme bedeli öder. Daha iyi düzeltme read-your-writes yönlendirmesidir: kullanıcı yazdıktan sonra okumaları kısa bir pencere boyunca ya da takipçi yazmayı uyguladığını bildirene kadar lider'e gider. Diğer kullanıcılar takipçilerden okumaya devam edebilir. Ödün, yönlendirmenin kullanıcı başına durum izlemesi gerektirmesi ve çok kısa bir pencerenin yine eski değeri göstermesi.",
+      "followups": [
+        "Takipçinin yazmayı uyguladığını nereden bilirsin?",
+        "Kullanıcı sayfadayken pencere dolarsa ne olur?"
+      ],
+      "redflags": [
+        "Veritabanının bozuk olduğunu söyler",
+        "Her okumayı sınır olmadan lider'e gönderir"
+      ]
+    },
+    {
+      "q": "Süresi olan bir kilit, iki worker'ın aynı job'ı çalıştırmasına neden hâlâ izin verebilir?",
+      "level": "senior",
+      "listening": "Duraklatılmış bir sahibin, lease'i başka birine geçtikten sonra uyanabileceğini bilirsin.",
+      "answer": "Bir lease sabit bir süre sonra biter, ama sahip bunu bilmez. Bir garbage collection duraklaması, yavaş bir ağ ya da takılmış bir süreç sahibi süre sonrasında da sessiz tutabilir. Başka bir worker kilidi alır ve işi yapar. İlk worker uyandığında hâlâ kilidi tuttuğunu sanır ve yazar. Kilit servisi bu yazmayı durduramaz. Düzeltme bir fencing token'ıdır: her verilişte daha yüksek bir numara taşınır ve storage, kabul ettiğinden düşük bir token ile gelen yazmayı reddeder. Ödün, storage'ın kontrolü desteklemesi gerektiği; düz bir key-value yazması yetmez.",
+      "followups": [
+        "Compare-and-delete ile bırakılan bir Redis kilidi bunu çözer mi?",
+        "Token'ı kim verir ve monoton kalması nasıl sağlanır?"
+      ],
+      "redflags": [
+        "Daha uzun bir lease'in düzelteceğini söyler",
+        "Sahibin yazmadan önce kendi lease'ini kontrol etmesine güvenir"
+      ]
+    },
+    {
+      "q": "Mikroservisler arasında iki fazlı commit neden kötü bir seçim olabilir?",
+      "level": "mid",
+      "listening": "Yalnızca yavaşlığı değil, bloke eden arızayı adlandırırsın.",
+      "answer": "İki fazlı commit, her katılımcının prepare oyu verdikten sonra koordinatör karar verene kadar kilitlerini tutmasını gerektirir. Koordinatör o noktada çökerse, katılımcılar tek başına karar veremez; bloke kalır ve kilitlerini tutar. Bağımsız servisler arasında bu, bir ekibin koordinatöründeki arızanın diğer birkaç sistemde kaynak tutabileceği anlamına gelir. Protokol ayrıca gürültülüdür ve her servisi diğerlerinin erişilebilirliğine bağlar. Servisler arası bir iş süreci için, her adımın yerel commit ettiği ve başarısız bir adımın telafi eylemleri çalıştırdığı bir saga kullanırım. Ödün, sistemin eventually consistent olması ve telafilerin dikkatle tasarlanması.",
+      "followups": [
+        "Global bir transaction'a kıyasla bir saga neyi feda eder?",
+        "İki fazlı commit ne zaman hâlâ makul?"
+      ],
+      "redflags": [
+        "Varsayılan olarak servisler arasında onu önerir",
+        "Bloke olan katılımcıları unutur"
+      ]
+    },
+    {
+      "q": "Bir ürün yöneticisine, sistemin CP mi AP mi olduğunu soranlara CAP'i nasıl açıklarsın?",
+      "level": "senior",
+      "listening": "Soruyu işlemler ve bölünmeler cinsinden yeniden ifade eder, slogan kullanmazsın.",
+      "answer": "CAP'in tüm sistemi bir kez ve sonsuza dek etiketlemediğini söylerim. Bir ağ bölünmesi sırasında ne olduğunu tanımlar: tutarlı olması gereken bir işlem için sistem onu reddedebilir, erişilebilir olması gereken bir işlem için ise bayat olabilecek bir değer dönebilir. Dürüst soru, hangi işlemin hangi garantiye ihtiyaç duyduğudur. Bakiye kontrolü bir bölünme sırasında reddedebilir, çünkü yanlış cevap para kaybettirir. Bir ürün görüntülenme sayısı bayat bir değer sunabilir, çünkü kimse zarar görmez. Bölünme dışında sistem güçlü okuma ve yazma sunabilir, ama bir gecikme bedeliyle. Ödün, her işlemin kendi kararını ve kendi testini gerektirmesi.",
+      "followups": [
+        "Bölünme sırasındaki davranışı nasıl test edersin?",
+        "Gecikme bu resimde nerede yer alır?"
+      ],
+      "redflags": [
+        "Tüm sistem için tek bir etiketle cevap verir",
+        "CAP'in sonsuza kadar iki seçmek anlamına geldiğini söyler"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "How to do distributed locking",
+      "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "source": "Martin Kleppmann",
+      "why": "Lease'ler, fencing token'ları ve zamanlama varsayımlarının neden önemli olduğu üzerine en açık açıklama."
+    },
+    {
+      "kind": "docs",
+      "title": "Consistency models",
+      "url": "https://jepsen.io/consistency",
+      "source": "Jepsen",
+      "why": "Mülakatçıların adlandırdığı modeller için kesin, kısa tanımlar; analizlere bağlantılarla."
+    },
+    {
+      "kind": "docs",
+      "title": "High Availability, Load Balancing, and Replication",
+      "url": "https://www.postgresql.org/docs/current/high-availability.html",
+      "source": "PostgreSQL docs",
+      "why": "Gerçek bir replike veritabanının gecikme, dayanıklılık ve failover arasında nasıl denge kurduğunu gösterir."
+    },
+    {
+      "kind": "book",
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann",
+      "why": "Replikasyon, partitioning ve konsensüs üzerine bölümler bu modülü derinlemesine kapsar."
+    }
+  ]
+}

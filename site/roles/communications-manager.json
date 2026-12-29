@@ -1,0 +1,339 @@
+{
+  "id": "communications-manager",
+  "title": "Communications Manager",
+  "also": [
+    "PR Manager",
+    "Head of Communications",
+    "Corporate Communications Lead"
+  ],
+  "line": "Decides what the public hears, when, and from whom, and makes sure every statement is true.",
+  "real": "They are not hiring someone who writes nice press releases. They want a person who can sit in a room with lawyers, engineers and a chief executive, find out what is actually known, and then say less than everyone wants, without saying anything false.",
+  "levels": {
+    "junior": "Writes and checks drafts for a spokesperson. Keeps a fact log up to date, checks every number against its source, and tracks who has approved which version. Learns the sign-off chain before writing a word.",
+    "mid": "Owns the message for one product or area, and runs the approval chain for it. Prepares spokespeople with likely questions, and decides which statements need legal review. Keeps internal and external versions consistent.",
+    "senior": "Owns the reputation risk of the company. Decides what the chief executive says in public, when to stay silent, and when to correct an error fast. Sets how quickly the company answers, and accepts that some answers come before everything is known."
+  },
+  "rounds": [
+    {
+      "name": "Crisis case",
+      "tests": "How you act in the first two hours, before all facts are known, and what you refuse to say.",
+      "prepare": "Practise a holding statement for a data leak in fifteen minutes. Then say which three facts you would confirm first and who confirms them."
+    },
+    {
+      "name": "Spokesperson prep",
+      "tests": "Whether you can get a nervous executive to answer one question without adding a second fact.",
+      "prepare": "Write the three hardest questions a journalist could ask. For each, write a two-sentence answer and the sentence you will never say."
+    },
+    {
+      "name": "Working with legal",
+      "tests": "How you get a fast legal review without losing a fact in the middle of the night.",
+      "prepare": "Bring legal a table, not a draft. Show what is known, who confirmed it, and which sentence depends on which fact."
+    },
+    {
+      "name": "Conflict with product",
+      "tests": "How you hold a notice date when product wants to stay quiet about a bug it is still fixing.",
+      "prepare": "Prepare a case where product wanted to delay a notice. Say what you brought them, and what changed in the final text."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Time to first statement",
+      "how": "Hours from the moment the company is aware of an incident to its first public statement, counted on the clock, not in working days.",
+      "trap": "Starting the clock at the time of the attack instead of at awareness moves the deadline and misleads the whole team."
+    },
+    {
+      "name": "Facts confirmed",
+      "how": "Rows in the fact table with a named confirmer, divided by all rows, at a given hour.",
+      "trap": "A high share at noon can hide that the one fact that matters most is still unconfirmed."
+    },
+    {
+      "name": "Affected share",
+      "how": "Customers whose data was in the leaked table, divided by all customers of the same period.",
+      "trap": "Dividing by the total customer base instead of the affected group makes the incident look smaller than it is."
+    },
+    {
+      "name": "Approval time",
+      "how": "Hours from the first draft to the final approved version, measured separately for each statement type.",
+      "trap": "Counting only the legal step hides the hours spent waiting for a fact that nobody has confirmed."
+    }
+  ],
+  "words": [
+    {
+      "term": "Holding statement",
+      "meaning": "A short, true statement that says what is known, what is being checked, and when the next update comes."
+    },
+    {
+      "term": "Embargo",
+      "meaning": "An agreement that a journalist will not publish information before a set time, in return for early access to it."
+    },
+    {
+      "term": "Spokesperson",
+      "meaning": "The person who speaks for the company in public, chosen for role and trust, not for job title alone."
+    },
+    {
+      "term": "Supervisory authority",
+      "meaning": "The public body that enforces data protection law in a country, such as a national data protection regulator."
+    },
+    {
+      "term": "Data subject",
+      "meaning": "The person whose personal data was affected. Under EU GDPR, they must be told directly when the risk to them is high."
+    },
+    {
+      "term": "Attribution",
+      "meaning": "Naming who said a sentence. Background or off-the-record speech changes what a journalist may print."
+    },
+    {
+      "term": "Off the record",
+      "meaning": "Information a journalist agrees not to print with a source's name. The rule must be agreed before the sentence, not after."
+    },
+    {
+      "term": "Correction",
+      "meaning": "A public fix to a published error. A quiet edit to a web page does not replace a correction the outlet publishes."
+    },
+    {
+      "term": "Fact log",
+      "meaning": "A shared table of every fact, its source, the time it was confirmed and who may repeat it."
+    },
+    {
+      "term": "Sign-off chain",
+      "meaning": "The named people who must approve each statement before it leaves the company, in a fixed order."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "A journalist asks about a social media rumour that our app leaked user data. What do you do?",
+      "listening": "Checks internal facts before answering, and never denies what is not yet known.",
+      "answer": "I do not confirm or deny the rumour yet. I first check two things in our own systems: whether the security team has an incident open, and what the logs show. Then I tell the journalist that we are looking into the report and that we will respond by a stated time. I do not say that no data was leaked if I have not seen the logs, because that sentence is the one that gets quoted when a leak is later confirmed. If the security team already has an incident open, I move to a holding statement and send it through the sign-off chain. I also tell the spokesperson what the journalist already has, so nobody is surprised in an interview. The reply to the journalist is short and true, and it always includes the time of the next update.",
+      "followups": [
+        "What if the journalist says they already have the file?",
+        "When do you tell the security lead about the call?"
+      ],
+      "redflag": "Denies the rumour before anyone has checked the logs."
+    },
+    {
+      "level": "junior",
+      "q": "What is the difference between a holding statement and a press release?",
+      "listening": "Knows that a holding statement buys time and makes no claims beyond what is confirmed.",
+      "answer": "A press release announces a decision or a result and invites coverage. A holding statement is different. It says that the company knows something happened, what it is checking, and when it will report again. It does not explain the cause, the number of people affected or who is at fault, because those facts are not proven yet. I write it so that every sentence is still true when the investigation ends. For example: we are aware of unauthorised access to one of our support systems, we are working with an independent forensic partner, and we will publish an update by 17:00 on Thursday. I avoid words like secure, contained and no evidence unless the security lead has said them to me in writing. A holding statement gets quoted for weeks, and every adjective becomes a promise.",
+      "followups": [
+        "Give me one word you would never use in a holding statement.",
+        "Who approves the statement before it goes out?"
+      ],
+      "redflag": "Uses a press release format and states a cause that nobody has confirmed."
+    },
+    {
+      "level": "junior",
+      "q": "What goes into a fact table during an incident, and who keeps it?",
+      "listening": "Names the columns, one owner, and the rule that only confirmed facts go into statements.",
+      "answer": "The fact table is the one place where the team agrees on what is true. Each row is one fact, with the time it was first known, the person or system that confirmed it, and whether we may say it publicly now. I keep one owner for the table, usually me, and I update it after every call with the security team. The rule is simple: a sentence goes into a statement only if its row says yes and names a confirmer. When the forensic partner changes a number, I do not overwrite the old one. I add a new row with the time, so we can show later which number we gave and when. That history protects us when a regulator asks what we knew and when we knew it.",
+      "followups": [
+        "What do you do when two sources disagree?",
+        "Who is allowed to read the table?"
+      ],
+      "redflag": "Keeps the facts scattered across chats and drafts, with no owner."
+    },
+    {
+      "level": "mid",
+      "q": "How do you prepare a chief executive for a live interview after a data incident?",
+      "listening": "Works from the likely questions, rehearses short answers, and agrees in advance what will not be said.",
+      "answer": "I start with the questions the interviewer will certainly ask, not the ones I would like. Usually that is what happened, who was affected, and whether the company is to blame. For each question I write a two-sentence answer that uses only confirmed facts. Then I run a rehearsal with the chief executive and one person who plays a sceptical journalist. The rehearsal is not about style. It is about the moment when the journalist asks for a number we do not have. We agree on the exact words for that moment, such as we will confirm the figure once the investigation is complete. I also agree what the executive will not discuss, for example the individual engineer, and I tell them why. Nobody leaves the room without the one sentence they must not say.",
+      "followups": [
+        "What if the interview is live on television?",
+        "How do you prepare someone who has done this before?"
+      ],
+      "redflag": "Spends the prep on the executive's tone and says nothing about facts."
+    },
+    {
+      "level": "mid",
+      "q": "Product wants to delay the customer notice until the bug fix ships. How do you respond?",
+      "listening": "Separates the timing of the fix from the timing of the notice, and uses the legal clock.",
+      "answer": "I separate two things. The fix is a product decision, and it has its own date. The notice is a legal and trust decision, and it does not wait for the fix. Under EU GDPR, the regulator must be told within 72 hours of the company becoming aware of the breach, unless the breach is unlikely to create a risk. When the risk to people is high, the affected people must also be told without undue delay. So I bring product a simple question: what do we tell customers today, with what we know? Usually the answer is enough for a first notice, which says what happened, what we are doing, and when the next update comes. I would rather send a short, true notice on time than a complete one after the regulator has already asked why we waited.",
+      "followups": [
+        "What if legal says the risk is low?",
+        "What do you do if product still refuses?"
+      ],
+      "redflag": "Agrees to hold the notice, because the product team owns the timing."
+    },
+    {
+      "level": "mid",
+      "q": "A spokesperson gave a wrong number in a live interview. What do you do, and how fast?",
+      "listening": "Corrects in the same channel and at the same speed, and does not wait for the story to fade.",
+      "answer": "I act within the hour. First I check the record: the interview, the transcript, and the exact sentence with the number. Then I send the outlet a correction in writing, with the correct number and the source for it. I ask them to correct the online version and the audio or video, because a quiet fix on one of them does not reach the people who heard the mistake. Then I brief the spokesperson, not to blame them, but so that the next interview starts with the corrected figure. Finally I update the fact log and check whether the same number appears in any other statement we have published. A correction is only useful if it reaches the same audience as the mistake, at about the same speed.",
+      "followups": [
+        "What if the outlet refuses to correct the transcript?",
+        "Who decides whether the mistake is worth a public note?"
+      ],
+      "redflag": "Waits until the next press cycle, or fixes only the company website."
+    },
+    {
+      "level": "senior",
+      "q": "When should the company stay silent about an incident?",
+      "listening": "Stays silent only with a written reason, and knows when silence is itself a message.",
+      "answer": "Silence is a choice, and it needs a reason we can write down. I stay quiet when there is nothing yet that a customer can act on, and when speaking would only spread a guess. I do not stay quiet when people are already at risk, when the press already has the facts, or when a legal clock is running. Under EU GDPR, the 72-hour clock to notify the regulator starts when we become aware, so we cannot use silence to wait for certainty. I also ask what fills the gap if we say nothing: a rumour, a competitor, or an employee posting on social media. My rule is to decide with the chief executive, record the reason in the decision log, and review that reason at a fixed time. The reason must hold up when a journalist, a regulator and a customer ask about it in the same week.",
+      "followups": [
+        "How do you handle an employee who is already posting about it?",
+        "What goes into the decision log?"
+      ],
+      "redflag": "Says silence is always safe or always transparent, with no test for either."
+    },
+    {
+      "level": "senior",
+      "q": "How do you make sure employees hear about an incident from us before they read about it?",
+      "listening": "Sequences internal and external messages, and gives managers something to say before the press does.",
+      "answer": "Employees are the first audience that can damage us by accident. If they read about the incident in the press before they hear it from us, they stop trusting the next message. I set one rule: the internal note goes out before any external statement, with the same facts and a line saying what is still unknown. Managers get a short brief and the three questions they will be asked at lunch. Customer-facing staff get the holding statement and a script for the calls they will take. I do not send the full timeline to everyone, because a timeline with a wrong detail spreads faster than an apology. Afterwards I check the internal pulse questions, such as whether people know where to send questions, because the answer tells me whether the message reached them.",
+      "followups": [
+        "What if the press calls an employee directly?",
+        "How do you keep the internal note from leaking?"
+      ],
+      "redflag": "Treats internal communication as a copy of the press statement sent later."
+    },
+    {
+      "level": "senior",
+      "q": "How would you show that the communications team is worth its cost to a chief financial officer?",
+      "listening": "Connects communication to decisions and to avoided cost, not to reach or impressions.",
+      "answer": "Reach and impressions are easy to count and hard to defend. I would tie the team's work to decisions and to costs that did not happen. For example, the number of statements that passed legal on the first review, the time from awareness to the first public statement, and the number of corrections we had to publish. Each of these has a cost: a late statement can add a regulator inquiry, a wrong number can trigger a retraction, and a slow approval can cost a sales cycle. I would also keep a short list of decisions where communications changed the outcome, such as a launch date moved after a risk review. I do not promise a return on investment. I show the finance team the costs we avoided and the assumptions behind them, and I ask them to challenge those assumptions.",
+      "followups": [
+        "Which of these numbers would you drop first, and why?",
+        "How do you estimate a cost that did not happen?"
+      ],
+      "redflag": "Measures success by press coverage or by social media reach only."
+    }
+  ],
+  "case": {
+    "title": "The data leak announcement",
+    "minutes": 40,
+    "brief": "Your company runs payroll software for 3,100 small businesses. On Monday at 08:10 the security team finds that a support database was read by someone outside the company. It holds names and email addresses of 41,200 employees. A national newspaper calls at 11:00 and needs a reply by 13:00. Legal wants the forensic report before any figure is published. The table is the fact log at 11:30.",
+    "table": {
+      "head": [
+        "Fact",
+        "Known since",
+        "Confirmed by",
+        "May we say it",
+        "Audience"
+      ],
+      "rows": [
+        [
+          "Unauthorised read of a support database",
+          "Mon 08:10",
+          "Security lead",
+          "Yes",
+          "Public and customers"
+        ],
+        [
+          "Access to the database stopped",
+          "Mon 08:25",
+          "Security lead",
+          "Yes",
+          "Public and customers"
+        ],
+        [
+          "Forensic partner has started work",
+          "Mon 09:30",
+          "Security lead",
+          "Yes",
+          "Public"
+        ],
+        [
+          "Names and emails of 41,200 employees",
+          "Mon 10:40",
+          "Forensic draft only",
+          "No, until confirmed",
+          "Internal only"
+        ],
+        [
+          "About 2,300 of 3,100 customers affected",
+          "Mon 10:40",
+          "Forensic draft only",
+          "No, until confirmed",
+          "Customers only"
+        ],
+        [
+          "Passwords or bank details exposed",
+          "Not known",
+          "Nobody",
+          "No",
+          "Nobody yet"
+        ]
+      ]
+    },
+    "ask": "Write the holding statement you would send to the newspaper by 13:00, and name the fact-log row behind each sentence.",
+    "points": [
+      "Sends a holding statement before 13:00 and states when the next update comes, at a set time.",
+      "Keeps the 41,200 employee figure and the 2,300 customer figure out of the statement until they are confirmed.",
+      "Notes that the company handles this data for its customers: it must tell them without undue delay, and their own 72-hour clock follows.",
+      "Does not describe the cause or call it a hack before the forensic partner has reported.",
+      "Calls the journalist back and explains the scope, instead of sending only a written line.",
+      "Names one owner for the fact table and updates it after each confirmation, not after each draft."
+    ],
+    "model": "I call the journalist before 13:00 and send three sentences in writing. This morning we found unauthorised access to one of our support databases: that is the 08:10 row. We stopped the access at 08:25, and a forensic partner is now investigating with us: that is the second and the third row. We are informing our customers directly and will publish an update at 17:00 on Tuesday. The 41,200 employees and the 2,300 customers stay out. They exist only in a forensic draft, and a number that changes later becomes the story. I say nothing about passwords or bank details, because nobody has confirmed either answer. If the journalist asks, I say that we do not know yet. The other clock is legal. We handle this data for our customers, so under Article 33 of the EU GDPR we must tell them without undue delay, and each of them then has 72 hours to notify the regulator. So the customer notice goes out today, before the article does, and legal owns it. After each confirmation I add a row to the fact log. Later it shows that every sentence we published was one we could prove at the time.",
+    "trap": "Many candidates publish the headcount because the journalist asked for it, even though the figure is still a draft."
+  },
+  "proof": [
+    "One past incident you handled, from your own work: the first holding statement, the facts you had at that hour, and the one fact you withheld and why.",
+    "A spokesperson brief for a product launch, with the three hardest questions, the two-sentence answers and the sentence you would never say.",
+    "A fact log or timeline you built for a real event, with names removed, showing the times, the sources and any correction you published."
+  ],
+  "ai": {
+    "helps": "AI drafts a first version of a holding statement in seconds and checks it for words that promise too much, such as secure or no evidence. It can also turn a long email thread into a clean fact table.",
+    "breaks": "AI invents a timeline or a cause when facts are missing, and it writes with confidence about things nobody has confirmed. It does not know that legal rejected a sentence yesterday.",
+    "prompt": "You are a crisis communications adviser who checks statements for claims the company cannot yet support.\n\nContext: our company is [what it does, for whom]. The incident happened at [time] and the company became aware at [time]. The facts we have so far are below, with columns for known since, confirmed by and may we say it: [paste the fact table].\n\nA journalist asked [question] and needs an answer by [time].\n\nDo this in order:\n1. Quote every sentence in my draft that goes beyond a row marked as confirmed.\n2. Rewrite each quoted sentence so that it states only what is confirmed, and name the row that supports it.\n3. Flag every word that promises more than we know, such as secure, contained or no evidence.\n4. Give the date and time of any regulator deadline, counted from the awareness time, and name the law that sets it.\n\nIf a fact or a deadline is missing, ask me. Do not invent a cause, a number or a legal rule.",
+    "check": [
+      "Compare each flagged sentence with its row in the fact table, and reject any sentence without a named confirmer.",
+      "Confirm the regulator deadline yourself in the legal text, because a model may count from the wrong event.",
+      "Read the rewritten statement aloud as a journalist would, and check whether it answers the question that was asked."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Who signs off a statement, and how long does that take on a bad night?",
+      "why": "If nobody can name the chain, every statement waits for whoever answers the phone first."
+    },
+    {
+      "q": "Which fact did the company get wrong in public, and how was it corrected?",
+      "why": "A team that can name its last error corrects quickly and keeps the trust of its journalists."
+    },
+    {
+      "q": "When legal and communications disagree, who decides, and when did that last happen?",
+      "why": "The answer shows whether communications has real authority or only writes what legal approves."
+    }
+  ],
+  "plan": [
+    "Day 1: read the company's last published statement about an incident, and note every sentence that later proved wrong or incomplete.",
+    "Day 2: write a holding statement for a data leak in 120 words, then check each sentence against a fact you could prove.",
+    "Day 3: build a fact table for the same case, with known since, confirmed by, may we say it and audience as columns.",
+    "Day 4: prepare one spokesperson for a hard interview: three questions, two-sentence answers, and the one thing not to say.",
+    "Day 5: explain the 72-hour rule and its start point aloud to someone outside the field, and check that they can repeat it back."
+  ],
+  "own": {
+    "line": "You learn to find what is known in a crisis, and to say less than everyone wants without saying anything false.",
+    "take": [
+      { "skill": "Crisis fact log", "use": "When something goes wrong in your own product, write each fact with its time and source in one shared note, and mark what is still unknown." },
+      { "skill": "Write a holding statement", "use": "Prepare a three-line holding statement for your own app: what happened, what you are checking, and when the next update comes." },
+      { "skill": "Keep unconfirmed numbers out", "use": "Never publish a count while it is still a draft; say it is being checked and give the day you will confirm it." }
+    ],
+    "gap": "A company has lawyers and a chief executive who decide what is said. This job does not teach you to carry that call alone.",
+    "business": ["consulting", "content-studio"],
+    "first": "Write a holding statement for one thing that could go wrong with your own project, such as a late order, and save it for that day."
+  },
+  "sources": [
+    {
+      "title": "Article 33 GDPR, Notification of a personal data breach to the supervisory authority",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/33",
+      "evidence": "not later than 72 hours after having become aware of it",
+      "why": "Sets the 72-hour clock that starts when the company becomes aware, not when the breach happened."
+    },
+    {
+      "title": "Article 34 GDPR, Communication of a personal data breach to the data subject",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/34",
+      "evidence": "the controller shall communicate the personal data breach to the data subject without undue delay",
+      "why": "Names the case where affected people must be told directly, which a press notice does not replace."
+    },
+    {
+      "title": "CIPR Code of Conduct",
+      "url": "https://www.cipr.co.uk/CIPR/About_Us/Governance_/CIPR_Code_of_Conduct.aspx",
+      "evidence": "Delivering work competently: that is, in a timely, cost-effective, appropriate and thoughtful manner",
+      "why": "Shows the professional standard for timing and care that a communications manager is held to."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "why": {
+    "problem": "A trade pipeline can show no errors and still give a wrong daily report. Without the right signals, you learn about it late, when a user complains.",
+    "fix": "Metrics, logs and traces show what the system is doing now. Freshness and completeness checks catch old or missing data, even when every job succeeds.",
+    "useWhen": [
+      "Alerting on errors from an order API",
+      "Checking that a data pipeline is fresh and complete",
+      "Finding the slow step inside one request",
+      "Watching Kafka consumer lag"
+    ]
+  },
+  "picture": {
+    "title": "How a service reports its health",
+    "steps": [
+      {
+        "label": "Service exposes metrics",
+        "note": "The service or batch job serves a /metrics endpoint.",
+        "icon": "app"
+      },
+      {
+        "label": "Prometheus pulls data",
+        "note": "Prometheus reads each target on a fixed schedule.",
+        "icon": "db"
+      },
+      {
+        "label": "Rules check the numbers",
+        "note": "Recording and alert rules compare results with limits.",
+        "icon": "gear"
+      },
+      {
+        "label": "Alertmanager routes alerts",
+        "note": "Warnings go to chat. Page-level alerts go to on-call.",
+        "icon": "bell"
+      },
+      {
+        "label": "Logs and traces explain",
+        "note": "After an alert, logs and traces show the cause.",
+        "icon": "search"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A metric is like a car speedometer",
+    "text": "A speedometer and a fuel gauge show numbers that change over time. You learn your speed by comparing two odometer readings, which is what rate does for a counter. The analogy stops working because a car dashboard does not sample every 30 seconds.",
+    "icon": "chart"
+  },
+  "cheat": [
+    {
+      "q": "What is the difference between metrics, logs and traces?",
+      "a": "Metrics show how much and how often, so use them for alerts. Logs show what happened. Traces show where the time went in one request."
+    },
+    {
+      "q": "Why must you not put a user ID in a metric label?",
+      "a": "Each unique label value makes a new series. User IDs have too many values, so memory can grow without limit. Put IDs in logs or traces."
+    },
+    {
+      "q": "Why do you query a counter with rate?",
+      "a": "A counter only goes up and holds a total since start. rate gives the per-second increase over a window. increase gives the total over a window."
+    },
+    {
+      "q": "How do you get p95 latency across many pods?",
+      "a": "Sum the histogram buckets by le, then call histogram_quantile once. Averaging the p95 of each pod does not give the p95 of the service."
+    },
+    {
+      "q": "How do you catch a pipeline that is healthy but wrong?",
+      "a": "Uptime cannot see stale or partial data. Add a freshness SLI, the time since the last successful load, and a completeness SLI, rows loaded against rows expected."
+    },
+    {
+      "q": "What is an error budget?",
+      "a": "The allowed failure: one minus the SLO, multiplied by the window. A 99.9 percent SLO over 30 days allows about 43.2 minutes of failure."
+    },
+    {
+      "q": "How should a burn-rate alert work?",
+      "a": "It pages when the budget is spent fast enough to run out soon. Use two windows, such as 1 hour and 5 minutes, so a brief spike does not page."
+    }
+  ],
+  "remember": "Metrics tell you that something is wrong, logs tell you what happened, and traces tell you where the time went."
+}

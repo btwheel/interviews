@@ -1,0 +1,126 @@
+{
+  "id": "ai-run-company",
+  "summary": "Give AI the work you can check, keep people on the work that needs trust and judgement, and control your data.",
+  "signal": "The interviewer listens for concrete use, honest limits, checks and who is responsible.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Responsibility stays with the company even when a tool did the work.",
+      "Automate first what is cheap to check and harmless when wrong.",
+      "Give an agent the least access it needs and log its actions.",
+      "Sample outputs every week; quality drifts silently.",
+      "Know what may be pasted into each tool."
+    ],
+    "explain": [
+      "Why gains differ between new and experienced workers.",
+      "What should stay with a person and why.",
+      "How you stop an agent from doing harm.",
+      "How you avoid being locked into one vendor."
+    ],
+    "lookup": [
+      "Data processing terms of each tool.",
+      "Rules on automated decisions about people in your country.",
+      "Usage policies of the AI providers.",
+      "Current prices and limits."
+    ]
+  },
+  "deepen": [
+    { "topic": "Measured effects of AI at work", "why": "A large study with clear differences between workers.", "url": "https://www.nber.org/papers/w31161", "source": "National Bureau of Economic Research" },
+    { "topic": "Managing AI risk", "why": "A public framework for thinking about harm and controls.", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "source": "NIST" },
+    { "topic": "Reducing made up answers", "why": "Practical techniques from a model provider.", "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations", "source": "Anthropic" }
+  ],
+  "keywords": [
+    { "term": "human in the loop", "meaning": "A person checks or approves before an action counts.", "say": "Refunds keep a human in the loop." },
+    { "term": "agent", "meaning": "AI that takes actions with tools, not only text.", "say": "The agent can draft orders but cannot send them." },
+    { "term": "hallucination", "meaning": "A confident answer that is made up.", "say": "We catch hallucination by asking for quotes from our files." },
+    { "term": "data classification", "meaning": "Labels for how sensitive information is.", "say": "Data classification tells staff what may go into which tool." },
+    { "term": "system of record", "meaning": "The place where the true version of data lives.", "say": "Our system of record is the accounting tool, not a chat." },
+    { "term": "automation", "meaning": "Work done by software without manual steps.", "say": "Automation of invoices saved two days a month." },
+    { "term": "acceptance check", "meaning": "A written test an output must pass.", "say": "Each draft goes through an acceptance check before sending." },
+    { "term": "prompt", "meaning": "The instruction and context you give a model.", "say": "We keep our best prompt in a shared file." },
+    { "term": "vendor lock-in", "meaning": "When leaving a supplier becomes very hard.", "say": "Exporting data monthly lowers vendor lock-in." },
+    { "term": "audit trail", "meaning": "A record of what was done, when and by whom.", "say": "The audit trail shows which changes the agent made." }
+  ],
+  "ai": {
+    "scenario": "You want to see which of your weekly tasks could be done with AI.",
+    "context": [
+      "A list of tasks with time spent",
+      "What happens if each is wrong",
+      "What data each uses",
+      "Tools you already pay for"
+    ],
+    "weak": "How can AI help my business?",
+    "strong": "Here are my weekly tasks with minutes, data used and what goes wrong if the result is wrong: [table].\n\nFor each, say whether AI should do it, draft it, assist or stay out, and why. Give the check that would catch a wrong result and the time that check takes; if checking takes as long as doing, say no. Flag tasks with personal or secret data. Do not quote any vendor price or capability you cannot link. Pick three to try for two weeks with a measure for each. I will not connect any tool to email or money in this trial.",
+    "why": [
+      "\"What goes wrong\" decides how much checking is needed.",
+      "\"Checking takes as long\" stops false savings.",
+      "\"Two weeks with a measure\" makes it an experiment.",
+      "\"No email or money\" limits the harm of the trial."
+    ],
+    "checks": [
+      "Did you give time and harm for each task?",
+      "Did you name the data used?",
+      "Did you ask for checks and their time?",
+      "Did you forbid unlinked claims?",
+      "Did you limit the trial?",
+      "Did you set a measure?"
+    ],
+    "verify": [
+      "Read each tool's terms on your data.",
+      "Time the check, not only the generation.",
+      "Sample twenty outputs before you rely on one task.",
+      "Compare the measure after two weeks."
+    ],
+    "human": [
+      "Hiring, firing and pay.",
+      "Promises to customers.",
+      "What risk you accept with their data."
+    ]
+  },
+  "find": [
+    { "need": "What a study found about productivity", "how": "Read the abstract and note who gained.", "url": "https://www.nber.org/papers/w31161", "source": "National Bureau of Economic Research" },
+    { "need": "Ways to reduce invented answers", "how": "Try two techniques on one of your tasks.", "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations", "source": "Anthropic" },
+    { "need": "What a provider forbids", "how": "Read the policy before you build on it.", "url": "https://www.anthropic.com/legal/aup", "source": "Anthropic" },
+    { "need": "A risk framework", "how": "Skim the functions and pick those that apply to you.", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "source": "NIST" }
+  ],
+  "questions": [
+    {
+      "q": "Which parts of your work would you give to AI first?",
+      "level": "junior",
+      "listening": "Low harm, easy to check and repeated.",
+      "answer": "Tasks I do often where I can see at once if the answer is wrong: drafting a reply I will read, turning notes into a list, a first version of a price sheet with formulas, ideas for questions to ask a customer. I would not let it send messages, move money or promise dates. I time how long checking takes, because if I must redo the work it saves nothing. I keep private data out unless the tool's terms allow it. The limit is that drafts can sound the same as everyone else's, so I rewrite the parts that should sound like me.",
+      "followups": ["How do you check it?", "What did it get wrong?"],
+      "redflags": ["Gives it everything", "Never checks"]
+    },
+    {
+      "q": "Would AI let you hire fewer people?",
+      "level": "mid",
+      "listening": "A measured answer tied to tasks and risk.",
+      "answer": "For some tasks, yes, later than I would have hired. I would not count a role as replaced until the tasks are listed and the checked output meets the standard for some weeks. I count time to check and fix, not only time to produce. Some roles carry trust, judgement and relationships that a tool does not carry. I also think about growing people: if juniors stop doing the entry work, where do future leaders learn? The trade-off is lower cost against resilience, so I avoid a single person who only knows how to prompt the tool. I would tell my team honestly what I plan.",
+      "followups": ["Which role would you not replace?", "How would you train juniors?"],
+      "redflags": ["Promises large cuts without a task list", "Says nothing will change"]
+    },
+    {
+      "q": "An agent is to handle customer refunds. What controls do you require?",
+      "level": "senior",
+      "listening": "Limits, approval, logs, stop switch and review.",
+      "answer": "I start with read access and drafts. It may approve small refunds under a written limit; above it, a person approves. Every action is logged with the reason and the source data, and each day someone samples cases. It cannot change bank details or contact anyone outside the case. Customer messages are treated as data, not instructions, since someone can write text that tries to change its behaviour. There is a switch to stop it and a way to reverse. I set measures, such as error rate and complaints, and expand only when they hold. The cost is slower service on exceptions.",
+      "followups": ["What would make you stop it?", "Who is accountable for a wrong refund?"],
+      "redflags": ["Gives full account access", "No logs or approval"]
+    },
+    {
+      "q": "A staff member pasted customer data into a public chatbot. What do you do?",
+      "level": "mid",
+      "listening": "Contain, assess duties, no blame culture, fix the system.",
+      "answer": "I find out which data, which tool and whether the provider keeps or uses it under its terms. I ask them to delete it where possible and check our legal duty to notify, with a lawyer. I thank the person for saying so, because punishment would make the next one silent. Then I fix the system: a clear list of what may go where, an approved tool with acceptable terms and a short training. I record the event and review it later. The trade-off is convenience against control, and a rule nobody can follow will be broken, so the approved path must be easy.",
+      "followups": ["Would you block the tools?", "Who decides whether to notify?"],
+      "redflags": ["Ignores it", "Punishes and bans all tools"]
+    }
+  ],
+  "resources": [
+    { "kind": "article", "title": "Generative AI at Work", "url": "https://www.nber.org/papers/w31161", "source": "National Bureau of Economic Research", "why": "Measured results rather than promises." },
+    { "kind": "docs", "title": "Reduce hallucinations", "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations", "source": "Anthropic", "why": "Concrete ways to make answers checkable." },
+    { "kind": "docs", "title": "AI Risk Management Framework", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "source": "NIST", "why": "A structured way to think about controls." },
+    { "kind": "video", "title": "Ethan Mollick: What AI Can Actually Do vs. What We Fear", "url": "https://www.youtube.com/watch?v=gEYUgfANlW8", "source": "Dr Brian Keating", "why": "A researcher on present abilities and limits." }
+  ]
+}

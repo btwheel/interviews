@@ -1,0 +1,71 @@
+{
+  "oneLine": "A skill is a folder of one repeated procedure, with its own rules and templates, loaded only when a task needs it.",
+  "know": [
+    "The description is what the assistant reads to decide whether to use it.",
+    "The body and reference files load only when a step needs them.",
+    "A skill is not a longer prompt; it needs steps that repeat."
+  ],
+  "learn": [
+    "Write the description with the words a colleague would type.",
+    "Keep one voice file that every writing skill points to.",
+    "Read the whole folder, including scripts, before sharing it.",
+    "Test on last month's data and check the period in the output."
+  ],
+  "why": {
+    "problem": "A monthly report is built from a prompt pasted each time. Someone forgets a step, the tone drifts, and last month's figures appear in this month's report.",
+    "fix": "The procedure lives in one skill folder with its template and voice file. It reads the export at run time and prints the period, so stale data shows at once.",
+    "useWhen": [
+      "A procedure repeats every week or month",
+      "Several tasks need the same tone or template",
+      "Sharing a workflow with a colleague",
+      "Reviewing a skill downloaded from elsewhere"
+    ]
+  },
+  "flow": {
+    "title": "How a skill gets used",
+    "steps": [
+      { "label": "Folder", "note": "SKILL.md holds the procedure, with templates and scripts beside it", "icon": "doc" },
+      { "label": "Startup", "note": "Only the name and description load at first", "icon": "clock" },
+      { "label": "Match", "note": "A request that fits the description triggers the skill", "icon": "search" },
+      { "label": "Load", "note": "The body loads, and reference files load when a step needs them", "icon": "code" },
+      { "label": "Check", "note": "Output is verified against the export before it is used", "icon": "check" }
+    ]
+  },
+  "remember": "A skill is worth building when a procedure repeats, and its description decides whether it ever runs.",
+  "cheat": [
+    {
+      "q": "Why would a skill never run, even though it is installed?",
+      "a": "Its description probably names an internal idea that nobody types, so the assistant never matches it to a request. I would rewrite it to say what the skill produces and list the phrases a colleague would really use, then test it on three of those phrases."
+    },
+    {
+      "q": "What belongs in the main file, and what belongs elsewhere?",
+      "a": "The main file holds the steps and the rules that always apply. Long templates, examples and the brand voice go in separate files that load only when a step needs them. A bloated main file fills the context on every run, even when the skill is not needed."
+    },
+    {
+      "q": "Why should a skill's script write files in only one place?",
+      "a": "A script that overwrites files without asking can destroy work. I want it to write only where the procedure says, and to show what it will change in a test run first. Narrow write access keeps a mistake small and easy to undo."
+    },
+    {
+      "q": "When is a skill heavier than it needs to be?",
+      "a": "A skill adds files, structure and checks, which cost effort to maintain. If the task happens once, or has no steps and no output shape to check, a prompt is cheaper. I turn a prompt into a skill only when the same procedure keeps recurring."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic",
+      "url": "https://www.youtube.com/watch?v=CEvIs9y1uog",
+      "source": "AI Engineer",
+      "why": "Two Anthropic engineers explain packaging procedural knowledge so an agent can load it on demand.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "What are skills",
+      "url": "https://agentskills.io/what-are-skills",
+      "source": "Agent Skills",
+      "why": "The concept behind skills, and why they load in stages.",
+      "level": "deeper"
+    }
+  ]
+}

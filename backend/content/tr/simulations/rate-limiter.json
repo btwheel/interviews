@@ -1,0 +1,187 @@
+{
+  "id": "rate-limiter",
+  "kind": "algorithm",
+  "title": "200 isteği geçiren limiter",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Rafael, API platform",
+  "modules": [
+    "api-design",
+    "distributed-systems"
+  ],
+  "brief": "Limitimiz istemci başına dakikada 100 istek. Bir yük testi iki saniyede 200 istek gönderdi ve hepsi geçti. Limiter bir load balancer arkasında dört instance üzerinde çalışıyor. Nedenini bul ve algoritmayı düzelt.",
+  "files": [
+    {
+      "path": "limiter.ts",
+      "lang": "ts",
+      "code": [
+        "const WINDOW_MS = 60 * 1000",
+        "const LIMIT = 100",
+        "const counts = new Map<string, { window: number; count: number }>()",
+        "",
+        "export function allow(req: { headers: Record<string, string>; ip: string }, now = Date.now()): boolean {",
+        "  const key = req.headers['x-forwarded-for'] ?? req.ip",
+        "  const window = Math.floor(now / WINDOW_MS)",
+        "  const entry = counts.get(key)",
+        "  if (!entry || entry.window !== window) {",
+        "    counts.set(key, { window, count: 1 })",
+        "    return true",
+        "  }",
+        "  if (entry.count >= LIMIT) return false",
+        "  entry.count++",
+        "  return true",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Limiter'ı dört makinede çalışan bir program gibi oku. Hangi satırlar bir istemcinin bir dakikada 100'ü aşmasına izin veriyor, hangileri sınırsız büyüyor?",
+      "issues": [
+        {
+          "file": "limiter.ts",
+          "at": "const window = Math.floor(now / WINDOW_MS)",
+          "severity": "major",
+          "title": "Pencere kenarındaki bir patlama geçiyor",
+          "why": "Sayaç her dakika sınırında sıfırlanıyor. 0:59'da 100 istek ve 1:00'da 100 istek ikisi de geçer, yani yaklaşık iki saniyede 200 istek geçer.",
+          "fix": "Dakikada sıfırlanmak yerine sürekli dolan bir kayan limit kullan, örneğin bir token bucket."
+        },
+        {
+          "file": "limiter.ts",
+          "at": "const counts = new Map<string",
+          "severity": "blocker",
+          "title": "Her instance kendi sayar",
+          "why": "Load balancer arkasındaki dört instance'ın her biri istemci başına 100'e izin verir. İstekleri dört instance'a yayılan bir istemci dakikada 400'e kadar alabilir. Yük testinde her instance yaklaşık 50 istek gördü, bu yüzden hiçbiri reddetmedi.",
+          "fix": "Sayıları, her instance'ın atomik olarak okuduğu ve yazdığı bir depoda tut, örneğin bir script ile Redis."
+        },
+        {
+          "file": "limiter.ts",
+          "at": "counts.set(key, { window, count: 1 })",
+          "severity": "major",
+          "title": "Girdiler hiç silinmiyor",
+          "why": "Her yeni istemci bir girdi ekliyor ve eskileri silen hiçbir şey yok. Bellek, şimdiye kadar görülen her istemciyle büyür ve adresleri döndüren bir tarayıcı onu çabuk doldurur.",
+          "fix": "Bir pencere boyunca görülmemiş girdileri kaldır, ya da map boyutunu sınırla, ya da süresi dolan bir depo kullan."
+        },
+        {
+          "file": "limiter.ts",
+          "at": "const key = req.headers['x-forwarded-for'] ?? req.ip",
+          "severity": "blocker",
+          "title": "Anahtar, istemcinin ayarladığı bir header'dan geliyor",
+          "why": "Kod header'ın tamamını kullanıyor ve istemci içine istediği metni yazabilir. Her istekte bunu değiştiren bir istemci her seferinde yeni bir anahtar alır, dolayısıyla limit ona hiç uygulanmaz.",
+          "fix": "İstemcinin seçemeyeceği bir şeye göre anahtarla: doğrulanmış kullanıcı ya da API key. İstemci adresini yalnızca güvendiğimiz proxy'den oku."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Yayın bu gece ve ekip tek bir değişiklik istiyor. Hangisini onaylarsın?",
+      "options": [
+        {
+          "text": "Limiti dakikada 150'ye çıkar, patlamalar hata vermeden geçsin",
+          "verdict": "bad",
+          "why": "Test sonucunu gizler ve patlamaları yüzde 50 büyütür. Sorun sayı değil, algoritma ve sayımdır."
+        },
+        {
+          "text": "Şimdi bellekteki bir token bucket'a geç, sayıları sonra paylaşılan depoya taşı",
+          "verdict": "ok",
+          "why": "Pencere kenarındaki patlamayı düzeltir ve bu makul bir ilk adım. Ama her instance yine tek başına sayar, bu yüzden dört instance sorunu ikinci adıma kadar kalır."
+        },
+        {
+          "text": "Her instance'a 25 limit ver, dördü birlikte 100 etsin",
+          "verdict": "bad",
+          "why": "Bir istemcinin istekleri instance'lara eşit dağılmaz. Bazı istemciler 100'ün altında, bazıları üstünde alır ve hiçbir istemci gerçek bir limit görmez."
+        },
+        {
+          "text": "Bir token bucket'a geç ve sayılarını her instance'ın okuduğu paylaşılan bir depoda tut",
+          "verdict": "best",
+          "why": "Patlamayı, dört instance sayısını ve paylaşılan durumu tek bir değişiklikle düzeltir. Depo bir maliyet, ama değer."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "createLimiter'ı yaz: her anahtar için bir token bucket. Kapasiteye kadar bir patlamaya izin verir, sonra sabit bir hızla dolar.",
+      "file": "create-limiter.ts",
+      "exports": [
+        "createLimiter"
+      ],
+      "starter": [
+        "export function createLimiter(capacity: number, refillPerSecond: number, now: () => number) {",
+        "  const counts = new Map<string, { window: number; count: number }>()",
+        "  return {",
+        "    allow(key: string): boolean {",
+        "      const window = Math.floor(now() / 60000)",
+        "      const entry = counts.get(key)",
+        "      if (!entry || entry.window !== window) {",
+        "        counts.set(key, { window, count: 1 })",
+        "        return true",
+        "      }",
+        "      if (entry.count >= capacity) return false",
+        "      entry.count++",
+        "      return true",
+        "    },",
+        "  }",
+        "}"
+      ],
+      "solution": [
+        "export function createLimiter(capacity: number, refillPerSecond: number, now: () => number) {",
+        "  const buckets = new Map<string, { tokens: number; at: number }>()",
+        "  return {",
+        "    allow(key: string): boolean {",
+        "      const time = now()",
+        "      const bucket = buckets.get(key) ?? { tokens: capacity, at: time }",
+        "      const refilled = Math.min(capacity, bucket.tokens + ((time - bucket.at) / 1000) * refillPerSecond)",
+        "      const allowed = refilled >= 1",
+        "      buckets.set(key, { tokens: allowed ? refilled - 1 : refilled, at: time })",
+        "      return allowed",
+        "    },",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "Kapasiteye kadar olan bir patlama geçer",
+          "code": "let t = 0; const l = createLimiter(5, 1, () => t); const results = Array.from({ length: 6 }, () => l.allow('a')); eq(results, [true, true, true, true, true, false])"
+        },
+        {
+          "name": "Bir saniye sonraki ikinci bir patlama geçmez",
+          "code": "let t = 0; const l = createLimiter(100, 100 / 60, () => t); let first = 0; for (let i = 0; i < 100; i++) if (l.allow('a')) first++; t = 1000; let second = 0; for (let i = 0; i < 100; i++) if (l.allow('a')) second++; eq(first, 100); eq(second, 1)"
+        },
+        {
+          "name": "Token'lar zamanla geri gelir",
+          "code": "let t = 0; const l = createLimiter(2, 1, () => t); const r = []; r.push(l.allow('a'), l.allow('a'), l.allow('a')); t = 1000; r.push(l.allow('a'), l.allow('a')); eq(r, [true, true, false, true, false])"
+        },
+        {
+          "name": "Bucket hiçbir zaman kapasitesinden fazlasını tutmaz",
+          "code": "let t = 0; const l = createLimiter(3, 1, () => t); l.allow('a'); t = 100000; let n = 0; for (let i = 0; i < 10; i++) if (l.allow('a')) n++; eq(n, 3)"
+        },
+        {
+          "name": "İstemciler birbirinden bağımsızdır",
+          "code": "let t = 0; const l = createLimiter(1, 0, () => t); eq([l.allow('a'), l.allow('b'), l.allow('a')], [true, true, false])"
+        }
+      ],
+      "hints": [
+        "Bir token bucket, aynı anahtar için iki çağrı arasında neyi hatırlar?",
+        "Yeni bir anahtar dolu başlar. Son çağrıdan bu yana geçen süreye göre doldur ve asla kapasitenin üstüne çıkma."
+      ],
+      "note": "Token bucket, kapasiteye kadar bir patlamaya ve sonra sabit bir orana izin verir. Kapasite 100, dakikada 100 ise ilk dakika yine neredeyse 200 geçirebilir, o yüzden limit katıysa daha küçük bir kapasite seç. Bu kod tek bir süreci kapsar. Dört instance boyunca bucket'lar paylaşılan bir depoda yaşamalı ve kullanılmayan anahtarların üretimde tahliye edilmesi gerekir."
+    },
+    {
+      "type": "answer",
+      "say": "İstemci ekibi, limitlenen bir isteğin ne geri aldığını ve neden onu aldığını soruyor. Onlara ne dersin?",
+      "points": [
+        "500 değil 429 durumu, kısa bir mesajla",
+        "Tam saniye cinsinden bir Retry-After header'ı",
+        "Neden: limit kendi trafikleri üzerinde, bu bir hata değil",
+        "Hangi anahtarla limitlediğimiz ve neden değiştiremeyecekleri",
+        "Kodlarının ne yapması gerektiği: bekle, sonra backoff ile yeniden dene"
+      ],
+      "model": "Limitin üstündeki bir istek, kısa bir mesajla birlikte 429 durumu alır. Ayrıca tam saniye cinsinden bir Retry-After header'ı da alır. Bu, bir sonraki token'ın hazır olmasına kadar geçen süredir ve yukarı yuvarlanır. Limit kendi trafikleri üzerinde olduğu için bizim tarafımızda bir hata değil, istemcileri de 429'u bir başarısızlık değil bir bekleme olarak görmeli. Limiti, istemcinin gönderebildiği bir adrese göre değil API key'e göre uyguluyoruz, bu yüzden bir header'ı değiştirmek işe yaramaz. Lütfen jitter ile geri çekil ve verdiğimiz süreden sonra yeniden dene."
+    }
+  ],
+  "debrief": {
+    "strong": "Yük testini bir mekanizma listesine çevirir: pencere kenarı, dört sayaç, büyüyen map ve sahte üretilebilen anahtar. Yalnızca sayıyı değil, paylaşılan durumu düzelten değişikliği seçer.",
+    "weak": "Limiti yükseltir, ya da instance'lar arasında böler, ya da limiter'ın hangi anahtarı kullandığına bakmadan yeniden yazmaya başlar."
+  }
+}

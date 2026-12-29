@@ -1,0 +1,206 @@
+{
+  "id": "duplicate-events",
+  "kind": "debug",
+  "title": "İki e-posta ve çift puan",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Yusuf, ödemeler ve sadakat",
+  "modules": [
+    "queues-events",
+    "distributed-systems"
+  ],
+  "brief": "Bazı müşteriler puan e-postasını iki kez alıyor, birkaçı da çift puan kazanmış. Loglarda bir message id, bir işleme timeout'undan ve bir rebalance'tan sonra iki kez teslim edilmiş görünüyor. Bunun olmasına izin veren kod yolunu bul, sonra düzelt.",
+  "files": [
+    {
+      "path": "consumer.ts",
+      "lang": "ts",
+      "code": [
+        "type Event = { id: string; customerId: string; points: number }",
+        "",
+        "export async function handle(event: Event, db: Db, mail: Mail) {",
+        "  const seen = await db.processed.findOne({ id: event.id })",
+        "  if (seen) return",
+        "  await db.customers.update(event.customerId, { points: { increment: event.points } })",
+        "  await mail.send(event.customerId, 'Your points were updated')",
+        "  await db.processed.insert({ id: event.id })",
+        "}",
+        "",
+        "export async function consume(queue: Queue, db: Db, mail: Mail) {",
+        "  for await (const message of queue.messages()) {",
+        "    await handle(message.body, db, mail)",
+        "    await message.ack()",
+        "  }",
+        "}"
+      ]
+    }
+  ],
+  "logs": [
+    "09:14:02 INFO  consumer  claimed msg-7f3a from partition 4, attempt 1",
+    "09:14:32 WARN  consumer  processing timeout on msg-7f3a after 30 s, handler still running",
+    "09:14:33 INFO  consumer  rebalance: partition 4 moved to worker-b",
+    "09:14:33 INFO  consumer  claimed msg-7f3a from partition 4, attempt 2",
+    "09:14:35 INFO  points    cus_1042 balance 1200 -> 1450 (event msg-7f3a)",
+    "09:14:35 INFO  mail      sent 'Your points were updated' to cus_1042",
+    "09:14:36 INFO  points    cus_1042 balance 1450 -> 1700 (event msg-7f3a)",
+    "09:14:36 INFO  mail      sent 'Your points were updated' to cus_1042",
+    "09:14:36 INFO  consumer  ack msg-7f3a",
+    "09:20:05 INFO  consumer  ack msg-91c1",
+    "09:20:11 ERROR consumer  msg-91c2 failed, attempt 57: customer cus_9999 not found",
+    "09:20:12 WARN  consumer  partition 4 lag 380, no message acked since 09:20:05"
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Consumer'ı ve logları oku. Hangi satırlar tek bir olayın işini iki kez yapmasına izin veriyor, hangileri tek bir bozuk mesajı takılı kalmış bir kuyruğa çeviriyor?",
+      "issues": [
+        {
+          "file": "consumer.ts",
+          "at": "await db.processed.insert({ id: event.id })",
+          "severity": "blocker",
+          "title": "Olay en son, ayrı bir adımda kaydediliyor",
+          "why": "Puan ve e-posta, id kaydedilmeden önce tamamlanıyor. Worker yavaşlarsa ya da aradaki bir yerde durursa broker olayı yeniden teslim eder. Henüz bir kayıt olmadığı için iş ikinci kez çalışır.",
+          "fix": "Olay id'sini ve puanı tek bir veritabanı transaction'ında kaydet. İkisi de ya var olur ya da hiçbiri olmaz."
+        },
+        {
+          "file": "consumer.ts",
+          "at": "const seen = await db.processed.findOne({ id: event.id })",
+          "severity": "blocker",
+          "title": "Önce kontrol, sonra insert atomik değil",
+          "why": "Rebalance'tan sonra iki teslimat aynı anda çalışabilir. İkisi de seen değerini boş okur ve ikisi de puan ekler. Log, msg-7f3a için iki bakiye değişikliği gösteriyor.",
+          "fix": "Insert'i kontrol haline getir: olay id'sine unique insert yalnızca bir teslimatta başarılı olur."
+        },
+        {
+          "file": "consumer.ts",
+          "at": "await db.customers.update(event.customerId, { points: { increment: event.points } })",
+          "severity": "major",
+          "title": "Bakiye, olay başına kayıt olmadan yerinde değiştiriliyor",
+          "why": "Bir replay puanı yeniden ekler ve hangi olayların bakiyeyi oluşturduğunu hiçbir şey göstermez. Destek, gerçek bir çiftleme ile replay'i ayıramaz.",
+          "fix": "Olay id'si başına bir ledger satırı yaz. Bakiyeyi ledger'dan hesapla ya da aynı transaction'da bu satırla birlikte güncelle."
+        },
+        {
+          "file": "consumer.ts",
+          "at": "await handle(message.body, db, mail)",
+          "severity": "major",
+          "title": "Her zaman başarısız olan bir mesaj partition'ını tıkar",
+          "why": "Handle hata fırlatınca döngü ack olmadan durur ve broker aynı mesajı hemen yeniden gönderir. Silinmiş bir müşteriye ait mesaj her seferinde başarısız olur ve partition 4'teki arkasındaki her olayı bekletir.",
+          "fix": "Denemeleri say ve birkaç denemeden sonra mesajı bir dead-letter kuyruğuna gönder ki partition ilerlesin."
+        }
+      ],
+      "clean": [
+        {
+          "file": "consumer.ts",
+          "at": "await message.ack()",
+          "why": "İşten sonra ack vermek doğru. Erken ack, worker durduğunda olayı kaybettirir. Tekrar bedeli ödenir, o yüzden handler bir tekrarı atlatabilmeli."
+        },
+        {
+          "file": "consumer.ts",
+          "at": "for await (const message of queue.messages()) {",
+          "why": "Bir consumer, bir partition'ı sırayla okur. Bu kısım doğru. Sorunlar bir hatadan ya da tekrardan sonra olanlarda."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Destek, bir sonraki promosyondan önce çiftlerin kalkmasını istiyor. Broker satıcısı bir anahtar sunuyor. Ne yaparsın?",
+      "options": [
+        {
+          "text": "Broker'da tam bir kez teslimatı aç ve handler'a dokunma",
+          "verdict": "bad",
+          "why": "Handler ayrıca mail servisini çağırıyor ve veritabanına yazıyor. Broker bu çağrıların bir kez çalışmasını sağlayamaz, o yüzden çiftler kalır."
+        },
+        {
+          "text": "Olay id'sini puanla aynı transaction'da, unique bir kısıtlama altında yaz",
+          "verdict": "best",
+          "why": "Insert'i yalnızca bir teslimat kazanabilir ve çökme id'yi puanla birlikte geri alır. Broker ne yaparsa yapsın bu geçerli."
+        },
+        {
+          "text": "İşlenmiş id'lerin listesini bellekte tut, aynı süreçteki tekrar atlansın",
+          "verdict": "ok",
+          "why": "Bazı tekrarları durdurur, ama liste yeniden başlatmada kaybolur ve worker'lar arasında paylaşılmaz. Rebalance durumu yine geçer."
+        },
+        {
+          "text": "Önce her mesajı ack et, sonra işi yap. Böylece çökme işi tekrarlatamaz",
+          "verdict": "bad",
+          "why": "Ack'ten sonra bir çökme işi kalıcı olarak kaybettirir. Yani çift kayıttan kurtulur, karşılığında puan ve e-posta kaybedersin."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "createHandler'ı yaz. İki kopya aynı anda çalışsa bile her olay bir kez uygulansın ve iş başarısız olursa id serbest bırakılsın ki yeniden deneme çalışabilsin.",
+      "file": "handler.ts",
+      "exports": [
+        "createHandler"
+      ],
+      "starter": [
+        "type Store = {",
+        "  insertIfAbsent(id: string): Promise<boolean>",
+        "  remove(id: string): Promise<void>",
+        "}",
+        "",
+        "export function createHandler<E extends { id: string }>(store: Store, apply: (event: E) => Promise<void>) {",
+        "  return async function handle(event: E): Promise<void> {",
+        "    await apply(event)",
+        "    await store.insertIfAbsent(event.id)",
+        "  }",
+        "}"
+      ],
+      "solution": [
+        "type Store = {",
+        "  insertIfAbsent(id: string): Promise<boolean>",
+        "  remove(id: string): Promise<void>",
+        "}",
+        "",
+        "export function createHandler<E extends { id: string }>(store: Store, apply: (event: E) => Promise<void>) {",
+        "  return async function handle(event: E): Promise<void> {",
+        "    if (!(await store.insertIfAbsent(event.id))) return",
+        "    try {",
+        "      await apply(event)",
+        "    } catch (error) {",
+        "      await store.remove(event.id)",
+        "      throw error",
+        "    }",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "İki paralel teslimat bir kez uygulanır",
+          "code": "const ids = new Set(); const store = { async insertIfAbsent(id) { await sleep(1); if (ids.has(id)) return false; ids.add(id); return true }, async remove(id) { ids.delete(id) } }; const applied = []; const h = createHandler(store, async (e) => { applied.push(e.id); await sleep(5) }); await Promise.all([h({ id: 'e1' }), h({ id: 'e1' })]); eq(applied, ['e1'])"
+        },
+        {
+          "name": "Başarısız uygulama yeniden denenebilir",
+          "code": "const ids = new Set(); const store = { async insertIfAbsent(id) { await sleep(1); if (ids.has(id)) return false; ids.add(id); return true }, async remove(id) { ids.delete(id) } }; let calls = 0; const h = createHandler(store, async () => { calls++; if (calls === 1) throw new Error('db down') }); await h({ id: 'e2' }).catch(() => {}); await h({ id: 'e2' }); eq(calls, 2)"
+        },
+        {
+          "name": "Başarıdan sonraki replay hiçbir şey yapmaz",
+          "code": "const ids = new Set(); const store = { async insertIfAbsent(id) { await sleep(1); if (ids.has(id)) return false; ids.add(id); return true }, async remove(id) { ids.delete(id) } }; let calls = 0; const h = createHandler(store, async () => { calls++ }); await h({ id: 'e3' }); await h({ id: 'e3' }); eq(calls, 1)"
+        },
+        {
+          "name": "Hata çağırana ulaşır",
+          "code": "const ids = new Set(); const store = { async insertIfAbsent(id) { await sleep(1); if (ids.has(id)) return false; ids.add(id); return true }, async remove(id) { ids.delete(id) } }; const h = createHandler(store, async () => { throw new Error('boom') }); let message = ''; try { await h({ id: 'e4' }) } catch (e) { message = e.message } eq(message, 'boom')"
+        }
+      ],
+      "hints": [
+        "Hangi adım bir kez olmalı, hangi adım yeniden denenebilir?",
+        "Önce insert et ki ikinci teslimat geçemesin. İş başarısız olduğunda neyin geri alınması gerekir?"
+      ],
+      "note": "Bu taslağın mülakatta adını koyman gereken bir boşluğu var. İşlem insert'ten sonra, iş bitmeden durursa id kalır ve olay kaybolur. Üretimde insert ile puan tek bir veritabanı transaction'ını paylaşır ve e-posta bir outbox'tan gider."
+    },
+    {
+      "type": "answer",
+      "say": "Destek, müşterinin neden puan e-postasını iki kez aldığını soruyor. Müşteriye verebilecekleri cevabı yaz.",
+      "points": [
+        "Broker, tam bir kez değil, en az bir kez teslimat garantisi veriyor",
+        "Tekrar neden olur: ack öncesi bir timeout ya da rebalance",
+        "Neyi değiştirdik: her olay bizim tarafımızda bir kez uygulanıyor",
+        "Müşterinin hâlâ neyi görebileceği ve destek ekibinin sonra ne yapacağı"
+      ],
+      "model": "Mesaj broker'ımız her olayı en az bir kez teslim eder. Yani bir mesaj iki kez gelebilir. Örneğin bir worker yavaşlarsa ve broker mesajı başka bir worker'a verirse. Bu durumu daha önce kontrol etmemiştik, o yüzden bir müşteri puanı ve e-postayı iki kez alabilmişti. Artık her olay id'sini unique bir insert ile kaydediyoruz ve işi yalnızca ilk teslimat yapıyor. Puanın iki kez yazıldıysa, fazla puanı bugün kaldırırız, kazandığın puanlara dokunmayız."
+    }
+  ],
+  "debrief": {
+    "strong": "Logları bir zaman çizelgesi olarak okur, iki teslimatın aynı kontrolü aynı anda geçebileceğini görür ve belirtiyi değil kilidi düzeltir. Broker garantisini sade bir dille anlatır.",
+    "weak": "Bir broker ayarını açıp sorunu çözüldü sayar, handler'dan önce bir sleep ekler ya da çiftlemeye yol açan yolu bulmadan puanları elle iade eder."
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "quiz": [
+    {
+      "id": "java-reading-q1",
+      "q": "A @Configuration class has a @Bean method named accountClient(). Other beans call this method twice. What does Spring do?",
+      "options": [
+        "It creates a new client object on each call, because a method call always runs the method body",
+        "It returns the same singleton bean on each call, because the configuration class is proxied",
+        "It rejects the second call at compile time, because a @Bean method may only be called once",
+        "It runs the method only at compile time and copies the result into the class"
+      ],
+      "answer": 1,
+      "explain": "Spring makes a proxy of each @Configuration class (CGLIB). So a call to a @Bean method from inside the class is caught. The proxy returns the registered singleton. Option A describes a normal method call on an ordinary class. @Configuration changes that. Option C is wrong because Spring checks this at runtime, not at compile time. Option D is not a Spring mechanism.",
+      "concept": "Annotations and Spring DI"
+    },
+    {
+      "id": "java-reading-q2",
+      "q": "A @Scheduled method in OutboxService calls this.saveOutbox(row) directly. saveOutbox is annotated @Transactional and is in the same class. What happens?",
+      "options": [
+        "The transaction starts, because Spring intercepts every method call in the class",
+        "The saveOutbox method runs in a new thread, so the transaction is separate",
+        "No transaction starts for saveOutbox, because the call goes to the object directly and bypasses the proxy",
+        "Spring fails at startup and refuses to load OutboxService"
+      ],
+      "answer": 2,
+      "explain": "Transactions come from a proxy that wraps the bean. A call on this does not go through that proxy. So the transaction code never runs. The fix is to move saveOutbox into another bean. Option A is the common wrong belief. Option B is wrong because @Transactional does not change threads. Option D is wrong because the code compiles and starts. The bug is silent.",
+      "concept": "@Transactional and self-invocation"
+    },
+    {
+      "id": "java-reading-q3",
+      "q": "A producer sets enable.idempotence=true and acks=all. A network timeout causes a retry. Which statement is correct?",
+      "options": [
+        "Idempotence prevents duplicate records from producer retries in one producer session, but it does not make the database commit and the Kafka send atomic",
+        "Idempotence makes the database commit and the Kafka send atomic, so an outbox table is unnecessary",
+        "acks=all means the consumer has already processed the record when the producer gets the acknowledgement",
+        "Idempotent producers remove the need for idempotent consumers, because duplicates never reach a topic"
+      ],
+      "answer": 0,
+      "explain": "The broker removes retry duplicates from one producer session. It uses sequence numbers. It has no view of the database. acks=all means the in-sync replicas have the record. It does not mean a consumer ran. Consumers can still see duplicates. This happens after a crash and restart that loses the producer state. It also happens when a consumer retries a failed listener.",
+      "concept": "Kafka producers and listeners"
+    },
+    {
+      "id": "java-reading-q4",
+      "q": "A Netty event-loop thread calls a blocking AI API. Heartbeats from mobile clients start to time out. What is the cause and the fix?",
+      "options": [
+        "No cause: virtual threads make event loops non-blocking, so the call is harmless",
+        "The Kafka partition count is too low; increase partitions",
+        "Garbage collection pauses; set a larger heap with -Xmx",
+        "The blocking call holds the loop and delays PONG replies; move the outbound call to a virtual thread or another executor"
+      ],
+      "answer": 3,
+      "explain": "This is a known failure. AI assistant replies blocked the event loop. That caused missed PONGs. The fix was asynchronous outbound calls on virtual threads. A virtual thread only helps if the blocking call runs inside it. Options A, B and C do not match the symptom.",
+      "concept": "Virtual threads on Java 21"
+    },
+    {
+      "id": "java-reading-q5",
+      "q": "Code calls CompletableFuture.allOf(a, b).join() on a worker thread. What does join() do?",
+      "options": [
+        "Returns a new future immediately, without waiting for a or b",
+        "Waits for both futures without blocking the calling thread",
+        "Blocks the calling thread until both futures complete; a failure is rethrown as an unchecked CompletionException",
+        "Cancels both futures as soon as the first one fails"
+      ],
+      "answer": 2,
+      "explain": "join() blocks the thread. In TypeScript, await yields the thread instead. An exception from either future is wrapped in CompletionException. That exception is unchecked. allOf cancels nothing. Calling join() on a Netty event-loop thread blocks that loop. So this answer matters when a chat service blocks its event loop.",
+      "concept": "CompletableFuture"
+    },
+    {
+      "id": "java-reading-q6",
+      "q": "A project README builds with ./gradlew shadowJar. What is the purpose of the ./gradlew script?",
+      "options": [
+        "It downloads the Gradle version pinned in the repository, so the build runs the same way on any machine without a global install",
+        "It compiles Java source into native machine code",
+        "It starts a local Kafka broker for integration tests",
+        "It converts build.gradle.kts into a Maven pom.xml"
+      ],
+      "answer": 0,
+      "explain": "The Gradle wrapper pins the tool version in the repository. Native compilation and the Kafka broker have nothing to do with the wrapper. Gradle does not convert files to Maven. The wrapper is like a lockfile for the build tool itself.",
+      "concept": "Gradle and Maven layout"
+    },
+    {
+      "id": "java-reading-q7",
+      "q": "Which statement about record Deposit(String id, BigDecimal amount) and generic types is true?",
+      "options": [
+        "Generic type arguments are kept at runtime, so List<String> and List<Integer> are distinct runtime classes",
+        "The accessor for amount is getAmount(), as in a JavaBean",
+        "Deposit is mutable and does not generate equals",
+        "The record gets an amount() accessor and value-based equals, and generic arguments are erased at runtime"
+      ],
+      "answer": 3,
+      "explain": "Records generate a constructor, accessors without the get prefix, equals, hashCode and toString. Type arguments are erased. So both list types are java.util.List at runtime. Option A is the common mistake. Option B describes JavaBeans, not records. Option C is the opposite of what records guarantee. Their fields are final, and equals is generated.",
+      "concept": "Generics and records"
+    },
+    {
+      "id": "java-reading-q8",
+      "q": "An application declares interface OutboxRepository extends JpaRepository<Outbox, Long> {} with no method bodies. What happens at startup?",
+      "options": [
+        "Startup fails, because a repository needs a handwritten implementation class",
+        "Spring Data generates the implementation, including save, findAll and findById, from the interface type",
+        "Spring scans the class body for SQL strings and runs them",
+        "Only findById is available, because the other methods need explicit declarations"
+      ],
+      "answer": 1,
+      "explain": "Spring Data JPA makes a proxy implementation of the interface at startup. It gives the CRUD methods from JpaRepository. It also builds queries from method names. Option A describes how things worked before Spring Data. Option C has no basis in the framework. Option D is wrong, because all the inherited CRUD methods are available.",
+      "concept": "JPA repositories"
+    }
+  ],
+  "interview": [
+    {
+      "id": "java-reading-i1",
+      "level": "warm-up",
+      "q": "What is the difference between @Service and @Component in Spring, and does it change behaviour?",
+      "keyPoints": [
+        "Both register the class as a bean found by component scanning",
+        "@Service is a specialisation that signals the business layer to a reader; the container treats it like @Component",
+        "@Repository adds translation of persistence exceptions into Spring's DataAccessException hierarchy",
+        "The behaviour change comes from proxies such as @Transactional, not from the stereotype annotation itself",
+        "Constructor injection makes the dependencies visible in the class signature"
+      ],
+      "strongAnswer": "They behave the same at the container level. Both are component types, so component scanning finds them and registers them as beans. The difference is intent. A reader sees a Service as business logic, and a Repository as database access. A Repository also gets exception translation. So a JDBC or JPA error shows up as a Spring data-access exception, not a vendor-specific one. Behaviour changes come from other annotations on the bean. A @Transactional method on a service runs through a proxy. That is where you see the real differences. I would also use constructor injection, so the class shows what it needs in its signature.",
+      "followUps": [
+        "Where does exception translation happen for a @Repository bean?",
+        "How would you test a @Service that depends on a repository without starting Spring?"
+      ],
+      "mistakes": [
+        "Saying @Service enables transactions by itself",
+        "Saying @Component and @Service are different types at runtime and cannot be swapped"
+      ]
+    },
+    {
+      "id": "java-reading-i2",
+      "level": "core",
+      "q": "Walk through what happens when a @Transactional method throws a checked exception. What is the default, and how do you change it?",
+      "keyPoints": [
+        "Spring rolls back on RuntimeException and Error by default",
+        "A checked exception commits by default, so partial work stays in the database",
+        "rollbackFor = Exception.class (or the specific type) changes the rule for that method",
+        "noRollbackFor overrides for specific runtime exceptions",
+        "The rule applies only if the exception leaves the proxy; catching it inside the method prevents rollback"
+      ],
+      "strongAnswer": "By default, Spring rolls back only on unchecked exceptions. Those are RuntimeException and Error. A checked exception that leaves the method commits the transaction. That surprises people who expect all-or-nothing behaviour. In a typical outbox service, a serialization step throws a checked JsonProcessingException. So the message row can commit without the outbox row, unless the method is set up for it. The fix is rollbackFor set to Exception.class on that method. Or convert the checked exception to a runtime exception before it leaves the method. Another trap is catching the exception inside the method and returning normally. The proxy then sees success and commits. The rule looks at what leaves the proxy, not what the method meant to do.",
+      "followUps": [
+        "What happens if the exception is caught in a caller that is outside the proxy?",
+        "How would you test that a failure rolls back both rows?"
+      ],
+      "mistakes": [
+        "Saying Spring always rolls back on any exception",
+        "Forgetting that catching inside the method hides the failure from the proxy"
+      ]
+    },
+    {
+      "id": "java-reading-i3",
+      "level": "core",
+      "q": "A service writes an order to PostgreSQL and publishes an OrderCreated event to Kafka. How do you avoid losing or duplicating events?",
+      "keyPoints": [
+        "A dual write cannot be atomic: the database and the broker are separate systems",
+        "Write the business row and an outbox row in one local transaction",
+        "A relay reads the outbox and publishes; delivery is at-least-once, because the crash window between send and delete causes a resend",
+        "Consumers deduplicate on an event id, which is stable across resends",
+        "Change data capture with Debezium reads the WAL instead of polling, with the same at-least-once guarantee"
+      ],
+      "strongAnswer": "I would not publish from inside the request. I would write the order row and an outbox row in one local transaction, so both commit or neither does. A separate relay reads the outbox rows and sends them to Kafka. It removes or marks them only after the broker confirms. The guarantee is at-least-once, not exactly-once. The relay can crash after the send and before the delete. Then the send repeats. Consumers handle this with idempotency. Every event carries a stable id. The consumer records processed ids in its own store. Or it uses a Kafka transaction, where the processing and the offset commit happen in the same system. Debezium can replace polling by reading the WAL. It has the same delivery model. I would be careful with any claim of exactly-once. I would name the boundary where it holds.",
+      "followUps": [
+        "Where would you store the processed event ids, and when would you expire them?",
+        "What changes if the consumer writes to a different database than the producer?"
+      ],
+      "mistakes": [
+        "Publishing to Kafka inside the transaction and assuming a rollback will undo the send",
+        "Claiming exactly-once delivery across the whole pipeline without naming the boundary"
+      ]
+    },
+    {
+      "id": "java-reading-i4",
+      "level": "core",
+      "q": "What is a virtual thread, how does it differ from a platform thread, and when does blocking still hurt?",
+      "keyPoints": [
+        "A platform thread maps to an operating system thread and is expensive; a virtual thread is a cheap JVM-managed object",
+        "A blocking call in a virtual thread unmounts it, so the carrier thread runs other work",
+        "Blocking on an event-loop thread still blocks that loop, because the loop is a platform thread not a virtual thread",
+        "Java 21 pins the carrier during synchronized blocks; ReentrantLock avoids that",
+        "CPU-bound work gains nothing from virtual threads; they help I/O-bound waiting"
+      ],
+      "strongAnswer": "A platform thread is an operating system thread. Creating thousands is expensive, so a server caps the pool. A virtual thread is a JVM object. The JVM runs it on a small set of carrier threads. When it blocks on I/O, the JVM removes it from the carrier. The carrier then runs another virtual thread. So blocking code stays simple, and the server can hold many waiting requests. The limit is this: virtual threads only help if the blocking call runs inside one. Take a chat service where AI replies block a Netty event loop. That loop is a platform thread. Missed PONGs follow. Moving those outbound calls onto virtual threads fixes it. On Java 21, a blocking call inside a synchronized block pins the carrier. So I would use ReentrantLock there. Virtual threads do not speed up CPU-bound work.",
+      "followUps": [
+        "How would you detect pinning in a running service?",
+        "Why does a bounded connection pool still limit throughput with virtual threads?"
+      ],
+      "mistakes": [
+        "Saying virtual threads make all code non-blocking",
+        "Saying virtual threads make CPU-heavy code faster"
+      ]
+    },
+    {
+      "id": "java-reading-i5",
+      "level": "deep",
+      "q": "A Spring Kafka consumer shows duplicate side effects after a consumer group rebalance. Walk through the likely causes and the fixes.",
+      "keyPoints": [
+        "Offsets are committed after the listener returns; work done before a crash or a rebalance can repeat",
+        "A rebalance revokes partitions; in-flight records may be processed by a new consumer before the old offset is committed",
+        "The fix is an idempotent side effect keyed on a stable event id, not on the payload hash",
+        "The dedup store needs a TTL longer than the redelivery window, and must be written atomically with the side effect where possible",
+        "Commit strategy (manual ack, batch size, max.poll.interval.ms) changes the size of the duplicate window"
+      ],
+      "strongAnswer": "Start with delivery semantics. The listener's side effect and the offset commit are two steps. So a crash or a rebalance between them repeats the work. During a rebalance, the partition moves to another consumer. If the old consumer was still processing a batch, the new consumer can see those records again. This happens before the old offset is committed. I would check three things. The commit mode. The max poll interval. And how long one record takes to process. A slow listener that goes past max.poll.interval.ms triggers a rebalance while it is still working. For the fix, the side effect should be idempotent. The best option is a unique constraint on the event id, in the same database as the side effect. Then a duplicate insert fails. A Redis set with a TTL works when the side effect is external. But its TTL must be longer than the redelivery window. And it should key on the event id, not a payload hash.",
+      "followUps": [
+        "How would you choose the TTL for the dedup store?",
+        "When would you use a Kafka transaction instead of an idempotent write?"
+      ],
+      "mistakes": [
+        "Blaming Kafka for losing offsets without checking the listener duration",
+        "Deduplicating on a payload hash, which merges distinct events with identical content"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Run and trace an outbox proof of concept",
+    "steps": [
+      "Create a small Spring Boot outbox app in a scratch folder from the code walkthrough and list its Java files and application.properties.",
+      "Write a table with one row per annotated method: annotation, what it does, the thread that runs it, and the effect of a RuntimeException.",
+      "Start PostgreSQL, Kafka and Redis locally and point application.properties at them. Start the app with the prod profile.",
+      "Send one message with POST /messages. Confirm one row in the message table and one in the outbox table. Within 10 seconds, confirm the outbox row is gone and the log shows Received message.",
+      "Set demo.consumerIdempotency=true, restart, and send the same body twice. Confirm the second log line is Duplicate message ignored.",
+      "Run the VirtualThreadDemo class on Java 21 and confirm it prints completed 10000.",
+      "Name the one change you would make before running this in production, and why."
+    ],
+    "evidence": "Paste the annotation table, the two log lines from the message tests, the VirtualThreadDemo output, and the one-line production change with its reason. Lab id: lab-cdc."
+  }
+}

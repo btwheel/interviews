@@ -1,0 +1,330 @@
+{
+  "id": "revenue-operations-manager",
+  "title": "Revenue Operations Manager",
+  "also": [
+    "RevOps Yöneticisi",
+    "Satış Operasyonları Yöneticisi",
+    "Gelir Operasyonları Direktörü"
+  ],
+  "line": "Satış, finans ve yönetim kurulunun kullandığı sayıları tutar ve bu sayıların birbiriyle uyuşmasını sağlar.",
+  "real": "Onları dashboard yapmak için işe almıyorlar. Satış forecast'i, pipeline raporu ve finansın gelir rakamı birbiriyle tutmak zorunda. Bunu sağlayan kuralların da bir sahibi olmalı. CRM'de bir aşamanın adı değiştiğinde eski ve yeni rakamların hâlâ karşılaştırılıp karşılaştırılamayacağına o kişi karar verir.",
+  "levels": {
+    "junior": "CRM'deki raporları ve veri kalitesini yönetir. Alanların dolu olduğunu, mükerrer hesapların birleştirildiğini ve bir rapor toplantıya girmeden önce üzerinde anlaşılmış tanımın kullanıldığını kontrol eder.",
+    "mid": "Bir süreçten uçtan uca sorumludur, örneğin forecast'ten ya da lead yönlendirmeden. Kuralları yazar, bu kuralları kullanan ekipleri eğitir ve satış ekibi hiçbir şey değişmediğini söylediğinde bir sayının neden oynadığını açıklar.",
+    "senior": "Gelir sisteminden sorumludur: tanımlar, aşama kuralları, bölge tasarımı ve komisyon planı. Hangi değişikliğin geçmiş verileri bozmaya değdiğine karar verir ve eski bir karşılaştırmanın artık geçerli olmadığını yönetime bildirir."
+  },
+  "rounds": [
+    {
+      "name": "İK görüşmesi",
+      "tests": "Ekibin güvendiği bir sayıyı değiştirip değiştirmediğin ve o sayıya bağlı insanlarla nasıl ilgilendiğin.",
+      "prepare": "Bir tanımın ya da raporun değiştiği bir hikâye hazırla. Kimlerin etkilendiğini ve değişiklik yürürlüğe girmeden önce onlara nasıl haber verdiğini anlat."
+    },
+    {
+      "name": "Pipeline vakası",
+      "tests": "Aşama sayılarından oluşan bir tabloyu nasıl okuduğun, hangi trendlere önce baktığın ve alıcılarda bir değişiklik olmadan kurallarda değişiklik olup olmadığını fark edip etmediğin.",
+      "prepare": "Üç çeyreklik aşama sayılarıyla çalış. Bir oranın sıçradığı çeyreği bul ve o hafta CRM'de neyin değiştiğini sor."
+    },
+    {
+      "name": "Forecast yöntemi",
+      "tests": "Açık deal'lerden nasıl forecast kurduğun, bu tahminin doğruluğunu nasıl ölçtüğün ve bir deal'in ne zaman sayıldığına kimin karar verdiği.",
+      "prepare": "Tek bir ekip için kısa bir forecast yöntemi yaz: aşamalar, kazanma oranları, kapanış tarihini değiştirme kuralı ve her haftaki gözden geçirme."
+    },
+    {
+      "name": "Ekipler arası görüşme",
+      "tests": "Daha yüksek bir rakam isteyen satış liderleriyle, gerçek bir rakam isteyen finans ekibiyle nasıl çalıştığın.",
+      "prepare": "Satış ekibinin sözleşme imzalanmadan deal'leri saymak istediği bir vakayı hazırla. Ne dediğini, neyi ölçtüğünü ve neyi kabul ettiğini anlat."
+    },
+    {
+      "name": "Yönetici görüşmesi",
+      "tests": "Gelir sistemini yalnızca rapor seti olarak değil, karar aracı olarak görüp görmediğin.",
+      "prepare": "Şirketin satış döngüsünün süresini ve kaçırdığı bir forecast'i bil. Verisindeki en büyük açığın ne olduğuna dair dürüst bir tahminle gel."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Aşama dönüşümü",
+      "how": "Bir dönemde belirli bir aşamaya giren deal'ler, aynı dönemde bir önceki aşamaya giren deal'lere bölünür.",
+      "trap": "Bir aşamanın kuralı değiştiğinde oran, alıcılarla ilgisi olmayan bir nedenle sıçrar."
+    },
+    {
+      "name": "Ağırlıklı pipeline",
+      "how": "Her aşamadaki açık deal'ler, o aşamanın mevcut kurallar altındaki kazanma oranıyla çarpılır, sonra hepsi toplanır.",
+      "trap": "Bütün açık deal'ler için tek bir genel kazanma oranı, ilk aşamadaki bir deal ile imzalı teklifi olan bir deal'i aynı kabul eder."
+    },
+    {
+      "name": "Kazanma oranı (win rate)",
+      "how": "Kazanılan deal'ler, aynı dönemde nihai sonuca ulaşan deal'lere bölünür. Açık deal'ler iki sayının da dışında tutulur.",
+      "trap": "Açık deal'ler dahil tüm deal'lere bölmek, çeyreğin başında sağlıklı bir ekibi zayıf gösterir."
+    },
+    {
+      "name": "Forecast hatası",
+      "how": "Forecast'ten gerçekleşen sonuç çıkarılır, fark gerçekleşen sonuca bölünür. Her seferinde çeyreğin aynı noktasında ölçülür.",
+      "trap": "Son haftada ölçülürse forecast isabetli görünür, çünkü o zamana kadar deal'lerin çoğu zaten bellidir."
+    }
+  ],
+  "words": [
+    {
+      "term": "Stage definition (aşama tanımı)",
+      "meaning": "Bir deal'in bir aşamaya ne zaman gireceğini söyleyen yazılı kural. Örneğin demo ayarlandığında mı, yoksa yapıldığında mı."
+    },
+    {
+      "term": "Pipeline coverage (pipeline kapsamı)",
+      "meaning": "Açık pipeline tutarının hâlâ kazanılması gereken hedefe bölümü. Ekibin hedefe ulaşmak için yeterli deal'i olup olmadığını gösterir."
+    },
+    {
+      "term": "Win rate (kazanma oranı)",
+      "meaning": "Kazanılan deal'lerin, aynı dönemde nihai sonuca ulaşan deal'lere oranı. Açık deal'ler sayılmaz."
+    },
+    {
+      "term": "Stage-to-win rate (aşamadan kazanmaya oran)",
+      "meaning": "Bir aşamadaki deal'lerin kazanılarak sonuçlanma oranı. Bugün geçerli olan kurallara göre ölçülür."
+    },
+    {
+      "term": "Forecast category (forecast kategorisi)",
+      "meaning": "Her deal'e verilen etiket. Örneğin commit ya da best case. Satıcının deal'in kapanacağından ne kadar emin olduğunu gösterir."
+    },
+    {
+      "term": "Sales cycle length (satış döngüsü süresi)",
+      "meaning": "Bir deal'in oluşturulmasından kazanılmasına kadar geçen gün sayısı. Ekipler ortalama yerine medyanı kullanır, çünkü tek bir yavaş deal ortalamayı bozar."
+    },
+    {
+      "term": "Commit (satış taahhüdü)",
+      "meaning": "Forecast'in satış liderinin dönem içinde kapanacak diye imzalayacağı kısım."
+    },
+    {
+      "term": "Close date (kapanış tarihi)",
+      "meaning": "Bir deal'in imzalanmasının beklendiği tarih. Satıcılar bu tarihi sık sık öteler ve her erteleme deal'in hangi çeyreğe yazılacağını değiştirir."
+    },
+    {
+      "term": "Territory (bölge)",
+      "meaning": "Bir satıcının ya da ekibin sahip olduğu hesaplar ya da bölgeler. Bir lead'in kime gideceğine ve başarının kime yazılacağına o karar verir."
+    },
+    {
+      "term": "Bookings and revenue (booking ve gelir)",
+      "meaning": "Booking, bir dönemde imzalanan sözleşmelerdir. Gelir ise hizmetin verildiği aylara yayılarak kaydedilir."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Bir pipeline raporunu satış lideriyle paylaşmadan önce güvenilir olduğunu nasıl kontrol edersin?",
+      "listening": "Doğru kaynakla karşılaştırma, tanımlara ve mükerrer kayıtlara bakma, ani bir değişime verilen tepki.",
+      "answer": "Önce grafiğe değil toplama bakarım. Rapordaki açık tutarı CRM'deki açık deal'lerle karşılaştırırım ve her aşamada aynı deal'lerin göründüğünü kontrol ederim. Sonra tanımlara bakarım. Bir deal Demo aşamasında, demo yapıldığı için mi, yoksa biri ayarladığı için mi duruyor? Rapor doğru görünebilir ama arkasındaki kural değişmiş olabilir. Ardından mükerrer kayıtlara bakarım. Örneğin aynı gün açılmış, aynı şirkete ait iki açık deal gibi. Tutarı ya da kapanış tarihi olmayan deal'lere de bakarım. Geçen ayla da karşılaştırırım. Bir aşama diğerlerinden çok fazla sıçrarsa, alıcılar değişti demeden önce o hafta CRM'de neyin değiştiğini sorarım. Raporu, neyi kontrol ettiğimi ve neyi kontrol edemediğimi yazan kısa bir notla gönderirim.",
+      "followups": [
+        "Satış lideri raporun doğru olduğunu, senin yanıldığını ısrarla söylerse ne dersin?",
+        "Hangi kontrol en uzun sürer ve hangisini asla atlamazsın?"
+      ],
+      "redflag": "Kuralları açmadan dashboard'a güvenmek ya da bir sayıyı elle düzeltip nedenini yazmamak."
+    },
+    {
+      "level": "junior",
+      "q": "Lead, opportunity ve müşteri arasındaki fark nedir ve raporlama açısından neden önemlidir?",
+      "listening": "Her aşama için net sınırlar ve bu sınırlar karıştığında bir dönüşüm oranının neden yanlış olduğuna dair bir gerekçe.",
+      "answer": "Lead, ürünü isteyebilecek bir kişi ya da şirkettir. Opportunity, satıcının onayladığı, tutarı ve beklenen kapanış tarihi olan bir deal'dır. Müşteri ise imzalamış ve ödeme yapmıştır. Sınırlar önemlidir, çünkü her oranın net bir başlangıcı ve net bir bitişi olmalıdır. Bir satıcı her lead için opportunity açarsa, lead'den opportunity'ye oran bize bir şey söylemez ve ekip yanlış sayı üzerinde tartışır. Pazarlama ücretsiz denemeyi müşteri sayarsa kazanma oranı, satışın gerçekte üretebileceğinden daha iyi görünür. CRM'de her sınır için kuralı tek cümleyle yazarım, alanın yardım metnine koyarım ve raporun deal'i yalnızca kuralın öngördüğü adımda saydığını kontrol ederim. Böylece oranlar herkes için aynı anlama gelir.",
+      "followups": [
+        "Bir ortağın gönderdiği lead için sınırı nereye çizersin?",
+        "Yeni bir satıcıya kuralı beş dakikada nasıl anlatırsın?"
+      ],
+      "redflag": "Ders kitabı tanımlarını verir ama her birini kanıtlayan alanı ya da adımı söyleyemez."
+    },
+    {
+      "level": "junior",
+      "q": "Bir satıcı bu ayın içinde kapanacağını söylüyor ama kapanış tarihi üç kez değişmiş. Ne yaparsın?",
+      "listening": "Satıcının ruh haline değil geçmişe ve kanıta bakıyor, ileriki değişiklikler için bir kural koyuyor.",
+      "answer": "Deal'ı silmem ve satıcıyı yalancı yerine koymam. Kapanış tarihi geçmişine ve aktivite kaydına bakarım. Üç erteleme, üç gerçek gecikme anlamına gelebilir. Ya da sürekli indirim isteyen tek bir alıcı olabilir. Sonra kanıta bakarım: imzalı sipariş formu, adı belli bir bütçe sahibi, satıcının değil alıcının verdiği bir tarih. Böyle bir kanıt yoksa deal, kanıta uyan forecast kategorisine taşınır. Muhtemelen commit değil, best case olur. Sorunun tek bir deal değil, ekipteki bir örüntü olabileceği için satış müdürüyle konuşurum. Bir öneri de koyarım: bir deal, yönetici incelemesi gerekmeden bir çeyrekte iki kez kapanış tarihini değiştirebilir. Kuralı CRM'in yardım metnine yazarım. Bu, satıcıyı da korur, çünkü çeyrek sonunda sürpriz olmaz.",
+      "followups": [
+        "Müdür satıcının her zaman haklı olduğunu söylüyor. Ne dersin?",
+        "Bu kuralda bir değişikliği kim onaylamalı?"
+      ],
+      "redflag": "Forecast kategorisini satıcının vaadine uyacak şekilde değiştirmek ya da raporu daha temiz göstermek için deal'i rapordan çıkarmak."
+    },
+    {
+      "level": "mid",
+      "q": "Bir aşama tanımını değiştirmek geçmiş verileri bozmaya değer mi, buna nasıl karar verirsin?",
+      "listening": "Karşılaştırmaları bozmanın maliyetini yanlış kararların maliyetiyle tartıyor ve geçişi planlıyor.",
+      "answer": "Yeni bir aşama kuralı, başladığı günden itibaren eski karşılaştırmayı bozar. Bu yüzden kuralı yalnızca eski kural işi yanlış yönlendiriyorsa değiştiririm. Diyelim ki demo, ayarlandığında sayılıyordu. Ekip, hiç gerçekleşmeyen demolarla hunisini doldurur. Bir şeye dokunmadan önce sorunun büyüklüğünü ölçerim: Kaç deal aşama değiştirir ve yeni kuralda her dönüşüm oranı ne kadar oynar? Veri izin verdiği ölçüde geçmişi yeni kurala göre yeniden hesaplarım. Her raporda değişikliği tarih ve kısa bir notla işaretlerim. Satış liderlerine önceden haber veririm, çünkü hedefleri eski sayılara dayanıyor. Yeni kuralı bir ay boyunca eskisiyle yan yana çalıştırırım. Böylece ekip, kimse o kurala göre değerlendirilmeden farkı görür. Değişiklik küçükse geçmişi koruyup not eklerim. Büyükse oranları yeniden hesaplar ve iki çeyrek boyunca her incelemede bunu söylerim.",
+      "followups": [
+        "İki kuralı yan yana ne kadar süre çalıştırırsın?",
+        "Bir satıcıya eski kurala göre prim ödenmişse ne yaparsın?"
+      ],
+      "redflag": "Kuralı sessizce değiştirmek ya da yeni kural geçmişi kötü gösterdiği için eski kuralı sonsuza dek tutmak."
+    },
+    {
+      "level": "mid",
+      "q": "Çeyrek forecast'ini nasıl kurarsın ve iyi olup olmadığını nasıl ölçersin?",
+      "listening": "Aşama ağırlıklı bir yöntem, açık deal'ler, bir doğruluk ölçüsü ve her çeyrek aynı noktada yapılan bir gözden geçirme.",
+      "answer": "Açık deal'lerden ve aşamalarından başlarım. Her aşamanın bugünkü kurallara göre ölçülmüş bir kazanma oranı vardır. Bu yüzden beş yıllık ortalamayı değil, son bir iki çeyreği kullanırım. Beş yıllık ortalama eski bir tanımı da içerir. Her aşamanın açık tutarını oranıyla çarpar, sonuçları toplarım. Sonra toplamı commit kategorisiyle karşılaştırırım, yani satıcıların imzalamayı beklediği deal'lerle. Ağırlıklı sayı commit'in altındaysa ya oranlar ya da satıcılar yanlıştır. O zaman deal'leri tek tek açarım. Doğruluğu her çeyrek aynı noktada ölçerim, mesela altıncı haftada. Son haftada ölçmem, çünkü o zaman cevap zaten bellidir. Her ekibin hatasını ve yönünü takip ederim. Sürekli yüzde 10 yüksek tahmin eden bir ekiple rastgele kaçıran bir ekip farklı konuşmalar gerektirir. Yöntem yazılıdır. Böylece satış lideri tüm modeli reddetmeden tek bir girdiye itiraz edebilir.",
+      "followups": [
+        "Kapanması muhtemel ama kapanış tarihi olmayan bir deal ile ne yaparsın?",
+        "Yöntemi CEO'ya bir dakikada nasıl anlatırsın?"
+      ],
+      "redflag": "Forecast'i satış liderinin sezgisine göre yapmak ya da her aşama için tek bir genel kazanma oranı kullanmak."
+    },
+    {
+      "level": "mid",
+      "q": "Bir satış ekibi, alıcı bir görüşmede evet dediğinde deal'i booked saymak istiyor. Finans hayır diyor. Ne yaparsın?",
+      "listening": "Her tarafın sayıyı neden istediğini soruyor, yazılı kuralı buluyor ve iki tarafın da kullanabileceği bir kural öneriyor.",
+      "answer": "Her tarafın sayıyı neden istediğini sorarım. Satış, çabayı ölçmek ve çeyreği tahmin etmek ister. Finans ise nakde ve gelire dönüşebilecek bir sayı ister. Bunlar iki farklı sayı, o yüzden toplantıda bir taraf seçmem. Booked tanımının yazılı hâline bakarım. Çoğu şirket imzalı bir sipariş formu ve üzerinde anlaşılmış bir tutar ister. İkisinin de bizde olup olmadığını kontrol ederim. Sonra iki alan öneririm: satış forecast'i için kendi kategorisiyle sözlü evet, bir de imzalı belgeyi gerektiren booked aşaması. Satış, görüşme için yine kredi alır. Ama gelir raporu yalnızca imzalı deal'leri sayar. Kararı tek sayfaya yazarım, tanımın sahibini belirler ve gözden geçirme tarihini koyarım. Tepki bekliyorum, bu yüzden maliyeti tahmin yerine kendi deal geçmişimizle gösteririm. Geçmişte sorun çıkmıyorsa kimseden değişiklik istemem.",
+      "followups": [
+        "CFO hemen katı kuralı istiyor. Bu cevabını değiştirir mi?",
+        "Komisyon sözlü evete bağlıysa ne olur?"
+      ],
+      "redflag": "Unvanı daha büyük olan tarafı seçmek ya da tanımı yazmadan değiştirmek."
+    },
+    {
+      "level": "senior",
+      "q": "Yeni müşterilerden gelen gelir artıyor ama eski müşterilerden gelen gelir düşüyor. Odağı nereye vereceğine nasıl karar verirsin?",
+      "listening": "Gelir köprüsünü ve elde tutma ölçülerini kullanıyor, cevabı değiştirecek koşulu söylüyor.",
+      "answer": "Gelir köprüsüyle başlarım: çeyrek çeyrek yeni, genişleme, daralma ve kayıp. Yeni gelir eski müşterilerdeki kaybı gizliyorsa forecast yalnızca şansla doğru çıkıyordur. Kaybın tek bir segmentte, tek bir üründe ya da tek bir bölgede olup olmadığına bakarım. Tek bir segmentteyse sorun uyum ya da destekte olabilir. Orada daha fazla satış çabası yalnızca daha fazla kayıp satın alır. Kayıp geniş yayılmışsa fiyatlandırma ya da ürün değişmiştir. Sonra her yeni müşterinin geri ödeme süresine, geldiği kanala göre bakarım. Satış raporunda ucuz bir kanal kısa ömürlü müşteriler getiriyorsa iyi görünür. Önerim bu dengeye bağlı. Eski tabanın küçülme hızı, satışın onu doldurma hızından büyükse satış kapasitesinin bir kısmını genişlemeye kaydırırım ve yönetim kuruluna nedenini anlatırım. Satışa elinde olmayan bir elde tutma rakamını tahmin ettirmem.",
+      "followups": [
+        "Hangi elde tutma seviyesi planını değiştirmene neden olur?",
+        "İki ekip aynı hesabı paylaşıyorsa sayının sahibi kim?"
+      ],
+      "redflag": "Şirketi tek bir kova gibi görmek ve gelir köprüsünü kırmadan önce daha fazla pipeline ile cevap vermek."
+    },
+    {
+      "level": "senior",
+      "q": "Forecast'in inandırıcı kalması için bölgeleri ve kotaları nasıl tasarlarsın?",
+      "listening": "Potansiyel ile kapsamı dengeliyor ve üç kişiye bağlı kotalardan kaçınıyor.",
+      "answer": "Her bölgenin potansiyeliyle başlarım: bölgedeki şirket sayısıyla değil, profilimize uyan hesap sayısıyla. Sonra kapsama bakarım: o hesaplar için kaç satıcı ve kaç çalışma saati ayrılmış. Kotalar potansiyeli ve kapasiteyi izler. Kotaları, ekip toplamı planın bilinen bir marj üstünde kalacak şekilde koyarım, tahmini bir yuvarlamayla değil. Yoğunlaşmaya da bakarım. Üç satıcı hedefin yarısını yapıyorsa forecast üç kişinin deal'lerine bağlıdır ve biri ayrıldığında çöker. Bölge değişikliğinin bir maliyeti vardır, çünkü satıcılar ilişkilerini ve pipeline'ı kaybeder. Bu yüzden hesapları yalnızca değişiklik büyükse taşırım ve bir geçiş dönemi tanırım. Finansa da beklenen etkiyi söylerim. Yeni bir bölge, bir sonraki çeyrekte yeni bir sayı olarak görünür.",
+      "followups": [
+        "Bir bölge değişikliğinde büyük bir hesabı kaybeden satıcıyla nasıl başa çıkarsın?",
+        "Bölgeleri ne sıklıkla yeniden dengelersin?"
+      ],
+      "redflag": "Kotaları geçen yılın gelirinden, sabit bir büyüme oranıyla koymak ve hesaplara ya da kapasiteye bakmamak."
+    },
+    {
+      "level": "senior",
+      "q": "Süreçlerden herhangi birini değiştirmeden önce ilk doksan günde neleri sorardın?",
+      "listening": "Araç listesi değil, geçmişi, sahipleri ve verinin desteklemesi gereken kararları soruyor.",
+      "answer": "Her raporun hangi kararı desteklediğini ve o kararı kimin verdiğini sorardım. Kimsenin karar için kullanmadığı bir sayı bir maliyettir. Sonra her tanımın sahibini sorardım. Aynı aşamanın iki sahibi varsa anlaşmazlık çıktığında rapor değişir. Son üç forecast kaçırmasını ve her birinin nedenini isterim, çünkü bu nedenler bana CRM kurulumundan daha çok şey öğretir. Satış liderlerinin yanlış görünen bir sayıyla ne yaptığını, finansın satışla anlaşamadığında ne yaptığını sorarım. Bu cevaplar sürecin nerede kırıldığını gösterir. Ondan sonra CRM'e bakarım: alanlar, otomasyonlar ve mükerrer kayıt kuralları. Süreci her ay küçük bir adımda değiştiririm, böylece ekipler her etkiyi görür. Araçlar en sona kalır. Temiz bir CRM, yanlış bir tanımla yine yanlıştır.",
+      "followups": [
+        "Kuşkulu bir yönetici grubunun karşısında ilk hangi soruyu sorarsın?",
+        "İlk çeyrekte neyi değiştirmeyi reddederdin?"
+      ],
+      "redflag": "Verinin hangi kararı desteklemesi gerektiğini bilmeden yeni bir araç ya da yeni bir dashboard ile başlamak."
+    }
+  ],
+  "case": {
+    "title": "Anlamı değişen demo",
+    "minutes": 35,
+    "brief": "Orta ölçekli şirketlere yıllık yazılım sözleşmeleri satan bir şirkete katılıyorsun. Yönetim, gelecek çeyreğin forecast'ini cuma gününe istiyor. İlk üç satır, o çeyrekte her aşamaya giren deal'leri sayar. Son satır ise bugün açık olan deal'leri sayar. Satış ekibi bir yıldır kazanma oranının yüzde 10 olduğunu söylüyor ve forecast'i bu sayıyla yapmanı istiyor. CRM raporunu ve aşama notlarını görebiliyorsun.",
+    "table": {
+      "head": [
+        "Çeyrek",
+        "Nitelikli",
+        "Demo",
+        "Teklif",
+        "Kazanılan"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "400",
+          "200",
+          "100",
+          "40"
+        ],
+        [
+          "Q2",
+          "420",
+          "210",
+          "105",
+          "42"
+        ],
+        [
+          "Q3",
+          "440",
+          "330",
+          "110",
+          "44"
+        ],
+        [
+          "Bugün açık",
+          "380",
+          "120",
+          "60",
+          "yok"
+        ]
+      ]
+    },
+    "ask": "Q4 kazanımları için forecast'in ne olur ve imzalamadan önce satış ekibine ne sorarsın?",
+    "points": [
+      "Q3'te demo sayılarının sıçradığını, teklif sayılarının ise sabit kaldığını görür. Bu yüzden demonun kuralı büyük ihtimalle değişmiştir.",
+      "Genel yüzde 10'luk kazanma oranının sabit olduğunu ve değişimin orta aşamalarda olduğunu fark eder.",
+      "Kazanma oranlarını yalnızca Q3'ten hesaplar: demodan yüzde 13,3, tekliften yüzde 40.",
+      "78 kazanım tahmin eder: 38 nitelikliden, 16 demodan ve 24 tekliften. 56 ve 86 rakamlarını reddeder.",
+      "Sınırlarını söyler: 78, Q4 içinde nitelikli olup kapanan deal'leri dışarıda bırakır ve demo oranı tek bir çeyreğe dayanır.",
+      "78'lik forecast'i, satış ekibine demo kuralının ne zaman değiştiğine dair bir soruyla ve altıncı haftada bir kontrolle bitirir."
+    ],
+    "model": "Genel yüzde 10'u bütün açık deal'lere uygulamazdım, çünkü bu 56 verir ve teklif aşamasındaki bir deal'i yeni bir lead gibi ele alır. Ama ilk iki çeyreğin yüzde 20'lik demo oranını da tutmazdım. Q1 ve Q2'de nitelikli deal'lerin yarısı demoya ulaşmış. Q3'te bu pay yüzde 75'e sıçramış, teklifler ise 110 civarında sabit kalıp yüzde 40 kazanmış. Demo kuralı değişmiş, büyük ihtimalle 'ayarlandı'dan 'yapıldı'ya geçilmiş ve fazla demolar gerçek bir ilerleme değil. O yüzden yalnızca Q3 oranını kullanırım: 330 demodan 44 kazanım, yani yüzde 13,3. Forecast, her açık aşamanın sayısının oranıyla çarpılıp toplanmasıdır: 380 çarpı yüzde 10, artı 120 çarpı yüzde 13,3, artı 60 çarpı yüzde 40. Bu 38 artı 16 artı 24, yani 78 kazanım eder. Eski demo oranı 86 verirdi. Yalnızca 120 açık demo olduğu için şans bu aşamayı iki yönde de yaklaşık 4 kazanım oynatır. İmzalamadan önce satış ekibine demo kuralının ne zaman değiştiğini ve Q3'te yapılmamış demoların sayılıp sayılmadığını sorarım. Ayrıca 78'in yalnızca açık deal'leri kapsadığını söylerim. Q4 içinde nitelikli olup kapanan deal'ler bunun üstüne gelir.",
+    "trap": "Birçok aday eski yüzde 20'lik demo oranını tutar ya da genel yüzde 10'u her açık deal'e uygular. İkisi de düzgün görünür, ama bu tablo için ikisi de yanlıştır."
+  },
+  "proof": [
+    "Değiştirdiğin ya da düzelttiğin bir aşama kuralını anlatan tek sayfa: eski kural, bu kuralın kaç deal'i taşıdığı, aldığın karar ve artık hangi raporun bu kuralı kullandığı.",
+    "Geçmiş bir çeyreğin kısa forecast incelemesi: tahmin, gerçekleşen sonuç, ekip bazında sapma ve bunun sonucunda yaptığın tek değişiklik.",
+    "Yaptığın bir CRM temizliği: mükerrer kayıt kuralı, zorunlu hâle getirdiğin alan ve kayıt sayıları öncesi ile sonrası, müşteri adları çıkarılmış olarak."
+  ],
+  "ai": {
+    "helps": "AI, bir tabloda sıçrayan oranı bulmakta, bir ekip için net bir aşama tanımı taslağı çıkarmakta ve bir forecast yöntemini kontrol listesine çevirmekte hızlıdır. Kuralların taslağını ona yazdır, sonra gerçek deal'lerle test et.",
+    "breaks": "Pazarınız için bir kazanma oranı uydurur, bir satış döngüsü süresi icat eder ve her açık deal'e aynı muameleyi yapar. Bir satış liderinin kimsenin yazmadığı bir toplantıda bir tanımı değiştirdiğini bilmez.",
+    "prompt": "Forecast'lerde hata arayan bir gelir operasyonları lideri gibi davran.\n\nBağlam: [ürün, fiyat, sözleşme süresi] ürününü [müşteri türü] müşterilere satıyoruz. Aşamalarımız ve yazılı kuralları şöyle: [her aşamayı ve kuralını listele]. Son [sayı] çeyreğin aşama sayıları, bir de bugün açık olan deal'ler: [tabloyu yapıştır].\n\nBunu sırayla yap:\n1. Bir aşama oranının [sayı] puandan fazla oynadığı çeyreği bul ve o çeyrekte kurallarda neyin değişmiş olabileceğini listele.\n2. Yalnızca bugünkü kurallara uyan çeyrekleri kullanarak her açık aşama için kazanma oranını hesapla.\n3. Her açık aşamanın sayısını oranıyla çarp ve sonuçları topla. Her adımı göster.\n4. Bu forecast'in yanlış olabileceği üç nedeni yaz.\n\nBir sayı ya da kural eksikse bana sor. Kaynağını vermediğim sürece sektör karşılaştırma değerini kullanma.",
+    "check": [
+      "Ağırlıklı toplamı bir tabloda yeniden hesapla ve cevapla adım adım karşılaştır.",
+      "Yapay zekâya hangi çeyreği neden işaretlediğini sor, sonra o çeyreğin aşama notlarını CRM'de kendin oku.",
+      "Demo oranını on puan değiştir ve kararın değişip değişmediğine bak. Değişiyorsa vakanın daha fazla veriye ihtiyacı var."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Aşama kuralları en son ne zaman değişti ve kim yazılı hâle getirdi?",
+      "why": "Kimse bilmiyorsa, bu tarihten önceki ve sonraki raporlar karşılaştırılamaz. Bunu işe başlamadan öğrenmen gerekir."
+    },
+    {
+      "q": "Satış liderleri karar vermek için hangi raporu kullanır, hangisini görmezden gelir?",
+      "why": "Cevap, ekibin sayılarına güvenip güvenmediğini ve işinin nerede kullanılacağını ya da bir kenara konacağını gösterir."
+    },
+    {
+      "q": "Sözlü olarak anlaşılmış ama henüz imzalanmamış bir deal'i nasıl sayıyorsunuz?",
+      "why": "Finans ve satış bunu genelde farklı sayar. Cevap, şirketin tek bir kuralı mı yoksa birkaç kuralı mı olduğunu gösterir."
+    }
+  ],
+  "plan": [
+    "1. gün: Bildiğin bir CRM'in aşama tanımlarını ya da satış aşamaları hakkında herkese açık bir rehberi oku. Her kuralın iki şekilde okunabileceği yerleri not al.",
+    "2. gün: Bu sayfadaki vakayı süre tutarak çöz. Sonra model cevaba bakmadan forecast'i yeniden hesapla.",
+    "3. gün: Kendi işinden iki hikâye yaz: değiştirdiğin bir veri kuralı ve kaçırdığın bir forecast. Her birinde bir sayı ve bir karar olsun.",
+    "4. gün: Tanıdığın bir ekip için bir sayfalık forecast yöntemi yaz: aşamalar, kazanma oranları, kapanış tarihi kuralı ve gözden geçirme günü.",
+    "5. gün: Üç soruyu her biri 90 saniye sürecek şekilde sesli cevapla, kendini kaydet ve bir sayı ya da kural içermeyen her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Tahmin, satış hattı ve finans rakamlarının eşleşmesini sağlamayı ve bunu sağlayan kuralların sahibi olmayı öğrenirsin.",
+    "take": [
+      { "skill": "Aşama tanımlarını kaydetmek", "use": "Her aşama kuralını tarihiyle birlikte bir günlükte tut. Bir aşamayı değiştirmeden önce eski ve yeni rakamların hâlâ karşılaştırılıp karşılaştırılamayacağına karar ver." },
+      { "skill": "Aşama oranlarıyla tahmin", "use": "Tüm anlaşmalar için tek bir kazanma oranı yerine kendi geçmiş çeyreklerindeki aşama oranlarını kullan. Sonra geçen çeyreğin tahminini kapanan işlemlerle karşılaştır." },
+      { "skill": "Kapanmış sayılma kuralı", "use": "Bir anlaşmayı ancak sözleşme imzalanıp finans onayladığında kapanmış say. Telefonda alınan bir evet, aşama değişikliğidir; anlaşma hattında kalır." }
+    ],
+    "gap": "Bu iş sana aşamaları tanımlamayı ve raporları kontrol etmeyi öğretir. Bir anlaşmayı kendin kapatmayı ya da bir sonraki pazara hangi oranda girileceğine karar vermeyi öğretmez.",
+    "business": ["bookkeeping", "consulting"],
+    "first": "Kendi gelir ya da gider kayıtlarının son üç ayını al ve bir satışın ne zaman ödenmiş sayılacağını söyleyen tek bir kural yaz."
+  },
+  "sources": [
+    {
+      "title": "Go to Market, GitLab Handbook",
+      "url": "https://handbook.gitlab.com/handbook/sales/field-operations/gtm-resources/",
+      "evidence": "Opportunities should be moved to new stage within 48 hours of IQM.",
+      "why": "Yazılı bir aşama kuralının, sahibi ve zaman sınırıyla gerçek bir şirkette nasıl göründüğünü gösterir."
+    },
+    {
+      "title": "Sales Managers, O*NET OnLine, US Department of Labor",
+      "url": "https://www.onetonline.org/link/summary/11-2022.00",
+      "evidence": "Review operational records and reports to project sales and determine profitability.",
+      "why": "Forecast'i okuyan satış liderlerinin ölçülen görevlerini listeler, böylece bu raporun hangi kararlara hizmet ettiğini görürsün."
+    },
+    {
+      "title": "SaaS Metrics 2.0, David Skok",
+      "url": "https://forentrepreneurs.com/saas-metrics-2/",
+      "evidence": "Net MRR Churn rate (including MRR expansion)",
+      "why": "Bir forecast'e güvenilebilmesi için ekibin üzerinde anlaşması gereken abonelik geliri ölçülerini tanımlar."
+    }
+  ]
+}

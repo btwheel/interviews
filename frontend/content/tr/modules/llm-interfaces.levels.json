@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Stream edilen bir yanıtı güvenle okur, durumunu açık tutar ve kullanıcı isterse durdurursun; böylece ekran asla bitmeyen bir spinner'da beklemez.",
+    "know": [
+      "`fetch`'ten gelen bir `ReadableStream`, `Uint8Array` parçaları üretir ve bir parça çok baytlı bir UTF-8 karakteri bölebilir. `TextDecoder`'ı stream modunda kullan, böylece bölünmüş karakter bir sonraki parça için tutulur.",
+      "Bir stream isteği yine de kısa bir gövdeyle 429 ya da 500 gibi bir hata durumu döndürebilir. Stream'i okumaya başlamadan önce `response.ok`'u kontrol et.",
+      "Server-sent events her olayı boş bir satırla bitirir. Yalnızca tek satır sonlarına göre bölen bir parser iki olayı tek bir olayda birleştirir.",
+      "`reader.cancel()` stream'i kapatır ve bekleyen `read()` `done: true` ile sonuçlanır. Kullanıcı durdur'a bastığında bunu çağır, böylece döngü temiz biçimde biter.",
+      "Bir stream `fetch`'i iptal etmek, bekleyen `read()`'in `AbortError` ile reddedilmesine yol açar. Okuma döngüsü de isteğiyle aynı isim kontrolüne ihtiyaç duyar."
+    ],
+    "task": "Bir sohbet cevabı akıyor ve kullanıcı durdur düğmesine basıyor. Spinner dönmeye devam ediyor, metin duruyor ve uygulama ilk cevabın hâlâ çalıştığını düşündüğü için sonraki mesaj engelleniyor.",
+    "strong": "Durdur düğmesi üç şeyi bitirmelidir: yerel reader'ı, isteği ve durumu. Her cevap için bir `AbortController` tutarım ve durdur `controller.abort()` çağırır. Okuma döngüsü `AbortError`'ı adıyla yakalar ve bunu hata değil, normal bir sonlanma sayar. Durum streaming'den kesildi'ye geçer, böylece spinner durur ve gönder düğmesi yeniden aktif olur. Test ederim: bir cevap başlatır, ilk parçadan sonra durdur'a basar, ağ isteğinin kapandığını ve sonraki mesajın gönderildiğini kontrol ederim.",
+    "trap": "Spinner'ı bir zamanlayıcıyla gizlemek. Bu, istek ve reader çalışmaya devam ederken ekranın bitmiş gibi görünmesine yol açar."
+  },
+  "mid": {
+    "bar": "Stream edilen bir cevabın durumlarını, araç çağrıları dahil, tasarlarsın ve bir yeniden denemenin neyi tekrar edebileceğine karar verirsin.",
+    "know": [
+      "Araç argümanları kısmi JSON metni olarak gelir. Çağrı tamamlanana kadar onları ayrıştırma; yarım yazılmış bir nesne `JSON.parse`'ta hata verir ve kullanıcıya bozuk bir adım gösterir.",
+      "`max_tokens` durdurma nedeni, çıktı sınırının cevabı kestiği anlamına gelir. Arayüz yalnızca yeniden üretmeyi değil, o cevaba devam etmeyi de önermelidir; çünkü yeniden üretmek cevabın tüm maliyetini tekrarlar.",
+      "Bazı sağlayıcı API'leri reddetmeyi ayrı bir durdurma nedeni olarak döndürür. Reddetmeyi genel bir hata olarak göstermek, politika kararını kullanıcıdan gizler ve kullanıcı aynı isteği yeniden gönderir.",
+      "Stream edilen bir cevap yalnızca son durumuyla geçmişte tutulmaya uygundur. Kesildi olarak işaretlenmiş kısmi bir cevap, modele ve kullanıcıya gerçekte neyin iletildiğini söyler.",
+      "Bir atıf, bir kaynağın metni desteklediğine dair bir iddiadır. Onu saklanan kaynak kaydına bağla ve yalnızca modelin verdiği bir URL'yi değil, bunu destekleyen pasajı göster."
+    ],
+    "task": "Kullanıcı akan bir cevabı yarıda durdurur. Kısmi metin geçmişten kaybolur ve kullanıcı bir takip sorusu sorduğunda asistan ilk soru hiç sorulmamış gibi cevap verir.",
+    "strong": "Kısmi cevap konuşmanın parçasıdır, bu yüzden onu kesildi durumuyla geçmişte tutarım. Mesaj, kısmi metni küçük bir etiket ve bir Devam et eylemiyle gösterir. Kullanıcı takip sorusu sorduğunda istek, kısmi cevabın eksik olarak işaretlendiği geçmişi gönderir, böylece model neyin iletildiğini bilir. Abort'ta mesajı silmem ve kısmi metni bitmiş bir asistan turu gibi göndermem. Üç durumu test ederim: bir token'dan sonra durdurma, bir araç çağrısı başladıktan sonra durdurma ve son parçadan sonra durdurma; bu son durum tamamlandı olarak görünmelidir.",
+    "trap": "Abort'ta mesajı silmek, böylece sonraki istek bağlamı kaybeder; ya da kısmi metni modelin bitirmiş gibi saklamak."
+  },
+  "senior": {
+    "bar": "Maliyet, onay ve veri erişimi sınırlarını sunucuya koyarsın, bir prompt'un bunları değiştiremeyeceği yere; ve arayüzü her sonuç hakkında dürüst tutarsın.",
+    "know": [
+      "İstemcide abort, yukarı akıştaki model çağrısını durdurmaz. Sunucu, istemci bağlantıyı kestiğinde sağlayıcı isteğini iptal etmelidir, yoksa kimsenin okumadığı token'lar için ödeme yapılır.",
+      "Bir araç sonucu, bir sonraki araç çağrısını değiştirmeye çalışan metin içerebilir; örneğin talimat içeren getirilmiş bir sayfa. Onay kapısı, modelin söylediği gerekçeyi değil, eylemin argümanlarını, örneğin tutarı ve hedef id'yi kontrol etmelidir.",
+      "İstemci tarafındaki ilk token'a kadar süre ve son token'a kadar süre, kullanıcıların hissettiğini gösterir. Sunucu logları proxy'nin tamponlamasını kaçırır, bu yüzden ilk parçada `performance.now()` ile tarayıcıda ölç.",
+      "`max_tokens` ve sunucu timeout'uyla ayarlanan istek başına bir bütçe, tek bir kontrolsüz cevabın kullanıcı beklerken dakikalarca bir bağlantıyı tutmasını engeller.",
+      "Sunucunun bir şemaya karşı doğruladığı yapılandırılmış bir çıktı, uydurulmuş bir alanın bir düğme etiketi ya da bağlantı olmasını engeller."
+    ],
+    "task": "Bir destek aracının asistanı yanıt taslakları yazar ve `issueRefund` çağırabilir. Kararsız bir ağdan sonra bir iade iki kez yapıldı. Başka bir iade, müşterinin bahsetmediği bir sipariş için yapıldı. İadeler her biri 500 dolara kadar çıkabilir.",
+    "strong": "Model kontrol değildir. Limiti sunucu uygular: `issueRefund`, talepten ve siparişten türetilmiş bir idempotency key ister, böylece yeniden deneme ilk sonucu döndürür. Agent'in limitinin üzerindeki bir iade insan onayı gerektirir ve onay ekranı, sunucunun kullanacağı argümanları, yani sipariş id'sini, tutarı ve müşterinin talebini gösterir. Modelin söylediği gerekçe onay için dayanak olarak gösterilmez. Araç, herhangi bir ücret almadan önce siparişin talebin müşterisine ait olduğunu kontrol eder. Her çağrı ve sonucu bir denetim loguna gider. Yeniden denemeyi, sunucu commit ettikten sonra bağlantıyı keserek test ederim; yanlış sipariş durumunu ise başka bir siparişi adlandıran enjekte edilmiş bir talep ile test ederim.",
+    "trap": "Sistem prompt'una iki kez iade yapma diyen bir cümle eklemek. Model bunu yok sayabilir ve araç yine de ikinci bir çağrıyı kabul eder."
+  },
+  "questions": [
+    {
+      "q": "Kullanıcı bir prompt gönderdikten sonra, ilk token gelmeden önce arayüz ne göstermeli ve hiçbir şey gelmezse ne olmalı?",
+      "level": "junior",
+      "listening": "Aday beklemeye görünür bir durum ve bir iptal kontrolü verir ve isteğin başarısız sayılacağı bir sınır koyar.",
+      "answer": "İlk token birkaç saniye sürebilir, bu yüzden arayüzün boş bir cevaptan görünür biçimde farklı bir bekleme durumuna ihtiyacı var. Kullanıcının mesajını hemen gösteririm, kısa bir durum (örneğin Thinking) ve henüz metin yokken bile çalışan bir durdur kontrolü. İstek bitene kadar gönder düğmesi devre dışı kalır, böylece ikinci bir prompt paralel başlamaz. Belirli bir süre içinde, örneğin 30 saniyede, hiçbir parça gelmezse isteği abort ederim ve yeniden deneme ile başarısız durumu gösteririm. Yeniden deneme yalnızca metin isteğini tekrarlar ve bir araç eylemini yeni bir onay olmadan asla yeniden çalıştırmaz. Timeout'u yavaş bir test sunucusunda yanıtı tutarak test ederim.",
+      "followups": [
+        "Yanıt başlıkları gelir ama gövde baytı gelmezse ne olur?",
+        "Bunun yerine önbelleğe alınmış bir cevaptan ilk token'ı göstermek neden olmaz?"
+      ],
+      "redflags": [
+        "Durdurmanın bir yolu olmadan spinner gösterir",
+        "Bir sınır olmadan sonsuza kadar yeniden dener"
+      ]
+    },
+    {
+      "q": "Asistanın talep metnini okuyabildiğini ve bir iade aracı çağırabildiğini varsay. Bir talebe gizlenmiş bir prompt injection'ın iade yapmasını nasıl durdurursun?",
+      "level": "senior",
+      "listening": "Aday kontrolü prompt'a değil sunucu politikasına ve araç tasarımına koyar ve model çıktısını güvenilmeyen girdi sayar.",
+      "answer": "Prompt kontrol olamaz, çünkü talep metni güvenilmeyen girdidir ve model ona uyabilir. Kuralı araca koyarım. İade aracı, eylemden önce siparişi, müşteriyi, tutar limitini ve talebin durumunu kontrol eder ve talebin müşterisiyle eşleşmeyen bir iadeyi reddeder. Bir eşiğin üstünde, argümanları gösteren bir insan onayı ister. Model yine de iade önerebilir, ama sunucu neyin olacağına karar verir. Daha büyük bir tutar isteyen bir talep ile test ederim; aracın reddetmesini ve logun denemeyi kaydetmesini beklerim. Prompt yine de yardımcı olabilir, ama yalnızca ikinci bir katman olarak.",
+      "followups": [
+        "Onay ekranı hangi argümanları göstermeli, hangilerini gizlemeli?",
+        "Canlı bir müşteri olmadan bunu nasıl test edersin?"
+      ],
+      "redflags": [
+        "Talepler içindeki talimatları yok saymasını söyleyen bir sistem prompt satırına güvenir",
+        "Sunucu kontrolü olmadan modelin iade tutarını seçmesine izin verir"
+      ]
+    }
+  ]
+}

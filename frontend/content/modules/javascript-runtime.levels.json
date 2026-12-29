@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You can predict the order of callbacks, spot a missing await or a browser default action, and fix one cause without breaking the page.",
+    "know": [
+      "An `await` pauses only its own async function. The caller continues at once, and the function resumes as a microtask after its promise settles.",
+      "`typeof null` returns `'object'` because of an old bug that browsers kept for compatibility, so test for null with `=== null`.",
+      "`==` converts types before it compares, so `0 == ''` is true, while `===` compares type and value with no conversion.",
+      "`[10, 9, 1].sort()` returns `[1, 10, 9]`, because the default sort compares values as strings. Pass a compare function for numbers.",
+      "`event.preventDefault()` stops the browser's default action, such as a form submission or a link jump. It does not stop the event from reaching parent listeners."
+    ],
+    "task": "A form's submit handler calls `fetch`, then logs `response.json()` and sees `Promise {<pending>}` instead of data. The page also reloads on every click. Fix both in one function.",
+    "strong": "I start with the reload, because it tells me the default action still runs. I call `event.preventDefault()` first thing in the handler, so the browser does not submit the form. Then the log: `response.json()` returns a promise, so I make the handler `async` and write `const data = await response.json()`, then log `data`. I check `response.ok` before I read the body, because a 500 response still resolves the fetch. Finally I click once, watch the network panel for one request, and confirm the console shows the object, not a promise.",
+    "trap": "Wrapping the log in a `setTimeout`, or saying that promises are asynchronous, without fixing the missing await and the default action."
+  },
+  "mid": {
+    "bar": "You find the timer, listener or request that outlives its owner, and you stop it with a cleanup that you can verify in a heap snapshot.",
+    "know": [
+      "`addEventListener(type, fn, { once: true })` removes the listener after its first call, which suits a one-time handler such as the first click.",
+      "`passive: true` tells the browser that a touch or wheel listener will not call `preventDefault()`, so scrolling does not wait for the handler to return.",
+      "`AbortSignal.timeout(ms)` rejects a fetch with a `TimeoutError`, not an `AbortError`, so a catch block that checks only for `AbortError` treats a timeout as a crash.",
+      "`AbortSignal.any([controller.signal, AbortSignal.timeout(5000)])` aborts when the user cancels or five seconds pass, so one signal covers both cases.",
+      "Passing `{ signal }` to `addEventListener` removes that listener when the signal aborts, so one controller can remove every listener a component added."
+    ],
+    "task": "An upload dialog polls `/api/progress?id=...` every 500 ms with `setInterval`. After a user closes the dialog and opens another upload, the Network panel shows two polls every 500 ms, one for the old id. Memory grows with each open.",
+    "strong": "I find the owner first. The interval is created in the open handler and its id is never stored, so closing the dialog cannot clear it. I keep the id in a variable scoped to the upload, and I clear it in the close handler and when the upload finishes. The fetch gets an AbortController, and I abort it on close, so a late response cannot update state. To verify, I open and close the dialog five times and check that the Network panel shows one poll at a time, then compare heap snapshots and look for new dialog objects that were not released.",
+    "trap": "Adding a `useRef` guard or a debounce to hide the duplicate polls, without finding the interval that was never cleared."
+  },
+  "senior": {
+    "bar": "You decide where main-thread work runs and how input stays responsive, and you prove each change with a trace and a retained-memory check.",
+    "know": [
+      "A promise chain that keeps adding microtasks never returns control to the browser, so the page cannot paint until the chain stops.",
+      "`scheduler.postTask(fn, { priority: 'background' })` queues work below user-visible tasks, so a background index build yields to clicks without a hand-written timer loop.",
+      "A `WeakMap` keyed by a DOM element drops its entry when the element is garbage collected, so a per-node cache never keeps removed nodes alive.",
+      "A `FinalizationRegistry` callback runs after collection at a time the engine chooses, so it is a backstop for cleanup, not a way to close a socket on time.",
+      "The heap snapshot comparison view lists objects allocated between two snapshots. Repeat one action five times and watch which constructor count rises each time."
+    ],
+    "task": "A canvas editor runs a validation pass over 40,000 shape objects after each `pointermove`. A stylus sends about 120 events per second, the pass takes 35 ms, and INP on the editor route is 280 ms at p75.",
+    "strong": "I separate the input from the work. The pointer handler only stores the latest coordinates, and I read `getCoalescedEvents()` where precision matters. The shape update runs once per animation frame with `requestAnimationFrame`. The validation pass does not need to run on every move, so I move it to `scheduler.postTask` at background priority, in chunks of about 2,000 shapes, so clicks run between chunks. Where the browser lacks it, a `MessageChannel` or `setTimeout` yield does the same job. I measure with a performance trace: the handler's duration must drop, long tasks must disappear, and INP attribution must point to the new cost. For memory, I check the object count after twenty drag gestures.",
+    "trap": "Moving the same 35 ms loop into a web worker without measuring the cost of copying 40,000 shapes to it, or calling the page fixed when the trace still shows a long task."
+  },
+  "questions": [
+    {
+      "q": "A delegated click handler on a list logs a span when the user clicks an icon inside a button. What is the difference between `event.target` and `event.currentTarget`, and how do you find the button?",
+      "level": "junior",
+      "listening": "The candidate separates the element that was clicked from the element that holds the listener, and does not guess with index checks.",
+      "answer": "`event.target` is the innermost element where the click happened. Here that is the icon, which sits inside the button. `event.currentTarget` is the element the listener is attached to, which is the list. So when a handler on the list receives clicks from its children, I should not read `target` directly. I call `event.target.closest('button')`. It walks up from the clicked node and returns the nearest button, or null when the click was elsewhere. I check for null before I use the result. I test with clicks on the icon, on the text and on the empty part of the button, because each starts from a different target.",
+      "followups": [
+        "Why does the click reach the list at all?",
+        "What would change if the listener were on the button itself?"
+      ],
+      "redflags": [
+        "Uses index checks on the child nodes",
+        "Says target and currentTarget are always the same"
+      ]
+    },
+    {
+      "q": "A teammate says the page is slow because the code uses too many promises. How do you check that claim before you change anything?",
+      "level": "senior",
+      "listening": "The candidate measures where the time sits and separates the count of promises from main-thread time.",
+      "answer": "Promises are cheap on their own, so the claim needs a trace first. I record the slow interaction in the performance panel with CPU throttling, and I look at the task that contains it. If the time sits in one long task with a long chain of microtasks, the chain is the cause, and the call stack shows it. If the time sits in rendering or style recalculation, promises are a red herring, and changing them would not move the metric. I also read Event Timing for the interaction, because it splits input delay, processing and presentation delay. Only then do I decide whether to batch the work, move it to a scheduler priority or remove it. I report INP at p75 before and after.",
+      "followups": [
+        "Which trace event marks a long task, and what duration makes a task long?",
+        "When would you choose scheduler.postTask over a plain setTimeout?"
+      ],
+      "redflags": [
+        "Rewrites promises as callbacks without a trace",
+        "Cannot tell a long task from slow rendering"
+      ]
+    }
+  ]
+}

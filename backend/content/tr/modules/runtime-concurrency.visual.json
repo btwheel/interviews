@@ -1,0 +1,111 @@
+{
+  "oneLine": "İşin bekleyip beklemediğine ya da hesap yapıp yapmadığına karar ver; sonra durmasını bir timeout ve bir sınırla kuşatabileceğin bir model seç.",
+  "know": [
+    "Backend süresinin büyük kısmı hesap yapmaya değil, I/O beklemeye gider.",
+    "Bir event loop içindeki bloklayıcı bir çağrı, o loop'taki her task'i durdurur.",
+    "Little yasası bir pool'u boyutlandırır: uçuştaki iş, işlem hacmi çarpı gecikmeye eşittir."
+  ],
+  "learn": [
+    "Bir araç seçmeden önce yavaş işin bekleyip beklemediğini ya da hesap yapıp yapmadığını sor.",
+    "Her giden çağrıya bir timeout koy ve timeout'un işi iptal etmesine izin ver.",
+    "Bir kontrolü ve onun yazmasını tek bir atomik işlem yap.",
+    "Lock'ları tek bir sabit sırayla al."
+  ],
+  "why": {
+    "problem": "İki istek, 100 bakiyesini okur, her biri 80 çeker ve ikisi de kontrolü geçer. Birlikte 100'den 160 çekmiş olurlar ve hiçbir hata oluşmaz.",
+    "fix": "Tek bir atomik koşullu güncelleme, bakiye hâlâ 80'i karşılıyorsa yalnızca o zaman 80 düşer. İkinci çekim hiçbir satırı değiştirmez ve reddedilir.",
+    "useWhen": [
+      "Yavaş bir servisi çağıran bir handler yazmak",
+      "Thread, async ve süreçler arasında seçim yapmak",
+      "Bir worker pool ya da bağlantı pool'unu boyutlandırmak",
+      "Hata loglamayan bir takılmayı araştırmak"
+    ]
+  },
+  "flow": {
+    "title": "Tek bir bloklayıcı çağrı bir servisi nasıl durdurur",
+    "steps": [
+      {
+        "label": "İstek gelir",
+        "note": "Async bir handler başlar ve veritabanını çağırır",
+        "icon": "server"
+      },
+      {
+        "label": "Çağrı bloklanır",
+        "note": "Senkron bir istemci beklerken event loop'u tutar",
+        "icon": "alert"
+      },
+      {
+        "label": "İşler kuyruğa girer",
+        "note": "Aynı loop'taki diğer istekler çalışamaz, CPU düşük kalsa da",
+        "icon": "queue"
+      },
+      {
+        "label": "Loop'u serbest bırak",
+        "note": "Async bir istemci ya da bir worker thread beklemeyi üstlenir, böylece timeout tetiklenebilir",
+        "icon": "clock"
+      },
+      {
+        "label": "Kuyruğu sınırla",
+        "note": "Dolu bir kuyruk, bellek başarısız olana kadar büyümek yerine yeni işi hızla reddeder",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "İşin bekleyip hesap yapmadığını sor ve her beklemeyi sınırla; böylece tek bir çağrı diğerlerini durduramaz.",
+  "cheat": [
+    {
+      "q": "I/O'ya bağlı mı, CPU'ya bağlı mı: bu neden önemli?",
+      "a": "I/O'ya bağlı iş zamanının çoğunu bekleyerek geçirir; bu yüzden async ya da thread'ler, bu arada diğer işlerin çalışmasına izin verir. CPU'ya bağlı Python işi süreçlere ihtiyaç duyar, çünkü standart CPython derlemesinde GIL vardır ve aynı anda yalnızca bir thread Python bytecode'u çalıştırır. Aracı seçmeden önce bir profille karar veririm."
+    },
+    {
+      "q": "Neden bir timeout işi iptal etmek zorundadır?",
+      "a": "Yalnızca çağıranı durduran bir timeout, işin çalışmaya devam etmesine izin verir; kimse cevaba ihtiyaç duymazken iş soketleri, belleği ve bir veritabanı bağlantısını tutmaya devam eder. İptal, beklenen çağrıyı durdurur ve tuttuğu kaynakları serbest bırakır. asyncio'da bu asyncio.timeout'tur; Go'da ise çağrı zincirine iletilen bir context."
+    },
+    {
+      "q": "Bir worker pool'u nasıl boyutlandırırsın?",
+      "a": "Little yasası bir başlangıç noktası verir: uçuştaki iş, işlem hacmi çarpı ortalama gecikmeye eşittir. Saniyede 200 istek ve ortalama 0,5 saniye gecikmede yaklaşık 100 istek uçuştadır; pool bu kapasiteye bir pay ile ihtiyaç duyar. Bir yük testi, pool'daki bekleme süresini izleyerek bunu doğrular."
+    },
+    {
+      "q": "Kontrol-et-sonra-yaz adımları neden yarışır ve bunları ne düzeltir?",
+      "a": "Kontrol ile yazma arasında başka bir istek aynı satırı değiştirebilir. İki istek de eski değerde kontrolü geçer. Düzeltme tek bir atomik işlemdir; örneğin koşul hâlâ geçerliyken satırı değiştiren koşullu bir güncelleme."
+    },
+    {
+      "q": "Bir deadlock'un koşulları nedir ve birini nasıl kırarsın?",
+      "a": "Karşılıklı dışlama, tut ve bekle, önceliksiz alma ve dairesel bekleme aynı anda gerçekleşmelidir. Pratikte dairesel beklemeyi, lock'ları tek bir sabit genel sırayla alarak kırarım; kütüphane izin veriyorsa zamanlı alma kullanırım, böylece bir lock denemesi takılmak yerine başarısız olur."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Demystifying AsyncIO: Building Your Own Event Loop in Python — Arthur Pastel",
+      "url": "https://www.youtube.com/watch?v=Ww2HBNpu98g",
+      "source": "EuroPython Conference",
+      "why": "Bir blokajın neyi durdurduğunu görebilmen için bir event loop'u kuran bir konferans konuşması.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Coroutines and Tasks",
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "source": "Python docs",
+      "why": "asyncio task'lerinin nasıl iptal edildiği ve timeout'ların nasıl çalıştığı; çoğu async hatanın başladığı yer.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Data Race Detector",
+      "url": "https://go.dev/doc/articles/race_detector",
+      "source": "go.dev",
+      "why": "Go'da race detector ile veri yarışlarını nasıl bulursun ve raporları ne anlama gelir.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Little's law",
+      "url": "https://en.wikipedia.org/wiki/Little%27s_law",
+      "source": "Wikipedia",
+      "why": "Boyutlandırma kuralının arkasındaki formül ve tutması gereken varsayımlar.",
+      "level": "start"
+    }
+  ]
+}

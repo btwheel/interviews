@@ -1,0 +1,338 @@
+{
+  "id": "embedded",
+  "title": "Gömülü sistemler ve cihaz filoları",
+  "summary": "Zayıf bağlantılar üzerindeki bağlı cihazlar. Kimlik, telemetri, komutlar ve güncellemeler ilk kurulumdan yıllar sonra da çalışmak zorundadır.",
+  "different": [
+    {
+      "what": "Her cihaz kendi kimliğidir",
+      "code": "Bir cihaz özel anahtarını bir güvenli elemanda ya da trusted platform module'de tutar ve kimliğini yalnızca o cihaza verilmiş bir sertifikayla kanıtlar. Bir parti cihaz için ortak bir parola, bir cihazın sızmasının tüm partiyi açığa çıkarması demektir. Broker her bağlantıyı yalnızca sertifikaya değil, cihaz kaydına karşı da kontrol eder."
+    },
+    {
+      "what": "Bağlantılar saatlerce kopar",
+      "code": "Cihaz telemetriyi sıra numarasıyla birlikte sınırlı bir yerel depoda tutar. Sıraya göre gönderir ve bir paketi yalnızca broker onayladıktan sonra siler. Depo dolduğunda en eski paketi atar ve boşluğu bir sayı olarak kaydeder, böylece sunucu bir boşluğu sessiz bir sensörden ayırt edebilir."
+    },
+    {
+      "what": "Cihaz saatleri güvenilmezdir",
+      "code": "Gerçek zamanlı saati olmayan bir cihaz, ağ zamanı gelene kadar yanlış bir tarih bildirebilir. Her olay cihazın sıra numarasını ve uptime değerini taşır, sunucu da kendi alım zamanını ekler. Olayları tek bir cihaz içinde sıra numarasına göre sırala, yalnızca cihaz zamanına göre asla."
+    },
+    {
+      "what": "Güncellemeler imzalanır ve kademeli yayılır",
+      "code": "Güncelleme imajı çevrim dışı imzalanır ve cihaz imzayı boot zincirindeki bir anahtara karşı kontrol eder. Güncelleme sunucusu cihazları halkalar halinde yayımlar ve bir sonraki halka, mevcut halkanın boot başarısını ve sağlık raporlarını bekler."
+    },
+    {
+      "what": "Veri yolu oturumları tutar",
+      "code": "MQTT, her cihaz için keep-alive aralığı olan tek ve uzun bir oturum tutar. Bir last will mesajı, keep-alive süresi dolduğunda broker'a cihazı çevrim dışı ilan etmesini söyler. QoS 1 en az bir kez teslim anlamına gelir, bu yüzden her tüketici tekilleştirme yapmalıdır."
+    },
+    {
+      "what": "İptalin bir cihaza ulaşması zaman alır",
+      "code": "Çalınmış bir cihaz, broker onu reddedene kadar geçerli bir sertifikaya sahip kalır. Broker bir deny list tutar, iptal edilmiş bir kimliğin canlı oturumlarını düşürür ve bir sonraki bağlantıyı reddeder. Çevrim dışı bir cihaz, yeniden bağlanana kadar eski kimlik bilgisini tutar."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Cyber Resilience Act, Regulation (EU) 2024/2847",
+      "region": "Avrupa Birliği",
+      "changes": "Dijital öğeleri olan bağlı bir ürün, destek süresi boyunca güvenlik güncellemeleri almalı ve aktif olarak istismar edilen güvenlik açıklarını bildirmelidir. Raporlama 11 Eylül 2026'da başlar, yükümlülüklerin çoğu ise 11 Aralık 2027'den itibaren geçerlidir. Backend, güncelleme kanalını, model başına destek süresini ve güvenlik açığı bildirimleri girişini tutmalıdır.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Radio Equipment Directive, Delegated Regulation (EU) 2022/30",
+      "region": "Avrupa Birliği, internete bağlı radyo ekipmanı için",
+      "changes": "Bu cihazlar 1 Ağustos 2025'ten itibaren geçerli olan siber güvenlik gereksinimlerini karşılamalıdır; bunlar ağın ve kişisel verinin korunmasını da kapsar. Backend için bu, her cihaz için benzersiz kimlik bilgileri, filoda kalan varsayılan parola olmaması ve kişisel verinin cihaz işlevinin gerektirdiğinden fazla saklanmamasıdır.",
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2022/30/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "General Data Protection Regulation, Regulation (EU) 2016/679, Article 25",
+      "region": "Avrupa Birliği, insanları ya da yerleri kaydeden cihazlar için",
+      "changes": "Tasarım ve varsayılan olarak veri koruma, alım yolunun depolamadan önce kişisel alanları çıkarmasını ya da takma adlandırmasını gerektirir; örneğin bir yolcunun kart numarasını ya da bir kameradan gelen yüz kırpmasını. Saklama süresi alan başına belirlenir ve bir iş bu süreyi aşan verileri siler.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "device identity",
+      "meaning": "Tek bir fiziksel cihaz için benzersiz, doğrulanabilir bir kimlik; genellikle bir sertifika ve özel bir anahtarla desteklenir.",
+      "say": "Her cihaz kimliği tek bir seri numarasına bağlı bir sertifikadır, böylece sızan bir cihaz tek başına iptal edilebilir."
+    },
+    {
+      "term": "secure element",
+      "meaning": "Anahtarları saklayan ve anahtarı açığa çıkarmadan imzalama yapan, kurcalamaya dayanıklı bir çip.",
+      "say": "Özel anahtar güvenli elemanda kalır, bu yüzden bir firmware dökümü onu açığa çıkarmaz."
+    },
+    {
+      "term": "MQTT",
+      "meaning": "Oturumlar, keep-alive ve hizmet kalitesi seviyeleri olan, TCP üzerinde hafif bir yayımla-abone-ol protokolü.",
+      "say": "MQTT kullanıyoruz, çünkü her cihaz kısa bağlantı kopmalarında da ayakta kalan tek bir oturum tutar."
+    },
+    {
+      "term": "QoS 1",
+      "meaning": "Bir mesajın en az bir kez teslim edildiği ve alıcı tarafından onaylandığı MQTT seviyesi.",
+      "say": "QoS 1 en az bir kez teslim verir, bu yüzden alım yazması idempotent olmalıdır."
+    },
+    {
+      "term": "retained message",
+      "meaning": "Broker'ın tuttuğu ve her yeni abonaneye gönderdiği, bir konudaki son mesaj.",
+      "say": "Saklanan bir durum mesajı, yeni bir dashboard'un son bilinen durumu hemen göstermesini sağlar."
+    },
+    {
+      "term": "last will message",
+      "meaning": "Temiz bir veda olmadan bağlantısı kopan bir istemci için broker'ın yayımladığı mesaj.",
+      "say": "Last will mesajı, keep-alive süresi dolduğunda bir cihazı çevrim dışı olarak işaretler."
+    },
+    {
+      "term": "store and forward",
+      "meaning": "Veriyi, bağlantı göndermeye izin verene kadar cihazda tutmak, sonra sıraya göre göndermek.",
+      "say": "Cihaz göndermeye çalışmadan önce her okumayı kaydeder, bu yüzden bir kesinti veriyi geciktirir ama düşürmez."
+    },
+    {
+      "term": "sequence number",
+      "meaning": "Cihazın her olayla artırdığı bir sayaç; kararlı bir sıra verir ve tekrarları tespit etmenin bir yolunu sağlar.",
+      "say": "Sıra numarası her okumanın anahtarıdır, bu yüzden tekrarlanan bir paket yeni satır yazmaz."
+    },
+    {
+      "term": "monotonic clock",
+      "meaning": "Yalnızca ileri giden, ağ tarafından ayarlanmayan bir saat; örneğin açılıştan bu yana geçen süre.",
+      "say": "Uptime, monoton bir saatten gelir, bu yüzden duvar saati zıplasa bile olayları sıralar."
+    },
+    {
+      "term": "rollout ring",
+      "meaning": "Geniş filodan önce bir sürüm alan, modele ve sahaya göre seçilmiş bir cihaz grubu.",
+      "say": "İlk halka her donanım revizyonundan bir örnek içerir ve bir sonraki halka onun sağlık raporlarını bekler."
+    },
+    {
+      "term": "code signing",
+      "meaning": "Bir firmware imajının çalıştırılmadan önce güvenilir bir anahtarla imzalandığını kontrol etmek.",
+      "say": "Bootloader, imzası zincirdeki anahtarla eşleşmeyen bir imajı reddeder."
+    },
+    {
+      "term": "certificate revocation",
+      "meaning": "Bir sertifikayı artık geçerli olmayan olarak işaretlemek; böylece broker onu bir sonraki bağlantıda reddeder.",
+      "say": "İptal bağlantı anında çalışır, bu yüzden çalınmış bir sertifika bir sonraki oturumunda başarısız olur."
+    }
+  ],
+  "modules": [
+    {
+      "id": "data-modeling",
+      "twist": "Telemetri satırları cihaz id'si ve sıra numarasıyla anahtarlanır, bu yüzden tekrarlanan bir paket yeni bir şey yazmaz. Cihaz zamanını, uptime'ı ve alım zamanını ayrı kolonlar olarak tut; birimi ve firmware sürümünü her okumayla birlikte sakla."
+    },
+    {
+      "id": "queues-events",
+      "twist": "Broker, QoS 1'de en az bir kez teslim eder. Alım, cihaz ve sıra numarası üzerindeki benzersiz bir anahtarla yazılır ve tekrar hiçbir şeyi değiştirmez. Tüketici gecikmesi bir uyarıdır, çünkü durmuş bir tüketici sessiz bir filoya benzer."
+    },
+    {
+      "id": "distributed-systems",
+      "twist": "80.000 cihaz arasında genel bir sıra yoktur ve tasarımın buna ihtiyacı yok. Tek bir cihaz içinde sıra numarasına göre, cihazlar arasında ise belirtilmiş bir hata payıyla alım zamanına göre sırala. Her komutun bir id'si ve bir süre sonu zamanı vardır, böylece bir cihaz çok uzun bekleyen bir komutu reddeder."
+    },
+    {
+      "id": "reliability",
+      "twist": "Bağlantısı olmayan bir cihaz çalışmaya devam eder: okumaları saklar, son bilinen ayarlarını uygular ve durumunun ne kadar eski olduğunu bildirir. Kesintiden sonra cihaz jitter'lı backoff ile yeniden dener ve broker tek bir cihazdan kabul ettiği hızı sınırlar."
+    },
+    {
+      "id": "security",
+      "twist": "Her cihaz kendi sertifikasıyla TLS 1.3 üzerinden bağlanır. Broker erişim kuralları her cihazı yalnızca kendi konularıyla sınırlar. İptal, bağlantı anında kontrol edilen ve canlı oturumlara uygulanan bir deny list'tir."
+    },
+    {
+      "id": "cloud-delivery",
+      "twist": "Yayınlar donanım revizyonu ve saha bazında halkalar halinde çıkar. Cihaz eski imajı ikinci bir slotta tutar ve başarısız bir boot kontrolü onu oraya geri döndürür. Sunucu imzalı imajları ve her model için destek penceresini tutar."
+    },
+    {
+      "id": "observability-incidents",
+      "twist": "Filo sağlığı, kalp atışı yaşına göre gruplanmış ve model ile firmware'e göre sayılmış cihaz sayısıdır. Tek bir donanım revizyonunda birikmiş arızalar, tek bir cihazın loguna göre daha güçlü bir sinyaldir."
+    },
+    {
+      "id": "testing",
+      "twist": "Bir yazma ile onayı arasında elektrik kesintisini, bir günlük geriye zıplayan bir saati ve bir paketin ortasında bir broker yeniden başlatmasını test et. Bağlantının her birkaç dakikada bir koptuğu bir gün boyunca süren bir dayanıklılık testi çalıştır."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir sensörden gelen okumalar dashboard'da sırasız görünüyor ve bazı zaman damgaları geriye sıçruyor. Muhtemel nedeni ve düzeltmeyi açıkla.",
+      "strong": "Cihaz muhtemelen yeniden başlatmadan sonra saatini ağdan ayarlıyor ya da hiç saati yok ve senkron olana kadar yanlış bir tarih bildiriyor. Cihaz zamanına göre sıralama okumaları geriye taşır. Saat değiştiğinde cihazın sıra numarası kaymaz, bu yüzden cihaza ve sıra numarasına göre sıralarım ve cihaz zamanını ayrı bir alan olarak saklarım. Sunucu ayrıca her okumanın alındığı zamanı kaydeder. O cihazın açılış logunda bir zaman değişikliği arar ve birkaç sensör için cihaz zamanını alım zamanına karşı çizerim. Düzeltme şemada ve sorguda olmalıdır; açılışta zaman senkronu yardımcı olur ama bunun yerini tutmaz. Bir paketin ortasında yeniden başlatmayı ve iki kez gelen bir paketi test ederim.",
+      "followups": [
+        "Sıralama için sıra numarası neden cihaz saatinden daha güvenlidir?",
+        "Cihazın hiç saati yoksa ne saklarsın?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Hücresel bağlantılar üzerinden telemetri gönderen 40.000 sensörlük bir filo. Bazı bağlantılar 20 saat boyunca kapalı kalıyor. Backend hiçbir okumayı kaybetmemeli ve hiçbirini iki kez saymamalı. Yolu tasarla.",
+      "strong": "Cihaz göndermeye çalışmadan önce her okumayı sıra numarasıyla birlikte yerel bir depoya yazar. Paketleri MQTT üzerinden QoS 1 ile gönderir ve bir paketi yalnızca broker'ın onayından sonra siler. Tekrarlar normaldir, bu yüzden alım cihaz ve sıra numarasıyla anahtarlanmış satırları yazar; tekrar eden bir paket satırı bulur ve hiçbir şey yapmaz. Yerel deponun bir boyut sınırı vardır. Dolduğunda cihaz en eski paketi atar ve boşluğu bir sonraki mesajında bir sayı olarak kaydeder, böylece bir boşluk hiçbir zaman sessiz kalmaz. Tüketici paketler halinde yazar ve gecikmesini bildirir. Broker bir paketi sakladıktan sonra ama onay cihaza ulaşmadan önce kopan bir bağlantıyı ve 20 saatlik bir kesinti sırasında dolan bir depoyu test ederim.",
+      "followups": [
+        "Onayı kaybolan bir paketin başına ne gelir?",
+        "Yerel depoyu nasıl boyutlandırırsın ve donanım olarak maliyeti nedir?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Dört ülkedeki 200.000 cihazın sabit bir pencere içinde bir güvenlik güncellemesi alması gerekiyor. Her on güncellemeden biri bazı donanım revizyonlarında boot sırasında başarısız oluyor. Yayılımı, geri almayı ve başarısızlıkları nasıl öğreneceğini belirle.",
+      "strong": "Pencere ve riskle başlarım. Filo donanım revizyonu ve ülkeye göre halkalara bölünür ve ilk halka, on cihazdan birinde bir başarısızlığı gösterecek kadar her revizyondan yeterli cihaz içerir. Bir halka, her cihaz yeni imajda başarılı bir boot ve sağlıklı bir ilk kalp atışı bildirdiğinde ilerler. Cihaz eski imajı ikinci slotta tutar, bu yüzden başarısız bir boot kontrolü onu bir teknisyene gerek kalmadan eski imaja döndürür. Güncelleme sunucusu imajı çevrim dışı imzalar ve her cihaz imzayı boot zincirindeki bir anahtara karşı kontrol eder. Geri alınamayan revizyonlar zor durumdur ve test edilmiş bir kurtarma olana kadar onları tutarım. Bedeli daha yavaş bir yayılım ve imzalı ve desteklenen iki imajdır. Planı değiştirecek kanıt, eski imajda aynı arızanın görülmesidir; bu da sorunun güncellemede değil donanımda ya da serviste olduğunu gösterir.",
+      "followups": [
+        "Tüm yayılım süresince çevrim dışı olan bir cihazı nasıl ele alırsın?",
+        "Boot kontrolü başarısız olmadan önce bir revizyonun bozuk olduğunu hangi sinyal söyler?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Bir şarj ağının bulut tarafını tasarla: hücresel bağlantılarda 80.000 şarj cihazı, canlı durum, uzaktan başlat ve durdur, faturalama için sayaç değerleri ve firmware güncellemeleri.",
+    "requirements": [
+      "Bağlantı açıkken bir uzaktan durdurma şarj cihazına beş saniye içinde ulaşır, bağlantı kapalıyken ise temiz biçimde reddedilir",
+      "Bir oturumun sayaç değerleri bir bağlantı kopmasından sonra asla kaybolmaz ya da iki kez sayılmaz",
+      "Bir şarj cihazı yalnızca kendi sertifikasıyla kimlik doğrular ve iptal edilmiş bir cihaz belirli bir süre içinde reddedilir",
+      "Bir firmware güncellemesi, bir sonraki halka başlamadan önce filonun sabit bir oranına ulaşır",
+      "Durum, son mesajın yaşıyla birlikte son bilinen durum olarak gösterilir"
+    ],
+    "decisions": [
+      "Her şarj cihazı için bir istemci sertifikası ve her cihazı yalnızca kendi konularıyla sınırlayan erişim kuralları olan TLS üzerinden MQTT",
+      "Oturum olayları şarj cihazı id'si, oturum id'si ve sıra numarasıyla saklanır; faturalama sıralı olayları okur, asla canlı durumu okumaz",
+      "Komutların bir id'si ve bir süre sonu zamanı vardır, şarj cihazı eski bir komutu reddeder",
+      "Durum saklanan bir mesaj olarak yayımlanır ve bir şarj cihazını çevrim dışı işaretlemek için bir last will mesajı vardır; geçmiş ayrı bir akışa gider",
+      "Firmware model ve saha bazında halkalar halinde çıkar; imzalı imajlar ve bir sonraki halkadan önce bir boot kontrolü vardır"
+    ],
+    "failures": [
+      "Şarj cihazı bir oturum sırasında yeniden başlar: son sayaç değeri deposundadır ve boot'ta aynı sıra numarasıyla yeniden gönderilir",
+      "Bir broker düğümü arızalanır: oturumlar kayıtlı aboneliklerden başka bir düğümde devam eder ve uçuştaki komutlar süresi dolar",
+      "Sürücü şarjı çıkardıktan sonra uzaktan durdurma gelir: komut, sürücünün gördüğü bir hata değil, bir durum çakışması döndürür",
+      "Bir sertifika çalınır: iptal yeni bağlantıları reddeder ve şarj cihazını filo görünümünde şüpheli olarak işaretler"
+    ],
+    "tradeoffs": [
+      "QoS 1 teslimi güvenilir kılar ve tekilleştirmeyi her tüketicide bir kural yapar",
+      "Saklanan bir durum bir dashboard için ucuzdur ve keep-alive süresi dolana kadar şarj cihazını çevrim içi gösterir",
+      "Kısa ömürlü sertifikalar iptal işini azaltır, ama her şarj cihazında bir yenileme akışı gerektirirler"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Bağlantı kopmaları, yeniden başlatmalar ve saat zıplamaları için bir test planı yazmak",
+      "Bir broker'ın konu erişim kurallarını cihaz kimlik modeline karşı incelemek",
+      "Yük testleri için uydurma şarj cihazı id'leriyle sentetik sayaç akışları üretmek"
+    ],
+    "never": [
+      "Cihazların gerçek seri numaraları, sertifikaları ya da özel anahtarları",
+      "Gerçek müşterilerin sürücü kimlikleri, ödeme kartları ya da fatura tutarları",
+      "Gerçek istasyonların adresleri ya da şebeke bağlantı verileri"
+    ],
+    "prompt": "Bir şarj ağı backend'inin alım yolunu incelersin. Bağlam: şarj cihazları oturum olaylarını MQTT üzerinden QoS 1 ile bir broker'a gönderiyor. Bir tüketici her olayı PostgreSQL'e yazıyor. Her olay şarj cihazı id'sini, bir oturum id'sini, cihaz sıra numarasını, cihaz zamanını ve bir sayaç değerini taşıyor. Tüketici her olayı bir kez yazmalı ve faturalama bir oturumun sıralı olaylarını okur. Aşağıdaki bütün id'ler ve değerler uydurmadır.\n\n[tüketiciyi, tablo tanımını ve broker erişim kurallarını buraya yapıştır]\n\nBir olayın iki kez yazılabildiği, kayıt bırakmadan düşebildiği ya da sıra dışı saklanabildiği her yolu listele. Her biri için buna yol açan adımları, ilgili satırı ya da kuralı ve en küçük düzeltmeyi ver. Yazma ile onay arasında bir broker yeniden başlatmasını, commit'ten sonra bir tüketici çökmesini ve son paketini yeniden gönderen bir şarj cihazı yeniden başlatmasını dahil et. Herhangi bir erişim kuralının bir şarj cihazının başka bir şarj cihazının konusuna yayım yapmasına izin verip vermediğini kontrol et. Yeni bir mimari önerme. Kod sana gereken bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Aynı oturum paketini iki kez oynat ve satır sayısının aynı kaldığını kontrol et",
+      "Tüketiciyi commit'ten sonra ama onaydan önce durdur ve sonra toplamları kontrol et",
+      "Bir şarj cihazından başka bir şarj cihazının konusuna yayım yap ve bir reddi bekle",
+      "Örnek oturumlar için faturalanan enerjiyi sayaç farklarının toplamıyla karşılaştır"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Cihaz olaylarını neden cihaz zamanına göre değil, sıra numarasına göre sıralıyorsun?",
+      "level": "junior",
+      "listening": "Aday bir cihaz saatinin yanlış, sıfırlanmış ya da zıplamış olabileceğini ve bir sayacın buna bağlı olmadığını bilir.",
+      "answer": "Bir cihaz saati yeniden başlatmadan sonra yanlış olabilir, cihaz senkronize olurken zıplayabilir ve hiç olmayabilir. Bu saate göre sıralarsam okumalar dashboard'da geriye gider ve bir zaman penceresi üzerindeki bir toplam, bir okumayı yanlış pencerede sayabilir. Sıra numarası, tek bir cihaz içinde her olayla artar ve saat değiştiğinde değişmez. Bu yüzden cihaza ve sıra numarasına göre sıralarım, cihaz zamanını ise gösterim için ayrı bir alan olarak tutarım. Sunucu kendi alım zamanını ekler; bu, varış sırası için güvenilirdir. Sıra numarası ayrıca her okumanın anahtarı olarak görev yapar, bu yüzden tekrarlanan bir paket yeni bir şey yazmaz. Cihazlar arasında ortak bir sıra yoktur ve tasarımın buna ihtiyacı yoktur.",
+      "followups": [
+        "Bir cihaz sıra sayacını sıfırlarsa ne yaparsın?",
+        "İki cihazdan gelen olayları nasıl karşılaştırırsın?"
+      ],
+      "redflags": [
+        "Tüm filoyu cihaz zamanına göre sıralar",
+        "Bir cihaz için bile tek sıra olarak sunucu alım zamanını kullanır"
+      ]
+    },
+    {
+      "q": "MQTT'de QoS 1 neyi garanti eder ve tüketici bunun için ne yapmalı?",
+      "level": "junior",
+      "listening": "Aday en az bir kez teslimi ve tekilleştirme ihtiyacını bilir.",
+      "answer": "QoS 1, broker ile alıcının bir onay alışverişi yaptığı anlamına gelir ve yayımcı bir onay alana kadar yeniden gönderir. Bu nedenle bir mesaj en az bir kez teslim edilir. Tam bir kez garanti edilmez: onay kaybolursa mesaj yeniden gelebilir. QoS 2 tam bir kez teslim verir, ama daha fazla gidiş-dönüş maliyeti vardır ve birçok filo idempotent tüketicilerle QoS 1'i seçer. Bu yüzden tüketici, tekrarı normal kabul etmelidir. Pratikte her olayı cihaz id'si ve sıra numarasından oluşan benzersiz bir anahtarla saklarım; ikinci varış benzersiz anahtara çarpar ve hiçbir şeyi değiştirmez. Tekrarları da sayarım, çünkü artan bir sayı bağlantı ya da broker sorununa işaret eder.",
+      "followups": [
+        "QoS 2'yi ne zaman seçersin?",
+        "Tekrarları nerede sayarsın ve hangi uyarıyı kurarsın?"
+      ],
+      "redflags": [
+        "QoS 1'in tam bir kez anlamına geldiğini söyler",
+        "Tüketicinin asla bir tekrar görmediğini varsayar"
+      ]
+    },
+    {
+      "q": "Bir cihaz bir paket gönderir, broker onu saklar ama onay kaybolur. Ne olur ve çift saymayı nasıl durdurursun?",
+      "level": "mid",
+      "listening": "Aday yeniden deneme yolunu adım adım izler ve idempotency'yi doğru katmana yerleştirir.",
+      "answer": "Cihaz onay görmez, bu yüzden paketi tutar ve bir backoff'tan sonra yeniden gönderir. Broker onu zaten sakladığı için tüketici aynı olayları iki kez alır. Düzeltme ağ katmanında değildir. Tüketici her olayı cihaz ve sıra anahtarıyla yazar; bu, toplu sayacı da güncelleyen bir transaction içindedir ve bir tekrar benzersiz kısıtlamayı ihlal edip atlanır. Toplam bir birikimli değerden hesaplanıyorsa, birikim çift olayın artıracağı bir çalışan toplamdan değil, satırlardan oluşturulmalıdır. Durumu doğrudan test ederim: bir paketi teslim ederim, test broker'ında onayı düşürürüm ve toplamların benzersiz okuma sayısıyla eşleştiğini kontrol ederim.",
+      "followups": [
+        "Cihaz gönderdikten sonra ama paketi silmeden önce çökerse ne olur?",
+        "Zaten yayımlanmış bir birikimi nasıl ele alırsın?"
+      ],
+      "redflags": [
+        "Ağ zaman aşımını değiştirerek tekrarı durdurmaya çalışır",
+        "Alınan her mesaj için bir toplamı artırır"
+      ]
+    },
+    {
+      "q": "MQTT özelliklerini kullanarak çevrim dışı bir cihazı yalnızca sessiz olan bir cihazdan nasıl ayırt edersin?",
+      "level": "mid",
+      "listening": "Aday keep-alive ve last will mesajını kullanır ve sessiz bir cihazın yine de keep-alive gönderdiğini bilir.",
+      "answer": "Bağlı ama sessiz bir cihaz yine keep-alive paketleri gönderir, bu yüzden broker onu bağlı görür. Bağlantısını kaybetmiş bir cihaz bunları göndermeyi durdurur. İstemci bağlanırken bir keep-alive aralığı belirler. Broker, istemciden o aralığın izin verilen katından daha uzun süre hiçbir şey almazsa bağlantıyı kapatır ve istemcinin last will mesajını yayımlar. Bu mesaj cihazın çevrim dışı olduğunun sinyalidir. Dashboard, cihazı çevrim dışı işaretlemek için bu mesajı kullanır ve son saklanan durumu yaşıyla birlikte tutar. Yalnızca okumalarında sessiz olan bir cihaz hâlâ çevrim içi sayılır. Aralık tespit süresini belirler ve kısa bir aralık hücresel bağlantılarda pil ve veri maliyeti getirir; bu yüzden onu cihazın güç bütçesine göre seçerim.",
+      "followups": [
+        "Pille çalışan bir sensör için hangi aralığı seçersin?",
+        "Dashboard, çevrim dışı olup geri gelen bir cihazı nasıl gösterir?"
+      ],
+      "redflags": [
+        "Sabit bir süre mesaj gelmezse sessiz bir cihazı çevrim dışı sayar",
+        "Backend'den her cihaza HTTP ile ping atar"
+      ]
+    },
+    {
+      "q": "Güvenilmez bağlantılardaki 80.000 cihazın hepsinde tek bir cihaz sertifikasını iptal etmelisin. İptal nasıl ve hangi süre içinde etkili olur?",
+      "level": "senior",
+      "listening": "Aday bağlı oturumları çevrim dışı cihazlardan ayırır ve işletmenin kabul ettiği pencereyi belirtir.",
+      "answer": "İptal cihazda değil, broker'da etkili olur; bu yüzden ilk adım, her broker düğümünün bağlantı anında kontrol ettiği bir deny list'tir. Broker, iptal edilmiş kimliğin canlı oturumlarını hemen düşürür. Bağlı bir cihaz saniyeler içinde durur. Çevrim dışı bir cihaz, bir sonraki bağlantısına kadar eski kimlik bilgisini tutar ve broker onu o zaman reddeder. Dolayısıyla maruziyet penceresi, cihazın bir sonraki oturumuna kadar geçen süredir ve işletme bunu kabul etmeli ya da kısaltmalıdır. Daha kısa pencereler, cihazın sık yenilediği kısa ömürlü sertifikalardan gelir; böylece iptal edilmiş bir kimlik yenilemeyi durdurur. İptalden her düğümde reddedilen bağlantıya kadar geçen süreyi ölçerim ve eski kimlik bilgisiyle kalan cihaz sayısını raporlarım, çünkü gerçek risk bu sayıdır.",
+      "followups": [
+        "Deny list'i her broker düğümüne nasıl yayarsın?",
+        "Çevrim dışı kalan cihazlar hakkında müşteriye ne dersin?"
+      ],
+      "redflags": [
+        "Çevrim dışı cihazlar için anında iptal vaat eder",
+        "Bağlanmadan önce bir listeyi kontrol etmek için cihaza güvenir"
+      ]
+    },
+    {
+      "q": "Filo 10.000 cihazdan bir milyon cihaza büyüyor. Broker, depolama ve güncelleme tasarımında neyi değiştirirsin, neyi değiştirmezsin?",
+      "level": "senior",
+      "listening": "Aday her katmandaki darboğazı adlandırır ve cihaz tarafı sözleşmesini sabit tutar.",
+      "answer": "Cihaz sözleşmesi aynı kalır: kimlik, sıra numaraları, sakla ve ilet ve imzalı güncellemeler. Bunu değiştirmek, kolayca güncellenemeyen sahadaki cihazları çıkmaza sokar. Önce broker değişir. Tek bir düğüm bir milyon oturumu tutamaz, bu yüzden broker bir küme olarak çalışır, oturumlar düğümlere yayılır ve deny list ile erişim kuralları hepsine çoğaltılır. Depolama da değişir. Tek bir okuma tablosu, tek bir düğümün sorgulayabileceğinden büyür; bu yüzden cihaza ve zamana göre bölümlerim ve güncel durum için ayrı bir depo tutarım. Güncelleme tasarımı halkalarında değişir: on cihazlık bir halka artık yararlı bir örnek değildir, bu yüzden halkalar her model ve bölgenin yüzdeleri olur, model başına bir minimum sayı ile. Uyarılar arıza saymaktan model başına oranlara geçer, çünkü tek bir kötü revizyon bir milyon cihazda gözden kaçması kolay, bir oran olarak görülmesi ise kolaydır.",
+      "followups": [
+        "Okumaları nasıl bölümlersin ve bölüm anahtarı hangi sorguyu destekler?",
+        "Broker kümesi aşırı yüklendiğinde ilk ne bozulur?"
+      ],
+      "redflags": [
+        "Tasarımın cihaz tarafında bir değişiklik gerektirmediğini söyler",
+        "Tüm filo için tek bir tablo ve tek bir broker düğümü tutar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "MQTT Version 5.0",
+      "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
+      "source": "OASIS",
+      "why": "Filo tasarımının dayandığı oturum, keep-alive, QoS ve last will kuralları."
+    },
+    {
+      "title": "The Transport Layer Security Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446",
+      "source": "IETF RFC 8446",
+      "why": "Her cihaz bağlantısının şifrelenmesi ve kimlik doğrulaması."
+    },
+    {
+      "title": "Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280",
+      "source": "IETF RFC 5280",
+      "why": "Sertifikaların, geçerlilik süresinin ve iptal listelerinin nasıl tanımlandığı."
+    },
+    {
+      "title": "Platform Firmware Resiliency Guidelines (SP 800-193)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/193/final",
+      "source": "NIST",
+      "why": "Firmware'in nasıl korunduğu, hasar gördüğünde nasıl tespit edildiği ve nasıl kurtarıldığı; güncelleme tasarımı buna dayanır."
+    }
+  ]
+}

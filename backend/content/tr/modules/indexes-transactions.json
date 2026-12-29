@@ -1,0 +1,242 @@
+{
+  "id": "indexes-transactions",
+  "summary": "B-tree index'ler, bileşik sıra, covering index'ler, EXPLAIN ANALYZE, N+1, izolasyon anomalileri, lock'lar ve connection pool'lar.",
+  "signal": "Index'ten önce sorguyu ve filtrelerini adlandırırsın, tahmin yürütmek yerine plan okursun ve izolasyon seviyesini adlandırmadan önce anomaliyi adlandırırsın.",
+  "minutes": 55,
+  "depth": {
+    "cold": [
+      "Bir B-tree index anahtarları sıralı tutar; bu yüzden eşitlik aramalarına ve sıralı aralık taramalarına hizmet eder.",
+      "Bileşik bir index, en soldaki kolonlarındaki sorguları hızlandırır; yalnızca ikinci kolondaki bir sorguya yardım etmez.",
+      "Read Committed, PostgreSQL'in varsayılan izolasyon seviyesidir ve her ifade taze bir snapshot görür.",
+      "Repeatable Read bir transaction'a tüm süresi boyunca tek bir snapshot verir; Serializable ise seri sırayı bozacak bağımlılıkları tespit eder.",
+      "Read Committed altında kayıp güncelleme, bir okuma, bir hesaplama ve bir yazma ayrı ifadeler olduğunda gerçekleşir."
+    ],
+    "explain": [
+      "Eşitlik ve aralık filtrelerine göre bileşik kolon sırasının nasıl seçileceği.",
+      "Bir index-only scan'in neyle mümkün olduğu ve visibility map'in neden önemli olduğu.",
+      "Az yazma olsa bile açık bir transaction'ın vacuum'u neden engellediği ve tablonun neden büyüdüğü.",
+      "Koşullu bir güncelleme, bir version kolonu ve SELECT FOR UPDATE'in maliyet ve hata biçimi bakımından nasıl farklı olduğu."
+    ],
+    "lookup": [
+      "Veritabanı sürümünüzde her seviyenin izin verdiği izolasyon anomalilerinin tam listesi.",
+      "Veritabanınızdaki connection ve idle timeout ayarlarının varsayılan değerleri.",
+      "EXPLAIN seçeneklerinin tam sözdizimi ve her buffer sayacının anlamı.",
+      "Veritabanınızın B-tree dışında hangi index tiplerini desteklediği ve operatörleri."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Use the index luke: bir index'in anatomisi",
+      "why": "Somut planlarla, index sırasının ve en soldaki ön ek kuralının neden önemli olduğunu açıklar.",
+      "url": "https://use-the-index-luke.com/",
+      "source": "Markus Winand"
+    },
+    {
+      "topic": "PostgreSQL'de izolasyon seviyeleri",
+      "why": "Her seviye, izin verdiği anomalilerle tanımlanır. PostgreSQL tanımları kesin ve sürüme özgüdür.",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "source": "PostgreSQL docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "B-tree",
+      "meaning": "Anahtarları satırlara işaretçilerle tutan, dengeli ve sıralı bir ağaç; bir değeri birkaç sayfa okumasıyla bulur.",
+      "say": "Müşteri ve tarihe göre B-tree, tüm tabloyu okumadan en son siparişleri bulur."
+    },
+    {
+      "term": "composite index",
+      "meaning": "Birden çok kolon üzerinde bir index; önce birinci kolona, sonra sıradaki kolona göre sıralanır.",
+      "say": "Bileşik index'te önce eşitlik kolonunu, en sona da tarih aralığını koydum."
+    },
+    {
+      "term": "covering index",
+      "meaning": "Bir sorgunun ihtiyaç duyduğu her kolonu tutan bir index; böylece tabloya gidilmez.",
+      "say": "Status, index'in INCLUDE listesinde olduğunda, sıcak sorgu bir index-only scan olur."
+    },
+    {
+      "term": "EXPLAIN ANALYZE",
+      "meaning": "Bir sorguyu çalıştıran ve gerçek planı, zamanlamaları ve satır sayılarını raporlayan bir komut.",
+      "say": "Tahmin 40 satırdı, gerçek ise 90.000'di; bu yüzden index'i yargılamadan önce ANALYZE çalıştırdım."
+    },
+    {
+      "term": "N+1 query",
+      "meaning": "Bir sorgunun bir liste yüklediği, sonra her öğe için bir sorgu daha çalıştığı desen.",
+      "say": "Liste endpoint'i sipariş başına bir sorgu çalıştırıyordu; bunu tek bir join ile değiştirdim."
+    },
+    {
+      "term": "ACID",
+      "meaning": "Dört transaction garantisi: atomicity, consistency, isolation ve durability.",
+      "say": "Transfer atomicity'ye dayanır; yani iki hesap güncellemesi ya birlikte commit olur ya da hiçbiri olmaz."
+    },
+    {
+      "term": "isolation level",
+      "meaning": "Bir transaction'ın hangi eşzamanlı değişiklikleri görebileceğini belirleyen kural.",
+      "say": "Akış için Read Committed, yalnızca fon kontrolü için Serializable kullanıyorum."
+    },
+    {
+      "term": "lost update",
+      "meaning": "Aynı eski değerden yapılan başka bir yazıyı sessizce üzerine yazan bir yazma.",
+      "say": "İki azaltma aynı stok değerini okudu ve bu kayıp bir güncellemeye yol açtı."
+    },
+    {
+      "term": "write skew",
+      "meaning": "İki transaction'ın çakışan veriyi okuyup ayrık satırları yazdığı, paylaşılan bir kuralı bozan anomali.",
+      "say": "Write skew, iki doktorun nöbetten ayrılmasına izin verdi; bu yüzden kuralın Serializable ya da bir lock gerektirir."
+    },
+    {
+      "term": "optimistic locking",
+      "meaning": "Okurken bir lock tutmak yerine, bir version kontrolüyle çakışmayı yazma anında tespit etmek.",
+      "say": "Güncelleme, okuduğumuz version'ı içerir; sıfır satır sayısı başka birinin değiştirdiği anlamına gelir."
+    },
+    {
+      "term": "connection pool",
+      "meaning": "Uygulamanın ödünç alıp geri verdiği, yeniden kullanılabilir veritabanı bağlantılarından oluşan bir küme.",
+      "say": "Pool'u sınırlıyoruz ve bekleme timeout'u koyuyoruz; böylece aşırı yük hızlı bir hata olarak görünür."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir checkout sorgusu 95. yüzdelikte 900 ms sürüyor. Elinde SQL, tablo tanımı ve bir plan var; haklı gösteremediğin bir yazma maliyeti eklemeden bir index seçmek için yardım istiyorsun.",
+    "context": [
+      "Gerçek parametrelerle birlikte tam sorgu",
+      "Tablo tanımı ve mevcut index'ler",
+      "Üretimden ya da gerçekçi bir kopyadan alınmış EXPLAIN ANALYZE çıktısı",
+      "Tablodaki yazma hızı ve yazmalar için gecikme bütçesi"
+    ],
+    "weak": "Bu sorgu yavaş. Hangi index'i eklemeliyim?",
+    "strong": "Bir PostgreSQL performans gözden geçiricisi gibi davran. En fazla bir index öner ve planından açıkla.\n\nSorgu: SELECT id, status, total_minor FROM orders WHERE customer_id = $1 AND status = 'open' ORDER BY created_at DESC LIMIT 20. p95 900 ms.\nTablo: orders, 80 milyon satır. Mevcut index'ler: id üzerinde primary key ve customer_id üzerinde bir tane. Yazma hızı: saniyede 300 insert.\nEXPLAIN (ANALYZE, BUFFERS) çıktısı aşağıda yapıştırıldı.\n\nGörevler:\n1. Planda en çok zaman harcayan adımı, satırını alıntılayarak adlandır.\n2. Planlayıcının bu adımı neden seçtiğini, tahmin edilen ve gerçek satırları karşılaştırarak açıkla.\n3. Tek bir index öner; kolon sırası ve varsa INCLUDE ya da WHERE ifadesiyle birlikte. Her kolonun hangi filtreye hizmet ettiğini söyle.\n4. Bu index'in yazma maliyetini ve mevcut bir index'in gereksiz hale gelip gelmediğini belirt.\n5. Oluşturduktan sonra çalıştırmam gereken EXPLAIN komutunu ve başarıyı doğrulayacak çıktı satırını ver.\n\nKısıtlar: tablo yeniden yazımı yok, CREATE INDEX CONCURRENTLY kullan, yeni eklenti yok.\nPlan bir sonuca destek vermiyorsa neyin eksik olduğunu söyle. Hız kazancı tahmin etme.",
+    "why": [
+      "Pahalı plan satırını alıntılamak, modeli ölçülmüş adım üzerinden akıl yürütmeye zorlar.",
+      "Tahmin edilen ile gerçek satırların karşılaştırılması, bir index suçlanmadan önce eskimiş istatistikleri ortaya çıkarır.",
+      "Tek bir index istemek değişikliği sınırlar ve kolon kolon bir gerekçe ister.",
+      "Yazma maliyetini sormak, ödünü yalnızca okuma kazancında değil cevapta tutar."
+    ],
+    "checks": [
+      "Sorguyu gerçek parametre değerleriyle yapıştırdın mı?",
+      "ANALYZE ile alınmış, buffer'ları olan bir plan ekledin mi?",
+      "Tablo boyutunu ve yazma hızını verdin mi?",
+      "Önerilen index sayısını sınırladın mı?",
+      "Yazma maliyetini ve gereksiz bir index olup olmadığını sordun mu?",
+      "Tahmin edilen hız kazancını yasakladın mı?"
+    ],
+    "verify": [
+      "Gerçekçi bir kopyada aynı EXPLAIN ANALYZE'ı değişiklikten önce ve sonra çalıştır, pahalı adımı karşılaştır.",
+      "Bir gün sonra pg_stat_user_indexes'e bak ve yeni index'in tarandığını doğrula.",
+      "Üretim yazmalarının bir tekrar oynatımı altında, insert gecikmesini öncesi ve sonrası ölç.",
+      "Aynı parametrelerle sorgunun aynı satırları döndürdüğünü doğrula."
+    ],
+    "human": [
+      "Gecikme bütçesi göz önüne alındığında, saniyede 300 yazma alan bir tablonun bir index daha kaldırabilip kaldıramayacağı.",
+      "Mevcut customer_id index'inin düşürülüp düşürülmeyeceği; bu diğer sorguları etkiler.",
+      "Ödünün ne zaman yayınlanmaya yetecek kadar iyi olduğu."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir plan düğümünün ve sayaçlarının ne anlama geldiği",
+      "how": "Sürümün için EXPLAIN sayfasını oku, sonra sorguyu kendin çalıştır ve tahmin edilen ile gerçek satırları karşılaştır.",
+      "url": "https://www.postgresql.org/docs/current/using-explain.html",
+      "source": "PostgreSQL docs"
+    },
+    {
+      "need": "Bir izolasyon seviyesinin hangi anomalilere izin verdiği",
+      "how": "Sürümün için izolasyon seviyesi bölümünü oku ve her anomaliyi her seviyeye karşı listele.",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "source": "PostgreSQL docs"
+    },
+    {
+      "need": "Bir index'in hiç kullanılıp kullanılmadığı",
+      "how": "Temsili bir dönemden sonra istatistik görünümünden index tarama sayılarını sorgula.",
+      "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+      "source": "PostgreSQL docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bileşik bir index'in kolon sırasını nasıl seçersin?",
+      "level": "mid",
+      "listening": "Eşitlik filtrelerini aralık filtrelerinden önce koyarım ve sorgunun ihtiyaç duyduğu sıralama düzenini kontrol ederim.",
+      "answer": "Eşitlikle karşılaştırılan kolonları önce koyarım, çünkü aramayı en çok daraltırlar. Aralık ya da sıralama kolonu sona gider, çünkü B-tree önde gelen kolonlar sabitlendiğinde tek bir aralığı verimli tarayabilir. customer_id'nin bir değere eşit olduğu, status'un open'a eşit olduğu ve ORDER BY created_at DESC olan bir sorgu için customer_id, status, sonra created_at DESC üzerinde index kurarım. Bu, ayrı bir sıralama adımı olmadan hem filtreye hem sıralamaya hizmet eder. Hiç filtrelenmeyen bir kolon anahtara ait değildir, ama INCLUDE'a ait olabilir. Ödün şu: farklı bir öndeki kolonla yapılan ikinci bir sorgu bu index'i kullanmaz.",
+      "followups": [
+        "Sorgu yalnızca status'a göre filtreliyorsa ne değişir?",
+        "Bunun yerine ne zaman kısmi bir index kullanırsın?"
+      ],
+      "redflags": [
+        "Kolonları alfabetik sıralar",
+        "Sorgudaki sıralamayı yok sayar"
+      ]
+    },
+    {
+      "q": "Bir sorgu yavaş ve EXPLAIN, 90.000 satır dönerken 40 satır tahmin ediyor. Ne yaparsın?",
+      "level": "senior",
+      "listening": "Kötü tahmini, bilinen bir nedeni olan bir belirti olarak ele alır ve tasarımı değiştirmeden önce ölçersin.",
+      "answer": "Tahmin edilen ile gerçek satırlar arasında büyük bir fark genellikle istatistiklerin eskidiğini ya da veri dağılımını tanımlamadığını gösterir. Planlayıcı, bir hash join ya da sıralı tarama için uygun bir sonuç kümesine iç içe döngü ya da index taraması seçer. Tabloda ANALYZE çalıştırır ve planı yeniden kontrol ederim; çünkü bu ucuz ve geri alınabilir. Tahmin hâlâ yanlışsa, kolonun ilişkili değerleri olabilir ve genişletilmiş istatistikler yardım edebilir. Bundan sonra index'i düşünürüm; çünkü yanlış bir tahmine göre seçilen bir index gerçek iş yüküne yardım etmeyebilir. Ödün şu: analiz kaynak tüketir ve büyük yüklemelerden sonra zamanlanmalıdır.",
+      "followups": [
+        "Genişletilmiş istatistikler kolon istatistiklerinden nasıl farklıdır?",
+        "Toplu bir yükleme tahminleri ne zaman yanlış yapar?"
+      ],
+      "redflags": [
+        "Planı okumadan önce bir index ekler",
+        "Planlayıcının bozuk olduğunu söyler"
+      ]
+    },
+    {
+      "q": "İki istek Read Committed altında aynı hesaptan çekim yapıyor. Kayıp güncellemeyi nasıl önlersin?",
+      "level": "mid",
+      "listening": "Anomaliyi bilirsin ve tutan en ucuz mekanizmayı seçersin.",
+      "answer": "Read Committed altında, her istek bakiyeyi okur, yeni değeri hesaplar ve ayrı ifadelerde yazarsa, ikisi de aynı eski bakiyeyi okuyabilir ve bir çekim kaybolur. En basit düzeltme tek bir koşullu güncelleme: UPDATE accounts SET balance = balance - $1 WHERE id = $2 AND balance >= $1; satır sayısını kontrol ederim, sıfırsa yetersiz bakiye demektir. Mantık daha karmaşıksa, transaction süresince satırı kilitlemek için SELECT FOR UPDATE kullanırım. Çakışmalar nadirse iyimser bir version kolonu da işe yarar. Ödün şu: bir lock diğerlerini bekletir, bu yüzden transaction'ı kısa tutarım.",
+      "followups": [
+        "Bir satır kilidi ile bir version kontrolü arasındaki fark nedir?",
+        "Bu isteklerden ikisi arasındaki bir deadlock'u nasıl tespit ederdin?"
+      ],
+      "redflags": [
+        "Read Committed'in tüm anomalileri önlediğini söyler",
+        "Varsayılan olarak Serializable önerir"
+      ]
+    },
+    {
+      "q": "Write skew nedir ve neden bir kayıp güncellemeden daha zor görülür?",
+      "level": "senior",
+      "listening": "İki transaction'ın her birinin doğru olabileceğini, ama birlikte bir kuralı bozabileceğini bilirsin.",
+      "answer": "Write skew, iki transaction çakışan veriyi okuduğunda, bunun üzerinde bir kuralı kontrol ettiğinde ve sonra farklı satırları yazdığında olur. Her biri kuralın geçerli olduğu bir durum görür, bu yüzden her biri yazar ve sonunda kural bozulmuş olur. Örnek: nöbette olan iki doktor; her biri diğerinin nöbette olduğunu kontrol edip sonra nöbetten ayrılır. Kayıp güncelleme bir satırın üzerine yazar, bu yüzden veride görünebilir. Write skew iki farklı satır yazar, bu yüzden tek bir satır yanlış görünmez. Serializable izolasyon bu deseni tespit eder ya da kuralı bir constraint yaparım ya da iki transaction'ın okuduğu satırları kilitlerim. Ödün, Serializable altında yeniden denemeler ve diğer seçeneklerde ek kilitlemedir.",
+      "followups": [
+        "Write skew'ı nasıl test edersin?",
+        "Nöbet kuralı için hangi mekanizmayı kullanırsın?"
+      ],
+      "redflags": [
+        "Write skew'ın bir kayıp güncelleme ile aynı olduğunu söyler",
+        "Onu önleyen bir mekanizma adlandıramaz"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Use The Index, Luke",
+      "url": "https://use-the-index-luke.com/",
+      "source": "Markus Winand",
+      "why": "Index'lerin sorguları nasıl karşıladığına dair, yeniden üretebileceğin planlarla pratik bir rehber."
+    },
+    {
+      "kind": "docs",
+      "title": "Using EXPLAIN",
+      "url": "https://www.postgresql.org/docs/current/using-explain.html",
+      "source": "PostgreSQL docs",
+      "why": "Plan düğümlerinin ve ANALYZE ile BUFFERS seçeneklerinin yetkili açıklaması."
+    },
+    {
+      "kind": "docs",
+      "title": "Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "source": "PostgreSQL docs",
+      "why": "PostgreSQL'de her izolasyon seviyesini ve izin verdiği anomalileri tanımlar."
+    },
+    {
+      "kind": "book",
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann",
+      "why": "Index'leri, izolasyonu ve bunların ödünlerini tek ve tutarlı bir modelde ele alır."
+    }
+  ]
+}

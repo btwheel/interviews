@@ -1,0 +1,337 @@
+{
+  "id": "data-engineer",
+  "title": "Data Engineer",
+  "also": [
+    "Analytics Engineer",
+    "ETL Developer",
+    "Data Platform Engineer"
+  ],
+  "line": "Moves data from many sources into one place, and makes sure a rerun or a late file never changes the answer twice.",
+  "real": "They are not hiring someone who can write the most complex pipeline. They want a person who assumes every job will fail halfway, every source will send a file late, and every retry will run, and who designs for those three things first.",
+  "levels": {
+    "junior": "Builds and fixes single pipelines that someone else designed. Adds row count checks, reads the logs of failed runs, and writes the cause into the ticket so the next run is not a guess.",
+    "mid": "Owns the pipelines of one domain, such as orders or payments. Chooses the load pattern, defines keys and partitions, and agrees the delivery times and formats with the teams that send the data.",
+    "senior": "Designs the data platform that other teams use. Decides batch or stream for each use, sets the cost limits per table, and writes the contracts that stop a source change from breaking the reports of three departments."
+  },
+  "rounds": [
+    {
+      "name": "Pipeline design",
+      "tests": "How you design a load that can run twice, fail halfway and still give a correct table.",
+      "prepare": "Draw one daily pipeline on paper, and mark every step where a retry could insert a row twice."
+    },
+    {
+      "name": "SQL and data modelling",
+      "tests": "How you model a fact table with a clear grain, a key and a partition column.",
+      "prepare": "Write the grain of one table in one sentence, then list its keys and its partition column."
+    },
+    {
+      "name": "Incident debugging",
+      "tests": "How you find where a number changed between the source, the staging area and the warehouse.",
+      "prepare": "Trace one row from the source file to the final table, with a count at each step, and note the first step where it differs."
+    },
+    {
+      "name": "Contracts with other teams",
+      "tests": "How you agree on schema, timing and ownership with the teams that send you data.",
+      "prepare": "Bring one data contract you asked for, and the field change that it stopped from breaking your reports."
+    },
+    {
+      "name": "Architecture and cost",
+      "tests": "Whether you can compare batch and stream designs, and the cost of each full reload.",
+      "prepare": "Pick the most expensive table you know, and write how you would make it cheaper and what you would lose."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Freshness",
+      "how": "Time between the newest event in the source and the newest row in the warehouse for one table.",
+      "trap": "A job that ran on time can still load old data, so freshness must use event time, not run time."
+    },
+    {
+      "name": "Row count reconciliation",
+      "how": "Rows in the source for a period, minus late rows, plus duplicate rows, compared with the rows in the target.",
+      "trap": "A matching total can hide a duplicate cancelled by a missing row, so check every day, not only the total."
+    },
+    {
+      "name": "Duplicate rate",
+      "how": "Rows that share a key with another row in the same table, divided by all rows in that table.",
+      "trap": "A report that counts distinct orders hides duplicates instead of finding them, so the rate stays silent."
+    },
+    {
+      "name": "Cost per full reload",
+      "how": "Bytes scanned by one reload, multiplied by the price per byte, summed over one month of reloads.",
+      "trap": "A nightly reload of the whole history looks cheap for one run and expensive over a year."
+    }
+  ],
+  "words": [
+    {
+      "term": "Idempotent load",
+      "meaning": "A load that gives the same result whether it runs once or several times, because each row has a key."
+    },
+    {
+      "term": "Batch processing",
+      "meaning": "Loading data in scheduled chunks, such as one day of orders each night."
+    },
+    {
+      "term": "Stream processing",
+      "meaning": "Handling each event as it arrives, with results updated continuously instead of once a day."
+    },
+    {
+      "term": "Late-arriving data",
+      "meaning": "Records that arrive after the window they belong to has already been loaded."
+    },
+    {
+      "term": "Backfill",
+      "meaning": "Rerunning a load for past periods, to fill a gap or to correct results that were wrong."
+    },
+    {
+      "term": "Data contract",
+      "meaning": "A written agreement on the shape, meaning and timing of data between the team that sends it and the team that uses it."
+    },
+    {
+      "term": "Data quality check",
+      "meaning": "An automated test on data, such as a row count or a unique key, that stops a load when it fails."
+    },
+    {
+      "term": "Partition",
+      "meaning": "A split of a large table by a column such as date, so that queries and reloads touch only some rows."
+    },
+    {
+      "term": "Schema drift",
+      "meaning": "A change in the fields or types of a source that breaks a load, often without a clear error message."
+    },
+    {
+      "term": "Grain",
+      "meaning": "What one row in a table represents, such as one order line or one payment attempt."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "What is the difference between a batch and a stream pipeline, and when do you choose each?",
+      "listening": "Latency need and cost decide it. Batch is simpler to correct, stream is harder to replay.",
+      "answer": "Batch loads data in chunks, for example all orders of yesterday, on a schedule. Stream handles each event as it arrives. I choose batch when a day-old number is enough, because a batch job is easy to rerun and to check. I choose stream when a decision must happen within minutes, such as blocking a card payment that looks like fraud. Stream is harder to correct: once a result is out, a fix means replaying events in the right order, which needs the events to be kept. So for a finance report I start with batch, and I add stream only for the one use that needs it. The cost of running a stream job all day is also real, even when nobody looks at its output.",
+      "followups": [
+        "A dashboard for sales managers needs data every hour. Batch or stream?",
+        "What do you need to keep to replay a stream?"
+      ],
+      "redflag": "Chooses stream because it is newer, without asking how fresh the data must be."
+    },
+    {
+      "level": "junior",
+      "q": "How do you check that a daily load is complete?",
+      "listening": "Counts against the source, per day, with a rule that fails the run.",
+      "answer": "I compare the number of rows in the target with the number of rows in the source for the same day, and I do the same for a total amount, such as the sum of order values. The check runs after the load, in the same job, and it fails the run if the numbers differ beyond a set tolerance. I also check that the primary key is unique for that day. If the source file is empty, the job should stop, not write zero rows and report success. I write the check result to a small table, so that someone can see the history of counts. A check that only sends an email after the dashboard is wrong is too late.",
+      "followups": [
+        "The source does not give you a total count. What do you compare?",
+        "What is the tolerance, and who decides it?"
+      ],
+      "redflag": "Checks that the job finished without an error, and calls the load complete."
+    },
+    {
+      "level": "junior",
+      "q": "What does it mean for a pipeline to be idempotent? Give an example.",
+      "listening": "The same input gives the same table after a retry. A key or a merge makes that true.",
+      "answer": "A pipeline is idempotent when running it twice on the same input gives the same table as running it once. Take a job that appends yesterday's orders to a table. If it fails halfway and the scheduler retries it, the rows that were written first are written again, and the table has duplicates. A version that merges on the order id does not have this problem. It updates a row that already exists and inserts only the new ones. The key must be a real identifier from the source, not a row number that the job creates. I test this by running the job twice on one day and counting the rows.",
+      "followups": [
+        "What if the source gives two different versions of the same order id?",
+        "Why is a row number created by the job a bad key?"
+      ],
+      "redflag": "Describes idempotency as a feature of the scheduler instead of the load."
+    },
+    {
+      "level": "mid",
+      "q": "A source sends corrected records for last week. How do you update the warehouse?",
+      "listening": "A backfill for the affected partitions, a merge on the key, and a count check before and after.",
+      "answer": "I first ask how many records changed, and whether the source sends them with the same key or with a new one. If the key is the same, I can merge the corrected records into the existing rows, and the update is safe to run twice. I backfill only the partitions for last week, not the whole table, so that the cost stays small and the other data is untouched. Before the run I take the row count and the total amount for those days, and after it I compare them with the corrected source totals. Then I tell the report owners which numbers changed and by how much, because a silent correction can look like a bug in their dashboard.",
+      "followups": [
+        "The corrected records have new keys. What now?",
+        "How do you stop a backfill from touching today's data?"
+      ],
+      "redflag": "Deletes the whole table and reloads it, without checking how long that takes."
+    },
+    {
+      "level": "mid",
+      "q": "Your job failed at 3 a.m., and the dashboards are wrong at 8 a.m. What do you do?",
+      "listening": "Stops the wrong numbers from spreading, then finds the cause and fixes the load, not only the dashboard.",
+      "answer": "First I stop the damage. I tell the people who read the dashboards that the numbers are under review, and I mark the affected tables as not final, so that nobody exports them. Then I read the logs of the failed run, and I find the step where the row counts stop matching the source. Most failures are one of three things: a source file that arrived late or empty, a schema change that broke a column, or a retry that inserted rows twice. I fix the cause, then reload the affected days with a backfill, and I check the counts again. Only when the counts match do I remove the warning. After the incident I write down what caught the problem, and whether a check should have caught it earlier.",
+      "followups": [
+        "The logs show nothing useful. What do you check next?",
+        "Who decides that the dashboard is marked as not final?"
+      ],
+      "redflag": "Fixes the dashboard query and leaves the wrong rows in the table."
+    },
+    {
+      "level": "mid",
+      "q": "How do you decide whether a data quality check should stop a load or only warn?",
+      "listening": "Stops on a fact that makes the table wrong. Warns on a rule that is a judgement.",
+      "answer": "I stop the load when the table would be wrong if I wrote it: a duplicate primary key, a missing required column, or a row count far from the source. A wrong table keeps getting used, so it is better to keep yesterday's table than to publish a bad one. I warn when the check is a judgement that can be true for good reasons, such as a sudden rise in refunds on a holiday. A warning goes to the owner, with the numbers and the link to the rule. I review the checks each quarter, because a check that fires every week gets ignored, and then the real stop is ignored too. The trade-off is that a strict check can delay the report. The team must agree on that delay in advance.",
+      "followups": [
+        "The owner says the check is too strict. What do you ask?",
+        "Where does the stop logic live, in the job or in the warehouse?"
+      ],
+      "redflag": "Makes every check a warning, so that the load never stops."
+    },
+    {
+      "level": "senior",
+      "q": "How do you choose between batch and stream for a new product feature?",
+      "listening": "Starts from the decision the data supports, the freshness it needs and what a wrong value costs.",
+      "answer": "I start with the decision and the cost of a wrong value. If a product manager reads the numbers once a day, a nightly batch is enough and it is much cheaper to operate. If a feature reacts to user behaviour, such as showing a limit warning in the same session, stream is needed, and I accept its cost. I ask what happens when the stream is down for an hour. If the answer is nothing, a simpler design is better. Often the right answer is both: a stream for the one use that needs it, and a batch table that is the source of truth for the reports. The two must agree every day, and I build a check for that agreement from the start.",
+      "followups": [
+        "The product team wants real time for all metrics. What do you say?",
+        "Which numbers should only come from the batch table?"
+      ],
+      "redflag": "Says stream is the modern choice and does not ask what happens during an outage."
+    },
+    {
+      "level": "senior",
+      "q": "Warehouse cost rose by half this quarter. What do you look at first?",
+      "listening": "Finds the few queries and loads that cost most, then asks which of them the business needs.",
+      "answer": "I look at the top twenty cost items first, not at the total. Usually a few scheduled jobs and a few dashboards that refresh every few minutes make most of the bill. For each one I ask three things: how often it runs, how much data it scans, and whether anyone uses the result. A full reload of a large table every night is a common cause, and a partition by date or an incremental load often cuts it sharply. I also check for jobs that were copied and never switched off. Then I bring a short list to the owners with the monthly cost per item, and the choice is theirs: a smaller refresh, a shorter history, or a higher price for a result they really need.",
+      "followups": [
+        "Each team says its job is essential. How do you decide?",
+        "What do you lose by cutting the history from five years to two?"
+      ],
+      "redflag": "Asks for a bigger budget before finding which jobs made the bill grow."
+    },
+    {
+      "level": "senior",
+      "q": "A source team changes a field without telling you. How do you handle it?",
+      "listening": "Detects drift early, sets a contract, and makes the source team own the change.",
+      "answer": "First I make the break visible. A load that checks the schema on arrival fails with a clear message, instead of writing a column of nulls into the warehouse for a week. Then I agree a data contract with the source team: the fields, their types, what they mean, and how much notice they give before a change. A change that breaks the contract needs a new version of the field, which we run side by side for a time, so that the reports can move. The hard part is the politics. The source team sees the field as theirs, and it is, but the reports that break are ours. I write the contract with their manager present, so that the change process has an owner on both sides.",
+      "followups": [
+        "The source team says the contract is too slow for them. What do you offer?",
+        "How do you know which reports used the old field?"
+      ],
+      "redflag": "Fixes the broken column in the warehouse without telling the source team."
+    }
+  ],
+  "case": {
+    "title": "The week that did not add up",
+    "minutes": 35,
+    "brief": "Finance counts orders by local day, and the warehouse counts by UTC day. The warehouse job loads the last day's export each night at 02:00 UTC, and it retries failed runs automatically. Over Monday to Thursday, the source sent 16,100 orders, at 25 euros each. The warehouse daily table looks wrong, and the head of finance asks which one is correct.",
+    "table": {
+      "head": [
+        "Day (UTC)",
+        "Source rows",
+        "Loaded rows",
+        "Duplicate rows",
+        "Late rows"
+      ],
+      "rows": [
+        [
+          "Monday",
+          "4,200",
+          "4,165",
+          "0",
+          "35"
+        ],
+        [
+          "Tuesday",
+          "4,000",
+          "4,340",
+          "380",
+          "40"
+        ],
+        [
+          "Wednesday",
+          "4,100",
+          "3,790",
+          "0",
+          "310"
+        ],
+        [
+          "Thursday",
+          "3,800",
+          "3,785",
+          "0",
+          "15"
+        ],
+        [
+          "Total",
+          "16,100",
+          "16,080",
+          "380",
+          "400"
+        ]
+      ]
+    },
+    "ask": "Which day do you investigate first, and what do you tell the head of finance today?",
+    "points": [
+      "Checks the identity for each day: loaded rows equal source rows minus late rows plus duplicate rows. The total holds: 16,100 minus 400 plus 380 is 16,080.",
+      "Finds Tuesday's 380 duplicates: the first run wrote a batch and failed, and the retry appended the full day again, with no key.",
+      "Sees that Wednesday's gap of 310 is late rows: the job reads only the last day's export, so late orders never load.",
+      "Shows that the time zone cannot explain the gap, because finance and the warehouse differ by 20 orders in total.",
+      "Puts the money at stake: 20 orders at 25 euros is 500 euros, which is the real difference to finance.",
+      "Proposes a merge on the order id for the last three days, so a retry adds nothing and late orders arrive."
+    ],
+    "model": "I would investigate Tuesday first, because it is the bug. The source sent 4,000 orders for that day, but the warehouse holds 4,340, so 380 rows were loaded twice. My guess, which the run logs should confirm, is that the first attempt wrote 380 rows and then failed. The retry read the whole day and appended it again, and the append has no key that would stop it. Wednesday shows the largest gap, minus 310, but that is a different problem. The job reads only the last day's export, so orders that the provider delivers a day late are never loaded, and Monday and Thursday show the same pattern in smaller numbers. Across the four days the warehouse is 20 orders short. At 25 euros that is 500 euros, and the time zone cannot explain it. A time zone moves orders between days, but it does not change the total. I would tell the head of finance that the real difference is 500 euros, and that the daily numbers are being corrected. The fix has two parts: a merge on the order id, and a reload of the last three days each night. I would confirm both with the logs and a count check that fails the run when a day has more rows than the source.",
+    "trap": "Most candidates start with Wednesday, because its gap is the largest. The duplicates on Tuesday are the real bug, and the late rows are a design gap that the same fix covers."
+  },
+  "proof": [
+    "One pipeline design on one page, with each step where a retry could run twice, and the key that makes the second run harmless. Remove names.",
+    "A reconciliation check you built for one table, with the counts per day and the rule that stops the load when the counts do not match.",
+    "A short incident note: what broke, how you found the first row that differed, and the change that stopped it from coming back."
+  ],
+  "ai": {
+    "helps": "AI is quick at writing a first merge statement, reading a long log file for the first error, and drafting a data contract from a list of fields. It saves time on the code and the first draft, not on deciding which rule must stop a load.",
+    "breaks": "It writes a merge on a column that is not unique in the source, and calls a pipeline idempotent because one test run had no errors. It does not know that the vendor sends corrections a week late, or that finance counts a refund as a negative order.",
+    "prompt": "You are a senior data engineer who reviews pipelines. I will give you a load job and a table of counts.\n\nContext: the source is [system and export type]. The job runs [schedule] and loads into [table] with the key [key columns]. Retries are [retry policy].\n\nCounts by day: [paste the table with source rows, loaded rows, duplicate rows and late rows].\n\nDo this in order:\n1. Check that loaded rows equal source rows minus late rows plus duplicate rows for each day. Show the arithmetic.\n2. Find the first day where the identity breaks, and list the three causes that fit its pattern.\n3. Say whether the job reads only the newest export or a window of days, and what that means for late rows.\n4. Propose one load change that is idempotent and one check that fails the run.\n5. Ask me for any missing count before you conclude.",
+    "check": [
+      "Recompute the daily identity from the counts yourself, and do not trust the summary in the answer.",
+      "Run the proposed merge twice on a copy of one day, and count the rows after each run.",
+      "Ask whether the fix still holds if the source sends the same order id twice on purpose."
+    ]
+  },
+  "ask": [
+    {
+      "q": "What was the last load you rolled back, and how did you know it was wrong?",
+      "why": "Teams that never roll back often do not check. The answer shows whether their checks find problems before a report does."
+    },
+    {
+      "q": "Which table in your warehouse has no owner, and who gets the alert when it breaks?",
+      "why": "Ownerless tables break quietly. The answer shows whether the team knows its own platform."
+    },
+    {
+      "q": "How do you know a source team has changed a field before your load fails?",
+      "why": "A good answer names a contract or a schema check. A vague answer means the first sign of a change is a broken report."
+    }
+  ],
+  "plan": [
+    "Day 1: draw a daily pipeline from a source file to a table, and mark every place where a retry could insert a row twice.",
+    "Day 2: solve the week case on this page with a timer, then write your day-by-day identity again without looking.",
+    "Day 3: write two stories from your work, one load that broke and one design choice that prevented a problem. Each needs a count and an outcome.",
+    "Day 4: write a merge on two small tables you invent, run it twice, and explain why the row count does not change on the second run.",
+    "Day 5: answer three questions aloud in 90 seconds each, record yourself, and remove every sentence that says nothing."
+  ],
+  "own": {
+    "line": "Moves data from many sources into one place, and makes sure a rerun or a late file does not count the same order twice.",
+    "take": [
+      { "skill": "Idempotent nightly loads", "use": "Load your own sales export for one day at a time, and delete that day before each reload, so a rerun shows the same totals." },
+      { "skill": "Row counts before a report", "use": "Compare the row count and the sum of one money column between your source and your report, every time, before you send any number to a client." },
+      { "skill": "Dated source corrections", "use": "Keep each export with its date and version, so when a client corrects last week's file, you can show which numbers changed and why." }
+    ],
+    "gap": "This job works with a company's warehouse, its source teams and its rules for money. It does not teach you to find clients or price a data service.",
+    "business": ["office-automation", "bookkeeping"],
+    "first": "Take a spreadsheet of your own expenses for last month, load it twice into one table, and check that the total stays the same."
+  },
+  "sources": [
+    {
+      "title": "Configure incremental models, dbt Developer Hub",
+      "url": "https://docs.getdbt.com/docs/build/incremental-models",
+      "evidence": "For updated records, you'll need to define a unique key to ensure you don't bring in modified records as duplicates.",
+      "why": "Shows how a unique key stops a rerun from loading the same record twice."
+    },
+    {
+      "title": "Best Practices, Apache Airflow documentation",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+      "evidence": "Never read the latest available data in a task.",
+      "why": "Explains why a job must read a fixed data window, so a rerun gives the same result."
+    },
+    {
+      "title": "Data Processing Pipelines, The Site Reliability Workbook, Google",
+      "url": "https://sre.google/workbook/data-processing/",
+      "evidence": "An idempotent mutation is a type of mutation that can be applied multiple times with the same result.",
+      "why": "Defines idempotence for pipelines, the property that every retry design depends on."
+    }
+  ]
+}

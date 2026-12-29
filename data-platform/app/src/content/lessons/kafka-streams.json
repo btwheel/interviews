@@ -1,0 +1,226 @@
+{
+  "quiz": [
+    {
+      "id": "kafka-streams-q1",
+      "q": "A topic gets three records for key k1: (k1, A), then (k1, B), then (k1, null). What does a KTable built from this topic hold for k1 at the end?",
+      "options": [
+        "A and B, because a KTable keeps every value",
+        "B, because the table keeps the last non-null value",
+        "Nothing, because a null value deletes the key from the table",
+        "A null value, because the latest record is null"
+      ],
+      "answer": 2,
+      "explain": "A KTable holds the latest value for each key. A null value is a tombstone, a special record that deletes the key. A KStream would keep all three records as separate events. Option A describes a KStream. Option B ignores that the null deletes the key. Option D confuses a deleted key with a stored null.",
+      "concept": "KStream vs KTable"
+    },
+    {
+      "id": "kafka-streams-q2",
+      "q": "A topology calls selectKey to change the key of a stream, and then calls leftJoin with a KTable. What does Kafka Streams do before the join?",
+      "options": [
+        "Nothing, because selectKey changes the key only in memory",
+        "Writes the re-keyed records to an internal repartition topic and reads them back before the join",
+        "Joins in memory without any topic, because the table is local",
+        "Copies the whole KTable to every instance so the join can run locally"
+      ],
+      "answer": 1,
+      "explain": "selectKey marks the stream for repartitioning. The next key-based operation writes the records to an internal repartition topic. Then it reads them back with the new key, so the join sees records keyed like the table. Option A ignores the repartition. Option C describes a join with a GlobalKTable, not this one. Option D is also a GlobalKTable behaviour, and a regular KTable join does not do it.",
+      "concept": "repartition on selectKey"
+    },
+    {
+      "id": "kafka-streams-q3",
+      "q": "The stream's source topic has 5 partitions. The KTable's source topic has 3 partitions. The join key is the same, and nothing repartitions in between. What happens when the application starts?",
+      "options": [
+        "The join runs, and keys that land on the missing partitions get null values",
+        "Kafka Streams silently repartitions the table to 5 partitions",
+        "The application fails at startup because the join inputs are not co-partitioned",
+        "Only the stream side gets tasks, and the table is read from a single partition"
+      ],
+      "answer": 2,
+      "explain": "A stream-table join needs both sides to have the same partition count and the same partitioner. Kafka Streams checks this for source topics and fails at startup. It does not repartition a source topic on its own. It does not run the join with missing partitions. Option D describes an imbalance that never reaches a running topology.",
+      "concept": "co-partitioning"
+    },
+    {
+      "id": "kafka-streams-q4",
+      "q": "A windowed count uses suppress(untilWindowCloses). One campaign stops getting events after its last window opened. What happens to that window's result?",
+      "options": [
+        "It is dropped, because no further records arrive for the window",
+        "It is forwarded with a null count when the wall clock reaches the window end",
+        "It is forwarded on the wall clock after the grace period, without any new records",
+        "It stays buffered until stream time on that task passes the window end plus grace, which may never happen"
+      ],
+      "answer": 3,
+      "explain": "Built-in suppression depends on stream time. Stream time moves only when new records arrive for that task. If this key is the last record on its partition, nothing moves stream time forward. So the result stays in the buffer. This is why some pipelines replace the operator. Option C describes the custom wall-clock processor, not the built-in suppression.",
+      "concept": "stream time and suppression"
+    },
+    {
+      "id": "kafka-streams-q5",
+      "q": "A tumbling window has a grace period of 10 minutes. A record arrives with an event time that is 12 minutes past the window end, measured by stream time. What happens to it?",
+      "options": [
+        "It reopens the window, and the window emits its result again",
+        "It is added to the window, and the window's result is updated",
+        "It is sent to the wall-clock punctuation for later processing",
+        "It is dropped and counted in the late-record-drop metric"
+      ],
+      "answer": 3,
+      "explain": "Grace is how long after a window ends that late records are still accepted. A record after the end plus the grace is dropped. The drop shows in the late-record-drop metric. Options A and B describe records that arrive inside the grace period. Option C describes a punctuation, which does not take late records.",
+      "concept": "grace and late records"
+    },
+    {
+      "id": "kafka-streams-q6",
+      "q": "An instance crashes and its tasks move to another instance. What lets the new instance avoid rebuilding state from the input topics?",
+      "options": [
+        "The changelog topic, which holds the store contents and is replayed into a local store",
+        "The RocksDB files, which are shared over the network file system",
+        "The input topic, which is compacted so the latest state is always there",
+        "The broker memory, which keeps the store between instance restarts"
+      ],
+      "answer": 0,
+      "explain": "Each store writes every change to a compacted changelog topic. The new instance restores the store by replaying that changelog. This is faster than reprocessing the inputs. The input topic is not compacted in the usual setup, so option C is wrong. Brokers do not hold state stores.",
+      "concept": "changelog restore"
+    },
+    {
+      "id": "kafka-streams-q7",
+      "q": "One sub-topology reads topics with 5 partitions, and one instance runs 3 stream threads. How are the tasks spread across the threads?",
+      "options": [
+        "5 tasks split across 3 threads, for example 2, 2 and 1",
+        "Each thread runs all 5 tasks, so the work is done three times",
+        "Each thread runs one task, and 2 threads sit idle",
+        "15 tasks, one per topic and partition, spread evenly"
+      ],
+      "answer": 0,
+      "explain": "A task is one partition of the co-partitioned inputs in a sub-topology. Five tasks spread over three threads give an uneven split, such as 2, 2 and 1. No task runs on two threads. The task count is per sub-topology, not topics times partitions. Option D multiplies topics by partitions, and Kafka Streams does not count this way.",
+      "concept": "tasks and threads"
+    },
+    {
+      "id": "kafka-streams-q8",
+      "q": "Your sink writes to a database after the stream output, and you enable processing.guarantee exactly_once_v2. Which statement is true?",
+      "options": [
+        "The database write is exactly-once, because Kafka transactions include it",
+        "Kafka outputs, state changelog writes and input offsets commit together, but the database write still needs an idempotent upsert",
+        "Downstream consumers no longer need read_committed, because the stream is transactional",
+        "The commit interval stays at the default, and only the guarantee changes"
+      ],
+      "answer": 1,
+      "explain": "exactly_once_v2 commits the work that stays inside Kafka in one transaction per task. A database is outside Kafka. So a replayed record can write twice, unless the write is an idempotent upsert keyed by a stable id. Consumers of transactional output still need read_committed. The commit interval also changes with the guarantee.",
+      "concept": "processing guarantees"
+    }
+  ],
+  "interview": [
+    {
+      "id": "kafka-streams-i1",
+      "level": "warm-up",
+      "q": "What is the difference between a KStream and a KTable?",
+      "keyPoints": [
+        "A KStream is a sequence of independent events, one record per fact",
+        "A KTable is the latest value per key, a changelog of state",
+        "A null value in a KTable deletes the key",
+        "A KTable is what you join against for enrichment, with a stream on the left"
+      ],
+      "strongAnswer": "A KStream treats every record as a separate event. If a key appears three times, you have three events. A KTable treats the topic as a changelog of state, so it keeps only the latest value for each key. A null value is a tombstone that deletes the key. That is why I use a KTable for reference data like campaigns or contacts, and a KStream for the events themselves. In a stream-table join, the stream is on the left. Each event looks up the current table value when it is processed.",
+      "followUps": [
+        "When would you use a GlobalKTable instead?",
+        "What does the join return when the table has no value for a key?"
+      ],
+      "mistakes": [
+        "Says a KTable is a database table you query",
+        "Forgets that a null value deletes the key"
+      ]
+    },
+    {
+      "id": "kafka-streams-i2",
+      "level": "core",
+      "q": "Your join enriches events with a campaign title. Some events come out with no title. Why, and what do you do?",
+      "keyPoints": [
+        "The stream-table join is a lookup at processing time, not a time-aligned join",
+        "If the campaign update arrives after the event, the join returns null",
+        "Check that the stream key matches the table key, since a mismatch also gives nulls",
+        "Handle the null case with a retry path or a buffer, and count it as a metric",
+        "Do not emit an event without its enrichment silently"
+      ],
+      "strongAnswer": "A stream-table join does a lookup when the event is processed. It returns whatever the table holds at that moment. If the campaign record arrives after the event, the join returns null, and nothing fails. First I check the key. If the stream key does not match the table key, every join returns null, and that looks the same. Then I handle the null case on purpose. One way is a branch. The branch sends the event back to the join topic and increases a retry counter, up to a limit. I also count null joins as a metric. That way a silent gap shows on a dashboard, not in a support ticket.",
+      "followUps": [
+        "How would you choose the retry limit and delay?",
+        "What if the campaign never arrives?"
+      ],
+      "mistakes": [
+        "Assumes the join waits for the table",
+        "Drops the event silently when the title is missing"
+      ]
+    },
+    {
+      "id": "kafka-streams-i3",
+      "level": "core",
+      "q": "Why would suppress with untilWindowCloses stop emitting for a quiet key, and how would you fix it?",
+      "keyPoints": [
+        "Built-in suppression depends on stream time, which moves only when new records arrive",
+        "A quiet key on a quiet partition never advances stream time, so its window never closes",
+        "Use a wall-clock punctuation that forwards buffered records after a timeout",
+        "The wall-clock version can emit before a window is complete, and it is not replay-deterministic",
+        "Keep the buffer in a state store with a changelog so it survives restarts"
+      ],
+      "strongAnswer": "untilWindowCloses waits for stream time to pass the window end plus grace. Stream time moves only when new records arrive on that task. So if a campaign's last events sit on a partition that gets no more traffic, nothing moves the clock, and the result stays buffered. The fix I would use is a processor with a wall-clock punctuation. It runs on a timer, forwards any buffered record older than a timeout, and deletes it. That emits without new traffic. The trade-off is that the output may be a partial result, and a replay can produce a different sequence. I would keep the buffer in a state store with a changelog, so it survives a restart. I would also say that the output is at-least-once, not a final count.",
+      "followUps": [
+        "How does the timeout relate to the grace period?",
+        "Would you use a KTable instead of a buffer?"
+      ],
+      "mistakes": [
+        "Says suppress flushes on a timer by default",
+        "Keeps the buffer in memory only"
+      ]
+    },
+    {
+      "id": "kafka-streams-i4",
+      "level": "core",
+      "q": "How does Kafka Streams recover state after a crash, and what decides how long recovery takes?",
+      "keyPoints": [
+        "Each store is backed by a changelog topic that receives every write",
+        "A new task restores its store by replaying the changelog into a local store",
+        "Restore time grows with the size of the state",
+        "Standby replicas keep a warm copy on another instance to shorten failover",
+        "Window stores keep their changelog for the retention period, so retention costs restore time"
+      ],
+      "strongAnswer": "Every write to a state store goes to a local RocksDB store and to a compacted changelog topic. When a task moves to another instance after a crash, the new instance restores the store by replaying the changelog. The restore time depends mostly on the size of the state. A large window store with long retention has a large changelog, so failover is slower. Standby replicas shorten this. They keep a warm copy of each store on another instance, and that copy only needs to catch up on the latest changes. So I size the standby count and the retention together. I also measure restore time in a failover test.",
+      "followUps": [
+        "What happens to the changelog topic when you rename a store?",
+        "How do you test restore without a real crash?"
+      ],
+      "mistakes": [
+        "Says state is rebuilt from the input topics each time",
+        "Forgets the retention cost of window stores"
+      ]
+    },
+    {
+      "id": "kafka-streams-i5",
+      "level": "deep",
+      "q": "Your topology has 5 partitions per input topic and 3 threads per instance. How many tasks run, and how would you scale it?",
+      "keyPoints": [
+        "Tasks are per sub-topology, one per partition of co-partitioned sources",
+        "Repartition boundaries create extra sub-topologies, so count with topology.describe",
+        "Threads beyond the number of tasks sit idle, so 3 threads share the tasks unevenly",
+        "Scaling needs more partitions and more instances, but changing input partitions remaps keys",
+        "Co-partitioned tables and repartition topics must follow the same partition count"
+      ],
+      "strongAnswer": "The count is not 5 times the number of topics. Tasks are per sub-topology. Each sub-topology has one task for each partition of its co-partitioned source topics. So with 5 partitions, each sub-topology has 5 tasks. Every repartition boundary starts a new sub-topology, so the total is 5 times that number. I run topology.describe to count them. The 3 threads then share those tasks unevenly, for example 2, 2 and 1. To scale, I can add instances and threads, up to the task count. I can also raise the partitions. But changing the partition count of an input topic remaps existing keys. The order across the change is lost, and co-partitioned tables can stop matching. I plan that change once. I do not treat it as a tuning knob.",
+      "followUps": [
+        "Would you add partitions or instances first, and why?",
+        "How do you check that the load is even across threads?"
+      ],
+      "mistakes": [
+        "Multiplies topics by partitions to count tasks",
+        "Adds partitions without thinking about key remapping"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Run and break the push topology",
+    "steps": [
+      "Create a Gradle project on Java 21 with kafka-streams 3.7.0, spring-kafka and JUnit 5",
+      "Add the four files: PushTopology, DedupProcessor, WallClockSuppressProcessor and PushTopologyTest",
+      "Run the tests and confirm both pass",
+      "Print the topology description and count sub-topologies, then compute tasks as 5 times that count",
+      "Remove the dedup processor from the topology and rerun the tests to see the dedup assertion fail",
+      "Restore the dedup processor and confirm the tests pass again"
+    ],
+    "evidence": "The test summary, the topology description with the sub-topology count and the task calculation, and the failing assertion from the run without the dedup processor."
+  }
+}

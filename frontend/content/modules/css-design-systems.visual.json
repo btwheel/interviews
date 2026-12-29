@@ -1,0 +1,100 @@
+{
+  "oneLine": "A design system is shared styling decisions, delivered as tokens, layers and container queries that teams reuse.",
+  "know": [
+    "A token names a decision, such as the colour of a primary action.",
+    "Cascade layers order whole groups of rules, whatever their specificity.",
+    "Unlayered styles beat every declared layer.",
+    "A container query reads an ancestor's size, not the viewport."
+  ],
+  "learn": [
+    "Keep raw values in one token file and reference semantic tokens.",
+    "Declare the layer order before any component styles.",
+    "Give a flex item min-width zero when it must shrink.",
+    "Keep a renamed token alive for one release as an alias."
+  ],
+  "why": {
+    "problem": "Three teams copy the same card styles, and each copy drifts. A theme change then means editing hundreds of selectors in several places.",
+    "fix": "The card reads only semantic tokens, so the theme changes in one dark scope. Vendor CSS sits in its own layer, so the team's overrides still win.",
+    "useWhen": [
+      "Sharing components across several products",
+      "Adding a dark theme to an existing site",
+      "Reviewing a pull request that adds raw colours",
+      "Deprecating a token without breaking consumers"
+    ]
+  },
+  "flow": {
+    "title": "From decision to component",
+    "steps": [
+      {
+        "label": "Raw value",
+        "note": "A hex colour or a pixel size names only the value",
+        "icon": "doc"
+      },
+      {
+        "label": "Semantic token",
+        "note": "A name for a purpose, such as the action colour",
+        "icon": "branch"
+      },
+      {
+        "label": "Layer order",
+        "note": "Declared layers decide which group of rules wins",
+        "icon": "code"
+      },
+      {
+        "label": "Component",
+        "note": "Reads semantic tokens and adapts to its own container",
+        "icon": "app"
+      },
+      {
+        "label": "Visual test",
+        "note": "Renders the shared component in each theme and width",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Components should read semantic tokens and never raw values, so one theme change edits one scope.",
+  "cheat": [
+    {
+      "q": "Why keep raw values and semantic tokens apart?",
+      "a": "Raw values say what a colour is, and semantic tokens say what it is for. Components read only the semantic layer, so a theme change edits one scope and not every selector. It also lets a team retune the palette without touching components."
+    },
+    {
+      "q": "How does the cascade decide which rule wins?",
+      "a": "It compares origin and importance first, then layers, then specificity, then order. Unlayered styles beat every declared layer, so a stray stylesheet can override the whole system. A later layer wins over an earlier one even when its selector is less specific."
+    },
+    {
+      "q": "When is a container query the right tool?",
+      "a": "When a component appears in different widths, such as a narrow sidebar and a wide column, and should adapt to its own box. A viewport media query gives the same layout in both places. The container must be an ancestor, because an element cannot query its own size."
+    },
+    {
+      "q": "How do you retire a token without breaking teams?",
+      "a": "I keep the old name as an alias for one release, mark it deprecated, and ship a codemod that renames usages. Renaming a token is a breaking change on a minor release, so the alias gives consumers time. Visual regression tests on shared components show any drift."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "\"Smart\" design patterns with container queries",
+      "url": "https://www.youtube.com/watch?v=DHj7JhH8ins",
+      "source": "Kevin Powell",
+      "why": "Kevin Powell on layout patterns built with container queries. It fits the step where a component adapts to its own box.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "@layer",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer",
+      "source": "MDN Web Docs",
+      "why": "Reference for declaring cascade layers and their order. Read it before you set a layer order for a design system.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "@container",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container",
+      "source": "MDN Web Docs",
+      "why": "Reference for container queries, the tool for components that adapt to their box.",
+      "level": "deeper"
+    }
+  ]
+}

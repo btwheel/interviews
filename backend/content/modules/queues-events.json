@@ -1,0 +1,242 @@
+{
+  "id": "queues-events",
+  "summary": "Queues and logs, at-least-once delivery, idempotent consumers, partition ordering, backoff with jitter, dead letters and the transactional outbox.",
+  "signal": "You assume redelivery, make every effect idempotent, and close the gap between a database commit and the event that describes it.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Most brokers deliver at least once; a crash between work and acknowledgement causes a redelivery.",
+      "Effectively-once processing is at-least-once delivery plus an idempotent effect, not a magic broker setting.",
+      "Kafka orders messages only within a partition, and a key maps to a partition by a hash that depends on the partition count.",
+      "A transactional outbox writes the event in the same database transaction as the change it describes.",
+      "Exponential backoff with jitter spreads retries in time, so recovering dependencies are not hit at the same moment."
+    ],
+    "explain": [
+      "Why the processed-event marker must commit in the same transaction as the effect.",
+      "Why a dead-letter queue needs an owner, an alert and a redrive path, or it becomes a graveyard.",
+      "How the outbox relay trades a short delay for the guarantee that no change goes unpublished.",
+      "How to evolve an event schema by adding optional fields and never reusing a name."
+    ],
+    "lookup": [
+      "The delivery semantics and default settings of your broker's version.",
+      "The exact options of your broker's consumer acknowledgement mode.",
+      "The compatibility modes of your schema registry.",
+      "The retention and compaction settings of each topic."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Exponential backoff and jitter",
+      "why": "Shows why random spread beats a fixed retry schedule, with the numbers behind the claim.",
+      "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+      "source": "AWS Architecture Blog"
+    },
+    {
+      "topic": "Kafka delivery semantics",
+      "why": "Separates what the broker guarantees from what your consumer must do, which is the question interviewers ask.",
+      "url": "https://kafka.apache.org/documentation/#semantics",
+      "source": "Apache Kafka docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "work queue",
+      "meaning": "A queue where each message is delivered to one consumer and removed when acknowledged.",
+      "say": "Image resizing goes through a work queue, so each job runs once in effect."
+    },
+    {
+      "term": "log",
+      "meaning": "An ordered, append-only sequence of records that consumers read by position and can replay.",
+      "say": "Orders go to a partitioned log, so the analytics team can replay the last month."
+    },
+    {
+      "term": "at-least-once",
+      "meaning": "A delivery guarantee where a message may arrive more than once, but is not lost.",
+      "say": "The broker gives at-least-once, so every handler must tolerate a repeat."
+    },
+    {
+      "term": "idempotent consumer",
+      "meaning": "A consumer whose repeated handling of the same message has the same effect as one handling.",
+      "say": "The consumer records the event id in the same transaction, so a redelivery is ignored."
+    },
+    {
+      "term": "partition key",
+      "meaning": "The value that decides which partition a message goes to, and therefore its relative order.",
+      "say": "We key by order id, so all events for one order stay in order."
+    },
+    {
+      "term": "exponential backoff",
+      "meaning": "A retry delay that grows with each failed attempt, up to a cap.",
+      "say": "Retries back off exponentially, with a cap, so a slow dependency gets room to recover."
+    },
+    {
+      "term": "jitter",
+      "meaning": "A random offset added to a retry delay so that many clients do not retry together.",
+      "say": "The jitter spreads the retries of a thousand workers over ten seconds."
+    },
+    {
+      "term": "dead-letter queue",
+      "meaning": "A separate queue that receives messages after repeated failed attempts, for inspection.",
+      "say": "After five attempts the message goes to the dead-letter queue, and an alert fires."
+    },
+    {
+      "term": "transactional outbox",
+      "meaning": "A table that stores events in the same transaction as the change, for a relay to publish later.",
+      "say": "The outbox row commits with the order, so a crash cannot lose the event."
+    },
+    {
+      "term": "backpressure",
+      "meaning": "A signal from a slow consumer that makes producers slow down, instead of letting work pile up.",
+      "say": "When consumer lag passes our limit, the producer pauses new submissions."
+    },
+    {
+      "term": "schema evolution",
+      "meaning": "Changing an event's shape while old and new consumers keep working.",
+      "say": "We add optional fields and never rename one, so old consumers keep parsing the event."
+    }
+  ],
+  "ai": {
+    "scenario": "An order service must publish an OrderPaid event after a payment is confirmed. Two consumers depend on it, and the database and the broker can fail independently.",
+    "context": [
+      "The database write that changes the order and the database used",
+      "The broker and its version, with its delivery settings",
+      "The consumers, what each does, and whether it can tolerate a repeat",
+      "The event schema and the rules for changing it"
+    ],
+    "weak": "Publish an event when an order is paid.",
+    "strong": "Act as a reviewer of an event design. Review the proposal and find where it can lose or repeat events.\n\nService: order-service, PostgreSQL 16 for orders. Broker: Kafka 3.7, topic orders.v1, keyed by order id.\nOn payment confirmation, the service updates orders.status to paid. Consumers: billing-receipts sends an email, and analytics writes a row. Neither tolerates a duplicate email, and analytics must not double count.\nProposal, pasted below: commit the order, then call the producer to send OrderPaid.\n\nTasks:\n1. Describe every point where the database and the broker can disagree after a crash, quoting the code line for each.\n2. Propose a design that gives at-least-once publication without a dual write, using an outbox, and name its relay and its ordering key.\n3. For each consumer, state the idempotency mechanism and where the marker is written.\n4. Describe the failure path for a message that always fails, including the retry schedule with jitter and the dead-letter step.\n5. Say how the event schema can change later without breaking either consumer.\n\nConstraints: no new broker, no new database, keep the topic name.\nIf a behaviour depends on a Kafka setting I have not shown, say so and name the setting to check.",
+    "why": [
+      "Asking for the failure points with quoted lines targets the dual write, not a general design.",
+      "Requiring a named relay and ordering key forces decisions that a reviewer can check.",
+      "Asking for each consumer's marker makes the idempotency concrete per consumer.",
+      "The rule about unknown settings stops the model from asserting broker behaviour it cannot see."
+    ],
+    "checks": [
+      "Did you paste the current code path, not only a description?",
+      "Did you name the database and the broker with versions?",
+      "Did you list each consumer and whether it tolerates a repeat?",
+      "Did you ask for every failure point with its line?",
+      "Did you require a retry schedule with jitter and a dead-letter step?",
+      "Did you ask how the schema may change later?"
+    ],
+    "verify": [
+      "Kill the process between the database commit and the publish in a test, then confirm the event is still published by the relay.",
+      "Replay the same event twice into each consumer and confirm the side effect happens once.",
+      "Check the consumer lag and the dead-letter count after injecting a poison message.",
+      "Read the broker's documentation for the version you run to confirm each delivery and ordering claim."
+    ],
+    "human": [
+      "Which consumers may see a delay of a few seconds, which is a product decision.",
+      "Who owns the dead-letter queue and how quickly it is reviewed.",
+      "Whether a change to the event schema is worth a new topic version."
+    ]
+  },
+  "find": [
+    {
+      "need": "What a broker guarantees for delivery and ordering",
+      "how": "Read the delivery semantics section for your broker's version, not a blog summary.",
+      "url": "https://kafka.apache.org/documentation/#semantics",
+      "source": "Apache Kafka docs"
+    },
+    {
+      "need": "How to retry without synchronising the retries",
+      "how": "Read the backoff and jitter article, then pick a cap and a spread for your retry loop.",
+      "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+      "source": "AWS Architecture Blog"
+    },
+    {
+      "need": "How to publish from a database without losing events",
+      "how": "Read a description of the transactional outbox pattern, then compare its relay options with your team's operations.",
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "source": "microservices.io"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A service commits an order and then publishes an event. What can go wrong, and how do you fix it?",
+      "level": "mid",
+      "listening": "You identify the dual write and reach for the outbox without being prompted.",
+      "answer": "The commit and the publish are two separate systems. If the process crashes between them, the order is paid and no event exists, so downstream services never learn about it. If I publish first and the commit fails, consumers act on a payment that never happened. The fix is the transactional outbox. The service writes the event row in the same database transaction as the order change, so both commit or neither does. A relay process reads unpublished rows and publishes them, then marks them published. Delivery is then at least once, so consumers must be idempotent. The trade-off is a short delay and one more table to operate.",
+      "followups": [
+        "What happens if the relay publishes and crashes before it marks the row?",
+        "Could you use change data capture instead?"
+      ],
+      "redflags": [
+        "Says the publish is always atomic with the commit",
+        "Ignores the crash between the two steps"
+      ]
+    },
+    {
+      "q": "A consumer receives the same event twice. How do you make the outcome correct without relying on the broker?",
+      "level": "senior",
+      "listening": "You put the idempotency in the same transaction as the effect, not in a hope.",
+      "answer": "I record the event id in a processed-events table, in the same transaction that applies the effect. The insert uses a unique key, so a second delivery finds the row and returns without doing the work. The marker and the effect commit together, so a crash cannot leave one without the other. Where the effect is external, such as an email, I use an idempotency key that the provider accepts, or I record the send before the call and reconcile after a timeout. The trade-off is one extra write per event and a table that must be pruned after a retention window.",
+      "followups": [
+        "What if the effect is an email and the provider has no idempotency key?",
+        "How do you prune the processed-events table?"
+      ],
+      "redflags": [
+        "Relies on exactly-once broker settings alone",
+        "Puts the marker outside the transaction"
+      ]
+    },
+    {
+      "q": "How do you order events for one order when the topic has many partitions?",
+      "level": "mid",
+      "listening": "You know that ordering is per partition and that the key decides the partition.",
+      "answer": "Kafka orders messages only within a partition. So I choose a key that identifies the entity whose order matters, here the order id, and every event for that order goes to the same partition. Events for different orders can interleave, which is usually fine. Consumers in one group read each partition in order, and a consumer may own several partitions. If a consumer still sees an update before its create, the event should carry a version, so the consumer can detect a gap and wait or ignore a stale one. The trade-off is that a hot key concentrates load on one partition.",
+      "followups": [
+        "What happens to ordering if you add partitions?",
+        "What is a hot key in this setting?"
+      ],
+      "redflags": [
+        "Assumes the whole topic is ordered",
+        "Adds partitions to fix ordering"
+      ]
+    },
+    {
+      "q": "How should a team evolve an event schema that several consumers depend on?",
+      "level": "senior",
+      "listening": "You know compatibility is a property of the change and the consumers, not only of the format.",
+      "answer": "I treat every published field as a promise. Adding an optional field is compatible, because existing consumers ignore what they do not read. Removing a field, renaming it, or changing its type is breaking, so I do it as a new field first, a migration period, and only then removal, with the consumers' owners informed. A schema registry with a compatibility rule, such as backward compatible, can block a breaking change before it is published. For a change that cannot be made compatible, I publish a new topic version and run both during the migration. The trade-off is that the old version costs storage and attention until everyone has moved.",
+      "followups": [
+        "How do you find the consumers still reading the old field?",
+        "What does backward compatibility mean for the registry?"
+      ],
+      "redflags": [
+        "Renames a field in place",
+        "Has no owner list for consumers"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Kafka design: delivery semantics",
+      "url": "https://kafka.apache.org/documentation/#semantics",
+      "source": "Apache Kafka docs",
+      "why": "Precise definitions of at-most-once, at-least-once and exactly-once in Kafka."
+    },
+    {
+      "kind": "article",
+      "title": "Exponential Backoff And Jitter",
+      "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+      "source": "AWS Architecture Blog",
+      "why": "Explains the retry strategy and compares the jitter options with measurements."
+    },
+    {
+      "kind": "article",
+      "title": "Transactional outbox",
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "source": "microservices.io",
+      "why": "A concise pattern description with its trade-offs, useful in design rounds."
+    },
+    {
+      "kind": "book",
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann",
+      "why": "Covers logs, partitions, delivery guarantees and change data capture in one model."
+    }
+  ]
+}

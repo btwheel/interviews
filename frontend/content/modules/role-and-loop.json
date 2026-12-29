@@ -1,0 +1,243 @@
+{
+  "id": "role-and-loop",
+  "summary": "What frontend job posts ask for, how to map each line to evidence, and how to ask about AI rules before an interview.",
+  "signal": "You treat a job post as a list of claims to prove. You tell a project story with a number, and you ask about AI rules before you use an assistant.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "In a sample of 68 frontend job posts from 29 companies, collected on 2026-12-28, ownership appears in 87 percent of posts.",
+      "React appears in 78 percent of those posts and TypeScript in 66 percent.",
+      "Performance appears in 63 percent, cross-functional work in 54 percent and system design or architecture in 51 percent.",
+      "LLM product features appear in 50 percent of posts, testing in 47 percent and accessibility in 37 percent.",
+      "Some employers forbid real-time AI in interviews, so the candidate must ask before using it."
+    ],
+    "explain": [
+      "How to turn one line of a post, such as ownership, into a story with a result you can measure.",
+      "Why a project story needs a metric, a decision you made and the trade-off you accepted.",
+      "Why the market percentages describe a sample and do not give the hiring rule for one company.",
+      "How to answer a question about AI tools without claiming a rule the company has not stated."
+    ],
+    "lookup": [
+      "The AI policy of a given company, which changes and must be confirmed in writing.",
+      "The full skill list of a post you have not read yet.",
+      "Salary ranges for your city and your level.",
+      "Which round format a company runs this quarter, which the recruiter can tell you."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "AI tools in technical interviews",
+      "why": "One company states that candidates may use AI tools in its technical interviews. Reading the full policy shows what it expects you to verify yourself.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "topic": "An AI-enabled coding round",
+      "why": "One company runs a coding round with an AI assistant. Comparing its format with your own expectations shows what interviewers can and cannot test in that setting.",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "ownership",
+      "meaning": "Taking a problem from the first idea to a running result, including the parts nobody assigned to you.",
+      "say": "On my last project I owned the checkout error path, from the bug report to the release note."
+    },
+    {
+      "term": "evidence line",
+      "meaning": "A sentence in your story that a reviewer could check, such as a metric, a commit or a decision record.",
+      "say": "When a post asks for performance, I name the metric I moved and the tool I used to measure it."
+    },
+    {
+      "term": "cross-functional work",
+      "meaning": "Work that needs people outside engineering, such as product, design or support, to finish.",
+      "say": "I worked with support and design to rewrite the empty states before the release."
+    },
+    {
+      "term": "system design",
+      "meaning": "Designing the parts of a product and how they connect, including data, failure and requirements.",
+      "say": "For the feed, I asked about freshness and offline use before I drew any boxes."
+    },
+    {
+      "term": "design system",
+      "meaning": "A shared set of components, tokens and rules that product teams build with.",
+      "say": "I would add the new button variant to the shared library instead of copying it into the feature."
+    },
+    {
+      "term": "LLM product feature",
+      "meaning": "A user-facing feature that calls a large language model, such as a summary or an assistant.",
+      "say": "The assistant streams its answer, and I show the sources and a clear way to stop it."
+    },
+    {
+      "term": "AI fluency",
+      "meaning": "The skill of directing AI tools, checking their output and knowing where they fail.",
+      "say": "I used an assistant for the first draft, then checked every query it wrote against the schema."
+    },
+    {
+      "term": "accessibility",
+      "meaning": "Making a product usable with assistive technology, the keyboard and low vision.",
+      "say": "I tested the new menu with the keyboard alone before I asked anyone to review it."
+    },
+    {
+      "term": "testing",
+      "meaning": "Checks that prove a behaviour holds, from unit tests to end-to-end flows.",
+      "say": "The regression test reproduces the bug at the level where it happened, not only in the UI."
+    },
+    {
+      "term": "project story",
+      "meaning": "A short account of what you built, what you chose and what changed, told with evidence.",
+      "say": "I tell the story in three parts: the problem, the decision I made, and the number that moved."
+    }
+  ],
+  "ai": {
+    "scenario": "You have a job post with eleven requirement lines and a two-page CV. You want an assistant to map each requirement to one piece of evidence you can actually show.",
+    "context": [
+      "The full job post, pasted exactly as it appears",
+      "Your three strongest projects, each with one metric and one decision",
+      "The lines you can prove now, and the lines you cannot",
+      "The company's stated AI policy for the interview, if you have it in writing"
+    ],
+    "weak": "Look at this job post and tell me how to get the job.",
+    "strong": "Act as a recruiter who reviews frontend candidates. Do not write a cover letter.\n\nContext: I am applying for the role pasted below. Each requirement line is a claim the company wants evidence for. My projects are listed after it, each with one metric and one decision I made.\n\nTasks:\n1. Map every requirement line to the project that proves it, or write NONE if no project does.\n2. For each NONE, say whether a small, honest project could cover it in two weeks, and name that project in one sentence.\n3. Draft one project story of at most 120 words for my strongest match. Keep the metric exactly as I wrote it.\n\nConstraints: do not add a number, a company name or a tool that is not in my notes. Mark anything you infer with (inferred).\nOutput: a table with the columns requirement, evidence, strength (strong, weak or none).",
+    "why": [
+      "The numbered tasks force a line-by-line mapping, so the model cannot answer with general encouragement.",
+      "NONE forces an honest gap, which helps more than a flattering match.",
+      "Keeping the metric exactly as written stops the model from inventing a better number.",
+      "The fixed table columns make the output easy to check against the job post."
+    ],
+    "checks": [
+      "Did you paste the whole job post, not a summary of it?",
+      "Did you give each project one metric and one decision?",
+      "Did you ask for NONE as an answer, not only for matches?",
+      "Did you forbid new numbers and tools that are not in your notes?",
+      "Did you ask for the output as a table you can check line by line?",
+      "Did you ask for inferred statements to be marked?"
+    ],
+    "verify": [
+      "Open each cited project and confirm that its metric appears in your notes or your repository history.",
+      "Check every row marked strong against the exact wording of the requirement line.",
+      "Search the output for every digit and confirm each number appears in your source material.",
+      "Ask someone who hires frontend engineers to read the story and name the first question they would ask."
+    ],
+    "human": [
+      "Which projects you present, since only you know what you did and what the team did.",
+      "Whether to apply at all. A weak match on a must-have line is your decision, not the model's.",
+      "What you say about AI tools in the interview, and whether you ask the recruiter first."
+    ]
+  },
+  "find": [
+    {
+      "need": "The AI policy for one specific interview round",
+      "how": "Ask the recruiter in writing before the round, and read any candidate guide the company sends.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "need": "The format of an AI-enabled coding round",
+      "how": "Read the published description, then compare it with what your recruiter tells you.",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview"
+    },
+    {
+      "need": "What a React skill in a post covers in practice",
+      "how": "Open the official page for the feature the post names, such as hooks or Suspense, and check what it says it does.",
+      "url": "https://react.dev/learn",
+      "source": "React"
+    },
+    {
+      "need": "What TypeScript expects you to know",
+      "how": "Read the handbook section for the feature the post names, such as narrowing or generics.",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "source": "TypeScript"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A job post lists twelve requirements and you can prove five. Do you apply?",
+      "level": "mid",
+      "listening": "You reason from evidence and from the weight of each line, not from a fixed threshold.",
+      "answer": "Usually yes, if the missing lines are ones the team can teach and the proven lines sit at the core of the role. I first separate must-have lines from nice-to-have lines, because a missing nice-to-have costs little. Then I check each gap against my own work. If a missing line is a must-have, I ask whether a small project, finished in a couple of weeks, could give honest evidence. If it cannot, I apply only when the rest of my evidence is strong. The trade-off is effort against chance. A broad application with a weak story wastes time on both sides, so I prefer a shorter list of posts that match my proof.",
+      "followups": [
+        "How do you decide which lines are must-haves?",
+        "What would make you skip a post where your match is strong?"
+      ],
+      "redflags": [
+        "Sends the same CV to every post",
+        "Treats every listed keyword as equally important"
+      ]
+    },
+    {
+      "q": "How do you tell a project story so that a hiring manager remembers it?",
+      "level": "senior",
+      "listening": "You shape the story around a decision, not around a list of tasks.",
+      "answer": "I start with the decision, not the stack. Every good project has a point where I had two options and chose one for a reason, such as a slower path that kept the data correct. I describe the problem in one sentence, then the decision, then the result with its metric and how I measured it. I also say what I would change now, because that shows judgement and invites the follow-up I want. The main risk is an invented clean story. If the result was partial, I say so. Interviewers test whether the story survives a question about the trade-off, so I rehearse the three most likely follow-ups before the interview.",
+      "followups": [
+        "Which metric did you trust least, and why?",
+        "What did the other people on the team do?"
+      ],
+      "redflags": [
+        "Lists technologies without a decision",
+        "Claims a result they cannot measure or explain"
+      ]
+    },
+    {
+      "q": "An interviewer asks how you would use an AI assistant during a live coding round. What do you say?",
+      "level": "mid",
+      "listening": "You separate what you may use from what you must still understand and check.",
+      "answer": "First I ask whether the round allows AI tools, because some employers forbid real-time assistance and others expect it. If it is allowed, I say what I would use it for: drafting boilerplate, suggesting a test case, or reading an unfamiliar API. I also say what I would keep for myself: the framing of the problem, the choice of data structure and the check that the result is correct. I would run the code and the tests, read every line the assistant wrote and explain it before I rely on it. The trade-off is speed against understanding. The interviewer wants to see that I can catch a wrong answer, so I narrate my checks as I make them.",
+      "followups": [
+        "What do you do when the assistant gives a confident but wrong answer?",
+        "What would you never paste into a tool?"
+      ],
+      "redflags": [
+        "Uses an assistant without asking about the rules",
+        "Cannot explain code the assistant wrote"
+      ]
+    },
+    {
+      "q": "What do you look for first in a frontend job post?",
+      "level": "junior",
+      "listening": "You read a post as a signal about the team, not as a checklist of tools.",
+      "answer": "I look for the words that describe the work, not only the tools. Ownership, cross-functional work and system design tell me how much decision-making I would carry. React and TypeScript tell me the daily stack. Performance and accessibility tell me what a reviewer is likely to ask me about. Then I check whether the post mentions LLM product features, because that kind of role needs a different proof from one without it. I write down the lines I can prove and the lines I need to learn, so my preparation has a clear order. The risk is that a short post hides the real work, so I ask about it in the first call.",
+      "followups": [
+        "Which line would you ask the recruiter about first?",
+        "How do you spot a vague job post?"
+      ],
+      "redflags": [
+        "Starts by memorising a tool list",
+        "Ignores the ownership and system design lines"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "why": "A published example of a company that expects candidates to use AI tools, with its reasoning."
+    },
+    {
+      "kind": "article",
+      "title": "Meta AI-enabled coding round",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "why": "A description of one AI-enabled coding format, useful for comparing what you expect to be tested."
+    },
+    {
+      "kind": "docs",
+      "title": "React: Learn",
+      "url": "https://react.dev/learn",
+      "source": "React",
+      "why": "The official guide, so you can check what a React skill in a post actually means."
+    },
+    {
+      "kind": "docs",
+      "title": "TypeScript Handbook",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "source": "TypeScript",
+      "why": "The official reference for the language features that job posts name most often."
+    }
+  ]
+}

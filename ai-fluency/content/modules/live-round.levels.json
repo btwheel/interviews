@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You restate the task before you prompt, keep a visible time plan, and close by saying what you checked and what you did not.",
+    "know": [
+      "Write a time figure next to each part of the task before you start. A visible plan lets you say you are behind, which is far better than being silently behind.",
+      "Keep one list in view with the rules, the definition of done and the facts you may assume. Checking that list at the halfway point catches drift that the first five minutes missed.",
+      "Saying I am not sure yet is useful information for the interviewer. Say what you know, what you assume, and what you will check next.",
+      "Read the output as it arrives, and narrate what you see. A silent wait while the tool writes hides the one line you need to question.",
+      "Save each accepted version with a short label. When you need to go back, you can show the change you made and the reason for it."
+    ],
+    "task": "You are a junior analyst in a live round. The interviewer gives you a list of 25 projects with budget, start date and status, and asks which projects are at risk and why, in 40 minutes, with AI allowed. You must narrate each step. How do you start, and how do you finish?",
+    "strong": "I restate the question and ask which status counts as at risk and whether the budget figures are final. I write the time plan on the page: ten minutes to read and sort, fifteen to flag projects, five to explain, and the rest to check. I prompt in small steps: first the list of statuses, then the flag rule, then the reasons, and I stop after each one to read the result against the file. When I finish I say what I checked, which two flags I could not confirm, and what I would check next with more time.",
+    "trap": "Opening the tool at once and asking for the at-risk list in one prompt, then reading the answer aloud as if it were finished."
+  },
+  "mid": {
+    "bar": "You run a timed task with AI in front of an interviewer, who can follow and score each step, with a time plan and every cut stated as you make it.",
+    "know": [
+      "Tell the interviewer your checkpoints before you start. An interviewer who knows where you will stop can follow your reasoning and score it without guessing.",
+      "Set a time box for each part and check the clock at every checkpoint. A part that runs a third over its box usually needs a cut, not more time.",
+      "Keep the prompts you send in a scratch note in view. They are the evidence of your direction, and they make the close much easier to write.",
+      "Read the first lines of an output before you run anything. A plausible start with a wrong first assumption breaks every line after it.",
+      "Decide early which part is the core, and protect its checks. Cut the other parts first, so a cut never removes the thing that is being assessed."
+    ],
+    "task": "You are a senior analyst at an architecture firm. A panel gives you 60 minutes to assess an area schedule for a school, built from a brief, using an AI tool. You must show your reasoning, and the panel can see your prompts. Plan the hour, and say what you will cut if time runs short.",
+    "strong": "I write the time plan on paper: ten minutes to restate the brief and confirm the rules, twenty to build the schedule, fifteen to check areas against the brief room by room, and the rest for the close. I tell the panel the checkpoints. I prompt in small steps: room types first, then areas, then totals. After each step I check the output against the brief and narrate what I accept or change. If I am twenty percent behind at the second checkpoint, I cut the totals, not the room check, and I say so aloud. The close covers what I verified, what I did not check, and the one risk that could change the total.",
+    "trap": "Generating the whole schedule in one prompt, reading it while the panel waits, and finishing with a total that nobody checked."
+  },
+  "senior": {
+    "bar": "You decide the rules and scoring for AI-assisted rounds across a hiring panel, so that every candidate faces the same tools, the same checks and the same standard.",
+    "know": [
+      "Fix the tool list before the first candidate. If one candidate may use a tool that another may not, the panel compares access, not judgement.",
+      "Write the scoring rubric with a line for direction, such as which prompts were chosen and why, and a line for checking the output. Without those lines, panels score the finished answer and miss the process.",
+      "Calibrate interviewers on two recorded practice rounds before the panel starts. Disagreement on the same recording shows whether the rubric or the reviewers need work.",
+      "Give candidates with no access to a tool a fair alternative, and score that path against its own rubric. Otherwise the round measures who owns a subscription.",
+      "Decide whether prompts are visible to the panel. Visible prompts make scoring fairer and reveal more, while a hidden prompt lets a candidate hide weak direction behind a strong answer."
+    ],
+    "task": "Your company runs live AI-assisted rounds for all engineering and analyst roles, with six interviewers and about 80 candidates a quarter. Some interviewers score the finished work, others score the process, and candidates complain that the rules differ by panel. Decide what the panel fixes before the round starts.",
+    "strong": "I would fix four things before the next round. The tool list is the same for every candidate, and the recruiter confirms it in writing to each one. The rubric has separate lines for framing, direction, checking and the final result, with a written example for each level. Every panel calibrates on two recorded practice rounds, and I measure how far their scores agree. Prompts are visible to the panel, and candidates without a tool get a defined alternative with its own rubric. After the first quarter I compare the score spread between panels with the spread before, and I change the rubric if the spread has not narrowed.",
+    "trap": "Letting each panel choose its own rules, then reporting that the round is consistent because every interviewer uses a familiar scorecard."
+  },
+  "questions": [
+    {
+      "q": "What belongs in the last two minutes of a live round?",
+      "level": "junior",
+      "listening": "You close with evidence and limits, not with a claim that the answer is right.",
+      "answer": "I say what I verified and how. For example, I recounted the totals, or I compared three rows with the source table. Then I say what I did not check, because the interviewer needs to know the limits of the result. I name the one risk that could change the conclusion, and what I would do next with more time. I avoid saying the solution is complete unless I checked it. The trade-off is that a plain close can sound modest, but a modest and accurate close is more convincing than a confident one that falls apart in the first follow-up question.",
+      "followups": [
+        "What would you say if you ran out of time before any check?",
+        "How do you phrase an unverified result without sounding weak?"
+      ],
+      "redflags": [
+        "Claims the work is complete with no check",
+        "Stops talking when the time runs out without stating what is missing"
+      ]
+    },
+    {
+      "q": "Your company runs live rounds for the whole hiring panel. What should the panel decide before the first round, and who decides it?",
+      "level": "senior",
+      "listening": "You fix the rules that make candidates comparable, and you name the owner of each decision.",
+      "answer": "The panel should decide the tool list, the scoring rubric, whether prompts are visible, and what happens for a candidate without access. Those four choices determine whether two candidates are comparable at all. Each has an owner: the hiring lead sets the rubric and the tool list, the recruiter confirms the rules to candidates, and a senior engineer or analyst designs the recorded calibration. I would ask the panel to agree the rules in writing before any candidate is invited. The trade-off is that rigid rules can miss a good candidate who works differently. I accept that, because a rule that changes between panels is unfair to every candidate, and it makes scores impossible to compare later.",
+      "followups": [
+        "How would you measure whether the rubric works after the first quarter?",
+        "Who can change a rule once the round has started?"
+      ],
+      "redflags": [
+        "Leaves each panel to decide its own rules",
+        "Names no owner for the rubric"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "time-clauses",
+    "summary": "Clauses that start with when, as soon as, until, before or after talk about the future. In English the time clause uses a present tense, not will, even when the main clause is about the future.",
+    "tr": "Türkçede gelecek zamanı '-dığında' ya da '-ınca' ekleriyle de anlatılabilir: 'Toplantı bittiğinde seni arayacağım.' İngilizcede ise when ile başlayan zaman cümlesinde gelecek için will kullanılmaz, present simple kullanılır: 'When the meeting ends, I will call you.' Will yalnızca ana cümlede yer alır. Bu kural Türkçedeki ekten farklı olduğu için sık hata yapılan bir noktadır.",
+    "form": [
+      ["Positive", "time clause (present simple) + comma + main clause (will + base verb)", "When the build finishes, I will send you the link."],
+      ["Negative", "main clause with won't + time clause in the present", "I won't deploy until the review is done."],
+      ["Question", "Will + subject + base verb + time clause?", "Will you call me when you land?"]
+    ],
+    "rules": [
+      "Use the present simple in a time clause about the future: We'll start the demo as soon as everyone joins.",
+      "Do not put will in a time clause: When the flight lands, I'll text you (not When the flight will land).",
+      "Use will in the main clause for the future result: I'll update the ticket once the fix is merged.",
+      "Use until for the point in time when something stops: We'll wait until the client replies.",
+      "Use as soon as for an action that happens immediately after another: I'll reply as soon as I see the email.",
+      "A time clause can come first or second; add a comma only when it comes first: Before we leave, let's check the tickets.",
+      "Use the present perfect in a time clause when the first action is finished before the second: Let me know when you've read the spec."
+    ],
+    "examples": [
+      "When I land in Istanbul, I'll message you.",
+      "We'll start the release as soon as the QA team signs off.",
+      "I won't leave the office until the deployment is finished.",
+      "Before you go on holiday, please hand over your tasks to Mert.",
+      "Can you send me the slides after the meeting ends?",
+      "Once the new API is ready, the mobile team will switch over.",
+      "When you've finished the code review, we can merge the branch.",
+      "I'll call the hotel as soon as I get to the airport."
+    ],
+    "mistakes": [
+      {"wrong": "When I will arrive, I will call you.", "right": "When I arrive, I will call you.", "why": "Use the present simple, not will, in a time clause about the future."},
+      {"wrong": "I'll wait until the report will be ready.", "right": "I'll wait until the report is ready.", "why": "until takes a present tense in the time clause."},
+      {"wrong": "As soon as he will finish, we will start.", "right": "As soon as he finishes, we will start.", "why": "as soon as is followed by the present simple."},
+      {"wrong": "Call me before you will leave the office.", "right": "Call me before you leave the office.", "why": "No will after before in a future time clause."},
+      {"wrong": "I'll tell you when I will know the price.", "right": "I'll tell you when I know the price.", "why": "The time clause stays in the present, even after when."}
+    ],
+    "exercises": [
+      {"q": "I'll send you the report when I ___ (finish) it.", "a": ["finish"], "hint": "Present simple, not will, in the time clause."},
+      {"q": "We can start the workshop as soon as everyone ___ (arrive).", "a": ["arrives"], "hint": "Third person singular, present simple."},
+      {"q": "Let's meet after the client ___ (call) us.", "a": ["calls"], "hint": "Present simple for a future time clause."},
+      {"q": "I won't submit the form until I ___ (check) the numbers.", "a": ["check"], "hint": "No will after until."},
+      {"q": "When you ___ (land), please message me.", "a": ["land"], "hint": "Base form, the subject is you."},
+      {"q": "The team will publish the update once the tests ___ (pass).", "a": ["pass"], "hint": "Plural subject, present simple."},
+      {"q": "She'll call you before she ___ (leave) for the airport.", "a": ["leaves"], "hint": "Third person singular, present simple."},
+      {"q": "Please save your work before you ___ (close) the laptop.", "a": ["close"], "hint": "before + present simple."},
+      {"q": "I'll ask him about the budget as soon as I ___ (see) him.", "a": ["see"], "hint": "as soon as + present simple."},
+      {"q": "Let me know when you've ___ (read) the spec.", "a": ["read"], "hint": "Present perfect in the time clause: have + past participle."}
+    ],
+    "quiz": [
+      {"q": "Choose the correct sentence.", "options": ["When the meeting will end, I'll call you.", "When the meeting ends, I'll call you.", "When the meeting ends, I will called you."], "answer": 1, "why": "The time clause uses the present simple, and the main clause uses will."},
+      {"q": "Choose the correct sentence.", "options": ["I'll start coding as soon as I will get the specs.", "I'll start coding as soon as I get the specs.", "I'll start coding as soon as I got the specs."], "answer": 1, "why": "As soon as takes the present simple for a future event."},
+      {"q": "Choose the best word: We'll wait ___ the results are in.", "options": ["until", "during", "unless"], "answer": 0, "why": "Until means up to the moment when something happens."},
+      {"q": "Choose the correct sentence.", "options": ["Before we will publish, let's test it.", "Before we publish, let's test it.", "Before we publishing, let's test it."], "answer": 1, "why": "Before takes the present simple, not will."},
+      {"q": "Choose the correct sentence.", "options": ["Once you'll have a moment, please review my PR.", "Once you have a moment, please review my PR.", "Once you having a moment, please review my PR."], "answer": 1, "why": "Once in a time clause takes the present simple."}
+    ],
+    "oxford": "Oxford English Grammar Course Intermediate: future time clauses"
+  },
+  {
+    "id": "passive-basic",
+    "summary": "The passive is formed with be and a past participle. We use it when the action matters more than the doer, or when the doer is unknown or obvious, in present and past tenses.",
+    "tr": "Türkçede edilgen anlam '-il, -ın, -ıl, -in' ekleriyle kurulur: 'Kod gözden geçirildi.' İngilizcede bunun karşılığı be + past participle yapısıdır: 'The code was reviewed.' Türkçede failin söylenmemesi çok olağandır, İngilizcede de pasif bu yüzden sık kullanılır. Be fiili zamana göre değişir, fiilin üçüncü hali ise hep aynı kalır.",
+    "form": [
+      ["Positive", "subject + am / is / are / was / were + past participle", "The API is updated every week."],
+      ["Negative", "subject + be + not + past participle", "The bug wasn't fixed in time."],
+      ["Question", "Be + subject + past participle?", "Were the invoices sent yesterday?"]
+    ],
+    "rules": [
+      "Use the passive when the doer is unknown or unimportant: My laptop was stolen at the airport.",
+      "Use by only when the doer matters: The report was written by the finance team.",
+      "Use is / are + past participle for present facts and routines: Emails are checked twice a day.",
+      "Use was / were + past participle for finished actions in the past: The hotel was booked last week.",
+      "Use the passive in technical and formal writing about processes: The data is stored in an encrypted database.",
+      "Irregular verbs have their own past participle, so learn them: The code was written by a junior developer.",
+      "Prefer the active when the doer is the main point: Our team released version 2.0 in May."
+    ],
+    "examples": [
+      "The new release is tested on three devices before launch.",
+      "My suitcase was lost somewhere between Frankfurt and Istanbul.",
+      "The meeting was moved to Thursday at 10 a.m.",
+      "Our servers are monitored around the clock.",
+      "The outage was caused by a missing null check in the payment service.",
+      "Was the contract signed by both parties?",
+      "The customer was refunded within two working days.",
+      "Passports are checked at the gate before boarding."
+    ],
+    "mistakes": [
+      {"wrong": "The app is build every night.", "right": "The app is built every night.", "why": "The passive needs the past participle, built, not the base form."},
+      {"wrong": "The code was wrote by Ali.", "right": "The code was written by Ali.", "why": "Write has an irregular past participle: written."},
+      {"wrong": "The bug is fixed yesterday.", "right": "The bug was fixed yesterday.", "why": "A finished action in the past needs was / were."},
+      {"wrong": "Is the report send yesterday?", "right": "Was the report sent yesterday?", "why": "Use was + past participle for a past event, and the question starts with Was."},
+      {"wrong": "The invoice was send to me.", "right": "The invoice was sent to me.", "why": "Send becomes sent as a past participle."}
+    ],
+    "exercises": [
+      {"q": "The bug ___ (fix) by the team last night.", "a": ["was fixed"], "hint": "Past simple passive."},
+      {"q": "Our new office ___ (build) in 2024.", "a": ["was built"], "hint": "Build has an irregular past participle."},
+      {"q": "The sales figures ___ (update) every Monday.", "a": ["are updated"], "hint": "Present simple passive, plural subject."},
+      {"q": "The password ___ (change) every 90 days.", "a": ["is changed"], "hint": "Present simple passive, singular subject."},
+      {"q": "My phone ___ (steal) on the train.", "a": ["was stolen"], "hint": "Steal has an irregular past participle."},
+      {"q": "The flight ___ (cancel) because of the snow.", "a": ["was cancelled", "was canceled"], "hint": "Past simple passive."},
+      {"q": "The documents ___ (send) to the lawyer yesterday.", "a": ["were sent"], "hint": "Plural subject, past tense."},
+      {"q": "Coffee ___ (serve) in the lobby every morning.", "a": ["is served"], "hint": "Present simple passive, uncountable subject."},
+      {"q": "The new feature wasn't ___ (test) properly before release.", "a": ["tested"], "hint": "Past participle after wasn't."},
+      {"q": "Is the report ___ (submit) by Friday?", "a": ["submitted"], "hint": "Question form: Is + subject + past participle."}
+    ],
+    "quiz": [
+      {"q": "Choose the correct sentence.", "options": ["The documents were signed by the manager.", "The documents signed were by the manager.", "The documents were sign by the manager."], "answer": 0, "why": "Passive: were + past participle, with by for the doer."},
+      {"q": "Choose the correct sentence.", "options": ["The API is document in detail.", "The API is documented in detail.", "The API documents in detail."], "answer": 1, "why": "Document needs the past participle documented after is."},
+      {"q": "Choose the correct sentence.", "options": ["The message was write in English.", "The message was written in English.", "The message wrote in English."], "answer": 1, "why": "Write has the irregular past participle written."},
+      {"q": "Choose the correct sentence.", "options": ["Hotel rooms are clean every morning.", "Hotel rooms are cleaned every morning.", "Hotel rooms cleaned every morning."], "answer": 1, "why": "The rooms are cleaned by staff, so the passive is needed."},
+      {"q": "Choose the correct question.", "options": ["Was the flight delayed?", "Did the flight delayed?", "Was the flight delay?"], "answer": 0, "why": "Past passive question: Was + subject + past participle."}
+    ],
+    "oxford": "Oxford English Grammar Course Intermediate: the passive in the present and past simple"
+  },
+  {
+    "id": "relative-defining",
+    "summary": "Defining relative clauses (who, which, that, where, whose) give the essential information that tells us which person, thing or place we mean. We do not use commas with them.",
+    "tr": "Türkçede tanımlayan yan cümleler isimden önce gelir ve '-an, -dığı' ekleriyle kurulur: 'Dün çalıştığım ekip.' İngilizcede ise bu yapı isimden sonra gelir: 'The team that I worked with yesterday.' Türkçedeki gibi bir ek yoktur, who, which, that, where gibi kelimeler kullanılır. Bu, Türkçe konuşanlar için en önemli alışkanlık değişikliklerinden biridir.",
+    "form": [
+      ["Positive", "noun + who / that (people), which / that (things), where (places) + verb", "The engineer who fixed the bug is on leave."],
+      ["Object", "noun + (who / which / that) + subject + verb", "The book (that) I read last month was great."],
+      ["Whose", "noun + whose + noun + verb", "She is the developer whose code broke the build."]
+    ],
+    "rules": [
+      "Use who or that for people: The colleague who helps me most works in Berlin.",
+      "Use which or that for things: The app that I use every day is free.",
+      "Use where for places: Istanbul is the city where I grew up.",
+      "Use whose to show possession: She's the designer whose portfolio impressed everyone.",
+      "Do not use commas in a defining clause: The man who called me is from the bank.",
+      "You can leave out who, which or that when it is the object of the clause: The hotel (that) we booked was near the station.",
+      "Do not add an extra object pronoun after the relative pronoun: The app that I use is free (not The app that I use it is free)."
+    ],
+    "examples": [
+      "The developer who reviewed my pull request is very thorough.",
+      "The laptop that I ordered last week hasn't arrived yet.",
+      "That's the café where we had lunch after the workshop.",
+      "I need a hotel that is close to the airport.",
+      "Do you know the person whose car is blocking the exit?",
+      "The package which arrived this morning contains our new badges.",
+      "The team we met in Berlin sent us their feedback.",
+      "Is this the bus that goes to the city centre?"
+    ],
+    "mistakes": [
+      {"wrong": "The man, who called you, is my manager.", "right": "The man who called you is my manager.", "why": "Defining clauses have no commas."},
+      {"wrong": "The app which I use it is free.", "right": "The app (which) I use is free.", "why": "The relative pronoun already replaces the object; do not repeat it."},
+      {"wrong": "I know a developer which speaks Turkish.", "right": "I know a developer who speaks Turkish.", "why": "Use who for people."},
+      {"wrong": "She is the colleague which office is next to mine.", "right": "She is the colleague whose office is next to mine.", "why": "Whose shows possession."},
+      {"wrong": "Is this the bus who goes to the airport?", "right": "Is this the bus that goes to the airport?", "why": "Use that or which for things, not who."}
+    ],
+    "exercises": [
+      {"q": "The engineer ___ fixed the server is on holiday.", "a": ["who", "that"], "hint": "The noun is a person."},
+      {"q": "The phone ___ I bought online arrived broken.", "a": ["that", "which"], "hint": "The noun is a thing."},
+      {"q": "This is the hotel ___ we stayed last summer.", "a": ["where"], "hint": "The noun is a place."},
+      {"q": "The woman ___ car was stolen called the police.", "a": ["whose"], "hint": "Show possession."},
+      {"q": "Show me the file ___ contains the budget.", "a": ["that", "which"], "hint": "The subject of the clause is the file."},
+      {"q": "The guy ___ (sit) next to me on the plane was a pilot.", "a": ["who", "that"], "hint": "The noun is a person and the relative is the subject."},
+      {"q": "The laptop ___ battery died is at the repair shop.", "a": ["whose"], "hint": "The battery belongs to the laptop."},
+      {"q": "The developers ___ work on the backend are in Istanbul.", "a": ["who", "that"], "hint": "People."},
+      {"q": "The meeting room ___ we booked is on the third floor.", "a": ["that", "which"], "hint": "The noun is a room, a thing."},
+      {"q": "The café ___ we went on Monday has great cake.", "a": ["that", "which"], "hint": "Object relative; the place is the object of went."}
+    ],
+    "quiz": [
+      {"q": "Choose the correct sentence.", "options": ["The person which called is my manager.", "The person who called is my manager.", "The person whose called is my manager."], "answer": 1, "why": "People take who."},
+      {"q": "Choose the correct sentence.", "options": ["The city where I was born is Istanbul.", "The city which I was born is Istanbul.", "The city whose I was born is Istanbul."], "answer": 0, "why": "Where is used for a place."},
+      {"q": "Choose the correct sentence.", "options": ["The book, that I read, was great.", "The book that I read was great.", "The book that I read, was great."], "answer": 1, "why": "A defining clause has no commas."},
+      {"q": "Choose the correct sentence.", "options": ["She is the colleague who desk is by the window.", "She is the colleague whose desk is by the window.", "She is the colleague which desk is by the window."], "answer": 1, "why": "Whose shows that the desk belongs to the colleague."},
+      {"q": "Choose the correct sentence.", "options": ["This is the software that we bought it last year.", "This is the software that we bought last year.", "This is the software where we bought last year."], "answer": 1, "why": "Do not repeat the object, and things do not take where."}
+    ],
+    "oxford": "Oxford English Grammar Course Intermediate: defining relative clauses"
+  },
+  {
+    "id": "reported-statements",
+    "summary": "Reported speech for statements tells what someone said without repeating their exact words. We usually move the tense one step back and change pronouns and time words.",
+    "tr": "Türkçede aktarma için '-miş' ekleri ve 'dedi ki' yapısı kullanılır: 'Yarın geliyormuş.' İngilizcede ise said / told ile aktarılır ve fiil bir zaman geriye kayar: 'She said she would come the next day.' Türkçede ekler değişmez, İngilizcede ise zaman, zamir ve zaman ifadeleri değişir. Bu yüzden orijinal cümleyi düşünüp zamanı bir adım geri almak yararlıdır.",
+    "form": [
+      ["Positive", "subject + said + (that) + backshifted clause", "He said (that) the build was ready."],
+      ["Told", "subject + told + object + (that) + backshifted clause", "Maya told me (that) the server was down."],
+      ["Negative", "subject + said + (that) + subject + didn't / wasn't + verb", "She said she didn't have time."]
+    ],
+    "rules": [
+      "Use said without an object and told with one: She said she was busy. / She told me she was busy.",
+      "Move the present tense back to the past: I work here becomes He said he worked there.",
+      "Change will to would and can to could: I'll send it becomes She said she would send it.",
+      "Change time words: today becomes that day, tomorrow becomes the next day, yesterday becomes the day before.",
+      "Change pronouns to fit the new speaker: I'm tired becomes He said he was tired.",
+      "The past simple can stay when the fact is still true: He said the office is closed on Sundays.",
+      "That is optional after said and told: He said that he was ready."
+    ],
+    "examples": [
+      "My manager said the release would be delayed until next week.",
+      "The client told us that the budget had been approved.",
+      "Ayşe said she had already sent the invoice.",
+      "I told the team I could finish the design by Friday.",
+      "The taxi driver said the traffic was terrible near the airport.",
+      "The support engineer told me that the bug had been fixed the day before.",
+      "Ali said that he didn't want to attend the workshop.",
+      "The hotel receptionist told us that breakfast started at seven."
+    ],
+    "mistakes": [
+      {"wrong": "He said me that he is tired.", "right": "He told me that he was tired.", "why": "Say does not take a person object; use told me."},
+      {"wrong": "She said she will come tomorrow.", "right": "She said she would come the next day.", "why": "Backshift will to would and change tomorrow in reported speech."},
+      {"wrong": "He said that he has finished yesterday.", "right": "He said that he had finished the day before.", "why": "Use past perfect and change yesterday to the day before."},
+      {"wrong": "They told that the meeting is cancelled.", "right": "They said the meeting was cancelled.", "why": "Told needs a person after it; without one, use said."},
+      {"wrong": "The manager said that I can join.", "right": "The manager said that I could join.", "why": "Can becomes could after a past reporting verb."}
+    ],
+    "exercises": [
+      {"q": "He said he ___ (work) at the bank.", "a": ["worked"], "hint": "Present simple moves back to past simple."},
+      {"q": "She said she ___ (finish) the report the day before.", "a": ["had finished"], "hint": "Past perfect for a finished action."},
+      {"q": "The manager told me the meeting had ___ (move) to Monday.", "a": ["been moved"], "hint": "Present perfect passive moves back to past perfect passive."},
+      {"q": "The client said they ___ (not pay) yet.", "a": ["hadn't paid", "had not paid"], "hint": "They haven't paid becomes they hadn't paid."},
+      {"q": "Sara said she ___ (be) free the next day.", "a": ["would be"], "hint": "Will becomes would."},
+      {"q": "He told us that he ___ (can) fix the printer.", "a": ["could"], "hint": "Can becomes could."},
+      {"q": "I said that I ___ (live) in Istanbul.", "a": ["lived"], "hint": "Present simple becomes past simple."},
+      {"q": "She ___ me that the flight was delayed.", "a": ["told"], "hint": "Use told when there is a person after it."},
+      {"q": "They said they ___ (go) to the conference the following week.", "a": ["would go"], "hint": "Will becomes would."},
+      {"q": "He said he ___ (not like) the new design.", "a": ["didn't like", "did not like"], "hint": "Present simple negative becomes past simple negative."}
+    ],
+    "quiz": [
+      {"q": "Choose the correct sentence.", "options": ["She said me that she was ready.", "She told me that she was ready.", "She told that she was ready."], "answer": 1, "why": "Tell takes a person object: told me."},
+      {"q": "Direct speech: 'I'll call you tomorrow.' Choose the reported version.", "options": ["He said he'll call me the next day.", "He said he would call me the next day.", "He said he would call me tomorrow."], "answer": 1, "why": "Will becomes would and tomorrow becomes the next day."},
+      {"q": "Choose the correct sentence.", "options": ["He said he has been ill.", "He said he had been ill.", "He said he was been ill."], "answer": 1, "why": "Present perfect moves back to past perfect."},
+      {"q": "Choose the correct sentence.", "options": ["She said that she can help us.", "She said that she could help us.", "She said that she can helped us."], "answer": 1, "why": "Can becomes could after said."},
+      {"q": "Choose the correct sentence.", "options": ["The guide told that the museum was closed.", "The guide said us the museum was closed.", "The guide told us the museum was closed."], "answer": 2, "why": "Tell takes an object; say does not, so the form is told us."}
+    ],
+    "oxford": "Oxford English Grammar Course Intermediate: reported speech, statements"
+  },
+  {
+    "id": "reported-questions",
+    "summary": "Reported questions and requests tell what someone asked or requested. The question word order changes to statement order, we use if or whether for yes/no questions, and requests use ask or tell with to + infinitive.",
+    "tr": "Türkçede aktarılan soruda soru ekleri değil, '-ıp sordu' ya da 'sormuş' gibi bir yapı kullanılır. İngilizcede soru düzeni bozulur ve cümle düzeni kullanılır: 'Where is the office?' → 'He asked where the office was.' Evet/hayır sorularında if ya da whether gelir ve do, does, did gibi yardımcı fiiller düşer. Rica ve emirler ask / tell + kişi + to + fiil ile aktarılır.",
+    "form": [
+      ["Wh-question", "subject + asked + question word + subject + verb", "She asked where the meeting room was."],
+      ["Yes/no question", "subject + asked + if / whether + subject + verb", "He asked if I had finished."],
+      ["Request", "subject + asked / told + object + (not) to + base verb", "The manager asked me to send the report."]
+    ],
+    "rules": [
+      "Use statement word order after the question word: Where is the office? becomes He asked where the office was.",
+      "Use if or whether for yes/no questions: Are you free? becomes She asked if I was free.",
+      "Backshift the tenses as in statements: Do you live here? becomes He asked if I lived there.",
+      "Use asked / told + object + to + infinitive for requests: Could you call the client? becomes She asked me to call the client.",
+      "Put not before to for negative requests: Please don't be late. becomes He told us not to be late.",
+      "Drop the question mark and do-support (do, does, did) in reported questions: not He asked did I finish.",
+      "Change time words as in statements: Are you coming today? becomes She asked if I was coming that day."
+    ],
+    "examples": [
+      "My manager asked me where the client's office was.",
+      "Our recruiter asked if I could start in January.",
+      "The customer asked whether the refund would arrive by Friday.",
+      "The conference organiser asked us to arrive before nine.",
+      "She asked why the build had failed again.",
+      "The taxi driver asked where we wanted to go.",
+      "Our team lead asked me not to merge the code before the review.",
+      "He asked whether the hotel had a gym."
+    ],
+    "mistakes": [
+      {"wrong": "He asked me where was the station.", "right": "He asked me where the station was.", "why": "Reported questions keep statement word order."},
+      {"wrong": "She asked me do I like coffee.", "right": "She asked me if I liked coffee.", "why": "Use if or whether, and backshift the tense; no do-support."},
+      {"wrong": "He asked me to not call him.", "right": "He asked me not to call him.", "why": "Not goes before to, not after it."},
+      {"wrong": "The manager told that I should send the report.", "right": "The manager told me to send the report.", "why": "A request takes an object and to + infinitive."},
+      {"wrong": "She asked if are you ready?", "right": "She asked if I was ready.", "why": "No question form after asked if; use statement order and the backshifted tense."}
+    ],
+    "exercises": [
+      {"q": "He asked me ___ I was free on Monday.", "a": ["if", "whether"], "hint": "Yes/no question."},
+      {"q": "She asked where ___ (the hotel) was.", "a": ["the hotel"], "hint": "Statement word order: the subject comes before the verb."},
+      {"q": "The client asked us ___ (send) the contract again.", "a": ["to send"], "hint": "Request: asked + object + to + infinitive."},
+      {"q": "The team lead asked me ___ (not merge) the branch yet.", "a": ["not to merge"], "hint": "Negative request: not + to + infinitive."},
+      {"q": "She asked me if I ___ (go) to the party.", "a": ["was going"], "hint": "Original: Are you going? Backshift to past continuous."},
+      {"q": "He asked me where I ___ (work).", "a": ["worked"], "hint": "Original: Where do you work? Present simple becomes past simple."},
+      {"q": "She asked whether I ___ (finish) the test.", "a": ["had finished"], "hint": "Original: Did you finish? Past simple becomes past perfect."},
+      {"q": "He asked if I ___ (like) Istanbul.", "a": ["liked"], "hint": "Original: Do you like Istanbul? Backshift to past simple."},
+      {"q": "She asked me ___ (help) her with the slides.", "a": ["to help"], "hint": "Request form: asked me + to + infinitive."},
+      {"q": "The engineer asked why the build ___ (fail).", "a": ["was failing"], "hint": "Original: Why is the build failing? Present continuous becomes past continuous."}
+    ],
+    "quiz": [
+      {"q": "Choose the correct sentence.", "options": ["He asked me where is the station.", "He asked me where the station was.", "He asked me the station where was."], "answer": 1, "why": "Reported questions use statement word order."},
+      {"q": "Choose the correct sentence.", "options": ["She asked me if I like coffee.", "She asked me if I liked coffee.", "She asked me do I like coffee."], "answer": 1, "why": "Use if and backshift the tense."},
+      {"q": "Choose the correct sentence.", "options": ["He told me to not wait.", "He told me not to wait.", "He told me don't wait."], "answer": 1, "why": "Negative infinitives put not before to."},
+      {"q": "Choose the correct sentence.", "options": ["The manager asked if we could finish today?", "The manager asked whether we could finish today.", "The manager asked we could finish today."], "answer": 1, "why": "Reported questions have no question mark and use whether or if."},
+      {"q": "Choose the correct sentence.", "options": ["The client asked me send the file.", "The client asked me to send the file.", "The client asked to me send the file."], "answer": 1, "why": "A request uses asked + object + to + infinitive."}
+    ],
+    "oxford": "Oxford English Grammar Course Intermediate: reported questions and requests"
+  },
+  {
+    "id": "deduction-present",
+    "summary": "Modal verbs of deduction show how sure we are about something happening now, based on evidence: must for near certainty, might, may or could for possibility, and can't for near impossibility.",
+    "tr": "Türkçede tahmin '-malı, -meli' ekleriyle ya da 'herhalde', 'galiba', 'olabilir' gibi kelimelerle yapılır: 'Herhalde toplantıdadır.' İngilizcede bu kesinlik derecesi modal fiillerle gösterilir: 'He must be in the meeting.' Türkçedeki 'olamaz' İngilizcede can't ile karşılanır. Dikkat: can't burada 'yapamaz' değil, 'olamaz' anlamına gelir.",
+    "form": [
+      ["Positive", "subject + must / might / may / could + be (base verb)", "She must be tired after the flight."],
+      ["Negative", "subject + can't / might not + be", "That can't be right; the test passed yesterday."],
+      ["Question", "Could / Can + subject + be + ...?", "Could the bug be in the cache?"]
+    ],
+    "rules": [
+      "Use must for a strong conclusion from evidence: The lights are on, so the office must be open.",
+      "Use might, may or could for a possibility: The server might be down.",
+      "Use can't for a near impossibility: That can't be the right price; it was much lower yesterday.",
+      "Use be + -ing for an action in progress now: She must be working from home.",
+      "These forms are about now or the present, not about the past: He must be in the office now.",
+      "Do not use mustn't for deduction; it means prohibition: say He can't be at home, not He mustn't be at home.",
+      "Use might not for a possible negative: He might not be at his desk."
+    ],
+    "examples": [
+      "The client must be in a meeting; he isn't answering his phone.",
+      "The flight might be delayed because of the fog.",
+      "That can't be the right answer; the test passed yesterday.",
+      "Our team lead must be reading the notes now.",
+      "The hotel guests may be sleeping after the long journey.",
+      "The train is late, so you could be waiting at the wrong platform.",
+      "Nobody is replying in the chat, so the servers might be down.",
+      "She must be really tired after the fourteen-hour flight."
+    ],
+    "mistakes": [
+      {"wrong": "He must to be at home.", "right": "He must be at home.", "why": "Modal verbs are followed directly by the base verb, without to."},
+      {"wrong": "It can't to be true.", "right": "It can't be true.", "why": "Same rule: no to after a modal."},
+      {"wrong": "She must is in the office.", "right": "She must be in the office.", "why": "After a modal, use the base form be, not is."},
+      {"wrong": "He mustn't be at home now.", "right": "He can't be at home now.", "why": "Mustn't means prohibition; use can't for impossibility."},
+      {"wrong": "They might to be working.", "right": "They might be working.", "why": "No to after might."}
+    ],
+    "exercises": [
+      {"q": "The lights are on, so Ayşe ___ be in the office.", "a": ["must"], "hint": "Strong conclusion from evidence."},
+      {"q": "The test ___ fail again, but I'm not sure.", "a": ["might", "may", "could"], "hint": "A possibility, not a certainty."},
+      {"q": "That ___ be right; the price was much lower yesterday.", "a": ["can't", "cannot"], "hint": "Near impossibility."},
+      {"q": "He ___ be sleeping; he always answers messages at night.", "a": ["can't", "cannot"], "hint": "Impossible, based on his habit."},
+      {"q": "The bus ___ be late; the traffic is terrible.", "a": ["might", "may", "could"], "hint": "A possibility."},
+      {"q": "She ___ be in a meeting; her door is closed.", "a": ["must", "might", "may", "could"], "hint": "Several modals fit; pick a conclusion from the closed door."},
+      {"q": "The restaurant is closed. It ___ be a holiday.", "a": ["must", "might", "may", "could"], "hint": "Deduction from the sign or the situation."},
+      {"q": "Ahmet ___ be working late today; his laptop is still on his desk.", "a": ["might", "may", "could", "must"], "hint": "Use a modal plus be + -ing."},
+      {"q": "The new hire ___ be nervous on her first day.", "a": ["must", "might", "may", "could"], "hint": "A deduction about now."},
+      {"q": "The client ___ not be happy with the delay; she has not replied.", "a": ["might not", "may not", "could not"], "hint": "Possible negative."}
+    ],
+    "quiz": [
+      {"q": "Choose the correct sentence.", "options": ["He must to be at home.", "He must be at home.", "He must is at home."], "answer": 1, "why": "After a modal, use the base form without to."},
+      {"q": "Choose the best modal: That ___ be Ahmet's bag; he's at home.", "options": ["can't", "mustn't", "might"], "answer": 0, "why": "Can't shows the conclusion is impossible; mustn't means prohibition."},
+      {"q": "Choose the correct sentence.", "options": ["She might be work late.", "She might be working late.", "She might working late."], "answer": 1, "why": "Use might be + -ing for an action in progress."},
+      {"q": "The office is completely dark, so they ___ be gone already.", "options": ["must", "mustn't", "have to"], "answer": 0, "why": "Must gives a strong deduction; the others express prohibition or obligation."},
+      {"q": "Choose the correct sentence.", "options": ["It can't be true, because I saw him yesterday.", "It mustn't be true, because I saw him yesterday.", "It can't to be true, because I saw him yesterday."], "answer": 0, "why": "Can't be true expresses impossibility; no to after can't."}
+    ],
+    "oxford": "Oxford English Grammar Course Intermediate: modals of deduction (present)"
+  },
+  {
+    "id": "gerund-infinitive",
+    "summary": "Some verbs are followed by a gerund (the -ing form), some by the to-infinitive, and some by either with little change in meaning. Learning the common patterns tells you which one to use.",
+    "tr": "Türkçede fiilden sonra gelen ek '-mek' ya da '-me' olur. İngilizcede bazı fiiller -ing (gerund), bazıları to + infinitive ister. Bazı fiillerde iki yapı da kullanılır ve anlam hemen hemen aynı kalır, bazılarında ise anlam değişir: 'remember doing' ile 'remember to do' farklıdır. Edatlardan sonra her zaman -ing gelir.",
+    "form": [
+      ["Gerund", "verb + -ing", "I enjoy working from home."],
+      ["Infinitive", "verb + to + base verb", "We decided to move to a bigger office."],
+      ["Preposition", "preposition + -ing", "Thanks for sending the slides so quickly."]
+    ],
+    "rules": [
+      "Use -ing after enjoy, avoid, finish, suggest, mind and consider: I avoid checking email before breakfast.",
+      "Use to + infinitive after want, decide, plan, hope, promise, need and learn: We decided to switch to a new framework.",
+      "Use -ing after every preposition: She's good at fixing bugs.",
+      "After like, love, hate, prefer, start and begin, both forms work with little difference: I like cooking. / I like to cook.",
+      "After remember, forget and stop the meaning changes: Remember to lock the door (a duty) is different from I remember locking the door (a memory).",
+      "Use go + -ing for many activities: We go swimming on Sundays.",
+      "Use to + infinitive to explain a purpose: I went to the shop to buy a charger."
+    ],
+    "examples": [
+      "I enjoy working on backend services more than frontend.",
+      "Our team decided to switch to a new testing framework.",
+      "Please remember to bring your laptop charger to the workshop.",
+      "Thanks for sending the slides so quickly.",
+      "I'm looking forward to meeting the Berlin team next month.",
+      "She stopped drinking coffee after three o'clock.",
+      "We need to book a hotel near the venue.",
+      "Would you mind sharing the link in the chat?"
+    ],
+    "mistakes": [
+      {"wrong": "I enjoy to travel alone.", "right": "I enjoy travelling alone.", "why": "Enjoy is followed by -ing."},
+      {"wrong": "We decided going to the conference.", "right": "We decided to go to the conference.", "why": "Decide is followed by the to-infinitive."},
+      {"wrong": "Thanks for to help me.", "right": "Thanks for helping me.", "why": "After a preposition, use -ing."},
+      {"wrong": "I'm looking forward to see you.", "right": "I'm looking forward to seeing you.", "why": "To is a preposition here, so it takes -ing."},
+      {"wrong": "Please remember lock the door.", "right": "Please remember to lock the door.", "why": "Remember to means a duty that is still to be done."}
+    ],
+    "exercises": [
+      {"q": "I enjoy ___ (cook) on weekends.", "a": ["cooking"], "hint": "Enjoy + -ing."},
+      {"q": "We decided ___ (move) to a bigger office.", "a": ["to move"], "hint": "Decide + to-infinitive."},
+      {"q": "She avoids ___ (eat) late at night.", "a": ["eating"], "hint": "Avoid + -ing."},
+      {"q": "Thanks for ___ (review) my pull request.", "a": ["reviewing"], "hint": "After a preposition, -ing."},
+      {"q": "I hope ___ (see) you at the conference.", "a": ["to see"], "hint": "Hope + to-infinitive."},
+      {"q": "Do you mind ___ (close) the window?", "a": ["closing"], "hint": "Mind + -ing."},
+      {"q": "He stopped ___ (smoke) last year.", "a": ["smoking"], "hint": "Stop + -ing means he no longer does it."},
+      {"q": "Remember ___ (send) the invoice before Friday.", "a": ["to send"], "hint": "Remember to = a task still to do."},
+      {"q": "We need ___ (book) the flight tonight.", "a": ["to book"], "hint": "Need + to-infinitive."},
+      {"q": "I'm interested in ___ (learn) Swift.", "a": ["learning"], "hint": "After a preposition, -ing."}
+    ],
+    "quiz": [
+      {"q": "Choose the correct sentence.", "options": ["She wants talking to the manager.", "She wants to talk to the manager.", "She wants talks to the manager."], "answer": 1, "why": "Want is followed by the to-infinitive."},
+      {"q": "Choose the correct sentence.", "options": ["I'm good at explain things.", "I'm good at explaining things.", "I'm good at to explain things."], "answer": 1, "why": "After the preposition at, use -ing."},
+      {"q": "Choose the correct sentence.", "options": ["Please consider to join the call.", "Please consider joining the call.", "Please consider join the call."], "answer": 1, "why": "Consider is followed by -ing."},
+      {"q": "Choose the correct sentence.", "options": ["We went to shopping for a laptop.", "We went shopping for a laptop.", "We went shop for a laptop."], "answer": 1, "why": "Go + -ing for activities like shopping."},
+      {"q": "Choose the correct sentence.", "options": ["He can't afford buying a new car.", "He can't afford to buy a new car.", "He can't afford buy a new car."], "answer": 1, "why": "Afford is followed by the to-infinitive."}
+    ],
+    "oxford": "Oxford English Grammar Course Intermediate: verb patterns, gerund and infinitive"
+  }
+]

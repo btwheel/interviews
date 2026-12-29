@@ -1,0 +1,242 @@
+{
+  "id": "queues-events",
+  "summary": "Kuyruklar ve log'lar, at-least-once teslim, idempotent consumer'lar, partition sıralaması, jitter'lı backoff, dead-letter kuyrukları ve transactional outbox.",
+  "signal": "Yeniden teslimi varsayarsın, her etkiyi idempotent yaparsın ve veritabanı commit'i ile onu anlatan olay arasındaki boşluğu kapatırsın.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Çoğu broker en az bir kez teslim eder; iş ile onay arasındaki bir çökme yeniden teslime yol açar.",
+      "Tam olarak bir kez işleme, sihirli bir broker ayarı değil; at-least-once teslim artı idempotent bir etkidir.",
+      "Kafka mesajları yalnızca bir partition içinde sıralar; bir key, partition sayısına bağlı bir hash ile bir partition'a eşlenir.",
+      "Transactional outbox, olayı anlattığı değişiklikle aynı veritabanı transaction'ında yazar.",
+      "Jitter'lı üstel backoff, retry'ları zamana yayar; böylece toparlanan bağımlılıklar aynı anda yüklenmez."
+    ],
+    "explain": [
+      "İşlenmiş-olay işaretçisinin neden etkiyle aynı transaction'da commit edilmesi gerektiği.",
+      "Dead-letter kuyruğunun neden bir sahibi, bir alarmı ve bir redrive yolu olması gerektiği; yoksa bir mezarlığa dönüşür.",
+      "Outbox relay'in, hiçbir değişikliğin yayımlanmadan kalmamasını garanti etmek için kısa bir gecikmeyi nasıl göze aldığı.",
+      "Bir olay şemasının, isteğe bağlı alan ekleyerek ve bir adı asla yeniden kullanmayarak nasıl evrileceği."
+    ],
+    "lookup": [
+      "Broker'ının sürümünün teslim semantiği ve varsayılan ayarları.",
+      "Broker'ının consumer onay modunun tam seçenekleri.",
+      "Schema registry'nin uyumluluk modları.",
+      "Her topic'in retention ve compaction ayarları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Üstel backoff ve jitter",
+      "why": "Rastgele yayılmanın sabit bir retry takviminden neden daha iyi olduğunu, iddianın arkasındaki sayılarla gösterir.",
+      "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+      "source": "AWS Architecture Blog"
+    },
+    {
+      "topic": "Kafka teslim semantiği",
+      "why": "Broker'ın garanti ettiğini, consumer'ının yapması gerekenden ayırır; mülakatçıların sorduğu soru budur.",
+      "url": "https://kafka.apache.org/documentation/#semantics",
+      "source": "Apache Kafka docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "work queue",
+      "meaning": "Her mesajın bir consumer'a teslim edildiği ve onaylandığında silindiği bir kuyruk.",
+      "say": "Görsel yeniden boyutlandırma bir iş kuyruğundan geçer; böylece her iş etkisi itibarıyla bir kez çalışır."
+    },
+    {
+      "term": "log",
+      "meaning": "Consumer'ların konuma göre okuduğu ve tekrar oynatabildiği, sıralı ve yalnızca eklenebilen bir kayıt dizisi.",
+      "say": "Siparişler partition'lanmış bir log'a gider; böylece analitik ekibi son bir ayı yeniden oynatabilir."
+    },
+    {
+      "term": "at-least-once",
+      "meaning": "Bir mesajın birden fazla gelebileceği ama kaybolmayacağı bir teslim garantisi.",
+      "say": "Broker at-least-once verir, bu yüzden her handler tekrarı tolere etmelidir."
+    },
+    {
+      "term": "idempotent consumer",
+      "meaning": "Aynı mesajın tekrar işlenmesinin, tek bir işlemeyle aynı etkiyi verdiği bir consumer.",
+      "say": "Consumer olay id'sini aynı transaction'da kaydeder; böylece yeniden teslim yok sayılır."
+    },
+    {
+      "term": "partition key",
+      "meaning": "Bir mesajın hangi partition'a gideceğine ve dolayısıyla göreli sırasına karar veren değer.",
+      "say": "Order id ile key'liyoruz; böylece bir siparişin tüm olayları sırada kalır."
+    },
+    {
+      "term": "exponential backoff",
+      "meaning": "Her başarısız denemeyle büyüyen, bir üst sınıra kadar giden bir retry gecikmesi.",
+      "say": "Retry'lar, yavaş bir bağımlılığa toparlanma alanı kalsın diye bir üst sınırla üstel olarak geri çekilir."
+    },
+    {
+      "term": "jitter",
+      "meaning": "Birçok istemcinin birlikte retry yapmaması için bir retry gecikmesine eklenen rastgele bir ofset.",
+      "say": "Jitter, bin worker'ın retry'larını on saniyeye yayar."
+    },
+    {
+      "term": "dead-letter queue",
+      "meaning": "Tekrarlanan başarısız denemelerden sonra mesajları inceleme için alan ayrı bir kuyruk.",
+      "say": "Beş denemeden sonra mesaj dead-letter kuyruğuna gider ve bir alarm çalar."
+    },
+    {
+      "term": "transactional outbox",
+      "meaning": "Olayları değişiklikle aynı transaction'da saklayan, relay'in sonra yayımlaması için bir tablo.",
+      "say": "Outbox satırı siparişle birlikte commit edilir; bu yüzden bir çökme olayı kaybettiremez."
+    },
+    {
+      "term": "backpressure",
+      "meaning": "Yavaş bir consumer'dan gelen, iş birikmesine izin vermek yerine üreticileri yavaşlatan bir sinyal.",
+      "say": "Consumer lag'i bizim sınırımızı geçtiğinde, producer yeni gönderimleri duraklatır."
+    },
+    {
+      "term": "schema evolution",
+      "meaning": "Eski ve yeni consumer'lar çalışmaya devam ederken bir olayın şeklini değiştirmek.",
+      "say": "İsteğe bağlı alan ekleriz, hiçbirinin adını değiştirmeyiz; böylece eski consumer'lar olayı ayrıştırmaya devam eder."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir sipariş servisi, ödeme onaylandıktan sonra bir OrderPaid olayı yayımlamalı. İki consumer buna bağlı ve veritabanı ile broker birbirinden bağımsız çökebilir.",
+    "context": [
+      "Siparişi değiştiren veritabanı yazması ve kullanılan veritabanı",
+      "Broker ve sürümü, teslim ayarlarıyla birlikte",
+      "Consumer'lar, her birinin ne yaptığı ve bir tekrarı tolere edip edemediği",
+      "Olay şeması ve onu değiştirme kuralları"
+    ],
+    "weak": "Bir sipariş ödendiğinde bir olay yayımla.",
+    "strong": "Bir olay tasarımının gözden geçiricisi gibi davran. Öneriyi incele ve olayları nerede kaybedebileceğini ya da tekrarlayabileceğini bul.\n\nServis: order-service; siparişler için PostgreSQL 16. Broker: Kafka 3.7, topic orders.v1, order id ile key'li.\nÖdeme onaylandığında servis orders.status alanını paid yapar. Consumer'lar: billing-receipts bir e-posta gönderir, analytics bir satır yazar. İkisi de yinelenen e-postayı tolere etmez ve analytics çift saymamalı.\nAşağıya yapıştırılan öneri: siparişi commit et, sonra OrderPaid göndermek için producer'ı çağır.\n\nGörevler:\n1. Bir çökmeden sonra veritabanı ile broker'ın birbirini tutmayabileceği her noktayı tarif et; her biri için kod satırını alıntıla.\n2. Bir dual write olmadan at-least-once yayımlama sağlayan, outbox kullanan bir tasarım öner; relay'ini ve ordering key'ini adlandır.\n3. Her consumer için idempotency mekanizmasını ve işaretçinin nerede yazıldığını belirt.\n4. Her zaman başarısız olan bir mesajın hata yolunu anlat; jitter'lı retry takvimini ve dead-letter adımını ekle.\n5. Olay şeması sonradan her iki consumer'ı bozmadan nasıl değişebilir, söyle.\n\nKısıtlar: yeni broker yok, yeni veritabanı yok, topic adı aynı kalsın.\nBir davranış, göstermediğim bir Kafka ayarına bağlıysa bunu söyle ve kontrol edilecek ayarın adını ver.",
+    "why": [
+      "Satır alıntılı hata noktalarını istemek, genel bir tasarımı değil dual write'ı hedefler.",
+      "Adlandırılmış bir relay ve ordering key istemek, bir gözden geçiricinin kontrol edebileceği kararlar verdirir.",
+      "Her consumer için işaretçi istemek, idempotency'yi her consumer için somut hale getirir.",
+      "Bilinmeyen ayarlar kuralı, modelin göremediği broker davranışını iddia etmesini durdurur."
+    ],
+    "checks": [
+      "Açıklama değil, güncel kod yolunu yapıştırdın mı?",
+      "Veritabanını ve broker'ı sürümleriyle adlandırdın mı?",
+      "Her consumer'ı ve bir tekrarı tolere edip etmediğini listeledin mi?",
+      "Her hata noktasını satırıyla istedin mi?",
+      "Jitter'lı bir retry takvimi ve bir dead-letter adımı istedin mi?",
+      "Şemanın sonradan nasıl değişebileceğini sordun mu?"
+    ],
+    "verify": [
+      "Bir testte veritabanı commit'i ile yayım arasında süreci öldür, sonra relay'in olayı yine yayımladığını doğrula.",
+      "Aynı olayı her consumer'a iki kez oynat ve yan etkinin bir kez gerçekleştiğini doğrula.",
+      "Zehirli bir mesaj enjekte ettikten sonra consumer lag'ini ve dead-letter sayısını kontrol et.",
+      "Çalıştırdığın sürüm için broker dokümantasyonunu oku ve her teslim ve sıralama iddiasını doğrula."
+    ],
+    "human": [
+      "Hangi consumer'lar birkaç saniyelik gecikme görebilir? Bu bir ürün kararıdır.",
+      "Dead-letter kuyruğunun sahibi kim ve ne kadar hızlı incelenir?",
+      "Olay şemasındaki bir değişiklik yeni bir topic versiyonuna değer mi?"
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir broker'ın teslim ve sıralama için ne garanti ettiği",
+      "how": "Çalıştırdığın broker sürümünün teslim semantiği bölümünü oku; bir blog özetini değil.",
+      "url": "https://kafka.apache.org/documentation/#semantics",
+      "source": "Apache Kafka docs"
+    },
+    {
+      "need": "Retry'ları eşzamanlamadan nasıl yeniden denenir",
+      "how": "Backoff ve jitter makalesini oku, sonra retry döngün için bir üst sınır ve bir yayılma seç.",
+      "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+      "source": "AWS Architecture Blog"
+    },
+    {
+      "need": "Olay kaybetmeden veritabanından nasıl yayımlanır",
+      "how": "Transactional outbox kalıbının bir açıklamasını oku, sonra relay seçeneklerini ekibinin operasyonlarıyla karşılaştır.",
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "source": "microservices.io"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir servis siparişi commit eder, sonra bir olay yayımlar. Ne ters gidebilir ve bunu nasıl düzeltirsin?",
+      "level": "mid",
+      "listening": "Dual write'ı fark edersin ve istenmeden outbox'a uzanırsın.",
+      "answer": "Commit ve yayım iki ayrı sistem. İkisi arasında süreç çökerse sipariş ödenmiş olur ama hiçbir olay yoktur; bu yüzden aşağı akış servisleri bundan haberdar olmaz. Önce yayımlar ve commit başarısız olursa, consumer'lar hiç gerçekleşmemiş bir ödemeye göre hareket eder. Düzeltme transactional outbox'tır. Servis olay satırını sipariş değişikliğiyle aynı veritabanı transaction'ında yazar; böylece ikisi birlikte commit edilir ya da hiçbiri edilmez. Bir relay süreci yayımlanmamış satırları okur, yayımlar ve yayımlandı olarak işaretler. Teslim o zaman at-least-once olur, bu yüzden consumer'lar idempotent olmalıdır. Ödün, kısa bir gecikme ve işletilecek bir tablo daha.",
+      "followups": [
+        "Relay yayımlar ve satırı işaretlemeden önce çökerse ne olur?",
+        "Bunun yerine change data capture kullanabilir misin?"
+      ],
+      "redflags": [
+        "Yayımın commit ile her zaman atomik olduğunu söyler",
+        "İki adım arasındaki çökmeyi yok sayar"
+      ]
+    },
+    {
+      "q": "Bir consumer aynı olayı iki kez alır. Sonucu, broker'a güvenmeden nasıl doğru yaparsın?",
+      "level": "senior",
+      "listening": "Idempotency'yi bir umuda değil, etkiyle aynı transaction'a koyarsın.",
+      "answer": "Etkiyi uygulayan aynı transaction içinde olay id'sini bir processed-events tablosuna kaydederim. Insert bir unique key kullanır; böylece ikinci teslimde satır bulunur ve iş yapılmadan dönülür. İşaretçi ve etki birlikte commit edilir, dolayısıyla bir çökme birinin diğeri olmadan kalmasına yol açamaz. Etki dışarıda olduğunda, örneğin bir e-posta, sağlayıcının kabul ettiği bir idempotency key kullanırım ya da çağrıdan önce gönderimi kaydedip zaman aşımından sonra uzlaştırırım. Ödün, olay başına bir ekstra yazma ve bir saklama penceresinden sonra temizlenmesi gereken bir tablo.",
+      "followups": [
+        "Etki bir e-posta ise ve sağlayıcının idempotency key'i yoksa ne olur?",
+        "İşlenmiş-olaylar tablosunu nasıl temizlersin?"
+      ],
+      "redflags": [
+        "Yalnızca exactly-once broker ayarlarına güvenir",
+        "İşaretçiyi transaction'ın dışına koyar"
+      ]
+    },
+    {
+      "q": "Topic'te birçok partition varsa bir siparişin olaylarını nasıl sıralarsın?",
+      "level": "mid",
+      "listening": "Sıralamanın partition başına olduğunu ve key'in partition'ı belirlediğini bilirsin.",
+      "answer": "Kafka mesajları yalnızca bir partition içinde sıralar. Bu yüzden sırası önemli olan varlığı tanımlayan bir key seçerim; burada order id. Bu siparişin her olayı aynı partition'a gider. Farklı siparişlerin olayları iç içe geçebilir, bu genelde sorun değildir. Aynı consumer grubundaki consumer'lar her partition'ı sırayla okur ve bir consumer birden fazla partition'a sahip olabilir. Bir consumer hâlâ create'den önce update görürse, olay bir versiyon taşımalıdır; böylece consumer boşluğu fark eder ve beklemeyi ya da eski olanı yok saymayı seçer. Ödün, sıcak bir key'in yükünü tek bir partition'da yoğunlaştırmasıdır.",
+      "followups": [
+        "Partition eklersen sıralama ne olur?",
+        "Bu bağlamda sıcak key nedir?"
+      ],
+      "redflags": [
+        "Tüm topic'in sıralı olduğunu varsayar",
+        "Sıralamayı düzeltmek için partition ekler"
+      ]
+    },
+    {
+      "q": "Birkaç consumer'ın bağlı olduğu bir olay şemasını bir ekip nasıl evrimleştirmeli?",
+      "level": "senior",
+      "listening": "Uyumluluğun yalnızca formatın değil, değişikliğin ve consumer'ların bir özelliği olduğunu bilirsin.",
+      "answer": "Yayımlanan her alanı bir söz olarak görürüm. İsteğe bağlı bir alan eklemek uyumludur, çünkü mevcut consumer'lar okumadıkları alanları yok sayar. Bir alanı silmek, yeniden adlandırmak ya da tipini değiştirmek kırıcıdır; bu yüzden önce yeni bir alan eklerim, bir geçiş dönemi tanırım ve sadece sonra kaldırırım, consumer sahiplerini bilgilendirerek. Backward uyumlu gibi bir uyumluluk kuralı olan bir schema registry, kırıcı değişikliği yayımlanmadan önce engelleyebilir. Uyumlu hale getirilemeyen bir değişiklik için yeni bir topic versiyonu yayımlar ve geçiş boyunca ikisini de çalıştırırım. Ödün, herkes taşınana kadar eski versiyonun depolama ve dikkat maliyeti.",
+      "followups": [
+        "Hâlâ eski alanı okuyan consumer'ları nasıl bulursun?",
+        "Backward uyumluluk registry için ne anlama gelir?"
+      ],
+      "redflags": [
+        "Bir alanı yerinde yeniden adlandırır",
+        "Consumer'lar için bir sahip listesi yok"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Kafka design: delivery semantics",
+      "url": "https://kafka.apache.org/documentation/#semantics",
+      "source": "Apache Kafka docs",
+      "why": "Kafka'da at-most-once, at-least-once ve exactly-once'ın kesin tanımları."
+    },
+    {
+      "kind": "article",
+      "title": "Exponential Backoff And Jitter",
+      "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+      "source": "AWS Architecture Blog",
+      "why": "Retry stratejisini açıklar ve jitter seçeneklerini ölçümlerle karşılaştırır."
+    },
+    {
+      "kind": "article",
+      "title": "Transactional outbox",
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "source": "microservices.io",
+      "why": "Tasarım turlarında işe yarayan, ödünleriyle birlikte kısa bir kalıp açıklaması."
+    },
+    {
+      "kind": "book",
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann",
+      "why": "Log'ları, partition'ları, teslim garantilerini ve change data capture'ı tek bir modelde anlatır."
+    }
+  ]
+}

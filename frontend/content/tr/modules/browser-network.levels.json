@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir isteğin zamanlama çubuklarını ve durum kodlarını okursun; yavaş aşamayı adlandırır ve bir önbellek isabetini bir ağ gidişinden ayırırsın.",
+    "know": [
+      "Network panelinin Timing sekmesi her isteği Queueing, Stalled, DNS Lookup, Initial connection, SSL, Request sent, Waiting (TTFB) ve Content Download olarak böler.",
+      "`204 No Content` cevabının gövdesi yoktur; bu yüzden üzerinde `response.json()` çağırmak bir SyntaxError ile reddedilir ve birçok handler bunu beklemez.",
+      "`fetch`, varsayılan olarak aynı origin'e cookie gönderir. Başka bir subdomain'deki API'ye yapılan bir çağrı `credentials: 'include'` ve credential'lara izin veren bir sunucu gerektirir.",
+      "`response.json()`, `Content-Type` header'ını yok sayar. Bir proxy HTML hata sayfası döndürdüğünde parse hatası ilk karakter olarak `<` gösterir; bu da proxy'yi işaret eder.",
+      "Bir HTTPS sayfası `http://` script'i ya da görseli yükleyemez; tarayıcı bunu mixed content olarak engeller. Bu yüzden geliştirme URL'sinin production'a kopyalanması hiçbir şey göstermez."
+    ],
+    "task": "Silme endpoint'i `204 No Content` döner. Frontend `response.json()` çağırır ve satır veritabanından gitmiş olmasına rağmen \"Silinemedi\" gösterir.",
+    "strong": "Satır silindi, yani istek başarılı oldu. Hata benim parse etmemde. 204'te gövde yoktur, bu yüzden `response.json()` SyntaxError ile reddedilir ve catch bloğum bunu hata mesajına çeviriyor. Parse etmeden önce durumu kontrol ederim: 204'te bir gövde okumadan dönerim, yalnızca cevap içerik taşıdığında parse ederim. Başarılı bir yazma için de hata göstermem. İki yolu da test ederim: 204 ve 500 sonrasında UI'ı doğrulayarak. Network panelinde durumu ve boş içeriği doğrularım; böylece düzeltme tahminime değil sunucuya uyar.",
+    "trap": "Backend'i gövdeli 200 döndürecek şekilde değiştirmek; frontend'de durum kodunu ya da gövdeyi okumadan."
+  },
+  "mid": {
+    "bar": "Bir sayfayı yavaşlatan aşamayı adlandırır, her cevap türüne uygun cache ve CORS header'larını ayarlarsın ve her düzeltmeyi aynı istekte kontrol edersin.",
+    "know": [
+      "`Server-Timing` şu gibi bir cevap header'ıdır: `db;dur=42, render;dur=8`. DevTools her girişi Timing sekmesinde listeler; böylece backend kendi aşamalarını network aşamalarının yanında gösterebilir.",
+      "`Timing-Allow-Origin`, bir sayfanın cross-origin bir resource'un DNS ve connect süreleri gibi ayrıntılı `PerformanceResourceTiming` alanlarını okumasını sağlar. Bu yoksa o alanlar sıfır görünür.",
+      "Sunucu `Access-Control-Allow-Origin`'de istekteki origin'i yansıtıyorsa `Vary: Origin` gönderilmelidir. Yoksa paylaşılan bir önbellek, bir origin'in header'ını başka bir origin'e döndürebilir.",
+      "`Access-Control-Max-Age`, tarayıcıya bir preflight sonucunu ne kadar süre önbelleğe alacağını söyler; böylece aynı header'larla yapılan tekrar çağrılar süre dolana kadar `OPTIONS` isteğini atlar.",
+      "Bir `img` ya da `link` üzerinde `fetchpriority=\"high\"`, o isteğin network kuyruğundaki önceliğini yükseltir. Cache kurallarını değiştirmez, bu yüzden bayat bir cevabı taze yapamaz."
+    ],
+    "task": "Bir image CDN'i, canvas'ın okuduğu görseler için `Access-Control-Allow-Origin: https://app.example.com` döner. `https://www.example.com` adresindeki pazarlama sitesi aynı görseli paylaşılan bir önbellekten yükler ve yaklaşık yarısında bir CORS hatası alır.",
+    "strong": "Header istekteki origin'e bağlıdır, ama cevapta `Vary: Origin` yoktur; bu yüzden paylaşılan önbellek ilk kopyayı saklar ve her siteye sunar. App origin'i için saklanan bir kopya, pazarlama sayfası ona eriştiğinde başarısız olur. Bunu sunucuda düzeltirim: origin'i yansıtan her cevapta `Vary: Origin` gönderirim. Görsel herkese açıksa ve credential gerektirmiyorsa, sabit bir `*` daha basit ve önbellek açısından güvenlidir. DevTools'ta iki şeyi kontrol ederim: cevapta `Vary: Origin` var mı ve aynı CDN üzerinden farklı origin'lerden gelen iki istek de geçiyor mu.",
+    "trap": "Her hatayı düzeltmek için `Access-Control-Allow-Origin: *` eklemek ve bunun çözdüğünü söylemek; credential gönderilip gönderilmediğini kontrol etmeden ya da yalnızca app origin'inden test ederek, böylece önbellek hatası gizli kalır."
+  },
+  "senior": {
+    "bar": "Bir isteği, sahip olmadığın bir sınırın, mesela bir iframe'in, CDN'in ya da tarayıcı politikasının ötesinde izlersin ve her tarayıcıda tutan bir düzeltme seçersin.",
+    "know": [
+      "Cross-site bir iframe içinde gönderilen bir cookie `SameSite=None; Secure` gerektirir. Üçüncü taraf cookie'lerini engelleyen tarayıcılar onu göndermeyi bırakır; bu yüzden gömülü bir widget yalnızca cookie'ye değil, token tabanlı bir yedeğe ihtiyaç duyar.",
+      "`Cache-Control: max-age=60, stale-while-revalidate=300`, RFC 5861'in tanımladığı gibi bir cache'in cevabı 60 saniye sunmasını, sonra yeniden getirirken 300 saniyeye kadar bayat olarak sunmasını sağlar.",
+      "Bir CDN'in varsayılan cache anahtarı URL'dir. `Accept-Language`'a bağlı bir cevap, `Vary: Accept-Language` ya da dili cache anahtarına eklemeyi gerektirir; çünkü bazı CDN'ler `Vary`'yi yok sayar. İkisi de yoksa her ziyaretçi tek bir dil alır.",
+      "`103 Early Hints`, sayfa üretimi birkaç yüz milisaniye sürdüğünde yardımcı olur; sunucu son cevap hazır olmadan `Link` preload header'larını gönderebilir.",
+      "Safari'nin Intelligent Tracking Prevention'ı üçüncü taraf cookie'lerini varsayılan olarak engeller; bu yüzden Chrome'da çalışan bir ödeme iframe'i Safari'de login adımında başarısız olabilir."
+    ],
+    "task": "Bir ödeme sağlayıcısının checkout iframe'i, checkout sayfanın içinde sağlayıcının kendi domain'inde çalışır. Bu sağlayıcıya geçtiğinizden beri Safari kullanıcıları onay adımında iframe içinde oturumdan çıkıyor ve ödeme sunucuya ulaşmıyor. Chrome kullanıcıları sorunsuz. Oturum cookie'si `SameSite=None; Secure`.",
+    "strong": "Bu bir sunucu hatası değil, üçüncü taraf cookie sorunu. Oturum cookie'si iframe'e yalnızca tarayıcı üçüncü taraf cookie'lerine izin verirse ulaşır, Safari ise bunları engeller. Network panelinde doğrularım: onay isteğinde Safari'de cookie header'ı yok, Chrome'da var. Düzeltme her tarayıcıda tutmalı; bu yüzden üst sayfa oturumu kısa ömürlü bir token ile değiştirir ve `postMessage` ile iframe'e iletir, origin'i iki tarafta da kontrol eder. Sağlayıcı destekliyorsa ayrıca bir kullanıcı hareketinden sonra Storage Access API'yi de test ederim. Safari'yi yayın kontrol listesine eklerim, çünkü aynı akıştan Chrome geçti. Bir cookie sorununu düzeltmek için CORS'u genişletmem.",
+    "trap": "`SameSite=None` ekleyip sorunu çözüldü saymak, Safari cookie'yi hâlâ engellerken; ya da iframe'in çağrısının başarılı olması için CORS'ta her origin'e izin vermek."
+  },
+  "questions": [
+    {
+      "q": "304 cevabı ne anlama gelir ve tarayıcı eski gövdeyi gösterir mi?",
+      "level": "junior",
+      "listening": "Aday, 304'ün bir yeniden doğrulama cevabı olduğunu ve tarayıcının sakladığı kopyayı kullandığını bilir.",
+      "answer": "304, Not Modified demektir. Tarayıcı ETag gibi bir doğrulayıcıyla saklanmış bir kopyaya sahipti, doğrulayıcıyı sunucuya gönderdi ve sunucu kopyanın hâlâ güncel olduğunu söyledi. 304 cevabının kendisinde yeni bir gövde yoktur. Tarayıcı sakladığı cevabı kullanır, bu yüzden sayfa yine tam içeriği alır ve kodun özel bir şey yapması gerekmez. DevTools'ta satır kısa bir 304 ve tam gövdeden farklı bir boyut gösterir. Deploy'dan sonra sayfa yanlış görünüyorsa, HTML'in yeniden doğrulanıp doğrulanmadığına ya da uzun bir cache'den sunulup sunulmadığına bakarım; çünkü yanlış dosya için bir 304, sorunun cache kuralı olduğunu gösterir.",
+      "followups": [
+        "Önbellekte hiç saklanmış kopya yoksa istek nasıl görünür?",
+        "Tarayıcının bu kontrolü yapmasını sağlayan cevaptaki header hangisi?"
+      ],
+      "redflags": [
+        "304 gövdesinin boş olduğunu, bu yüzden sayfanın boş olduğunu söyler",
+        "304'ün isteğin başarısız olduğu anlamına geldiğini düşünür"
+      ]
+    },
+    {
+      "q": "Bir ekip API'sinin hızlı olduğunu söylüyor, çünkü sunucu 40 ms'de cevap veriyor; ama kullanıcılar iki saniye bekliyor. Sürenin nereye gittiğini nasıl bulursun ve gerçek kullanıcılardan ne ölçebilirsin?",
+      "level": "senior",
+      "listening": "Aday sunucu süresini ağ ve render süresinden ayırır ve tarayıcının zamanlama verisini üretimde kullanacak kadar iyi bilir.",
+      "answer": "40 ms'lik sunucu süresi bir aşamadır. İsteğin Timing sekmesini açar, Queueing, DNS, connect, SSL, Waiting ve Content Download değerlerini okur, sonra sayfanın kendi zaman çizelgesine bakarım. Waiting küçük, indirme büyükse sunucu sorun değildir, cevap çok büyüktür. Queueing yüksekse tarayıcı bir bağlantı slot'u bekliyor demektir; bu çoğu zaman sayfadan çok fazla istek çıktığını gösterir. Süre isteğin başlamasından önce duruyorsa sebep bir redirect ya da engellenmiş bir script olabilir. Gerçek kullanıcılar için PerformanceNavigationTiming ve PerformanceResourceTiming değerlerini, mesela responseStart ve responseEnd'i, rota ve ağ türüne göre p75 olarak toplarım. Böylece sunucu süresi, aktarım süresi ve render süresi her biri bir sayıya sahip olur ve düzeltme en büyüğüne gider.",
+      "followups": [
+        "Bir redirect zincirini hangi tarayıcı alanı gösterir?",
+        "Ağ türüne göre bir yüzdelik neden ortalamadan daha önemlidir?"
+      ],
+      "redflags": [
+        "Sunucu ekibinin sayısını kullanıcı deneyimi olarak kabul eder",
+        "Sunucu cevabı dışında hiçbir aşamayı adlandıramaz"
+      ]
+    }
+  ]
+}

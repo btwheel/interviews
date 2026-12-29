@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Tek bir sorgu planını okuyabilir, filtrelenmiş bir aramaya hizmet eden index'i seçebilir ve bu index'in her yazmaya ne maliyet getirdiğini söyleyebilirsin.",
+    "know": [
+      "Bir primary key ve bir UNIQUE constraint, kendi kolonları üzerinde birer index oluşturur; bu yüzden aynı kolonlarda ikinci bir index yalnızca yazma maliyeti ekler.",
+      "PostgreSQL, bir foreign key'in referans veren kolonunu kendiliğinden index'lemez; bu yüzden üst bir satırı silmek, o index'i eklemediğin sürece child tabloyu tarar.",
+      "Düz bir index taraması, eşleşen her satır için tabloyu bir kez ziyaret eder; bu yüzden tablonun büyük bir kısmıyla eşleşen bir sorgu, sıralı tarama olarak daha hızlı çalışabilir.",
+      "COUNT(*), her görünür satırı ziyaret etmek zorundadır; çünkü MVCC bir satırın birden çok sürümünü tutar ve görünür satır sayısı hiçbir yerde saklanmaz.",
+      "psql'de BEGIN yazmadıkça her ifade kendi başına commit olur; bu yüzden iki UPDATE ifadesi de çalışabilir ve ikincisi başarısız olup yarım bir değişiklik bırakabilir."
+    ],
+    "task": "users tablosunda 12 milyon satır var. Giriş, SELECT id, password_hash FROM users WHERE email = $1 sorgusunu çalıştırıyor ve 1,8 saniye sürüyor. Plan bir sıralı tarama gösteriyor ve email üzerinde bir index yok. Girişleri engellemeden üretime index ekle, planlayıcının onu kullandığını kanıtla ve maliyetini söyle.",
+    "strong": "Önce mükerrer e-postaları kontrol ederim, çünkü bunların üzerine bir unique index kurulamaz. Herhangi bir mükerrer satır çıkarsa, GROUP BY email ve HAVING count(*) > 1 sorgusuyla bulur ve çözerim. Sonra CREATE UNIQUE INDEX CONCURRENTLY users_email_key ON users (email) çalıştırırım. CONCURRENTLY girişlerin sürmesine izin verir, ama bir transaction bloğu içinde çalışamaz ve başarısız bir oluşturma geçersiz bir index bırakır; bu yüzden sonra pg_index içinde indisvalid değerini kontrol ederim. Giriş sorgusunda EXPLAIN ANALYZE çalıştırır ve bir index taraması beklerim. Maliyet, her kayıtta ve her e-posta değişikliğinde bir index yazması daha ve index'in depolamasıdır.",
+    "trap": "WHERE'de geçen her kolona bir index ekleyip planı okumadan ya da mükerrer satırları kontrol etmeden girişin hızlı olduğunu söylemek."
+  },
+  "mid": {
+    "bar": "Eşzamanlılık altında veritabanının zorunlu kıldığı bir kural tasarlarsın, buna uyan constraint ya da lock'u seçersin ve davranışı iki oturumla kontrol edersin.",
+    "know": [
+      "UNIQUE (seat_id) WHERE status = 'held' gibi kısmi bir unique index, anahtar başına bir aktif satıra izin verir; eski satır koşulu bıraktıktan sonra aynı anahtar yeniden görünebilir.",
+      "Bir ON CONFLICT yan tümcesi, kısmi index'in koşulunu çakışma hedefi olarak adlandırmalıdır; aksi halde PostgreSQL hangi unique index'in kontrol edileceğini çıkaramaz ve hata verir.",
+      "Read Committed'de, başka bir transaction'ın değiştirdiği bir satırı bekleyen bir SELECT FOR UPDATE, WHERE koşulunu yeni sürüme karşı yeniden kontrol eder; bu yüzden filtreli bir kilit o satırı atlayabilir.",
+      "PostgreSQL bir deadlock'u yalnızca deadlock_timeout'tan sonra tespit eder; bu varsayılan olarak bir saniyedir. Bu yüzden satırları ters sırada kilitleyen iki transaction, biri iptal edilmeden önce o kadar bekleyebilir.",
+      "Düz CREATE INDEX, tüm oluşturma boyunca tablodaki yazmaları bloklar; CREATE INDEX CONCURRENTLY ise daha uzun sürer ama yazmaların devam etmesine izin verir."
+    ],
+    "task": "Bir bilet satış sitesi koltuk başına bir aktif tutmaya izin veriyor. Bir tutma 5 dakika sürüyor ve süresi dolan tutmaları işaretleyen bir süpürücü her 10 saniyede çalışıyor; bu yüzden bir tutma süresi dolduktan sonra 10 saniyeye kadar aktif görünebilir. İki istemci aynı saniyede 14C koltuğunu istiyor. Tablo constraint'ini, insert'i ve süresi dolma yolunu tasarla.",
+    "strong": "Her tutmayı, bir status kolonu olan seat_holds içinde bir satır olarak modellerim ve CREATE UNIQUE INDEX seat_holds_one_active ON seat_holds (seat_id) WHERE status = 'held' eklerim. Insert, INSERT ... ON CONFLICT (seat_id) WHERE status = 'held' DO NOTHING biçimindedir. Bir istemci satır alır, diğeri hiç satır almaz ve anında tükendi yanıtını alır; hiçbir kilit beklemesi olmaz. Süpürücü süresi dolan tutmaları expired olarak işaretler. Süresi dolduktan sonra bir koltuğun 10 saniyeye kadar bloklu kalabileceğini kabul ediyorum ve bunu ürüne söylerim. API, koltuğu yalnızca expires_at geçtiğinde boş gösterir, ama insert sonucu yetkilidir; bu yüzden geç kalan bir süpürücü bir koltuğu asla iki kez satmaz.",
+    "trap": "Koltuğun boş olup olmadığını kontrol etmek için bir SELECT çalıştırıp sonra bir INSERT yapmak ve bir istemci testi geçtiği için bunun güvenli olduğunu söylemek."
+  },
+  "senior": {
+    "bar": "Sıcak bir tablonun yazma yolunun sahibisin: veritabanının kendi sayaçlarını okur, şişme, kilit ve plan nedenlerini ayırırsın ve birini ölçülmüş bir geri alma ile değiştirirsin.",
+    "know": [
+      "Bir HOT güncelleme, yeni satır sürümünün aynı sayfada olmasını ve hiçbir index'li kolonun değişmemiş olmasını ister. Her güncellemede değişen bir kolon üzerindeki index, örneğin updated_at, her güncellemeyi yeni index girdilerine dönüştürür.",
+      "fillfactor'ü, örneğin sıcak bir tabloda 90'a düşürmek, HOT güncellemeler için her sayfada boş alan ayırır. Değişiklik ondan sonra yazılan sayfalara uygulanır; bu yüzden n_tup_hot_upd değerini n_tup_upd ile öncesi ve sonrası karşılaştır.",
+      "Şişmiş bir index, çok sayıda güncellemeden sonra ölü girdileri tutar. PostgreSQL 12'den itibaren kullanılabilen REINDEX CONCURRENTLY, yazmaları bloklamadan yeniden kurar; düz REINDEX ise tablodaki yazmaları bloklar.",
+      "Bir hesap gibi üst bir satır üzerindeki satır kilidi, o hesaba dokunan her transfer'i sıraya koyar. Tek bir sıcak hesap için Serializable'dan daha ucuzdur, ama her transaction bağlantısını daha uzun tutar.",
+      "Planlayıcı tahminleri, varsayılan hedefi 100 olan örneklenmiş istatistiklerden gelir. Nadir değerlere sahip çarpık bir kolon, tahmin kullanılabilir olmadan önce daha yüksek bir ALTER COLUMN ... SET STATISTICS hedefi ister."
+    ],
+    "task": "Bir accounts tablosunda 80 milyon satır var. Bakiye güncellemeleri saniyede 6.000 çalışıyor ve (tenant_id, updated_at) üzerindeki bir dashboard index'i bir ayda üç kat büyüdü. Güncellemeler yavaşlıyor ve tablo büyümeye devam ediyor. Nedeni bul ve kesinti olmadan düzelt.",
+    "strong": "pg_stat_user_tables içinde n_tup_upd ve n_tup_hot_upd değerlerine bakarım. HOT oranı sıfıra yakınsa, olası neden updated_at üzerindeki index'tir; çünkü her bakiye güncellemesi bu kolonu değiştirir ve bu yüzden HOT olamaz. Bu index'i sıcak tablodan kaldırır ve dashboard'u bir okuma modelinden sunarım. Yeni sayfaların HOT güncellemeler için yer bırakması için fillfactor'ü 90 yaparım ve şişmiş index'i REINDEX CONCURRENTLY ile yeniden kurarım. HOT oranını, bakiye yazmalarının p99 değerini ve index boyutunu bir hafta izlerim. Bedeli, saniyeler geride olan bir dashboard'dur ve dashboard bunu söylemelidir.",
+    "trap": "Güncelleme oranını, HOT oranını ve kilit beklemelerini okumadan tüm veritabanı için Serializable ya da daha büyük bir instance önermek."
+  },
+  "questions": [
+    {
+      "q": "Bir unique index, normal bir index'in size vermediği neyi verir?",
+      "level": "junior",
+      "listening": "Aday, hızı kural zorunluluğundan ayırır ve eşzamanlı durumu adlandırır.",
+      "answer": "Normal bir index yalnızca aramaları hızlandırır. Bir unique index ise veritabanının aynı anahtara sahip ikinci bir satırı, her yazıcı için reddetmesini sağlar. Kontrol yazmanın içinde yapılır. Eşzamanlı bir insert aynı anahtarı kullanırsa, ilk transaction commit ya da rollback olana kadar bekler ve sonra reddedilir ya da kabul edilir. Bu, insert'ten önce çalışan ve başka bir istekle yarışabilen bir uygulama kontrolünden daha önemlidir. Bir giriş e-postası için unique index, adres başına bir hesap kuralıdır ve script'ler ve içe aktarmalar için de geçerlidir. Mevcut bir tabloya eklemeden önce mükerrerleri bulup kaldırmak zorundayım, çünkü oluşturma bunlarda başarısız olur.",
+      "followups": [
+        "Index'i oluşturmadan önce mükerrer e-postaları nasıl bulursun?",
+        "İlk transaction hâlâ açıkken ikinci bir insert'e ne olur?"
+      ],
+      "redflags": [
+        "Unique index'in yalnızca aramaları hızlandırdığını söyler",
+        "Mükerrerleri durdurmak için bir uygulama kontrolüne güvenir"
+      ]
+    },
+    {
+      "q": "ANALYZE ne zaman çalıştırılmalı ve neyi değiştirir?",
+      "level": "junior",
+      "listening": "Aday, planlayıcının istatistiklere dayandığını bilir ve kötü bir tahmini okuyabilir.",
+      "answer": "ANALYZE bir tabloyu örnekler ve istatistikleri saklar: yaklaşık satır sayıları, en sık değerler ve her kolondaki değerlerin bir histogramı. Planlayıcı bu sayıları bir index ile sıralı tarama arasında seçim yapmak ve join sırasını belirlemek için kullanır. Autovacuum yeterli değişiklikten sonra ANALYZE çalıştırır; ama büyük bir içe aktarmadan ya da büyük bir silmeden hemen sonra istatistikler çok yanlış olabilir. Toplu bir yüklemeden sonra çalıştırır, sonra EXPLAIN ANALYZE içinde tahmin edilen satırları gerçek satırlarla karşılaştırırım. Bir kolon çok yanlışsa, sorguyu yeniden yazmak yerine o kolonun istatistik hedefini yükseltirim. ANALYZE hiçbir veriyi değiştirmez; bu yüzden üretimde çalıştırmak güvenlidir.",
+      "followups": [
+        "50.000 satırlık bir sonuç için bir satır tahmini neden önemlidir?",
+        "ANALYZE bir sorguyu yavaşlatabilir mi?"
+      ],
+      "redflags": [
+        "ANALYZE'ın index'leri yeniden kurduğunu düşünür",
+        "Planı okumadan sorguyu değiştirir"
+      ]
+    }
+  ]
+}

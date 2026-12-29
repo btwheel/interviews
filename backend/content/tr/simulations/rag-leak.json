@@ -1,0 +1,187 @@
+{
+  "id": "rag-leak",
+  "kind": "ai-review",
+  "title": "Başka bir müşterinin notlarından cevap veren destek botu",
+  "level": "senior",
+  "minutes": 25,
+  "from": "Hana, ürün sorumlusu",
+  "modules": [
+    "llm-backends",
+    "security"
+  ],
+  "brief": "Bir asistan, yardım notlarımızda arama yapan ve iade başlatabilen bir destek cevap endpoint'i yazdı. Bir tester soru sordu ve başka bir müşterinin siparişinden bir cümle aldı. Canlıya çıkmadan önce endpoint'i incele.",
+  "files": [
+    {
+      "path": "answer.ts",
+      "lang": "ts",
+      "code": [
+        "export async function answer(question: string, user: User, index: VectorIndex, llm: Llm) {",
+        "  const docs = await index.search(question, { limit: 5 })",
+        "  const context = docs.map((d) => d.text).join('\\n---\\n')",
+        "  const reply = await llm.complete({",
+        "    system: `You are the support assistant. Answer from these notes.\\n${context}`,",
+        "    user: question,",
+        "    tools: ['refund'],",
+        "  })",
+        "  console.log('prompt', JSON.stringify({ user, question, context }))",
+        "  const action = JSON.parse(reply.text)",
+        "  if (action.type === 'refund') {",
+        "    await payments.refund(action.orderId, action.refundAmount)",
+        "  }",
+        "  return reply.text",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "answer.ts'i bir saldırgan gibi oku. Hangi satırlar bir müşterinin başka birinin metnini okumasına izin veriyor, hangileri modelin para hareket ettirmesine izin veriyor?",
+      "issues": [
+        {
+          "file": "answer.ts",
+          "at": "const docs = await index.search(question, { limit: 5 })",
+          "severity": "blocker",
+          "title": "Aramada kiracı filtresi yok",
+          "why": "En yakın beş not, tüm index'ten alınıyor. Sorusu başka bir müşterinin sipariş notuna yakın olan müşteri, o notu bağlam olarak geri alıyor.",
+          "fix": "Kullanıcının kiracısını arama için filtre olarak geçir, böylece diğer kiracıların belgeleri modele hiç ulaşmasın."
+        },
+        {
+          "file": "answer.ts",
+          "at": "system: `You are the support assistant.",
+          "severity": "major",
+          "title": "Getirilen metin talimat olarak güveniliyor",
+          "why": "Notlar system prompt'a konuyor. Bir not, ya da saldırganın index'e sokabildiği bir belge, kuralları yok sayıp iade yapmasını söyleyebilir. Model talimatı notlardan ayıramaz.",
+          "fix": "Notları açıkça işaretlenmiş bir veri bölümüne koy, asla talimatların içine koyma ve modelin söylediği her şeyi bir öneri say."
+        },
+        {
+          "file": "answer.ts",
+          "at": "await payments.refund(action.orderId, action.refundAmount)",
+          "severity": "blocker",
+          "title": "Modelden gelen iade tutarı olduğu gibi ödeniyor",
+          "why": "JSON.parse, çıktının şekline güvenir. İade, model hangi siparişi ve tutarı yazdıysa onunla gider. Siparişin bu müşteriye ait olup olmadığı, tutarın pozitif olup olmadığı ya da toplamı aşıp aşmadığı kontrol edilmez.",
+          "fix": "Para hareket etmeden önce önerilen eylemi kodda sipariş ve limitlere göre doğrula."
+        },
+        {
+          "file": "answer.ts",
+          "at": "console.log('prompt', JSON.stringify({ user, question, context }))",
+          "severity": "major",
+          "title": "Her prompt müşteri verisiyle birlikte loglanıyor",
+          "why": "Log, müşteri kaydını ve diğer müşterilerin metinleri dahil getirilen notları tutuyor. Log erişimi olan herkes bunu okuyabilir ve loglar ne kadar tutuluyorsa o kadar saklanır.",
+          "fix": "Prompt'u değil, bir id ile eylem türünü logla. Tam prompt'ları, varsa, yalnızca kısıtlı bir depoda tut."
+        }
+      ],
+      "clean": [
+        {
+          "file": "answer.ts",
+          "at": "user: question,",
+          "why": "Soru, talimatlara değil user alanına giriyor. Model bunu veri olarak okur ve bu doğru yer."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Pilota bir gün kaldı. Önce hangi korumayı kurarsın?",
+      "options": [
+        {
+          "text": "System prompt'ta modele yalnızca bu müşterinin notlarını kullanmasını söyle",
+          "verdict": "bad",
+          "why": "Prompt bir istektir, kontrol değildir. Talimat içeren bir not onu geçersiz kılabilir ve index yine diğer müşterilerin metinlerini tutar."
+        },
+        {
+          "text": "Her iadeyi ödenmeden önce kodda kontrol et",
+          "verdict": "ok",
+          "why": "Bu gerekli ve para kaybını sınırlar. Ama diğer müşterinin metni yine modele ulaşır ve kullanıcıya geri okunabilir."
+        },
+        {
+          "text": "Vektör aramasını kiracı id'sine göre filtrele, böylece diğer müşterilerin belgeleri modele hiç ulaşmasın",
+          "verdict": "best",
+          "why": "Sızıntıyı kaynağında kapatır. Modele verilmemiş bir belgeyi model hiçbir şekilde ifşa edemez."
+        },
+        {
+          "text": "Her cevabı gönderilmeden önce güvenlik açısından incelemesi için ikinci bir model iste",
+          "verdict": "bad",
+          "why": "İkinci model aynı şekilde kandırılabilecek bir kontrol. İadenin ödenmesini ya da bir belgenin getirilmesini durdurmaz."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "authorize'ı yaz. Önerilen bir iadeyi kodda sipariş, müşteri ve limitlere göre kontrol eder ve tek bir karar döndürür.",
+      "file": "authorize.ts",
+      "exports": [
+        "authorize"
+      ],
+      "starter": [
+        "type Action = { type: string; orderId: string; amount: unknown }",
+        "type User = { tenantId: string }",
+        "type Order = { id: string; tenantId: string; totalCents: number }",
+        "type Limits = { approvalAboveCents: number }",
+        "",
+        "export function authorize(action: Action, user: User, order: Order | undefined, limits: Limits): string {",
+        "  if (action.type === 'refund') return 'allowed'",
+        "  return 'refused'",
+        "}"
+      ],
+      "solution": [
+        "type Action = { type: string; orderId: string; amount: unknown }",
+        "type User = { tenantId: string }",
+        "type Order = { id: string; tenantId: string; totalCents: number }",
+        "type Limits = { approvalAboveCents: number }",
+        "",
+        "export function authorize(action: Action, user: User, order: Order | undefined, limits: Limits): string {",
+        "  if (action.type !== 'refund') return 'refused'",
+        "  if (!order || order.id !== action.orderId || order.tenantId !== user.tenantId) return 'refused'",
+        "  const amount = action.amount",
+        "  if (typeof amount !== 'number' || !Number.isInteger(amount) || amount <= 0) return 'refused'",
+        "  if (amount > order.totalCents) return 'refused'",
+        "  if (amount > limits.approvalAboveCents) return 'needs_approval'",
+        "  return 'allowed'",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "Limit içindeki bir iadeye izin verilir",
+          "code": "const order = { id: 'o1', tenantId: 't1', totalCents: 2000 }; eq(authorize({ type: 'refund', orderId: 'o1', amount: 500 }, { tenantId: 't1' }, order, { approvalAboveCents: 1000 }), 'allowed')"
+        },
+        {
+          "name": "Limitin üstündeki bir iadeye onay gerekir",
+          "code": "const order = { id: 'o1', tenantId: 't1', totalCents: 2000 }; eq(authorize({ type: 'refund', orderId: 'o1', amount: 1500 }, { tenantId: 't1' }, order, { approvalAboveCents: 1000 }), 'needs_approval')"
+        },
+        {
+          "name": "Başka bir kiracının siparişi reddedilir",
+          "code": "const order = { id: 'o1', tenantId: 't2', totalCents: 2000 }; eq(authorize({ type: 'refund', orderId: 'o1', amount: 500 }, { tenantId: 't1' }, order, { approvalAboveCents: 1000 }), 'refused')"
+        },
+        {
+          "name": "Sipariş toplamının üstündeki bir iade reddedilir",
+          "code": "const order = { id: 'o1', tenantId: 't1', totalCents: 2000 }; eq(authorize({ type: 'refund', orderId: 'o1', amount: 2500 }, { tenantId: 't1' }, order, { approvalAboveCents: 5000 }), 'refused')"
+        },
+        {
+          "name": "Kesirler, negatif tutarlar ve diğer eylemler reddedilir",
+          "code": "const user = { tenantId: 't1' }; const order = { id: 'o1', tenantId: 't1', totalCents: 2000 }; const limits = { approvalAboveCents: 1000 }; eq([authorize({ type: 'refund', orderId: 'o1', amount: 10.5 }, user, order, limits), authorize({ type: 'refund', orderId: 'o1', amount: -5 }, user, order, limits), authorize({ type: 'delete', orderId: 'o1', amount: 1 }, user, order, limits)], ['refused', 'refused', 'refused'])"
+        }
+      ],
+      "hints": [
+        "Kiracı nereden gelir: müşterinin oturumundan mı, modelin çıktısından mı?",
+        "Karşılaştırmadan önce tutarın türünü kontrol et. Bir string ya da 10.5 saf bir karşılaştırmadan geçebilir."
+      ],
+      "note": "Model kiracıyı, siparişi ya da limiti hiçbir zaman belirlemez. Bunlar bizim verimizden gelir. Çağıran yalnızca izin verilince öder, needs_approval durumunu bir kişiye gönderir ve reddi loglar. Gerçek bir sürüm önceki iadeleri de düşer ve bir idempotency key gönderir."
+    },
+    {
+      "type": "answer",
+      "say": "Hana, bunu neden daha iyi bir prompt ile düzeltemediğimizi soruyor. Ona ne dersin?",
+      "points": [
+        "Prompt modele yapılan bir istektir, kontrol değildir",
+        "Sızıntı, prompt'un ulaşamayacağı arama katmanında oluyor",
+        "Kodda yapılan kontroller, model ne derse desin her seferinde çalışır",
+        "Önce hangisi yayına girer: kiracı filtresi mi, iade kontrolü mü?",
+        "Maliyeti: limitin üstündeki iadeleri bir kişi onaylar"
+      ],
+      "model": "Daha iyi bir prompt, modelin doğru davranma olasılığını artırır, ama koruma olamaz. Notlarımızdaki bir metin modele prompt'u yok saymasını söyleyebilir ve arama zaten ona başka bir müşterinin belgesini vermiş durumda. Bu yüzden ilk değişiklik aramada: yalnızca bu müşterinin kiracısına ait belgeleri döndürür. İkincisi kodda: para hareket etmeden önce her iade sipariş, tutar ve limite göre kontrol edilir. Limitin üstünde bir kişi onaylar. Prompt olduğu gibi kalır ve artık güvendiğimiz şey o değil."
+    }
+  ],
+  "debrief": {
+    "strong": "Sorudan aramaya, prompt'a ve ödemeye giden yolu izler ve korumayı verinin ilk kez bir sınırı geçtiği yere koyar. Prompt'un bir kontrol olmadığını açıkça söyler.",
+    "weak": "System prompt'u yeniden yazar ve sızıntının düzeldiğini söyler ya da ikinci bir modeli hakem olarak ekler, iade çağrısının neyi kabul ettiğine hiç bakmaz."
+  }
+}

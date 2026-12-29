@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Tek bir amaç için kalıcı talimatlar yazarsın, her kuralın nereye ait olduğunu söylersin ve yanlış bir cevabı kaynağıyla karşılaştırırsın.",
+    "know": [
+      "Kalıcı talimatları gerçeklere, sese ve sınırlara göre tut. Projedeki her sohbet, her satırı yükler.",
+      "Eksik bilgi kuralı yaz. “Bilmiyorum” diyen bir kurulum, bir fiyatı tahmin eden kurulumdan daha güvenlidir.",
+      "Bir bağlayıcıya önce okuma erişimi ver. Her yazma işlemi, etkinleştirilmeden önce kendi onayını ister.",
+      "Başarısız her vakayı nedeniyle birlikte bir değişiklik günlüğüne kaydet; böylece bir sonraki çalıştırma aynı hatayı yeniden test eder.",
+      "Normal bir vaka, eksik gerçekler vakası ve olumsuz bir vaka çalıştır; her çıktıyı kaynağıyla karşılaştır."
+    ],
+    "task": "Küçük bir dükkân, müşterilerin açılış saatleri ve iadeler hakkındaki sorularını Claude'un yanıtlamasını istiyor. Gereken kalıcı talimatları yaz ve bir yanıtı nasıl kontrol edeceğini söyle.",
+    "strong": "Beş başlıklı bir sayfa yazarım: Hedef, Gerçekler, Ses, Sınırlar ve Bilinmeyen. Gerçekler yalnızca dükkân sahibinin doğruladığı şeyleri tutar, örneğin açılış saatleri ve iade kuralı; her biri doğrulandığı tarihle birlikte. Sınırlar, Claude'un asla bir iade ya da teslim tarihi vaat etmemesini söyler. Bilinmeyen, Claude'un “bilmiyorum” diye cevap vermesini ve sahip sağladığında dükkânın kendi iletişim bilgilerini vermesini söyler. Bir yanıtı kontrol etmek için her gerçeği sahibin metniyle karşılaştırırım. Sonra talimatların kapsamadığı bir soru sorarım; Claude bu boşluğu kabul ediyor mu diye bakmak için. Dosyayı projede tutarım, müşteri adı olmadan.",
+    "trap": "Dükkânın uzun geçmişini talimatlara yazmak; böylece her yanıt, çoktan değişmiş eski gerçekleri taşır."
+  },
+  "mid": {
+    "bar": "Her kural için doğru katmanı seçer, her bağlantıyı sınırlar ve bir skill'i yazarın yazmadığı vakalarda test edersin.",
+    "know": [
+      "Her kural için katmanı seç: her görev için proje talimatları, tekrar eden tek bir iş için skill, canlı veri için bağlayıcı.",
+      "Açıklaması gerçek bir kullanıcının yazacağı ifadeleri içeren bir skill'e belirsiz bir prompt'u dönüştür.",
+      "Bağlanan her sistemin sahibini adlandır. Kapsamı ve hangi yazma işlemlerinin izinli olduğunu sahip belirler.",
+      "Yazmadığın üç ifadeyle bir skill test et; doğru skill'in yüklendiğini ve diğerlerinin boş kaldığını kontrol et.",
+      "Yazma araçlarını varsayılan olarak kapat ve bir kopyada kuru çalıştırmadan sonra birer birer aç."
+    ],
+    "task": "Bir ekip, haftalık iş birikimi özetini taslak olarak hazırlayan, vaka listesini bir bağlayıcı üzerinden okuyan ve hiçbir vaka kaydını değiştirmeyen bir Claude kurulumu istiyor. Katmanları ve testleri belirle.",
+    "strong": "Kalıcı talimatlar ekibin tanımlarını tutar: aşamalar, bir başvuru için kabul edilen yaş sınırı ve özetin sesi. Haftalık özet bir skill olur, çünkü tekrar eder ve kontrolleri vardır: aşama başına say, sınırı aşan vakaları işaretle ve döküm tarihi bu haftaya ait değilse dur. Vaka listesi bağlayıcısı yalnızca okuma erişimi alır ve yazma işlemleri kapalı kalır. Üç vakayı test ederim: normal bir hafta, bir sütunun eksik olduğu bir hafta ve doğru cevabın hiçbir şeyi işaretlememek olduğu bir hafta. Her hata bir değişiklik günlüğüne girer ve her düzeltmeden sonra üç vakanın hepsi yeniden çalışır. Vaka sisteminin sahibi, etkinleştirilmeden önce her yazma işlemini onaylar.",
+    "trap": "Vaka sistemini tam erişimle bağlamak; çünkü yalnızca okuma erişimi kurulumu daha yavaş gösterdi."
+  },
+  "senior": {
+    "bar": "Bir ekibin hangi bağlantıları kullanabileceğine, her kapsamın kimin olduğuna ve her kurulumun nasıl test edilip gözden geçirilip emekliye ayrılacağına karar verirsin.",
+    "know": [
+      "Bir bağlantı, sahibinin hesabının kapsamını taşır. Bu kapsamı ilk kullanımdan önce daralt, ilk olaydan sonra değil.",
+      "Her kalıcı talimat dosyası için adlandırılmış bir sahip iste. Eski gerçekler, yanlış kuralı tam bir güvenle öğretir.",
+      "Her test setine bir olumsuz vaka koy. Hiç reddetmeyen bir kurulum, sınırları için test edilmemiştir.",
+      "Araç izinlerini bir takvime göre gözden geçir, çünkü bağlı uygulamalar zamanla araçlarını ve kapsamlarını değiştirir.",
+      "Her amaç için tek bir onaylı kurulum tut. Yerel değişikliklerin bir nedeni ve bir sahibi olmalı; yoksa birbirinden uzaklaşırlar."
+    ],
+    "task": "Bir klinik grubu, personeli için tek bir Claude kurulumu istiyor; randevu ve malzeme sistemlerine bağlantılarla birlikte. Her bağlantının neyi okuyup neyi değiştirebileceğine, değişiklikleri kimin onayladığına ve kurulumun nasıl test edilip emekliye ayrılacağına karar ver.",
+    "strong": "Her bağlantının kapsamını görevin ihtiyacı olan en küçük veriyle sınırlarım; okuma erişimi önce gelir ve yazma işlemleri kapalı kalır. Her sistemin sahibi her yazma işlemini onaylar ve onay kaydedilir. Her site, adlandırılmış bir sahibi olan kalıcı talimatlar tutar ve her gerçeğin bir tarihi vardır. Test setinde her amaç için üç sabit vaka bulunur: normal bir vaka, eksik gerçekler vakası ve kurulumun reddetmesi gereken olumsuz bir vaka. Bağlı araçlar değiştiği için seti her değişiklikten sonra ve sabit bir takvimle yeniden çalıştırırım. Bir yıl boyunca gözden geçirilmemiş bir kurulum, yamalanmaz; emekliye ayrılır.",
+    "trap": "Her sitenin, yerel personelin hızlı olması gerektiği için geniş erişimle kendi sistemlerini bağlamasına izin vermek, sonra da sonucu tek bir kurulum saymak."
+  },
+  "questions": [
+    {
+      "q": "Bir ekip arkadaşı, Claude'un neden bir fiyatı bilmediğini söylediğini soruyor. İlk önce neyi kontrol edersin?",
+      "level": "junior",
+      "listening": "Kuralı değiştirmeden önce nedeni ararsın ve talimatların yüklenip yüklenmediğini kontrol edersin.",
+      "answer": "Önce fiyatın kalıcı talimatlarda olup olmadığını kontrol ederim. Yoksa Claude'un bir kaynağı yoktur ve eksik bilgi kuralı görevini yapmıştır. Fiyat oradaysa talimatların yüklü olduğunu kontrol ederim: Claude uygulamasında Proje bunları tutmalıdır; Claude Code'da ise CLAUDE.md dosyası oturumun çalıştığı klasörde durmalıdır. Ancak ondan sonra sorunun ifadesini okurum. Amaç, hiçbir şeyi değiştirmeden önce nedeni bulmaktır. Yanlış bir “bilmiyorum” da yine bir hatadır; bu yüzden onu değişiklik günlüğüne kaydeder ve aynı soruyu yeniden test ederim.",
+      "followups": [
+        "Fiyat dosyada olduğu halde Claude hâlâ görmüyorsa ne yaparsın?",
+        "Yanlış bir “bilmiyorum” neden bir hatadır?"
+      ],
+      "redflags": [
+        "Kaynağı kontrol etmeden önce sorunun ifadesini değiştirir",
+        "Modelin sadece unuttuğunu varsayar"
+      ]
+    },
+    {
+      "q": "Bir müşteri, Claude'un bir bağlayıcı üzerinden banka verilerinin tamamına ulaşıp ulaşamayacağını soruyor. Nasıl cevap verirsin?",
+      "level": "senior",
+      "listening": "Geniş kapsamı varsayılan olarak reddedersin ve kararı verinin sahibine bırakırsın.",
+      "answer": "Varsayılan olarak hayır derim. Banka verisi hassastır ve bir bağlayıcı yalnızca görevin ihtiyacı olan kapsamı, önce okuma erişimiyle almalıdır. Müşterinin kuruluşunda bu hesabın kime ait olduğunu sorarım; bankanın ya da muhasebe sisteminin yalnızca okuma izni sunup sunmadığını da. Bir kopyada test eder ve yazma işlemlerini kapalı tutarım. Bağlayıcının izin ayarlarını ve onay adımını da kontrol ederim, çünkü geniş bir kapsam tek bir hatayı büyük bir maruziyete çevirir. Bedeli, müşterinin kurulumun başlamasını daha yavaş bulabilmesidir. Ama kapsam kararı, asistanın değil verinin sahibinin kararıdır.",
+      "followups": [
+        "Daha geniş bir kapsamı kabul etmeni sağlayacak kanıt ne olurdu?",
+        "Kapsamı yazılı olarak kim onaylar?"
+      ],
+      "redflags": [
+        "Müşteri istediği için tüm hesabı bağlar",
+        "Bağlayıcının varsayılan ayarlarını okumadan güvenli sayar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "junior": {
+    "bar": "Karşına çıkan mülakat formatını adlandırabilir, kurallarını yazılı olarak sorabilir ve güvenmeden önce kontrol ettiğin bir AI çıktısını gösterebilirsin.",
+    "know": [
+      "Bir aracı izin veren kural ile bu aracı nasıl kullandığını ödüllendiren puanlama ayrı şeylerdir. Bir tur AI'a izin verebilir ve yine de yalnızca nihai cevabı puanlayabilir.",
+      "Akıcı bir cevap zayıf bir kanıttır. Asistanlar yanlış bilgileri de doğrularla aynı tonda söyler; bu yüzden her çıktıyı adlandırabildiğin bir kontrolle yargıla.",
+      "Üç sütunlu bir kayıt tut: ne sorduğun, neyi kabul edip değiştirdiğin ve geçen kontrol. Teslim ettiğin her satırı açıklamanı sağlar.",
+      "Tamam görünen bir taslak, desteklenmeyen iddialarını gizler. Kelimeleri iyileştirmeden önce her rakamı ve adı kaynağıyla karşılaştır.",
+      "Mülakatçılar gözlemleyebildiklerini puanlar. Sessizce yaptığın bir kontrol hiçbir şey kazandırmaz; yaparken sesli söyle."
+    ],
+    "task": "Borçlar hesabı memuru pozisyonuna başvuruyorsun. Evde yapılan ödev, bir asistanla 40 fatura satırını sıralamanı istiyor. Davette AI'a izin verildiği yazıyor ama işin nasıl puanlandığı yazmıyor. Bir akşamın var. Ne yaparsın ve neyi teslim edersin?",
+    "strong": "Puanlamanın sürecini mi yoksa yalnızca kategorileri mi kapsadığını recruiter'a yazılı sorarım. Çalışırken bir kayıt tutarım: her prompt, neyi kabul edip değiştirdiğim ve yaptığım kontrol. Her kategoriyi satıcı adına ve tutara karşı test ederim; asistanın etiketine karşı değil. Asistanın belirsiz diye işaretlediği satırlar için kendi gerekçemi yazarım. Teslimde kaydı, sıralanmış satırları ve değiştirdiğim beş satırın nedenini belirten bir notu koyarım. Ayrıca yapmadığım kontrolleri de listelerim, çünkü adı konmuş bir eksik, gizli bir eksikten daha kolay güvenilir bulunur.",
+    "trap": "Asistanın 40 etiketini düzenli göründükleri için kabul edip, kontrol yapmadan ve AI kullanıldığını söylemeden göndermek."
+  },
+  "mid": {
+    "bar": "Ekibin güvendiği, tekrarlanabilir bir mülakat pratiği yürütürsün: gözden geçirenler aynı cevabı aynı biçimde puanlar ve adaylar kuralları bilir.",
+    "know": [
+      "Bir pratik, her adayın aynı prompt'u, aynı süreyi ve aynı rubriği alması durumunda işe yarar. Aksi halde iki aday farklı görevlerde puanlanır.",
+      "Adlandırılmış düzeyleri ve her düzey için yazılmış bir örneği olan bir rubrik, gözden geçirenler arasındaki farkı görünür kılar. On üzerinden bir puan bunu bir sayının arkasına gizler.",
+      "Canlı turdan önce, üç gözden geçirenle on geçmiş cevabı puanla. Anlaşmazlıklar hangi düzey tanımlarının belirsiz olduğunu gösterir; onları önce yeniden yaz.",
+      "Her deneme cevabında, övgüden önce en zayıf noktayı asistandan iste. Aksi halde geri bildirim, adayın zaten inandığı şeyi doğrulamaya yatkın olur.",
+      "Her çeyrek gözden geçirenlerin uyumunu ve sonraki iş performansını karşılaştır. Hiçbir şey tahmin etmeyen bir rubrik, ekip ne tercih ederse etsin değişmelidir."
+    ],
+    "task": "Çeyrekte sekiz analist alan bir ekip için deneme mülakat pratiğinden sorumlusun. Adaylar bir asistanla hazırlanıyor. Aynı cevap, onu kimin puanladığına göre 2 ile 5 arasında puanlar alıyor. Puanların uyuşması için pratiği yeniden tasarla ve neyi ölçtüğünü belirt.",
+    "strong": "Puanlarla başlarım. On geçmiş cevabı alır, üç gözden geçirenin aynı yazılı rubriği kullanarak puanlamasını isterim ve bir düzeyden fazla farklı puan aldığı her durumu listelerim. Bu durumlar hangi tanımların belirsiz olduğunu gösterir; onları düzey başına bir örnekle yeniden yazarım. Pratik için her adaya aynı iki prompt ve aynı süre verilir. Asistan her cevabın en zayıf noktasını önce, sonra neyin işe yaradığını söyler. Bir sonraki dönemde gözden geçirenlerin uyumunu ve pratikten sonra puanlardaki değişimi ölçerim. Bir çeyrek sonra uyum artmadıysa sorun rubriktir ve onu yeniden değiştiririm.",
+    "trap": "Her mülakatçının kendi soruları ve geri bildirim tarzını yazmasına izin vermek; puanlar ayrıştığında ise pratiğin esnek olduğunu söylemek."
+  },
+  "senior": {
+    "bar": "Şirketin işe alımda AI'ı nerede kullandığına, bunu asla yapmaması gerekenleri, adalet ve kalitenin nasıl ölçüleceğini ve her kararı kimin imzalayacağını belirlersin.",
+    "know": [
+      "İşe alım turundaki bir AI adımı, turun neyi ölçtüğünü değiştirir. Bunun bağımsız muhakemeyi mi, destekli çalışmayı mı yoksa ikisini birden mi test ettiğine karar ver ve adaylara başlamadan önce bunu söyle.",
+      "Her otomatik eleme, onu geçersiz kılabilecek adlandırılmış bir kişi ve her geçersiz kılmanın kaydını gerektirir. Kayıt olmadan, aracın önyargısı denetlenemez.",
+      "Her değişiklikten sonra gruba göre geçme oranlarını ve puan dağılımını karşılaştır. Yeni bir format, işi iyi yapan kişiler değişmeden kimin geçtiğini kaydırabilir.",
+      "Sürpriz kurallar, sormak için en az zamanı olan adayları en çok etkiler. Davet gönderilmeden önce izin verilen araçları ve puanlamayı yayımla.",
+      "Her formata bir maliyet koy: gözden geçirenlerin saatleri, itirazlar, anlaşmazlıklar için ikinci bir tur ve araç lisansları. Bu maliyeti kazanmayı beklediğin kaliteyle karşılaştır.",
+      "Gözden geçirme tarihi olmayan bir politika, her ekipte farklı bir kurala kayar. Politika sahibini adlandır ve altı ayda bir gözden geçirme koy."
+    ],
+    "task": "Şirket yılda 120 kişi işe alıyor ve on bir ekibi var. İki ekip AI'a izin veren turlar istiyor, hukuk ekibi tüm mülakatlarda AI'ın yasaklanmasını istiyor ve gözden geçirenlerin puanları ekipten ekibe farklı. Politikayı yaz, neye izin vermemesi gerektiğini belirt ve işe yaradığını nasıl bileceğini söyle.",
+    "strong": "Bir şirket politikası koyar ve formatı ekiplerin içinde bırakırdım. Her tur, AI'ın izinli olup olmadığını ve neyin puanlandığını belirtir. Her tur aynı kaydı tutar: kullanılan araçlar, izin verildiği yerlerde prompt'lar ve otomatik bir adımın her insan tarafından geçersiz kılınması. Herhangi bir değişiklikten önce geçen yılın kayıtlarını kullanarak, ekip ve gruba göre mevcut geçme oranlarını ve puan dağılımını ölçerim. Politika, adlandırılmış bir insan ve yazılı bir gerekçe olmadan bir aracın yaptığı her reddi yasaklar. Hukuk ve İK birer sahip adlandırır. Altı ay sonra iki sayıya bakarım: gözden geçirenlerin uyumu ve aday şikâyetleri. AI'a izin veren ekipler daha iyi işe almıyorsa, o ekipte formatı geri çeker ve nedenini ekiplere söylerim.",
+    "trap": "Hangi ekip en iyi savunuyorsa ona göre AI ya da AI yok demek; ne başlangıç ölçümü, ne adalet kontrolü ne de adlandırılmış bir sahip var."
+  },
+  "questions": [
+    {
+      "q": "Bir junior meslektaşın, elenen adaylar için geri bildirim taslağı yazdırmak istiyor. Önce hangi kontrolleri çalıştırmasını istersin?",
+      "level": "junior",
+      "listening": "Aday, taslağın hızından önce süreçteki insanları korur.",
+      "answer": "Ekipten çıkmadan önce üç şeyi kontrol etmelerini isterim. Birincisi, geri bildirimdeki her iddia, mülakatçının turda yazdığı bir şeye işaret etmeli. Taslak kimsenin puanlamadığı bir beceriden söz ederse, o cümle çıkar. İkincisi, taslak kişisel durumlara ya da adayın mülakatta söylemediği hiçbir şeye değinmemeli. Asistan bunları önceden haber vermeden ekleyebilir; bu yüzden metinde bunları ararım. Üçüncüsü, turu yürüten biri metni okuyup onaylar. Ayrıca taslağın yanında özgün notları tutmalarını isterim; böylece aday neden diye sorarsa geri bildirim izlenebilir. Bedeli zamandır, ama desteklenmeyen bir iddia içeren bir geri bildirim mektubu, yavaş bir gönderimden daha fazla maliyet çıkarır.",
+      "followups": [
+        "Mülakatçının notları azsa ne yaparsın?",
+        "Taslakta hangi iddia, onu tamamen durdurmanı gerektirirdi?"
+      ],
+      "redflags": [
+        "Hızlıca bir okuyup taslağı gönderir.",
+        "Her iddianın mülakat notlarına geri izlenip izlenmediğini kontrol etmez."
+      ]
+    },
+    {
+      "q": "Şirketinde bir işe alım turunda AI'a izin verilip verilmeyeceğine nasıl karar verirsin ve kararın yanlış olduğunu neyin kanıtlayacağını?",
+      "level": "senior",
+      "listening": "Aday, bir araç hakkında bir inanç değil, bir ölçü ve geri dönüş için bir koşul belirler.",
+      "answer": "Turun cevaplaması gereken soruyla başlarım. Bir sorunu nasıl çerçevelediğini ve bir sonucu nasıl kontrol ettiğini ölçüyorsa, destekli bir tur bunu iyi test edebilir; yeter ki aday kontrolleri göstermek zorunda olsun. Bir yöntemi hatırlamayı ölçüyorsa, bağımsız bir tur dürüst testtir. İki ekipte, aynı grup için iki formatı da aynı rubrik ve aynı gözden geçirenlerle çalıştırır, sonra gözden geçirenler arasındaki uyumu, gruba göre geçme oranlarını ve üç ay sonra işe alınanların iş performansını karşılaştırırım. Karar yanlış olurdu, destekli turun uyumda hiçbir kazanç göstermemesi ya da işe alınanların daha iyi performans göstermemesi durumunda. Net bir kazanç için daha yüksek inceleme maliyetini kabul ederim; sayılar düz kalırsa, adaylar sevse bile formatı bırakırım.",
+      "followups": [
+        "Her turda AI kullanan bir ekiple nasıl başa çıkarsın?",
+        "Neden bir değil de üç ay?"
+      ],
+      "redflags": [
+        "Kararı aracın itibarından verir.",
+        "Kararın başarısız olduğunu gösterebilecek hiçbir ölçü adlandırmaz."
+      ]
+    }
+  ]
+}

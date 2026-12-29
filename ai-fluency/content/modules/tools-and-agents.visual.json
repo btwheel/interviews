@@ -1,0 +1,71 @@
+{
+  "oneLine": "A chatbot answers, a tool-using assistant calls a tool once, and an agent loops until the goal or a limit stops it.",
+  "know": [
+    "The model proposes an action; the application decides whether to run it.",
+    "Each tool result stays in the context, so long runs grow costly.",
+    "Permissions belong to the tool layer, not to the model's wishes."
+  ],
+  "learn": [
+    "Choose the least autonomous option that does the job.",
+    "Allow read tools freely, and require a person for any write or send.",
+    "Set a step limit and a goal check the agent must state.",
+    "Give each parallel agent its own files, then merge in one step."
+  ],
+  "why": {
+    "problem": "A support team lets an agent handle refunds from start to finish. One customer is refunded twice, and nobody sees it until the monthly totals are checked.",
+    "fix": "The agent drafts each refund, a fixed check compares it with the order, and a person approves every payment. The agent reads orders freely but cannot pay.",
+    "useWhen": [
+      "Choosing between chat, tools, a workflow or an agent",
+      "Setting permissions for an assistant",
+      "Reviewing a run that loops or repeats a search",
+      "Splitting work between parallel agents"
+    ]
+  },
+  "flow": {
+    "title": "One turn of the agent loop",
+    "steps": [
+      { "label": "Goal and context", "note": "The model reads the goal and what it already has", "icon": "user" },
+      { "label": "Proposed action", "note": "It writes a structured request for one tool", "icon": "ai" },
+      { "label": "Permission check", "note": "The application decides whether the call may run", "icon": "lock" },
+      { "label": "Tool runs", "note": "The tool reads or writes, and returns a result", "icon": "server" },
+      { "label": "Result added", "note": "The result joins the context; the loop ends at the goal or a limit", "icon": "branch" }
+    ]
+  },
+  "remember": "An agent needs a goal check, a step limit and a person before any write, send or delete.",
+  "cheat": [
+    {
+      "q": "What are you deciding when you connect a tool server?",
+      "a": "A tool server offers a bundle of actions, each with its own permissions. Once connected, the assistant can reach everything it offers, so I check each tool's rights and descriptions, and I only connect servers I trust with the data they can touch."
+    },
+    {
+      "q": "How would you know an agent actually checked a file?",
+      "a": "I would ask it to name the tool call and quote the lines it read, then compare those lines with the file myself. An agent can say it checked something it never opened, and the call log is the evidence that settles it."
+    },
+    {
+      "q": "When would you refuse to build an agent at all?",
+      "a": "When one model call plus a check would solve the job. A fixed workflow is easier to test, easier to explain and cheaper to run. An open loop only earns its cost when the path is unknown and the steps really vary."
+    },
+    {
+      "q": "Two tools have similar descriptions, and the agent keeps picking the wrong one. What now?",
+      "a": "I rewrite the descriptions so each tool has one clear use and says when not to use it. Then I rerun the same task and read the call log to confirm the right tool was chosen each time."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Skills vs MCP vs RAG vs Memory: What AI Agents Need to Know",
+      "url": "https://www.youtube.com/watch?v=X4FVEEegCbk",
+      "source": "IBM Technology",
+      "why": "Sorts the ways an agent gets knowledge and actions, so you can pick the right one for a job.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Tool use overview",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "source": "Claude API docs",
+      "why": "The request and result cycle that tool-using assistants follow, shown with the vendor's own examples.",
+      "level": "deeper"
+    }
+  ]
+}

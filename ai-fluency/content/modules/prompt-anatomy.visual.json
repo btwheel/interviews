@@ -1,0 +1,71 @@
+{
+  "oneLine": "A good prompt names the goal, context, limits, output shape and check, so the model has fewer gaps to guess.",
+  "know": [
+    "Five parts: goal, context, constraints, output and check.",
+    "The model fills every gap with its most likely guess.",
+    "A role line changes tone more than accuracy."
+  ],
+  "learn": [
+    "State who reads the output and what it is for.",
+    "Wrap pasted source text in tags so it reads as data.",
+    "Change one part at a time and rerun the same input.",
+    "Ask for a check the model runs on its own draft."
+  ],
+  "why": {
+    "problem": "A manager asks for a reply to a complaint and gets a polite template that could go to any customer. Nothing in it names the issue.",
+    "fix": "The request names the policy, the exact problem and the outcome, and asks the model to flag anything it cannot confirm. The draft now answers this case.",
+    "useWhen": [
+      "Drafting replies from a policy or brief",
+      "Turning notes into a fixed table or document",
+      "Writing a prompt that will be reused",
+      "Diagnosing why results vary between runs"
+    ]
+  },
+  "flow": {
+    "title": "Building a prompt from five parts",
+    "steps": [
+      { "label": "Goal", "note": "Say what the output is for and who reads it", "icon": "user" },
+      { "label": "Context", "note": "Give only the facts and sources it may use", "icon": "doc" },
+      { "label": "Limits", "note": "Say what it must not invent, with the reason", "icon": "alert" },
+      { "label": "Output shape", "note": "Fix the format, length and sections", "icon": "code" },
+      { "label": "Check", "note": "Ask it to test its draft against your criteria", "icon": "check" }
+    ]
+  },
+  "remember": "Name the goal, the sources and the check, and change one part at a time to learn what helped.",
+  "cheat": [
+    {
+      "q": "What do you do when the output keeps breaking the same rule?",
+      "a": "I look at which part of the prompt should prevent it. Often the rule is buried among many others, or it is a negative with no positive instruction beside it. I move it up, state what to do instead, and rerun the same input to see whether it holds."
+    },
+    {
+      "q": "Why would you paste material inside tags?",
+      "a": "Tags mark where the source text starts and stops, so the model reads it as material to use, not as instructions. Without them, a sentence inside a pasted email can look like a command. I also state that the tagged content is data only."
+    },
+    {
+      "q": "Why do examples sometimes ruin an output?",
+      "a": "The model copies the wording and structure of its examples. If two samples share a phrase, every output repeats it. I vary the examples on purpose, then check the outputs for phrases that come back again and again before I rely on the prompt."
+    },
+    {
+      "q": "When would you ask the model to ask you questions first?",
+      "a": "When the request has gaps that would change the answer, such as an unknown audience or a missing budget. One round of questions costs little, while a confident draft built on a wrong guess wastes everyone's time."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Prompting 101 | Code w/ Claude",
+      "url": "https://www.youtube.com/watch?v=ysPbXH0LpIE",
+      "source": "Anthropic",
+      "why": "Anthropic's workshop on writing prompts that work well with Claude.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Prompt engineering interactive tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "source": "GitHub",
+      "why": "A hands-on course with exercises you can run, so you test each prompt part yourself.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Her hedef için çerez bayraklarını seçer, çıktıyı geldiği yere göre kaçışlar ve hangi kontrolün hangi saldırıyı durdurduğunu söyleyebilirsin.",
+    "know": [
+      "`SameSite=Strict` çerezleri siteler arası bir gezinmede hiç gönderilmez, bu yüzden başka bir siteden bağlantı izleyen kullanıcı oturumu kapalı olarak gelir. Bu, en katı ayarın ödünüdür.",
+      "`HttpOnly`, sayfa betiğinin `document.cookie` ile çerezi okumasını engeller. Ancak tarayıcının çerezi göndermesini durdurmaz, bu yüzden XSS ile enjekte edilmiş bir betik yine kimlik doğrulamalı istekler yapabilir.",
+      "`__Host-` öneki taşıyan bir çerez `Secure` olmalı, `Path=/` içermeli ve `Domain` özelliği bulunmamalıdır. Aksi halde tarayıcı çerezi saklamayı reddeder.",
+      "Bir `href` içindeki URL `javascript:` şemasını kullanabilir, bu da bağlantıya tıklanınca betik çalıştırır. Kullanıcının girdiği URL'leri `new URL()` ile ayrıştır ve yalnızca `http:` ile `https:` kabul et.",
+      "Tarayıcılar `target=\"_blank\"` bağlantılarını, `rel=\"noopener\"` varmış gibi ele alır, böylece yeni sayfa `window.opener`'a erişemez. Eski tarayıcılar bunu yapmadı, bu yüzden özniteliği açıkça yaz."
+    ],
+    "task": "Bir profil sayfası kullanıcının web sitesini bir bağlantı olarak gösterir: `<a href={user.website}>`. Bir kullanıcı alana `javascript:fetch('/api/...')` kaydetti ve ziyaretçi bağlantıya tıkladığında bu çalışır.",
+    "strong": "Sorun sink'tir. Bir `href`, `javascript:` şemasını kabul eder, bu yüzden metni kaçışlamak yardımcı olmaz. Değeri kullanıcı kaydettiğinde `new URL(value)` ile ayrıştırırım, bir de render sırasında tekrar ayrıştırırım. Yalnızca `http:` ve `https:` bağlantı olur. Ayrıştırma başarısız olursa ya da şema farklıysa bağlantısız düz metin gösteririm. Sunucu da aynı kuralı uygular, çünkü istemci kontrolü diğer istemcileri korumaz. Şunları test ederim: `javascript:alert(1)`, büyük harfli `JAVASCRIPT:` değeri, göreli bir yol ve geçerli bir https adresi. İlk ikisi asla bağlantı olmamalı.",
+    "trap": "Girdiyi, `<script>` etiketlerini temizleyen bir regex ile kaçışlamak. Bu, tıklanınca çalışan bir `javascript:` URL'sini bırakır."
+  },
+  "mid": {
+    "bar": "Bir özellik için politikayı ve token kurallarını tasarlarsın ve her kontrolü yalnızca normal yolda değil, durdurduğu saldırıya karşı test edersin.",
+    "know": [
+      "Nonce'lu bir CSP `script-src`, her yanıt için sunucuda üretilmiş yeni bir rastgele değer ister. Önbelleğe alınmış bir sayfadaki sabit nonce, herkes kopyalayabildiği için hiç nonce olmamasıyla aynıdır.",
+      "`'strict-dynamic'`, nonce'lu bir betiğin başka betikleri yüklemesine izin verir ve yüklediği her betik güvenilir sayılır. Bir tag manager yükleyicisine uygundur, ama ele geçirilmiş bir yükleyici her şeyi alır.",
+      "Bir script etiketindeki `integrity=\"sha384-...\"` gibi Subresource Integrity, baytları hash ile eşleşmeyen bir dosyayı tarayıcının reddetmesini sağlar. Değişen bir CDN dosyası böylece yüklenmez.",
+      "`Sec-Fetch-Site`, tarayıcıların gönderdiği bir istek başlığıdır. Sunucu, CSRF savunması olarak durum değiştiren rotalara gelen `cross-site` istekleri token olmadan reddedebilir.",
+      "Bir `postMessage` dinleyicisi `event.origin` değerini tam bir değerle karşılaştırmalıdır. `includes` ile kontrol, gerçek origin'in metnini içeren `example.com.evil.net` için yanlış sonuç verir."
+    ],
+    "task": "Bir pazarlama ekibi bir tag manager ve satır içi bir analitik parçacığı ekler. Sitenin politikası `script-src 'self'`'tir. Yayından sonra tag manager yüklenmez, parçacık engellenir ve ekip senden `'unsafe-inline'` eklemeni ister.",
+    "strong": "`'unsafe-inline'` eklemem, çünkü enjekte edilmiş her satır içi betiğin çalışmasına izin verir. Parçacık, sunucunun her yanıt için ürettiği ve hem betik etiketine hem politikaya koyduğu bir nonce alır. Tag manager yükleyicisi de aynı nonce'u alır ve `'strict-dynamic'` ihtiyaç duyduğu etiket betiklerini yüklemesine izin verir. `connect-src` ve `img-src`'nin ulaşması gereken alan adlarını yalnızca listelerim. Politikayı önce yalnızca rapor modunda yayına alır, ihlal raporlarını iki gün okur, sonra zorlarım. Staging'de nonce'suz bir betik enjekte edip tarayıcının bunu engellediğini doğrulayarak test ederim.",
+    "trap": "Her üçüncü taraf host'u için bir izin listesi eklemek. Bu, o host'lardaki her betiğin çalışmasına izin verir ve engellenmiş enjeksiyon testi olmadan politikanın tamam olduğunu ilan etmek."
+  },
+  "senior": {
+    "bar": "Origin'ler, oturumlar ve üçüncü taraf kod arasındaki güven sınırlarını planlarsın ve ekibin hangi riski kabul ettiğine yazılı olarak karar verirsin.",
+    "know": [
+      "`require-trusted-types-for 'script'` ile etkinleştirilen Trusted Types, bir politika `TrustedHTML` değerini oluşturmadıkça tarayıcının `innerHTML`'e atanan bir string'i reddetmesini sağlar. Chromium bunu ilk önce sundu, bu yüzden destek tablosunu kontrol et.",
+      "`Cross-Origin-Opener-Policy: same-origin`, çapraz origin bir popup'ın `window.opener` bağlantısını keser ve tab-nabbing'i engeller. Opener'ına mesaj göndermesi gereken bir OAuth ya da ödeme popup'ı bozulur, bu yüzden o sayfa bilinçli bir istisna ister.",
+      "`sandbox` içeren ve `allow-same-origin` içermeyen sandboxed bir iframe, opak bir origin alır. Üst sayfanın depolamasına ve çerezlerine erişemez, bu da güvenilmeyen HTML için doğru kapsayıcıdır.",
+      "Yalnızca rapor modundaki bir politika hiçbir şeyi engellemez, sadece ihlal raporları gönderir. Bir toplayıcı ve bir sahibi olmadan ekip, hiç başarısız olduğunu görmediği bir politikayı zorlar.",
+      "Yenileme token'ı rotasyonu ve yeniden kullanım tespiti, eski bir yenileme token'ı tekrar sunulduğunda sunucunun tüm token ailesini iptal etmesine olanak tanır. OAuth güvenlik en iyi uygulamasının anlattığı gibi."
+    ],
+    "task": "Müşteriler bir e-posta şablonu editörüne HTML yapıştırıyor. Önizleme, DOMPurify'dan geçtikten sonra `innerHTML` ile yönetici konsolunun origin'i içinde render ediliyor. Yönetici konsolu token'ını localStorage'da tutuyor.",
+    "strong": "Önizlemeyi `sandbox` içeren ve `allow-same-origin` içermeyen, farklı bir origin'den sunulan bir iframe'e taşırım. Opak bir origin alır, bu yüzden yönetici konsolunun depolamasını okuyamaz. Yönetici konsolu oturumunu `__Host-` öneki taşıyan, Secure ayarlı bir HttpOnly çereze taşır, böylece yönetici uygulamasındaki bir betik hatası onu okuyamaz. DOMPurify ikinci bir katman olarak kalır, ama sınır değildir. Yönetici uygulamasına `script-src 'self'` ve nonce içeren bir CSP eklerim. Önizlemeye bir payload listesi çalıştırırım: `onerror` içeren bir `img`, `onload` içeren bir `svg` ve bir `javascript:` bağlantısı dahil. Değişiklik tarihli bir kontrol listesiyle yayınlanır. Kalan risk, sahte bir giriş formu gösteren sandbox'lı bir frame'dir, bu yüzden ürün harici bağlantılar için uyarı gösterir.",
+    "trap": "Tüm savunma olarak DOMPurify'a güvenmek, token'ın yönetici origin'indeki her betik tarafından okunabilir kalması."
+  },
+  "questions": [
+    {
+      "q": "innerHTML ile kullanıcı metni neden XSS sorunu yaratır, aynı metinle textContent neden yaratmaz?",
+      "level": "junior",
+      "listening": "Aday, innerHTML'in girdisini markup olarak ayrıştırdığını, textContent'in ise ayrıştırmadığını bilir.",
+      "answer": "`innerHTML`, string'ini HTML olarak ayrıştırır. Metin, onerror özniteliği olan bir img gibi bir etiket içeriyorsa tarayıcı o öğeyi oluşturur ve işleyicisini çalıştırır, yani saldırganın metni sayfada koda dönüşür. `textContent` bir metin düğümü ayarlar. Tarayıcı string'i karakter olarak saklar ve asla markup olarak ayrıştırmaz, bu yüzden aynı girdi düz metin olarak görünür. Kural veriyle değil sink'le ilgilidir: innerHTML'e konan her değer bir HTML sanitizer ister, yalnızca metin olan bir değer ise textContent'e gitmelidir. Bunu kod incelemesinde innerHTML'i arayıp her değerin nereden geldiğini sorarak kontrol ederim.",
+      "followups": [
+        "Peki setAttribute ile bir özniteliğe konan değer ne olacak?",
+        "Metni innerHTML'den önce kaçışlamak bazen neden başarısız olur?"
+      ],
+      "redflags": [
+        "Aynı kaçışlamanın her sink için yeterli olduğunu söyler",
+        "textContent'in yavaş olduğu için güvensiz olduğunu düşünür"
+      ]
+    },
+    {
+      "q": "Bir OAuth tek sayfalık istemci yenilemede invalid_grant alıyor ve kullanıcı çıkış yapılıyor. Sunucunun neyi uygulaması gerekir ve istemci ne yapar?",
+      "level": "senior",
+      "listening": "Aday, yenileme token'ı rotasyonunu ve yeniden kullanım tespitini bilir ve sunucu politikasını istemci davranışından ayırabilir.",
+      "answer": "İki kez sunulan bir yenileme token'ı, çalınmış bir kopyanın kullanımda olduğu anlamına gelebilir. Sunucu yenileme token'larını döndürmelidir: her yenileme yeni bir yenileme token'ı verir ve eskisini kullanılmış işaretler. Kullanılmış bir token tekrar sunulursa sunucu bunu yeniden kullanım sayar ve tüm aileyi iptal eder, böylece saldırganın kopyası da meşru oturum da biter. İstemci tarafında invalid_grant oturumun gittiği anlamına gelir, bu yüzden uygulama token'ları temizlemeli ve kullanıcıyı yeniden giriş yapmaya göndermelidir, döngü içinde tekrar denememelidir. Sunucu loglarında yeniden kullanım olaylarına bakar ve aynı istemciden paralel iki yenilemeyi test ederim, çünkü istemcideki bir yarış yanlış bir yeniden kullanım alarmına yol açabilir.",
+      "followups": [
+        "İstemci yenileme token'ını nerede saklamalı ve neden?",
+        "Birden çok sekmeli bir uygulama aynı anda iki yenilemeyi nasıl önler?"
+      ],
+      "redflags": [
+        "İşe yarayana kadar yenilemeyi döngüde tekrar dener",
+        "Bunun yerine access token'ın uzatılması gerektiğini söyler"
+      ]
+    }
+  ]
+}

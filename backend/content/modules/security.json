@@ -1,0 +1,257 @@
+{
+  "id": "security",
+  "summary": "Authentication, authorisation and object-level checks, OAuth 2.0 and OIDC, JWT trade-offs, SSRF, secrets and audit logs.",
+  "signal": "You separate who the caller is from what they may do, and you check every object access, not only the login.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Authentication says who the caller is; authorisation decides what they may do to one object.",
+      "OAuth 2.0 issues an access token for a client's permission; OpenID Connect adds an ID token that identifies the user.",
+      "A JWT is signed, not encrypted: anyone who holds it can read its claims.",
+      "A valid JWT stays valid until it expires unless you check a session or a revocation list.",
+      "Broken object-level authorisation is the first item in the OWASP API Security Top 10.",
+      "Pin the expected JWT algorithm in configuration and never trust the alg header of an incoming token."
+    ],
+    "explain": [
+      "Why an owner filter inside the query is safer than checking ownership after loading the object.",
+      "When a short-lived JWT is the right choice, and when a server-side session is.",
+      "How SSRF reaches internal services, and why an allow list is safer than a block list.",
+      "How to rotate a secret without downtime, and why storing it safely is not enough."
+    ],
+    "lookup": [
+      "The claim validation rules in the JWT best current practices.",
+      "The fields of the OpenID Connect discovery document.",
+      "The default token lifetimes of your identity provider.",
+      "The header names your logging framework redacts by default."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "OAuth 2.0 security best current practice",
+      "why": "The current rules for redirects, PKCE and token leaks, from the IETF working group.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700",
+      "source": "IETF RFC 9700"
+    },
+    {
+      "topic": "JWT best current practices",
+      "why": "Most JWT bugs come from a few missed checks, and this document lists them.",
+      "url": "https://www.rfc-editor.org/rfc/rfc8725",
+      "source": "IETF RFC 8725"
+    },
+    {
+      "topic": "OWASP API Security Top 10",
+      "why": "The API risks interviewers expect you to name, each with examples of how it happens.",
+      "url": "https://owasp.org/API-Security/",
+      "source": "OWASP"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "authentication",
+      "meaning": "Establishing who the caller is, from a credential.",
+      "say": "Authentication happens at the gateway, but the service still decides what the caller may read."
+    },
+    {
+      "term": "authorisation",
+      "meaning": "Deciding whether an identity may perform an action on a resource.",
+      "say": "Authorisation runs next to the query, so a valid token alone never opens another customer's data."
+    },
+    {
+      "term": "BOLA",
+      "meaning": "Broken object-level authorisation: an endpoint returns an object without checking that the caller owns it.",
+      "say": "The bug was BOLA: changing the invoice ID in the URL returned someone else's invoice."
+    },
+    {
+      "term": "OAuth 2.0",
+      "meaning": "A framework for issuing limited access tokens to clients on behalf of a user.",
+      "say": "We use OAuth 2.0 for delegated access, and OpenID Connect only where we need the user's identity."
+    },
+    {
+      "term": "OpenID Connect",
+      "meaning": "An identity layer on OAuth 2.0 that adds an ID token describing the user.",
+      "say": "The ID token from OpenID Connect tells the app who signed in, and the access token tells the API what is allowed."
+    },
+    {
+      "term": "PKCE",
+      "meaning": "A proof key that protects the authorisation code flow for public clients.",
+      "say": "Our mobile app uses PKCE, so an intercepted authorisation code is useless on its own."
+    },
+    {
+      "term": "JWT",
+      "meaning": "A signed token that carries claims such as the subject and expiry, readable by anyone who holds it.",
+      "say": "We accept a JWT only after checking its signature, issuer, audience and expiry."
+    },
+    {
+      "term": "SSRF",
+      "meaning": "Server-side request forgery: a server is tricked into making a request to a destination the attacker chose.",
+      "say": "The import feature needs an allow list, because it can otherwise reach internal addresses."
+    },
+    {
+      "term": "allow list",
+      "meaning": "A list of the only values that are permitted, with everything else refused.",
+      "say": "We use an allow list of hosts for outbound downloads, so unknown destinations fail by default."
+    },
+    {
+      "term": "least privilege",
+      "meaning": "Giving each identity only the access its task needs.",
+      "say": "The export job has read access to one table, which follows least privilege."
+    },
+    {
+      "term": "audit log",
+      "meaning": "A record of who did what to which resource, kept for review.",
+      "say": "The audit log records every read of a customer's invoice, so we can answer who accessed what."
+    }
+  ],
+  "ai": {
+    "scenario": "A team adds an endpoint that exports a customer's invoices as a ZIP file, and a second endpoint that imports a document from a URL. You will ask an assistant to write both, then review what it returns.",
+    "context": [
+      "The data model, including the owner relation of each record",
+      "The identity provider, the token format and the token lifetime",
+      "The roles that exist, and which actions each role may take",
+      "Whether the service can make outbound requests, and to which hosts",
+      "Where secrets live today and how the service receives them"
+    ],
+    "weak": "Write an endpoint that exports invoices and one that imports a document from a URL.",
+    "strong": "Act as a security reviewer writing code for me. Keep every check explicit.\n\nService: billing API in Python with FastAPI and PostgreSQL. Users sign in with OIDC. The access token is a JWT signed with RS256 by the identity provider, with a lifetime of 15 minutes.\nData: invoices have an account_id column. A user belongs to one account. Roles: member and admin.\nTask A: GET /exports/invoices returns a ZIP of the caller's account invoices for a date range.\nTask B: POST /imports takes a URL and downloads one PDF into the invoice.\n\nRequirements:\n- Every query filters by account_id taken from the verified token, never from the request.\n- Verify the signature, issuer, audience and expiry, with the algorithm pinned to RS256.\n- For Task B: allow only https URLs whose host is on the configured list. Block private and link-local addresses after DNS resolution. Do not follow redirects.\n- Log the user ID and the action. Never log the token or the file content.\n\nOutput: the code for both endpoints, the tests that use two accounts, and a list of every assumption you made. If something is missing, ask instead of guessing.",
+    "why": [
+      "The account_id rule takes the owner from the verified token, which closes the object-level hole.",
+      "Naming the algorithm, issuer and audience gives the model the exact checks to write.",
+      "The SSRF rules, including the check after DNS resolution and the ban on redirects, are specific enough to test.",
+      "Asking for two-account tests and a list of assumptions makes the output checkable."
+    ],
+    "checks": [
+      "Did you say where the owner comes from, and that it is never taken from the request?",
+      "Did you name each token check: signature, issuer, audience, expiry and algorithm?",
+      "Did you give the rules for outbound URL fetching?",
+      "Did you say what must never be logged?",
+      "Did you ask for tests with a second account?",
+      "Did you ask the model to list its assumptions?"
+    ],
+    "verify": [
+      "Call the export with account B's token and confirm that no invoice of account A appears in the ZIP.",
+      "Send a token with alg none, and one signed by an unknown key, and expect a 401 for both.",
+      "Point the import at 169.254.169.254 and at a redirect to localhost, and expect a refusal for both.",
+      "Search the logs of a test run for the token string and for the bytes of the test PDF.",
+      "Run a dependency scan and a static analysis on the new code, and read every finding in the new endpoints."
+    ],
+    "human": [
+      "Which hosts belong on the import allow list, a decision to agree with the product owner.",
+      "Whether exports need an audit entry, and how long that entry is kept.",
+      "Who may call the export, since member and admin have different reach into the data."
+    ]
+  },
+  "find": [
+    {
+      "need": "The current rules for OAuth 2.0 security",
+      "how": "Read the best current practice, focusing on the redirect and token leakage rules.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700",
+      "source": "IETF RFC 9700"
+    },
+    {
+      "need": "Which API risks to test for",
+      "how": "Read the list, then check each endpoint against the owner rule.",
+      "url": "https://owasp.org/API-Security/",
+      "source": "OWASP"
+    },
+    {
+      "need": "How to prevent SSRF",
+      "how": "Read the prevention cheat sheet and apply its allow-list and redirect rules to each outbound call.",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "source": "OWASP"
+    },
+    {
+      "need": "Which claims a JWT check must cover",
+      "how": "Read the best practices and list the checks your verification code performs, one line each.",
+      "url": "https://www.rfc-editor.org/rfc/rfc8725",
+      "source": "IETF RFC 8725"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How do you check that a user may read one invoice?",
+      "level": "mid",
+      "listening": "You check ownership in the data path, and you know a valid token is not enough.",
+      "answer": "A valid token proves who the caller is, not what they may read. So I take the subject from the verified token, and I put the owner condition in the query that loads the invoice: the invoice ID and the caller's account ID together. If no row comes back, I return 404, so an attacker cannot learn which IDs exist. I do not load the invoice first and check afterwards, because that is easy to forget on one branch of the code. Roles add a second layer: an admin may read across accounts, but that rule is written as an explicit condition in the same place. Then I test with two accounts, because the bug only shows when one account asks for another account's record. The trade-off is that a query for every access is slightly more complex, but that is far cheaper than a breach.",
+      "followups": [
+        "How would you handle a shared invoice between two accounts?",
+        "What do you log when access is denied?"
+      ],
+      "redflags": [
+        "Checks the token only",
+        "Loads the object and then decides"
+      ]
+    },
+    {
+      "q": "Why is a JWT a poor way to log a user out?",
+      "level": "senior",
+      "listening": "You know that a self-contained token cannot be recalled by itself.",
+      "answer": "A JWT is checked by its signature and its expiry, so a service that verifies it locally has no record that it was revoked. Logging out on the client only deletes the copy in the browser, and a stolen copy keeps working until it expires. The fixes all add state: a short lifetime so the window is small, a deny list of revoked token IDs that each service checks, or a session version on the user that changes at logout and is checked on sensitive calls. The trade-off is that each fix either lengthens verification or brings back a lookup, which is why many systems keep access tokens short and use server-side sessions for the most sensitive actions.",
+      "followups": [
+        "How big should the deny list be, and how long do entries stay?",
+        "When would you choose opaque tokens instead?"
+      ],
+      "redflags": [
+        "Says deleting the token on the client is enough",
+        "Ignores the expiry window"
+      ]
+    },
+    {
+      "q": "What is the difference between authentication and OAuth 2.0?",
+      "level": "mid",
+      "listening": "You know that OAuth 2.0 is about delegated access, and that identity needs another layer.",
+      "answer": "Authentication establishes who the user is. OAuth 2.0 is a framework for delegated authorisation: a client receives an access token that lets it call an API within a set of scopes. The token describes permission, and by itself it does not tell the client who the user is. OpenID Connect is the layer that adds identity, through an ID token that describes the user. So a login with the authorisation code flow usually gives the app both: an ID token for the identity, and an access token for the API. Mixing them up leads to bugs such as using the access token as proof of identity. The trade-off is that more tokens mean more validation rules, and each token must be checked for the right audience.",
+      "followups": [
+        "Why should an API not accept an ID token as an access token?",
+        "What does the audience claim protect against?"
+      ],
+      "redflags": [
+        "Uses OAuth 2.0 as a synonym for login",
+        "Cannot say what the scopes limit"
+      ]
+    },
+    {
+      "q": "A service must fetch customer-supplied URLs. How do you design it?",
+      "level": "senior",
+      "listening": "You treat outbound requests as a risk surface and limit them by default.",
+      "answer": "I assume the URL is hostile. The service allows only https, only hosts on a configured allow list, and only the ports it needs. After it resolves the name, it checks the address itself, and refuses private, loopback and link-local ranges, because a public name can point at an internal address. Redirects are not followed, or each new target goes through the same checks. The request runs with a short timeout and a size limit, in a network segment that cannot reach the metadata service or internal databases. I test each rule with a case that should fail: an internal address, a redirect to localhost, and a host name that resolves to a private address. The trade-off is that legitimate URLs may be refused until someone adds them to the list, which is an operational cost I accept for safety.",
+      "followups": [
+        "Why check the address after DNS resolution?",
+        "How do you handle a domain that changes its address often?"
+      ],
+      "redflags": [
+        "Uses a block list of known bad hosts",
+        "Forgets redirects"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749",
+      "source": "IETF",
+      "why": "The base specification. Read the grant types section first."
+    },
+    {
+      "kind": "docs",
+      "title": "OpenID Connect Core 1.0",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "source": "OpenID Foundation",
+      "why": "The authoritative definition of the ID token and the checks that apply to it."
+    },
+    {
+      "kind": "docs",
+      "title": "OWASP Authentication Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Practical rules for login, password reset and session handling."
+    },
+    {
+      "kind": "docs",
+      "title": "RFC 7636: Proof Key for Code Exchange",
+      "url": "https://www.rfc-editor.org/rfc/rfc7636",
+      "source": "IETF",
+      "why": "A short specification that protects the authorisation code flow for public clients."
+    }
+  ]
+}

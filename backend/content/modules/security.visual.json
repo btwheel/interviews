@@ -1,0 +1,111 @@
+{
+  "oneLine": "Ask on every request who is calling, what they may do, and whether this exact object is theirs.",
+  "know": [
+    "A valid login does not prove that the requested object belongs to the caller.",
+    "A JWT is signed, not encrypted, so anyone holding it can read its claims.",
+    "A valid JWT works until it expires, unless you check a revocation list."
+  ],
+  "learn": [
+    "Filter every object query by its owner, in the same query.",
+    "Pin the expected JWT algorithm in configuration.",
+    "Keep secrets in a manager, and out of images and logs.",
+    "Allow-list every host the server fetches on a user's behalf."
+  ],
+  "why": {
+    "problem": "A user changes the invoice ID in the URL from 1841 to 1842 and reads a stranger's invoice. Login worked, so the check that the user is signed in passed.",
+    "fix": "The query selects the invoice by ID and by the account of the signed-in user. Another account's ID returns no row, and the response is a plain 404.",
+    "useWhen": [
+      "Adding an endpoint that loads an object by ID",
+      "Choosing a session or a JWT for a web app",
+      "Reviewing a feature that fetches a URL",
+      "Preparing a threat model for an interview"
+    ]
+  },
+  "flow": {
+    "title": "One request, three checks",
+    "steps": [
+      {
+        "label": "Verify the token",
+        "note": "Check the signature, issuer, audience, expiry and the pinned algorithm",
+        "icon": "lock"
+      },
+      {
+        "label": "Identify the caller",
+        "note": "The subject claim names the account the rest of the request acts as",
+        "icon": "user"
+      },
+      {
+        "label": "Check the owner",
+        "note": "The query filters by the object ID and the caller's account together",
+        "icon": "db"
+      },
+      {
+        "label": "Refuse quietly",
+        "note": "No row returns a 404, so the response does not reveal that the object exists",
+        "icon": "alert"
+      },
+      {
+        "label": "Log the access",
+        "note": "Sensitive reads go to the audit log, with the account and the object",
+        "icon": "doc"
+      }
+    ]
+  },
+  "remember": "Authenticate the caller, then filter every object by its owner in the same query, because the login check is not enough.",
+  "cheat": [
+    {
+      "q": "How do you stop one user reading another user's record?",
+      "a": "I filter by owner in the same query that loads the record, so another account's ID returns no row. Checking after loading is easy to forget. I test each endpoint with two accounts, and I check that a foreign ID gets the same 404 as a missing one."
+    },
+    {
+      "q": "What does a JWT signature prove, and what does it not?",
+      "a": "A JWT is signed, not encrypted, so anyone holding it can read its claims. The signature proves who issued it and that it was not changed. I verify it with a pinned algorithm, the expected issuer and audience, and the expiry. Revocation is the weak point, so lifetimes stay short."
+    },
+    {
+      "q": "How do you stop SSRF in an import feature?",
+      "a": "The server should not fetch any URL the user types. I use an allow list of hosts, resolve the name and reject private and metadata addresses, and refuse redirects to hosts that are not on the list. Outbound requests then reach only the places the product needs."
+    },
+    {
+      "q": "Session or JWT for a browser app?",
+      "a": "For a browser I usually choose a server-side session with an HttpOnly cookie, because it can be revoked at once. A JWT suits services that verify tokens locally with short lifetimes. A public client signs users in with OAuth 2.0 and PKCE, not a client secret."
+    },
+    {
+      "q": "A token showed up in a log. What do you do?",
+      "a": "I treat it as leaked: revoke it or its session, rotate what it grants, and find out how long it was logged and who could read the logs. Then I redact the Authorization header in the logging middleware, scan logs for token patterns, and check the audit trail."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Understanding the #1 OWASP API vulnerability, Broken Object Level Authorization  #cybersecurity.",
+      "url": "https://www.youtube.com/watch?v=MeG91keofuo",
+      "source": "APIsec University",
+      "why": "A session on broken object level authorisation, the flaw this module centres on.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "JSON Web Token Best Current Practices",
+      "url": "https://www.rfc-editor.org/rfc/rfc8725",
+      "source": "IETF RFC 8725",
+      "why": "The checks a JWT verifier must perform, such as pinning the algorithm and validating the claims.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "OWASP API Security Top 10",
+      "url": "https://owasp.org/API-Security/",
+      "source": "OWASP",
+      "why": "The API risks to test for, with broken object-level authorisation first on the list.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Server Side Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "The allow-list and redirect rules to apply to every outbound request built from user input.",
+      "level": "deeper"
+    }
+  ]
+}

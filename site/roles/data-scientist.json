@@ -1,0 +1,330 @@
+{
+  "id": "data-scientist",
+  "title": "Data Scientist",
+  "also": [
+    "Machine Learning Scientist",
+    "Applied Scientist",
+    "Quantitative Analyst, Data"
+  ],
+  "line": "Builds models that change a decision, and says how sure the team can be about them.",
+  "real": "They are not hiring someone who knows the most algorithms. They want a person who beats a simple baseline first, keeps the test data clean, and can tell a product owner that a score of 0.7 is not a 70 percent chance.",
+  "levels": {
+    "junior": "Builds models from a clean dataset that someone prepared. Compares against a baseline, checks for leakage, and reports the error with the sample size, not only the best score.",
+    "mid": "Owns a model in production for one decision, such as credit limits or churn offers. Chooses the threshold with the business, watches for drift, and knows which features the model needs to be fair and stable.",
+    "senior": "Decides which problems are worth a model at all. Sets the measurement plan, decides when a result is strong enough to act on, and stops projects where a rule or a simple table does the job."
+  },
+  "rounds": [
+    {
+      "name": "Experiment design",
+      "tests": "How you plan a test, choose a main metric and a guardrail, and decide the sample size before you look at results.",
+      "prepare": "Write one test plan on a page, and explain statistical power to someone who does not know the formula."
+    },
+    {
+      "name": "Modelling take-home",
+      "tests": "How you split the data, choose a baseline, and avoid leakage in features and in cross-validation.",
+      "prepare": "Practise on a public churn dataset. Write a baseline model first, and list every feature that uses future data."
+    },
+    {
+      "name": "Decision case",
+      "tests": "Whether you can choose a threshold by money, not by a single score, and name what the numbers assume.",
+      "prepare": "Take a confusion matrix from a model you built and compute the net value for three thresholds."
+    },
+    {
+      "name": "Stakeholder conversation",
+      "tests": "How you explain uncertainty to a product manager, and what you do when they want a yes or no.",
+      "prepare": "Prepare one story where you gave a range instead of a point estimate, and what the team did with it."
+    },
+    {
+      "name": "Senior round",
+      "tests": "Whether you can decide which problem to solve, and when a model project should stop.",
+      "prepare": "Bring one project you stopped or never started, and the simple rule that replaced it."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Precision",
+      "how": "Flagged cases that really have the outcome, divided by all flagged cases.",
+      "trap": "A high precision on a small flagged group can hide that most real cases are never found at all."
+    },
+    {
+      "name": "Recall",
+      "how": "Real cases that the model flags, divided by all real cases in the same period.",
+      "trap": "Flagging everyone gives perfect recall and a useless campaign, so recall must always sit next to a cost."
+    },
+    {
+      "name": "Lift",
+      "how": "Outcome rate in the top tenth of scores, divided by the outcome rate in all cases.",
+      "trap": "Lift looks strong in a small top group, but the money depends on how many cases the top group holds."
+    },
+    {
+      "name": "Net value per flagged case",
+      "how": "Value saved in the flagged group, minus the cost of acting on it, divided by the number flagged.",
+      "trap": "Using the cost of running the model instead of the cost of the action makes every threshold look cheap."
+    }
+  ],
+  "words": [
+    {
+      "term": "Baseline",
+      "meaning": "A simple reference, such as always predicting the most common outcome, that a new model must beat."
+    },
+    {
+      "term": "Data leakage",
+      "meaning": "When a model learns from information that is only known after the outcome has already happened."
+    },
+    {
+      "term": "Confusion matrix",
+      "meaning": "A table of correct and wrong predictions, split by the actual outcome and the predicted outcome."
+    },
+    {
+      "term": "Class imbalance",
+      "meaning": "A problem where one outcome is rare, so accuracy looks high even for a weak model."
+    },
+    {
+      "term": "Holdout set",
+      "meaning": "Data kept aside and never used for training, so the model is tested on cases it has not seen."
+    },
+    {
+      "term": "Calibration",
+      "meaning": "Whether a score of 0.7 really means that about seven in ten similar cases have the outcome."
+    },
+    {
+      "term": "Decision threshold",
+      "meaning": "The score above which the business acts, such as sending a discount or calling a customer."
+    },
+    {
+      "term": "Confidence interval",
+      "meaning": "A range that the true value could plausibly take, given the size of the sample and the noise in the data."
+    },
+    {
+      "term": "Uplift",
+      "meaning": "The extra effect of an action, measured against the same group that received no action."
+    },
+    {
+      "term": "Drift",
+      "meaning": "A change in the data after training, so that the model sees inputs it was not built for."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "What is the difference between accuracy and precision? Give an example.",
+      "listening": "A concrete imbalanced example, and a sentence about which measure fits which decision.",
+      "answer": "Accuracy is the share of all predictions that are right. Precision is the share of the flagged cases that really are positive. Imagine a fraud check on 1,000 payments, where 10 are fraud. A model that never flags anything is 99 percent accurate, and its precision is undefined, because it flags nothing. So accuracy hides the problem. I choose the measure by the decision. If a wrong flag costs a customer a blocked card, precision matters most, because each flag must be worth the trouble. If a missed fraud costs money, recall matters more. I always write the two numbers next to each other, with the count of cases behind them, so that the reader can see the base rate.",
+      "followups": [
+        "Which one would you report to a customer service manager?",
+        "What is the base rate in your example?"
+      ],
+      "redflag": "Gives the two definitions and no example of when they disagree."
+    },
+    {
+      "level": "junior",
+      "q": "How do you split the data when the rows follow time?",
+      "listening": "Train on the past, test on the later period, and never shuffle a time series.",
+      "answer": "I split by time, not at random. If I shuffle the rows, the model trains on January and tests on February, but also trains on February and tests on January. That looks like a better score, because the model has seen the future. For a churn model, I train on the months up to a cut-off, and test on the next month, using only features that existed at the cut-off. Then I repeat the split for a few cut-off dates, so I see whether the score holds over time and not on one lucky month. I report the spread of the scores, not only the average.",
+      "followups": [
+        "You only have twelve months of data. What do you do?",
+        "A feature is calculated from the whole year. What is wrong with it?"
+      ],
+      "redflag": "Uses a random train and test split because it is the default in the tutorial."
+    },
+    {
+      "level": "junior",
+      "q": "How do you explain a p-value to a product manager who does not know statistics?",
+      "listening": "Plain words: the chance of seeing this result if nothing changed, and what it does not say.",
+      "answer": "I say: if the change had no real effect, a result this large or larger would appear by chance in about this share of tests. That is the p-value. I add what it does not say: it does not tell you how big the effect is, and it does not tell you the chance that the change works. Then I give the effect size and the range that the true effect could take. A small range with a small effect is useful, even when it is not significant. A large range with a large effect means that we need more data, not a launch. I try to say this in one sentence before I show the number, so the manager knows what to look for.",
+      "followups": [
+        "The manager asks, so the chance it works is 95 percent?",
+        "The p-value is 0.04 after one peek. Is it safe to launch?"
+      ],
+      "redflag": "Calls the p-value the probability that the hypothesis is true."
+    },
+    {
+      "level": "mid",
+      "q": "Your model has an AUC of 0.91 in training and 0.62 in production. What do you check?",
+      "listening": "Leakage in training, a different population in production, and drift in the inputs.",
+      "answer": "A gap that large usually means one of three things. First, leakage: a feature in training used information that is not available at the moment of prediction, such as a field filled after the customer cancelled. I check each feature's timestamp against the prediction time. Second, a different population: the training set may have come from one region or one plan, while production has everyone. I compare the feature distributions of both groups. Third, drift: an input changed after training, such as a new form field or a price change. I plot the feature means by week. I do not retrain before I know which of the three it is, because retraining on leaked data only makes the gap look smaller.",
+      "followups": [
+        "Which check takes the least time and often finds the problem?",
+        "How do you show the leak to the team without blaming anyone?"
+      ],
+      "redflag": "Proposes retraining with more data as the first step."
+    },
+    {
+      "level": "mid",
+      "q": "How do you choose the decision threshold for a model?",
+      "listening": "Chooses by the money from each outcome, not by a default of 0.5.",
+      "answer": "I do not use 0.5 because it is the default. I start with the cost of each outcome. A wrong flag costs the price of the action, for example a discount or a phone call. A missed case costs the value that action could have saved. I compute the net value at several thresholds on a holdout set, not on the data used for training. Then I check that the ranking of the thresholds holds on a second month, because a threshold that wins by a small margin often loses in the next period. I also check the number of cases that each threshold flags, since the team must be able to act on that many. The threshold is a business choice, and I write the assumptions next to it, so that the choice can be changed when the cost changes.",
+      "followups": [
+        "The team can only call 500 customers a week. What changes?",
+        "Who should own the threshold after you leave?"
+      ],
+      "redflag": "Chooses the threshold with the best F1 score without asking what a wrong flag costs."
+    },
+    {
+      "level": "mid",
+      "q": "You want to know whether a feature really drives churn. How do you check?",
+      "listening": "Separates a correlation from an effect. Names an experiment or a natural change.",
+      "answer": "I start by asking whether the feature changes before or after the customer decides to leave. A feature like number of support calls can rise because the customer is already unhappy. That is a sign, not a cause. To test an effect, I would need to change the feature for some customers and not others. If that is not possible, I look for a natural change, such as a policy that applied to one region first, and compare the regions before and after. I also check whether the feature still predicts churn after I control for the usual factors, but I do not claim a cause from that alone. In the report, I call it a strong signal, and I say what experiment would prove the effect.",
+      "followups": [
+        "Support calls reduce churn in your data. Could it still be a problem?",
+        "What would make you run the experiment?"
+      ],
+      "redflag": "Reports the feature importance from the model as proof of cause."
+    },
+    {
+      "level": "senior",
+      "q": "A stakeholder asks for one number: will this customer churn? How do you answer?",
+      "listening": "Gives a probability with a range, a reason to act, and an honest limit.",
+      "answer": "I do not give one number as a verdict. I give a probability with a reason, for example: this customer has a 30 percent chance to leave in the next month, which is about three times the average for customers with this pattern. I add how well the model works on customers like this one, and what it would take to be more certain. Then I say what the business should do. If the action is cheap and the risk is high, the number is enough to act. If the action is costly, the range matters, and we should test first. My job is to make sure the stakeholder does not treat a score as a fact, because a score that is wrong for a small group can still be useful for the group as a whole.",
+      "followups": [
+        "They want a yes or no for each customer. What do you say?",
+        "How do you show the uncertainty in a dashboard?"
+      ],
+      "redflag": "Answers with a yes or no and no range, because the stakeholder asked for one."
+    },
+    {
+      "level": "senior",
+      "q": "How do you decide whether a model is worth building at all?",
+      "listening": "Compares the value of the best simple rule with the value of a model, and counts the cost of running it.",
+      "answer": "I first build the simplest rule that the business would use, such as a list of customers who asked to cancel, and measure its value. Then I estimate the most a perfect model could add, using the same money numbers. If the gap is small, a model is not worth the cost of data pipelines, monitoring and retraining. If the gap is large, I build a small model first and compare it with the rule on the same holdout set. I also ask who will act on the score and how fast. A model that nobody acts on is a dashboard with a cost. I write this in one page before any code, and it often ends the project quickly.",
+      "followups": [
+        "The rule is almost as good as the model. What do you recommend?",
+        "What would make you stop a project after it starts?"
+      ],
+      "redflag": "Starts with the most advanced method, and compares it with nothing."
+    },
+    {
+      "level": "senior",
+      "q": "When do you tell the team that a result is not good enough to act on?",
+      "listening": "Sets the bar before the result, names the cost of acting on noise, and says it plainly.",
+      "answer": "I set the bar before the result comes in. We agree on the smallest effect that would justify the cost of the change, and on the sample size that can detect it. When the test ends, I compare the interval with that bar. If the interval includes effects that would not pay for the change, I say the result is not good enough, even when the average looks attractive. I say it in the first sentence of the report, not in the last paragraph. The cost of acting on noise is real: the team builds the next roadmap on an effect that is not there, and trust in data falls with each false win. I also suggest what would make the answer clearer, such as a longer test or a narrower segment, and I give the date when we will know.",
+      "followups": [
+        "The product director wants to ship anyway. What do you do?",
+        "The interval is wide because the sample is small. What is the honest next step?"
+      ],
+      "redflag": "Says the result is promising and leaves the decision open because the team wants a win."
+    }
+  ],
+  "case": {
+    "title": "Which subscribers get the discount",
+    "minutes": 35,
+    "brief": "A streaming service has 10,000 subscribers, and 1,000 of them will cancel next month. The churn model gives each subscriber a score. Every subscriber above a threshold gets a 15 euro discount. An offer saves one in four churners that it reaches, and a saved subscriber is worth 200 euros of margin. The table shows four thresholds.",
+    "table": {
+      "head": [
+        "Threshold",
+        "Flagged",
+        "Churners caught",
+        "Offer cost",
+        "Value saved"
+      ],
+      "rows": [
+        [
+          "0.2",
+          "3,000",
+          "850",
+          "45,000 €",
+          "42,500 €"
+        ],
+        [
+          "0.4",
+          "1,600",
+          "700",
+          "24,000 €",
+          "35,000 €"
+        ],
+        [
+          "0.6",
+          "700",
+          "450",
+          "10,500 €",
+          "22,500 €"
+        ],
+        [
+          "0.8",
+          "200",
+          "150",
+          "3,000 €",
+          "7,500 €"
+        ]
+      ]
+    },
+    "ask": "Which threshold do you choose, and what is the first check you run before you send the discount?",
+    "points": [
+      "Computes the net value of each threshold: value saved minus offer cost. The results are minus 2,500, plus 11,000, plus 12,000 and plus 4,500 euros.",
+      "Chooses 0.6, although 0.2 catches the most churners, because 0.2 loses 2,500 euros and 0.6 earns the most.",
+      "Notes the base rate: 1,000 churners in 10,000 subscribers, so a model that flags nobody is 90 percent accurate.",
+      "Tests the assumptions: at half the saving rate, 0.2 loses 23,750 euros and 0.6 still earns 750 euros.",
+      "Asks whether the score uses a signal that exists only after the cancellation request, which would be leakage.",
+      "Proposes a small randomised holdout of the flagged group, to measure the real saving rate before a full rollout."
+    ],
+    "model": "I would choose the 0.6 threshold, and not the one that catches the most churners. At 0.2 the model catches 850 of the 1,000 churners, which looks best, but it flags 3,000 subscribers. Each discount costs 15 euros, so the offers cost 45,000 euros, while the saved margin is 42,500 euros. The net is minus 2,500 euros. At 0.4 the net is plus 11,000 euros. At 0.6 it is plus 12,000 euros, with 700 flagged and 450 caught. At 0.8 the net falls to 4,500 euros, because it catches only 150 churners. The choice depends on my assumptions: a quarter of churners reached are saved, and a saved subscriber is worth 200 euros. If the saving rate is half that, 0.6 still earns 750 euros, but 0.2 loses 23,750 euros. So before the full rollout, I would send the discount to a random part of the group above 0.6, keep a holdout that gets nothing, and measure the real saving rate. I would also check that the score uses no information from after the cancellation request.",
+    "trap": "Many candidates pick the threshold with the best accuracy or F1 score. With 10 percent churners, flagging nobody already gives 90 percent accuracy, and F1 ignores the euro cost of each offer."
+  },
+  "proof": [
+    "One test plan on a page: the hypothesis, the main metric, the guardrail, the sample size and the rule that ends the test. Remove company names.",
+    "A model you built, shown with its baseline, its holdout score and the one feature check that changed your mind.",
+    "A short write-up that gave a range instead of a single number, and what the team did with the range."
+  ],
+  "ai": {
+    "helps": "AI is quick at writing the first version of a cross-validation loop, checking a notebook for an obvious leak, and drafting the test plan's wording. It saves hours on code and on first drafts, not on the choice of the question.",
+    "breaks": "It invents a benchmark score for your dataset, calls a correlation a cause, and chooses a standard split without asking whether the rows follow time. It does not know that the feature was filled in after the customer left, because that is a fact about your pipeline.",
+    "prompt": "You are a senior data scientist who reviews modelling work for mistakes. I will give you my plan and my results.\n\nContext: the model predicts [outcome] for [population] at [prediction time]. The baseline is [baseline] with a score of [number]. My model scores [number] on the holdout set, which uses [split method].\n\nDo this in order:\n1. List every feature and tell me whether it is known at the prediction time. Flag any that are not.\n2. Check the split method against the time order of the data, and say what would change if the rows are shuffled.\n3. Compute the confusion matrix for a threshold of [number] from the counts I give, and show the arithmetic.\n4. List three reasons the score could be too good, in order of likelihood.\n5. Ask me for any missing count before you conclude.",
+    "check": [
+      "Recompute the confusion matrix from the raw counts yourself, not from the summary in the answer.",
+      "Check each feature's timestamp against the prediction time in the data pipeline, and not only in the documentation.",
+      "Ask whether the ranking of the thresholds still holds on the next month of data."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Which model did you stop, and what evidence stopped it?",
+      "why": "A good scientist can name a stopped project and say why. A long pause means the model was never tested against a simple rule."
+    },
+    {
+      "q": "Who uses your scores, and what do they do with a score of 0.6?",
+      "why": "The answer shows whether the model is tied to an action. A model that nobody acts on has no value, however good its score."
+    },
+    {
+      "q": "How do you find out that a model has drifted in production?",
+      "why": "The answer shows whether monitoring exists before an incident. Vague answers mean the team learns about drift from a complaint."
+    }
+  ],
+  "plan": [
+    "Day 1: take a public churn or fraud dataset and build a baseline model that always predicts the majority class. Write its score down.",
+    "Day 2: solve the discount case on this page with a timer, then recalculate the net values without looking at the answer.",
+    "Day 3: write two stories from your work, one model or test that changed a decision and one that misled you. Each needs a number and an outcome.",
+    "Day 4: write a one-page test plan, then explain its sample size and power aloud to someone outside data science.",
+    "Day 5: answer three questions aloud in 90 seconds each, record yourself, and remove every sentence that says nothing."
+  ],
+  "own": {
+    "line": "You learn to beat a simple baseline first, keep test data clean, and say what a model score really means to a non-expert.",
+    "take": [
+      { "skill": "Beat a simple baseline", "use": "Before you train anything for your own shop, compare it with a rule such as reorder when stock is below ten, and build the model only if it wins." },
+      { "skill": "Split data by time", "use": "Keep the last month of your own sales out of training, and check the model on it, because a random split lets the future leak into the past." },
+      { "skill": "Explain a score in plain terms", "use": "Tell a buyer that a 0.7 AUC score means the model ranks well, not that it is 70 percent sure, and show one example of a wrong call." }
+    ],
+    "gap": "Inside a company someone else collects the data and asks the question. This job does not teach you to find the question, collect the data, or see the cost of a wrong decision.",
+    "business": ["consulting", "niche-software"],
+    "first": "Take one spreadsheet of your own spending or sales, hold out the last month, and check whether a simple average beats any formula you try."
+  },
+  "sources": [
+    {
+      "title": "Common pitfalls and recommended practices, scikit-learn",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "evidence": "Data leakage occurs when information that would not be available at prediction time is used when building the model.",
+      "why": "Gives the exact definition of leakage, which is the most common way a model looks better than it is."
+    },
+    {
+      "title": "Accuracy, recall, precision and related metrics, Google Machine Learning Crash Course",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "evidence": "the cost of different misclassifications, and whether the dataset is balanced or imbalanced",
+      "why": "Explains why accuracy alone misleads when one outcome is rare, as in churn or fraud."
+    },
+    {
+      "title": "Thresholds and the confusion matrix, Google Machine Learning Crash Course",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "evidence": "A spam email correctly classified as a spam email.",
+      "why": "Defines the table that every threshold choice starts from."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "cache-stampede", "kind": "performance", "title": "The product page that stalls every hour", "level": "senior", "minutes": 25,
+  "from": "Nadia, platform lead", "modules": ["caching", "reliability"],
+  "brief": "Every hour, on the hour, the database spikes and product pages slow down for about twenty minutes. A job fills all catalog keys together at midnight, and each key lives for exactly one hour. Read the graphs and the cache code. Tell me what happens at 01:00 and what the cache should do.",
+  "files": [
+    {
+      "path": "cache.ts", "lang": "ts",
+      "code": [
+        "const TTL_MS = 60 * 60 * 1000",
+        "const entries = new Map<string, { value: unknown; expires: number }>()",
+        "",
+        "export async function cached<T>(key: string, load: () => Promise<T>, now = Date.now()): Promise<T> {",
+        "  const hit = entries.get(key)",
+        "  if (hit && hit.expires > now) return hit.value as T",
+        "  const value = await load().catch(() => null)",
+        "  entries.set(key, { value, expires: now + TTL_MS })",
+        "  return value as T",
+        "}"
+      ]
+    }
+  ],
+  "signals": [
+    { "name": "Database queries per second, catalog", "unit": "per s", "points": [800, 790, 810, 6400, 7900, 5200, 1600, 850, 820, 800, 810, 795], "mark": 3, "note": "Points every five minutes from 00:45 to 01:40. The dashed line is the top of the hour." },
+    { "name": "Cache hit rate", "unit": "%", "points": [98, 98, 97, 61, 40, 55, 88, 97, 98, 98, 98, 98], "mark": 3, "note": "The same five-minute points. The rate falls at the hour and is back to normal by 01:20." },
+    { "name": "Product page p99", "unit": "ms", "points": [180, 175, 182, 1900, 2600, 1400, 420, 190, 185, 180, 182, 178], "mark": 3, "note": "The same five-minute points." }
+  ],
+  "logs": [
+    "01:00:00 WARN  db     pool 40 of 40 connections busy, 212 waiting",
+    "01:00:01 WARN  db     slow query 2210 ms SELECT id, name, price FROM products WHERE category_id = 12",
+    "01:00:01 WARN  db     same query 186 times in the same second",
+    "01:00:03 INFO  http   GET /catalog/home 200 1840 ms",
+    "01:00:04 ERROR http   GET /catalog/home 504 10000 ms",
+    "01:00:09 INFO  http   GET /catalog/home 200 2720 ms",
+    "01:20:00 INFO  db     pool 9 of 40 connections busy"
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read cache.ts with the graphs open. Which lines cause the spike, and which lines make it last?",
+      "issues": [
+        { "file": "cache.ts", "at": "const hit = entries.get(key)", "severity": "blocker", "title": "No shared load in progress", "why": "When a hot key expires, every request that arrives before the first load ends starts its own copy of the query. The logs show the same query 186 times in one second.", "fix": "Keep one pending promise per key, and let every caller wait for that promise." },
+        { "file": "cache.ts", "at": "const TTL_MS = 60 * 60 * 1000", "severity": "major", "title": "Every key expires at the same moment", "why": "The keys are filled together with the same one-hour TTL, so they all expire on the hour. The spike hits the whole catalog at once instead of spreading over the hour.", "fix": "Add jitter to the TTL, for example between 90 and 110 percent of one hour." },
+        { "file": "cache.ts", "at": "entries.set(key, { value, expires: now + TTL_MS })", "severity": "major", "title": "A failed load is cached as null", "why": "One timeout from the database stores null, and every reader gets an empty page until the entry expires, which is one hour, not one retry.", "fix": "Store only a value that the loader returned. A failed load must leave nothing behind." },
+        { "file": "cache.ts", "at": "const value = await load().catch(() => null)", "severity": "major", "title": "A failed reload throws away the old value", "why": "The page had good data a minute before. Replacing it with null when the reload fails is the wrong trade for a catalog: serving the old value is safer.", "fix": "On a failed reload, return the stale value if there is one, and rethrow only when there is none." }
+      ],
+      "clean": [
+        { "file": "cache.ts", "at": "const entries = new Map<string, { value: unknown; expires: number }>()", "why": "Keeping the expiry next to the value means a read is one lookup, with no timer and no sweep job." }
+      ]
+    },
+    {
+      "type": "choose", "say": "The spike is over, but the same keys expire again at 02:00. What do you change?",
+      "options": [
+        { "text": "Share one load per key among all callers, and spread the expiry with jitter", "verdict": "best", "why": "It removes the fan-out at the moment of expiry and spreads the reloads over time. It fixes both causes in the code." },
+        { "text": "Serve the old value for a while, so requests stop waiting on the database", "verdict": "ok", "why": "Good direction, but if nothing shares the reload, the reloads still fan out. Add it on top of a shared load." },
+        { "text": "Raise the TTL to one day, so the spike comes less often", "verdict": "bad", "why": "The keys still expire together, and every failed load that is stored as null stays for a day." },
+        { "text": "Add two read replicas, so the spike lands on more servers", "verdict": "bad", "why": "The same keys still reload in the same second, and the replicas see the same stampede." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Write createCache. One load per key at a time, jittered expiry, no cached failures, and a stale value when a reload fails.", "file": "create-cache.ts", "exports": ["createCache"],
+      "starter": [
+        "type Load<T> = (key: string) => Promise<T>",
+        "",
+        "export function createCache<T>(load: Load<T>, now: () => number) {",
+        "  const entries = new Map<string, { value: T; expires: number }>()",
+        "  return {",
+        "    async get(key: string): Promise<T> {",
+        "      const hit = entries.get(key)",
+        "      if (hit && hit.expires > now()) return hit.value",
+        "      const value = (await load(key).catch(() => null)) as T",
+        "      entries.set(key, { value, expires: now() + 60 * 60 * 1000 })",
+        "      return value",
+        "    },",
+        "  }",
+        "}"
+      ],
+      "solution": [
+        "type Load<T> = (key: string) => Promise<T>",
+        "type Entry<T> = { value: T; expires: number }",
+        "",
+        "const TTL_MS = 60 * 60 * 1000",
+        "",
+        "export function createCache<T>(load: Load<T>, now: () => number) {",
+        "  const entries = new Map<string, Entry<T>>()",
+        "  const loading = new Map<string, Promise<T>>()",
+        "",
+        "  const reload = (key: string) => {",
+        "    const pending = load(key).then((value) => {",
+        "      entries.set(key, { value, expires: now() + TTL_MS * (0.9 + 0.2 * Math.random()) })",
+        "      return value",
+        "    })",
+        "    loading.set(key, pending)",
+        "    const clear = () => loading.delete(key)",
+        "    pending.then(clear, clear)",
+        "    return pending",
+        "  }",
+        "",
+        "  return {",
+        "    async get(key: string): Promise<T> {",
+        "      const hit = entries.get(key)",
+        "      if (hit && hit.expires > now()) return hit.value",
+        "      try {",
+        "        return await (loading.get(key) ?? reload(key))",
+        "      } catch (error) {",
+        "        if (hit) return hit.value",
+        "        throw error",
+        "      }",
+        "    },",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        { "name": "Ten parallel reads make one load", "code": "let calls = 0; const c = createCache(async (k) => { calls++; await sleep(10); return k }, () => 0); await Promise.all(Array.from({ length: 10 }, () => c.get('a'))); eq(calls, 1)" },
+        { "name": "A failed load is not kept", "code": "let calls = 0; let fail = true; const c = createCache(async () => { calls++; if (fail) throw new Error('down'); return 'v' }, () => 0); await c.get('a').catch(() => {}); fail = false; eq(await c.get('a'), 'v'); eq(calls, 2)" },
+        { "name": "Different keys load separately", "code": "const seen = []; const c = createCache(async (k) => { seen.push(k); await sleep(5); return k.toUpperCase() }, () => 0); const [x, y] = await Promise.all([c.get('a'), c.get('b')]); eq(seen.sort(), ['a', 'b']); eq([x, y], ['A', 'B'])" },
+        { "name": "A failed reload serves the old value", "code": "let t = 0; let fail = false; const c = createCache(async () => { if (fail) throw new Error('down'); return 'old' }, () => t); eq(await c.get('a'), 'old'); t = 100000000000; fail = true; eq(await c.get('a'), 'old')" }
+      ],
+      "hints": ["Which thing must be shared by every caller of the same key while the load runs?", "A failed load should leave the cache as it was. What is there to return when a reload fails?"],
+      "note": "The shared promise is what stops the stampede. The jitter stops the keys from expiring together again. A real cache also needs a size limit and eviction of unused keys, which this sketch leaves out."
+    },
+    {
+      "type": "answer", "say": "The change is out. What do you tell the on-call lead you will watch, and for how long?",
+      "points": ["Database queries per second for the catalog, every minute around the hour", "Loads started per key, which should be one at a time", "Cache hit rate at the hour", "Product page p99 and error rate", "The rule for rolling back"],
+      "model": "After the change I watch database queries per second for the catalog in one-minute steps from 00:50 to 01:30. The spike should be gone, or small and spread. I also watch loads started per key, which should be one at a time, and the cache hit rate, which should stay near 98 percent through the hour. Product page p99 should stay near 200 milliseconds. I want an alarm on stale responses, because each one means the database is failing. If p99 or the error rate goes up after the release, we roll back first and investigate after."
+    }
+  ],
+  "debrief": {
+    "strong": "Reads the spike as many callers rebuilding one key at the same moment, names the four lines behind it, and watches the hour after the change, not only the minute after.",
+    "weak": "Scales the database, lowers the TTL without changing the code, or calls it fixed when the hit rate has not come back."
+  }
+}

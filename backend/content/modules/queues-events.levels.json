@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can say what a consumer acknowledges, what a message size limit does to a design, and why a late acknowledgement or a lost offset means duplicate or missing work.",
+    "know": [
+      "A Kafka consumer group records its position as an offset for each partition. Committing an offset before the work is done lets a crash skip the messages that were never handled.",
+      "An SQS message stays hidden while one consumer holds it for the visibility timeout. Work that runs longer than the timeout lets a second consumer receive the same message.",
+      "Kafka rejects a record larger than its configured maximum, which defaults to about 1 MB, so a payload with a file inside belongs in object storage with a reference in the event.",
+      "The producer should set a stable event ID. A retry after a timeout that is sent with a new ID looks to every consumer like a second, different event.",
+      "Consumer lag is the distance between the newest offset in a partition and the offset the group has committed. A growing lag means the consumers are slower than the producers."
+    ],
+    "task": "Some invoice events fail to publish with a message-too-large error. A few invoices carry a PDF of about 1.5 MB inside the event, and the topic keeps its default size limit. Fix the event design, and say what the consumer must change.",
+    "strong": "I stop putting the PDF in the event. The PDF goes to object storage, and the event carries the bucket key, the size and a SHA-256 checksum. The consumer fetches the file only when it needs it and checks the checksum before using it. This keeps every event well under the topic's limit. I do not raise the broker limit as the fix, because that also needs matching producer and consumer fetch settings. I test a 1.5 MB invoice end to end, and I add a size check in the producer that logs a warning when an event grows past a threshold.",
+    "trap": "Raising the broker message limit as the whole fix, without checking the producer and consumer settings that must match it."
+  },
+  "mid": {
+    "bar": "You size consumer concurrency from measured arrival rate and call time, keep per-entity order where it matters, and bound retries and in-flight work.",
+    "know": [
+      "The idempotent producer, the default since Kafka 3.0, numbers each batch per partition, so a broker-side retry does not write a duplicate within one producer session.",
+      "Cooperative sticky assignment revokes only the partitions that change owner during a rebalance, so a deploy does not pause consumption on every partition at once.",
+      "Consumer lag drains at the consume rate minus the produce rate, so a consumer that only just keeps up never recovers from an outage. Measure the headroom before the outage, not during it.",
+      "A bounded in-process queue with a fixed number of workers pushes back on the poller. An unbounded one turns a slow dependency into memory growth until the process is restarted.",
+      "Committing offsets after each batch means a crash replays that batch. The batch size sets the duplicate work, so keep batches small enough that a replay is cheap."
+    ],
+    "task": "A consumer calls a third-party API that charges per call. It receives 1,000 messages per second, a call takes 0.2 seconds on average, and some calls take 8 seconds. The topic has 12 partitions, and order per account matters. Design the consumer, its limits, and what happens to a call that times out.",
+    "strong": "Little's law says 1,000 messages a second at 0.2 seconds each needs about 200 calls in flight. Twelve sequential partition workers would give only about 60 calls a second, so the design fails before any retry. I process up to 250 calls concurrently with a bounded worker pool, and I keep per-account order by routing each account to one lane inside that pool. Each call has a 3-second timeout that cancels the work. If the provider accepts an idempotency key, I send one per message, so a retry after a timeout cannot charge twice. Messages that still fail go to a dead-letter queue after a fixed number of attempts.",
+    "trap": "Adding more threads to each partition without measuring the in-flight limit, or retrying a timed-out charge without an idempotency key."
+  },
+  "senior": {
+    "bar": "You plan a backlog drain against the partition ceiling, change the design without breaking per-key order, and say what the drain costs in duplicates and delay.",
+    "know": [
+      "A consumer group cannot run more active consumers than the topic has partitions, so the partition count is the ceiling on parallelism for that group.",
+      "Changing the partition count moves keys to different partitions, so per-key order across the change needs a cutover: drain the old topic, then start the new one.",
+      "A compacted topic keeps the latest value per key, and a delete is a tombstone kept for delete.retention.ms, which defaults to 24 hours. A consumer that starts later must read the tombstones, or it keeps deleted rows.",
+      "Schema compatibility modes set what may change. BACKWARD lets new readers read old data, FORWARD lets old readers read new data, and FULL needs both, which a rolling deploy requires.",
+      "Protobuf field numbers are the wire identity of a field. A removed number must be reserved, because a reused number makes old messages decode into the new field without an error."
+    ],
+    "task": "A payments topic has 48 partitions and receives 3,000 messages per second. After a 6-hour outage, one consumer group has about 65 million messages to drain within 2 hours while new traffic continues. Each message takes 4 ms to process, and order per account must hold. Find the capacity ceiling and the change you would make.",
+    "strong": "Forty-eight partitions cap the group at 48 active consumers. At 4 ms per message, each partition handles 250 messages a second, so 48 partitions give 12,000 a second. The drain needs about 9,000 a second for the backlog plus 3,000 for live traffic, which is exactly the ceiling with no headroom. So I would not just add consumers. I would cut the per-message cost first: batch the database writes within each partition, which keeps order because each partition stays sequential. If a batch brings the cost to about 2 ms, the ceiling doubles without changing the keys. Only if that is not enough would I plan a new topic with more partitions and a cutover.",
+    "trap": "Adding partitions to the live topic to speed the drain, which reorders keys during the drain, or assuming the average consumer speed covers the peak."
+  },
+  "questions": [
+    {
+      "q": "What is a consumer offset, and why does it matter when you commit it?",
+      "level": "junior",
+      "listening": "The candidate ties the committed position to what can be replayed or skipped after a crash.",
+      "answer": "An offset is the position of a consumer in a partition: the number of the next record it will read. The group commits that number to the broker, so after a restart the consumer resumes there. Timing matters. If the offset is committed before the work is durable, a crash skips records that were never handled. If it is committed after the work, a crash repeats the work since the last commit. Repeats are normal, so the handler must be idempotent. I commit after the effect is saved, and I keep batches small so the repeated part stays short. A new group can also start at the earliest offset to replay history, because Kafka keeps records for the retention period.",
+      "followups": ["What would you commit if the handler writes to two stores?", "How do you find a group whose offset has stopped moving?"],
+      "redflags": ["Thinks committing an offset is the same as confirming the work", "Assumes a crash cannot repeat a record"]
+    },
+    {
+      "q": "What does a visibility timeout do in a queue, and what happens when work runs longer than it?",
+      "level": "junior",
+      "listening": "The candidate knows that a hidden message is held for one consumer and that a late acknowledgement can cause a second delivery.",
+      "answer": "When a consumer receives a message from an SQS queue, the message is hidden from other consumers for the visibility timeout. If the consumer deletes the message before the timeout ends, the work is done. If the work runs longer, the message becomes visible again and a second consumer can receive it, so the same work may run twice while the first worker is still running. I set the timeout above the 99th percentile of processing time, and I extend it during processing for jobs that vary in length. The handler still needs to be idempotent, because a worker can be slow without crashing.",
+      "followups": ["How would you extend the timeout for a job whose length varies a lot?", "What does the dead-letter queue add here?"],
+      "redflags": ["Believes a received message is processed exactly once", "Sets a very long timeout to avoid any duplicates"]
+    }
+  ]
+}

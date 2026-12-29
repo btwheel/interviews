@@ -1,0 +1,244 @@
+{
+  "id": "testing",
+  "summary": "Choosing the level of each test, querying by user-visible role, mocking at the network, and keeping the suite trustworthy.",
+  "signal": "You choose the test level from the risk. You query the screen the way a user does, and you can say how you stop flaky tests and AI-written tests from giving false comfort.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "A component test renders a unit with its real children and queries it through roles and accessible names.",
+      "A fixed sleep is a guess about timing, and a web-first assertion waits until the visible condition holds.",
+      "Mocking at the network boundary keeps the component's real fetch code in the test, which a module mock removes.",
+      "A test that asserts an internal state or call count breaks on refactors without any change to behaviour.",
+      "A mutation test changes the code on purpose and checks that at least one test fails."
+    ],
+    "explain": [
+      "How to choose between a unit, a component and an end-to-end test for one risk.",
+      "Why a mock of the component under test proves only the mock.",
+      "How contract tests keep a mocked response in line with the server's schema.",
+      "Why a snapshot test needs a reviewer who reads the diff, and when to replace it with assertions."
+    ],
+    "lookup": [
+      "The full list of role names that testing libraries accept.",
+      "The exact options of the Playwright trace viewer.",
+      "The configuration flags for a test runner's parallel workers.",
+      "How a particular mocking library handles request handlers that return errors."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Testing by user behaviour",
+      "why": "The guiding idea behind component testing. Candidates who can state it and show it in a query score well.",
+      "url": "https://testing-library.com/docs/guiding-principles",
+      "source": "Testing Library"
+    },
+    {
+      "topic": "Playwright best practices",
+      "why": "It covers locators, isolation and waiting, which are the usual sources of flaky end-to-end suites.",
+      "url": "https://playwright.dev/docs/best-practices",
+      "source": "Playwright"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "test level",
+      "meaning": "The scope of a test, from a single function to a full flow in a browser.",
+      "say": "I pick the test level from the risk, so the checkout flow gets an end-to-end test and the price rounding gets a unit test."
+    },
+    {
+      "term": "role query",
+      "meaning": "A lookup of an element by its ARIA role and accessible name, the way assistive technology finds it.",
+      "say": "Our tests find the save button by role and name, so a broken label fails the test."
+    },
+    {
+      "term": "flaky test",
+      "meaning": "A test that passes and fails on the same code without a change, usually from timing or shared state.",
+      "say": "The flaky test waited on a fixed timeout, so I replaced it with a wait for the visible result."
+    },
+    {
+      "term": "network mock",
+      "meaning": "A stand-in for an API that intercepts the request at the network layer, so the client code runs unchanged.",
+      "say": "We mock the API at the network layer, so the fetch wrapper still gets tested."
+    },
+    {
+      "term": "contract test",
+      "meaning": "A test that checks that a consumer's expectations match the provider's responses.",
+      "say": "The contract test fails when the server renames a field that the cart depends on."
+    },
+    {
+      "term": "snapshot test",
+      "meaning": "A test that stores a rendered output and fails when it changes, so a reviewer must accept the change.",
+      "say": "Snapshots are small here, because a large one would be approved without reading."
+    },
+    {
+      "term": "mutation testing",
+      "meaning": "A check that deliberately changes the code and confirms that the tests catch the change.",
+      "say": "We run mutation testing on the pricing module, because a green suite alone does not prove the tests bite."
+    },
+    {
+      "term": "test isolation",
+      "meaning": "Each test sets up and cleans up its own data, so it passes alone and in any order.",
+      "say": "Each end-to-end test creates its own account, so no test depends on another's login."
+    },
+    {
+      "term": "web-first assertion",
+      "meaning": "A Playwright assertion that retries until the condition is true or a timeout expires.",
+      "say": "The assertion waits for the text to appear, so the test does not guess the response time."
+    },
+    {
+      "term": "visual regression",
+      "meaning": "A test that compares a rendered screenshot with a stored baseline and fails on unexpected change.",
+      "say": "Visual regression runs on the shared button, because a padding change there breaks many screens."
+    }
+  ],
+  "ai": {
+    "scenario": "A checkout component needs tests for the discount code field. You have the component, the API's response shape and the requirement that an invalid code shows a message.",
+    "context": [
+      "The component code and the props it takes",
+      "The API response shape for a valid and an invalid code",
+      "The requirement, written as the user sees it",
+      "The test tools already in the repository"
+    ],
+    "weak": "Write tests for the discount component.",
+    "strong": "Act as a test engineer. Write behaviour tests, not implementation tests.\n\nGoal: tests for the discount code field in Checkout.\nContext: React, Testing Library and Vitest are installed. The field has a label Discount code and a button Apply. A valid code updates the total and shows the text Code applied. An invalid code shows the text That code is not valid and keeps the total unchanged. The API is POST /api/discounts and returns 200 with { total } or 422 with { error }. Mock the network with the existing MSW setup in test/mocks.\n\nTasks:\n1. Write four tests, one for each path: valid code, invalid code, empty field, and network failure.\n2. Query every element by role and accessible name. Do not use test ids.\n3. For each test, state the requirement it protects in one line above it.\n\nOutput: one test file, then a list of the behaviours you did not test and why.\nConstraints: no spies on internal functions, no snapshots, no fixed timeouts.\nIf the component does not expose a needed label or role, write UNKNOWN and stop there.",
+    "why": [
+      "Asking for behaviour tests and forbidding spies steers the model away from implementation details.",
+      "The exact API responses and visible text let the model write assertions that can actually fail.",
+      "The requirement line above each test ties every test to a claim a reviewer can check.",
+      "The UNKNOWN exit stops the model from inventing a label the component does not have."
+    ],
+    "checks": [
+      "Did you give the visible text the user sees?",
+      "Did you name the API responses for each path?",
+      "Did you say which mock setup to use?",
+      "Did you forbid the shortcuts that create weak tests?",
+      "Did you ask for the requirement behind each test?",
+      "Did you allow UNKNOWN when the markup is missing?"
+    ],
+    "verify": [
+      "Run the new tests against the current code and confirm they pass.",
+      "Break the component on purpose, for example by removing the error message, and confirm the invalid-code test fails.",
+      "Run the file five times in a row, or in CI with a retry count of zero, to catch flakiness.",
+      "Search the file for data-testid and spyOn; the result should be empty."
+    ],
+    "human": [
+      "Which discount rules are worth a test, given the business value of each path.",
+      "Whether the message text is a product decision that the test should pin.",
+      "When the coverage is enough for this release."
+    ]
+  },
+  "find": [
+    {
+      "need": "Which query to use for an element",
+      "how": "Follow the query priority in the library's guide, starting with role and name.",
+      "url": "https://testing-library.com/docs/queries/about/",
+      "source": "Testing Library"
+    },
+    {
+      "need": "How to wait for an asynchronous result in a browser test",
+      "how": "Read the locator and assertion guides, and use the web-first assertions they describe.",
+      "url": "https://playwright.dev/docs/best-practices",
+      "source": "Playwright"
+    },
+    {
+      "need": "How to mock an API at the network layer",
+      "how": "Read the getting-started guide for the mocking library and copy its request handler pattern.",
+      "url": "https://mswjs.io/docs/",
+      "source": "Mock Service Worker"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How do you decide what to test for a new feature with a payment step?",
+      "level": "mid",
+      "listening": "You start from the risk and the user, not from a coverage number.",
+      "answer": "I start from what would hurt the user if it broke. For a payment step that means the total is right, the error appears, and the user cannot pay twice. Each risk gets the lowest level that can show it. Price rounding is a pure function, so a unit test. The form's error states are a component test with a mocked network. The full path from cart to confirmation is one end-to-end test, because it crosses pages and the real backend in staging. I would not write a dozen end-to-end tests for every field, because they are slow and flaky. The trade-off is that a component test cannot prove the page works in a browser, so one end-to-end path must stay.",
+      "followups": [
+        "Which test would you write first?",
+        "How do you test the step against a payment provider's sandbox?"
+      ],
+      "redflags": [
+        "Wants full coverage of every line",
+        "Tests everything end to end"
+      ]
+    },
+    {
+      "q": "A flaky end-to-end suite blocks the release every other day. What do you do?",
+      "level": "senior",
+      "listening": "You find the cause before you add retries, and you protect the team's trust in the suite.",
+      "answer": "I do not start with retries, because a retry hides the cause and slows every run. I collect the traces from the failing runs and group them by cause. The usual causes are a fixed sleep, a shared account that another test changes, a locator that matches two elements, or a mock that answers late. I fix each one at the source. I also set a rule: a test that fails without a code change is quarantined the same day, with an owner, and it returns only when it passes repeatedly. Retries stay at zero in the main pipeline, so every failure is seen. The trade-off is that the fix takes a few days, and the team must accept a temporary gap.",
+      "followups": [
+        "When is a retry acceptable?",
+        "How do you stop the same flake from coming back?"
+      ],
+      "redflags": [
+        "Adds three retries and calls it fixed",
+        "Blames the test runner without reading the trace"
+      ]
+    },
+    {
+      "q": "An AI tool writes a suite that passes on the first run. Why is that not enough?",
+      "level": "mid",
+      "listening": "You know that a passing test can still be useless.",
+      "answer": "A test that passes on the first run has shown only that the code and the test agree. It has not shown that the test would fail when the behaviour breaks. I check that in two ways. First I run the new tests against the old code or a deliberately broken version, and I expect a failure. Second, for logic that matters, I run mutation testing on the module and read which mutants survived. A generated test often asserts the implementation, such as a call count, so it passes for the wrong reason. I also read each test against the requirement and ask what bug it would catch. The trade-off is time, so I apply this to the risky paths only.",
+      "followups": [
+        "What does a surviving mutant tell you?",
+        "How would you prompt for tests that fail first?"
+      ],
+      "redflags": [
+        "Accepts a green run as proof",
+        "Measures coverage as the only target"
+      ]
+    },
+    {
+      "q": "What does a unit test give you that a component test does not, and when is that worth it?",
+      "level": "junior",
+      "listening": "You know the cost of each level and the kind of bug each one finds.",
+      "answer": "A unit test calls one function with inputs and checks the output. It is fast, it has no rendering and no network, and it pins down rules such as rounding, date windows or validation. It cannot tell you that the button is hidden, the label is wrong or the error never appears, because nothing is rendered. A component test renders the piece with its children and checks what a user can see and do. It is slower and needs a mocked network, but it covers states, forms and keyboard use. I write a unit test when the logic has edge cases worth listing, and a component test when the risk is in what the user sees. Many teams write both, and the unit test stays small because the component test already covers the flow.",
+      "followups": [
+        "When would you skip a unit test entirely?",
+        "How do you keep a unit test from duplicating a component test?"
+      ],
+      "redflags": [
+        "Says unit tests cover the UI",
+        "Writes unit tests for every getter"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Guiding principles",
+      "url": "https://testing-library.com/docs/guiding-principles",
+      "source": "Testing Library",
+      "why": "The idea behind querying by role and testing by behaviour, in a short page."
+    },
+    {
+      "kind": "docs",
+      "title": "Playwright best practices",
+      "url": "https://playwright.dev/docs/best-practices",
+      "source": "Playwright",
+      "why": "Locators, isolation and waiting, the three habits that keep end-to-end suites stable."
+    },
+    {
+      "kind": "docs",
+      "title": "Mock Service Worker",
+      "url": "https://mswjs.io/docs/",
+      "source": "Mock Service Worker",
+      "why": "Network mocking that works in tests and in the browser with the same handlers."
+    },
+    {
+      "kind": "article",
+      "title": "Mutation testing",
+      "url": "https://stryker-mutator.io/docs/",
+      "source": "Stryker",
+      "why": "The docs of a widely used mutation testing tool, with the concepts explained."
+    },
+    {
+      "kind": "docs",
+      "title": "Pact documentation",
+      "url": "https://docs.pact.io/",
+      "source": "Pact",
+      "why": "Consumer-driven contract tests, with examples for keeping mocks honest."
+    }
+  ]
+}

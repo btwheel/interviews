@@ -1,0 +1,113 @@
+{
+  "id": "n-plus-one", "kind": "review", "title": "The customer list that makes 40,001 queries", "level": "junior", "minutes": 15,
+  "from": "Elif, backend lead", "modules": ["indexes-transactions", "data-modeling"],
+  "brief": "The customer list now shows each customer's last order. In staging it looked fine with 50 customers. Production has 40,000 and the page times out. Review the pull request before it merges.",
+  "files": [
+    {
+      "path": "customers.ts", "lang": "ts",
+      "before": [
+        "export async function listCustomers(db: Db) {",
+        "  return db.customers.findMany({ orderBy: { id: 'asc' } })",
+        "}"
+      ],
+      "code": [
+        "export async function listCustomers(db: Db) {",
+        "  const customers = await db.customers.findMany({ orderBy: { id: 'asc' } })",
+        "  await Promise.all(customers.map(async (c) => {",
+        "    c.lastOrder = await db.orders.findFirst({",
+        "      where: { customerId: c.id },",
+        "      orderBy: { createdAt: 'desc' },",
+        "    })",
+        "  }))",
+        "  return customers",
+        "}"
+      ]
+    },
+    {
+      "path": "schema.sql", "lang": "sql",
+      "code": [
+        "CREATE TABLE customers (",
+        "  id    bigint PRIMARY KEY,",
+        "  name  text NOT NULL",
+        ");",
+        "",
+        "CREATE TABLE orders (",
+        "  id          bigint PRIMARY KEY,",
+        "  customer_id bigint NOT NULL REFERENCES customers (id),",
+        "  total_cents integer NOT NULL,",
+        "  created_at  timestamptz NOT NULL",
+        ");",
+        "",
+        "CREATE INDEX orders_created_at_idx ON orders (created_at);"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read the pull request. Mark each line that makes the page slow, and say how many queries one page load runs.",
+      "issues": [
+        { "file": "customers.ts", "at": "c.lastOrder = await db.orders.findFirst({", "severity": "blocker", "title": "One query per customer", "why": "The loop asks the database once for each customer. At 40,000 customers one page load runs 40,001 queries. Even at one millisecond each, that is 40 seconds of database work for one page.", "fix": "Read the newest order for all customers in one query, then attach the result in memory." },
+        { "file": "customers.ts", "at": "const customers = await db.customers.findMany({ orderBy: { id: 'asc' } })", "severity": "major", "title": "No limit and no pagination", "why": "The endpoint returns every customer in one response. Memory and response size grow with the table, and so does the time to send them.", "fix": "Add take and a cursor, return the next cursor, and let the page ask for one page at a time." },
+        { "file": "schema.sql", "at": "CREATE INDEX orders_created_at_idx ON orders (created_at);", "severity": "major", "title": "The index does not match the lookup", "why": "The query filters by customer_id and sorts by created_at, but only an index on created_at exists. For a customer who last ordered a year ago, the planner can only walk that index and filter, so it reads every newer order first.", "fix": "Add an index on (customer_id, created_at) so each lookup is one short range." },
+        { "file": "customers.ts", "at": "await Promise.all(customers.map(async (c) => {", "severity": "major", "title": "Every customer query starts at once", "why": "Promise.all sends 40,000 queries together. Each one takes a connection from the pool, so the pool stays full for the whole request and other pages wait for a connection.", "fix": "Do the lookup as one query, so there is nothing to run in parallel." }
+      ],
+      "clean": [
+        { "file": "customers.ts", "at": "orderBy: { createdAt: 'desc' },", "why": "Sorting newest first is right. The first row of that order is the last order." }
+      ]
+    },
+    {
+      "type": "choose", "say": "The author asks how to make the page fast. Which answer do you give?",
+      "options": [
+        { "text": "Move the service to a bigger database instance, so the 40,001 queries finish sooner", "verdict": "bad", "why": "The queries still run once per customer. A bigger instance only makes each one faster, and the pool still fills up." },
+        { "text": "Cache each customer's last order for ten minutes, so the loop hits the database less", "verdict": "ok", "why": "It cuts the load, but a cache miss still runs the loop. Fix the query shape first, then add a cache if it is still needed." },
+        { "text": "Replace the loop with one query that returns the newest order per customer, using a window function", "verdict": "best", "why": "One query, one round trip, and the index on customer and date does the work. This is the fix." },
+        { "text": "Run the per-customer queries in batches of ten, so the pool is never fully used", "verdict": "bad", "why": "The page still runs 40,000 queries. Batching hides the pool problem and keeps the slow shape." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Write attachLast. It takes all customers and all orders, makes one pass over the orders, and attaches each customer's newest order.", "file": "attach-last.ts", "exports": ["attachLast"],
+      "starter": [
+        "type Customer = { id: number }",
+        "type Order = { id: number; customerId: number; createdAt: number }",
+        "",
+        "export function attachLast<C extends Customer>(customers: C[], orders: Order[]) {",
+        "  const latest = new Map<number, Order>()",
+        "  for (const order of orders) {",
+        "    if (!latest.has(order.customerId)) latest.set(order.customerId, order)",
+        "  }",
+        "  return customers.map((c) => ({ ...c, lastOrder: latest.get(c.id) ?? null }))",
+        "}"
+      ],
+      "solution": [
+        "type Customer = { id: number }",
+        "type Order = { id: number; customerId: number; createdAt: number }",
+        "",
+        "export function attachLast<C extends Customer>(customers: C[], orders: Order[]) {",
+        "  const latest = new Map<number, Order>()",
+        "  for (const order of orders) {",
+        "    const seen = latest.get(order.customerId)",
+        "    if (!seen || order.createdAt > seen.createdAt) latest.set(order.customerId, order)",
+        "  }",
+        "  return customers.map((c) => ({ ...c, lastOrder: latest.get(c.id) ?? null }))",
+        "}"
+      ],
+      "tests": [
+        { "name": "The newest order wins, whatever the order of the list", "code": "const out = attachLast([{ id: 7 }], [{ id: 1, customerId: 7, createdAt: 100 }, { id: 2, customerId: 7, createdAt: 300 }, { id: 3, customerId: 7, createdAt: 200 }]); eq(out[0].lastOrder.id, 2)" },
+        { "name": "A customer without orders gets null", "code": "const out = attachLast([{ id: 7 }, { id: 8 }], [{ id: 1, customerId: 7, createdAt: 100 }]); eq(out[1].lastOrder, null)" },
+        { "name": "Each customer gets only their own order", "code": "const out = attachLast([{ id: 7 }, { id: 8 }], [{ id: 1, customerId: 8, createdAt: 50 }, { id: 2, customerId: 7, createdAt: 60 }]); eq(out.map((c) => c.lastOrder.id), [2, 1])" },
+        { "name": "Customers keep their order and their fields", "code": "const out = attachLast([{ id: 8, name: 'Ada' }, { id: 7, name: 'Bo' }], []); eq(out, [{ id: 8, name: 'Ada', lastOrder: null }, { id: 7, name: 'Bo', lastOrder: null }])" }
+      ],
+      "hints": ["Two orders for one customer: which one must win, and does the order of the list matter?", "Compare the dates before you replace the stored order."],
+      "note": "The loop is gone. Load the orders of the customers on the page in one query, then run this single pass. In SQL the same rule is a window function that numbers each customer's orders by date."
+    },
+    {
+      "type": "answer", "say": "Your author asks how we could have caught this before production. What do you say?",
+      "points": ["Test with production size, not 50 rows", "Count the queries per request, not only the time", "Name the index the query needed", "Say what changes in the review checklist"],
+      "model": "We tested with fifty customers, and fifty hides the loop. A staging seed with forty thousand customers would have shown the page time out on the first run. The better signal is the query count per request: one page should run a fixed number of queries, however many rows it shows. I would also have asked for the index on customer and date before the code merged. From now on the review checks the query count, and staging uses the production size."
+    }
+  ],
+  "debrief": {
+    "strong": "Counts the queries per request before reading the code, finds the loop, and checks that the index matches the filter and the sort.",
+    "weak": "Suggests a bigger instance or a cache first, and comments on naming while the page runs one query per customer."
+  }
+}

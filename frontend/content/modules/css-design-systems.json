@@ -1,0 +1,249 @@
+{
+  "id": "css-design-systems",
+  "summary": "Tokens, cascade layers and container queries that let several teams share one set of styles without drift.",
+  "signal": "You separate decisions from values, and you can explain how the cascade picks a winner before you add a selector. You treat a design system as an API with a version history.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "A design token is a named decision such as --color-action; a raw value such as a hex code is only its current setting.",
+      "Cascade layers order whole groups of rules, so a later layer wins over an earlier one whatever the specificity.",
+      "Unlayered styles beat every declared layer, so one stray stylesheet can override the whole system.",
+      "A container query reads the size of an ancestor container, not the size of the viewport.",
+      "A flex item's min-width defaults to auto, which stops it from shrinking below its content width."
+    ],
+    "explain": [
+      "Why semantic tokens sit between raw values and components, and what that buys you on a theme change.",
+      "When a variant should be a prop and when it should be a separate component.",
+      "Why renaming a token is a breaking change, and how to deprecate it over one release.",
+      "Why visual regression tests on shared components protect more than tests on the pages that use them."
+    ],
+    "lookup": [
+      "Which browsers support each container query unit, and where to check it today.",
+      "The property names defined by the design tokens format of the community group.",
+      "The stylelint rules that ban raw values and their options.",
+      "The syntax of registered custom properties with @property."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Cascade layers and how they order rules",
+      "why": "Most CSS bugs in shared systems come from order, not from specificity. Interviewers test this with a vendor stylesheet question.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@layer",
+      "source": "MDN"
+    },
+    {
+      "topic": "Container queries",
+      "why": "They change how you design components, because a card no longer needs to know its page.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries",
+      "source": "MDN"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "design token",
+      "meaning": "A named design decision, stored as a value that tools and code can read.",
+      "say": "We store every colour and space as a token, so a theme change edits one file."
+    },
+    {
+      "term": "semantic token",
+      "meaning": "A token named by its purpose, such as the colour of a primary action, rather than by its value.",
+      "say": "Components only read semantic tokens, so the blue can change without touching the buttons."
+    },
+    {
+      "term": "cascade layer",
+      "meaning": "A named group of CSS rules whose order is set once, so the group wins or loses as a whole.",
+      "say": "We declare the reset first and the components after it, so overrides come from a later layer."
+    },
+    {
+      "term": "specificity",
+      "meaning": "The weight a selector carries when two rules set the same property in the same layer.",
+      "say": "Two selectors can tie on specificity, so the later rule in the same layer wins."
+    },
+    {
+      "term": "container query",
+      "meaning": "A query that applies styles based on the size of a parent container.",
+      "say": "The card switches to a two-column layout because its container is wide, not because the window is."
+    },
+    {
+      "term": "CSS custom property",
+      "meaning": "A variable in CSS, written with two dashes and read with var(), that can change in any scope.",
+      "say": "Dark mode overrides the custom properties on the root, so no component needs a dark rule."
+    },
+    {
+      "term": "theming",
+      "meaning": "Changing the visual look of a system by swapping the values of its tokens.",
+      "say": "Theming is a matter of overriding one scope, not of forking the component styles."
+    },
+    {
+      "term": "component API",
+      "meaning": "The props, variants and slots that a consumer uses to change a component.",
+      "say": "The component API has three variants, and anything else needs a new component, not a new prop."
+    },
+    {
+      "term": "breaking change",
+      "meaning": "A change that makes existing consumers fail or look different without any code change on their side.",
+      "say": "Renaming a token is a breaking change, so we keep the old name as an alias for a release."
+    },
+    {
+      "term": "visual regression test",
+      "meaning": "A test that compares a screenshot with a stored image and fails on any unexpected pixel change.",
+      "say": "The visual regression suite caught the padding change in the table before it shipped."
+    },
+    {
+      "term": "min-width auto",
+      "meaning": "The default minimum size of a flex or grid item, which is at least its content size.",
+      "say": "The overflow came from min-width auto on the flex child, so I set it to zero on that item."
+    }
+  ],
+  "ai": {
+    "scenario": "A design system team wants dark mode for the Card and Table components. They want the styles changed in the tokens only, not in each component.",
+    "context": [
+      "The token file, with its naming rules",
+      "The Card and Table stylesheets and the selectors they use",
+      "The places where Card appears, such as a sidebar and a main column",
+      "What counts as a breaking change for the consuming apps"
+    ],
+    "weak": "Add dark mode to our components.",
+    "strong": "Act as a senior engineer reviewing a design system change. Do not rewrite the components.\n\nGoal: add dark mode to Card and Table by changing tokens only.\nContext: tokens.css defines raw values such as --blue-600. Card.css and Table.css read only semantic tokens such as --color-action, --color-surface and --color-text. Card appears in a sidebar and in the main column, so its layout must respond to its container, not the viewport. Some consuming apps still load one unlayered vendor stylesheet.\n\nTasks:\n1. List every hardcoded colour and every viewport media query in Card.css and Table.css, with line numbers.\n2. Propose the dark values for the semantic tokens, inside a [data-theme=\"dark\"] block in tokens.css.\n3. Name any rule that would lose to the vendor stylesheet, and say how the layer order fixes it.\n\nOutput: a diff for tokens.css, then a table with file, line, finding and fix.\nConstraints: no new token names without a note, no !important, no class name changes.\nIf a value cannot be decided from the files, write QUESTION next to that item and stop there.",
+    "why": [
+      "Listing the hardcoded values first forces the model to read the files before it proposes anything.",
+      "Naming the vendor stylesheet makes the model reason about cascade order, which is where this fails.",
+      "The constraints rule out the usual shortcuts, !important and renamed classes.",
+      "The QUESTION rule gives the model a safe way to stop when the files do not decide a value."
+    ],
+    "checks": [
+      "Did you name the components and the files they live in?",
+      "Did you say which values must stay the same?",
+      "Did you describe where the component is used, not only its look?",
+      "Did you mention the existing cascade order or a third-party stylesheet?",
+      "Did you forbid the shortcuts you do not want?",
+      "Did you tell the model what to do when the answer is unknown?"
+    ],
+    "verify": [
+      "Render Card and Table in light and dark themes and compare the screenshots with the visual regression suite.",
+      "Grep the component files for hex values and viewport media queries; the list should match the model's table.",
+      "Open the cascade panel for one element in the vendor-styled page and confirm which layer wins.",
+      "Check that every var(--...) in the diff exists in the token file."
+    ],
+    "human": [
+      "Which dark palette the brand accepts, because contrast and taste are product decisions.",
+      "Whether a new semantic token is worth its name in the system.",
+      "Whether a breaking rename is acceptable for the consumers, and when they upgrade."
+    ]
+  },
+  "find": [
+    {
+      "need": "The exact behaviour of @layer and the order it sets",
+      "how": "Read the MDN page for the at-rule, then the CSS Cascade specification for the precedence rules.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@layer",
+      "source": "MDN"
+    },
+    {
+      "need": "Whether a container query feature is supported in the browsers you target",
+      "how": "Check the compatibility table on the feature's page, then your own analytics for the browsers your users run.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries",
+      "source": "MDN"
+    },
+    {
+      "need": "How to write a visual regression test for components",
+      "how": "Follow the snapshot guide and compare the stored images in review, not in code.",
+      "url": "https://playwright.dev/docs/test-snapshots",
+      "source": "Playwright"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A brand changes its primary blue. How do you change it without touching every component?",
+      "level": "mid",
+      "listening": "You name the layer of indirection, the tokens, and you know where it stops.",
+      "answer": "Components should never hold a raw colour. The brand value lives in a raw token, and a semantic token such as the action colour points at it. Components read only the semantic token. So the change is one line in the token file, and the visual regression suite shows where the new blue lands. The limit is that some colours have a meaning that does not follow the brand, such as error red. Those need their own semantic token, even when they share a value today. If we skip that, a brand change silently recolours error states. The trade-off is one more layer to learn, which I accept because it lets a designer change the brand without a code review of two hundred files.",
+      "followups": [
+        "How do you handle a colour that must stay fixed in both themes?",
+        "What would you check before you rename the raw token?"
+      ],
+      "redflags": [
+        "Searches and replaces hex values across the repository",
+        "Cannot say why semantic tokens exist"
+      ]
+    },
+    {
+      "q": "A design system is used by twelve product teams. How do you ship a change that alters spacing without breaking them?",
+      "level": "senior",
+      "listening": "You talk about versioning, deprecation and rollout, not only the CSS.",
+      "answer": "I treat the spacing change as a versioned API change. First I classify it. A new token is additive. A changed value is a visual break even though the API did not change, so it needs a minor version, a changelog entry and screenshots of the affected components. A rename needs an alias that stays for at least one release and a codemod for consumers. Then I roll out in stages: the design system publishes a release candidate, two teams adopt it behind a branch, and their visual diffs go to the design team before the stable tag. The trade-off is speed. Careful rollout delays a fix that everyone wants, but a silent spacing change costs more trust than a late one.",
+      "followups": [
+        "How do you decide that a visual change is a breaking change?",
+        "Who signs off on a visual diff?"
+      ],
+      "redflags": [
+        "Says the system can ship breaking changes because the teams will adapt",
+        "Has no plan for consumers who pin old versions"
+      ]
+    },
+    {
+      "q": "Why does a card look wrong only inside the sidebar?",
+      "level": "mid",
+      "listening": "You reach for the container and the cascade before you reach for a media query.",
+      "answer": "A media query reads the viewport. The sidebar is narrow even when the window is wide, so the card gets the wide layout that a viewport rule gives it. A container query fixes this by reading the width of the element that holds the card, if that element declares container-type. I would check whether the wrapper has that declaration, and whether a vendor stylesheet sets the grid or the width after my layers. The fix is to move the breakpoint into a container query and confirm the card in both places on a test page.",
+      "followups": [
+        "What does container-type inline-size change?",
+        "When would you still use a viewport query?"
+      ],
+      "redflags": [
+        "Adds more viewport breakpoints for each new place the card appears",
+        "Does not check where the wrapper is"
+      ]
+    },
+    {
+      "q": "What is the difference between a semantic token and a raw token, and why does it matter for AI-written code?",
+      "level": "senior",
+      "listening": "You connect the design decision to the code review you will run on generated output.",
+      "answer": "A raw token names a value, such as a blue at a given lightness. A semantic token names a purpose, such as the colour of a primary action. The purpose survives a change of value, so the components do not need to change. This matters for AI-written code because a model will often copy a value it saw in the file rather than the purpose. The review should therefore reject any raw value or token name in a component, and check that each colour maps to a purpose the system defines. A lint rule makes that check automatic. Without it, generated code slowly grows a second design system beside the first.",
+      "followups": [
+        "Which lint rule would you write first?",
+        "How do you handle a one-off marketing colour?"
+      ],
+      "redflags": [
+        "Thinks the names are cosmetic",
+        "Trusts generated values without comparing them with the token file"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "@layer",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@layer",
+      "source": "MDN",
+      "why": "The reference for how layers are declared and how they order rules."
+    },
+    {
+      "kind": "docs",
+      "title": "CSS Cascade Module Level 5",
+      "url": "https://www.w3.org/TR/css-cascade-5/",
+      "source": "W3C",
+      "why": "The specification behind the precedence rules, for when the docs leave a case open."
+    },
+    {
+      "kind": "article",
+      "title": "Every Layout",
+      "url": "https://every-layout.dev/",
+      "source": "Every Layout",
+      "why": "Composable layout primitives built on plain CSS, with reasons for each rule."
+    },
+    {
+      "kind": "repo",
+      "title": "Primer React",
+      "url": "https://github.com/primer/react",
+      "source": "GitHub",
+      "why": "A large public design system. Read how its components expose variants and tokens."
+    },
+    {
+      "kind": "docs",
+      "title": "Visual comparisons",
+      "url": "https://playwright.dev/docs/test-snapshots",
+      "source": "Playwright",
+      "why": "How to store and review screenshot baselines for shared components."
+    }
+  ]
+}

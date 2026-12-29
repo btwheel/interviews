@@ -1,0 +1,249 @@
+{
+  "id": "cash-and-funding",
+  "summary": "Nakit ömrünü bil, sıkışmadan önce harekete geç ve her para türünün sana neye mal olduğunu anla.",
+  "signal": "Mülakatçı, hesaplayabileceğin sayıları, erken hareketi ve sulanma ile riskin net bir görünümünü dinler.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Nakit ömrü, nakdin aylık yakım hızına bölünmesidir. Yakım hızı ise çıkan para eksi giren paradır.",
+      "Para, hesaba geçene kadar senin değildir. Sözlü bir evet nakit değildir.",
+      "Borç, ödeme planına göre geri ödenmelidir. Özkaynak hiç geri ödenmez ama şirketin bir kısmını verir.",
+      "Haftalık bir tahmin, yıllık bir bütçenin gizlediği, ödeme yapamayacağın tarihleri gösterir.",
+      "Bir post-money SAFE, yatırımı kabaca tavana bölerek pay satar, sonraki sulanmadan önce."
+    ],
+    "explain": [
+      "Kendi ayaklarında durabilmek ve durmamak, kurucuların neden geç yanıt verdiği.",
+      "Hisse satmak yerine ne zaman kredi almalısın.",
+      "Para bitmeden çok önce neden fon toplamaya başlamalısın.",
+      "Birkaç erken dönem aracı birlikte sahipliğini nasıl etkiler."
+    ],
+    "lookup": [
+      "Bir SAFE ya da ön şartlar belgesinin kesin şartları.",
+      "Ülkendeki kredi taahhütleri ve kefalet kuralları.",
+      "Kamu hibe programları ve tarihleri.",
+      "Para toplamanın vergi etkileri."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Kendi ayaklarında durabiliyor musun, durmuyor musun",
+      "why": "Bu, bütün bir yılı nasıl planladığını değiştirir.",
+      "url": "https://paulgraham.com/aord.html",
+      "source": "Paul Graham"
+    },
+    {
+      "topic": "Para toplamak",
+      "why": "Aynı anda birçok yatırımcıyla neden görüştüğünü açıklar.",
+      "url": "https://paulgraham.com/fr.html",
+      "source": "Paul Graham"
+    },
+    {
+      "topic": "Bir SAFE nasıl dönüşür",
+      "why": "Erken şartlar, sonra ne kadar sahip olacağını belirler.",
+      "url": "https://www.ycombinator.com/safe",
+      "source": "Y Combinator"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "runway",
+      "meaning": "Nakit bitmeden devam edebileceğin aylar.",
+      "say": "Nakit ömrümüz altı ay, bu yüzden bu ay fon toplamaya başlıyorum."
+    },
+    {
+      "term": "burn rate",
+      "meaning": "Her ay ne kadar nakit kaybettiğin.",
+      "say": "İki işe alımdan sonra yakım hızı ayda 30.000'e çıktı."
+    },
+    {
+      "term": "default alive",
+      "meaning": "Giderler ve büyüme olduğu gibi kalırsa, para bitmeden kâra ulaşırsın.",
+      "say": "Henüz kendi ayaklarında durmuyoruz, bu yüzden ilk konum maliyetler."
+    },
+    {
+      "term": "SAFE",
+      "meaning": "Kısa bir sözleşme: şimdi para, sonra bir fiyat kuralıyla hisse.",
+      "say": "Bir SAFE ile değerleme tavanı üzerinden para topladık ve sulanmayı modelledim."
+    },
+    {
+      "term": "valuation cap",
+      "meaning": "SAFE'in hisseye dönüştüğü en yüksek şirket değeri.",
+      "say": "Değerleme tavanı, erken yatırımcının ne kadar alacağını belirler."
+    },
+    {
+      "term": "dilution",
+      "meaning": "Yeni hisseler çıkarıldığında senin payının küçülmesi.",
+      "say": "Üç SAFE'ten gelen sulanma, kurucuları beklediklerinin altına düşürdü."
+    },
+    {
+      "term": "term sheet",
+      "meaning": "Tam sözleşmeden önce ana şartların kısa listesi.",
+      "say": "Ön şartlar belgesi para değildir ve henüz başkalarıyla görüşmeyi bırakmayacağım."
+    },
+    {
+      "term": "cash forecast",
+      "meaning": "Haftalık ya da aylık beklenen girişler ve çıkışlar.",
+      "say": "Nakit tahmini dokuzuncu haftada bir açık gösteriyor."
+    },
+    {
+      "term": "bootstrapping",
+      "meaning": "Yatırımcı olmadan kendi gelirinle bir işi büyütmek.",
+      "say": "Kendi kendimize büyüyoruz, bu yüzden fiyat ve tahsilat çok önemli."
+    },
+    {
+      "term": "covenant",
+      "meaning": "Kâr gibi, bir kredide tutmak zorunda olduğun bir söz.",
+      "say": "Satışlar düşerse üçüncü çeyrekte bir kredi taahhüdünü ihlal ederdik."
+    }
+  ],
+  "ai": {
+    "scenario": "Şirketinin birkaç aylık nakdi var ve maliyetleri kesmek ile para toplamak arasında karar vermelisin.",
+    "context": [
+      "Bugünkü banka bakiyeleri",
+      "Vadesi belli açık faturalarla tarihe göre ödemeler",
+      "Büyük müşterilerin ödeme alışkanlıkları",
+      "Neyi değiştirebileceğin ve bunun ne kadar hızlı olacağı"
+    ],
+    "weak": "Nakit ömrümü nasıl uzatabilirim?",
+    "strong": "Banka bakiyem, tarihli ödemelerim ve vadesi belli açık faturalarım: [yapıştır, adlar değiştirilmiş]. Müşteri A genelde iki hafta geç öder.\n\nHer satır için bir formülle 13 haftalık bir tahmin kur. Sonra nakit ömrünü hesapla ve nakdin [sınır] değerinin altına düştüğü haftayı göster.\nÜç plan sun: fiyatı yükselt ya da tahsilatı hızlandır, maliyetleri kes, para topla. Her biri için haftalara göre nakit etkisini, işe yaramasının ne kadar süreceğini, ne ters gidebileceğini ve geri alınıp alınamayacağını yaz.\nSadece benim rakamlarımı kullan. Varsayımları [VARSAYIM] diye işaretle. Yasal ya da vergi tavsiyesi verme. Açılış bakiyesini bankayla karşılaştıracağım ve üç satırı elle kontrol edeceğim.",
+    "why": [
+      "\"Her satır için bir formül\" inanmak yerine kontrol etmeni sağlar.",
+      "\"Müşteri A geç öder\" iyimser girişleri durdurur.",
+      "\"İşe yaramak için zamanı olan üç plan\" para toplamanın kaynağının en son geldiğini gösterir.",
+      "\"Geri alıp alamayacağımız\" geri alabileceğin bir kesintiyi alamayacağından ayırır."
+    ],
+    "checks": [
+      "Banka bakiyesini ve tarihli ödemelerini verdin mi?",
+      "Vergileri ve yıllık faturaları dahil ettin mi?",
+      "Hangi müşterilerin geç ödediğini söyledin mi?",
+      "Formül istedin mi?",
+      "Her planın ne kadar hızlı işlediğini sordun mu?",
+      "Bir asgari nakit sınırı koydun mu?"
+    ],
+    "verify": [
+      "Açılış bakiyesini bankayla eşleştir.",
+      "Nakit ömrünü elle yeniden hesapla.",
+      "Vergi ödendiği bir haftayı kontrol et.",
+      "Muhasebecine hangi ödemelerin eksik olduğunu sor."
+    ],
+    "human": [
+      "Kimi ve ne zaman işten çıkaracağın.",
+      "Yatırımcılara ne söz verdiğin.",
+      "Bir kefalet gibi, kabul ettiğin kişisel risk miktarı."
+    ]
+  },
+  "find": [
+    {
+      "need": "Yaygın bir erken dönem aracı nasıl işler",
+      "how": "Yayımlayanın kendi sayfasını ve belgelerini oku.",
+      "url": "https://www.ycombinator.com/safe",
+      "source": "Y Combinator"
+    },
+    {
+      "need": "Kendi ayaklarında durup durmadığın",
+      "how": "Kısa yazıyı oku ve aritmetiği yap.",
+      "url": "https://paulgraham.com/aord.html",
+      "source": "Paul Graham"
+    },
+    {
+      "need": "Planlanacak kuruluş maliyetleri",
+      "how": "Bir kontrol listesi olarak bir devlet çalışma sayfası kullan.",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs",
+      "source": "US Small Business Administration"
+    },
+    {
+      "need": "Türkiye'de destek almanın yolları",
+      "how": "Küçük işletme destek kurumunun programlarına ve tarihlerine bak.",
+      "url": "https://www.kosgeb.gov.tr/",
+      "source": "KOSGEB"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Nakit ömrün nedir ve nasıl hesaplarsın?",
+      "level": "junior",
+      "listening": "Doğru bir toplam, yakım hızının doğru anlamıyla.",
+      "answer": "Nakit ömrü, nakdin kaç ay yettiğidir. Elimdeki nakdi, örneğin 180.000'i, aylık yakım hızına bölerim. Yakım hızı çıkan para eksi giren paradır; giderler 45.000, gelir 15.000 ise yakım hızı 30.000 ve nakit ömrü altı aydır. Ödemeler eşit dağılmadığı için bunu haftalık tahminle kontrol ederim: vergiler ve yıllık ücretler bir ayı çok daha kötü yapabilir. Sonra harekete geçeceğim bir tarih koyarım, örneğin nakit ömrü dokuz aydan azsa, böylece düzeltmek için hâlâ zamanım olur. Basit bir ortalama güvenli görünebilir, ama tek bir kötü hafta görünmez.",
+      "followups": [
+        "Gelir artarsa ne yaparsın?",
+        "Önce neyi keserdin?"
+      ],
+      "redflags": [
+        "Nakdi toplam giderlere bölüyor ve nedenini söylemiyor",
+        "Harekete geçme tarihi yok"
+      ]
+    },
+    {
+      "q": "Nakit azalıyor. İlk ne yaparsın?",
+      "level": "mid",
+      "listening": "Hız, etkisine göre sıralama ve insanlara özen.",
+      "answer": "Önce nakdin tam olarak hangi hafta biteceğini bulurum. Sonra eylemleri ne kadar hızlı nakit getirdiklerine ve geri alınıp alınamayacaklarına göre seçerim. Geç faturaların peşine düşerim, iyi müşterilerden makul bir indirimle bir yıl önceden ödeme isterim, ana hedefe hizmet etmeyen harcamaları durdururum ve tedarikçilerle vadeler hakkında konuşurum. Fiyat artışı daha uzun sürer ve dikkat ister. Para toplamak en uzun süreni alır, bu yüzden şimdi başlar ama buna güvenmem. İnsanlara dokunan kesintiler gerekirse, küçük dalgalar halinde değil, bir kez ve net olarak yaparım ve nedenini gizlemem. Ödün şu: kesinti büyümeyi yavaşlatır, bu yüzden gelir getiren şeyleri korurum.",
+      "followups": [
+        "Personele nasıl anlatırsın?",
+        "Anahtar bir tedarikçi reddederse ne olur?"
+      ],
+      "redflags": [
+        "Bir sonraki yatırımcıyı bekler",
+        "Vergileri ya da maaşları kimseye söylemeden erteler"
+      ]
+    },
+    {
+      "q": "Kredi mi yatırımcı mı, nasıl seçersin?",
+      "level": "mid",
+      "listening": "Parayı işin türüne ve riske göre eşleştirirsin.",
+      "answer": "Nakdin ne kadar öngörülebilir olduğuna ve işin ne kadar büyüyebileceğine bakarım. Kredi, düzenli siparişleri olan bir atölye gibi istikrarlı satışı olan bir işe uyar, çünkü ödemeler bellidir ve hisselerimi korurum. Gelir çok dalgalıysa tehlikeli olabilir ve kişisel bir kefalet evimi riske atar. Yatırımcı, giderlerinin çok ötesinde büyüyebilecek bir işe uyar, çünkü çoğu bahsin başarısız olacağını kabul ederler ve büyük bir getiri isterler. Bedeli hisse ve çoğu zaman karar üzerinde söz hakkıdır. Şartları bir avukatla okur ve payımı yalnızca bu turdan sonra değil, sonraki iki turdan sonra ne olacağına göre hesaplarım.",
+      "followups": [
+        "Bir banka senden ne ister?",
+        "Hangi şartları reddederdin?"
+      ],
+      "redflags": [
+        "Kredinin her zaman daha güvenli olduğunu söylüyor",
+        "Kefaletleri yok sayıyor"
+      ]
+    },
+    {
+      "q": "Bir yatırımcı daha yüksek değerleme ve sıkı kontrol şartlarıyla para teklif ediyor. Ne karar verirsin?",
+      "level": "senior",
+      "listening": "Fiyatın birçok şarttan biri olduğunu görürsün ve kötü senaryoda diğerlerinin ne değiştirdiğini test edersin.",
+      "answer": "Teklifi yalnızca değerlemeye bakarak yargılamam. Şartların üç durumda ne yaptığını modellerim: plana göre büyürüz, yavaş büyürüz ve düşük bir fiyata satmamız gerekir. Bazı şartlar yalnızca kötü senaryoda önem kazanır ve kurucuyu vuran da bu senaryodur. Yeni bir turu, bir satışı ya da beni görevden almayı kimin engelleyebileceğini sorarım. Elimdeki diğer tekliflerle karşılaştırırım ve hiç yoksa bunu kendime dürüstçe söylerim. Ödün şu: temiz şartları olan düşük fiyat, daha yüksek fiyattan daha değerli olabilir. Bir hukukçudan görüş alır ve neden seçtiğimi yazarım.",
+      "followups": [
+        "Hangi tek şartı asla kabul etmezsin?",
+        "Diğer yatırımcıları nasıl sıcak tutarsın?"
+      ],
+      "redflags": [
+        "En yüksek rakamı alır",
+        "Avukat olmadan imzalar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Default Alive or Default Dead?",
+      "url": "https://paulgraham.com/aord.html",
+      "source": "Paul Graham",
+      "why": "Nakdin ilk sorusunun en açık ifadesi."
+    },
+    {
+      "kind": "article",
+      "title": "How to Raise Money",
+      "url": "https://paulgraham.com/fr.html",
+      "source": "Paul Graham",
+      "why": "Aylarını boşa harcamadan bir para toplama sürecini yönetme üzerine tavsiyeler."
+    },
+    {
+      "kind": "docs",
+      "title": "What is a SAFE",
+      "url": "https://www.ycombinator.com/safe",
+      "source": "Y Combinator",
+      "why": "Aracı, yayımlayanların kendisi, bir hesap makinesiyle açıklar."
+    },
+    {
+      "kind": "video",
+      "title": "Kirsty Nathoo - Managing Startup Finances",
+      "url": "https://www.youtube.com/watch?v=LBC16jhiwak",
+      "source": "Y Combinator",
+      "why": "Yaygın nakit hataları ve bunları önleyen alışkanlıklar."
+    }
+  ]
+}

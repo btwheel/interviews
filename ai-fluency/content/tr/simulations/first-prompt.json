@@ -1,0 +1,135 @@
+{
+  "id": "first-prompt",
+  "kind": "design",
+  "title": "Her şeyi isteyen ve hiçbir şey bilmeyen prompt",
+  "level": "junior",
+  "minutes": 15,
+  "from": "Priya, müşteri başarısı yöneticisi",
+  "modules": [
+    "prompt-anatomy",
+    "context-engineering"
+  ],
+  "brief": "Priya, Pro müşterilerimizin yeni fiyatlarla ilgili bir çağrıya davet edilmesini istiyor. Bir meslektaşı bu prompt'u asistana göndermek üzere. Gitmeden önce neyin eksik olduğunu bul.",
+  "files": [
+    {
+      "path": "request.txt",
+      "lang": "text",
+      "code": [
+        "From: Priya, customer success",
+        "Task: invite our Pro customers to a call about the price change.",
+        "",
+        "We are changing Pro prices from 1 March. Around 40 accounts are on Pro. Most are small",
+        "shops and clinics. They are used to a personal tone, so keep it warm.",
+        "",
+        "Can you get the invitation out this week? Thanks."
+      ]
+    },
+    {
+      "path": "prompt.md",
+      "lang": "markdown",
+      "code": [
+        "You are a helpful assistant. Write an email inviting our customers to a call about the new prices.",
+        "Make it friendly and professional.",
+        "Include the date and the time of the call.",
+        "Also write the following, in this order:",
+        "- three subject lines",
+        "- the email in full",
+        "- a reminder for the day before",
+        "- ten FAQ questions with answers",
+        "- a summary of what changes for each plan",
+        "- arguments for when people push back",
+        "Keep it short."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "İsteği, sonra prompt'u oku. Sonucu kötüleştirecek her prompt satırını işaretle.",
+      "issues": [
+        {
+          "file": "prompt.md",
+          "at": "Include the date and the time of the call.",
+          "severity": "blocker",
+          "title": "Kimsenin vermediği bilgileri istiyor",
+          "why": "request.txt'de tarih, saat ve yeni fiyat yok. Asistan bunları bilemez; bu yüzden bir tarih ve saat uydurur ve davet bunlarla gider.",
+          "fix": "Çağrının tarihini, saatini ve bağlantısını ile yeni Pro fiyatını prompt'a koy. Asistana yalnızca bu bilgileri kullanmasını söyle."
+        },
+        {
+          "file": "prompt.md",
+          "at": "Write an email inviting our customers",
+          "severity": "major",
+          "title": "Hedef kitle yok",
+          "why": "\"Müşterilerimiz\" dediğin, sahip olduğumuz her hesap. request.txt yaklaşık 40 Pro hesabı, çoğunlukla küçük dükkanlar ve klinikler olduğunu söylüyor; e-posta onlara uygun olmalı.",
+          "fix": "Hedef kitleyi adlandır: çoğunlukla küçük dükkan ve klinik olan yaklaşık 40 Pro hesabı."
+        },
+        {
+          "file": "prompt.md",
+          "at": "Make it friendly and professional.",
+          "severity": "minor",
+          "title": "Ton için bir örnek yok",
+          "why": "request.txt kişisel bir ton istiyor. İki sıfat, asistana bir örnek vermiyor; sonuç genel bir mektup gibi okunacak.",
+          "fix": "Bildiğin bir müşteriye yazacağın gibi bir cümle ekle ve aynı tonda yazmasını söyle."
+        },
+        {
+          "file": "prompt.md",
+          "at": "Also write the following, in this order:",
+          "severity": "major",
+          "title": "Tek cevapta altı çıktı",
+          "why": "Cevap üç konu satırı, bir e-posta, bir hatırlatma, on SSS cevabı, bir özet ve gerekçeler içerir. E-posta, SSS ve gerekçeler onunla birlikte yazıldığı için e-posta önceden kontrol edilemez.",
+          "fix": "Önce e-postayı iste. Diğerlerini ancak e-postayı onayladıktan sonra, birer birer iste."
+        },
+        {
+          "file": "prompt.md",
+          "at": "Keep it short.",
+          "severity": "major",
+          "title": "Sınır yok",
+          "why": "Kısa bir ölçü değildir. Asistan 80 kelimenin mi 400 kelimenin mi kısa olduğunu bilemez; on SSS cevabı her uzunluğu çarpar.",
+          "fix": "Bir sayı ver: e-posta 150 kelimenin altında, her SSS cevabı 40 kelimenin altında olsun."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Bu davet için hangi bağlam en önemli?",
+      "options": [
+        {
+          "text": "Web sitesinden şirketin geçmişi ve kuruluş amacı.",
+          "verdict": "bad",
+          "why": "Bu fiyat değişikliği hakkında hiçbir gerçek eklemeden kelime ekler."
+        },
+        {
+          "text": "Geçen yılki fiyat değişikliğinden bir örnek e-posta, böylece ton net olur.",
+          "verdict": "ok",
+          "why": "Ton için iyi, ama tarih, saat ve yeni fiyatlar yine prompt'ta olmalı."
+        },
+        {
+          "text": "Yeni Pro fiyatı, çağrı tarihi, saati ve bağlantı; hepsi Priya tarafından doğrulanmış.",
+          "verdict": "best",
+          "why": "Bunlar olmadan asistan onları uydurur. Dosyalarda yoklar; Priya'dan gelmeli ve prompt'a girmeli."
+        },
+        {
+          "text": "Müşterilerin 40 adının ve e-posta adreslerinin tamamı, böylece kişisel olsun.",
+          "verdict": "bad",
+          "why": "İsimler daveti değiştirmez ve kişisel veri, ihtiyacı olmayan bir araca girmemeli."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Prompt'u kendin yaz. Önce bağlamı ver, sonra tek bir istek.",
+      "points": [
+        "Hedef kitleyi söyler: çoğunlukla küçük dükkan ve klinik olan yaklaşık 40 Pro hesabı",
+        "Gerçekleri verir: yeni Pro fiyatı, çağrı tarihi, saati ve bağlantısı",
+        "Tonu bir örnek cümleyle gösterir",
+        "Önce yalnızca e-postayı ister, başka bir şey yok",
+        "Uzunluğa bir sınır koyar"
+      ],
+      "model": "Yaklaşık 40 Pro müşterisine, çoğunlukla küçük dükkanlar ve klinikler olan, bir davet e-postası yaz. Yalnızca şu gerçekleri kullan: yeni Pro fiyatı 1 Mart'tan itibaren [yeni fiyat]; çağrı [tarih] tarihinde [saat] saatinde, bağlantı [bağlantı]. Başka hiçbir tarih, fiyat ya da vaat ekleme. Ton: sıcak ve doğrudan, şu cümle gibi: Başından beri bizimle olduğunuz için teşekkür ederiz. Yalnızca e-postayı yaz, 150 kelimenin altında, tek ve net bir konu satırıyla. Bir sonraki isteğimi beklemeden başka hiçbir şey yazma."
+    }
+  ],
+  "debrief": {
+    "strong": "Hedef kitleyi adlandırır, asistanın bilemeyeceği gerçekleri verir ve uzunluk sınırıyla tek seferde tek bir çıktı ister.",
+    "weak": "Sıfatları cilalar, asistanın tarihi doldurmasına izin verir ve tek mesajda on şey ister."
+  }
+}

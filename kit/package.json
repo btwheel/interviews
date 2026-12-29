@@ -1,0 +1,40 @@
+{
+  "name": "kit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "node tools/check.mjs",
+    "typecheck": "tsc -b",
+    "build": "npm run build:frontend && npm run build:backend && npm run build:ai-fluency && npm run build:ceo && npm run build:widget",
+    "build:frontend": "tsc -b && TRACK=frontend vite build",
+    "build:backend": "tsc -b && TRACK=backend vite build",
+    "build:ai-fluency": "tsc -b && TRACK=ai-fluency vite build",
+    "build:ceo": "tsc -b && TRACK=ceo vite build",
+    "build:widget": "tsc -b && vite build --mode widget"
+  },
+  "dependencies": {
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.44.5",
+    "codemirror": "^6.0.2",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.8",
+    "remark-gfm": "^4.0.1",
+    "sucrase": "^3.35.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}

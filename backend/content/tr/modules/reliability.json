@@ -1,0 +1,262 @@
+{
+  "id": "reliability",
+  "summary": "SLO'lar ve hata bütçeleri, deadline'lar, sınırlı retry'lar, circuit breaker'lar, load shedding ve kurtarmanın RPO ve RTO'su.",
+  "signal": "Bir mekanizma eklemeden önce güvenilirliği ölçülebilir bir söz olarak tanımlarsın. Retry'ların, korumaya çalıştığın sistemi yerle bir edebileceğini bilirsin.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Bir SLO, bir pencere boyunca bir SLI için hedeftir; hata bütçesi yüzde 100 eksi hedeftir.",
+      "30 günde yüzde 99,9, tam kesintiye yaklaşık 43 dakika izin verir.",
+      "Her biri üç denemeli üç katman, bir kullanıcı isteği için en derin servise 27 çağrı gönderebilir.",
+      "Yalnızca idempotent işlemlerde geçici hataları, ya da bir idempotency key ile retry yap.",
+      "Bir circuit breaker'ın üç durumu vardır: closed, open ve half-open.",
+      "RPO, kaybedebileceğin en fazla veri; RTO, kesintide kalabileceğin en uzun süredir."
+    ],
+    "explain": [
+      "Kullanıcıya dönük bir SLI üzerindeki bir SLO, bir CPU alarmından neden daha iyi bir alarm kuralıdır.",
+      "Deadline'ların bir çağrı zincirinde nasıl küçüldüğü ve tek başına bir timeout'un neden boşa giden işi durdurmadığı.",
+      "Load shedding'in kuyruğa almayı ne zaman yendiği ve her durumda kullanıcının ne gördüğü.",
+      "Tek bir istemci için paylaşılan bir breaker'ın sağlıklı endpoint'leri neden bloke edebildiği."
+    ],
+    "lookup": [
+      "SRE Workbook'taki çok pencereli, çok yanmalı oran (multi-burn-rate) alarm eşikleri.",
+      "HTTP client kütüphanenizin varsayılan timeout ve retry ayarları.",
+      "Veritabanı motorunuzun replikaları için belgelediği replikasyon gecikmesi sınırları.",
+      "Breaker'lar ve bulkhead'ler için dayanıklılık kütüphanenin yapılandırma anahtarları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Basamaklı arızalar",
+      "why": "Büyük kesintilerin çoğu tek bir bozuk makine değil, bir aşırı yük zinciridir; bu bölüm o zinciri takip eder.",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "source": "Google SRE book"
+    },
+    {
+      "topic": "Timeout'lar, retry'lar ve jitter'lı backoff",
+      "why": "Retry fırtınalarının aritmetiğini ve tam jitter'ın yükü neden yaydığını gösterir.",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "source": "Amazon Builders' Library"
+    },
+    {
+      "topic": "SLO'lara göre alarm kurmak",
+      "why": "Burn-rate alarmları, bütçenin ne kadar hızlı harcandığına göre nöbetçiyi uyarır; böylece ani bir kesinti de yavaş bir sızıntı da yakalanır.",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "source": "Google SRE Workbook"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "SLI",
+      "meaning": "Kullanıcının gördüğü davranışın ölçülmüş bir değeri, örneğin belirli bir gecikme sınırı içinde başarılı olan isteklerin oranı.",
+      "say": "Bizim SLI'mız bir checkout'u yalnızca 1,5 saniyenin altında başarılı olursa iyi sayar; kenarda ölçülür."
+    },
+    {
+      "term": "SLO",
+      "meaning": "Bir pencere boyunca bir SLI için hedef.",
+      "say": "SLO, otuz günde checkout'ların yüzde 99,9'unun başarılı olmasıdır ve alarmı buna göre kurarız."
+    },
+    {
+      "term": "error budget",
+      "meaning": "SLO'nun izin verdiği hata; yani yüzde 100 eksi hedef.",
+      "say": "Bu ay hâlâ hata bütçemiz var, bu yüzden riskli sürüm salı günü çıkabilir."
+    },
+    {
+      "term": "retry storm",
+      "meaning": "Zaten başarısız olan bir servisin yükünü katlayan bir retry patlaması.",
+      "say": "Her istemci aynı takvimde retry yaptığı için kesinti bir retry fırtınasına dönüştü."
+    },
+    {
+      "term": "jitter",
+      "meaning": "Birçok istemcinin aynı anda hareket etmemesi için bir gecikmeye eklenen rastgele değişim.",
+      "say": "Backoff'a tam jitter ekledik; böylece retry'lar dalgalar hâlinde değil yayılarak gelir."
+    },
+    {
+      "term": "circuit breaker",
+      "meaning": "Bir bekleme süresi boyunca başarısız bir bağımlılığa yapılan çağrıları durduran bir bileşen.",
+      "say": "Art arda timeout'lardan sonra breaker açılır; böylece checkout beklemek yerine hızlı başarısız olur."
+    },
+    {
+      "term": "bulkhead",
+      "meaning": "Her bağımlılık için ayrı bir kaynak havuzu; böylece tek bir yavaş bağımlılık bütün thread'leri kullanamaz.",
+      "say": "Her downstream kendi bağlantı havuzunu alır; bu, tek bir yavaş servise karşı bir bulkhead görevi görür."
+    },
+    {
+      "term": "load shedding",
+      "meaning": "Fazla istekleri erken reddetmek, genellikle 503 ya da 429 ile; geri kalanı sağlıklı tutmak için.",
+      "say": "Aşırı yükte önce düşük öncelikli trafiği bırakırız ve checkout'un yanıt vermesini sürdürürüz."
+    },
+    {
+      "term": "deadline",
+      "meaning": "Bir isteğin bitmesi gereken mutlak zaman; her çağrıya aktarılır.",
+      "say": "Deadline isteğle birlikte gider; böylece kullanıcı vazgeçtikten sonra ödeme çağrısı çalışmaz."
+    },
+    {
+      "term": "graceful degradation",
+      "meaning": "Kritik olmayan bir parça başarısız olduğunda, azaltılmış ama faydalı bir yanıt sunmak.",
+      "say": "Öneriler başarısız olduğunda ürün sayfası yine fiyat ve satın alma düğmesiyle yüklenir."
+    },
+    {
+      "term": "RPO",
+      "meaning": "Kabul edilebilir en fazla veri kaybı, zamana göre ölçülür.",
+      "say": "Siparişler için RPO'muz beş dakika; bu yüzden replikasyon gecikmesi bunun altında kalmalı."
+    },
+    {
+      "term": "RTO",
+      "meaning": "Bir arızadan sonra servisi geri getirmek için kabul edilebilir en uzun süre.",
+      "say": "Ödemeler için RTO bir saat; bu da sıcak bir standby'a ihtiyacımız olup olmadığını belirler."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir checkout servisi pricing, inventory ve payments'ı çağırır. Yük altında p99 gecikmesi yükselir ve kullanıcılar timeout görür. Gelecek sprint için bir güvenilirlik değişikliği istiyorsun ve bunu bir asistana taslak olarak yazdıracaksın.",
+    "context": [
+      "SLO ve SLI'nın tam tanımı, ölçüldüğü yer dahil",
+      "Çağrı grafiği; her çağrının timeout ve retry ayarıyla birlikte",
+      "Hangi işlemlerin idempotent olduğu, hangilerinin idempotency key gerektirdiği",
+      "İş birimiyle kararlaştırılmış kurtarma hedefleri, RPO ve RTO olarak",
+      "Mevcut tepe trafik ve her servisin kapasitesi"
+    ],
+    "weak": "Checkout'umuz yük altında kararsız. Daha güvenilir olması için retry ve timeout ekle.",
+    "strong": "Bir güvenilirlik değişikliğinin gözden geçiricisi gibi davran. İstemediğim mekanizmaları ekleme.\n\nServis: checkout API; pricing, inventory ve payments'ı HTTP üzerinden çağırıyor.\nSLO: checkout isteklerinin yüzde 99,9'u 1,5 sn'den kısa sürede başarılı olmalı; 30 günlük pencere; kenarda ölçülür.\nMevcut ayarlar: istemci timeout'u 5 sn, her hatada 3 retry, breaker yok, deadline başlığı yok.\nKısıtlar: payments, istek bir idempotency key taşımadıkça idempotent değildir. Inventory 30 sn boyunca cache'ten okunabilir.\n\nGörevler:\n1. Bir checkout isteğini takip et ve kullanıcının beklediğinden daha uzun bekleyebileceği her noktayı adlandır.\n2. Her nokta için şu listeden bir mekanizma öner: deadline, jitter'lı sınırlı retry, circuit breaker, load shedding, azaltılmış yanıt. Tam ayarı ve kullanıcının göreceği durumu ver.\n3. Retry'ın güvensiz olduğu her çağrıyı ve önce neyin değişmesi gerektiğini adlandır.\n4. Her mekanizmanın çalıştığını kanıtlayan bir staging testi ver: hangi arızanın enjekte edileceğini ve hangi sonucun beklendiğini yaz.\n\nAçıklamamda bir sayı eksikse, tahmin etmek yerine sor. Bir hız kazancını tahmin etme.",
+    "why": [
+      "Mevcut SLO ve ayarlar, modelin genel tavsiye vermek yerine gerçek açığı akıl yürütmesini sağlar.",
+      "\"Kullanıcının beklemesinden daha uzun bekleyebileceği her noktayı adlandır\" ifadesi, modelin 5 sn'lik timeout'u 1,5 sn'lik hedefle karşılaştırıp retry çarpanını bulmasını sağlar.",
+      "\"İstemediğim mekanizmaları ekleme\" ifadesi, modelin bildiği her kalıbı eklemesini durdurur.",
+      "Güvensiz retry sorusu idempotency'yi hedefler; bir retry'ın çift ücretlendirmeye yol açmasının olağan yoludur bu."
+    ],
+    "checks": [
+      "SLO'yu SLI'si, pencere ve ölçüm yeriyle birlikte yazdın mı?",
+      "Zaten var olan her timeout ve retry'ı listeledin mi?",
+      "Hangi işlemlerin idempotent olduğunu söyledin mi?",
+      "Her bekleme noktası için bir mekanizma istedin mi, seçenek listesi değil?",
+      "Her mekanizma için staging'de bir arıza testi istedin mi?",
+      "Modele eksik sayıları tahmin etmek yerine sormasını söyledin mi?"
+    ],
+    "verify": [
+      "Tüm katmanlarda bir isteğin en kötü deneme sayısını say ve sonucu retry bütçenle karşılaştır.",
+      "Yavaş bir checkout'un izini oku ve deadline'ın pricing, inventory ve payments'a ulaştığını doğrula.",
+      "Staging'de inventory'ye 2 sn gecikme enjekte et ve breaker'ın açıldığını, checkout'un tasarlandığı gibi azaldığını kontrol et.",
+      "Aynı idempotency key ile iki ödeme isteği gönder ve yalnızca bir çekimin oluşturulduğunu doğrula.",
+      "Aynı yük testini değişiklikten önce ve sonra çalıştır; aynı istek hızında başarı oranını karşılaştır."
+    ],
+    "human": [
+      "İşletmenin kabul ettiği azaltılmış yanıt hangisi; örneğin cache'lenmiş bir fiyat ya da gizlenmiş bir öneri bloğu.",
+      "Siparişler için RPO ve RTO; replikasyon maliyetinin ne kadarının haklı olduğunu belirler.",
+      "Flash satış sırasında daha yüksek bir hata oranı kabul edilebilir mi ve bu ödünü kim onaylar?"
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir retry, durum kodlarını ve idempotent metodları nasıl ele almalı",
+      "how": "Metodlar ve durum kodları bölümlerini oku; geçici bir durumu anlatan yanıtları işaretle.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF RFC 9110"
+    },
+    {
+      "need": "SLO'lar ve hata bütçeleri nasıl tanımlanır",
+      "how": "SLO bölümünü oku ve SLI ile hata bütçesinin tanımlarını kendi cümlelerinle yaz.",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "source": "Google SRE book"
+    },
+    {
+      "need": "Bir istemci kütüphanesi deadline'ları nasıl yayar",
+      "how": "Kütüphanenin deadline ve iptal üzerine kendi rehberini oku, sonra varsayılan değerlerini kaynak kodda kontrol et.",
+      "url": "https://grpc.io/docs/guides/deadlines/",
+      "source": "gRPC"
+    },
+    {
+      "need": "Bir circuit breaker'ın durumları ve kuralları",
+      "how": "Kalıp açıklamasını oku ve durumlarını breaker kütüphanenin ayarlarıyla karşılaştır.",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+      "source": "Microsoft Azure Architecture Center"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir servis yük altında timeout'a düşüyor. Önce neyi değiştirirsin?",
+      "level": "mid",
+      "listening": "Bir mekanizma eklemeden önce nedeni bulursun ve yükseltmeyi kaldıran değişiklikle başlarsın.",
+      "answer": "Önce yavaşlığın nereye gittiğini bilmek isterim. Yavaş bir isteği izlerim ve her çağrıyı timeout'u, retry'ları ve bekleme süresiyle listelerim. Çoğu zaman sorun yavaş bağımlılığın kendisi değil, kendi retry'larımdır; bunlar yükü çarpar ve kuyruğu dolu tutar. Bu yüzden en ucuz, yükseltmeyi kaldıran değişiklikle başlarım: tek bir retry katmanı, jitter'lı backoff ve zincire aktarılan bir deadline. Sonra bağımlılığın bir circuit breaker'a ihtiyacı olup olmadığına ve kuyruk büyüdüğünde servisin yük atması gerekip gerekmediğine bakarım. Her şeyi bir anda eklemem. Her değişikliğe arızayı enjekte eden bir test koyarım, böylece etkisini görürüm. Ödün şu: hızlı başarısız olmak hataları daha erken döndürür ve bu olduğunda kullanıcıların ne göreceğine ürün karar vermelidir.",
+      "followups": [
+        "Timeout değerini nasıl seçersin?",
+        "Bilerek daha yüksek bir hata oranını ne zaman kabul edersin?"
+      ],
+      "redflags": [
+        "İlk çözüm olarak retry ekler",
+        "Bir neden olmadan her yerde tek bir timeout koyar"
+      ]
+    },
+    {
+      "q": "Retry'ların bir kesintiye yol açmasını nasıl engellersin?",
+      "level": "senior",
+      "listening": "Retry'ların yükü katladığını bilir ve onları sınırlayabilirsin.",
+      "answer": "Retry geçici hatalara yardımcı olur, ama çok çağıran aynı anda retry yaptığında tehlikelidir. Üç katmanda üçer deneme, bir kullanıcı isteği için 27 çağrı gönderebilir; bu yüzden ilk kural, retry'ı yalnızca bir katmanda yapmaktır. İkincisi, zamanda yayılması için tam jitter'lı backoff. Üçüncüsü bir bütçe: örneğin retry'lar en fazla yüzde 10 ekstra yük ekleyebilir ve bunu istemci uygular. Ayrıca idempotency'yi kontrol ederim, çünkü zaten uygulanmış bir yazmanın retry'ı bir kopya yaratır. Ödün şu: bir bütçe, sabır gösteren bir retry'ın hizmet edebileceği bazı istekleri başarısız kılabilir. Alternatif her şeyi yerle bir eden bir fırtına olduğunda bu doğru seçimdir.",
+      "followups": [
+        "Bir ödeme çağrısını retry için güvenli nasıl yaparsın?",
+        "Retry bütçesi kodunda nerede yaşar?"
+      ],
+      "redflags": [
+        "Her hatayı retry eder",
+        "Retry'ların her zaman güvenilirliği artırdığını söyler"
+      ]
+    },
+    {
+      "q": "Hata bütçesi nedir ve kim kullanır?",
+      "level": "mid",
+      "listening": "Güvenilirliği, ürün ve mühendisliğin önceden kabul ettiği ortak bir kurala çevirirsin.",
+      "answer": "Hata bütçesi, SLO'nun izin verdiği hatadır. Hedef 30 günde yüzde 99,9 ise bütçe isteklerin yüzde 0,1'i, ya da yaklaşık 43 dakikalık tam kesinti olur. Güvenilirliği ortak bir karara çevirir. Bütçe kaldıkça ekip riskli değişiklikleri yayımlayabilir. Bütçe tükendiğinde özellik işi bekler ve bütçe toparlanana kadar istikrar öncelik olur. Ürün ve mühendislik bu kuralı önceden kabul eder; böylece tartışma her olayda değil bir kez yapılır. Ödün şu: SLI, kullanıcının hissettiklerini yansıtmalı. Bir sağlık uç noktasında ölçülen bütçe, checkout başarısız olurken yeşil kalabilir.",
+      "followups": [
+        "Bütçe ilk haftada tükenirse ne yaparsın?",
+        "SLO hedefine kim karar verir?"
+      ],
+      "redflags": [
+        "Bütçeyi tam olarak tutturulacak bir sayı gibi ele alır",
+        "SLI'nin nasıl ölçüldüğünü açıklayamaz"
+      ]
+    },
+    {
+      "q": "Bir müşteri yüzde 99,999 erişilebilirlik ister. Nasıl yanıt verirsin?",
+      "level": "senior",
+      "listening": "Bir sayıyı kabul etmek yerine tasarıma çevirir ve maliyetini hesaplarsın.",
+      "answer": "Müşterinin neyi korumaya çalıştığını sorarım. Beş dokuz, yılda yaklaşık 5 dakika kesinti izni verir; normal bir deploy süreci olan tek bir bölge bunu önemli bir tasarım olmadan garanti edemez. İsteği maliyetine çeviririm: çok bölgeli veri replikasyonu, otomatik failover ve servisi hiç kapatmayan bir deploy süreci. Sonra bu maliyeti bir kesintinin değeriyle karşılaştırır ve kademeler öneririm. Örneğin çoğu trafik için yüzde 99,9, tek bir kritik yol için kendi tasarımıyla daha yüksek bir hedef. Ödün, her ekstra dokuzun maliyeti ve karmaşıklığı artırması ve arızaları daha zor yerlere, örneğin test edilmesi gereken failover yoluna taşımasıdır.",
+      "followups": [
+        "Bir failover'ı nasıl test edersin?",
+        "Yığının hangi parçası erişilebilirliği en sık sınırlar?"
+      ],
+      "redflags": [
+        "Tasarım olmadan sayıyı kabul eder",
+        "Failover'ın maliyetini yok sayar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "book",
+      "title": "Site Reliability Engineering",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "source": "Google",
+      "why": "SLO'ların, hata bütçelerinin ve aşırı yük yönetiminin arkasındaki referans metin; internette ücretsiz okunur."
+    },
+    {
+      "kind": "article",
+      "title": "Timeouts, retries and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "source": "Amazon Builders' Library",
+      "why": "Retry fırtınalarının aritmetiğini ve jitter'ın yükü neden yaydığını ele alır."
+    },
+    {
+      "kind": "article",
+      "title": "Addressing Cascading Failures",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "source": "Google",
+      "why": "Tek bir aşırı yüklü servisin çağıranlarını nasıl aşağı çektiğini gösterir."
+    },
+    {
+      "kind": "docs",
+      "title": "RFC 9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF",
+      "why": "Hangi metodların güvenli ve idempotent olduğunu, durum kodlarının nasıl davrandığını tanımlar."
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "quiz": [
+    {
+      "id": "security-governance-q1",
+      "q": "A reporting job only needs to read the curated schema. Which role design follows least privilege?",
+      "options": [
+        "Connect as the table owner, because it already has every right the job might need",
+        "A login role that is a member of a read-only group role with SELECT on the curated schema only",
+        "A superuser login, so the job never fails on a missing grant",
+        "One shared application role with INSERT and UPDATE, reused by every job"
+      ],
+      "answer": 1,
+      "explain": "A login role that inherits only a narrow group role gets exactly the rights the job needs. It has no access to raw data and no write access. The owner and the superuser skip the controls this lesson builds. A shared writable role lets any job change data it only needs to read.",
+      "concept": "Least privilege and roles"
+    },
+    {
+      "id": "security-governance-q2",
+      "q": "RLS is enabled on deposits with a policy that compares user_id to NULLIF(current_setting('app.user_id', true), '')::bigint. A request forgets to call set_config. What does the role see?",
+      "options": [
+        "Every row, because a missing setting disables the policy",
+        "An error, because current_setting fails when the setting is missing",
+        "Only the rows where user_id is NULL",
+        "Zero rows and no error, because the comparison with NULL is never true"
+      ],
+      "answer": 3,
+      "explain": "With the two-argument form and missing_ok set to true, current_setting returns NULL when the setting is missing. The comparison then gives NULL, and the policy treats NULL as no match. So the role sees nothing. Default deny protects the data, but the feature still breaks. The application should fail the request on purpose.",
+      "concept": "Row-level security"
+    },
+    {
+      "id": "security-governance-q3",
+      "q": "Support staff need the last four digits of an IBAN and nothing else from the column. Which approach fits?",
+      "options": [
+        "A view that computes the masked value, created with security_barrier, with SELECT granted on the view only",
+        "A column grant on iban, with the application trimming the value in code",
+        "A table grant on deposits, with the column hidden in the user interface",
+        "Encrypt the column and give every support user the decryption key"
+      ],
+      "answer": 0,
+      "explain": "The view computes the mask in the database. So the full value never leaves the database. The grant on the view keeps the base table out of reach. Trimming in application code or hiding in the UI still leaves the full value readable by any query. Sharing the decryption key gives every user the full value.",
+      "concept": "Column masking and PII"
+    },
+    {
+      "id": "security-governance-q4",
+      "q": "A pod needs to call Bedrock. Why is IRSA a better fit than a static AWS access key stored in a Secret?",
+      "options": [
+        "IRSA is faster, because it skips the TLS handshake with STS",
+        "IRSA removes the need for IAM policies on the role",
+        "IRSA stores the key inside Vault, so the pod never sees it",
+        "The pod gets short-lived STS credentials through its service account, so there is no long-lived key to leak or rotate by hand"
+      ],
+      "answer": 3,
+      "explain": "IRSA swaps a service account token for temporary credentials. Those credentials expire on their own. A leaked credential stops working soon after. Nobody has to rotate a key by hand in each cluster. IRSA still needs IAM policies. It does not speed up TLS. It does not store anything in Vault.",
+      "concept": "IRSA versus static keys"
+    },
+    {
+      "id": "security-governance-q5",
+      "q": "A teammate says Kubernetes Secrets are encrypted, so RBAC on them is unnecessary. What is the correct response?",
+      "options": [
+        "Agree, because Kubernetes encrypts every Secret by default with no extra setup",
+        "Base64 is an encoding, not encryption, so restrict get and list with RBAC and enable encryption at rest for etcd",
+        "Move the value into the container image, which is safer than a Secret",
+        "Store the value in the Helm values file in Git, where access is reviewed"
+      ],
+      "answer": 1,
+      "explain": "A Kubernetes Secret stores its value in base64. Anyone who can read the object can read the value. RBAC limits who can read it. Encryption at rest protects the stored data. Putting the value in an image or in Git spreads it further. It also cannot be rotated without a rebuild.",
+      "concept": "Secrets flow with Vault"
+    },
+    {
+      "id": "security-governance-q6",
+      "q": "The application writes an audit row for each read, but an engineer with direct database login runs an export that never appears in the log. Which fix closes the gap?",
+      "options": [
+        "Increase the verbosity of the application logger",
+        "Trust the application log, because the engineer is internal and has no reason to bypass it",
+        "Add database-side auditing such as pgaudit and ship its logs to a store the application cannot edit",
+        "Delete old audit rows regularly to save space in the database"
+      ],
+      "answer": 2,
+      "explain": "An application log only sees queries that pass through the application. Database-side auditing records statements from any login. Shipping the logs to a separate store stops the application or an operator from editing them quietly. More logging detail does not help with a path the application never sees.",
+      "concept": "Audit logging"
+    },
+    {
+      "id": "security-governance-q7",
+      "q": "Which change makes an analytics role read-only for every session without any application code change?",
+      "options": [
+        "Pass a read-only flag in each connection string",
+        "Run SET SESSION default_transaction_read_only = on as the first query in each request",
+        "ALTER ROLE agent_ro SET default_transaction_read_only = on",
+        "Write a runbook page that tells engineers to use read-only sessions"
+      ],
+      "answer": 2,
+      "explain": "A role-level setting applies to every session of that role. That includes sessions the application did not set up. A connection string flag only works if each caller remembers it. A per-request SET only works if the code runs. A runbook is advice, not enforcement.",
+      "concept": "Secure defaults"
+    },
+    {
+      "id": "security-governance-q8",
+      "q": "A developer keeps full customer prompts in spend logs for 90 days. What is the correct framing for the review?",
+      "options": [
+        "It is a personal-data retention decision that the company's legal and privacy staff should review, not a settled engineering fact",
+        "It is compliant, because the logs are internal and access is limited to engineers",
+        "It is unlawful under KVKK, so the logs must be deleted immediately without review",
+        "It is fine if the prompts are hashed, so no review is needed"
+      ],
+      "answer": 0,
+      "explain": "Whether a retention period and a purpose are allowed under KVKK is a legal question. The engineer may not have all the facts. Internal access and hashing do not settle it. This lesson cannot prove that it is unlawful either. So the right step is to raise it with the people who own the answer.",
+      "concept": "Privacy law context"
+    }
+  ],
+  "interview": [
+    {
+      "id": "security-governance-i1",
+      "level": "warm-up",
+      "q": "What is least privilege, and how would you apply it to a reporting service?",
+      "keyPoints": [
+        "Each principal gets only the rights its job needs, and nothing by default",
+        "Use a dedicated login role that inherits a read-only group role",
+        "Grant on the curated schema or views, never on raw tables or owner accounts",
+        "Review grants when a job's scope changes"
+      ],
+      "strongAnswer": "Least privilege means each principal gets only the rights its job needs. For a reporting service, I would create a login role for that service. I would make it a member of a read-only group role. The group role gets SELECT on the curated schema and nothing else. It has no raw tables, no writes and no ownership. I would not connect the service as the table owner or as a superuser. Both skip the controls the platform depends on. When the report's scope changes, the grant changes in a reviewed migration. That keeps the access history easy to read.",
+      "followUps": [
+        "How would you check that the reporting role cannot read raw tables?",
+        "What happens to the job when someone adds a new curated table?"
+      ],
+      "mistakes": [
+        "Using one shared application role with broad write access for every job",
+        "Connecting reports as the table owner because it is the easiest way to avoid permission errors"
+      ]
+    },
+    {
+      "id": "security-governance-i2",
+      "level": "core",
+      "q": "How does row-level security decide which rows a user sees, and what is a common mistake when using it?",
+      "keyPoints": [
+        "A policy with USING filters rows for SELECT, UPDATE and DELETE",
+        "A policy with WITH CHECK limits the rows an INSERT or UPDATE may write",
+        "Without a matching policy, a non-owner sees zero rows",
+        "Owners bypass the policy unless FORCE ROW LEVEL SECURITY is set, and superusers always bypass it",
+        "The user identity is set per transaction with set_config and never taken from the request body"
+      ],
+      "strongAnswer": "Row-level security adds a filter that the database applies to every query. A USING expression limits which rows SELECT, UPDATE and DELETE can see. A WITH CHECK expression limits what an INSERT or UPDATE can write. If RLS is on and no policy applies to the role, that role sees no rows. The common mistake is forgetting that the table owner skips policies unless FORCE is set. So migrations and admin jobs can read everything, and nobody notices. The second mistake is taking the user id from the request body. I would set the id from the verified session with set_config inside the transaction. Then a pooled connection cannot carry a previous user's value.",
+      "followUps": [
+        "What changes when the same connection serves two users in a row?",
+        "How would you test that a policy actually works?"
+      ],
+      "mistakes": [
+        "Assuming RLS protects against a table owner's queries without FORCE",
+        "Passing the user id from the client and trusting it"
+      ]
+    },
+    {
+      "id": "security-governance-i3",
+      "level": "core",
+      "q": "How do secrets get into a pod, and how would you rotate them without a code deploy?",
+      "keyPoints": [
+        "Vault is the source of truth, synced into a Kubernetes Secret in the right namespace",
+        "The pod reads the value from an environment variable or a mounted file, never from the image",
+        "Rotation happens in Vault, the sync updates the Secret, and the pods re-read it",
+        "Prefer short-lived credentials such as IRSA over long-lived static keys where the provider supports it",
+        "The Kubernetes Secret itself is protected by RBAC and encryption at rest"
+      ],
+      "strongAnswer": "I would keep the source of truth in Vault. I would sync each value into a Kubernetes Secret in the namespace of the service that needs it. The pod reads the value from an environment variable. The chart refers to the Secret by name and does not contain the value. Rotation happens in Vault. I write the new value, the sync updates the Secret, and the pods pick it up on restart or re-read. Where the provider supports it, I would avoid a stored key. I would use IRSA, so the pod gets temporary credentials from its service account. A Kubernetes Secret is only base64-encoded. So I would restrict who can read it with RBAC and enable encryption at rest.",
+      "followUps": [
+        "How do you confirm a rotated secret reached every running pod?",
+        "When would you still need a static key?"
+      ],
+      "mistakes": [
+        "Putting the secret in the image or in a Git-tracked values file",
+        "Treating a Kubernetes Secret as encrypted by default"
+      ]
+    },
+    {
+      "id": "security-governance-i4",
+      "level": "core",
+      "q": "How would you build an audit trail for data access that the application cannot silently skip?",
+      "keyPoints": [
+        "Record the actor, the subject, a statement fingerprint and the row count for each sensitive read",
+        "Write the audit row in the same transaction as the read",
+        "Add database-side auditing so direct logins are also recorded",
+        "Ship audit logs to a store the application cannot edit, with the application granted INSERT only",
+        "Alert on unusual volume per actor, and review the logs on a schedule"
+      ],
+      "strongAnswer": "I would record each sensitive read. The record holds the actor, the subject user, a fingerprint of the statement and the row count. I would write that row in the same transaction as the read. Then a failed audit write also fails the read. An application log still misses direct database logins. So I would add database-side auditing, such as the pgaudit extension, for the sensitive schemas. The logs go to a store the application cannot edit. The application role gets INSERT on its audit table and nothing else. The database logs leave the database host. Last, I would alert on unusual row counts per actor. An audit trail that nobody reads does not detect anything.",
+      "followUps": [
+        "Why store a fingerprint of the query instead of the text?",
+        "What do you do when the audit volume is too high to keep?"
+      ],
+      "mistakes": [
+        "Logging only in application code and assuming that covers every access path",
+        "Giving the application delete rights on its own audit table"
+      ]
+    },
+    {
+      "id": "security-governance-i5",
+      "level": "deep",
+      "q": "Design data access for an AI agent that answers customer questions about deposits, assuming a prompt injection can reach the model.",
+      "keyPoints": [
+        "The model is untrusted for access decisions; the database and tool middleware enforce the rules",
+        "The agent uses a read-only role limited to a masked view, with RLS keyed to the verified user session",
+        "Tool calls are validated against a schema and an allow-list before execution, and the result is sanitised before the model sees it",
+        "Every query is audited with the caller and the agent identity, and sensitive columns never leave the database",
+        "Prompts and responses retained for audit have a defined retention period and an owner",
+        "Failure handling blocks the call by default when any check fails"
+      ],
+      "strongAnswer": "I would assume injected text can steer the model. So the model makes no access decisions. The agent connects as a read-only role. That role reads a masked view. Row-level security filters the rows by the verified user session that the harness sets. The model cannot change that session. Each tool call passes through one middleware path. The path checks its arguments, applies the allow-list and cleans the result before the model sees it. If any check fails, the call is blocked by default. Every query is audited with the user and the agent identity. Full prompts kept for audit get a set retention period and an owner. They can contain personal data. A failing check must block the call.",
+      "followUps": [
+        "What would the attacker try first, and which control stops it?",
+        "How would you test the injection path before launch?"
+      ],
+      "mistakes": [
+        "Relying on the system prompt to refuse unsafe requests",
+        "Passing raw database results to the model without filtering sensitive columns"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Lock a table down for two roles",
+    "steps": [
+      "Run the RLS block from the lesson as a superuser on a local PostgreSQL 16 database, with at least two users and three rows each",
+      "Start a transaction, run SET LOCAL ROLE app_api and set_config for user 42, and confirm that only user 42 rows are returned",
+      "Repeat the read without set_config and confirm that zero rows are returned with no error",
+      "Run the INSERT for user 7 under the same role and confirm the row-level security error",
+      "Create the masked view from the second block, grant SELECT on the view to support_ro, and confirm that a direct SELECT on app.deposits fails",
+      "Run the psql commands \\dp app.deposits and \\dv+ analytics.deposits_masked and record the owners and grants"
+    ],
+    "evidence": "Paste the outputs of steps 2 to 6: the rows for user 42, the zero-row result, the row-level security error text, the permission error for the direct select, and the grant listings"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "id": "prompt-anatomy",
+  "summary": "Güçlü bir prompt'un parçaları, her birinin çıktıyı neden değiştirdiği ve aynı anda tek bir değişkeni ayarlayarak nasıl yineleme yapılacağı.",
+  "signal": "Bir prompt'u parçalarından kurarsın, her seferinde bir parçayı değiştirirsin ve prompt'undaki her satırın neden orada olduğunu söyleyebilirsin.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "İşe yarar bir prompt; hedefi, bağlamı, kısıtları, çıktı biçimini ve modelin kendi taslağında çalıştırması gereken kontrolü belirtir.",
+      "Etiketler ya da üç tırnak gibi sınırlayıcılar, talimatlarını yapıştırılan malzemeden ayırır; böylece model kaynak metni talimat sanmaz.",
+      "'Sen bir bordro analistisin' gibi bir rol satırı çoğunlukla tonu ve kelime dağarcığını değiştirir; doğruluğa pek katkı sağlamaz.",
+      "İyi seçilmiş iki ya da üç az örnekli örnek, bir formatı çoğu zaman bir paragraftan daha iyi anlatır; ama model onların ifadesini kopyalar.",
+      "İstekte boşluklar varsa modelden önce açıklayıcı sorular sormasını istemek yardımcı olur; ama bir tur daha ekler.",
+      "Her testte tek bir değişken değiştirmek, prompt'un hangi parçasının değişikliğe yol açtığını gösterir."
+    ],
+    "explain": [
+      "Bir kısıtın, düz bir emir yerine bir nedeniyle birlikte bir kural olarak neden daha iyi çalıştığı.",
+      "Az örnekli örneklerin ne zaman yardımcı olduğu ve ne zaman çıktının örnekleri fazla yakından kopyalamasına yol açtığı.",
+      "Kaçınılması gerekenlerin listesinin, bunun yerine ne yapılacağını söylemekten neden daha az işe yaradığı.",
+      "Sabit bir çıktı biçimi istemenin, belirli bir üslup istemekten ne zaman daha iyi olduğu."
+    ],
+    "lookup": [
+      "Her satıcının önerdiği sistem prompt'u ve tool-use sözdizimi; bunlar sürümler arasında değişir.",
+      "Her ürünün prompt uzunluk sınırı.",
+      "Her satıcının rehberindeki resmi örnek prompt'lar ve tam kullandıkları ifadeler.",
+      "Belirli bir görevde, belirli bir prompt tekniğinin kıyaslama sonuçları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Prompt mühendisliği teknikleri",
+      "why": "Sıfır örnekli, az örnekli ve diğer yöntemlerin yapılandırılmış bir özeti; her birinin ödünleriyle.",
+      "url": "https://www.promptingguide.ai/techniques",
+      "source": "Prompt Engineering Guide"
+    },
+    {
+      "topic": "Prompt mühendisliğine genel bakış",
+      "why": "Satıcının yapı, örnekler ve netlik üzerine kendi tavsiyesi; böylece model üreticisinin neyi beklediğini görürsün.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "source": "Anthropic docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "goal",
+      "meaning": "Çıktının amacı ve onu kullanan okuyucu.",
+      "say": "Hedefi önce belirtirim, çünkü bir avukat için bir özet ile bir satış ekibi için olan özet farklı gerçekler ister."
+    },
+    {
+      "term": "constraint",
+      "meaning": "Çıktının uyması gereken bir sınır, örneğin kelime sayısı ya da neyin vaat edilebileceğine dair bir kural.",
+      "say": "Kısıt şu: cevap politikanın ötesinde bir geri ödeme vaat etmemeli ve politika metnini veririm."
+    },
+    {
+      "term": "delimiter",
+      "meaning": "Talimatları yapıştırılan malzemeden ayıran etiketler ya da tırnak gibi bir işaret.",
+      "say": "Müşteri e-postasını etiketlere sarıyorum; böylece model onu talimat değil veri olarak okur."
+    },
+    {
+      "term": "role prompt",
+      "meaning": "Modelden bir meslek ya da bakış açısı üstlenmesini isteyen bir satır.",
+      "say": "Rol prompt'u kelime dağarcığını belirler, ama neyin doğru olduğuna yine politika metni karar verir."
+    },
+    {
+      "term": "zero-shot",
+      "meaning": "Hiç örnek içermeyen, yalnızca talimata dayanan bir prompt.",
+      "say": "Basit bir yeniden yazım için sıfır örnekli bir prompt yeterlidir; örnekler yalnızca gürültü ekler."
+    },
+    {
+      "term": "few-shot",
+      "meaning": "Girdinin ve çıktının birkaç işlenmiş örneğini içeren bir prompt.",
+      "say": "Ticket biçimimizle tam olarak eşleşmesi için iki az örnekli örnek ekledim."
+    },
+    {
+      "term": "output format",
+      "meaning": "Cevabın şekli, örneğin bir tablo, bir liste ya da bir kelime sınırı.",
+      "say": "Her taslağı bir bakışta karşılaştırabileyim diye sabit sütunlu bir tablo istedim."
+    },
+    {
+      "term": "success check",
+      "meaning": "Modelin ya da senin çıktıya uyguladığın, kabul edilebilir olup olmadığına karar veren bir test.",
+      "say": "Başarı kontrolü: her geri ödeme iddiası politikadaki bir satırla eşleşmeli."
+    },
+    {
+      "term": "system prompt",
+      "meaning": "Ürün ya da geliştirici tarafından mesajlarından önce modele verilen kalıcı talimatlar.",
+      "say": "Ürünün sistem prompt'u tonu belirler, bu yüzden benim isteğim yalnızca görevi tarif etmelidir."
+    },
+    {
+      "term": "iteration",
+      "meaning": "Bir prompt'un bir parçasını değiştirip aynı girdide yeniden çalıştırarak etkisini görmek.",
+      "say": "Sayısı uydurulmuş rakamı hangi değişikliğin düzelttiğini bileyim diye tonu değil kısıtları yineledim."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir abonelik uygulaması için bir geri ödeme şikâyetine müşteri desteği cevabı yazman gerekiyor. Cevap doğru, sakin ve politika içinde olmalı. Elinde politika metni ve müşterinin mesajı var.",
+    "context": [
+      "Geri ödeme politikası metni, tamamı alıntılanmış",
+      "Müşteri mesajı, sınırlayıcılar arasına yapıştırılmış",
+      "Şirketin söz verebileceği ve veremeyeceği şeyler",
+      "Ekibin kullandığı ton kuralları ve kapanış imzası",
+      "Geri istediğin şey: bir taslak cevap ve politikanın yanıtlamadığı her şey için bir not"
+    ],
+    "weak": "Bu öfkeli müşteriye geri ödeme hakkında bir cevap yaz.",
+    "strong": "Bir destek ekibi için ilk taslak cevaplar yazıyorsun. <message> etiketleri arasındaki müşteri mesajına tek bir cevap yaz. Yalnızca <policy> etiketleri arasındaki politikayı kullan. Politikanın kapsamadığı hiçbir şeyi vaat etme.\n\n<policy>\n[politika metni buraya yapıştırıldı]\n</policy>\n\n<message>\n[müşteri mesajı buraya yapıştırıldı]\n</message>\n\nTon: sakin ve doğrudan. En fazla bir cümle özür dile. İmza olarak Destek Ekibi yaz.\n\nÇıktı: cevap metni, ardından mesajda politikanın yanıtlamadığı her şeyi listeleyen, 'Not:' ile başlayan tek bir satır. Cevap 120 kelimeyi aşmamalı.\n\nBitirmeden önce cevaptaki her geri ödeme iddiasının politikada bir satırla eşleştiğini kontrol et. Eşleşmeyen varsa iddiayı çıkar.",
+    "why": [
+      "Sınırlayıcılar politikayı ve mesajı ayırır; böylece şikâyet talimat gibi okunmaz.",
+      "Yalnızca politikayı kullan ve söz verme; cevabı kontrol edebileceğin gerçeklerle sınırla.",
+      "Not satırı boşlukları görünür kılar; böylece bir kişi neyi yanıtlayacağına karar verebilir.",
+      "Son kontrol, modelin durmadan önce kendi iddialarını politikaya karşı test etmesini ister."
+    ],
+    "checks": [
+      "Rolü ve çıktının işini adlandırdın mı?",
+      "Kaynak metni yapıştırdın mı ve nerede başlayıp bittiğini işaretledin mi?",
+      "Modelin neyi vaat etmemesi ya da uydurmaması gerektiğini söyledin mi?",
+      "Çıktı için bir uzunluk sınırı koydun mu?",
+      "Kaynakların kapsamadığı şeyleri işaretlemesini istedin mi?",
+      "Tonu bir cümle özür gibi somut bir kuralla tanımladın mı?"
+    ],
+    "verify": [
+      "Taslaktaki her geri ödeme iddiasını politika metniyle satır satır karşılaştır.",
+      "Cevabı müşteri olarak oku. Sorduğu soruya yanıt veriyor mu?",
+      "Kelimeleri sınırla karşılaştır.",
+      "İmzayı ekibin şablonuyla kontrol et.",
+      "Prompt'u yeniden kullanmadan önce politikayı bilen biri ilk üç taslağı onaylasın."
+    ],
+    "human": [
+      "İstisna yapıp yapmamak. Bu, adı olan bir kişinin imzalayacağı bir iş kararıdır.",
+      "Cevabın hiç gidip gitmeyeceği ve ne zaman gideceği.",
+      "Müşterinin yaşadığı yerde hakkı olan şey; politika bunu kapsamayabilir."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir prompt'un her parçasının ne yapması gerektiği",
+      "how": "Prompt'a genel bakışı oku ve yapı üzerine tavsiyesini taslağınla karşılaştır.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "source": "Anthropic docs"
+    },
+    {
+      "need": "Az örnekli örneklerin nasıl çalıştığı ve nerede başarısız olduğu",
+      "how": "Az örnekli sayfayı oku ve çıktıyı yanlı hâle getiren örnekler hakkındaki uyarıyı not et.",
+      "url": "https://www.promptingguide.ai/techniques/fewshot",
+      "source": "Prompt Engineering Guide"
+    },
+    {
+      "need": "Bir prompt'u açık bölümlerle nasıl yapılandırırsın",
+      "how": "Satıcının prompt mühendisliği rehberini oku ve örnek düzenlerinden birini bir teste kopyala.",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "source": "OpenAI docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir prompt ile bir sistem prompt'u arasındaki fark nedir?",
+      "level": "junior",
+      "listening": "Her katmanı kimin yazdığını ve neyi kontrol ettiğini bilirsin.",
+      "answer": "Prompt, kullanıcının belirli bir istekte gönderdiği mesajdır. Sistem prompt'u ise ürün ya da geliştirici tarafından yazılmış, kullanıcının mesajından önce gönderilen kalıcı bir talimattır; bu yüzden her turda geçerlidir. Bir destek ürününde sistem prompt'u tonu ve yasak vaatleri belirleyebilir, kullanıcının prompt'u ise müşteri mesajını sağlar. Bu ayrım önemlidir, çünkü sistem prompt'undaki bir kural kullanıcı tarafından görünmez ve yeni bir tane yapıştırılarak geçersiz kılınamaz. Bir şey kurduğumda kalıcı kuralları sistem prompt'una, görev ayrıntılarını ise kullanıcı mesajına koyarım. Bir sohbet ürününü kullandığımda sistem prompt'unu göremem, bu yüzden kritik kısıtları kendi mesajımda tekrar ederim.",
+      "followups": [
+        "Bir ürünün sistem prompt'unun ne dediğini nasıl öğrenirsin?",
+        "Asla çiğnenmemesi gereken bir kuralı nereye koyarsın?"
+      ],
+      "redflags": [
+        "İkisinin aynı şey olduğunu düşünür.",
+        "Bir kullanıcı mesajının hiçbir zaman bir kuralı geçersiz kılamayacağını varsayar."
+      ]
+    },
+    {
+      "q": "Bir prompt çalıştırmalar arasında tutarsız sonuçlar veriyor. Nasıl iyileştirirsin?",
+      "level": "mid",
+      "listening": "Her seferinde tek bir değişkeni değiştirir ve sonucu ölçersin.",
+      "answer": "Sorunu gösteren beş ya da altı girdi toplayarak başlarım ve her biri için beklenen çıktıyı saklarım. Mevcut prompt'u hepsinde çalıştırır, hangilerinin nasıl başarısız olduğunu işaretlerim. Sonra eksik parçayı ararım. Çoğu zaman çıktı biçimi gevşektir ya da 'kısa ol' gibi bir kısıt belirsizdir. Bir şeyi değiştirir, aynı seti yeniden çalıştırır ve sonuçları karşılaştırırım. Çıktı hâlâ değişiyorsa kaynak malzemenin belirsiz olup olmadığını kontrol ederim. Aynı anda çok sayıda kural eklemekten kaçınırım, çünkü hangi kuralın yardımcı olduğunu söyleyemem. Bedeli, prompt'u baştan yazmaktan daha uzun sürmesidir; ama asıl düzeltmenin ne olduğunu gösterir.",
+      "followups": [
+        "Bir değişikliğe güvenmeden önce kaç test girdisine ihtiyacın var?",
+        "Prompt yerine ne zaman modeli değiştirirsin?"
+      ],
+      "redflags": [
+        "Her seferinde tüm prompt'u yeniden yazar.",
+        "Değişikliği tek bir çalıştırmayla yargılar."
+      ]
+    },
+    {
+      "q": "Bir prompt'taki rol satırı ne zaman tutmaya değer?",
+      "level": "senior",
+      "listening": "Gerçek etkisini bilirsin ve onu bir güvenlik önlemi sanmazsın.",
+      "answer": "Görev bir kurul, bir klinisyen ya da bir satın alma ekibi için yazmak gibi bir kelime dağarcığına ya da bakış açısına bağlıysa rol satırı tutmaya değer. Kelime seçimini, ayrıntı düzeyini ve makul cevabın ne sayılacağını değiştirir. İçeriği doğru yapmaz ve modelin bir rakam uydurmasını engellemez. Bu yüzden doğruluk için asla rol satırına güvenmem. Güvenlik önlemleri kaynak malzeme, açık kısıtlar ve kontrol adımıdır. Rolü de kısa tutarım, çünkü uzun bir persona önemli talimatları bastırabilir. Bir incelemede şunu sorarım: açık bir hedef ve kitle zaten vermeyen ne ekliyor?",
+      "followups": [
+        "Bir rol satırının çıktıyı değiştirip değiştirmediğini nasıl test edersin?",
+        "Aşırı uzun bir personadan önce neyi çıkarırsın?"
+      ],
+      "redflags": [
+        "Bir rol satırının modeli doğru yapmasını bekler.",
+        "Prompt olarak uzun kurgusal biyografiler kullanır."
+      ]
+    },
+    {
+      "q": "Bir prompt'un yeniden kullanılacak kadar iyi olduğuna nasıl karar verirsin?",
+      "level": "mid",
+      "listening": "Zafer ilan etmeden önce testi tanımlarsın.",
+      "answer": "Prompt'u yargılamadan önce başarı kontrolünü yazarım. Bir geri ödeme cevabı için bu, her iddianın politikaya uyması, ton kuralının karşılanması ve uzunluğun sınır içinde kalması demektir. Sonra prompt'u gerçek vakalardan oluşan küçük bir sette çalıştırırım; politika dışındaki bir istek gibi zor vakalar da dahil. Başarısızlıkları sayar ve her birini okurum. Çoğu geçiyorsa ve başarısızlıkların net bir nedeni varsa, o nedeni düzeltir ve yeniden test ederim. Bir prompt, sette tekrar tekrar geçtiğinde ve işi bilen biri ilk birkaç çıktıyı onayladığında hazırdır. O zamana kadar bir taslaktır ve gözden geçiren kişiyi süreçte tutarım.",
+      "followups": [
+        "Küçük bir test setine neleri koyardın?",
+        "Ekibinizde ilk çıktıları kim onaylamalı?"
+      ],
+      "redflags": [
+        "Hazır olup olmadığını çıktının nasıl kulağa geldiğine göre yargılar.",
+        "Bir iyi sonuçtan sonra prompt'un bittiğini ilan eder."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Prompt engineering overview",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "source": "Anthropic docs",
+      "why": "Satıcının yapı, örnekler ve net talimatlar üzerine tavsiyesi."
+    },
+    {
+      "kind": "docs",
+      "title": "Prompt engineering guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "source": "OpenAI docs",
+      "why": "Her üreticinin neyi önerdiğini karşılaştırmak için yararlı, başka bir satıcının rehberi."
+    },
+    {
+      "kind": "docs",
+      "title": "Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/",
+      "source": "promptingguide.ai",
+      "why": "Her teknik için net örnekleri olan, geniş ve satıcıdan bağımsız bir referans."
+    },
+    {
+      "kind": "repo",
+      "title": "Prompt engineering interactive tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "source": "GitHub",
+      "why": "Prompt'un her parçasını pratik etmek için çalıştırabileceğin alıştırmalı uygulamalı bir kurs."
+    }
+  ]
+}

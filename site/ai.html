@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work with AI | Break the Wheel</title>
+<meta name="description" content="How to ask AI the question that gets the better answer, and what your own Claude can do here once it is connected.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/landing.css">
+</head>
+<body>
+<a class="skip" href="#connect">Skip to the connection</a>
+<header class="site-head"><!--NAV--></header>
+<main>
+<section class="ai">
+  <div class="wrap ai-grid">
+    <div data-in>
+      <h1>Same AI. Better question.</h1>
+      <p>Everyone has the tool now. The person who knows the words of the field gets the better answer. We teach you those words and give you the prompts.</p>
+      <div class="seg" role="group" aria-label="Compare the prompts" data-ask><button aria-pressed="true" data-k="weak">First try</button><button aria-pressed="false" data-k="strong">After the module</button></div>
+      <a class="btn" href="/interviews/?q=AI%20Fluency">Practise with AI</a>
+    </div>
+    <div class="ask" data-in>
+      <div data-prompt="weak"><p class="mono">Prepare me for my interview.</p><small>What comes back</small><p>The same list of questions that everyone gets. No way to tell if you are ready.</p></div>
+      <div data-prompt="strong" hidden><p class="mono">You are the hiring manager for this job post. Ask me one question at a time. After each answer, tell me what a strong candidate adds, what I missed, and what to study before we go on.</p><small>What comes back</small><p>A practice interview for this exact job, and a clear list of what to learn next.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="give wrap" id="connect">
+  <h2 data-in>Bring your own Claude.</h2>
+  <div class="give-two">
+    <div data-in><h3>Connected</h3><ul><li>It reads the lessons, the job guides and the business guides here before it answers.</li><li>It interviews you from the real questions, one at a time.</li><li>It plans the first week of your own business with you, with a clear sign to stop.</li></ul></div>
+    <div data-in><h3>Not connected</h3><ul><li>You can still read everything and do every simulation.</li><li>Your Claude answers from general memory. It does not know these lessons.</li><li>You explain again what you want in each new chat.</li></ul></div>
+  </div>
+  <a class="btn" href="/interviews/#connect">Connect Claude</a>
+</section>
+
+<section class="kit wrap" id="skills">
+  <div class="kit-say" data-in><h2>Six skills, ready to use.</h2><p>A skill is a short text that tells Claude how to do one kind of work well. Open Claude, go to the settings for skills and add the file. Then say what you want in your own words.</p></div>
+  <ol>
+<!--SKILLS-->
+  </ol>
+</section>
+
+<section class="shape" id="yours">
+  <div class="wrap">
+    <h2 data-in>Now make AI serve your purpose.</h2>
+    <div class="shape-two">
+      <ol data-in>
+        <li><h3>Name one task</h3><p>Choose the task you repeat on the way to your own business: an offer, a reply to a customer, a weekly plan.</p></li>
+        <li><h3>Tell it who you are</h3><p>Your goal, your prices, your voice, and what it must never do without asking you.</p></li>
+        <li><h3>Show one real example</h3><p>The last time you did this task well. AI learns more from it than from ten adjectives.</p></li>
+        <li><h3>Add a check</h3><p>One test that would expose a wrong answer: a sum that must match, a source that must open.</p></li>
+        <li><h3>Try to break it</h3><p>Give it a case where the right answer is no. If it still says yes, change the text.</p></li>
+      </ol>
+      <div class="prompt" data-in><button data-copy data-done="Copied" data-fail="Select the text to copy">Copy the prompt</button><pre tabindex="0"><code><!--SHAPE--></code></pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="give wrap" id="own-copy">
+  <h2 data-in>Use it here, or run your own copy.</h2>
+  <div class="give-two">
+    <div data-in><h3>On this site</h3><ul><li>Nothing to install. Your Claude reads the lessons over one address.</li><li>We run no model and store no chat. The answers come from your own Claude.</li><li>Your progress stays in your browser.</li></ul></div>
+    <div data-in><h3>On your computer</h3><ul><li>Copy the project and start it with one command.</li><li>Ask Claude beside each lesson and keep your past chats, sorted by interview.</li><li>Change every text, add your own field and keep it private, or share it with others.</li></ul></div>
+  </div>
+</section>
+
+<section class="own wrap" data-in>
+  <h2>No interview for your next field? Make it.</h2>
+  <p>Name the field to your Claude. With the skill “Write an interview for others” it builds the mindset, the roadmap, the words and the prompts, with a source for every claim. Then the next person does not start from zero.</p>
+</section>
+</main>
+<!--ONWARD-->
+<script type="module" src="/page.js"></script>
+<script type="module">import { copyFrom } from '/copy.js'
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-copy]'); if (b) copyFrom(b) })</script>
+</body>
+</html>

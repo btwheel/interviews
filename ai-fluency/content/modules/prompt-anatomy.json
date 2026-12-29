@@ -1,0 +1,240 @@
+{
+  "id": "prompt-anatomy",
+  "summary": "The parts of a strong prompt, why each one changes the output, and how to iterate on one variable at a time.",
+  "signal": "You build a prompt from its parts, change one part at a time, and can say why each line in your prompt is there.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "A workable prompt states the goal, the context, the constraints, the output shape and the check the model should run on its own draft.",
+      "Delimiters such as tags or triple quotes separate your instructions from pasted material, so the model does not mistake source text for instructions.",
+      "A role line such as 'you are a payroll analyst' mainly changes tone and vocabulary, and it does little for accuracy.",
+      "Two or three well-chosen few-shot examples often describe a format better than a paragraph, but the model copies their wording.",
+      "Asking the model for clarifying questions first helps when the request has gaps, and it adds a round trip.",
+      "Changing one variable per test shows which part of the prompt caused the change."
+    ],
+    "explain": [
+      "Why a constraint works better as a rule with a reason than as a bare command.",
+      "When few-shot examples help, and when they make the output copy the examples too closely.",
+      "Why a list of things to avoid works less well than saying what to do instead.",
+      "When asking for a fixed output format is better than asking for a particular style."
+    ],
+    "lookup": [
+      "The system prompt and tool-use syntax each vendor recommends, which changes between releases.",
+      "The prompt length limit of each product.",
+      "The official example prompts in each vendor's guide and the exact wording they use.",
+      "Benchmark results for a given prompting technique on a given task."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Prompt engineering techniques",
+      "why": "A structured survey of zero-shot, few-shot and other methods, with the trade-offs of each.",
+      "url": "https://www.promptingguide.ai/techniques",
+      "source": "Prompt Engineering Guide"
+    },
+    {
+      "topic": "Prompt engineering overview",
+      "why": "The vendor's own advice on structure, examples and clarity, so you can see what the model maker expects.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "source": "Anthropic docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "goal",
+      "meaning": "The purpose of the output and the reader who uses it.",
+      "say": "I state the goal first, because a summary for a lawyer and one for a sales team need different facts."
+    },
+    {
+      "term": "constraint",
+      "meaning": "A limit the output must respect, such as a word count or a rule about what can be promised.",
+      "say": "The constraint is that the reply may not promise a refund beyond the policy, and I give the policy text."
+    },
+    {
+      "term": "delimiter",
+      "meaning": "A marker, such as tags or quotes, that separates instructions from pasted material.",
+      "say": "I wrap the customer email in tags so the model reads it as data and not as an instruction."
+    },
+    {
+      "term": "role prompt",
+      "meaning": "A line that asks the model to take on a profession or viewpoint.",
+      "say": "The role prompt sets the vocabulary, but the policy text still decides what is true."
+    },
+    {
+      "term": "zero-shot",
+      "meaning": "A prompt with no examples, relying on the instruction alone.",
+      "say": "For a simple rewrite, a zero-shot prompt is enough, and examples would only add noise."
+    },
+    {
+      "term": "few-shot",
+      "meaning": "A prompt that includes a few worked examples of the input and output.",
+      "say": "I added two few-shot examples so the model would match our ticket format exactly."
+    },
+    {
+      "term": "output format",
+      "meaning": "The shape of the answer, such as a table, a list or a word limit.",
+      "say": "I asked for a table with fixed columns so I can compare each draft in one glance."
+    },
+    {
+      "term": "success check",
+      "meaning": "A test the model or you apply to the output to decide whether it is acceptable.",
+      "say": "The success check is that every refund claim matches a line in the policy."
+    },
+    {
+      "term": "system prompt",
+      "meaning": "Standing instructions given to the model by the product or developer before your messages.",
+      "say": "The product's system prompt sets the tone, so my request only needs to describe the task."
+    },
+    {
+      "term": "iteration",
+      "meaning": "Changing one part of a prompt and running it again on the same input to see the effect.",
+      "say": "I iterated on the constraints, not the tone, so I knew which change fixed the invented figure."
+    }
+  ],
+  "ai": {
+    "scenario": "You need a customer-support reply to a refund complaint for a subscription app. The reply must be accurate, calm and within policy. You have the policy text and the customer's message.",
+    "context": [
+      "The refund policy text, quoted in full",
+      "The customer message, pasted between delimiters",
+      "What the company may and may not promise",
+      "The tone rules and the sign-off the team uses",
+      "What you want back: one draft reply and a note on anything the policy does not answer"
+    ],
+    "weak": "Write a reply to this angry customer about a refund.",
+    "strong": "You write first-draft replies for a support team. Write one reply to the customer message between the <message> tags. Use only the policy between the <policy> tags. Do not promise anything the policy does not cover.\n\n<policy>\n[policy text pasted here]\n</policy>\n\n<message>\n[customer message pasted here]\n</message>\n\nTone: calm and direct. Apologise in one sentence at most. Sign off as Support Team.\n\nOutput: the reply text, then one line starting with Note: listing anything in the message that the policy does not answer. The reply must not exceed 120 words.\n\nBefore you finish, check that every refund claim in the reply matches a line in the policy. If one does not, remove the claim.",
+    "why": [
+      "The delimiters separate the policy and the message, so the complaint is not read as an instruction.",
+      "Use only the policy and do not promise anything narrow the answer to facts you can check.",
+      "The Note line makes the gaps visible, so a person can decide what to answer.",
+      "The final check asks the model to test its own claims against the policy before it stops."
+    ],
+    "checks": [
+      "Did you name the role and the job of the output?",
+      "Did you paste the source text and mark where it starts and ends?",
+      "Did you state what the model must not promise or invent?",
+      "Did you set a length limit for the output?",
+      "Did you ask it to flag what the sources do not cover?",
+      "Did you define the tone with a concrete rule, such as one sentence of apology?"
+    ],
+    "verify": [
+      "Compare each refund claim in the draft with the policy text, line by line.",
+      "Read the reply as the customer. Does it answer the question they asked?",
+      "Count the words against the limit.",
+      "Check the sign-off against the team's template.",
+      "Have someone who knows the policy approve the first three drafts before you reuse the prompt."
+    ],
+    "human": [
+      "Whether to make an exception. That is a business decision with a person's name on it.",
+      "Whether the reply goes out at all, and when.",
+      "What the customer is entitled to where they live, which the policy may not cover."
+    ]
+  },
+  "find": [
+    {
+      "need": "What each part of a prompt should do",
+      "how": "Read the prompting overview and compare its advice on structure with your draft.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "source": "Anthropic docs"
+    },
+    {
+      "need": "How few-shot examples work and where they fail",
+      "how": "Read the few-shot page and note the warning about examples that bias the output.",
+      "url": "https://www.promptingguide.ai/techniques/fewshot",
+      "source": "Prompt Engineering Guide"
+    },
+    {
+      "need": "How to structure a prompt with clear sections",
+      "how": "Read the vendor's prompt engineering guide and copy one of its example layouts into a test.",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "source": "OpenAI docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is the difference between a prompt and a system prompt?",
+      "level": "junior",
+      "listening": "You know who writes each layer and what each one controls.",
+      "answer": "A prompt is the message the user sends in a particular request. A system prompt is standing instruction written by the product or developer and sent before the user's message, so it applies to every turn. In a support product, the system prompt might set the tone and the forbidden promises, while the user's prompt supplies the customer message. The distinction matters because a rule in the system prompt is not visible to the user and cannot be overridden by pasting a new one. When I build something, I put lasting rules in the system prompt and the task details in the user message. When I use a chat product, I cannot see its system prompt, so I repeat the critical constraints in my own message.",
+      "followups": [
+        "How would you find out what a product's system prompt says?",
+        "Where would you put a rule that must never be broken?"
+      ],
+      "redflags": [
+        "Thinks the two are the same thing",
+        "Assumes a user message can never override a rule"
+      ]
+    },
+    {
+      "q": "A prompt gives inconsistent results across runs. How do you improve it?",
+      "level": "mid",
+      "listening": "You change one variable at a time and measure the result.",
+      "answer": "I start by collecting five or six inputs that show the problem, and I keep the expected output for each. I run the current prompt on all of them and mark which ones fail and how. Then I look for the missing part. Often the output format is loose, or a constraint is vague, such as 'be concise'. I change one thing, run the same set again and compare the results. If the output still varies, I check whether the source material is ambiguous. I avoid adding many rules at once, because then I cannot tell which rule helped. The trade-off is that this takes longer than rewriting the prompt from scratch, but it shows what the fix really was.",
+      "followups": [
+        "How many test inputs do you need before you trust a change?",
+        "When would you change the model instead of the prompt?"
+      ],
+      "redflags": [
+        "Rewrites the whole prompt each time",
+        "Judges the change by one run"
+      ]
+    },
+    {
+      "q": "When is a role line in a prompt worth keeping?",
+      "level": "senior",
+      "listening": "You know its real effect and do not mistake it for a safeguard.",
+      "answer": "A role line is worth keeping when the task depends on a vocabulary or a point of view, such as writing for a board, a clinician or a procurement team. It changes word choice, level of detail and what counts as a sensible answer. It does not make the content true, and it does not stop the model inventing a figure. So I never rely on a role line for accuracy. The safeguards are the source material, the explicit constraints and the check step. I also keep the role short, because a long persona can crowd out the instructions that matter. In a review, I would ask what the role adds that a clear goal and audience would not already give.",
+      "followups": [
+        "How would you test whether a role line changes the output?",
+        "What would you remove first from an over-long persona?"
+      ],
+      "redflags": [
+        "Expects a role line to make the model accurate",
+        "Uses long fictional biographies as a prompt"
+      ]
+    },
+    {
+      "q": "How do you decide that a prompt is good enough to reuse?",
+      "level": "mid",
+      "listening": "You define the test before you declare victory.",
+      "answer": "I write the success check before I judge the prompt. For a refund reply, it means every claim matches the policy, the tone rule is met and the length is within the limit. Then I run the prompt on a small set of real cases, including awkward ones such as a request outside the policy. I count the failures and read each one. If most pass and the failures have a clear cause, I fix that cause and test again. A prompt is ready when it passes the set repeatedly and a person who knows the work signs off the first few outputs. Until then, it is a draft, and I keep the reviewer in the loop.",
+      "followups": [
+        "What would you include in a small test set?",
+        "Who should approve the first outputs in your team?"
+      ],
+      "redflags": [
+        "Judges readiness by how the output sounds",
+        "Declares a prompt done after one good result"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Prompt engineering overview",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "source": "Anthropic docs",
+      "why": "The vendor's advice on structure, examples and clear instructions."
+    },
+    {
+      "kind": "docs",
+      "title": "Prompt engineering guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "source": "OpenAI docs",
+      "why": "Another vendor's guidance, useful for comparing what each maker recommends."
+    },
+    {
+      "kind": "docs",
+      "title": "Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/",
+      "source": "promptingguide.ai",
+      "why": "A broad, vendor-neutral reference with clear examples for each technique."
+    },
+    {
+      "kind": "repo",
+      "title": "Prompt engineering interactive tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "source": "GitHub",
+      "why": "A hands-on course with exercises you can run to practise each part of a prompt."
+    }
+  ]
+}

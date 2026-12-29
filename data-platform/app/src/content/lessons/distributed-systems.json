@@ -1,0 +1,238 @@
+{
+  "quiz": [
+    {
+      "id": "distributed-systems-q1",
+      "q": "A user transfer call times out after 2 s. The server may have saved the transfer. What is the correct first step before you retry?",
+      "options": [
+        "Retry right away with the same request body, because a timeout means the server did not process it",
+        "Send the retry with the same idempotency key, so the server returns the saved result if the first attempt was saved",
+        "Mark the transfer as failed in the client and show an error, without retrying",
+        "Increase the connect timeout to 10 s and send the request again"
+      ],
+      "answer": 1,
+      "explain": "A timeout gives an unknown result. The write may have been saved, and only the reply was lost. An idempotency key lets the retry return the saved result, so money does not move twice. Retrying without a key can repeat the transfer. Marking it failed is wrong, because it may have succeeded. A longer connect timeout does not change the unknown result of a call that already connected.",
+      "concept": "partial failure and unknown outcome"
+    },
+    {
+      "id": "distributed-systems-q2",
+      "q": "A user request has an 800 ms deadline. The first downstream call starts at 0 ms with a 500 ms timeout and fails at 500 ms. What timeout should the retry use?",
+      "options": [
+        "A new 500 ms timeout, because each attempt gets its own budget",
+        "A new 2000 ms timeout, to give the dependency time to recover",
+        "At most the time left in the budget, about 300 ms minus the wait before the retry",
+        "No timeout, so the caller waits for the dependency to answer"
+      ],
+      "answer": 2,
+      "explain": "A timeout budget is shared across the call chain. The retry must fit in the time left before the parent's deadline. A new 500 ms timeout would go past the 800 ms budget. A longer timeout or no timeout lets work continue after the user has given up. Deadline propagation passes the time left down the chain.",
+      "concept": "timeout budget and deadline propagation"
+    },
+    {
+      "id": "distributed-systems-q3",
+      "q": "Two thousand mobile clients lose their connection at the same moment when a server restarts. Each retries with exponential backoff and no jitter. What happens?",
+      "options": [
+        "The retries are spread out evenly, so the server load stays flat",
+        "The retries arrive in synchronized waves at the same intervals, which can overload the server again",
+        "The server rejects all retries because they come from the same IP range",
+        "Clients stop retrying after the first failure, so there is no load"
+      ],
+      "answer": 1,
+      "explain": "Without jitter, clients that failed together retry together at the same computed times. So the server gets repeated spikes. Full jitter picks each wait at random, from zero up to the capped exponential limit. This spreads the retries. The other options describe behaviour that exponential backoff alone does not produce.",
+      "concept": "full jitter and thundering herd"
+    },
+    {
+      "id": "distributed-systems-q4",
+      "q": "A service has three layers, and each one retries three times on failure. In the worst case, how many calls does one user action send to the bottom dependency when it fails?",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "27"
+      ],
+      "answer": 3,
+      "explain": "Each layer makes three attempts for every attempt of the layer above. So the bottom dependency gets 3 x 3 x 3 = 27 calls. This is a retry storm. The fix is to retry at one layer only, or to limit retries with a retry budget and a short total deadline.",
+      "concept": "retry storm amplification"
+    },
+    {
+      "id": "distributed-systems-q5",
+      "q": "A circuit breaker opened after five consecutive failures. The reset timeout has passed, and the next call is the first one allowed through. Ten more callers arrive while that probe is still running. What should happen to them?",
+      "options": [
+        "All ten pass through, because the breaker is now half-open and the reset timeout has ended",
+        "All ten wait in a queue until the probe finishes, then the breaker closes by itself",
+        "They are rejected fast with a circuit-open error, because only one probe is allowed in half-open",
+        "They wait on the reset timeout again, which starts from zero"
+      ],
+      "answer": 2,
+      "explain": "Half-open allows exactly one probe. If many calls get through, they bring back the load the breaker was meant to stop. The other callers get an immediate error, and they can use a fallback. Queuing them would hold resources during a failure, which is the problem the breaker prevents.",
+      "concept": "half-open single probe"
+    },
+    {
+      "id": "distributed-systems-q6",
+      "q": "A Kafka consumer reads from a topic whose downstream API is slow. The producer keeps writing at full speed. Which mechanism applies backpressure to the producer path?",
+      "options": [
+        "A bounded queue or an explicit consumer pause, so the system stops accepting new work when the consumer cannot keep up",
+        "Increasing the topic partition count, which makes the consumer faster automatically",
+        "Setting acks=0 on the producer, which removes waiting for the broker",
+        "Turning off consumer group rebalancing so partitions stay assigned"
+      ],
+      "answer": 0,
+      "explain": "Backpressure needs a signal from the slow side. A bounded queue blocks or rejects new work. A paused consumer stops pulling. Adding partitions adds parallel work, but it does not slow the producer. acks=0 removes durability, and it does nothing about the consumer's speed. Turning off rebalancing hides group changes, and it does not control the load.",
+      "concept": "backpressure with bounded queues and pause"
+    },
+    {
+      "id": "distributed-systems-q7",
+      "q": "A bulkhead gives the pricing client its own pool of 20 connections, separate from the ledger client's pool. Pricing becomes slow and holds all 20 connections. What happens to the ledger client?",
+      "options": [
+        "The ledger client also slows, because the connection pools share one thread",
+        "The ledger client fails with a timeout because the pricing pool is larger",
+        "The ledger client keeps its own connections and keeps serving requests normally",
+        "The ledger client's circuit breaker opens automatically for the whole process"
+      ],
+      "answer": 2,
+      "explain": "A bulkhead keeps resources separate, so one dependency cannot use the resources of another. Ledger calls use their own pool, so they are not affected. A shared pool or a shared thread would let pricing starve the ledger calls. A circuit breaker works per dependency, not per process.",
+      "concept": "bulkhead resource isolation"
+    },
+    {
+      "id": "distributed-systems-q8",
+      "q": "A user deposits money and right away opens a screen that reads the balance from a read replica. The balance shows the old amount. Which consistency guarantee is missing, and what is a practical fix?",
+      "options": [
+        "Monotonic reads, fixed by caching the balance on the client for an hour",
+        "Read-your-writes, fixed by sending that user's reads to the primary, or by passing a version token for a short time",
+        "Linearizable writes, fixed by adding more replicas",
+        "Causal ordering between partitions, fixed by increasing the partition count"
+      ],
+      "answer": 1,
+      "explain": "Read-your-writes means a client sees its own saved writes. A lagging replica breaks this. Sending that user's reads to the primary for a short time, or comparing the write version with the replica's version, restores it. Caching the old value makes the staleness last longer. More replicas do not reduce lag, and they can make it worse. Causal ordering across partitions is a different problem.",
+      "concept": "read-your-writes on replicas"
+    }
+  ],
+  "interview": [
+    {
+      "id": "distributed-systems-i1",
+      "level": "warm-up",
+      "q": "What is a partial failure in a distributed call, and why is it harder than a failure in a local function?",
+      "keyPoints": [
+        "A remote call has three outcomes: definite success, definite failure, and unknown",
+        "A timeout is the unknown case: the server may have handled the request and lost the reply",
+        "A local function either returns or throws in the same process, so the caller knows the outcome",
+        "Retrying an unknown outcome is only safe for idempotent operations or with an idempotency key",
+        "Partial failure is the reason timeouts, retries and idempotency are designed together"
+      ],
+      "strongAnswer": "A local function either returns or throws. So the caller always knows what happened. A remote call has three outcomes. It can succeed. It can fail clearly, for example with a 400. Or the result can be unknown. Unknown is the hard case. If a transfer request times out, the server may have moved the money, and only the response was lost. The caller cannot tell from the timeout alone. So the design must say what happens next. Either the operation is idempotent, and a retry is harmless. Or the client sends an idempotency key, and the server returns the saved result. Otherwise the caller checks the outcome or reconciles later. This is why timeouts, retries and idempotency are one design topic, not three separate ones.",
+      "followUps": [
+        "How would you make a payment endpoint safe to retry?",
+        "What does the client show the user while the outcome is unknown?"
+      ],
+      "mistakes": [
+        "Treating a timeout as proof that the server did nothing",
+        "Retrying a POST without a key and assuming the server removes repeats",
+        "Saying partial failure only means one of several servers is down"
+      ]
+    },
+    {
+      "id": "distributed-systems-i2",
+      "level": "core",
+      "q": "A service calls three downstream APIs for each user request. One of them starts responding in 4 seconds instead of 100 ms. What goes wrong, and how do you design timeouts and retries so it does not take the whole service down?",
+      "keyPoints": [
+        "Slow is worse than dead: a slow dependency holds threads, connections and memory until a timeout fires",
+        "Set a timeout budget from the edge: the user request deadline is split across hops, and child calls never go past the parent's time left",
+        "Separate connect, read and total timeouts; connect should be short",
+        "Retry only temporary errors, with a small attempt count and full jitter, and never past the total deadline",
+        "Use a bulkhead so the slow dependency cannot use the pool shared with healthy calls",
+        "Add a circuit breaker so calls fail fast while the dependency is unhealthy"
+      ],
+      "strongAnswer": "The slow dependency is the problem, not a crash. Each request waits up to the default timeout. So threads and connections fill up, and healthy endpoints start to wait behind it. I would start with the budget. The user request has a deadline, say 800 milliseconds. Each downstream call gets the time left, not a new fixed value. Connect timeouts are short, because a dead host should fail fast. The total deadline also caps the retries. For retries, I would allow two or three attempts, for reads that are safe to repeat. I would use full jitter between 0 and a capped exponential wait. I would stop retrying if the planned wait would pass the deadline. Each dependency gets its own connection pool, so the slow one cannot starve the others. A circuit breaker opens after consecutive failures. It returns a fallback quickly, such as cached data with a timestamp. I would test it with fault injection. I would also check that the p99 of the request stays under the budget.",
+      "followUps": [
+        "How do you choose the failure threshold and the reset timeout?",
+        "What fallback would you show when the pricing dependency is open?"
+      ],
+      "mistakes": [
+        "Adding a retry with a fixed delay and no total deadline",
+        "Setting every timeout to 30 seconds because the default looked safe",
+        "Putting a breaker around the whole process instead of per dependency"
+      ]
+    },
+    {
+      "id": "distributed-systems-i3",
+      "level": "core",
+      "q": "Explain the three states of a circuit breaker and what moves it between them.",
+      "keyPoints": [
+        "Closed: calls pass through and consecutive failures are counted",
+        "Open: calls fail immediately, without contacting the dependency, until a reset timeout passes",
+        "Half-open: a limited number of probe calls go through; success closes, failure reopens",
+        "Only one probe in half-open, or the recovering dependency gets the full load again",
+        "Count only failures the dependency caused, not client errors such as 404",
+        "The reset timeout should have jitter, so many breakers do not probe at the same moment"
+      ],
+      "strongAnswer": "A breaker has three states. In closed, calls go through, and the breaker counts consecutive failures. When the count reaches a threshold, it opens. In open, calls fail at once with an error the caller can handle. The dependency gets no traffic. After a reset timeout, the breaker moves to half-open. In half-open, it lets one probe through. If the probe succeeds, the breaker closes and resets its count. If the probe fails, the breaker opens again and restarts the timer. The single probe matters. If many calls went through, a recovering service would get the full load at once, and fail again. I also keep 4xx responses out of the failure count, because a bad request says nothing about the dependency's health. In production, I would add metrics for each state change. I would alert on flapping, which usually means the threshold is too low or the reset timeout is too short.",
+      "followUps": [
+        "Would you count failures in a sliding window or as consecutive failures, and why?",
+        "Where would you place the breaker relative to the retry logic?"
+      ],
+      "mistakes": [
+        "Describing half-open as a state where traffic resumes normally",
+        "Counting every error, including validation errors, as a failure",
+        "Forgetting that a breaker needs a fallback or a clear error to be useful"
+      ]
+    },
+    {
+      "id": "distributed-systems-i4",
+      "level": "core",
+      "q": "A Kafka consumer writes to a rate-limited external API. During a traffic spike the consumer lag grows to millions of records. What do you change?",
+      "keyPoints": [
+        "Lag growth means the consumer cannot keep up; the fix must limit the rate, not only add consumers",
+        "Pause partitions or stop polling when the downstream is slow or returns 429, and resume with a bounded backoff",
+        "Respect max.poll.interval.ms in the Java client, so a long pause does not trigger a rebalance",
+        "Add more partitions only if the downstream can take more concurrency; otherwise the limit is the API",
+        "Use a bounded internal queue with a fixed concurrency so memory does not grow with lag",
+        "Route records that exhaust retries to a dead letter topic with the original key and error, instead of blocking the partition forever"
+      ],
+      "strongAnswer": "The consumer is faster than the external API allows. So the goal is to control its pace, not to speed it up. First, I would limit concurrency with a fixed number of calls in flight, and a bounded internal queue. When the API returns 429 or a timeout, I would pause the partitions. I would resume after a backoff with jitter. I would not retry each record in a tight loop. I would keep the poll loop alive during the pause. Or I would check that the pause stays under max.poll.interval.ms. Otherwise the consumer leaves the group, and the rebalance adds more delay. Adding partitions helps only if the external API can take more parallel calls. If it cannot, more partitions just move the bottleneck. Records that keep failing go to a dead letter topic. The entry holds the key, the error and the attempt count. This way one bad record does not block a whole partition. Then I would watch lag, pause time and the 429 rate. I would set an alert on lag that does not recover.",
+      "followUps": [
+        "How do you order records for one account if you process them concurrently?",
+        "What happens to the dead letter records once the API is back?"
+      ],
+      "mistakes": [
+        "Answering with more consumers and more partitions only",
+        "Retrying every failed record immediately in a loop",
+        "Letting an in-memory queue grow without a limit"
+      ]
+    },
+    {
+      "id": "distributed-systems-i5",
+      "level": "deep",
+      "q": "Design a retry policy for a consumer that calls a flaky external pricing API. Consider timeouts, jitter, idempotency, and what happens when the API stays down for ten minutes.",
+      "keyPoints": [
+        "Per-attempt timeout and total deadline, with the deadline limiting all attempts and waits",
+        "Full jitter over a capped exponential, with a small maximum attempt count, and retry only temporary errors",
+        "A retry budget per consumer so retries stay a small fraction of traffic during an outage",
+        "A circuit breaker per dependency that opens during a long outage and probes slowly",
+        "Idempotency: the consumer must be safe to run twice, because a timeout after success leads to a retry",
+        "Parking: after the budget is used up, pause the partition or send the record to a retry topic with a delay, and track the age of the oldest unprocessed record",
+        "Observability: attempt count, timeout rate, breaker state, and lag, with alerts on a state that stays open"
+      ],
+      "strongAnswer": "I would separate three limits. Each attempt has a timeout, based on the pricing API's normal p99, say 300 milliseconds. Each record has a total deadline, which is the time the business still cares about. Retries stop at whichever limit comes first. The retry wait uses full jitter over a capped exponential, with a small attempt count. I retry only timeouts, connection errors, 429 and 5xx. Across the consumer, a retry budget keeps retries to a small share of traffic. So the outage does not multiply the load on the API. A circuit breaker per dependency opens when the failure rate crosses the threshold. While it is open, the consumer does not call the API at all. It pauses the partition, or it moves records to a retry topic with a delay. It sends one probe per reset interval. The consumer must also be idempotent. A timeout after a successful call leads to a retry. So the write on our side needs a unique key for each pricing event. For a ten minute outage, the lag grows. So I would alert on the age of the oldest unprocessed record, not only on the lag count. I would also write down what the product does with stale prices. The policy is only as good as the metrics that show it working.",
+      "followUps": [
+        "How do you choose the retry budget percentage and the reset interval?",
+        "What do you do with records that are older than the business deadline when the API recovers?"
+      ],
+      "mistakes": [
+        "Retrying forever with a larger and larger delay",
+        "Retrying a 400 response from the pricing API",
+        "Forgetting that a retry after a timeout can run a successful call twice"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Build a retry helper and circuit breaker, then prove them against a fake dependency",
+    "steps": [
+      "Create a scratch Node 20+ TypeScript project outside the production repository. Put withRetry, fullJitterDelay and CircuitBreaker in one file.",
+      "Write a fake dependency that returns 503 for the first three calls and then succeeds. Write a second fake that sleeps 500 ms on every call.",
+      "Call fullJitterDelay 1000 times for retryIndex 0 to 4, with baseMs 50 and capMs 400. Print the minimum and maximum for each index. Expected: index 0 never reaches 50, and no value goes above 400.",
+      "Run withRetry against the first fake with maxAttempts 5. Expected: success on the fourth attempt, with one log line per attempt that shows the delay used.",
+      "Run withRetry against the slow fake with attemptTimeoutMs 200 and totalDeadlineMs 600. Expected: rejection at or before 600 ms, and no fourth attempt.",
+      "Wrap the slow fake in a CircuitBreaker with failureThreshold 3 and resetTimeoutMs 2000. Call it five times in a row. Expected: calls 1 to 3 time out, and calls 4 and 5 fail at once with CircuitOpenError.",
+      "Wait 2 seconds, then call once more with the fake healed. Expected: one probe reaches the dependency, and the breaker state returns to closed."
+    ],
+    "evidence": "Paste the console output from steps 3 to 6. Include the attempt number, the delay used, the elapsed time, and the breaker state after each call. Include the min and max table from step 3."
+  }
+}

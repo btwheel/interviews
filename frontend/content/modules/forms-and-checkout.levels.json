@@ -1,0 +1,72 @@
+{
+  "junior": {
+    "bar": "You can label a form so every field is named, keep what the person typed after an error, and say which error to show.",
+    "know": [
+      "A label must be visible text tied to its input, because a placeholder vanishes as soon as the person starts typing.",
+      "The autocomplete tokens email, tel and one-time-code tell the browser what a field expects, so it can fill the field correctly.",
+      "The required attribute stops a form from submitting while the field is empty, and the browser shows an error message by default.",
+      "checkValidity returns false when a field has a problem, and reportValidity shows the browser's message for each invalid field.",
+      "sessionStorage lasts for one tab, and closing the tab removes it, so a draft kept there is lost when the tab closes.",
+      "A success page is not proof of payment, because the customer may close the tab or lose the connection before the page loads."
+    ],
+    "task": "A signup form loses the typed address after the server rejects the postal code, and its inputs have placeholders but no labels. Fix the labels, keep the address, and make the error say what to do.",
+    "strong": "I start with the markup. Each input gets a visible label tied to it with for and id, and the placeholder becomes only an example. I add the autocomplete token for each address field, so the browser can fill it. For the lost address, I keep the values in the form state and do not clear the inputs on error. I also save a draft to sessionStorage, so a reload in the same tab keeps the values. The error sits beside the postal code field, in text, and names the format. I then test with the keyboard only, and check that focus lands on the error field. The trade-off is a little more code for the draft, which I limit to fields that are not sensitive.",
+    "trap": "Replacing the labels with placeholders because they look cleaner, and clearing the whole form after a single error."
+  },
+  "mid": {
+    "bar": "You make a payment submit safe to repeat, you keep the request and the order in step, and you can explain the retry rules to the team.",
+    "know": [
+      "An error that appears on the first key press punishes someone who is still typing, so validate after the field loses focus or on submit.",
+      "On a failed submit, moving focus to the first invalid field lets a keyboard or screen reader user land where the fix is.",
+      "Each idempotency key belongs to one order attempt, and Stripe keeps it for at least 24 hours before it removes it.",
+      "A retry with the same idempotency key receives the saved response of the first request, so the client can repeat it safely after a lost connection.",
+      "Stripe advises against sensitive data in an idempotency key, such as an email address, because the key is a plain string sent with the request."
+    ],
+    "task": "A payment form sends one request per click, and support reports duplicate charges after mobile connections drop. Fix the client and the server contract, so one order makes one charge.",
+    "strong": "I start with the states: idle, sending, done and failed. While sending, the button is disabled, so a second tap does nothing. I create an idempotency key when the person starts an order attempt, store it with that attempt, and send the same key on every retry. The server uses the key as a record: a retry returns the saved response, and a changed amount under the same key is an error. Then I check the logs for two requests with one key, and count the charges in test mode. The trade-off is a table for keys on the server, but without it, every retry becomes a new charge.",
+    "trap": "Only disabling the button, which stops a double tap but does nothing about a retry after a lost connection."
+  },
+  "senior": {
+    "bar": "You design a payment confirmation that stays correct under duplicate, late and concurrent webhook events, and you can test each failure.",
+    "know": [
+      "A webhook event can arrive more than once, and possibly at the same time, so its handler must be safe to run again.",
+      "Stripe creates the checkout.session.completed event when a payment completes, so the server can fulfil the order without the customer's browser.",
+      "Delayed payment methods send checkout.session.async_payment_succeeded later, so the handler must listen for that event as well.",
+      "Checkout waits up to 10 seconds for your server to respond to a webhook before it redirects the customer, so the handler must return quickly.",
+      "Stripe retries webhook delivery several times after a failure, so a handler that is not idempotent will repeat its work."
+    ],
+    "task": "An order system must fulfil each paid Checkout Session exactly once. Some customers reach the success page, and some do not. Describe the design, and name its failure cases.",
+    "strong": "The payment is the fact, so the webhook is the trigger. The handler verifies the signature, then calls fulfil with the session id. Fulfilment reads the session from the API with its line items expanded, checks payment_status, and writes a fulfilment record keyed by the session id in one transaction. A second call finds the record and does nothing. The success page calls the same function, so a customer sees the result at once, but the page never triggers an order alone. I would test it with the Stripe CLI: a paid session, a repeated event, a page that never loads, and a delayed payment method.",
+    "trap": "Fulfilling on the success page, which misses every customer whose connection drops before the page loads."
+  },
+  "questions": [
+    {
+      "q": "What does the browser do when a required field is empty and the person presses Submit?",
+      "level": "junior",
+      "listening": "You know the form does not submit, and you know that you can still add your own message and focus.",
+      "answer": "With the required attribute, the browser does not submit the form while the field is empty. It shows its own message on that field, which is the default behaviour. Native validation covers simple rules, such as required, an email type, and a pattern. I keep it as the first layer, because it costs no script and works without JavaScript. When I need my own message or my own rule, I call reportValidity after a failed check, and I make sure the message says what to enter. The trade-off is that the browser messages differ between browsers, so I test the important ones on each browser the shop uses.",
+      "followups": [
+        "When would you turn off the browser messages?",
+        "How do you test a rule that depends on another field?"
+      ],
+      "redflags": [
+        "Says the browser always blocks every invalid value",
+        "Thinks the server needs no validation because the browser checks"
+      ]
+    },
+    {
+      "q": "When would you choose an embedded checkout form over the full hosted page?",
+      "level": "senior",
+      "listening": "You name the brand or layout need that justifies the extra maintenance, and you do not treat it as a default.",
+      "answer": "I choose the full hosted page first, because it has the lowest ongoing maintenance, and the provider owns much of the checkout flow. An embedded form is right when the payment step must sit inside my page, for example when the brand, the layout or the surrounding copy must stay consistent. Stripe's embedded form keeps the card fields on its side, and it offers more appearance settings than the full page. The cost is that I must follow more of the provider's updates, and test the page after each change. I would make that choice only when a measured need, such as a higher drop-off rate at the payment step, justifies it, and I would test both versions with the same traffic.",
+      "followups": [
+        "How would you measure a drop-off at the payment step?",
+        "What would change if the shop needed a custom tax rule?"
+      ],
+      "redflags": [
+        "Picks the embedded form because it looks better in a demo",
+        "Claims the embedded form is less secure without a reason"
+      ]
+    }
+  ]
+}

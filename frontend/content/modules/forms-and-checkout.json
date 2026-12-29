@@ -1,0 +1,257 @@
+{
+  "id": "forms-and-checkout",
+  "summary": "Forms that people finish: visible labels, the right autocomplete tokens, errors at the right moment, a safe single submit and a payment confirmed by the server.",
+  "signal": "You design for the person who types. You name labels and autocomplete tokens, choose when validation runs, make a repeated submit harmless, and confirm an order from a webhook rather than from the success page.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "A placeholder is not a label. It disappears when the person types, so every field needs visible text tied to it, as WCAG 3.3.2 requires.",
+      "The autocomplete attribute takes fixed tokens such as name, email, tel, one-time-code and cc-number, which let the browser fill the field correctly.",
+      "The required attribute stops a form from submitting while the field is empty, and the browser shows an error message on submission.",
+      "checkValidity returns false when an element has a validity problem, and reportValidity reports the invalid fields to the person.",
+      "When someone pays, Stripe creates a checkout.session.completed event, and your server can fulfil the order from that event.",
+      "An idempotency key lets a client repeat a request after a connection error without creating a second object or repeating the update."
+    ],
+    "explain": [
+      "When validation should run, and why an error shown during the first key press punishes someone who is still typing.",
+      "Why a hosted payment page keeps card data out of your code, and which design control you give up in return.",
+      "How to make one submit safe: disable the control while it sends, send an idempotency key, and let the server return the saved result.",
+      "How to measure where people stop, and which steps you must count before you change the form."
+    ],
+    "lookup": [
+      "The full list of autocomplete tokens for each kind of field, such as postal address or one-time code.",
+      "The input types each mobile keyboard shows, and how the browser changes its control for each one.",
+      "How long Stripe keeps an idempotency key after its first use, and what happens when a reused key differs.",
+      "The storage limit for each origin in the browser's web storage."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Form validation",
+      "why": "Shows which checks the browser does for you and where you need script. Read it before you write a validation function.",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "source": "MDN"
+    },
+    {
+      "topic": "Fulfillment with webhooks",
+      "why": "Explains why the order must be confirmed by the server and why the handler must be safe to run more than once.",
+      "url": "https://docs.stripe.com/checkout/fulfillment",
+      "source": "Stripe"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "form label",
+      "meaning": "The visible text that names a field and is tied to it in the markup.",
+      "say": "Every field has a visible label tied to it, so a screen reader user and a mouse user read the same question."
+    },
+    {
+      "term": "autocomplete attribute",
+      "meaning": "An HTML attribute with fixed tokens that tell the browser what kind of value a field expects.",
+      "say": "I set autocomplete to email and one-time-code on those fields, so the browser fills them correctly."
+    },
+    {
+      "term": "constraint validation",
+      "meaning": "The browser's built-in checks, such as required and pattern, that run before a form is submitted.",
+      "say": "I start with constraint validation, and add script only for rules the browser cannot express."
+    },
+    {
+      "term": "validation timing",
+      "meaning": "The moment a check runs, such as on each input, when a field loses focus, or on submit.",
+      "say": "I show a field error after the person leaves the field, not on the first key press."
+    },
+    {
+      "term": "error identification",
+      "meaning": "Telling the person which field is wrong, in text, and what to do to correct it.",
+      "say": "The message names the postal code field and states the format it expects."
+    },
+    {
+      "term": "idempotency key",
+      "meaning": "A unique key a client sends so that a repeated request is not performed twice.",
+      "say": "The client sends an idempotency key, so a retry after a lost connection does not charge the card again."
+    },
+    {
+      "term": "webhook",
+      "meaning": "A message that a service sends to your server when an event happens.",
+      "say": "The webhook confirms the payment, even when the customer never reaches the success page."
+    },
+    {
+      "term": "fulfillment",
+      "meaning": "The work that gives the customer what they paid for, such as access to a service or a shipment.",
+      "say": "Fulfillment runs in the webhook handler, and it must be safe to run twice."
+    },
+    {
+      "term": "hosted payment page",
+      "meaning": "A payment page that the provider hosts, where the customer enters the card details.",
+      "say": "I send the customer to a hosted payment page, so the card number never reaches my code."
+    },
+    {
+      "term": "web storage",
+      "meaning": "Browser storage for small values, kept per origin, either for one tab session or until it is cleared.",
+      "say": "I keep the draft in sessionStorage, so a reload in the same tab does not clear what was typed."
+    },
+    {
+      "term": "drop-off rate",
+      "meaning": "The share of people who start a step and leave it before they finish.",
+      "say": "I measure the drop-off rate at each field, so I know which question makes people stop."
+    }
+  ],
+  "ai": {
+    "scenario": "A checkout for a small online shop must work on phones, keep what people typed after an error, and create one order per payment. You have an AI assistant to draft the form and the payment flow.",
+    "context": [
+      "The fields the shop needs, and which of them are optional",
+      "The payment page you chose and where the session is created",
+      "The devices people use, and whether many of them pay on a phone",
+      "The error wording your team already uses and the accessibility rules you follow"
+    ],
+    "weak": "Make me a checkout form with payment.",
+    "strong": "Act as a senior frontend engineer reviewing a checkout form for a small online shop.\n\nGoal: a checkout with name, email, shipping address and card payment, used mostly on phones.\nContext: we use Stripe Checkout as a full hosted page. Our server creates the Checkout Session. The order is created only when the checkout.session.completed webhook arrives. A shopper who gets a validation error must keep the address they typed. We follow WCAG 2.2 AA.\n\nTasks:\n1. Write the HTML for the address fields. Give each field a visible label, a suitable input type and an autocomplete token.\n2. Write the validation: which checks run in the browser, when each error shows, and what the message says.\n3. Write the submit handler so that a second tap or a retry after a lost connection cannot create a second Checkout Session.\n4. Name the three failures most likely in this design, and give the fix for each.\n\nOutput: the HTML, then the script, then the list of failures. Use only browser and Stripe features you are sure exist. Write ASSUMPTION for any fact you do not know.\nConstraints: no card fields in our code, no card data in storage, no new library.",
+    "why": [
+      "Naming the hosted page and the webhook stops the model from designing card fields the shop does not need.",
+      "Four tasks in a fixed order, each with an output you can check, keep the answer from becoming an essay.",
+      "The phrase second tap or a retry makes the model reason about a repeated submit, not only about the layout.",
+      "The ASSUMPTION rule makes missing facts visible, instead of letting the model invent a parameter name."
+    ],
+    "checks": [
+      "Did you name the payment page and say where the session is created?",
+      "Did you list the fields and say which ones are optional?",
+      "Did you ask when each error shows, not only what it says?",
+      "Did you state that card data stays out of your code and storage?",
+      "Did you ask about a repeated tap and a retry after a lost connection?",
+      "Did you ask the model to mark unknown facts as ASSUMPTION?"
+    ],
+    "verify": [
+      "Open the Stripe fulfillment guide and confirm that each event name in the code appears there.",
+      "Run the form with a screen reader and check that each error names its field in text.",
+      "Tap the pay button twice quickly on a throttled connection, then count the Checkout Sessions in Stripe test mode.",
+      "Search the code and the storage calls for card number fields, and confirm that none is written to storage.",
+      "Compare each autocomplete token with the MDN list of tokens for that field."
+    ],
+    "human": [
+      "Which fields the shop really needs, since each extra field lowers completion.",
+      "The wording of each error, because only you know the customer's language and tone.",
+      "A hosted page or an embedded form, which depends on the brand you need and the maintenance time you can give."
+    ]
+  },
+  "find": [
+    {
+      "need": "Which autocomplete token fits a field",
+      "how": "Read the token list in the attribute reference, and choose the token that matches what the field means.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete",
+      "source": "MDN"
+    },
+    {
+      "need": "How to show a validation error",
+      "how": "Read the form validation guide, and test each rule with the browser's own message before you add script.",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "source": "MDN"
+    },
+    {
+      "need": "Which events confirm a payment",
+      "how": "Read the fulfillment guide, and test the webhook locally with the Stripe CLI in test mode.",
+      "url": "https://docs.stripe.com/checkout/fulfillment",
+      "source": "Stripe"
+    },
+    {
+      "need": "How to prevent a repeated request",
+      "how": "Read the idempotency guide, send a key with each order attempt, and check how long Stripe keeps it.",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Why does a checkout field need a visible label, not only a placeholder?",
+      "level": "junior",
+      "listening": "You know that a placeholder disappears and that the label must be tied to the input.",
+      "answer": "A placeholder disappears as soon as the person types, and it is often too light to read. It cannot be the only name for a field. A visible label that stays beside the field tells everyone what to enter, and the markup ties it to the input, so a screen reader announces the same question. WCAG 3.3.2 says that labels or instructions are provided when content requires user input. Then I add the right input type and an autocomplete token, such as email or tel, so the phone keyboard and the browser can help. The trade-off is a little more vertical space on a small screen. I accept it, because a person who cannot tell what a field wants will leave the form.",
+      "followups": [
+        "What do you do when a field needs a hint, such as a password rule?",
+        "Does the label change when the page language changes?"
+      ],
+      "redflags": [
+        "Uses the placeholder as the only label",
+        "Thinks the autocomplete attribute only makes the form faster"
+      ]
+    },
+    {
+      "q": "A customer taps Pay twice and the card is charged twice. What do you change?",
+      "level": "mid",
+      "listening": "You stop the double click in the button, and you stop the retry in the request.",
+      "answer": "The first fix is in the button. It is disabled as soon as the first submit starts, so a second tap does nothing. But a disabled button cannot stop a retry after a lost connection, because the browser or the code may send the request again. So each order attempt carries an idempotency key. Stripe says that a retry with the same key returns the saved response of the first request, and that keys are removed once they are at least 24 hours old. The server also compares the parameters, and it errors if a reused key carries different ones. I would test it by tapping twice quickly on a throttled connection, then count the sessions in the Stripe test dashboard. The trade-off is that the server must store the key with the order.",
+      "followups": [
+        "What happens if the same key is sent with a different amount?",
+        "Where should the client keep the key while the person is still on the page?"
+      ],
+      "redflags": [
+        "Says a disabled button removes all duplicate charges",
+        "Creates a new key for every retry"
+      ]
+    },
+    {
+      "q": "How do you make sure an order is created once, even when the customer loses the connection after paying?",
+      "level": "senior",
+      "listening": "You name the webhook as the trigger, and you design the handler to run more than once.",
+      "answer": "The success page cannot be the source of truth. The customer can pay and then lose the connection before the page loads, so the order must come from a webhook. Stripe creates a checkout.session.completed event when someone pays, and the server handles it. That handler must be safe to run more than once, because Stripe says a fulfilment call may happen several times, possibly at the same time. So it retrieves the session, checks payment_status, and writes a fulfilment record keyed by the session id in one transaction. A second call finds the record and does nothing. The success page can call the same function as a faster path, but it never triggers the order alone. The trade-off is one more endpoint to secure and monitor.",
+      "followups": [
+        "What if the webhook arrives before the customer reaches the success page?",
+        "How does a delayed payment method change the handler?"
+      ],
+      "redflags": [
+        "Fulfils the order only on the success page",
+        "Ignores events that arrive twice"
+      ]
+    },
+    {
+      "q": "Where should card details be entered, and what does that choice cost you?",
+      "level": "mid",
+      "listening": "You weigh security and maintenance against design control, and you say which one you pick for which shop.",
+      "answer": "For most small shops I would send the customer to a payment page that the provider hosts. Stripe Checkout lets the customer enter payment details on a Stripe-hosted page, or on an embedded form, and the Checkout Sessions API creates the session from my server. My code then never handles the card number, which keeps my work with card data small. The cost is design control. Stripe's own comparison shows that the full page has fewer customization options than the embedded form, and that building with Elements needs the most ongoing maintenance. I choose the full hosted page for a fast, safe start, and an embedded form when the brand must show on the page. I would not build card fields myself.",
+      "followups": [
+        "Would your answer change for a subscription?",
+        "What do you still check on your own page?"
+      ],
+      "redflags": [
+        "Stores the card number in the app database",
+        "Says a hosted page needs no checks at all"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "autocomplete attribute",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete",
+      "source": "MDN",
+      "why": "The fixed tokens the browser understands, with the meaning of each one."
+    },
+    {
+      "kind": "docs",
+      "title": "Form validation",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "source": "MDN",
+      "why": "When the browser checks a form, and how to report errors to the person."
+    },
+    {
+      "kind": "docs",
+      "title": "Sign-in form best practices",
+      "url": "https://web.dev/articles/sign-in-form-best-practices",
+      "source": "web.dev",
+      "why": "Concrete advice on autocomplete values, password visibility and mobile keyboards."
+    },
+    {
+      "kind": "docs",
+      "title": "Error Identification",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+      "source": "W3C WAI",
+      "why": "The WCAG 2.2 rule that errors are identified in text, so every person can find them."
+    },
+    {
+      "kind": "docs",
+      "title": "Fulfill orders",
+      "url": "https://docs.stripe.com/checkout/fulfillment",
+      "source": "Stripe",
+      "why": "Why webhooks are required for fulfilment, and how to test the handler locally."
+    }
+  ]
+}

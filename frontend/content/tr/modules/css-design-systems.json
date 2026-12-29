@@ -1,0 +1,249 @@
+{
+  "id": "css-design-systems",
+  "summary": "Birkaç ekibin, sapmadan tek bir stil setini paylaşmasını sağlayan token'lar, cascade layer'lar ve container query'ler.",
+  "signal": "Kararları değerlerden ayırırsın; bir selector eklemeden önce cascade'in kazananı nasıl seçtiğini açıklayabilirsin. Bir design system'i sürüm geçmişi olan bir API gibi ele alırsın.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Bir design token, --color-action gibi adlandırılmış bir karardır; hex kodu gibi ham bir değer ise yalnızca onun mevcut ayarıdır.",
+      "Cascade layer'lar kural gruplarını bütün olarak sıralar; bu yüzden specificity ne olursa olsun sonraki layer önceki layer'ı geçer.",
+      "Layer'a alınmamış stiller, tanımlanmış her layer'ı geçer; bu yüzden tek bir başıboş stylesheet tüm sistemi ezebilir.",
+      "Bir container query, viewport'un boyutunu değil, bir üst container'ın boyutunu okur.",
+      "Bir flex öğesinin min-width değeri varsayılan olarak auto'dur; bu da öğenin içeriğinin genişliğinin altına küçülmesini engeller."
+    ],
+    "explain": [
+      "Semantic token'lar neden ham değerlerle component'ler arasında durur ve bir tema değişikliğinde bu sana ne kazandırır.",
+      "Bir varyantın ne zaman prop, ne zaman ayrı bir component olması gerektiği.",
+      "Bir token'ı yeniden adlandırmanın neden breaking change olduğu ve bunu bir sürüm boyunca nasıl deprecate edeceğin.",
+      "Paylaşılan component'lerdeki görsel regresyon testlerinin, onları kullanan sayfalardaki testlerden neden daha fazla koruma sağladığı."
+    ],
+    "lookup": [
+      "Her container query birimini hangi tarayıcıların desteklediği ve bunu bugün nerede kontrol edeceğin.",
+      "Topluluk grubunun design tokens formatında tanımlanan özellik adları.",
+      "Ham değerleri yasaklayan stylelint kuralları ve seçenekleri.",
+      "@property ile kaydedilmiş custom property'lerin sözdizimi."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Cascade layer'lar ve kuralları nasıl sıraladıkları",
+      "why": "Paylaşılan sistemlerdeki CSS hatalarının çoğu specificity'den değil, sıradan kaynaklanır. Mülakatçılar bunu bir vendor stylesheet sorusuyla test eder.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@layer",
+      "source": "MDN"
+    },
+    {
+      "topic": "Container query'ler",
+      "why": "Component tasarlama biçimini değiştirirler; çünkü bir kart artık hangi sayfada olduğunu bilmek zorunda değildir.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries",
+      "source": "MDN"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "design token",
+      "meaning": "Adlandırılmış bir tasarım kararı; araçların ve kodun okuyabileceği bir değer olarak saklanır.",
+      "say": "Her rengi ve boşluğu bir token olarak saklarız; bu yüzden bir tema değişikliği tek bir dosyayı düzenler."
+    },
+    {
+      "term": "semantic token",
+      "meaning": "Değerine göre değil, amacına göre adlandırılmış bir token; örneğin birincil bir eylemin rengi gibi.",
+      "say": "Component'ler yalnızca semantic token'ları okur; bu yüzden mavi, düğmelere dokunmadan değişebilir."
+    },
+    {
+      "term": "cascade layer",
+      "meaning": "Sırası bir kez belirlenen, adlandırılmış bir CSS kural grubu; grup bütün olarak kazanır ya da kaybeder.",
+      "say": "Önce reset'i, sonra component'leri tanımlarız; böylece override'lar sonraki bir layer'dan gelir."
+    },
+    {
+      "term": "specificity",
+      "meaning": "İki kural aynı layer içinde aynı özelliği ayarladığında bir selector'ın taşıdığı ağırlık.",
+      "say": "İki selector specificity'de eşit olabilir; bu durumda aynı layer içindeki sonraki kural kazanır."
+    },
+    {
+      "term": "container query",
+      "meaning": "Bir üst container'ın boyutuna göre stil uygulayan bir sorgu.",
+      "say": "Kart, pencere geniş olduğu için değil, container'ı geniş olduğu için iki sütunlu düzene geçer."
+    },
+    {
+      "term": "CSS custom property",
+      "meaning": "CSS'te iki tire ile yazılan ve var() ile okunan, herhangi bir kapsamda değişebilen bir değişken.",
+      "say": "Koyu mod, root üzerindeki custom property'leri geçersiz kılar; bu yüzden hiçbir component'in ayrı bir koyu mod kuralına ihtiyacı yoktur."
+    },
+    {
+      "term": "theming",
+      "meaning": "Bir sistemin görsel görünümünü, token değerlerini değiştirerek değiştirmek.",
+      "say": "Tema oluşturmak, component stillerini çatallamak değil, tek bir kapsamı geçersiz kılmaktır."
+    },
+    {
+      "term": "component API",
+      "meaning": "Bir tüketicinin bir component'i değiştirmek için kullandığı prop'lar, varyantlar ve slot'lar.",
+      "say": "Component API'sinin üç varyantı var; başka her şey yeni bir prop değil, yeni bir component gerektirir."
+    },
+    {
+      "term": "breaking change",
+      "meaning": "Tüketicilerinin tarafında hiçbir kod değişikliği olmadan mevcut tüketicilerin hata vermesine ya da farklı görünmesine yol açan bir değişiklik.",
+      "say": "Bir token'ı yeniden adlandırmak breaking change'dir; bu yüzden eski adı bir sürüm boyunca alias olarak tutarız."
+    },
+    {
+      "term": "visual regression test",
+      "meaning": "Bir ekran görüntüsünü kayıtlı bir görselle karşılaştıran ve beklenmeyen herhangi bir piksel değişikliğinde başarısız olan bir test.",
+      "say": "Görsel regresyon paketi, tablodaki padding değişikliğini yayınlanmadan önce yakaladı."
+    },
+    {
+      "term": "min-width auto",
+      "meaning": "Bir flex ya da grid öğesinin varsayılan minimum boyutu; en az içeriğinin boyutu kadardır.",
+      "say": "Taşma, flex çocuğundaki min-width auto değerinden geliyordu; bu yüzden o öğede sıfıra ayarladım."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir design system ekibi Card ve Table component'leri için koyu mod istiyor. Stillerin yalnızca token'larda değişmesini, her component'te değil, istiyorlar.",
+    "context": [
+      "Adlandırma kurallarıyla birlikte token dosyası",
+      "Card ve Table stylesheet'leri ve kullandıkları selector'ler",
+      "Card'ın göründüğü yerler, örneğin bir kenar çubuğu ve ana sütun",
+      "Tüketen uygulamalar için neyin breaking change sayıldığı"
+    ],
+    "weak": "Component'lerimize koyu mod ekle.",
+    "strong": "Bir design system değişikliğini inceleyen kıdemli bir mühendis gibi davran. Component'leri yeniden yazma.\n\nHedef: Card ve Table'a yalnızca token'ları değiştirerek koyu mod eklemek.\nBağlam: tokens.css, --blue-600 gibi ham değerler tanımlar. Card.css ve Table.css yalnızca --color-action, --color-surface ve --color-text gibi semantic token'ları okur. Card hem kenar çubuğunda hem ana sütunda görünür; bu yüzden düzeni viewport'a değil, kendi container'ına tepki vermelidir. Bazı tüketen uygulamalar hâlâ layer'a alınmamış tek bir vendor stylesheet yüklüyor.\n\nGörevler:\n1. Card.css ve Table.css içindeki her sabit kodlu rengi ve her viewport media query'yi satır numaralarıyla listele.\n2. tokens.css içinde [data-theme=\"dark\"] bloğunun içinde, semantic token'lar için koyu değerler öner.\n3. Vendor stylesheet'e yenilecek her kuralı adlandır ve layer sırasının bunu nasıl düzelttiğini söyle.\n\nÇıktı: tokens.css için bir diff, ardından dosya, satır, bulgu ve düzeltme sütunlu bir tablo.\nKısıtlar: Not düşmeden yeni token adı yok, !important yok, class adı değişikliği yok.\nDeğer dosyalardan belirlenemiyorsa o maddenin yanına QUESTION yaz ve orada dur.",
+    "why": [
+      "Önce sabit kodlanmış değerleri listelemek, modeli bir şey önermeden önce dosyaları okumaya zorlar.",
+      "Vendor stylesheet'i adlandırmak, modeli cascade sırası üzerine düşünmeye zorlar; bu, işin bozulduğu yerdir.",
+      "Kısıtlar, alışılmış kestirme yolları, yani !important ve yeniden adlandırılmış class'ları dışarıda bırakır.",
+      "QUESTION kuralı, dosyalar bir değeri belirlemediğinde modele güvenli bir durma yolu verir."
+    ],
+    "checks": [
+      "Component'leri ve bulundukları dosyaları adlandırdın mı?",
+      "Hangi değerlerin aynı kalması gerektiğini söyledin mi?",
+      "Component'in yalnızca görünümünü değil, nerede kullanıldığını da anlattın mı?",
+      "Mevcut cascade sırasını ya da üçüncü taraf bir stylesheet'i belirttin mi?",
+      "İstemediğin kestirme yolları yasakladın mı?",
+      "Cevap bilinmediğinde modele ne yapacağını söyledin mi?"
+    ],
+    "verify": [
+      "Card ve Table'ı açık ve koyu temalarda render et; ekran görüntülerini görsel regresyon paketiyle karşılaştır.",
+      "Component dosyalarında hex değerlerini ve viewport media query'lerini grep'le; liste modelin tablosuyla eşleşmeli.",
+      "Vendor stilli sayfada bir öğe için cascade panelini aç ve hangi layer'ın kazandığını doğrula.",
+      "Diff'teki her var(--...) değerinin token dosyasında var olduğunu kontrol et."
+    ],
+    "human": [
+      "Marka hangi koyu paleti kabul ediyor; kontrast ve beğeni ürün kararlarıdır.",
+      "Yeni bir semantic token'ın sistemde adını almaya değip değmediği.",
+      "Breaking bir yeniden adlandırmanın tüketiciler için kabul edilebilir olup olmadığı ve ne zaman güncelleyecekleri."
+    ]
+  },
+  "find": [
+    {
+      "need": "@layer'ın tam davranışı ve belirlediği sıra",
+      "how": "At-rule için MDN sayfasını, sonra öncelik kuralları için CSS Cascade spesifikasyonunu oku.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@layer",
+      "source": "MDN"
+    },
+    {
+      "need": "Hedeflediğin tarayıcılarda bir container query özelliğinin desteklenip desteklenmediği",
+      "how": "Özelliğin sayfasındaki uyumluluk tablosunu, sonra kullanıcılarının kullandığı tarayıcılar için kendi analitiğini kontrol et.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries",
+      "source": "MDN"
+    },
+    {
+      "need": "Component'ler için görsel regresyon testi nasıl yazılır",
+      "how": "Snapshot rehberini izle ve kayıtlı görselleri koda değil, review'da karşılaştır.",
+      "url": "https://playwright.dev/docs/test-snapshots",
+      "source": "Playwright"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir marka birincil mavisini değiştiriyor. Her component'e dokunmadan bunu nasıl değiştirirsin?",
+      "level": "mid",
+      "listening": "Dolaylı katmanı, yani token'ları adlandırırsın ve nerede durduğunu bilirsin.",
+      "answer": "Component'ler hiçbir zaman ham bir renk tutmaz. Marka değeri ham bir token'da yaşar; eylem rengi gibi bir semantic token ona işaret eder. Component'ler yalnızca semantic token'ı okur. Yani değişiklik token dosyasında tek bir satırdır ve görsel regresyon paketi yeni mavinin nereye düştüğünü gösterir. Sınır şu: Bazı renklerin anlamı markayı takip etmez; örneğin hata kırmızısı. Bunlar bugün aynı değeri paylaşsa bile kendi semantic token'larına ihtiyaç duyar. Bunu atlarsak bir marka değişikliği sessizce hata durumlarını yeniden boyar. Ödün, öğrenilecek bir katman daha; bunu kabul ederim, çünkü bir tasarımcı iki yüz dosyanın kod incelemesinden geçmeden markayı değiştirebilir.",
+      "followups": [
+        "İki temada da sabit kalması gereken bir rengi nasıl yönetirsin?",
+        "Ham token'ı yeniden adlandırmadan önce neyi kontrol edersin?"
+      ],
+      "redflags": [
+        "Depo genelinde hex değerlerini arar ve değiştirir",
+        "Semantic token'ların neden var olduğunu söyleyemez"
+      ]
+    },
+    {
+      "q": "Bir design system on iki ürün ekibi tarafından kullanılıyor. Boşlukları değiştiren bir değişikliği, onları bozmadan nasıl yayınlarsın?",
+      "level": "senior",
+      "listening": "Yalnızca CSS'ten değil, sürümlemeden, deprecate etmeden ve yayılmadan da söz edersin.",
+      "answer": "Boşluk değişikliğini sürümlenmiş bir API değişikliği gibi ele alırım. Önce sınıflandırırım. Yeni bir token eklemek additive bir değişikliktir. Değiştirilen bir değer, API değişmemiş olsa bile görsel bir kırılmadır; bu yüzden minor sürüm, changelog kaydı ve etkilenen component'lerin ekran görüntüleri gerekir. Bir yeniden adlandırma, en az bir sürüm boyunca duran bir alias ve tüketiciler için bir codemod ister. Sonra aşamalı yayınlarım: design system bir release candidate yayınlar, iki ekip bunu bir branch arkasında benimser ve görsel farkları stable tag'den önce tasarım ekibine gider. Ödün hız. Dikkatli yayılım herkesin istediği bir düzeltmeyi geciktirir; ama sessiz bir boşluk değişikliği, geç bir değişiklikten daha fazla güven kaybettirir.",
+      "followups": [
+        "Bir görsel değişikliğin breaking change olduğuna nasıl karar verirsin?",
+        "Görsel farkı kim onaylar?"
+      ],
+      "redflags": [
+        "Ekipler uyum sağlayacağı için sistemin breaking change yayınlayabileceğini söyler",
+        "Eski sürümleri sabitleyen tüketiciler için bir planı yoktur"
+      ]
+    },
+    {
+      "q": "Kart neden yalnızca kenar çubuğunun içinde yanlış görünüyor?",
+      "level": "mid",
+      "listening": "Bir media query'ye uzanmadan önce container'a ve cascade'e uzanırsın.",
+      "answer": "Bir media query viewport'u okur. Pencere geniş olsa bile kenar çubuğu dardır; bu yüzden kart, viewport kuralının verdiği geniş düzeni alır. Bir container query, kartı tutan elemanın genişliğini okuyarak bunu çözer; eleman container-type tanımlıyorsa. Sarmalayıcının bu tanımı olup olmadığını ve bir vendor stylesheet'in katmanlarımdan sonra grid'i ya da genişliği ayarlayıp ayarlamadığını kontrol ederim. Düzeltme, breakpoint'i bir container query'ye taşımak ve kartı bir test sayfasında iki yerde de doğrulamaktır.",
+      "followups": [
+        "container-type: inline-size neyi değiştirir?",
+        "Viewport sorgusunu ne zaman hâlâ kullanırsın?"
+      ],
+      "redflags": [
+        "Kartın göründüğü her yeni yer için daha fazla viewport breakpoint ekler",
+        "Sarmalayıcının nerede olduğunu kontrol etmez"
+      ]
+    },
+    {
+      "q": "Semantic token ile ham token arasındaki fark nedir ve bu neden AI tarafından yazılmış kod için önemlidir?",
+      "level": "senior",
+      "listening": "Tasarım kararını, üretilen çıktı üzerinde yapacağın kod incelemesine bağlarsın.",
+      "answer": "Ham değer bir rengi adlandırır, örneğin belli bir parlaklıktaki mavi. Semantic token ise bir amacı adlandırır, örneğin birincil bir eylemin rengi. Amaç değer değişse de yaşar; bu yüzden component'lerin değişmesi gerekmez. Bu, AI tarafından yazılmış kod için önemlidir; çünkü bir model çoğu zaman amacı değil, dosyada gördüğü değeri kopyalar. Bu yüzden inceleme, bir component içindeki her ham değeri veya token adını reddetmeli ve her rengin sistemin tanımladığı bir amaca eşlendiğini kontrol etmelidir. Bir lint kuralı bu kontrolü otomatik yapar. Bu olmadan, üretilen kod, birincinin yanında yavaşça ikinci bir design system büyütür.",
+      "followups": [
+        "İlk olarak hangi lint kuralını yazarsın?",
+        "Tek seferlik bir pazarlama rengini nasıl yönetirsin?"
+      ],
+      "redflags": [
+        "Adların yalnızca kozmetik olduğunu düşünür",
+        "Üretilen değerlere token dosyasıyla karşılaştırmadan güvenir"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "@layer",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@layer",
+      "source": "MDN",
+      "why": "Layer'ların nasıl tanımlandığı ve kuralları nasıl sıraladığı için referans."
+    },
+    {
+      "kind": "docs",
+      "title": "CSS Cascade Module Level 5",
+      "url": "https://www.w3.org/TR/css-cascade-5/",
+      "source": "W3C",
+      "why": "Öncelik kurallarının arkasındaki spesifikasyon; dokümanların bir durumu açık bıraktığı durumlar için."
+    },
+    {
+      "kind": "article",
+      "title": "Every Layout",
+      "url": "https://every-layout.dev/",
+      "source": "Every Layout",
+      "why": "Düz CSS üzerine kurulu, birleştirilebilir layout ilkel'leri; her kuralın gerekçesiyle."
+    },
+    {
+      "kind": "repo",
+      "title": "Primer React",
+      "url": "https://github.com/primer/react",
+      "source": "GitHub",
+      "why": "Büyük bir herkese açık design system. Component'lerinin varyant ve token'ları nasıl sunduğunu oku."
+    },
+    {
+      "kind": "docs",
+      "title": "Visual comparisons",
+      "url": "https://playwright.dev/docs/test-snapshots",
+      "source": "Playwright",
+      "why": "Paylaşılan component'ler için ekran görüntüsü referanslarının nasıl saklanıp gözden geçirileceği."
+    }
+  ]
+}

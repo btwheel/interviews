@@ -1,0 +1,337 @@
+{
+  "id": "customer-support-specialist",
+  "title": "Customer Support Specialist",
+  "also": [
+    "Destek Uzmanı",
+    "Müşteri Destek Temsilcisi",
+    "Teknik Destek Uzmanı"
+  ],
+  "line": "Müşterilere hızlı ve doğru cevap verir, her sorunu mühendisliğin harekete geçebileceği net bir rapora çevirir.",
+  "real": "Öfkeli bir müşterinin ilk ulaştığı kişidir. İyi bir uzman, hangi cevabın konuşmayı bitirdiğini, hangisinin ikinci bir konuşma başlattığını bilir. Birbiriyle ilgisiz ticket'lar arasında bir arızayı fark eder ve yasa ya da politika gereği ne zaman iade yapılması gerektiğini bilir. İş, bir senaryo okumak değil, zaman baskısı altında doğru karar vermektir.",
+  "levels": {
+    "junior": "Kuyruktaki ticket'lara onaylı makrolar ve yardım merkeziyle cevap verir. Cevap vermeden önce müşterinin paketini ve hesabını kontrol eder, çözemediği şeyi eksiksiz bir notla üst ekibe devreder.",
+    "mid": "Zor vakaları tek başına yürütür: fatura itirazları, veri sorunları ve hata bildirimleri. Açık yeniden üretme adımları yazar, doğru önceliği verir ve müşteri düzeltmenin işe yaradığını doğrulayana kadar takip eder.",
+    "senior": "Ekip için öncelik sıralamasını yönetir. Ticket'lar arasındaki örüntüleri fark eder: bir arıza, bozuk bir sürüm ya da kafa karıştırıcı bir fiyat sayfası gibi. Makroları, yardım makalelerini ve devir kurallarını değiştirir ve sonucu ölçer."
+  },
+  "rounds": [
+    {
+      "name": "İK görüşmesi",
+      "tests": "Öfkeli bir müşteriyle sakin ve nazik kalıp kalmadığın ve sonucu net biçimde anlatıp anlatamadığın.",
+      "prepare": "Kapattığın zor bir ticket: müşterinin ne dediği, önce ne yaptığın ve konuşmanın nasıl bittiği."
+    },
+    {
+      "name": "Ticket önceliklendirme vakası",
+      "tests": "Bir kuyruğu etkiye, bekleme süresine ve verilmiş söze göre nasıl sıraladığın ve önce neye cevap vereceğine nasıl karar verdiğin.",
+      "prepare": "Bir sabahtan altı mesajla çalış. Model cevabı okumadan önce her birine bir öncelik ver."
+    },
+    {
+      "name": "Yazılı yanıt testi",
+      "tests": "Yazılı tonun ve netliğin: açık bir cevap, tutabileceğin bir söz ve suçlama olmadan.",
+      "prepare": "Öfkeli tek bir mesaja üç yanıt yaz: biri kısa, biri iadeli ve biri hayır diyen. Her birini sesli oku."
+    },
+    {
+      "name": "Hata raporu turu",
+      "tests": "Bir müşterinin sözlerini, bir geliştiricinin yeniden üretebileceği adımlara, cihaza, sürüme ve beklenen sonuca nasıl çevirdiğin.",
+      "prepare": "Karışık bir ticket al, üç soru sor ve raporu beş satırda yaz: adımlar, beklenen, gerçekleşen, cihaz ve sıklık."
+    },
+    {
+      "name": "Yönetici görüşmesi",
+      "tests": "Katılmadığın bir politikayla nasıl başa çıktığın ve bir makro yanlış cevap verdiğinde ne yaptığın.",
+      "prepare": "Bir politikanın bir müşteriye zarar verdiği bir vaka. Ne sorduğun, kimi bilgilendirdiğin ve sonradan neyin değiştiği."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "İlk yanıt süresi",
+      "how": "Müşterinin mesajından ilk insan cevabına kadar geçen süre. Her paket için iş saatleriyle sayılır.",
+      "trap": "Otomatik onay e-postaları bu sayıyı düşürür, oysa müşteri hâlâ gerçek bir cevap bekliyordur."
+    },
+    {
+      "name": "Çözüm süresi",
+      "how": "İlk mesajdan, müşterinin sorunun çözüldüğünü onayladığı ana ya da belli bir sessizlikten sonra ticket'ın kapandığı ana kadar geçen süre.",
+      "trap": "Tek bir yanıttan sonra ticket'ı kapatmak sayıyı iyi gösterir, ama müşteri yeni bir ticket ile geri gelir."
+    },
+    {
+      "name": "Memnuniyet skoru",
+      "how": "Puanlanan yanıtların, müşterinin memnun olduğunu işaretlediği payı. Dönemde puanlanan tüm yanıtlara bölünür.",
+      "trap": "Yalnızca birkaç müşteri puanlar ve genelde en öfkeli ya da en mutlu olanlardır, bu yüzden ortalama yanıltabilir."
+    },
+    {
+      "name": "Yeniden açılma oranı",
+      "how": "Kapatıldıktan sonra belli bir süre içinde müşterinin yeniden açtığı ticket'lar, aynı dönemde kapatılan tüm ticket'lara bölünür.",
+      "trap": "Düşük bir yeniden açılma oranı, sorunların çözüldüğü ya da müşterilerin vazgeçip başka yere gittiği anlamına gelebilir."
+    }
+  ],
+  "words": [
+    {
+      "term": "Macro (hazır yanıt şablonu)",
+      "meaning": "Ad, paket ve adımlar için yer tutucuları olan kayıtlı bir yanıt. Zaman kazandırır, ama gönderilmeden önce yine de kontrol edilmelidir."
+    },
+    {
+      "term": "Escalation (üst ekibe devir)",
+      "meaning": "Bir ticket'ı daha fazla yetkisi ya da becerisi olan bir ekibe, neyin denendiğini anlatan bir notla devretmek."
+    },
+    {
+      "term": "Triage (öncelik sıralaması)",
+      "meaning": "Kuyruğu etkiye, aciliyete ve verilen söze göre sıralamak. En çok zarar veren sorunlara ilk cevap verilir."
+    },
+    {
+      "term": "SLA (hizmet seviyesi anlaşması)",
+      "meaning": "Bir cevap ya da düzeltme için verilen süre. Genelde pakete ya da sözleşmeye göre belirlenir."
+    },
+    {
+      "term": "Reproduction steps (yeniden üretme adımları)",
+      "meaning": "Hatanın yeniden oluşmasını sağlayan tam eylemler, cihaz ve sürüm. Böylece geliştirici hatayı kendisi görebilir."
+    },
+    {
+      "term": "Root cause (kök neden)",
+      "meaning": "Bir sorunun altındaki asıl neden. Gerçek bir düzeltme onu ortadan kaldırır, geçici bir çözüm ise yalnızca gizler."
+    },
+    {
+      "term": "Workaround (geçici çözüm)",
+      "meaning": "Asıl düzeltme hâlâ yapılırken müşterinin o an sorunu aşması için bir yol."
+    },
+    {
+      "term": "Refund (iade)",
+      "meaning": "Bir satın almanın parasının geri verilmesi. Müşteriye ve ülkeye göre politika, sözleşme ya da yasa gereği yapılır."
+    },
+    {
+      "term": "Ticket tag (ticket etiketi)",
+      "meaning": "Bir ticket üzerindeki etiket, örneğin hata ya da fatura. Ekibin konuları saymasını ve zaman içinde örüntüleri görmesini sağlar."
+    },
+    {
+      "term": "Incident (toplu arıza)",
+      "meaning": "Bir hizmetin birçok müşteri için kapalı ya da ciddi biçimde bozulduğu olay. Hepsine tek ve ortak bir mesaj gerekir."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Bir müşteri öfkeli yazıyor. İlk yanıtında ne yazarsın?",
+      "listening": "Sorunu somut kelimelerle adlandırıyor, sonra ne olacağını söylüyor ve suçlamadan ya da savunmaya girmeden konuşuyor.",
+      "answer": "Sorunu müşterinin kendi sözleriyle adlandırarak başlarım, onu okuduğumu bilsin diye. Örneğin: Bu sabah iki kez ücret çekilmiş ve paranızın cuma gününden önce iadesini istiyorsunuz. Sonra şimdi ne yaptığımı ve bir sonraki mesajı ne zaman alacaklarını söylerim. Hayal kırıklığınızı anlıyorum deyip geçmem, şirketi de savunmam. Düzeltebiliyorsam nasıl düzelteceğimi söylerim. Düzeltemiyorsam kimin düzeltebileceğini ve ne zaman haber alacaklarını bir saatle birlikte yazarım. Önce hesabı kontrol ederim. Paketin vermediği bir iadeyi vaat etmem, yasanın istediği bir iadeyi de kaçırmam. Tek bir soruyla bitiririm, beşle değil. Kısa ve özel bir yanıt, her satırında özür olan uzun bir yanıttan çoğu zaman daha hızlı yatıştırır.",
+      "followups": [
+        "Müşteri büyük harflerle yazıp sana hakaret ediyor. Şimdi ne yaparsın?",
+        "Mesajı ne zaman bir yöneticiye devredersin?"
+      ],
+      "redflag": "Uzun bir özürle ve sorunun kendisine hiç değinmeyen bir şablon paragrafla başlamak."
+    },
+    {
+      "level": "junior",
+      "q": "Makroyu robot gibi görünmeden nasıl kullanırsın?",
+      "listening": "Yer tutucuları kontrol ediyor, bu müşteriye uyan bir satır ekliyor ve uygulanmayan metni çıkarıyor.",
+      "answer": "Makro bir başlangıç noktasıdır. Göndermeden önce onu müşteriymişim gibi okurum. Her yer tutucunun doldurulduğunu, adın doğru olduğunu ve metinde adı geçen paketin hesaptaki paket olduğunu kontrol ederim. Sonra vakaya uymayan her satırı silerim. Müşterinin kullanmadığı bir özelliği anlatan bir şifre makrosu, hiç makro olmamasından daha kötüdür. Ardından yalnızca bu müşteriye ait tek bir cümle eklerim: kaydolduğu tarih, alıntıladığı hata ya da takıldığı adım. Bu tek satır, mesajı birinin okuduğunu gösterir. Makroyu soru sırasıyla tutarım ki cevabı aramak zorunda kalmasınlar. Bir makro birden fazla kez yanlış çıkarsa ekip liderine söylerim, çünkü yanlış bir makro, sorusu olan her müşteriye aynı yanlış cevabı gönderir.",
+      "followups": [
+        "Müşteri makronun kapsamadığı bir şey soruyor. Ne yaparsın?",
+        "Makrolarını eskimekten nasıl korursun?"
+      ],
+      "redflag": "Makroyu değişmeden her müşteriye göndermek, paketini hiç anlatmadığı müşterilere de."
+    },
+    {
+      "level": "junior",
+      "q": "Bir müşteri uygulamanın çöktüğünü söylüyor ama ne zaman olduğunu söyleyemiyor. Ne yaparsın?",
+      "listening": "Kısa ve belirli sorular soruyor, cihaz ve sürümü topluyor ve geliştirici için net bir not yazıyor.",
+      "answer": "Cevabı kolay üç şey sorarım: cihaz ve işletim sistemi sürümü, ayarlar ekranındaki uygulama sürümü ve çökmeden önce yaptıkları son şey. Yapabilirlerse bir ekran görüntüsü ya da kısa bir ekran kaydı isterim. Ne zaman olduğunu söyleyemiyorlarsa, hesapları ve sürümleri için çökme raporlarımıza bakarım, çünkü uygulama bunu çoktan kaydetmiş olabilir. Sonra mühendislik için notu beş satırda yazarım: adımlar, beklenen sonuç, gerçek sonuç, cihaz ve sürüm ile ne sıklıkla olduğu. Çalışmıyor yazmam. Müşteriye ne gönderdiğimi, sonra ne olacağını ve başka bir şey yapmalarına gerek olmadığını söylerim. Aynı çökmeyi başka ticket'larda da görürsem hepsini birlikte etiketlerim. Böylece ekip birçok küçük hata değil, tek bir hata görür.",
+      "followups": [
+        "Müşteri hiçbir şey göndermeyecek. Ne yaparsın?",
+        "İki çökmenin tek hata mı yoksa iki hata mı olduğunu nasıl anlarsın?"
+      ],
+      "redflag": "Müşteri hatayı yeniden üretemiyor diye ticket'ı kapatmak ya da sürüm ve adım olmadan geliştiriciye göndermek."
+    },
+    {
+      "level": "mid",
+      "q": "İki müşteri bir saat içinde aynı sorunu bildiriyor. Bunun bir örüntü olup olmadığını nasıl anlarsın?",
+      "listening": "Ticket'ları belirtiye ve zamana göre gruplar, durum sayfasını kontrol eder ve bir olayı yalnızca kanıtla açar.",
+      "answer": "Zamanı ve belirtiyi birlikte bakarım. Aynı hata metniyle bir saat içinde gelen iki ticket bir sinyaldir, ama henüz kanıt değildir. Kuyrukta hata metnini, özellik adını ve bölgeyi ararım ve yalnızca açık olanlara değil, son bir saatin ticket'larına bakarım. Nöbetçi mühendisle birlikte durum sayfasını ve izleme panosunu kontrol ederim. Farklı paketlerden ya da bölgelerden birçok hesap aynı hatayı paylaşıyorsa buna toplu arıza der ve ekip liderine söylerim. Ticket'lar tek bir müşteriyi ya da tek bir tarayıcıyı paylaşıyorsa büyük ihtimalle yerel bir sorundur. Örüntüyü olay kanalına sayısı ve ilk görüldüğü zamanla yazarım ve her müşteriye aynı cümlelerle cevap veririm. Örüntü doğrulandığında kuyruğun geri kalanı aynı iş olur ve herkes tek bir mesaj kullanır.",
+      "followups": [
+        "Mühendis bunun onların sorunu olmadığını söylüyor. Ne dersin?",
+        "Kimse nedeni bilmezken müşterilere ne söylersin?"
+      ],
+      "redflag": "Bir saat boyunca her ticket'a tek tek cevap vermek ve ortak nedeni hiç aramamak."
+    },
+    {
+      "level": "mid",
+      "q": "Bir müşteri, politika on dört gün dese de otuzuncu günden sonra iade istiyor. Ne yaparsın?",
+      "listening": "Politikayı ve yasayı biliyor, olguları kontrol ediyor ve yasanın isteyebileceği bir iadeyi üst ekibe devrediyor.",
+      "answer": "Önce olguları kontrol ederim: abonelik ne zaman başladı, müşteri ne zaman iptal etmek istedi ve neyi kullandı. Sonra politikaya bakarım. Müşteri Avrupa Birliği'nde bir tüketiciyse, yasa bir hizmete kaydolduktan sonra on dört gün içinde cayma hakkı verebilir ve şirket cayma bildirimini aldıktan sonra on dört gün içinde ödemeleri iade etmek zorundadır. Bu süre bizim politikamızdan uzun olabilir, bu yüzden talebi yalnızca politikaya dayanarak reddetmem. İade kararını veren ekibe olguları ve kuralı nasıl okuduğumu yazarak devrederim ve kullanılmış kısım dahil her şeyi onaylamalarını isterim. Bu arada müşteriye kontrol ettiğimi ve ne zaman haber alacağını söylerim. Karar gelmeden iade vaat etmem. Yasanın istediği bir iadeyi ödemek bir iyilik değildir, reddetmek ise yasal bir risktir.",
+      "followups": [
+        "Müşteri iki hafta boyunca her gün ürünü kullanmış. Bu cevabı değiştirir mi?",
+        "Ekibinizde kim karar vermeli?"
+      ],
+      "redflag": "Yasayı kontrol etmeden yalnızca politikaya dayanarak reddetmek ya da kimse kontrol etmeden iade vaat etmek."
+    },
+    {
+      "level": "mid",
+      "q": "Bir müşterinin verisi yanlış hesaba gitti. İlk bir saatte ne yaparsın?",
+      "listening": "Daha fazla maruziyeti durdurur, hemen üst ekibe devreder ve mesajı nedeni tahmin etmeden olgularla sınırlar.",
+      "answer": "Önce başka hiç kimsenin verileri göremediğinden emin olurum. Nöbetçi mühendisten hesabı kilitlemesini ya da senkronizasyonu durdurmasını isterim ve saati not ederim. Sonra güvenlik ya da gizlilik sorumlusuna devrederim, çünkü bir veri maruziyeti son tarihli yasal yükümlülükler getirebilir ve neyin sayılacağına o kişiler karar verir. Müşteriye yalnızca arkasında durabileceğimiz olgularla yazarım: hangi veri, kimin hesabı, ne zaman bulduğumuz ve şimdiye kadar ne yaptığımız. Ekip kontrol edene kadar bunun bir saldırı ya da hata olduğunu söylemem. Başka kimsenin görmediğini de vaat etmem. Her adımı, saatiyle ve yapan kişinin adıyla bir kayıtta tutarım. En kötü cevap, sonradan yanlış çıkan hızlı bir tahmindir. İkincisi ise müşterinin bunu başkasından öğrendiği yavaş bir cevaptır.",
+      "followups": [
+        "Müşteri veriyi görenlerin tüm isimlerini istiyor. Ne yaparsın?",
+        "Güvenlik sorumlusu ulaşılamazsa ne olur?"
+      ],
+      "redflag": "Kayıtlar kontrol edilmeden, hiçbir şeyin maruz kalmadığını söyleyen rahatlatıcı bir yanıt yazmak."
+    },
+    {
+      "level": "senior",
+      "q": "Bir destek sorununun gerçekten bir ürün sorunu olup olmadığını nasıl anlarsın?",
+      "listening": "Etiketleri, yeniden açılma oranlarını ve ilk temasta çözümü kullanır, sayılara tek başına güvenmeden ticket'ları okur.",
+      "answer": "Etiketlerle başlarım. Bir etiket bir haftada büyüyorsa, ondan on ticket okurum, çünkü büyüme bir kampanyadan ya da değişen bir fiyat sayfasından gelmiş olabilir, üründen değil. Sonra konuya göre yeniden açılma oranına bakarım. Çok yeniden açılması olan bir konu genelde ilk cevabın yanlış olduğu ya da düzeltmenin bir geçici çözüm olduğu anlamına gelir. Sonra ilk temasta çözümü kontrol ederim, yani tek bir yanıtın vakayı ne sıklıkla çözdüğünü. Bir özellikte bu sayılar düşükse karışık bir ekrana ya da yanlış bir yardım makalesine işaret eder. Sonra konuyu sürüm notları ve durum geçmişiyle karşılaştırırım. Aynı konu farklı paketlerde ve bölgelerde görülüyorsa ürün muhtemelen nedendir. Ürüne raporum özelliği, sayıyı, iki örnek ticket'ı ve müşterinin ne beklediğine dair görüşümü adlandırır. Mühendislik kabul edene kadar buna hata demem.",
+      "followups": [
+        "Ürüne düzeltmeye değdiğini nasıl gösterirsin?",
+        "Ürün şikâyetlerin küçük bir müşteri grubundan geldiğini söylerse ne olur?"
+      ],
+      "redflag": "Yalnızca etiket sayısını raporlamak; ticket'ları okumadan ve davranışı değiştiren sürümle bağlantı kurmadan."
+    },
+    {
+      "level": "senior",
+      "q": "Kuyruğun seni yutmaması için bir destek ekibini nasıl kurarsın?",
+      "listening": "Kapasiteyi planlıyor, paketlere göre hedefler koyuyor ve rutin işi yargı gerektiren işten ayırıyor.",
+      "answer": "Gelen ticket'ların düzenine bakarak başlarım: her saat kaç ticket geliyor ve bunların kaçının bir insan gerektirdiği. Rutin sorular self-servis, makrolar ya da durum sayfasına yönlendirilmeli ki ekip zamanını yargı gerektiren vakalara ayırabilsin. Yanıt hedeflerini pakete ve türe göre koyarım ve yazılı tutarım, çünkü kimsenin göremediği bir hedef, kimsenin tutmadığı bir sözdür. Kuyruğu genel, teknik ve fatura gibi katmanlara ayırırım. Her katmanın bir sahibi ve bir üst ekibe devir yolu olur. Ekip için tek bir ortalama yerine her katmandaki bekleme süresini ölçerim, çünkü ortalama bir grubun uzun beklemesini gizler. Kuyruk büyüdüğünde, insan eklemeden önce bir arıza ya da bir sürüm gibi ortak bir neden olup olmadığına bakarım. İnsan eklemek kapasite sorununu çözer. Ürün sorununu çözmez ve daha büyük bir ekip aynı ticket'lara sadece daha hızlı cevap verir.",
+      "followups": [
+        "Hedefleri ne sıklıkla değiştirirsin?",
+        "Büyük bir müşteri, paketinin verdiğinden daha hızlı yanıt istediğinde ne yaparsın?"
+      ],
+      "redflag": "Aynı soruların neden geri geldiğini kontrol etmeden kuyruğu daha fazla insanla çözmek."
+    },
+    {
+      "level": "senior",
+      "q": "Yüksek hacimli ve düşük memnuniyetli bir destek ekibine katılırsan ilk neyi değiştirirsin?",
+      "listening": "Ticket'ların nedenlerinden ve ilk yanıttan başlıyor, araçlardan ya da yeni bir puanlama sisteminden değil.",
+      "answer": "Yeni araçlarla başlamazdım. Son iki yüz ticket'tan bir örnek okur ve nedenlerine göre ayırırdım. Genelde az sayıda neden hacmin çoğunu üretir: kafa karıştırıcı bir ayar, eksik bir yardım makalesi, kimsenin açıklamadığı bir fatura kuralı ya da her sürümden sonra geri gelen bir hata. En üstteki nedenleri, bunları değiştirebilecek sahibiyle birlikte sırayla düzeltirdim. Sonra ilk yanıta bakardım. Müşterinin zaten verdiği bir bilgiyi istiyorsa, ekibin daha iyi bir başvuru formuna ya da daha net bir makroya ihtiyacı vardır. Memnuniyeti toplamın yanında nedene göre de ölçerdim, çünkü genel bir iyi skor, en kötü sorunu yaşayan müşteriler için başarısızlığı gizleyebilir. Ondan sonra personele, puanlama sistemine ya da yazılıma bakardım. Cevabı yanlış soruya veren düzenli bir kuyruk, müşterileri yine de mutsuz bırakır.",
+      "followups": [
+        "Mühendislik hiç zamanı yoksa hangi nedeni ilk düzeltirsin?",
+        "Bir ay sonra değişikliğin işe yaradığını nasıl anlarsın?"
+      ],
+      "redflag": "Tek bir ticket okumadan yeni bir yardım masası yazılımı almak ya da puanlamayı değiştirmek."
+    }
+  ],
+  "case": {
+    "title": "Altı mesaj, bir arıza",
+    "minutes": 35,
+    "brief": "Avrupa Birliği'nde küçük işletmelere faturalama yazılımı satan bir şirketin destek kuyruğunda başlıyorsun. Pazartesi saat 09.00 ve ekip toplantısına bir saatin var. Business paketinde ilk yanıt dört saat içinde verilir. Starter ve Pro paketlerinde bir iş günü içinde verilir. Şartlar her yeni müşteriye 14 gün içinde tam iade veriyor. Tablo açık altı mesajı listeliyor. Bunların hiçbirine henüz kimse cevap vermedi.",
+    "table": {
+      "head": [
+        "Müşteri",
+        "Bekleme süresi",
+        "Mesaj",
+        "Paket"
+      ],
+      "rows": [
+        [
+          "Müşteri 1",
+          "40 dakika",
+          "Ekibimizin tamamı 08.10'dan beri giriş yapamıyor. Faturaların ödeme tarihi bugün.",
+          "Business, 12 koltuk"
+        ],
+        [
+          "Müşteri 2",
+          "25 dakika",
+          "Bizde de giriş 503 hatasıyla başarısız oluyor. Sorun sizde mi, bizde mi?",
+          "Starter, 1 koltuk"
+        ],
+        [
+          "Müşteri 3",
+          "5 gün",
+          "Dokuz gün önce kaydoldum, beş gün önce iptal etmek istediğimi yazdım. Yine de ücret çektiniz. Parayı iade edin, yoksa bankama başvururum.",
+          "Pro, yıllık, 480 €"
+        ],
+        [
+          "Müşteri 4",
+          "1 gün",
+          "Faturalarımdaki şirket adını değiştirebilir misiniz? Teşekkürler!",
+          "Starter, 1 koltuk"
+        ],
+        [
+          "Müşteri 5",
+          "2 saat",
+          "Senkronizasyon düğmesi Safari'de hiçbir şey yapmıyor. Chrome'da çalışıyor. Bu bir hata mı?",
+          "Pro, 3 koltuk"
+        ],
+        [
+          "Müşteri 6",
+          "4 gün",
+          "Yardım sayfanız CSV olarak dışa aktarabileceğimi yazıyor. Ben yalnızca PDF görüyorum.",
+          "Business, 5 koltuk"
+        ]
+      ]
+    },
+    "ask": "Bu mesajlara hangi sırayla cevap verirsin ve öfkeli müşteriye ilk ne yazarsın?",
+    "points": [
+      "Müşteri 1 ile 2'nin aynı arızayı, 503 hatasıyla anlattığını görür ve ikisine tek bir olay olarak cevap verir.",
+      "Durum sayfası güncellemesi ister ve bundan sonra yazan herkese tek tek cevap vermek yerine aynı metni gönderir.",
+      "Dördüncü günde iptal isteyen Müşteri 3'e, şartlara göre 14 günlük iadeyi uygular. Parası hakkı olarak iade edilmelidir.",
+      "İade yanıtını olgularla, bir tarihle ve suçlamadan yazar, söz vermeden önce tarihi faturalamayla teyit eder.",
+      "Müşteri 6'nın bir Business paketinde olduğunu ve dört saatlik hedef yerine dört gündür beklediğini fark eder.",
+      "Bir sıra ve bir zamanla bitirir: arıza, iade ve Müşteri 6 toplantıdan önce; Müşteri 4 ile 5 toplantıdan sonra."
+    ],
+    "model": "Arızayla başlarım. Müşteri 1 ve 2 aynı sabahki aynı hatayı anlatıyor, yani bu tek bir olay. Nöbetçi mühendisi bilgilendiririm, durum sayfası güncellemesi isterim ve ikisine de aynı metni gönderirim: bildiklerimizi, ekibin üzerinde çalıştığını ve bir sonraki güncellemenin ne zaman geleceğini yazarım. Sonra Müşteri 3'e yazarım. Dokuz gün önce kaydolmuş ve dördüncü günde iptal istemiş. Şartlarımız 14 gün içinde tam iade veriyor, bu yüzden bu bir iyilik değil, hakkı. Faturalamadan ödeme tarihini isterim, sonra şunu gönderirim:\n\nÖfkeli olmakta haklısınız. Dördüncü günde iptal istediniz ve yanıt vermedik. 480 euroluk iadeniz onaylandı, tutarı [tarih] tarihinde göndereceğiz. O gün size yazarak bunu teyit edeceğim.\n\nFaturalama sistemini suçlamam ve neden iptal ettiklerini sormam. Müşteri 6 üçüncü sırada. Sessiz bir mesaj ama bir Business paketi dört saatlik hedef yerine dört gündür bekliyor. Dışa aktarma ekranını kontrol eder, yanıtlarım ve sayfa yanlışsa yardım sayfasını bildiririm. Üçü de toplantıdan önce gider. Sonra Müşteri 5'e geçici çözüm olarak Chrome'u önerir, hatayı adımlarıyla birlikte kaydederim. Müşteri 4, şirket adı değişikliğini ve beklettiğimiz için bir özür alır.",
+    "trap": "Birçok aday en öfkeli mesaja, yani iadeye, ilk cevap verir. Ama arıza, giriş yapmaya çalışan her müşteriyi etkiliyor ve tek bir olay güncellemesi Müşteri 1 ile 2'ye ve sonraki bir saat içinde yazan herkese cevap verir."
+  },
+  "proof": [
+    "Temizlediğin bir makro kütüphanesi: kaldırdığın makrolar, yeniden yazdığın makrolar ve önce ile sonra yanıt süresi.",
+    "Bir geliştiricinin düzelttiği bir hata raporu: adımlar, cihaz ve sürüm ile kapsadığı ticket sayısı.",
+    "Gönderdiğin zor bir yanıt: müşterinin ilk mesajı, isimleri çıkarılmış olarak yanıtın ve sonra olanlar."
+  ],
+  "ai": {
+    "helps": "AI, ticket'ları belirtiye göre gruplamakta, sakin bir tonla ilk yanıtın taslağını çıkarmakta ve uzun bir yazışmayı bir hata raporu için beş satıra çevirmekte iyidir. Yazma işinde zaman kazandırır, ne diyeceğine karar vermede değil.",
+    "breaks": "İade, özellik ve tarih vaat eder; şirketin sunmadığı şeyleri vadeder, bir ayar yüzünden müşteriyi suçlayan sıcak bir yanıt yazar ve kelimeleri benzediği için iki farklı hatayı tek hata sayar. Durum sayfasını göremez.",
+    "prompt": "Gönderilmeden önce yanıtları inceleyen kıdemli bir destek lideri gibi davran.\n\nBağlam: [ürün] ürününü [müşteri türü] müşterilere satıyoruz. Paketlerimiz şunlar: [her paketi ve içeriğini listele]. İade kuralımız: [kural]. Bugün bildiğimiz sorunlar: [listele ya da yok yaz].\n\nMüşteri şunu yazdı: [mesajı yapıştır]. Paketi: [paket]. Şu kadar süredir bekliyor: [süre].\n\nBunu sırayla yap:\n1. Müşterinin şu anda neye ihtiyacı olduğunu tek cümleyle söyle.\n2. Mesajı pakete ve bilinen sorunlara göre kontrol et. Doğrulayamadığın şeyleri söyle.\n3. En fazla [sayı] cümlelik bir yanıt yaz. Sorunu müşterinin kendi sözleriyle adlandır, sonra ne olacağını ve ne zaman olacağını söyle.\n4. Yanıtta gönderilmeden önce kontrol etmem gereken her vaadi listele.\n\nBir bilgi eksikse bana sor. Bağlamda olmayan bir iade, tarih ya da düzeltme vaat etme.",
+    "check": [
+      "Yanıtı müşteri gibi oku ve politikada ya da durum sayfasında bulamadığın her vaadi çıkar.",
+      "Tutarı, tarihi ve paketi AI'ın özetinden değil, hesabın kendisinden kontrol et.",
+      "AI'dan son on ticket'ı nedene göre gruplamasını iste, sonra güvenmeden önce üç grubu kendin kontrol et."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Her paket için ilk yanıt hedefi nedir ve hedef kaçırıldığında kime haber verilir?",
+      "why": "Cevap, hedeflerin gerçek olup olmadığını ve bir hedef kaçırıldığında birinin harekete geçip geçmediğini gösterir."
+    },
+    {
+      "q": "İadelere kim karar verir ve bir karar ne kadar sürer?",
+      "why": "Yavaş çalışan bir iade sahibi, küçük bir sorunu şikâyete çevirir. Cevap, ekibin parayı nasıl yönettiğini gösterir."
+    },
+    {
+      "q": "Bir hata bulunduğunda geliştiriciye raporu kim yazar?",
+      "why": "Cevap kimse ise raporlar öfkeli mesajlar olarak gelir ve mühendisler onları görmezden gelmeyi öğrenir."
+    }
+  ],
+  "plan": [
+    "1. gün: Ücretini ödediğin bir ürünün yardım merkezini oku. Yanlış, belirsiz ya da eksik üç makaleyi ve her birinin cevaplaması gereken soruyu yaz.",
+    "2. gün: Bu sayfadaki vakayı süre tutarak çöz. Sonra öncelikleri model cevaba bakmadan yeniden belirle.",
+    "3. gün: Kendi işinden iki hikâye yaz: sakinleştirdiğin öfkeli bir müşteri ve bir düzeltmeye yol açan bir hata raporu. Her birinde attığın adımlar olsun.",
+    "4. gün: Tek bir öfkeli mesaja üç yanıt yaz: kısa bir yanıt, bir iadeli yanıt ve bir reddeden yanıt. Her birini sesli oku ve suçlayan kelimeleri çıkar.",
+    "5. gün: Üç soruyu her biri 90 saniye sürecek şekilde sesli cevapla, kendini kaydet ve bir müşterinin anlamayacağı her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Hangi cevabın konuşmayı bitirdiğini, hangisinin ikinci bir konuşma başlattığını ve bir iadenin politikaya göre ne zaman hak olduğunu öğrenirsin.",
+    "take": [
+      { "skill": "İlk cevabı yazmak", "use": "Ne olduğunu yaz, ne yapacağını söyle ve bir sonraki güncelleme için saat ver. Sessizlik müşteriyi ikinci bir talep açmaya iter." },
+      { "skill": "Aynı sorunu tespit etmek", "use": "Bir saat içinde aynı sorunu anlatan iki talep gelirse, cevap vermeden önce durum sayfasına ve hata kaydına bak. Birbirinden farklı şikayetlerin altında tek bir kesinti saklı olabilir." },
+      { "skill": "İade kuralını bilmek", "use": "Her paketin iade süresini bil ve ilk cevapta tarihiyle birlikte yaz. Yasal hak politikadan uzun olabilir; reddetmeden önce hakkı kontrol et." }
+    ],
+    "gap": "Bu iş sana sakinleştirmeyi ve taleplerdeki örüntüyü fark etmeyi öğretir. Ürünün ne yapması gerektiğine karar vermeyi ya da dürüstçe yükseltme satmayı öğretmez.",
+    "business": ["niche-software", "online-shop"],
+    "first": "Kullandığın bir mağaza ya da uygulamaya yazdığın öfkeli bir mesaj seç; ona verilebilecek sakin bir cevap yaz ve şablon olarak sakla."
+  },
+  "sources": [
+    {
+      "title": "Customer Service Representatives, O*NET OnLine, US Department of Labor",
+      "url": "https://www.onetonline.org/link/summary/43-4051.00",
+      "evidence": "Refer unresolved customer grievances to designated departments for further investigation.",
+      "why": "İadeler, her temasın kaydı ve üst ekibe devir dahil işin ölçülen görevlerini listeler."
+    },
+    {
+      "title": "Support Team Handbook, GitLab Handbook",
+      "url": "https://handbook.gitlab.com/handbook/support/",
+      "evidence": "When a customer is losing productivity, take action with the same urgency you’d have if GitLab were losing productivity.",
+      "why": "Bir yazılım şirketinin destek görevlerini, önceliklerini ve iş akışlarını herkese açık nasıl yazdığını gösterir."
+    },
+    {
+      "title": "Directive 2011/83/EU, consumer rights, EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+      "evidence": "The trader shall reimburse all payments received from the consumer, including, if applicable, the costs of delivery",
+      "why": "Avrupa Birliği'nde tüketicilere çevrimiçi alımlardan cayma hakkı verir. İş için satın alan bir şirketi kapsamaz, bu yüzden müşterinin kim olduğunu kontrol et."
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "id": "data-modeling",
+  "summary": "Önce gerçekler, anahtarlar ve constraint'ler; sonra erişim deseni; sonra eski ve yeni kodun ikisinin de ayakta kalabileceği bir migration.",
+  "signal": "Invariant'ları veritabanına koyarsın, sorguları store'dan önce adlandırırsın ve şema değişikliklerini geri alınabilir adımlarla yayınlarsın.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Foreign key, UNIQUE ve CHECK constraint'leri her yazıcı için geçerlidir; script'ler ve uygulamayı atlayan hatalar dahil.",
+      "Üçüncü normal form her gerçeği bir kez saklar, bu yüzden bir güncelleme birbiriyle çelişen iki kopya bırakamaz.",
+      "PostgreSQL 11 ve sonrası, sabit bir varsayılan değeri olan bir kolonu tabloyu yeniden yazmadan ekler.",
+      "CREATE INDEX CONCURRENTLY, yazmaları bloklamadan bir index oluşturur; bunun bedeli daha yavaş bir oluşturmadır.",
+      "NOT VALID ile eklenen bir CHECK constraint, yeni satırlara hemen uygulanır; VALIDATE CONSTRAINT ise eski satırları daha sonra kontrol eder."
+    ],
+    "explain": [
+      "Denormalize bir sayacın neden kaynağıyla aynı transaction içinde değişmesi ya da yeniden hesaplanması gerektiği.",
+      "Expand ve contract yöntemi, bir yayın sırasında eski ve yeni kodun birlikte çalışmasını nasıl sağlar.",
+      "Bir doküman store'u, bir aggregate'in tamamını tek seferde okumaya neden uyar ve erişim deseni ilişkisel hale gelince neden başarısız olur.",
+      "Veritabanının hangi constraint'leri zorunlu kılması gerektiği ve hangi kuralların kodda kalabileceği."
+    ],
+    "lookup": [
+      "PostgreSQL kolon tiplerinin tam listesi ve depolama boyutları.",
+      "Sürümündeki her ALTER TABLE biçiminin tam sözdizimi ve kilitleri.",
+      "Geniş kolonlu store'unun partition key kuralları.",
+      "Arama index'inin sorgu dili seçenekleri ve sınırları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Paralel değişiklik, expand ve contract olarak da adlandırılır",
+      "why": "Her güvenli şema değişikliğinin arkasındaki desendir ve mülakatçılar onu adıyla sorar.",
+      "url": "https://martinfowler.com/bliki/ParallelChange.html",
+      "source": "Martin Fowler"
+    },
+    {
+      "topic": "PostgreSQL'de constraint'ler",
+      "why": "Üretimdeki veri hatalarının çoğu, hiç constraint olarak yazılmamış kurallardır.",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "source": "PostgreSQL docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "normalisation",
+      "meaning": "Her gerçeğin bir kez saklanması için tabloları düzenlemek; bu güncelleme anomalilerini önler.",
+      "say": "Adres tablosunu normalize ettim, bu yüzden bir müşterinin adresi tek bir satırda değişir."
+    },
+    {
+      "term": "denormalisation",
+      "meaning": "Bir okumayı ucuzlatmak için türetilmiş ya da kopyalanmış bir değeri bilerek saklamak.",
+      "say": "Sipariş toplamını denormalize ettik; bir transaction bunu satır kalemleriyle uyumlu tutar."
+    },
+    {
+      "term": "foreign key",
+      "meaning": "Bir kolonun değerinin başka bir tablodaki mevcut bir satıra eşleşmesi gerektiğini belirten constraint.",
+      "say": "Foreign key, bir transferin silinmiş bir hesabı göstermesini engeller."
+    },
+    {
+      "term": "unique constraint",
+      "meaning": "Bir değerin ya da değer kombinasyonunun bir tabloda en fazla bir kez geçmesi gerektiğini belirten kural.",
+      "say": "İstemci referansı üzerindeki unique constraint, tekrar eden bir isteği güvenli kılan şeydir."
+    },
+    {
+      "term": "check constraint",
+      "meaning": "Bir tutarın pozitif olması gibi, bir satır üzerindeki ve veritabanının her yazımda uyguladığı kural.",
+      "say": "Tutar üzerine bir check constraint koydum, çünkü koddaki doğrulama atlanabilir."
+    },
+    {
+      "term": "expand and contract",
+      "meaning": "Önce yeni şekli ekleyen, veriyi taşıyan ve eski şekli en son kaldıran migration yöntemi.",
+      "say": "Kolonu expand ve contract adımlarıyla yayınlıyoruz; böylece geri alma hâlâ mümkün kalır."
+    },
+    {
+      "term": "backfill",
+      "meaning": "Yeni bir kolonu ya da tabloyu, mevcut satırlar için değerlerle doldurmak; genellikle toplu olarak.",
+      "say": "Backfill, beş bin satırlık partiler halinde ve aralarda bekleyerek çalışır; böylece primary yetişebilir."
+    },
+    {
+      "term": "access pattern",
+      "meaning": "Bir sistemin en sık yaptığı okuma ve yazmalar, şekilleri ve sıklıklarıyla birlikte.",
+      "say": "Store'u seçmeden önce, trafiğe hâkim olan üç sorguyu listelerim."
+    },
+    {
+      "term": "aggregate",
+      "meaning": "Birlikte okunan ve yazılan, birbiriyle ilişkili verilerin oluşturduğu bir grup.",
+      "say": "Sipariş ve satırları tek bir aggregate oluşturur; böylece tek bir doküman okuması ekranı besler."
+    },
+    {
+      "term": "partition key",
+      "meaning": "Dağıtık bir store'da bir satırı hangi node ya da shard'ın saklayacağına karar veren değer.",
+      "say": "Zayıf bir partition key, yazmaların çoğunu tek bir shard'a yollar ve throughput kazancı kaybolur."
+    },
+    {
+      "term": "NOT VALID",
+      "meaning": "Yeni satırlar için bir constraint ekleyen, ama mevcut satırları hemen kontrol etmeyen bir PostgreSQL seçeneği.",
+      "say": "Check'i NOT VALID olarak ekledik, sonra düşük trafikte ayrı bir adımda doğruladık."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir ödeme tablosuna, her satırın sahip olması gereken yeni bir para birimi alanı eklenmesi gerekiyor. Tabloda 200 milyon satır var ve yayın sırasında servis iki sürümle çalışıyor.",
+    "context": [
+      "Tablo tanımı ve mevcut index'leri",
+      "Satır sayısı ve yazma hızı",
+      "Yayın sırasında birlikte çalışacak uygulama sürümleri",
+      "Ekibin kabul ettiği geri alma penceresi"
+    ],
+    "weak": "Ödeme tablomuza zorunlu bir para birimi kolonunu nasıl eklerim?",
+    "strong": "Bir PostgreSQL migration planının gözden geçiricisi gibi davran. Nihai kodu değil, planı yaz.\n\nTablo: payments, 200 milyon satır, saniyede yaklaşık 400 insert. PostgreSQL 16. Mevcut kolonlar ve index'ler aşağıda yapıştırıldı.\nYayın sırasında servisin 41. ve 42. sürümleri yaklaşık bir gün yan yana çalışır. 42. sürüm yedi gün kararlı kalana kadar geri alma mümkün kalmalı.\n\nGörevler:\n1. Değişikliği expand, backfill, switch, enforce ve contract adımlarına böl. Her adım için neyin çalıştığını, hangi kilitleri aldığını ve bu sırada eski kodun ne yaptığını belirt.\n2. Backfill'i birincil anahtara göre partiler halinde ver; parti boyutunu ve beklemeyi belirt ve bir hatadan sonra nasıl devam edileceğini söyle.\n3. Yeni alanı hangi constraint'in zorunlu kıldığını ve bunu uzun bir kilit almadan nasıl ekleyeceğini söyle.\n4. Geri alınamayan tek adımı ve ne zaman çalışabileceğini adlandır.\n\nKısıtlar: kesinti yok, yeni bağımlılık yok, dışlayıcı kilit altında tablo yeniden yazımı yok.\nSürümüm için bir kilit seviyesinden emin değilsen bunu söyle ve kontrol edilecek dokümantasyon bölümünün adını ver.",
+    "why": [
+      "Değişikliği tek bir ALTER TABLE yerine adları olan beş adıma bölmek, her biri için ayrı bir cevap ister.",
+      "Her adım sırasında eski kodun ne yaptığını sormak, iki sürümlü yayını yansıtır.",
+      "Geri alınamaz adımı adlandırmak, riski gözden geçiricinin görebileceği yere koyar.",
+      "Belirsiz kilit seviyeleri kuralı, modelin yanlış olabilecek kilit ayrıntılarını alıntılamasını önler."
+    ],
+    "checks": [
+      "Satır sayısını ve yazma hızını belirttin mi?",
+      "Birlikte çalışan sürümleri adlandırdın mı?",
+      "Geri alma penceresini tarif ettin mi?",
+      "Her adımın kilitlerini listelemesini istedin mi?",
+      "Backfill'in partilenmiş ve kaldığı yerden devam edebilir olmasını istedin mi?",
+      "Geri alınamayan adımı adlandırdın mı?"
+    ],
+    "verify": [
+      "Migration'ı üretim tablosunun bir kopyasında çalıştır ve her partinin süresini ölç.",
+      "PostgreSQL 16 dokümantasyonunda her ifadenin kilit seviyesini kontrol et.",
+      "Zorunluluk getirildikten sonra, düz SQL ile boş bir para birimi içeren bir satır ekle ve reddedildiğini doğrula.",
+      "Backfill sonrası eski ve yeni sürümler arasında satır sayılarını ve para birimi kolonunun bir checksum'ını karşılaştır."
+    ],
+    "human": [
+      "Parti boyutu ve bekleme; bunlar ekibin gün içinde kabul ettiği yüke bağlıdır.",
+      "Geri alma penceresinin bu iş için yeterince uzun olup olmadığı.",
+      "Contract adımının ne zaman çalıştırılacağı; geri dönüşün kalmadığı nokta."
+    ]
+  },
+  "find": [
+    {
+      "need": "Hangi ALTER TABLE biçimleri hangi kilitleri alır",
+      "how": "Tam PostgreSQL sürümün için ALTER TABLE sayfasını oku ve her biçimin kilit bölümünü kontrol et.",
+      "url": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "source": "PostgreSQL docs"
+    },
+    {
+      "need": "Bir kuralı veritabanında nasıl zorunlu kılarsın",
+      "how": "Constraint'ler bölümünü oku ve iş kurallarından hangilerini ifade edebildiğini listele.",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "source": "PostgreSQL docs"
+    },
+    {
+      "need": "Güvenli bir şema değişikliğinin arkasındaki desen",
+      "how": "Paralel değişiklik makalesini oku, sonra her adımı kendi migration'ına eşle.",
+      "url": "https://martinfowler.com/bliki/ParallelChange.html",
+      "source": "Martin Fowler"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Ne zaman denormalize edersin ve kopyayı nasıl doğru tutarsın?",
+      "level": "mid",
+      "listening": "Ölçülmüş bir okuma yolu için denormalize edersin ve güncelleme yolunun sahibi olursun.",
+      "answer": "Ölçülmüş bir okuma yolu join'lerle çok pahalı olduğunda ve kopya değişmesinden çok daha sık okunduğunda denormalize ederim. Siparişte saklanan sipariş toplamı yaygın bir örnektir. Zor kısım güncelleme yoludur. Kopyayı kaynağıyla aynı transaction içinde değiştiririm; böylece ikisi birlikte commit olur ya da hiçbiri olmaz. Bu mümkün değilse, örneğin servisler arasında bir sayım, nihai tutarlılığı kabul ederim ve kopyayı kaynakla karşılaştırıp farkları raporlayan bir yeniden hesaplama işi eklerim. Ödün şu: her yazma yolu kopyayı korumak zorundadır ve onu unutan yeni bir yol sessiz bir sapma yaratır.",
+      "followups": [
+        "Yeni bir kod yolu kopyayı güncellemeyi unutursa ne olur?",
+        "Üretimde sapmayı nasıl tespit edersin?"
+      ],
+      "redflags": [
+        "Bir sorguyu ölçmeden önce denormalize eder",
+        "Kopyayı kontrol olmadan ayrı bir işte günceller"
+      ]
+    },
+    {
+      "q": "Servis canlıyken 200 milyon satırlık bir tabloya NOT NULL bir kolon eklemen gerekiyor. Adım adım anlat.",
+      "level": "senior",
+      "listening": "Şema değişikliğini veri değişikliğinden ayırırsın ve iki kod sürümünü planlarsın.",
+      "answer": "Constraint'i tek adımda eklemezdim. Önce kolonu nullable olarak eklerim; modern PostgreSQL'de bir varsayılan tabloyu yeniden yazmıyorsa bu ucuzdur. Hem eski hem yeni değeri yazan kodu yayınlarım, böylece yeni satırlar hiçbir zaman null olmaz. Sonra eski satırları, birincil anahtara göre partiler halinde ve aralarda bekleyerek doldururum; bu işi kaldığı yerden devam ettirilebilir yaparım. Her satırın bir değeri olduğunda, NOT VALID ile bir CHECK constraint eklerim; bu, yeni satırlara hemen uygulanır, sonra VALIDATE ederim. Okumalar yeni kolona geçtikten ve geri alma penceresi kapandıktan sonra eski kolonu düşürürüm. Ödün zamandır, ama her adım son adıma kadar geri alınabilir.",
+      "followups": [
+        "Backfill primary'yi yavaşlatırsa ne olur?",
+        "Artık geri alamayacağın adım hangisi?"
+      ],
+      "redflags": [
+        "Tek bir deploy'da NOT NULL ile ALTER TABLE çalıştırır",
+        "Hâlâ çalışan eski kodu yok sayar"
+      ]
+    },
+    {
+      "q": "İlişkisel bir store ile doküman store'u arasında nasıl seçim yaparsın?",
+      "level": "mid",
+      "listening": "JSON'un şeklinden değil, erişim deseninden başlarsın.",
+      "answer": "En çok yapılan okuma ve yazmalardan başlarım. Veri birbiriyle ilişkiliyse ve birkaç varlık arasında tutarlı kalmak zorundaysa, invariant'ları tek bir yerde koruyan constraint'ler ve transaction'lar olan ilişkisel bir veritabanı varsayılandır. Doküman store'u, uygulama bir aggregate'i bütün olarak okuyup yazdığında ve aggregate'ler arasında nadiren join gerektiğinde uyar. Hata, API JSON döndürdüğü için doküman store'unu seçmek ve erişim deseni değiştikten sonra join'i uygulama kodunda yapmaktır. Ödün şu: dokümanlar bazı değişiklikleri kolaylaştırır, ama çoğu aggregate'ler arası kuralı zorlaştırır.",
+      "followups": [
+        "Veriyi doküman store'undan dışarı taşımanı ne gerektirir?",
+        "Dokümanlar arasında benzersiz bir e-postayı nasıl zorunlu kılarsın?"
+      ],
+      "redflags": [
+        "Seçimi yalnızca JSON şekline göre yapar",
+        "Doküman store'unun constraint'lere ihtiyacı olmadığını söyler"
+      ]
+    },
+    {
+      "q": "Hangi kurallar veritabanında, hangileri uygulamada durmalı?",
+      "level": "senior",
+      "listening": "Invariant'ları, her yazıcının geçtiği en alt katmanda korursun.",
+      "answer": "Her yazıcı için geçerli olması gereken her şey veritabanına aittir: anahtarlar, benzersizlik, foreign referanslar ve pozitif tutar gibi basit değer kuralları. Bu kurallar bir script, ikinci bir servis ya da bir hata doğrudan yazdığında da geçerlidir. Harici duruma ya da yavaş kontrollere bağlı kurallar, örneğin bir dolandırıcılık skoru, diğer sistemleri çağırabilecekleri uygulamada ya da bir workflow'da kalır. Önce veritabanı kuralını yazarım, sonra uygulama aynı hatayı daha iyi bir mesajla bildirir. Ödün şu: veritabanı kurallarını hızlıca değiştirmek zordur, bu yüzden yalnızca bozulması pahalı olan invariant'larla sınırlarım.",
+      "followups": [
+        "Veritabanına koymayacağın bir kurala örnek ver.",
+        "Uygulama mesajıyla veritabanı kuralını nasıl uyumlu tutarsın?"
+      ],
+      "redflags": [
+        "Her kuralı uygulamaya koyar",
+        "Koddaki doğrulamanın yeterli olduğuna inanır"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Parallel Change",
+      "url": "https://martinfowler.com/bliki/ParallelChange.html",
+      "source": "Martin Fowler",
+      "why": "Expand ve contract'ın, adlandırılmış adımlarıyla en net kısa açıklaması."
+    },
+    {
+      "kind": "docs",
+      "title": "Constraints",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "source": "PostgreSQL docs",
+      "why": "Kullanacağın veritabanında anahtarların, benzersizliğin ve check'lerin tam davranışı."
+    },
+    {
+      "kind": "docs",
+      "title": "ALTER TABLE",
+      "url": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "source": "PostgreSQL docs",
+      "why": "Hangi biçimlerin hangi kilitleri aldığını gösterir; bir migration'ın güvenli olup olmadığını belirleyen ayrıntı."
+    },
+    {
+      "kind": "docs",
+      "title": "Create index: CONCURRENTLY",
+      "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+      "source": "PostgreSQL docs",
+      "why": "Canlı bir tabloda bir index'in nasıl oluşturulacağını ve maliyetini açıklar."
+    }
+  ]
+}

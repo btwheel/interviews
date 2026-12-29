@@ -1,0 +1,111 @@
+{
+  "oneLine": "Test each risk with the cheapest test that would catch it, because a mock can pass while production breaks.",
+  "know": [
+    "A mock that is only called proves nothing about the database.",
+    "A unique index is enforced by the database, so only a real database can test it.",
+    "A flaky test passes and fails on the same code."
+  ],
+  "learn": [
+    "Run SQL and constraints against a real engine, with migrations applied.",
+    "Give each test its own data, with no shared state.",
+    "Check each side of a contract in its own build.",
+    "Quarantine a flaky test with an owner and a date, and never retry it into green."
+  ],
+  "why": {
+    "problem": "A unit test mocks the repository and passes. Production runs a query on a column that a migration renamed, and checkout fails on the first real order.",
+    "fix": "An integration test runs the same engine and version, with the migrations applied, so the renamed column fails in CI before the deploy.",
+    "useWhen": [
+      "Choosing a test type for a new feature",
+      "Testing SQL, constraints or transactions",
+      "Two teams deploy services that call each other",
+      "Reviewing tests that an assistant wrote"
+    ]
+  },
+  "flow": {
+    "title": "Testing one change in layers",
+    "steps": [
+      {
+        "label": "Unit",
+        "note": "Pure logic runs in milliseconds, on every save",
+        "icon": "code"
+      },
+      {
+        "label": "Integration",
+        "note": "Code runs against a real database in a container, on every commit",
+        "icon": "db"
+      },
+      {
+        "label": "Contract",
+        "note": "Consumer and provider each check the agreed fields in their own build",
+        "icon": "branch"
+      },
+      {
+        "label": "Load",
+        "note": "Latency and error rate are checked under traffic, before release, in staging",
+        "icon": "chart"
+      },
+      {
+        "label": "Review",
+        "note": "Each test is checked for what it could fail on, with expected values from the requirement",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Write the expected value from the requirement, test the real dependency where the risk lives, and never retry a failure into green.",
+  "cheat": [
+    {
+      "q": "Why not mock the database in tests?",
+      "a": "A mock returns what I told it to return, so it cannot show that a unique index rejects a duplicate or that a query runs on the real schema. Integration tests run against the same engine and version, with migrations applied, in a container."
+    },
+    {
+      "q": "What is a consumer-driven contract, and what does it catch?",
+      "a": "The consumer writes down the requests and fields it depends on, and the provider verifies them in its own build. Neither team needs the other running. It catches a removed field before deploy, which the provider's own tests would miss, because nothing in them uses the field the consumer reads."
+    },
+    {
+      "q": "A test is flaky. What do you do?",
+      "a": "I find the cause before anything else: shared state, the real clock, random values without a seed, test order, or the network. If I cannot fix it this week, I quarantine it with an owner and a date. I never add an automatic retry, because it hides the failure."
+    },
+    {
+      "q": "A reviewer says the suite is green but untrustworthy. What would you check?",
+      "a": "I would run a mutation tool: it changes one operator, such as > to >=, and every mutant that no test fails on marks a line the tests do not really check. I also check for weak assertions and for expected values copied from the code."
+    },
+    {
+      "q": "How do you keep a suite fast as it grows?",
+      "a": "I keep most checks as unit tests, run integration tests in parallel with their own data, and avoid the real network by faking only external services I do not own. I track the slowest tests, and I remove or merge the ones that repeat a check another test makes."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Mastering Testcontainers for better integration tests by Oleg Selajev",
+      "url": "https://www.youtube.com/watch?v=m6JBOrsg5q4",
+      "source": "Jfokus",
+      "why": "A conference talk on integration tests with real dependencies in containers.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "The Practical Test Pyramid",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "source": "Martin Fowler",
+      "why": "How to balance unit, integration and end-to-end tests, and what each layer costs to keep.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Testcontainers",
+      "url": "https://testcontainers.com/",
+      "source": "Testcontainers",
+      "why": "Starts a real database or broker in a container for each test run, so SQL and constraints are tested for real.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Pact documentation",
+      "url": "https://docs.pact.io/",
+      "source": "Pact",
+      "why": "The consumer-driven contract workflow, from writing the consumer test to verifying the provider in its build.",
+      "level": "deeper"
+    }
+  ]
+}

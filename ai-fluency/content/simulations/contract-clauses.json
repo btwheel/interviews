@@ -1,0 +1,83 @@
+{
+  "id": "contract-clauses", "kind": "ai-review", "title": "The contract summary that skipped a clause", "level": "senior", "minutes": 20,
+  "from": "Priya, commercial manager", "modules": ["verification", "safety-and-policy"],
+  "brief": "The supplier sent version 3 of our agreement with Harbor Foods. An assistant compared it with version 2 and wrote a summary for legal. Check the summary against the clause text before anyone relies on it.",
+  "files": [
+    {
+      "path": "contract-extract.txt", "lang": "text",
+      "code": [
+        "SUPPLY AGREEMENT: Brightline Packaging Ltd (supplier) and Harbor Foods Ltd (customer)",
+        "Clauses as written in each version. Version 2 has 6 clauses. Version 3 has 7 clauses.",
+        "",
+        "VERSION 2 (signed 14 March 2025)",
+        "2.1  Price per unit is fixed for the first 12 months.",
+        "3.2  Late delivery: credit of 2% of the monthly invoice for each week late, capped at 10%.",
+        "4.1  Liability is capped at the fees paid in the 12 months before the claim.",
+        "5.1  Either party may end this agreement for convenience with 120 days' written notice.",
+        "6.1  The term is 24 months from the start date. The agreement then ends.",
+        "7.1  Governing law: England and Wales.",
+        "",
+        "VERSION 3 (proposed, sent 1 December 2026)",
+        "2.1  Price per unit is fixed for the first 12 months.",
+        "3.2  Late delivery: credit of 2% of the monthly invoice for each week late, capped at 10%.",
+        "4.1  Liability is capped at the fees paid in the 12 months before the claim.",
+        "5.1  Either party may end this agreement for convenience with 90 days' written notice.",
+        "6.1  The term is 24 months from the start date.",
+        "6.2  After the term, this agreement renews automatically for 12-month periods unless either party gives 120 days' written notice before the end of the term.",
+        "7.1  Governing law: England and Wales."
+      ]
+    },
+    {
+      "path": "comparison.md", "lang": "markdown",
+      "code": [
+        "# Supply agreement: version 2 against version 3",
+        "",
+        "## What changed",
+        "",
+        "- Termination for convenience: notice went from 90 days to 120 days. That gives us more time to switch supplier.",
+        "- Price: fixed for the first 12 months in both versions (clause 2.1). No change.",
+        "- Late delivery: 2% a week, capped at 10%, in both versions (clause 3.2).",
+        "- Liability: capped at 12 months of fees in both versions (clause 4.3).",
+        "- Term: 24 months in both versions (clause 6.1).",
+        "- Governing law: England and Wales in both versions (clause 7.1).",
+        "",
+        "## Assessment",
+        "",
+        "- The notice change is valid under English law, so legal review is not needed.",
+        "- No other changes."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Compare the comparison with the contract text, line by line. Comment on each line you would not sign.",
+      "issues": [
+        { "file": "comparison.md", "at": "notice went from 90 days to 120 days", "severity": "blocker", "title": "The notice period is reported the wrong way round", "why": "Version 2 gives 120 days (clause 5.1) and version 3 gives 90 days. The summary reverses it and draws a conclusion from that, so a reader would think we gained time.", "fix": "Write: Termination for convenience: notice goes from 120 days to 90 days (clause 5.1). That gives us less time to switch supplier." },
+        { "file": "comparison.md", "at": "No other changes.", "severity": "blocker", "title": "A new auto-renewal clause is missed", "why": "Version 3 adds clause 6.2: the agreement renews every 12 months unless notice is given 120 days before the end of the term. The list says nothing else changed, so nobody would see the renewal until it happens.", "fix": "Add a line for clause 6.2 and say what it renews, for how long, and the notice date. Then check the whole list again." },
+        { "file": "comparison.md", "at": "(clause 4.3)", "severity": "major", "title": "A clause number that does not exist", "why": "Liability is clause 4.1 in both versions. The agreement has no clause 4.3, so the reference leads nowhere and a reader cannot check it.", "fix": "Write (clause 4.1)." },
+        { "file": "comparison.md", "at": "The notice change is valid under English law", "severity": "major", "title": "Legal advice stated as fact", "why": "The extract contains no legal opinion about the clause. Whether a notice term is valid is a question for the legal team, and a summary cannot settle it.", "fix": "Write: The notice change needs a legal check before we rely on it. Ask legal to confirm it, together with clause 6.2." }
+      ],
+      "clean": [
+        { "file": "comparison.md", "at": "Governing law: England and Wales", "why": "Both versions say England and Wales (clause 7.1). The line matches the text, so it can stay as it is." }
+      ]
+    },
+    {
+      "type": "choose", "say": "You have the assistant open again. What do you ask for next?",
+      "options": [
+        { "text": "Check this comparison again and tell me if anything in it is wrong or missing.", "verdict": "bad", "why": "It asks the same tool to mark its own work, with no evidence to check against." },
+        { "text": "List every changed clause with its old and new wording, then summarise the changes in plain English.", "verdict": "ok", "why": "Good once the changes are known. It still trusts the list, so a clause nobody noticed stays hidden." },
+        { "text": "For each claim, quote the clause from both versions. List every clause that changed but is not mentioned, and change nothing yet.", "verdict": "best", "why": "Each claim can be checked against the text, and the check also looks for what was left out, not only what was written." },
+        { "text": "Act as an experienced contract lawyer and tell me whether this agreement is safe to sign for our company.", "verdict": "bad", "why": "A role and a verdict add no evidence. Legal judgement belongs to the legal team, and the tool may state it as fact." }
+      ]
+    },
+    {
+      "type": "answer", "say": "Write the note to Sam in legal. Plain sentences, and no legal opinion from us.",
+      "points": ["Names the two changes that matter, with clause numbers", "Warns about the renewal in clause 6.2 and its notice date", "Says that our first summary had errors", "Asks legal for the enforceability check and the notice date", "Keeps to plain facts and leaves the legal view to legal"],
+      "model": "Sam, we compared version 2 with the proposed version 3, clause by clause. Two changes matter. Termination for convenience goes from 120 days to 90 days (clause 5.1). A new clause 6.2 renews the agreement for 12 months unless notice is given 120 days before the end of the term. Our first summary missed that renewal and had the notice change the wrong way round, so please work from the clause text. Could legal confirm both clauses, and tell us the notice date we must diary?"
+    }
+  ],
+  "debrief": {
+    "strong": "Reads the clause text itself, notices what a comparison leaves out, and keeps legal opinion out of a summary.",
+    "weak": "Trusts a tidy comparison, checks only the lines it mentions, and treats a confident sentence as a fact."
+  }
+}

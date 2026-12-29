@@ -1,0 +1,244 @@
+{
+  "id": "system-design",
+  "summary": "A frontend design round in order: requirements, data contract, component boundaries, state, performance, accessibility and failure, worked through an autocomplete.",
+  "signal": "You ask about requirements before you draw. You name the data contract, say where state lives and why, and go deep on one race or failure instead of listing features.",
+  "minutes": 55,
+  "depth": {
+    "cold": [
+      "Each request for a query must be aborted or ignored when a newer query starts, or an old response can replace the current list.",
+      "An input with role combobox keeps focus in the field and moves the active option with aria-activedescendant.",
+      "A bounded cache evicts the least recently used entry when it reaches its size limit.",
+      "Input-method composition sends intermediate text, so suggestion requests should wait for the composition to end.",
+      "A debounce delays requests until typing pauses for a set interval, which trades freshness for fewer requests."
+    ],
+    "explain": [
+      "Why the data contract comes before the component tree, and what a missing field does to the UI.",
+      "Where state belongs when two sibling components need the same selection.",
+      "How to choose between server-side ranking and a client cache for suggestions.",
+      "What to say when the interviewer changes a requirement halfway through the design."
+    ],
+    "lookup": [
+      "The exact keyboard model in the combobox pattern for each variant of the control.",
+      "The configuration options of a particular caching library.",
+      "The browser events that signal the start and end of composition.",
+      "The default limits of a given virtualisation library."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "The combobox pattern",
+      "why": "An autocomplete is the usual test of keyboard and screen reader design. The pattern names the roles, states and keys you should know.",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+      "source": "W3C"
+    },
+    {
+      "topic": "Race conditions in asynchronous UI",
+      "why": "Stale responses are the most common failure in this round. Read a concrete example before you name the fix.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "requirements",
+      "meaning": "The clarified list of what the product must do, for whom, and within what limits.",
+      "say": "Before I draw anything, I ask who uses the search, on which devices, and how fresh the results must be."
+    },
+    {
+      "term": "data contract",
+      "meaning": "The agreed shape, types and meaning of the data an API returns to the client.",
+      "say": "I write the data contract first, so the component tree follows the fields the server really sends."
+    },
+    {
+      "term": "component boundary",
+      "meaning": "The line between components, drawn around a responsibility that can change independently.",
+      "say": "The listbox is a boundary of its own, because its keyboard model changes separately from the input."
+    },
+    {
+      "term": "state ownership",
+      "meaning": "Deciding which component holds a piece of state, and passing it down or up as needed.",
+      "say": "The parent owns the selected value, so the input and the summary read the same source."
+    },
+    {
+      "term": "race condition",
+      "meaning": "A bug in which the outcome depends on which asynchronous operation finishes first.",
+      "say": "The race condition showed old suggestions, so each request now checks that its query is still current."
+    },
+    {
+      "term": "debounce",
+      "meaning": "Delaying a function call until a quiet period has passed since the last call.",
+      "say": "I debounce the query by a short delay, so typing a word sends one request rather than many."
+    },
+    {
+      "term": "LRU cache",
+      "meaning": "A cache that discards the least recently used entry when it is full.",
+      "say": "The suggestion cache is an LRU with a fixed size, so memory stays bounded in long sessions."
+    },
+    {
+      "term": "composition events",
+      "meaning": "Browser events that mark the start and end of text entered through an input method.",
+      "say": "The autocomplete waits for compositionend, so it does not send half-typed characters."
+    },
+    {
+      "term": "aria-activedescendant",
+      "meaning": "An attribute that points assistive technology at the currently active option while focus stays in the field.",
+      "say": "The arrow keys move aria-activedescendant, so the screen reader announces each option as it changes."
+    },
+    {
+      "term": "graceful degradation",
+      "meaning": "Keeping a usable experience when a part fails, such as showing cached results when the network is down.",
+      "say": "When the suggest endpoint fails, the field keeps the last results and shows a short message."
+    }
+  ],
+  "ai": {
+    "scenario": "You have to design a frontend for a product search box with suggestions, used on mobile and desktop. An interviewer will ask for the design in order, and you have an AI assistant to draft parts of it.",
+    "context": [
+      "The product's requirements, such as devices, latency goals and the search scope",
+      "The API response for suggestions, with its fields and limits",
+      "The component library and the accessibility rules the team follows",
+      "The failure cases you already know about, such as offline use"
+    ],
+    "weak": "Design a search autocomplete for me.",
+    "strong": "Act as a senior frontend engineer in a system design interview. Ask before you design.\n\nGoal: a product search box with suggestions on mobile and desktop.\nContext: GET /api/suggest?q=&limit=8 returns [{ id, label, group }] in about 150 ms at the 90th percentile. Users type with input methods for several languages. We use React and the team's combobox component. The screen reader users must hear the number of results.\n\nTasks:\n1. Ask me three questions that change the design, and wait for my answers.\n2. After my answers, write the data contract, the component tree and where each piece of state lives, with one sentence for each boundary.\n3. Name the two races or failures most likely in this design, and for each give the fix in code.\n\nOutput: a numbered list of questions first. Then the design in the order: data, components, state, keyboard, failure.\nConstraints: no new library, no server ranking change, no design that breaks composition input.\nIf a fact is missing, write ASSUMPTION and state it, then continue.",
+    "why": [
+      "Asking for three questions first stops the model from drawing before the requirements are known.",
+      "The stated latency and input methods make the model reason about real constraints.",
+      "The race or failure request forces a concrete failure and its fix, not a list of tips.",
+      "The ASSUMPTION rule lets the model continue without inventing facts silently."
+    ],
+    "checks": [
+      "Did you give the device and the input situation?",
+      "Did you give the API shape and its latency?",
+      "Did you name the team's components and rules?",
+      "Did you ask for questions before the design?",
+      "Did you ask for one concrete failure with a fix?",
+      "Did you say how the model should mark assumptions?"
+    ],
+    "verify": [
+      "Compare the data contract in the answer with the real API response and check every field name.",
+      "Type quickly and slowly in the prototype and confirm that the list never shows results for an older query.",
+      "Test the input with a composition-based keyboard and check that no request is sent mid-composition.",
+      "Check the keyboard and screen reader flow against the combobox pattern."
+    ],
+    "human": [
+      "Which of the assumptions the model made are true for this product.",
+      "The trade-off between freshness and load, which depends on the product and the server budget.",
+      "What you would say when the interviewer asks for a change you cannot support in the time."
+    ]
+  },
+  "find": [
+    {
+      "need": "The keyboard model of an autocomplete",
+      "how": "Read the combobox pattern, and copy the keys it lists for the variant you build.",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+      "source": "W3C"
+    },
+    {
+      "need": "How to cancel a pending request",
+      "how": "Read the AbortController guide and test that an aborted request does not update the state.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    },
+    {
+      "need": "What the browser sends during composition",
+      "how": "Read the composition event reference and log the events in a test page with an input method.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionstart_event",
+      "source": "MDN"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Design an autocomplete for a product search. Where do you start?",
+      "level": "mid",
+      "listening": "You ask before you draw, and you name the data before the boxes.",
+      "answer": "I start with questions. Who types, on which devices, which input methods, and how fresh must results be? Then the data contract: the request, the limit, and the fields each suggestion needs for display and for selection. The selection should be an id, not a label. Then the components: an input, a listbox with options, and the parent that owns the selected value. The input owns the typed text, and the parent owns the chosen id. For keyboard use I follow the combobox pattern, with focus in the field and aria-activedescendant for the active option. The main failure is a stale response, so every request is aborted when a newer query starts. I add a short debounce and a bounded cache. The trade-off is that the debounce delays results a little, which I accept for fewer requests.",
+      "followups": [
+        "Why is the selection an id and not the label?",
+        "What changes if the search must work offline?"
+      ],
+      "redflags": [
+        "Draws boxes before asking any question",
+        "Stores the label as the selected value"
+      ]
+    },
+    {
+      "q": "The interviewer asks how you handle results that arrive out of order. What do you say?",
+      "level": "senior",
+      "listening": "You name the race, the cause and the fix in code.",
+      "answer": "Requests for different queries can finish in any order. If the response for an older query arrives last, it overwrites the list for the current text. So each query gets its own AbortController, and the previous request is aborted when a new query starts. As a second guard, the response handler compares the query it was sent for with the current input, and drops the result if they differ. Aborting saves bandwidth, but the comparison protects the state even when an abort arrives too late. The trade-off is a little extra code in the data layer, and I would test it by typing quickly with network throttling and asserting that the final list matches the final query.",
+      "followups": [
+        "What if the server ignores the abort signal?",
+        "Where would you put this logic in a larger app?"
+      ],
+      "redflags": [
+        "Says the last request always finishes last",
+        "Relies on the user typing slowly"
+      ]
+    },
+    {
+      "q": "Why do you separate the data contract from the UI when you design a feature?",
+      "level": "junior",
+      "listening": "You see the API as a dependency the UI must survive, not as an afterthought.",
+      "answer": "The UI is built on what the server sends, so the data shape decides how many states the screen needs. If the suggestion response has no stable id, every selection depends on a label that may change or repeat. If it has no limit, the UI cannot promise a short list. Writing the contract first lets me see missing fields, slow fields and unclear meanings before I build a component around them. It also gives the team a shape to test against, with a mock that matches the real response. The trade-off is time spent before the first pixel, which pays off when the backend team changes a field and the UI breaks only in one place.",
+      "followups": [
+        "What do you do when the backend cannot add an id?",
+        "How do you test the contract?"
+      ],
+      "redflags": [
+        "Starts from the screen and adapts the data later",
+        "Does not think about what happens when a field is missing"
+      ]
+    },
+    {
+      "q": "How do you make a suggestion list usable for a keyboard and a screen reader user?",
+      "level": "mid",
+      "listening": "You know the pattern and where focus must stay.",
+      "answer": "Focus stays in the text field the whole time. The arrow keys move a virtual pointer, and the field's aria-activedescendant names the active option, so the screen reader announces each option without moving focus. Enter selects the active option, Escape closes the list and keeps the typed text, and Tab moves on. The list has role listbox, and each option has a stable id. The number of results is announced through a live region that exists before the results change. I would test with a keyboard alone and with a screen reader on the main path, because a visual check cannot show the announcements. The trade-off is that the code must manage ids and state carefully, but the pattern is well documented.",
+      "followups": [
+        "Why not move real focus onto each option?",
+        "How do you handle an empty result?"
+      ],
+      "redflags": [
+        "Moves real focus onto each option and loses the typed text",
+        "Adds role button to every option"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Combobox pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+      "source": "W3C",
+      "why": "The keyboard and focus model for autocomplete, with the variants explained."
+    },
+    {
+      "kind": "docs",
+      "title": "AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN",
+      "why": "How to cancel requests and other asynchronous work, which the race fix depends on."
+    },
+    {
+      "kind": "article",
+      "title": "Ten usability heuristics",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "source": "Nielsen Norman Group",
+      "why": "A short list of principles to name when you justify a UI decision in a round."
+    },
+    {
+      "kind": "docs",
+      "title": "Cross-Origin Resource Sharing",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+      "source": "MDN",
+      "why": "The rules that decide whether your suggest endpoint can be called from the page."
+    },
+    {
+      "kind": "docs",
+      "title": "Synchronizing with Effects",
+      "url": "https://react.dev/learn/synchronizing-with-effects",
+      "source": "React",
+      "why": "How effects clean up after themselves, which the request cancellation needs."
+    }
+  ]
+}

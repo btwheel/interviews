@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir testin neyi kanıtladığını söyleyebilir, hatada başarısız olan bir test yazabilir ve hiçbir şey kontrol etmeden geçen bir testi tanıyabilirsin.",
+    "know": [
+      "Bir regression testi, düzeltme uygulanmadan önce eski kodda başarısız olmalıdır. Eski kodda geçiyorsa hatayı test etmiyordur ve değişiklik hakkında hiçbir şey kanıtlamaz.",
+      "Bir test adı koşulu ve davranışı belirtmelidir, örneğin aynı koltuğu ikinci kez tutmayı reddeder; böylece kırmızı bir build neyin bozulduğunu söyler.",
+      "Line coverage, kontrol edilen davranışı değil, çalışan kodu sayar. Bir test her satırı çalıştırabilir ve hiçbir faydalı şeyi assert etmeyebilir.",
+      "İkili floating point, 0,1'i tam olarak saklayamaz. Parayı tam sayı minör birimleri ya da decimal olarak karşılaştır; float'ları belirtilmiş bir tolerans ile karşılaştır.",
+      "Fake, bellekteki bir store gibi çalışan ama basit bir implementasyondur. Stub sabit yanıtlar döndürür, mock ise assertion için çağrıları kaydeder. Seçim, testin kapsadığı riske bağlıdır."
+    ],
+    "task": "Bir pull request bir fiyat fonksiyonundaki yuvarlama hatasını düzeltiyor. Coverage yüzde 92'de kalıyor ve mevcut her test geçiyor. Düzeltmeyi kanıtlamak için ne eklediğini ve yeni testin hatayı yakaladığını göster.",
+    "strong": "Hatayı, rapordan ya da log'dan alınan tam girdiyle yeniden üretirim ve davranışa göre adlandırılmış bir test olarak yazarım. Bu testi önce eski kodda çalıştırırım; yanlış tutarla başarısız olmalıdır. Sonra düzeltmeyi uygulayıp geçtiğini izlerim. Yanına sınır durumlarını eklerim: sıfır, yarım kuruş yuvarlama noktası ve en büyük fiyat. Her beklenen tutar, formülü test içinde yeniden hesaplamak yerine fiyat listesinden minör birimlerle gelir. Coverage bunu belirlemez. Hatada başarısız olup düzeltmede geçen bir test belirler.",
+    "trap": "Test edilen fonksiyonu mock'layan bir test eklemek ya da hatada başarısız olan bir testi olmadan yüzde 92 coverage'ı kanıt saymak."
+  },
+  "mid": {
+    "bar": "Riskte gerçekten başarısız olabilecek test seviyesini seçersin, suite'i deterministik tutarsın ve suite'in kendisini ikinci bir sinyalle kontrol edersin.",
+    "know": [
+      "Property-based testler çok sayıda girdi üretir ve bir hatayı minimal bir duruma indirger. El yazımı bir listenin kaçırdığı sınır hatalarını bulurlar, ama ifade edebileceğin bir invariant gerektirirler.",
+      "Her testin transaction'ını geri almak, commit anında çalışan hataları gizler; örneğin ertelenmiş constraint'ler ve commit-zamanı trigger'lar, çünkü test hiç commit etmez.",
+      "Mutation testi, kodda bir operatörü, örneğin > yerine >=, değiştirir ve testleri yeniden çalıştırır. Hiçbir testin başarısız olmadığı bir mutant, testlerin çalıştırdığı ama kontrol etmediği bir satırı gösterir.",
+      "Enjekte edilmiş bir saat, zamana bağlı mantığı deterministik kılar. Bir test 23:30 UTC ayarlar ve gün sınırını assert eder; suite'in hangi zamanda çalıştığına bağlı kalmaz.",
+      "Parametrik testler, tek bir davranışı girdi tablosu üzerinde çalıştırır; böylece sıfır, bir, maksimum ve maksimumun hemen üstündeki değer, bir reviewer'ın okuyabileceği tek bir listede durur."
+    ],
+    "task": "Gece çalışan bir rapor, 40 saat dilimindeki müşteriler için ödenmiş siparişleri gün bazında UTC'ye göre toplar. Test CI'da 23:30 UTC'de geçer, ama bir geliştiricinin laptop'unda yerel saatle 00:30'da başarısız olur. Sebebi bul, test tasarımını düzelt ve gün ışığı tasarrufu durumunu kapsa.",
+    "strong": "Test sistem saatini ve yerel bir bölgeyi okur; bu yüzden beklenen gün, testin ne zaman çalıştığına bağlıdır. Saati enjekte eder ve bölgeyi açıkça geçerim; böylece her durum kendi anını ve beklenen gününü belirtir. Beklenen değerler tablo tabanlıdır: gece yarısı çevresindeki her bölge için bir satır, artı gün ışığı geçişi, örneğin Europe/Berlin'de mart ayının son pazarı, yerel günün 23 saat olduğu gün. Test, yerel bir metin değil, UTC'deki gün anahtarını assert eder. Raporu ayrıca CI'da sabit bir saatle çalıştırırım; böylece zamana bağlı bir hata yalnızca geceleri görünemez.",
+    "trap": "Beklenen günü, test edilen kodla aynı tarih fonksiyonuyla hesaplamak; böylece ikisi yanlış günde anlaşır."
+  },
+  "senior": {
+    "bar": "Büyük bir suite'in süresini ve flakiness'ini bütçelerle kontrol edersin; hangi testin hangi riski yakaladığını ve çok ucuz ya da çok yavaş bir testin release'e nasıl mal olduğunu bilirsin.",
+    "know": [
+      "Test impact analysis, bir bağımlılık grafiği kullanarak yalnızca bir değişikliğin ulaştığı testleri çalıştırır. Bu grafikte eksik bir kenar, her test yeşilken main'e ulaşan bir hatadır.",
+      "Pact'in can-i-deploy komutu, her consumer sürümünün deploy edilen provider sürümüne karşı doğrulanıp doğrulanmadığını broker'a sorar; böylece contract bir release kapısına dönüşür.",
+      "10.000 test satırında 3 ms süren bir sorgu, production satır sayıları ve istatistiklerinde farklı bir plan seçebilir; bu yüzden kritik sorguları gerçekçi veri hacimlerinde test et.",
+      "Veritabanı proxy'sinde hata enjeksiyonu, örneğin bir testte 500 ms ek gecikme, timeout ve fallback'in gerçekten çalıştığını kanıtlar. Yalnızca mutlu yolu kapsayan bir test o koda hiç ulaşmaz.",
+      "Her rastgele kaynağa seed ver ve seed'i logla; böylece CI'da bulunan bir hata, aynı girdilerle laptop'ta yeniden oynatılabilir."
+    ],
+    "task": "Bir monorepo 1.800 testi 46 dakikada çalıştırıyor. Dokuz flaky test her gün merge'leri bloklar ve ekipler günde yaklaşık 20 kez merge etmek istiyor. Suite'in yapısını, kapılarını ve flake politikasını tasarla.",
+    "strong": "Suite'i maliyete göre bölerim. Unit ve contract testleri her pull request'te çalışır. Integration testleri yalnızca test impact analysis ile seçilen değişen servisler için çalışır; tam çalıştırma her gece main üzerinde yapılır. Integration veritabanı her shard için bir kez başlar ve her test kendi transaction'ını ya da schema'sını kullanır; böylece konteynerler test başına başlatılmaz. Shard'lar kaydedilmiş sürelere göre dengelenir; bu da pull request yolunu en yavaş shard'ın uzunluğuna yaklaştırır. Kod değişmeden main'de başarısız olan bir test hemen, adlandırılmış bir sahiple karantinaya alınır. Yalnızca arka arkaya yeşil sonuçlardan sonra geri döner ve karantinanın bir yaş sınırı vardır; böylece ikinci bir suite'e dönüşemez.",
+    "trap": "Her başarısız testi yeşile dönene kadar yeniden çalıştırmak ya da pipeline'ı hızlı yapmak için integration testlerini tamamen kesmek."
+  },
+  "questions": [
+    {
+      "q": "Ne zaman bir mock yerine fake kullanırsın?",
+      "level": "junior",
+      "listening": "Aday test double'ı, testin neyi kanıtlaması gerektiğine göre seçer.",
+      "answer": "Testin bağımlılığın davranmasını istediği durumlarda fake kullanırım: bir değer saklamak, geri okumak ya da basit bir kuralı zorlamak. Fake, çalışan bir bellek içi sürümdür; bu yüzden test çağrıları değil sonuçları kontrol eder. Mock, etkileşimin davranışın kendisi olduğu durumlarda doğrudur; örneğin bir mesajın tam olarak bir kez gönderilmesi gerektiğinde. Repository gibi state tutan şeylerde mock'tan kaçınırım, çünkü mock, gerçek store'un reddedeceği bir çağrıda testin geçmesine izin verir. Ayrıca double sayısını düşük tutarım ki okuyan kişi testin gerçekten neye bağlı olduğunu görsün. Gerçek veritabanı integration testlerinde kalır, çünkü bir fake constraint'i kanıtlayamaz.",
+      "followups": [
+        "Bir veritabanının fake'i nerede seni yanıltabilir?",
+        "Bir e-posta göndericisinin mock'unda ne assert ederdin?"
+      ],
+      "redflags": [
+        "Her şeyi varsayılan olarak mock'lar",
+        "Bir unique constraint'i test etmek için mock kullanır"
+      ]
+    },
+    {
+      "q": "Yalnızca exception fırlatılmadığını assert eden bir test neden zayıf bir testtir?",
+      "level": "junior",
+      "listening": "Aday, bir testin gereksinimin adlandırdığı sonucu kontrol etmesi gerektiğini bilir.",
+      "answer": "Kod, bir exception olmadan bitebilir ve yine de yanlış değeri saklayabilir, yanlış tutarı gönderebilir ya da adımı tamamen atlayabilir. Yalnızca exception olmadığını kontrol eden bir test, kodun çalıştığını, doğru bir şey yaptığını değil kanıtlar. Ayrıca biri kodu hiçbir şey yapmayacak şekilde değiştirse de geçmeye devam eder; bu tehlikeli bir geçiş türüdür. Beklenen sonucu gereksinimden yazarım, örneğin transfer sonrası bakiye ya da bir tablodaki satır sayısı, ve onu assert ederim. Davranış bir hataysa, herhangi bir exception değil, belirli hata tipini ve kodunu assert ederim.",
+      "followups": [
+        "Bir kuyruğa mesaj yazan bir fonksiyondan sonra ne assert ederdin?",
+        "Bir hata yolunun verileri değiştirmeden bıraktığını nasıl test edersin?"
+      ],
+      "redflags": [
+        "Exception olmadan bir çalıştırmayı doğruluğun kanıtı sayar",
+        "Yalnızca dönüş değerinin tipini assert eder"
+      ]
+    }
+  ]
+}

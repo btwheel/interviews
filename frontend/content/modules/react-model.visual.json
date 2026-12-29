@@ -1,0 +1,101 @@
+{
+  "oneLine": "React renders by calling components to read a snapshot, then commits only the changes, so predict output from the snapshot.",
+  "know": [
+    "Rendering calculates the UI from one snapshot of state and props.",
+    "A state update schedules a render, and the running code keeps its old values.",
+    "Keys tell React which item keeps its state after a reorder.",
+    "Effects synchronise with systems outside React, not with derived values."
+  ],
+  "learn": [
+    "Predict what a handler sees from the snapshot at the click.",
+    "Use the updater form when the next value depends on the last one.",
+    "Compute derived values during render, not in an effect.",
+    "Profile a slow component before you add memo or useMemo.",
+    "Give each list item a stable key taken from the data."
+  ],
+  "why": {
+    "problem": "A click handler calls setCount(count + 1) twice, and the counter rises by one. An effect then copies props into state and flashes the old value.",
+    "fix": "The handler uses the updater form, so each call builds on the last value. The derived value is computed during render, so the screen never flashes a stale value.",
+    "useWhen": [
+      "Predicting output from a click handler",
+      "Reviewing a useEffect that sets state",
+      "Deciding where state should live",
+      "Choosing keys for a reordered list"
+    ]
+  },
+  "flow": {
+    "title": "One state update, step by step",
+    "steps": [
+      {
+        "label": "Event",
+        "note": "A handler runs with the snapshot from the moment of the click",
+        "icon": "user"
+      },
+      {
+        "label": "Set state",
+        "note": "setState schedules a render and leaves running variables unchanged",
+        "icon": "branch"
+      },
+      {
+        "label": "Render",
+        "note": "The component function runs again and returns the new UI description",
+        "icon": "code"
+      },
+      {
+        "label": "Commit",
+        "note": "React applies only the difference to the DOM",
+        "icon": "browser"
+      },
+      {
+        "label": "Effects",
+        "note": "Effects run after commit to sync outside systems, such as a socket",
+        "icon": "server"
+      }
+    ]
+  },
+  "remember": "A render only reads a snapshot, so predict output from it and use effects only to sync with systems outside React.",
+  "cheat": [
+    {
+      "q": "Why does calling setCount(count + 1) twice increase the count by one?",
+      "a": "Both calls read the count from the same render snapshot, so each one sets the same value. The first update schedules a render, and the running function keeps its old variables. To add two, I pass an updater function, so each call receives the latest pending value."
+    },
+    {
+      "q": "When should you use useEffect, and when should you not?",
+      "a": "Use an effect to synchronise with something outside React, such as a subscription, a socket or a DOM API, and clean it up on unmount. Do not use it to compute a value from props or state, since computing during render avoids an extra render and a stale frame."
+    },
+    {
+      "q": "Why can a list item keep the wrong state after a reorder?",
+      "a": "React matches children by position and key. With key set to the array index, a reorder or insertion moves the index, so component state follows the position and lands on the wrong item. A stable id from the data keeps the state attached to the item."
+    },
+    {
+      "q": "Why would you not memoise everything by default?",
+      "a": "Memoisation costs memory and a comparison on every render, and it helps only when props stay equal across renders. I profile first and memoise the one expensive component that re-renders with the same props. Otherwise the extra code adds cost without a measured gain."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Goodbye, useEffect - David Khourshid",
+      "url": "https://www.youtube.com/watch?v=bGzanfKVFeU",
+      "source": "BeJS",
+      "why": "A talk about when an effect is the wrong tool. It supports the rule that effects only sync with outside systems.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "State as a Snapshot",
+      "url": "https://react.dev/learn/state-as-a-snapshot",
+      "source": "React docs",
+      "why": "Explains why a handler sees the value from its render. Read it before you predict an output.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "You Might Not Need an Effect",
+      "url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "source": "React docs",
+      "why": "Lists the cases where an effect adds nothing, such as computing a value from props. Use it to review effects.",
+      "level": "deeper"
+    }
+  ]
+}

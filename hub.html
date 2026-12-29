@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All interviews | Break the Wheel</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/nav.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('hub-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')</script>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/climb.css">
+</head>
+<body>
+<header class="site-head"><!--NAV--><button id="theme" data-light="Light mode" data-dark="Dark mode"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.500a7.500 7.500 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<main class="shelf">
+  <div class="shelf-head"><div><h1>Choose your interview</h1><p><!--TOTAL--> interviews: skills to learn in depth, and jobs from every department. Anyone can learn any of them.</p></div><input id="q" type="search" placeholder="Search a job or a skill" aria-label="Search a job or a skill" autocomplete="off"></div>
+  <div class="chips" role="group" aria-label="Filter the interviews"><button aria-pressed="true" data-k="all">All</button><button aria-pressed="false" data-k="depth">In depth</button><!--FILTERS--><button aria-pressed="false" data-k="community">From the community</button></div>
+  <div class="plug" id="plug" hidden><p><b>Your Claude is not connected yet.</b> <span>It cannot see these lessons or interview you from them.</span></p><a href="#connect">Connect Claude</a></div>
+  <section class="recent" id="recent" hidden><h2>Continue</h2><ul></ul></section>
+  <section class="shelf-row" data-shelf="depth"><h2>In depth</h2><ul class="cards">
+<!--CARDS-->
+  </ul></section>
+<!--JOBS-->
+  <section class="shelf-row" data-shelf="community"><div><h2>From the community</h2><p>Interviews and field guides that people built with their own Claude.</p></div>
+  <div><!--COMMUNITY--></div></section>
+  <p id="empty" hidden>No interview matches. Try a shorter word.</p>
+</main>
+
+<dialog id="tour" aria-labelledby="tour-title">
+  <div class="tour-art"><!--STAIRS--></div>
+  <div class="tour-say">
+    <header><p id="tour-count" data-of="Step {n} of {all}"></p><button data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+    <section data-step><h2 id="tour-title">First, you choose one interview.</h2>
+      <p>In-depth interviews teach a skill with modules and simulations. Job interviews take you through one job: its rounds, its questions and a real case.</p>
+      <p>Begin with the job you want. You can change it at any time.</p></section>
+    <section data-step hidden><h2>Then you do the work.</h2>
+      <p>Read how the job thinks. Answer each question aloud, and only then open our answer. After that you get a case or a simulation, as on a normal working day.</p>
+      <p>Every job here also tells you what to take from it into a business of your own. Your progress stays in this browser.</p></section>
+    <section data-step hidden><h2>Connect your own Claude.</h2>
+      <p>Do this step before you start. Without it your Claude does not know these lessons: it cannot interview you from them or plan your business with you. Reading and simulations still work.</p>
+      <!--APP-->
+      <ol>
+        <li><p>Copy this message and paste it into Claude Code on your computer.</p><div class="paste"><button data-copy data-done="Copied" data-fail="Select the text to copy">Copy the setup message</button><pre tabindex="0"><code><!--SETUP--></code></pre></div></li>
+        <li><p>Open a new Claude session and paste the first message.</p><div class="paste"><button data-copy data-done="Copied" data-fail="Select the text to copy">Copy the first message</button><pre tabindex="0"><code><!--FIRST--></code></pre></div></li>
+      </ol>
+      <p class="state" id="state" role="status" <!--LOCAL--> data-wait="Waiting for your Claude" data-on="Your Claude is connected." data-off="The connection service is not running. Start it with: sh ops/start.sh"></p>
+      <button class="quiet" id="confirm" hidden>Claude says it is connected</button></section>
+    <section data-step hidden><h2>You stop when you are ready.</h2>
+      <p>You are ready when you can answer every question without opening it, and you can defend your answer to the case. The list shows how many questions of each job you have ready.</p>
+      <p>Each job ends with a plan for the last five days before the real interview.</p></section>
+    <footer><button class="quiet" data-back>Back</button><button class="go" data-next data-more="Next" data-skip="Continue without Claude" data-end="Choose your interview">Next</button></footer>
+  </div>
+</dialog>
+<script type="module" src="/hub.js"></script>
+</body>
+</html>

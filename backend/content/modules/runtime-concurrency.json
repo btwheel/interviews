@@ -1,0 +1,242 @@
+{
+  "id": "runtime-concurrency",
+  "summary": "Processes, threads, event loops and goroutines, with races, deadlocks, Little's law and bounded pools.",
+  "signal": "You ask whether the work waits or computes before you pick a model. You name the limit, the timeout and the failure when the limit is hit.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "A process has its own address space; threads inside one process share memory.",
+      "Little's law: average work in flight equals throughput times average latency.",
+      "The standard CPython build has a GIL, so only one thread runs Python bytecode at a time.",
+      "A blocking call inside an event loop stops every other task on that loop until it returns.",
+      "A deadlock needs mutual exclusion, hold and wait, no preemption, and circular wait at the same time."
+    ],
+    "explain": [
+      "Why I/O-bound work favours async or threads, and CPU-bound Python work favours processes.",
+      "How a bounded queue turns overload into fast rejections instead of slow failures.",
+      "Why a timeout must cancel the work, or the work keeps running after the caller has left.",
+      "How a fixed lock order prevents deadlock, and what it costs in code clarity."
+    ],
+    "lookup": [
+      "The default worker count of the thread pool in your runtime.",
+      "Which asyncio primitives arrived in which Python release.",
+      "The default stack size of a goroutine and how it grows.",
+      "The exact options of your language's timed lock acquisition."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Cancellation in asyncio",
+      "why": "Most async bugs in production come from work that outlives its caller. Senior answers cover cancellation before they cover speed.",
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "source": "Python docs"
+    },
+    {
+      "topic": "The Go memory model",
+      "why": "Concurrent code in Go is only correct when the happens-before rules hold, and interviewers test that boundary.",
+      "url": "https://go.dev/ref/mem",
+      "source": "go.dev"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "process",
+      "meaning": "A running program with its own address space and resources.",
+      "say": "We run one process per core, so a crash in one worker does not take down the others."
+    },
+    {
+      "term": "thread",
+      "meaning": "A unit of execution that shares memory with other threads in the same process.",
+      "say": "Threads are fine for the blocking driver, but each one costs memory, so I bound the pool."
+    },
+    {
+      "term": "event loop",
+      "meaning": "A single thread that runs many tasks and switches between them at I/O waits.",
+      "say": "One blocking call in the event loop stalls every request on that worker."
+    },
+    {
+      "term": "goroutine",
+      "meaning": "A lightweight task in Go that the runtime schedules onto OS threads.",
+      "say": "Each request gets a goroutine, but we limit the fan-out to the downstream connection pool."
+    },
+    {
+      "term": "race condition",
+      "meaning": "A bug whose result depends on the timing of concurrent operations.",
+      "say": "The double charge was a race between the balance check and the debit."
+    },
+    {
+      "term": "deadlock",
+      "meaning": "A state in which tasks wait on each other forever, so none can proceed.",
+      "say": "The deadlock came from two code paths taking the same two locks in opposite order."
+    },
+    {
+      "term": "Little's law",
+      "meaning": "Average work in progress equals throughput multiplied by average time in the system.",
+      "say": "At 200 requests per second and half a second each, I need room for about 100 in flight."
+    },
+    {
+      "term": "backpressure",
+      "meaning": "A signal from a slow consumer that makes the producer slow down or stop.",
+      "say": "The bounded queue gives backpressure: when it is full, the caller gets an error quickly."
+    },
+    {
+      "term": "cancellation",
+      "meaning": "Stopping a task that is no longer needed, so it releases its resources.",
+      "say": "The client disconnected, so the handler's context was cancelled and the query stopped."
+    },
+    {
+      "term": "timeout",
+      "meaning": "A limit on how long an operation may take before it fails.",
+      "say": "Every outbound call has a timeout, and the caller's deadline is passed down the chain."
+    },
+    {
+      "term": "GIL",
+      "meaning": "The global interpreter lock in CPython, which serialises execution of Python bytecode.",
+      "say": "Threads do not speed up our Python CPU work because of the GIL, so we use processes there."
+    }
+  ],
+  "ai": {
+    "scenario": "A Python API service has a p99 that doubles under load. Engineers suspect a blocking call inside async handlers. You want the assistant to find it from the code and a profile.",
+    "context": [
+      "The handlers and the async functions they call, not only the one that looks slow",
+      "A profile taken under load, such as a flame graph",
+      "The runtime version and the framework in use",
+      "Which libraries handle HTTP and database access"
+    ],
+    "weak": "Our API is slow under load. What is wrong and how do I fix it?",
+    "strong": "Act as a reviewer who finds blocking calls on an asyncio path. Do not give general tips.\n\nService: Python 3.12, FastAPI, asyncio event loop. Under load, p99 rises from 120 ms to 900 ms while CPU stays at 35 percent.\nI pasted the handlers under app/api/ and the flame graph from a 60-second load test.\n\nTasks:\n1. List every call inside an async function that can block: synchronous I/O, time.sleep, long CPU loops, synchronous client calls. Quote the line for each.\n2. Match each one to a frame in the flame graph where time is spent, or write 'not in profile'.\n3. For each confirmed blocker, propose one fix: an async driver, asyncio.to_thread, or moving the work out of the request. Give the exact change and its risk.\n4. Give one command or test I can run before release to prove the fix.\n\nConstraints: no new dependency, no change to the response shape, keep the public function signatures.\nIf the profile does not support a conclusion, say what is missing. Do not estimate a speed-up nobody has measured.",
+    "why": [
+      "Asking for quoted lines forces the model to point at code instead of guessing.",
+      "Matching each blocker to the flame graph ties the diagnosis to measured time.",
+      "Naming three kinds of fix steers the answer to concrete options.",
+      "The rule to say what is missing keeps it honest when the profile is thin."
+    ],
+    "checks": [
+      "Did you name the runtime, the version and the framework?",
+      "Did you paste the async handlers, not only the slow-looking one?",
+      "Did you include a profile taken under load?",
+      "Did you list the kinds of blocking call you want it to look for?",
+      "Did you forbid speed-up estimates that nobody has measured?",
+      "Did you say what must not change in the API?"
+    ],
+    "verify": [
+      "Run the service with asyncio debug mode on and read the slow-callback warnings.",
+      "Repeat the same load test and compare p99 before and after the change.",
+      "Take a fresh profile and confirm the blocking frame has gone.",
+      "Check that the error rate and the response shape did not change in the test output."
+    ],
+    "human": [
+      "Which fix to ship, since an async driver touches the data layer and the team's habits.",
+      "Whether the load test resembles real traffic, which only you can judge.",
+      "Whether a remaining regression is acceptable for this release, which is a product decision."
+    ]
+  },
+  "find": [
+    {
+      "need": "Whether a Python call blocks inside asyncio",
+      "how": "Read the library's async support notes, then run the service with asyncio debug mode to log slow callbacks.",
+      "url": "https://docs.python.org/3/library/asyncio-dev.html",
+      "source": "Python docs"
+    },
+    {
+      "need": "How to detect data races in Go",
+      "how": "Run the test suite with the race detector enabled and fix every report.",
+      "url": "https://go.dev/doc/articles/race_detector",
+      "source": "go.dev"
+    },
+    {
+      "need": "How to size a pool from measured load",
+      "how": "Apply Little's law to measured throughput and latency, then confirm with pool wait time under a load test.",
+      "url": "https://en.wikipedia.org/wiki/Little%27s_law",
+      "source": "Wikipedia"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is the difference between concurrency and parallelism?",
+      "level": "mid",
+      "listening": "You separate structure from simultaneous execution, and you give an example.",
+      "answer": "Concurrency is about structure: a program has many tasks in progress and switches between them. Parallelism is about execution: two tasks run at the same instant on two cores. A web server with one event loop is concurrent on one core. Four CPU-heavy image resizes running on four cores are parallel. The difference decides the tool. For I/O-bound work, most time is waiting, so concurrency alone gives a large gain. For CPU-bound work, you need real parallelism, which means processes, or a runtime that runs threads on several cores. I would say which one the workload needs before I name a feature.",
+      "followups": [
+        "Give an example of concurrency without parallelism.",
+        "Why does the GIL matter for this distinction?"
+      ],
+      "redflags": [
+        "Uses the two words as synonyms",
+        "Cannot give an example of either"
+      ]
+    },
+    {
+      "q": "An endpoint's p99 spikes under load, while CPU stays at about 35 percent. How do you find the cause?",
+      "level": "senior",
+      "listening": "You read the shape of the symptom before you pick a tool, and you measure.",
+      "answer": "I start with the shape. If p99 rises while CPU stays low, the process is waiting, not computing. That points at a blocking call on the event loop, a lock, or a pool that is full. I take a profile under load and look for time in frames that wait for I/O. In asyncio, debug mode logs any callback that runs longer than 100 ms, which often names the culprit directly. I also check pool metrics: active connections, queue length and wait time. Once I know the blocker, the fix follows from it: an async driver, a thread for the blocking call, or a bounded queue with a timeout. A thread adds context switches and needs its own limit, so I measure again after the change.",
+      "followups": [
+        "What would change your diagnosis if CPU were at 95 percent?",
+        "How would you confirm the fix in production?"
+      ],
+      "redflags": [
+        "Adds more servers before profiling",
+        "Blames the network without evidence"
+      ]
+    },
+    {
+      "q": "When is a thread pool the wrong tool?",
+      "level": "mid",
+      "listening": "You know the runtime's limits and you decide from measurement.",
+      "answer": "A thread pool is the wrong tool for CPU-bound Python in the standard CPython build, because the GIL lets only one thread run Python bytecode at a time. Extra threads add overhead without speed. It is also wrong for thousands of mostly idle connections, where each thread costs memory and scheduling time. For those I use an event loop. For heavy computation I use a process pool. A thread pool still fits blocking library calls that release the GIL, which many I/O and C-extension calls do. I choose from a profile, not from the name of the tool.",
+      "followups": [
+        "How do you check whether a library releases the GIL?",
+        "What would you use for a CPU-bound job in a Go service?"
+      ],
+      "redflags": [
+        "Says threads always speed up Python",
+        "Never mentions the cost of a thread"
+      ]
+    },
+    {
+      "q": "How do you size a worker pool for an API that calls a slow downstream service?",
+      "level": "senior",
+      "listening": "You start from demand and latency, cap the pool, and confirm with a test.",
+      "answer": "I start from demand and latency. Little's law gives the work in flight: throughput times average latency. If the service handles 150 requests per second and the downstream call takes 0.4 seconds, about 60 calls are in flight at once, so the pool needs at least that size plus headroom. I cap it, because a pool that grows without limit moves the failure into memory and queueing. The queue needs a bound and a timeout, and overflow should return a fast error. I set a timeout on the downstream call so one slow service cannot hold every worker. I confirm the number with a load test and read the wait time in the pool, not only throughput. A larger pool also puts more pressure on the downstream service, which is the trade-off to state.",
+      "followups": [
+        "What happens to the pool when the downstream slows to 2 seconds?",
+        "How do you choose the queue bound?"
+      ],
+      "redflags": [
+        "Sets the pool size by feel",
+        "Uses an unbounded queue"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "asyncio: Asynchronous I/O",
+      "url": "https://docs.python.org/3/library/asyncio.html",
+      "source": "Python docs",
+      "why": "The reference for the event loop, tasks and timeouts in the standard library."
+    },
+    {
+      "kind": "docs",
+      "title": "A Tour of Go: Concurrency",
+      "url": "https://go.dev/tour/concurrency/1",
+      "source": "go.dev",
+      "why": "A short, guided introduction to goroutines and channels."
+    },
+    {
+      "kind": "docs",
+      "title": "The Go Memory Model",
+      "url": "https://go.dev/ref/mem",
+      "source": "go.dev",
+      "why": "Defines when one goroutine's write is guaranteed to be seen by another."
+    },
+    {
+      "kind": "article",
+      "title": "Little's law",
+      "url": "https://en.wikipedia.org/wiki/Little%27s_law",
+      "source": "Wikipedia",
+      "why": "The statement and its assumptions, so you know when the rule applies."
+    }
+  ]
+}

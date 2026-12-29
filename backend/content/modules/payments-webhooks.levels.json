@@ -1,0 +1,74 @@
+{
+  "junior": {
+    "bar": "You protect every create call with a key, and you can show by a test that a repeated call charges once.",
+    "know": [
+      "A client timeout does not tell you whether the server did the work, so a retry can repeat a payment.",
+      "An idempotency key lets the server recognise a repeated request and return the saved result.",
+      "The webhook signature must be checked on the raw body, because re-serialised JSON no longer matches.",
+      "A webhook can arrive twice, so the handler records the event id and does nothing on the second visit.",
+      "Amounts are integers in the smallest currency unit, so 1099 means 10.99 in a two-decimal currency.",
+      "Card numbers typed into your own form put your servers into PCI DSS scope."
+    ],
+    "task": "A shop calls the payment provider when the customer clicks pay. The request times out, the customer clicks again, and the card is charged twice. Fix the call, and describe the test that proves the fix.",
+    "strong": "I create one idempotency key for each order attempt, and I store it with the order before the request is sent. The retry sends the same key, so the provider returns the saved result instead of creating a second payment. I also check that the amount is an integer in minor units and that the currency code is set. The test runs in the provider's test mode. I send the first request, force a timeout on my side, send the same request again with the same key, and check that the provider shows one payment and the order shows one paid amount. Then I send the same key with a different amount and expect an error, since a reused key with a different payload must be rejected.",
+    "trap": "Generating a new random key on each retry, which looks safe in the code and does nothing for the provider."
+  },
+  "mid": {
+    "bar": "You design the handler and the state rules so that duplicate, late and out-of-order events leave the order correct.",
+    "know": [
+      "A state guard reads the current status before each change, so a late event that would move an order backwards does nothing.",
+      "Recording the event id in the same transaction as the order update makes the record and the change succeed or fail together.",
+      "Returning 2xx after the event is recorded, and doing slow work from a queue, prevents timeouts that trigger more deliveries.",
+      "A refund needs its own record, because a partial refund leaves the order total unchanged and the refunded amount separate.",
+      "Test mode lets you replay events, but a replay does not reproduce every timing of a live system.",
+      "Reconciliation matches external records with yours by identifier and amount, which finds gaps that no handler can see."
+    ],
+    "task": "A subscription service receives invoice.paid and customer.subscription.deleted for the same customer within a second, and the events can arrive in either order. Design the handler rules, and state what the order must show after each combination.",
+    "strong": "I key every change on the order id, and I read its current status inside a transaction with a row lock. invoice.paid moves a pending order to active, and does nothing if the order is already cancelled. customer.subscription.deleted moves an active order to cancelled, and leaves a cancelled order as it is. If the deletion arrives first, the late payment event cannot reactivate the order. I record each event id in the same transaction, and return 200 after the commit. For a case I cannot classify, I read the current object from the API before deciding. I test both arrival orders, and a duplicate of each, in test mode, and check that the final status matches the rule.",
+    "trap": "Writing the order status straight from each event, so whichever event arrives last decides the state."
+  },
+  "senior": {
+    "bar": "You define the source of truth, the exception path and what happens when the provider and your records disagree.",
+    "know": [
+      "The provider is the source of truth for money moved, and your database is the source of truth for what you promised. Reconciliation is where the two meet.",
+      "A crash after the card is charged but before your commit is the hardest case, so the nightly job must find charges that have no order.",
+      "Idempotency keys stop duplicates from retries, but they cannot fix a bug that builds a different request with a new key.",
+      "Webhook delivery repeats and is unordered, so each handler must be idempotent and must cope with state that is already newer.",
+      "An outbox table writes the order change and the intent to charge in one transaction, so a crash cannot lose the intent.",
+      "PCI scope is a design decision: a hosted page moves card data out of your systems, while a custom form brings the whole environment into scope."
+    ],
+    "task": "A marketplace collects payments for many sellers, and a crash can happen after the card is charged but before the order is saved. Design how you find and resolve these cases, and set the rule for who may refund.",
+    "strong": "The provider is the source of truth for money, and the order table records our promise. I write the intent to charge into an outbox row in the same transaction as the order, so a crash after the commit leaves a retryable request with a key derived from that row. A nightly job classifies each provider charge as matched, charged without an order, or an order without a charge. Charges without an order go to a support exception queue with a due time, and only a named person may refund them, with a recorded reason. The provider rejects refunds above the original amount, and our refund table enforces the same limit. I write the rules in the runbook and test a crash in staging with fault injection.",
+    "trap": "Treating the webhook as the only record, so one lost event becomes money the business cannot account for."
+  },
+  "questions": [
+    {
+      "q": "A webhook signature check fails for every event after you added a JSON middleware. What do you check?",
+      "level": "junior",
+      "listening": "The candidate suspects the body changed before verification, and checks the raw bytes first.",
+      "answer": "I first check whether the framework changed the request body before my handler read it. A JSON middleware that parses and writes the body again can change spacing, key order or escaping, and then the HMAC no longer matches. The fix is to read the raw bytes for that route, verify the Stripe-Signature header against them, and only then parse the JSON. I also check the signing secret, because a secret from another endpoint fails in the same way. I would not turn verification off, because then anyone who can reach the URL can send a fake paid event. I test with the provider's CLI, which sends a signed test event, and I expect the handler to accept it and to reject an event whose body was changed.",
+      "followups": [
+        "Which secret do you use for a test endpoint?",
+        "Why must the handler reject a changed body?"
+      ],
+      "redflags": [
+        "Disables signature checks to make the errors go away",
+        "Parses the body first and verifies it afterwards"
+      ]
+    },
+    {
+      "q": "Why is the success page after a redirect not enough to mark an order paid?",
+      "level": "junior",
+      "listening": "The candidate knows the browser can close, and that a URL can be opened by hand, so payment state must come from a server-side record.",
+      "answer": "The browser can close before the redirect finishes, and anyone can open the success address by hand. So the success page proves almost nothing about money. The order should move to paid after a signed webhook, or after my server reads the payment status from the provider's API with its secret key. The page can show that the payment is being confirmed, and it can poll the order status from my own server. The trade-off is a short delay between the payment and the paid state, which the page must explain to the customer.",
+      "followups": [
+        "How long do you wait before you show an error?",
+        "What does the customer see while the order is pending?"
+      ],
+      "redflags": [
+        "Marks the order paid from the redirect address",
+        "Shows an error as soon as the redirect is late"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "why": {
+    "problem": "A chat stream can be healthy and still get closed by a load balancer after an idle timeout. A dropped stream can also lose messages sent during the gap.",
+    "fix": "A ping every few seconds keeps the path busy and shows a dead peer. A saved cursor lets the client resume and get the messages it missed.",
+    "useWhen": [
+      "Live chat or support messages on a phone",
+      "Trade status or order book feeds that stay open",
+      "Schema changes between old and new services",
+      "Reconnects after a network change"
+    ]
+  },
+  "picture": {
+    "title": "Chat stream with heartbeat and resume",
+    "steps": [
+      {
+        "label": "Mobile app",
+        "note": "Holds one bidi stream and sends a Ping every 5 s",
+        "icon": "app"
+      },
+      {
+        "label": "Load balancer",
+        "note": "Closes idle connections, ignores keepalive PING",
+        "icon": "gear"
+      },
+      {
+        "label": "chat-service pod",
+        "note": "Holds the user's stream and sends messages with a cursor",
+        "icon": "server"
+      },
+      {
+        "label": "Redis Pub/Sub",
+        "note": "Forwards an agent event to the owner pod",
+        "icon": "queue"
+      },
+      {
+        "label": "Reconnect",
+        "note": "App sends its last cursor and gets missed messages",
+        "icon": "check"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A cursor is like a bookmark in a novel",
+    "text": "You close the book and come back later. You open it at the page where you stopped, not at page one. The client does the same with the last message it saw. The analogy stops working because a bookmark is only a position. A cursor must also go up and be unique for each conversation.",
+    "icon": "stream"
+  },
+  "cheat": [
+    {
+      "q": "What are the four gRPC call types, and which one fits chat?",
+      "a": "Unary, server streaming, client streaming and bidirectional streaming. Chat fits bidirectional streaming, because both sides send many messages on one call."
+    },
+    {
+      "q": "Why must you never reuse a protobuf field number?",
+      "a": "The field number is the identity on the wire. Reusing it makes old clients read the field with the wrong meaning. Reserve removed numbers and names."
+    },
+    {
+      "q": "Why can a load balancer close a healthy gRPC stream?",
+      "a": "It closes connections it thinks are idle, and it may ignore HTTP/2 keepalive PING. Send an application-level Ping and Pong to keep the stream active."
+    },
+    {
+      "q": "Should a long chat stream have a deadline?",
+      "a": "No. A deadline ends the call when it passes, even if the stream is healthy. Use heartbeats with a timeout for liveness."
+    },
+    {
+      "q": "How do you reconnect without losing messages?",
+      "a": "Save the last cursor. On reconnect, send it and ask for messages after it. Remove duplicates by message id, since the boundary can repeat one."
+    },
+    {
+      "q": "Why does a slow client need backpressure?",
+      "a": "An unbounded queue hides the flow control signal, so memory grows until the process fails. Write only while the transport is ready."
+    },
+    {
+      "q": "When do you pick gRPC, REST or Kafka?",
+      "a": "gRPC for streams to clients, REST for public request and response, and Kafka for durable events that other services can replay."
+    }
+  ],
+  "remember": "Keep the field numbers, keep the cursor, and keep the stream honest with a ping and a timeout."
+}

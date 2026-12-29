@@ -1,0 +1,337 @@
+{
+  "id": "data-engineer",
+  "title": "Data Engineer",
+  "also": [
+    "Analytics Engineer",
+    "ETL Developer",
+    "Veri Platformu Mühendisi"
+  ],
+  "line": "Verileri birçok kaynaktan tek bir yere taşır ve bir yeniden çalıştırma ya da geç gelen bir dosyanın cevabı iki kez değiştirmemesini sağlar.",
+  "real": "En karmaşık pipeline'ı yazabilen birini aramıyorlar. Her işin yarıda kalacağını, her kaynağın dosyayı geç göndereceğini ve her yeniden denemenin çalışacağını baştan kabul eden, bu üç şey için önce tasarlayan birini istiyorlar.",
+  "levels": {
+    "junior": "Başkası tarafından tasarlanmış tek tek pipeline'ları kurar ve düzeltir. Satır sayısı kontrolleri ekler, başarısız çalışmaların loglarını okur ve nedeni talebe yazar ki sıradaki çalıştırma bir tahmin olmasın.",
+    "mid": "Bir alanın pipeline'larından sorumludur, örneğin siparişler ya da ödemeler. Yükleme desenini seçer, anahtarları ve bölümleri tanımlar, verileri gönderen ekiplerle teslim saatlerini ve formatlarını kararlaştırır.",
+    "senior": "Diğer ekiplerin kullandığı veri platformunu tasarlar. Her kullanım için batch ya da stream kararını verir, her tablo için maliyet sınırını belirler ve bir kaynak değişikliğinin üç departmanın raporlarını bozmasını önleyen sözleşmeleri yazar."
+  },
+  "rounds": [
+    {
+      "name": "Pipeline tasarımı",
+      "tests": "İki kez çalışabilen, yarıda kalabilen ama yine de doğru bir tablo üreten bir yüklemeyi nasıl tasarladığın.",
+      "prepare": "Kağıda bir günlük pipeline çiz ve bir yeniden denemenin bir satırı iki kez ekleyebileceği her adımı işaretle."
+    },
+    {
+      "name": "SQL ve veri modellemesi",
+      "tests": "Net bir grain (satır düzeyi), bir anahtar ve bir bölüm kolonu (partition column) ile bir fact tablosunu nasıl modellediğin.",
+      "prepare": "Bir tablonun grain'ini tek cümleyle yaz, sonra anahtarlarını ve bölüm kolonunu listele."
+    },
+    {
+      "name": "Olay ayıklama (incident debugging)",
+      "tests": "Bir sayının kaynak, hazırlık alanı ve veri ambarı arasında nerede değiştiğini nasıl bulduğun.",
+      "prepare": "Bir satırı kaynak dosyadan son tabloya kadar izle, her adımda sayım al ve ilk farklılaştığı adımı not et."
+    },
+    {
+      "name": "Diğer ekiplerle sözleşmeler",
+      "tests": "Veri gönderen ekiplerle şema, zamanlama ve sahiplik konusunda nasıl anlaştığın.",
+      "prepare": "İstediğin bir veri sözleşmesini ve bu sayede raporlarının bozulmasını önlediğin alan değişikliğini getir."
+    },
+    {
+      "name": "Mimari ve maliyet",
+      "tests": "Batch ve stream tasarımlarını ve her tam yeniden yüklemenin maliyetini karşılaştırıp karşılaştıramadığın.",
+      "prepare": "Bildiğin en pahalı tabloyu seç, onu nasıl daha ucuz yapacağını ve neyi kaybedeceğini yaz."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Tazelik (freshness)",
+      "how": "Bir tablo için kaynaktaki en yeni event ile veri ambarındaki en yeni satır arasındaki süre.",
+      "trap": "Zamanında çalışan bir iş yine de eski veri yükleyebilir. Bu yüzden tazelik çalışma zamanına değil, event zamanına göre ölçülmeli."
+    },
+    {
+      "name": "Satır sayısı mutabakatı (row count reconciliation)",
+      "how": "Bir dönem için kaynaktaki satırlar, eksi geç gelen satırlar, artı tekrar eden satırlar; hedefteki satırlarla karşılaştırılır.",
+      "trap": "Toplam eşleşiyorsa, bir eksik satırın etkisiyle dengelenen bir tekrar gizlenebilir. Bu yüzden yalnızca toplama değil, her güne bak."
+    },
+    {
+      "name": "Tekrar oranı (duplicate rate)",
+      "how": "Aynı tablodaki başka bir satırla anahtarını paylaşan satırlar, o tablodaki tüm satırlara bölünür.",
+      "trap": "Ayrı sipariş sayan bir rapor tekrarları bulmak yerine gizler, bu yüzden oran sessiz kalır."
+    },
+    {
+      "name": "Tam yeniden yükleme maliyeti",
+      "how": "Bir yeniden yüklemenin taradığı bayt sayısı, bayt başına fiyatla çarpılır ve bir aylık yeniden yüklemeler üzerinden toplanır.",
+      "trap": "Tüm geçmişin gece yeniden yüklemesi tek bir çalışma için ucuz, bir yıl boyunca pahalı görünür."
+    }
+  ],
+  "words": [
+    {
+      "term": "Idempotent load (idempotent yükleme)",
+      "meaning": "Bir kez ya da birkaç kez çalışsa da aynı sonucu veren yükleme. Her satırın bir anahtarı olduğu için."
+    },
+    {
+      "term": "Batch processing (toplu işleme, batch)",
+      "meaning": "Veriyi zamanlanmış parçalar hâlinde yükleme. Örneğin her gece bir günlük siparişler."
+    },
+    {
+      "term": "Stream processing (akış işleme, stream)",
+      "meaning": "Her event'i geldiği anda işleme. Sonuçlar günde bir kez değil, sürekli güncellenir."
+    },
+    {
+      "term": "Late-arriving data (geç gelen veri)",
+      "meaning": "Ait olduğu pencere zaten yüklendikten sonra gelen kayıtlar."
+    },
+    {
+      "term": "Backfill (geriye dönük yeniden yükleme)",
+      "meaning": "Bir boşluğu doldurmak ya da yanlış sonuçları düzeltmek için geçmiş dönemler için yeniden çalıştırılan yükleme."
+    },
+    {
+      "term": "Data contract (veri sözleşmesi)",
+      "meaning": "Veriyi gönderen ekiple kullanan ekip arasında verinin yapısı, anlamı ve zamanlaması üzerine yazılı anlaşma."
+    },
+    {
+      "term": "Data quality check (veri kalitesi kontrolü)",
+      "meaning": "Satır sayısı ya da benzersiz bir anahtar gibi, veride otomatik çalışan ve başarısız olduğunda yüklemeyi durduran test."
+    },
+    {
+      "term": "Partition (bölüm)",
+      "meaning": "Büyük bir tablonun tarih gibi bir kolona göre bölünmesi. Böylece sorgular ve yeniden yüklemeler yalnızca bazı satırlara dokunur."
+    },
+    {
+      "term": "Schema drift (şema kayması)",
+      "meaning": "Bir kaynağın alanlarında ya da tiplerinde, çoğu zaman açık bir hata mesajı olmadan yüklemeyi bozan değişiklik."
+    },
+    {
+      "term": "Grain (satır düzeyi)",
+      "meaning": "Tablodaki bir satırın neyi temsil ettiği. Örneğin bir sipariş satırı ya da bir ödeme denemesi."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Batch ve stream pipeline arasındaki fark nedir ve her birini ne zaman seçersin?",
+      "listening": "Gecikme ihtiyacı ve maliyet karar verir. Batch düzeltmesi daha kolay, stream tekrar oynatması daha zor.",
+      "answer": "Batch veriyi parçalar hâlinde, örneğin dünkü tüm siparişleri, zamanlanmış olarak yükler. Stream her event'i geldiği anda işler. Bir gün eski bir sayı yeterliyse batch seçerim, çünkü bir batch işini yeniden çalıştırmak ve kontrol etmek kolaydır. Bir kararın dakikalar içinde verilmesi gerekiyorsa stream seçerim, örneğin dolandırıcılık gibi görünen bir kart ödemesini bloke etmek. Stream düzeltmesi daha zordur. Bir sonuç yayına çıktıktan sonra düzeltmek, event'leri doğru sırayla yeniden oynatmak demektir ve bunun için event'lerin saklanmış olması gerekir. Bu yüzden finans raporunda batch ile başlarım, stream'i yalnızca buna ihtiyaç duyan tek kullanım için eklerim. Kimse çıktısına bakmasa bile bir stream işini gün boyu çalıştırmanın maliyeti de gerçektir.",
+      "followups": [
+        "Satış müdürleri için bir dashboard her saat veri istiyor. Batch mi stream mi?",
+        "Bir stream'i yeniden oynatmak için neyi saklaman gerekir?"
+      ],
+      "redflag": "Tazeliğin ne kadar olması gerektiğini sormadan daha yeni olduğu için stream seçmek."
+    },
+    {
+      "level": "junior",
+      "q": "Günlük bir yüklemenin eksiksiz olduğunu nasıl kontrol edersin?",
+      "listening": "Kaynağa karşı, gün bazında, çalıştırmayı başarısız sayan bir kuralla saymak.",
+      "answer": "Hedefteki satır sayısını, aynı gün için kaynaktaki satır sayısıyla karşılaştırırım. Sipariş değerlerinin toplamı gibi bir tutar için de aynısını yaparım. Kontrol yüklemeden sonra aynı iş içinde çalışır ve sayılar belirlenen toleransın ötesinde farklıysa çalıştırmayı başarısız sayar. Ayrıca o gün için birincil anahtarın benzersiz olduğuna bakarım. Kaynak dosya boşsa iş durmalıdır, sıfır satır yazıp başarılı demek değil. Kontrol sonucunu küçük bir tabloya yazarım ki sayıların geçmişini biri görebilsin. Dashboard yanlış çıktıktan sonra yalnızca e-posta atan bir kontrol çok geç kalmış olur.",
+      "followups": [
+        "Kaynak sana toplam sayı vermiyor. Neyi karşılaştırırsın?",
+        "Tolerans ne, ve onu kim belirler?"
+      ],
+      "redflag": "İşin hatasız bittiğini kontrol edip yüklemenin tamam olduğunu söylemek."
+    },
+    {
+      "level": "junior",
+      "q": "Bir pipeline'ın idempotent olması ne demek? Bir örnek ver.",
+      "listening": "Yeniden denemeden sonra aynı girdi aynı tabloyu verir. Bir anahtar ya da merge bunu sağlar.",
+      "answer": "Bir pipeline, aynı girdi üzerinde iki kez çalıştığında bir kez çalışmasıyla aynı tabloyu veriyorsa idempotent'tir. Dünkü siparişleri bir tabloya ekleyen bir iş düşün. Yarıda kalır ve zamanlayıcı onu yeniden denerse, önce yazılmış satırlar tekrar yazılır ve tabloda çift kayıt oluşur. Sipariş kimliğine göre merge yapan bir sürüm bu sorunu yaşamaz. Var olan satırı günceller, yalnızca yeni olanları ekler. Anahtar, işin oluşturduğu bir satır numarası değil, kaynaktan gelen gerçek bir kimlik olmalı. Bunu, bir günü iki kez çalıştırıp satırları sayarak test ederim.",
+      "followups": [
+        "Aynı sipariş kimliği için iki farklı sürüm gelirse ne olur?",
+        "İşin oluşturduğu bir satır numarası neden kötü bir anahtar?"
+      ],
+      "redflag": "İdempotent'liği yüklemenin değil, zamanlayıcının bir özelliği gibi anlatmak."
+    },
+    {
+      "level": "mid",
+      "q": "Kaynak geçen haftaya ait düzeltilmiş kayıtlar gönderiyor. Ambarı nasıl güncellersin?",
+      "listening": "Etkilenen bölümler için geriye dönük yükleme, anahtar üzerinde merge ve öncesi ile sonrası için sayım kontrolü.",
+      "answer": "Önce kaç kaydın değiştiğini ve kaynağın bunları aynı anahtarla mı yoksa yeni bir anahtarla mı gönderdiğini sorarım. Anahtar aynıysa düzeltilmiş kayıtları mevcut satırlara merge ederim ve güncelleme iki kez çalıştırılsa da güvenlidir. Yalnızca geçen haftanın bölümlerini geriye dönük yüklerim, tüm tabloyu değil. Böylece maliyet düşük kalır ve diğer veriye dokunulmaz. Çalıştırmadan önce o günlerin satır sayısını ve toplam tutarını alır, çalıştırmadan sonra kaynağın düzeltilmiş toplamlarıyla karşılaştırırım. Sonra hangi sayıların ne kadar değiştiğini rapor sahiplerine söylerim. Sessiz bir düzeltme, dashboard'larında bir hata gibi görünebilir.",
+      "followups": [
+        "Düzeltilmiş kayıtların yeni anahtarları var. Şimdi ne olacak?",
+        "Geriye dönük yüklemenin bugünkü veriye dokunmasını nasıl engellersin?"
+      ],
+      "redflag": "Tüm tabloyu silip yeniden yüklemek, bunun ne kadar süreceğine bakmadan."
+    },
+    {
+      "level": "mid",
+      "q": "İş sabah 03.00'te başarısız oldu ve dashboard'lar 08.00'de yanlış. Ne yaparsın?",
+      "listening": "Yanlış sayıların yayılmasını durdurur, sonra nedeni bulur ve yalnızca dashboard'u değil yüklemeyi düzeltir.",
+      "answer": "Önce zararı durdururum. Dashboard'ları okuyan kişilere sayıların incelemede olduğunu söylerim ve etkilenen tabloları kesin değil olarak işaretlerim ki kimse dışa aktarmasın. Sonra başarısız çalışmanın loglarını okurum ve satır sayılarının kaynakla eşleşmeyi bıraktığı adımı bulurum. Çoğu arıza üç şeyden biridir: geç gelen ya da boş bir kaynak dosyası, bir kolonu bozan bir şema değişikliği ya da satırları iki kez ekleyen bir yeniden deneme. Nedeni düzeltirim, sonra etkilenen günleri geriye dönük yüklemeyle yeniden yüklerim ve sayıları tekrar kontrol ederim. Sayılar eşleşince uyarıyı kaldırırım. Olaydan sonra neyin sorunu yakaladığını ve bir kontrolün bunu daha erken yakalayıp yakalayamayacağını yazarım.",
+      "followups": [
+        "Loglar işe yarar bir şey göstermiyor. Sırada ne kontrol edersin?",
+        "Dashboard'un kesin değil olarak işaretlenmesine kim karar verir?"
+      ],
+      "redflag": "Dashboard sorgusunu düzeltip yanlış satırları tabloda bırakmak."
+    },
+    {
+      "level": "mid",
+      "q": "Bir veri kalitesi kontrolünün yüklemeyi durdurmasını mı yoksa yalnızca uyarmasını mı seçersin?",
+      "listening": "Tabloyu yanlış yapan bir gerçekte durdurur. Bir yargıysa uyarır.",
+      "answer": "Tablo yazılsaydı yanlış olacaksa yüklemeyi durdururum: birincil anahtar tekrarı, eksik bir zorunlu kolon ya da kaynaktan çok uzak bir satır sayısı. Yanlış bir tablo kullanılmaya devam eder, bu yüzden kötü bir tablo yayınlamaktansa dünkü tabloyu tutmak daha iyidir. Kontrol, iyi nedenlerle doğru olabilecek bir yargıysa uyarırım. Örneğin bir tatilde iadelerin birden artması gibi. Uyarı, sorumluya sayılarla ve kuralın bağlantısıyla gider. Kontrolleri her çeyrek gözden geçiririm, çünkü her hafta tetiklenen bir kontrol yok sayılır ve o zaman gerçek durdurma da yok sayılır. Bunun bedeli, sıkı bir kontrolün raporu geciktirebilmesidir. Ekip bu gecikmeyi önceden kabul etmelidir.",
+      "followups": [
+        "Sorumlu kontrolün çok sıkı olduğunu söylüyor. Ne sorarsın?",
+        "Durdurma mantığı nerede durur, işte mi yoksa veri ambarında mı?"
+      ],
+      "redflag": "Her kontrolü uyarıya çevirmek, böylece yükleme hiç durmasın."
+    },
+    {
+      "level": "senior",
+      "q": "Yeni bir ürün özelliği için batch ile stream arasında nasıl seçim yaparsın?",
+      "listening": "Verinin desteklediği karardan, ihtiyaç duyulan tazelikten ve yanlış bir değerin maliyetinden başlar.",
+      "answer": "Kararla ve yanlış bir değerin maliyetiyle başlarım. Bir ürün yöneticisi sayıları günde bir kez okuyorsa, gece batch'i yeterlidir ve işletmesi çok daha ucuzdur. Bir özellik kullanıcı davranışına tepki veriyorsa, örneğin aynı oturumda bir limit uyarısı göstermek, stream gerekir ve maliyetini kabul ederim. Stream bir saat çalışmazsa ne olacağını sorarım. Cevap hiçbir şey ise daha basit bir tasarım daha iyidir. Çoğu zaman doğru cevap ikisidir: buna ihtiyaç duyan tek kullanım için bir stream, raporlar için ise gerçeğin kaynağı olan bir batch tablosu. İkisinin her gün birbiriyle uyuşması gerekir ve bu uyumu kontrol eden bir kontrolü baştan kurarım.",
+      "followups": [
+        "Ürün ekibi tüm metrikler için gerçek zaman istiyor. Ne dersin?",
+        "Hangi sayılar yalnızca batch tablosundan gelmeli?"
+      ],
+      "redflag": "Stream'in modern seçim olduğunu söyleyip bir kesinti sırasında ne olacağını sormamak."
+    },
+    {
+      "level": "senior",
+      "q": "Veri ambarı maliyeti bu çeyrek yarı yarıya arttı. İlk nereye bakarsın?",
+      "listening": "En çok maliyet çıkaran birkaç sorgu ve yüklemeyi bulur, sonra bunlardan hangisinin işletmeye gerçekten gerektiğini sorar.",
+      "answer": "Toplama değil, ilk yirmi maliyet kalemine bakarım. Genelde birkaç zamanlanmış iş ve birkaç dakikada bir yenilenen dashboard faturanın çoğunu oluşturur. Her biri için üç şey sorarım: Ne sıklıkla çalışıyor, ne kadar veri tarıyor ve sonucunu kullanan var mı? Büyük bir tablonun her gece tam yeniden yüklenmesi yaygın bir nedendir ve tarihe göre bölüm ya da artımlı yükleme bunu çoğu zaman keskin biçimde düşürür. Ayrıca kopyalanmış ama hiç kapatılmamış işleri de kontrol ederim. Sonra kalem başına aylık maliyeti içeren kısa bir listeyi sahiplerine götürürüm. Seçim onlarındır: daha seyrek yenileme, daha kısa geçmiş ya da gerçekten ihtiyaç duydukları bir sonuç için daha yüksek bir bedel.",
+      "followups": [
+        "Her ekip kendi işinin vazgeçilmez olduğunu söylüyor. Nasıl karar verirsin?",
+        "Geçmişi beş yıldan ikiye indirirsen neyi kaybedersin?"
+      ],
+      "redflag": "Faturayı hangi işlerin büyüttüğünü bulmadan daha büyük bir bütçe istemek."
+    },
+    {
+      "level": "senior",
+      "q": "Bir kaynak ekibi bize haber vermeden bir alanı değiştiriyor. Bunu nasıl yönetirsin?",
+      "listening": "Sapmayı erken fark eder, bir sözleşme koyar ve değişikliğin sahipliğini kaynak ekibe verir.",
+      "answer": "Önce kırılmayı görünür kılarım. Gelişte şemayı kontrol eden bir yükleme, net bir hata mesajıyla başarısız olur. Veri ambarına bir hafta boyunca boş değerden oluşan bir kolon sessizce yazmaz. Sonra kaynak ekiple bir veri sözleşmesi üzerinde anlaşırım: alanlar, tipleri, anlamları ve bir değişiklikten önce ne kadar haber verecekleri. Sözleşmeyi bozan bir değişiklik alanın yeni bir sürümünü gerektirir. Bunu bir süre yan yana çalıştırırız ki raporlar geçebilsin. Zor kısım siyasettir. Kaynak ekip alanı kendine ait görür ve bu doğrudur, ama bozulan raporlar bizim. Sözleşmeyi, iki tarafta da değişiklik sürecinin bir sahibi olsun diye kendi yöneticilerinin de bulunduğu bir toplantıda yazarım.",
+      "followups": [
+        "Kaynak ekip sözleşmenin kendileri için çok yavaş olduğunu söylüyor. Ne önerirsin?",
+        "Eski alanı hangi raporların kullandığını nasıl bilirsin?"
+      ],
+      "redflag": "Kaynak ekibe haber vermeden veri ambarındaki bozuk kolonu düzeltmek."
+    }
+  ],
+  "case": {
+    "title": "Toplamayan hafta",
+    "minutes": 35,
+    "brief": "Finans siparişleri yerel güne göre sayar, veri ambarı ise UTC gününe göre sayar. Veri ambarı işi her gece 02.00 UTC'de bir önceki günün dışa aktarımını yükler ve başarısız çalıştırmaları otomatik olarak yeniden dener. Pazartesiden perşembeye kadar kaynak 16.100 sipariş gönderdi, her biri 25 euro. Veri ambarındaki günlük tablo yanlış görünüyor ve finans başkanı hangisinin doğru olduğunu soruyor.",
+    "table": {
+      "head": [
+        "Gün (UTC)",
+        "Kaynak satırı",
+        "Yüklenen satır",
+        "Tekrar eden satır",
+        "Geç gelen satır"
+      ],
+      "rows": [
+        [
+          "Pazartesi",
+          "4.200",
+          "4.165",
+          "0",
+          "35"
+        ],
+        [
+          "Salı",
+          "4.000",
+          "4.340",
+          "380",
+          "40"
+        ],
+        [
+          "Çarşamba",
+          "4.100",
+          "3.790",
+          "0",
+          "310"
+        ],
+        [
+          "Perşembe",
+          "3.800",
+          "3.785",
+          "0",
+          "15"
+        ],
+        [
+          "Toplam",
+          "16.100",
+          "16.080",
+          "380",
+          "400"
+        ]
+      ]
+    },
+    "ask": "Hangi günü önce incelersin ve bugün finans başkanına ne söylersin?",
+    "points": [
+      "Her gün için kimliği kontrol eder: yüklenen satırlar, kaynak satırları eksi geç satırlar artı tekrar eden satırlara eşittir. Toplam tutar: 16.100 eksi 400 artı 380, yani 16.080.",
+      "Salının 380 tekrarını bulur: ilk çalıştırma bir parti yazıp başarısız olmuş, yeniden deneme tüm günü anahtar olmadan yeniden eklemiş.",
+      "Çarşambanın 310'luk farkının geç gelen satırlar olduğunu görür: iş yalnızca son günün dışa aktarımını okuduğu için geç siparişler hiç yüklenmiyor.",
+      "Saat dilimlerinin farkı açıklamadığını gösterir, çünkü finans ve veri ambarı toplamda 20 sipariş farklı.",
+      "Riskte olan parayı ortaya koyar: 20 sipariş, 25 euro ile 500 euro eder ve finansla gerçek fark budur.",
+      "Son üç gün için sipariş kimliğine göre merge önerir, böylece yeniden deneme bir şey eklemez ve geç siparişler gelir."
+    ],
+    "model": "Önce salıyı incelerim, çünkü hata oradadır. Kaynak o gün 4.000 sipariş göndermiş, ama veri ambarında 4.340 var, yani 380 satır iki kez yüklenmiş. Tahminimce, ki bunu loglarla doğrularım, ilk deneme 380 satır yazmış ve sonra başarısız olmuş. Yeniden deneme tüm günü okuyup yeniden eklemiş ve ekleme işleminin bunu durduracak bir anahtarı yok. En büyük fark çarşambada, eksi 310. Ama bu başka bir sorun. İş yalnızca son günün dışa aktarımını okuyor, bu yüzden sağlayıcının bir gün geç teslim ettiği siparişler hiç yüklenmiyor. Pazartesi ve perşembe aynı desenin daha küçük sayılarını gösteriyor. Dört gün boyunca veri ambarı 20 sipariş eksik. 25 euroyla bu 500 euro eder. Saat dilimi bunu açıklayamaz, çünkü günler arasında kayan siparişler toplamı değiştirmez ve fark toplamda 20 sipariş olarak kalır. Finans başkanına gerçek farkın 500 euro olduğunu ve günlük sayıların düzeltilmekte olduğunu söylerim. Düzeltmenin iki parçası var: sipariş kimliğine göre merge ve her gece son üç günün yeniden yüklenmesi. İkisini de loglarla ve bir günde kaynaktan fazla satır olduğunda çalıştırmayı başarısız sayan bir sayım kontrolüyle doğrularım.",
+    "trap": "Çoğu aday çarşambadan başlar, çünkü farkı en büyüktür. Salıdaki tekrarlar gerçek hatadır, geç satırlar ise aynı düzeltmenin de kapattığı bir tasarım boşluğudur."
+  },
+  "proof": [
+    "Tek sayfalık bir pipeline tasarımı: bir yeniden denemenin ikinci kez çalışabileceği her adım ve ikinci çalıştırmayı zararsız kılan anahtar. İsimleri çıkar.",
+    "Tek bir tablo için kurduğun bir mutabakat kontrolü: gün bazında sayımlar ve sayılar eşleşmediğinde yüklemeyi durduran kural.",
+    "Kısa bir olay notu: neyin bozulduğu, ilk farklı satırı nasıl bulduğun ve bunun tekrar olmasını durduran değişiklik."
+  ],
+  "ai": {
+    "helps": "AI ilk merge ifadesini yazmakta, uzun bir log dosyasında ilk hatayı bulmakta ve bir alan listesinden veri sözleşmesinin taslağını çıkarmakta hızlıdır. Kodda ve ilk taslakta zaman kazandırır, hangi kuralın bir yüklemeyi durdurması gerektiğine karar vermede değil.",
+    "breaks": "Kaynakta benzersiz olmayan bir kolon üzerinde merge yazar ve tek bir test çalıştırması hatasız geçti diye bir pipeline'a idempotent der. Satıcının düzeltmeleri bir hafta geç gönderdiğini ya da finansın iadeyi negatif bir sipariş saydığını bilmez.",
+    "prompt": "Sen, pipeline'ları inceleyen kıdemli bir veri mühendisisin. Sana bir yükleme işi ve bir sayım tablosu vereceğim.\n\nBağlam: Kaynak [sistem ve dışa aktarım türü]. İş [zamanlama] çalışıyor ve [tablo] tablosuna [anahtar kolonlar] anahtarıyla yüklüyor. Yeniden deneme politikası: [yeniden deneme politikası].\n\nGünlere göre sayımlar: [kaynak satırları, yüklenen satırlar, tekrar eden satırlar ve geç satırlar içeren tabloyu yapıştır].\n\nŞunları sırayla yap:\n1. Her gün için yüklenen satırların, kaynak satırları eksi geç satırlar artı tekrar eden satırlara eşit olup olmadığını kontrol et. Aritmetiği göster.\n2. Kimliğin ilk bozulduğu günü bul ve o günün desenine uyan üç nedeni listele.\n3. İşin yalnızca en yeni dışa aktarımı mı yoksa bir gün penceresini mi okuduğunu söyle ve bunun geç satırlar için ne anlama geldiğini açıkla.\n4. İdempotent olan bir yükleme değişikliği ve işi başarısız sayan bir kontrol öner.\n5. Sonuca varmadan önce eksik bir sayım varsa bana sor.",
+    "check": [
+      "Günlük kimliği, cevaptaki özete güvenmeden sayımlardan kendin yeniden hesapla.",
+      "Önerilen merge'ü bir günün kopyası üzerinde iki kez çalıştır ve her çalıştırmadan sonra satırları say.",
+      "Kaynak aynı sipariş kimliğini bilerek iki kez gönderirse düzeltmenin hâlâ geçerli olup olmadığını sor."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Geri aldığın son yükleme hangisiydi ve yanlış olduğunu nereden anladın?",
+      "why": "Hiç geri almayan ekipler çoğu zaman kontrol de etmiyordur. Cevap, kontrollerinin bir rapordan önce sorunları bulup bulmadığını gösterir."
+    },
+    {
+      "q": "Ambarında sahibi olmayan hangi tablo var ve bozulduğunda uyarıyı kim alıyor?",
+      "why": "Sahipsiz tablolar sessizce bozulur. Cevap, ekibin kendi platformunu bilip bilmediğini gösterir."
+    },
+    {
+      "q": "Kaynak ekip bir alanı değiştirdiğinde yükleme başarısız olmadan bunu nereden anlarsın?",
+      "why": "İyi bir cevap bir sözleşmeyi ya da şema kontrolünü adlandırır. Belirsiz bir cevap, bir değişikliğin ilk işaretinin bozuk bir rapor olduğu anlamına gelir."
+    }
+  ],
+  "plan": [
+    "1. gün: Kaynak dosyadan bir tabloya günlük bir pipeline çiz ve bir yeniden denemenin bir satırı iki kez ekleyebileceği her yeri işaretle.",
+    "2. gün: Bu sayfadaki hafta vakasını süre tutarak çöz, sonra gün gün kimliğini cevaba bakmadan yeniden yaz.",
+    "3. gün: İşinden iki hikâye yaz: bozulan bir yükleme ve bir sorunu önleyen bir tasarım kararı. Her birinde bir sayım ve bir sonuç olsun.",
+    "4. gün: Kendin uydurduğun iki küçük tablo üzerinde bir merge yaz, iki kez çalıştır ve ikinci çalıştırmada satır sayısının neden değişmediğini sesli açıkla.",
+    "5. gün: Üç soruyu her biri 90 saniye sürecek şekilde sesli cevapla, kendini kaydet ve hiçbir şey söylemeyen cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Verileri birçok kaynaktan tek bir yere taşır ve tekrar çalıştırma ya da geç gelen bir dosyanın aynı siparişi iki kez saymasını engeller.",
+    "take": [
+      { "skill": "Tekrar çalışabilen yükleme", "use": "Kendi satış dosyanı her seferinde bir gün olarak yükle, yeniden yüklemeden önce o günü sil, böylece tekrar çalıştırmada toplamlar aynı kalır." },
+      { "skill": "Satır sayısı ve toplam kontrolü", "use": "Bir müşteriye herhangi bir sayı göndermeden önce kaynak ile raporun satır sayısını ve bir para sütunun toplamını karşılaştır." },
+      { "skill": "Düzeltmeleri tarihle saklamak", "use": "Her dışa aktarımı tarihi ve sürümüyle sakla, bir müşteri geçen haftanın dosyasını düzelttiğinde hangi sayının neden değiştiğini gösterebilesin." }
+    ],
+    "gap": "Bu iş bir şirketin ambarı, kaynak ekipleri ve para kuralları içinde çalışır. Veri hizmetini fiyatlandırmayı ya da müşteri bulmayı öğretmez.",
+    "business": ["office-automation", "bookkeeping"],
+    "first": "Geçen ayın kendi harcama tablosunu iki kez tek bir tabloya yükle, toplamın aynı kaldığını kontrol et."
+  },
+  "sources": [
+    {
+      "title": "Configure incremental models, dbt Developer Hub",
+      "url": "https://docs.getdbt.com/docs/build/incremental-models",
+      "evidence": "For updated records, you'll need to define a unique key to ensure you don't bring in modified records as duplicates.",
+      "why": "Benzersiz bir anahtarın, bir yeniden çalıştırmanın aynı kaydı iki kez yüklemesini nasıl önlediğini gösterir."
+    },
+    {
+      "title": "Best Practices, Apache Airflow documentation",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+      "evidence": "Never read the latest available data in a task.",
+      "why": "Bir işin neden sabit bir veri penceresini okuması gerektiğini, böylece yeniden çalıştırmanın aynı sonucu vereceğini açıklar."
+    },
+    {
+      "title": "Data Processing Pipelines, The Site Reliability Workbook, Google",
+      "url": "https://sre.google/workbook/data-processing/",
+      "evidence": "An idempotent mutation is a type of mutation that can be applied multiple times with the same result.",
+      "why": "Pipeline'lar için idempotent'liği tanımlar. Her yeniden deneme tasarımının dayandığı özelliktir."
+    }
+  ]
+}

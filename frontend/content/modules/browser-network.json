@@ -1,0 +1,249 @@
+{
+  "id": "browser-network",
+  "summary": "From URL to pixels: DNS, TLS, caching headers, parsing and paint, and the CORS rule the browser enforces.",
+  "signal": "You follow one request through the network and the rendering pipeline. You match a symptom to the step where it appears before you name a fix.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "TLS 1.3 completes a full handshake in one round trip, while TLS 1.2 needs two.",
+      "HTTP/2 multiplexes streams over one TCP connection, but a lost TCP packet still delays all of them; HTTP/3 uses QUIC over UDP to avoid that.",
+      "A response that is still fresh under Cache-Control max-age is reused without asking the server.",
+      "A stylesheet blocks rendering, and a classic script in the head blocks the HTML parser.",
+      "CORS is enforced by the browser on the response; the server still runs a simple cross-origin request."
+    ],
+    "explain": [
+      "Why a long max-age is safe only for file names that change when their content changes.",
+      "Why a preflight OPTIONS request appears for a request with a custom header or a PUT, and what the server must answer.",
+      "Where the time goes in a slow first request: DNS, connection, TLS, time to first byte and download.",
+      "How defer, async and module scripts differ in when they run relative to parsing."
+    ],
+    "lookup": [
+      "The complete list of Cache-Control directives and their defaults.",
+      "The HTTP/3 frame types and the QUIC transport parameters.",
+      "The DNS record types that your CDN uses in production.",
+      "The browser support table for each resource hint value."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Caching and validation",
+      "why": "Most cache bugs come from one header set on the wrong response. The standard states the exact meaning of each directive.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111",
+      "source": "IETF RFC 9111"
+    },
+    {
+      "topic": "The critical rendering path",
+      "why": "It explains why one style or script change costs more than another, which you need to read a slow first paint.",
+      "url": "https://web.dev/articles/critical-rendering-path",
+      "source": "web.dev"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "DNS",
+      "meaning": "The system that turns a host name into an IP address.",
+      "say": "The first request to the API origin paid for DNS, so I looked at the lookup phase in the waterfall."
+    },
+    {
+      "term": "TLS handshake",
+      "meaning": "The exchange that agrees keys and checks the server certificate before HTTP data flows.",
+      "say": "On this network the TLS handshake costs one extra round trip, so connection reuse matters."
+    },
+    {
+      "term": "HTTP/2 multiplexing",
+      "meaning": "Several requests sharing one connection as separate streams.",
+      "say": "HTTP/2 lets the browser send the CSS and the API call at once on one connection."
+    },
+    {
+      "term": "QUIC",
+      "meaning": "A transport over UDP with built-in encryption, used by HTTP/3.",
+      "say": "HTTP/3 runs on QUIC, so a lost packet on one stream does not stall the others."
+    },
+    {
+      "term": "Cache-Control",
+      "meaning": "The response header that tells caches whether they may store a response and for how long to reuse it.",
+      "say": "I set immutable only on hashed files, and the HTML keeps no-cache so deploys take effect."
+    },
+    {
+      "term": "ETag",
+      "meaning": "A validator that lets the browser ask whether its stored copy is still current.",
+      "say": "The HTML returns an ETag, so a repeat visit gets a 304 instead of the whole document."
+    },
+    {
+      "term": "CSSOM",
+      "meaning": "The tree of parsed style rules that the browser combines with the DOM to compute layout.",
+      "say": "The stylesheet is parsed into the CSSOM before layout can start, so a late stylesheet delays the first paint."
+    },
+    {
+      "term": "render-blocking",
+      "meaning": "A resource the browser must process before it can paint the first pixels.",
+      "say": "The font stylesheet in the head is render-blocking, so I moved non-critical CSS out of the critical path."
+    },
+    {
+      "term": "preflight request",
+      "meaning": "An OPTIONS request the browser sends before a cross-origin request that uses a method or header the simple rules do not allow.",
+      "say": "The preflight failed because the server did not allow the Authorization header."
+    },
+    {
+      "term": "compositing",
+      "meaning": "Combining painted layers on the GPU, which can move an element without re-running layout.",
+      "say": "Animating transform instead of top keeps the work in compositing, so the frame stays smooth."
+    },
+    {
+      "term": "origin",
+      "meaning": "The scheme, host and port of a URL, which decides whether two documents are same-origin.",
+      "say": "The page and the API are on different origins, so the API must send CORS headers."
+    }
+  ],
+  "ai": {
+    "scenario": "Users in one region report a slow first load, and the API call fails with a CORS error since you added an Authorization header. You have the headers from the network panel and want a diagnosis.",
+    "context": [
+      "The request and response headers from the browser's network panel",
+      "The origin of the page and the origin of the API",
+      "Which caches sit in front of the HTML and the API, and their settings",
+      "The order of the stylesheets and scripts in the head"
+    ],
+    "weak": "My site is slow and the API has CORS errors. Help?",
+    "strong": "Act as a senior engineer who debugs browser network problems. Give a diagnosis, not a list of options.\n\nContext: the checkout page runs on its own origin and calls the API on a different origin. On mobile in one region, time to first byte is 1.4 s. After I added an Authorization header to the fetch call, the browser logs a CORS error on the preflight OPTIONS request. The headers copied from the network panel are below: the HTML response, the OPTIONS request and the OPTIONS response.\n\nTasks:\n1. Name the timing phase that dominates, and quote the header line that supports it.\n2. Explain why the preflight is sent, and which response header is missing or wrong.\n3. Give the exact server header change, and say whether it works with credentials.\n4. List what the headers cannot tell you.\n\nConstraints: do not suggest disabling security checks, and do not propose a new library.\nOutput: one short section for each task.",
+    "why": [
+      "The timing and the headers give the model evidence, so it reasons from data instead of guessing.",
+      "Quoting the header line ties the diagnosis to something the reviewer can see.",
+      "Forbidding the disabled-security fix blocks the most common wrong answer.",
+      "Asking for what the headers cannot tell you gives the model a safe way to admit missing data."
+    ],
+    "checks": [
+      "Did you paste the response headers of the failing OPTIONS request?",
+      "Did you state which origin the page has and which origin the API has?",
+      "Did you give the timing phases and not only the total?",
+      "Did you say whether the request sends credentials?",
+      "Did you forbid disabling security checks?",
+      "Did you ask what cannot be decided from the data?"
+    ],
+    "verify": [
+      "Reproduce the failing call in the browser with the network panel open, and compare the preflight response headers with the server's configuration.",
+      "Send the same preflight with curl, using -X OPTIONS and an Origin header, and read the response.",
+      "Record the first load on a throttled mobile profile and compare the phases in the network panel.",
+      "After a deploy, check the Cache-Control header on the HTML and on one hashed asset."
+    ],
+    "human": [
+      "Which origins the API should accept, since only your team knows which front ends call it.",
+      "Whether a shared cache may store a response, which is a policy decision with privacy consequences.",
+      "Whether the server change can ship now or must wait for a release window."
+    ]
+  },
+  "find": [
+    {
+      "need": "The meaning of each caching directive and validator",
+      "how": "Read the caching section of the RFC. Blog posts often confuse no-cache with no-store.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111",
+      "source": "IETF"
+    },
+    {
+      "need": "Which requests need a CORS preflight",
+      "how": "Read the MDN CORS guide first, then check the Fetch standard for the exact rules when a case is unclear.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+      "source": "MDN"
+    },
+    {
+      "need": "The steps the browser runs from HTML to pixels",
+      "how": "Read the article, then find the same steps in a performance trace of your own page.",
+      "url": "https://web.dev/articles/critical-rendering-path",
+      "source": "web.dev"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A page is slow only for first-time visitors. Where do you start?",
+      "level": "mid",
+      "listening": "You split the first load into phases before you choose a fix.",
+      "answer": "I split the first load into its phases: DNS, connection, TLS, waiting for the first byte, and download. Each phase points to a different owner. A slow DNS or TLS phase suggests the network path or missing connection reuse. A long wait for the first byte points to the server or a cold CDN. A slow download points to size or to a render-blocking resource. I open the network panel with throttling on, look at the request order, and check whether the HTML or the critical CSS arrives late. Repeat visits do not show this, so I also check compression and the cache headers. The trade-off is depth against speed. I start with the phase that dominates and stop when the next one is small.",
+      "followups": [
+        "Which headers do you check on the HTML response?",
+        "How does a CDN change the first-visit picture?"
+      ],
+      "redflags": [
+        "Starts by shrinking images",
+        "Cannot name the phases of a request"
+      ]
+    },
+    {
+      "q": "Why can a CORS error appear even though the server handled the request?",
+      "level": "senior",
+      "listening": "You know that CORS is a rule the browser applies to responses.",
+      "answer": "CORS is enforced by the browser, not by the server. For a simple request, the browser sends it, the server runs its code, and then the browser hides the response from the page unless Access-Control-Allow-Origin allows the page's origin. So the server may write to a database while the page sees an error. For a non-simple request, such as one with a JSON content type or a custom header, the browser first sends a preflight OPTIONS request. If the preflight fails, the real request is never sent. The fix belongs on the server: allow the exact origin, the methods and the headers the client uses. With credentials the origin cannot be a wildcard. The trade-off is that a permissive policy widens what other sites may read, so I allow only the origins that need it.",
+      "followups": [
+        "Why can a wildcard origin not be used with credentials?",
+        "How does Access-Control-Max-Age change the cost of a preflight?"
+      ],
+      "redflags": [
+        "Says CORS protects the server from attackers",
+        "Adds a wildcard origin to fix every error"
+      ]
+    },
+    {
+      "q": "What do max-age and no-cache mean, and which do you use for a hashed JavaScript file?",
+      "level": "mid",
+      "listening": "You know that no-cache means revalidate, not never store.",
+      "answer": "max-age tells the browser it may reuse the stored response without asking the server until the age expires. no-cache does not mean do not store. It means the stored copy must be revalidated with the server before use, usually with an ETag or Last-Modified validator. no-store is the directive that forbids storing at all, which suits private pages. For a file whose name contains a hash of its content, I use a long max-age with immutable, because a changed file gets a new name and the old one never changes. I do not put a long max-age on the HTML that points to those files. A stale HTML can reference a script that a deploy removed, which is the usual cause of a blank page after a release.",
+      "followups": [
+        "When would you use stale-while-revalidate?",
+        "How would you purge a cached HTML page after a bad release?"
+      ],
+      "redflags": [
+        "Thinks no-cache means never store",
+        "Applies a long max-age to the HTML"
+      ]
+    },
+    {
+      "q": "What happens between typing a URL and seeing the first pixel?",
+      "level": "junior",
+      "listening": "You can name the stages in order and say which tool shows each one.",
+      "answer": "The browser resolves the host name with DNS, then opens a TCP connection and negotiates TLS, unless it reuses a connection. It sends the request and waits for the first byte of the response. While the HTML arrives, the parser builds the DOM and finds more resources. Stylesheets are parsed into the CSSOM, and layout needs both trees. Then the browser paints the pixels and hands the layers to the compositor. Stylesheets and synchronous scripts can stop this flow, so their placement matters. I can name each stage, and I know which panel in DevTools shows it: the network panel for the request, the performance panel for layout and paint.",
+      "followups": [
+        "Where does the preload scanner help?",
+        "What does defer change about when a script runs?"
+      ],
+      "redflags": [
+        "Skips DNS or TLS",
+        "Says the browser paints the whole page before it parses the HTML"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Critical rendering path",
+      "url": "https://web.dev/articles/critical-rendering-path",
+      "source": "web.dev",
+      "why": "Walks through the steps from HTML to pixels with traces you can reproduce."
+    },
+    {
+      "kind": "docs",
+      "title": "RFC 9111: HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111",
+      "source": "IETF",
+      "why": "The authoritative meaning of each caching directive and validator."
+    },
+    {
+      "kind": "docs",
+      "title": "Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+      "source": "MDN",
+      "why": "A clear explanation of simple requests, preflights and credentials."
+    },
+    {
+      "kind": "docs",
+      "title": "RFC 9113: HTTP/2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9113",
+      "source": "IETF",
+      "why": "The protocol rules behind multiplexing and its limits."
+    },
+    {
+      "kind": "book",
+      "title": "High Performance Browser Networking",
+      "url": "https://hpbn.co/",
+      "source": "Ilya Grigorik",
+      "why": "A long, free book on the network layers that sit under every page load."
+    }
+  ]
+}

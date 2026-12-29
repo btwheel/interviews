@@ -1,0 +1,92 @@
+{
+  "id": "funding",
+  "sources": [
+    { "title": "Simple agreement for future equity, Wikipedia", "url": "https://en.wikipedia.org/wiki/Simple_agreement_for_future_equity", "evidence": "Unlike a convertible note, a SAFE is not a loan" },
+    { "title": "Term sheet, Wikipedia", "url": "https://en.wikipedia.org/wiki/Term_sheet", "evidence": "It may be either binding or non-binding" },
+    { "title": "Dilution (finance), Wikipedia", "url": "https://en.wikipedia.org/wiki/Dilution_(finance)", "evidence": "New equity increases the total shares outstanding" }
+  ],
+  "links": [
+    { "to": "strategy", "en": "Strategy shows how much money the plan needs, and when it will be needed.", "tr": "Strateji, planın ne kadar paraya ihtiyaç duyduğunu ve bunun ne zaman gerektiğini gösterir." },
+    { "to": "pricing", "en": "Revenue from customers is the cheapest money. Pricing decides how much of it you keep.", "tr": "Müşteriden gelen gelir en ucuz paradır. Fiyatlandırma, bunun ne kadarını tuttuğunu belirler." },
+    { "to": "finance", "en": "Finance builds the cash forecast that the runway depends on.", "tr": "Finans, runway hesabının dayandığı nakit tahminini hazırlar." },
+    { "to": "legal", "en": "Legal reads the term sheet and the contract before you sign.", "tr": "Hukuk ekibi, imzalamadan önce ön anlaşma taslağını ve sözleşmeyi okur." }
+  ],
+  "en": {
+    "name": "Funding",
+    "question": "Where does the money come from, and what do you give up for it?",
+    "blind": "Other teams spend money. Funding decides where it comes from, and what the owners give away for it: a share of the company, control, or a debt to repay.",
+    "own": [
+      "Money you raise is paid for with ownership or with a debt you must repay. Both cost something, even when no invoice comes.",
+      "Count your runway in months, from your cash and your real monthly spending. Start the next raise while you still have time to wait for a no.",
+      "Each new share sold makes your share of the company smaller. Dilution is normal, but calculate it for every round.",
+      "A valuation is an agreed price for today, not a measure of what the company is truly worth. Read the terms next to the number."
+    ],
+    "words": [
+      { "term": "Bootstrapping", "meaning": "Building the company from its own sales and savings, without outside money. It is slow, but the owners keep all their shares." },
+      { "term": "Runway", "meaning": "How many months the company can pay its costs with the cash it has, at the current spending." },
+      { "term": "Burn rate", "meaning": "The money the company spends each month more than it earns. With no income at all, runway is cash divided by burn." },
+      { "term": "Dilution", "meaning": "The fall in an owner's share of the company when new shares are issued. The percentage drops even if the company is worth more." },
+      { "term": "Valuation", "meaning": "The agreed value of the company at one moment, in one deal. The number depends on the terms that come with it." },
+      { "term": "Term sheet", "meaning": "A short outline of a deal before the lawyers write the final contract. Some parts are binding, such as confidentiality, and others are not. Read which is which." },
+      { "term": "SAFE", "meaning": "An agreement to receive shares later, when a defined event happens, such as the next priced round. It is not a loan." },
+      { "term": "Convertible note", "meaning": "A loan that can turn into shares later, often at a discount or with a price cap. It has interest and a maturity date." },
+      { "term": "Liquidation preference", "meaning": "The order in which investors get their money back if the company is sold or closed. It can decide what the owners receive." }
+    ],
+    "start": [
+      "Write your cash, monthly spending and monthly income in one line each. Calculate the runway and the burn rate from them.",
+      "Ask three people who have raised money which clause cost them the most control. Write down what they would change.",
+      "Make a table: amount raised, valuation, shares sold, and your share after each step. Check it with a second person before any investor talk."
+    ],
+    "talk": [
+      { "ask": "What share do I keep after this round, and what changes if the next round is smaller?", "listen": "A simple table with the numbers and the assumptions, not only the valuation." },
+      { "ask": "Which terms matter more to you than the price, and why?", "listen": "Named clauses such as liquidation preference, board seats or anti-dilution, each with its reason." },
+      { "ask": "What would you do with the money in the first twelve months, and what happens if the next round is delayed?", "listen": "A plan tied to milestones, and a runway that still works if the next round arrives late." }
+    ],
+    "prompt": "You are an experienced startup finance adviser who has helped founders read term sheets and plan their cash. My company: [what it does, stage, number of owners and their shares]. Cash in the bank today: [amount]. Monthly spending: [amount, with the main costs]. Monthly income: [amount and source]. The offer or option I am looking at: [amount, valuation or loan terms, with the document or source of the terms].\n1. Calculate my runway in months and show the formula with each number.\n2. Show each owner's share before and after this deal.\n3. Explain each term of the offer in plain words, and mark the ones that can cost me control or money if the company is sold.\n4. Name the three questions I should ask before signing, and the document I should show a lawyer.\nIf a number is missing, ask me for it. Do not give a valuation range without its method and its source.",
+    "check": [
+      "Recalculate the runway with your own bank balance. A wrong cash figure makes every plan look safer or riskier than it is.",
+      "Check the owner shares with a second calculation on paper. Reading dilution across several rounds is easy to get wrong.",
+      "Ask for the clause text, not a summary. A summary can leave out the clause that matters most to you."
+    ],
+    "call": "Before you sign any loan, share sale or convertible instrument. A lawyer and an accountant in your country should read the actual document, since tax and company law differ."
+  },
+  "tr": {
+    "name": "Finansman",
+    "question": "Para nereden gelecek ve bunun karşılığında neyi vereceksin?",
+    "blind": "Diğer ekipler para harcar. Finansman ise paranın nereden geleceğine ve sahiplerin bunun karşılığında neyi vereceğine karar verir: şirketin bir payını, kontrolü ya da ödenecek bir borcu.",
+    "own": [
+      "Topladığın para ya sahiplikle ya da ödemen gereken bir borçla ödenir. Fatura gelmese bile ikisinin de bir maliyeti vardır.",
+      "Runway'ini nakdinden ve gerçek aylık harcamandan ay olarak say. Bir hayır cevabına dayanacak zamanın varken bir sonraki turu başlat.",
+      "Satılan her yeni hisse, senin şirketteki payını küçültür. Seyrelme normaldir, ama her turda hesapla.",
+      "Değerleme bugün için üzerinde anlaşılmış bir fiyattır, şirketin gerçekte ne kadar değerli olduğunun ölçüsü değildir. Rakamın yanındaki şartları oku."
+    ],
+    "words": [
+      { "term": "Bootstrapping (kendi kaynaklarıyla büyüme)", "meaning": "Şirketi dış para olmadan, kendi satışın ve birikimlerinle kurmak. Yavaştır, ama sahipler hisselerinin tamamını tutar." },
+      { "term": "Runway (nakit yetme süresi)", "meaning": "Mevcut harcamayla, elindeki nakdin şirketin giderlerini kaç ay karşılayacağı." },
+      { "term": "Burn rate (aylık nakit çıkışı)", "meaning": "Şirketin her ay kazandığından fazla harcadığı para. Hiç gelir yoksa runway, nakit bölü bu tutardır." },
+      { "term": "Dilution (seyrelme)", "meaning": "Yeni hisse çıkarıldığında bir sahibin şirketteki payının düşmesi. Şirket daha değerli olsa bile yüzde düşer." },
+      { "term": "Valuation (değerleme)", "meaning": "Bir anda, bir anlaşmada şirkete verilen üzerinde anlaşılmış değer. Rakam, yanında gelen şartlara bağlıdır." },
+      { "term": "Term sheet (ön anlaşma taslağı)", "meaning": "Avukatlar nihai sözleşmeyi yazmadan önce anlaşmanın kısa özeti. Bazı maddeler, örneğin gizlilik, bağlayıcıdır; diğerleri değildir. Hangisi olduğunu oku." },
+      { "term": "SAFE (gelecekte hisse alma sözleşmesi)", "meaning": "Belirli bir olay olduğunda, örneğin bir sonraki değerlemeli turda, hisse alma hakkı veren sözleşme. Borç değildir." },
+      { "term": "Convertible note (dönüştürülebilir borç)", "meaning": "Sonradan hisseye dönüşebilen bir borç. Genelde indirimli ya da bir fiyat tavanıyla. Faizi ve vade tarihi vardır." },
+      { "term": "Liquidation preference (tasfiye önceliği)", "meaning": "Şirket satılır ya da kapanırsa yatırımcıların paralarını hangi sırayla geri alacağı. Sahiplerin ne alacağını değiştirebilir." }
+    ],
+    "start": [
+      "Nakdini, aylık harcamanı ve aylık gelirini birer satır yaz. Bunlardan runway ve burn rate'i hesapla.",
+      "Para toplamış üç kişiye sor, hangi madde onlara en çok kontrol kaybettirdi. Neyi değiştireceklerini yaz.",
+      "Bir tablo yap: toplanan tutar, değerleme, satılan hisse ve her adımdan sonra senin payın. Yatırımcıyla konuşmadan önce ikinci bir kişiyle kontrol et."
+    ],
+    "talk": [
+      { "ask": "Bu turdan sonra payımın ne kadarını tutarım ve sonraki tur küçük kalırsa ne değişir?", "listen": "Sayılar ve varsayımların olduğu basit bir tablo. Yalnızca değerleme değil." },
+      { "ask": "Fiyattan çok hangi şartlar senin için önemli ve neden?", "listen": "Liquidation preference, yönetim kurulu koltuğu ya da anti-dilution gibi adlandırılmış maddeler, her biri için bir gerekçeyle." },
+      { "ask": "İlk on iki ayda parayla ne yapacaksın ve sonraki tur gecikirse ne olur?", "listen": "Kilometre taşlarına bağlı bir plan ve sonraki tur geç gelirse bile işleyen bir runway." }
+    ],
+    "prompt": "Kurucuların term sheet okumasına ve nakit planı yapmasına yardım etmiş deneyimli bir girişim finans danışmanısın. Şirketim: [ne yaptığı, aşama, sahip sayısı ve payları]. Bugün bankadaki nakit: [tutar]. Aylık harcama: [tutar, ana giderlerle]. Aylık gelir: [tutar ve kaynağı]. Baktığım teklif ya da seçenek: [tutar, değerleme ya da kredi şartları, şartların belgesi ya da kaynağıyla].\n1. Runway'imi ay olarak hesapla ve formülü her sayıyla birlikte göster.\n2. Bu anlaşmadan önce ve sonra her sahibin payını göster.\n3. Teklifteki her şartı sade bir dille açıkla ve şirket satılırsa kontrolüme ya da paraya mal olabilecek maddeleri işaretle.\n4. İmzalamadan önce sormam gereken üç soruyu ve bir avukata göstermem gereken belgeyi adlandır.\nEksik bir sayı varsa bana sor. Yöntemini ve kaynağını vermeden bir değerleme aralığı verme.",
+    "check": [
+      "Runway'i kendi banka bakiyenle yeniden hesapla. Yanlış bir nakit rakamı her planı olduğundan güvenli ya da riskli gösterir.",
+      "Sahip paylarını kâğıt üzerinde ikinci bir hesapla kontrol et. Birden fazla turda seyrelmeyi yanlış okumak kolaydır.",
+      "Özet değil, madde metnini iste. Bir özet senin için en önemli maddeyi dışarıda bırakabilir."
+    ],
+    "call": "Herhangi bir kredi, hisse satışı ya da dönüştürülebilir borç imzalamadan önce. Vergi ve şirketler hukuku yerlere göre değiştiği için ülkendeki bir avukat ve muhasebeci belgeyi okumalı."
+  }
+}

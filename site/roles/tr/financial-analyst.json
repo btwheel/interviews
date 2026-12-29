@@ -1,0 +1,349 @@
+{
+  "id": "financial-analyst",
+  "title": "Financial Analyst",
+  "also": [
+    "FP&A Analyst",
+    "Financial Planning Analyst",
+    "Business Finance Partner"
+  ],
+  "line": "Ay kapanmadan önce kârın neden değiştiğini ve bunun için ne yapılması gerektiğini anlatır.",
+  "real": "Büyük bir tablo kurabilen birini aramıyorlar. Kârın neden değiştiğini, değişikliğin hangi kısmının gerçek olduğunu ve hangi kısmının gelecek ay geri döneceğini söyleyebilen birini istiyorlar. İyi bir analist, tutmayan bir sayıyı reddettiğinde güven kazanır.",
+  "levels": {
+    "junior": "Aylık raporları hazırlar, gerçekleşen rakamların muhasebe defteriyle uyuştuğunu kontrol eder ve her sapmayı tek cümleyle açıklar. Herhangi bir modeli değiştirmeden önce şirketin hesap planını ve dönem kesimi (cut-off) kurallarını öğrenir.",
+    "mid": "Bir iş biriminin ya da bir maliyet alanının tahminini sahiplenir. Sürücüleri aylık bir görünüme çevirir, varsayımları bütçe sorumlularıyla sınar ve son tahminden bu yana neyin değiştiğini anlatır.",
+    "senior": "Şirketin finansal planından sorumludur. Sermayenin ve personelin projeler arasında nasıl bölüneceğine karar verir, tahmin kurallarını koyar ve yönetim kuruluna nakdin ile kârın neye bağlı olduğunu anlatır."
+  },
+  "rounds": [
+    {
+      "name": "Modelleme testi",
+      "tests": "Birbirine bağlı bir modeli nasıl kurduğun ve bilanço, denge rakamı (plug) kullanmadan dengeleniyor mu?",
+      "prepare": "Üç tabloyu birbirine bağlı küçük bir model kur. Nakdin değişiminin nakit akışına eşit olduğunu kontrol et."
+    },
+    {
+      "name": "Sapma vakası",
+      "tests": "Kâr farkını fiyat, hacim, maliyet ve tek seferlik etkilere nasıl ayırdığın ve her birini nasıl açıkladığın.",
+      "prepare": "Bir bütçe ve bir gerçekleşen tablosuyla çalış. Her etkiyi hesapla ve parçaların toplamı verip vermediğini kontrol et."
+    },
+    {
+      "name": "Tahmin tartışması",
+      "tests": "Varsayımları nasıl seçtiğin ve bunlardan biri yanlış çıktığında ne yaptığın.",
+      "prepare": "Bir sürücü seç. Onu iki yöntemle tahmin et ve temel senaryo ile kötü senaryo arasındaki farkı göster."
+    },
+    {
+      "name": "İş ortağı turu",
+      "tests": "Sayılarını reddeden bir yöneticiyle nasıl başa çıktığın ve sonrasında çalışma ilişkisini nasıl koruduğun.",
+      "prepare": "Bir yöneticinin analizine katılmadığı bir vakayı getir. Ona neyi gösterdiğini ve sonradan neyin değiştiğini anlat."
+    },
+    {
+      "name": "Finans direktörü turu",
+      "tests": "Şirketin kârının ve nakdinin neye bağlı olduğunu ve kararı neyin değiştirebileceğini anlayıp anlamadığın.",
+      "prepare": "İşletmedeki en büyük maliyeti, paranın ne kadar sürede geri geldiğini ve planı bozacak bir riski bil."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Brüt marj",
+      "how": "Gelirden satılan malın maliyeti (COGS) çıkarılır, sonuç gelire bölünür. Aynı dönem ve aynı ürünler için hesaplanır.",
+      "trap": "Nakliye ya da iade kalemini gelir ile maliyet arasında taşırsan, iş hiç değişmemişken marj değişmiş gibi görünür."
+    },
+    {
+      "name": "Fiyat sapması",
+      "how": "Gerçekleşen ortalama fiyat eksi bütçelenen ortalama fiyat, gerçekleşen satış adedi ile çarpılır.",
+      "trap": "Gerçekleşen adet yerine bütçelenen adedi kullanırsan fiyat etkisi toplam sapmaya eşit olmaz."
+    },
+    {
+      "name": "Hacim sapması",
+      "how": "Gerçekleşen adet eksi bütçelenen adet, bütçelenen fiyat ya da birim başına bütçelenen marjla çarpılır.",
+      "trap": "Hacmi gerçekleşen fiyattan değerlersen fiyat etkisinin bir kısmı hacim satırına girer ve ikisi de yanlış olur."
+    },
+    {
+      "name": "Faaliyet kârı marjı",
+      "how": "Faiz ve vergi öncesi faaliyet kârı, aynı dönem için gelire bölünür.",
+      "trap": "Tek seferlik bir tazminat ödemesini tek bir ayda bırakırsan marj, tek bir olay olmasına rağmen bir eğilim gibi görünür."
+    }
+  ],
+  "words": [
+    {
+      "term": "Flexible budget (esnek bütçe)",
+      "meaning": "Bütçenin gerçekleşen hacme göre yeniden hesaplanmış hâli. Böylece elmayı elmayla karşılaştırırsın."
+    },
+    {
+      "term": "Favourable variance (lehe sapma)",
+      "meaning": "Kârı artıran fark. Bütçenin üstündeki gelir lehe, bütçenin altındaki maliyet de lehe sapmadır."
+    },
+    {
+      "term": "Price variance (fiyat sapması)",
+      "meaning": "Gelir ya da kâr farkının, farklı bir ortalama fiyattan satış yapılmasından gelen kısmı."
+    },
+    {
+      "term": "Volume variance (hacim sapması)",
+      "meaning": "Gelir ya da kâr farkının, planlanandan fazla ya da az adet satılmasından gelen kısmı."
+    },
+    {
+      "term": "Gross margin (brüt marj)",
+      "meaning": "Brüt kârın gelire oranı. Ürünün doğrudan maliyetinden sonra ne kaldığını gösterir."
+    },
+    {
+      "term": "One-off item (tek seferlik kalem)",
+      "meaning": "Tekrarlanmayacak bir gider ya da gelir. Eğilimin okunabilir kalması için ayrı gösterilir."
+    },
+    {
+      "term": "Driver (sürücü)",
+      "meaning": "Satılan adet, fiyat ya da çalışan sayısı gibi bir mali kalemi hareket ettiren operasyonel sayı."
+    },
+    {
+      "term": "Run rate (yıllık tahmin)",
+      "meaning": "Bu dönemin sonucunun bir yıla çıkarılmış hâli. Yararlıdır, ama mevsimsel dalgalanmaları gizler."
+    },
+    {
+      "term": "Sensitivity analysis (duyarlılık analizi)",
+      "meaning": "Her seferinde tek bir girdiyi, örneğin fiyatı değiştirip sonucun ne kadar oynadığına bakan test."
+    },
+    {
+      "term": "Scenario (senaryo)",
+      "meaning": "Olası bir gelecek için tam bir varsayım seti. Temel senaryonun yanında gösterilir."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Üç finansal tablo nasıl birbirine bağlanır?",
+      "listening": "Net kâr özkaynağa akar, nakit de nakit akış tablosunun açıkladığı bağlantıdır.",
+      "answer": "Gelir tablosu, işletmenin bir dönemde ne kazandığını gösterir. En alt satırı, yani net kâr, bilançodaki özkaynağa aktarılır. Bilanço ise bir günde işletmenin neye sahip olduğunu ve neye borçlu olduğunu gösterir. Nakit akış tablosu, nakdin neden değiştiğini açıklar. Kârdan başlar, amortisman gibi nakit harcamayan giderleri geri ekler ve alacaklar, stoklar ile ticari borçlardaki değişimleri düzeltir. Kârı yüksek olan bir şirket bile müşteriler geç ödüyorsa nakdi biter. Bu yüzden nakit akış tablosu kârın kontrolüdür. Bir modelde üç tabloyu da birbirine bağlarım. Bilanço dengeye geliyor mu ve nakdin değişimi nakit akışıyla eşleşiyor mu, bunu kontrol ederim. Denge tutmuyorsa bir hata vardır ve ona dayalı bir tahmine güvenmeden önce onu bulurum. Bir modeli değiştirdiğimde ilk yaptığım iş bilanço kontrolüdür.",
+      "followups": [
+        "Aynı çeyrekte kâr neden artarken nakit düşebilir?",
+        "Amortisman üç tablonun her birinde nerede görünür?"
+      ],
+      "redflag": "Üç tabloyu birbirinden kopuk raporlar gibi ele alır, kâr ile nakit arasında bağlantı kurmaz."
+    },
+    {
+      "level": "junior",
+      "q": "Gelir bütçenin yüzde 5 üstünde. İyi haber demeden önce neyi kontrol edersin?",
+      "listening": "Fiyatı hacimle karşılaştırır, artışın tek seferlik mi tekrarlayan mı olduğuna ve kâra dönüşüp dönüşmediğine bakar.",
+      "answer": "Gelir en üstteki satırdır, bu yüzden hem en çok sevinilen hem de en kolay yanlış okunan sayıdır. İyi haber demeden önce üç şeye bakarım. Birincisi, artış fiyattan mı hacimden mi geliyor? Fiyat yükselirken hacim düştüyse aynı gelir daha zayıf bir işi gizliyor olabilir. İkincisi, zamanlama mı? Gelecek aya planlanmış büyük bir sipariş bu çeyreği güçlü gösterebilir. Üçüncüsü, kâra dönüşüyor mu? Düşük marjlı ek gelir, doğrudan maliyette eklediğinden fazlasını götürebilir. Sonra farkı hacim ve fiyat olarak ayırır, brüt marjla her satışın ne bıraktığına bakarım. Artışın tekrarlayan olup olmadığını da sorarım, çünkü gelecek ay başlayacak bir sözleşme, zaten işleyen bir sözleşmeyle aynı değildir. Ancak bundan sonra sonucun iyi olup olmadığını söylerim ve ayrımı manşet rakamın yanında gösteririm.",
+      "followups": [
+        "Satış ekibi fiyat artışının planlandığını söylüyor. Bu, görüşünü nasıl değiştirir?",
+        "Zamanlama kaymasının geliri aylar arasında kaydırıp kaydırmadığını nasıl kontrol edersin?"
+      ],
+      "redflag": "Fiyatı, hacmi ya da marjı kontrol etmeden artışın iyi olduğunu söyler."
+    },
+    {
+      "level": "junior",
+      "q": "Tek seferlik kalem nedir ve bir raporda bunu nasıl ele alırsın?",
+      "listening": "Nedeniyle birlikte ayrı bir satırda gösterir ve altta yatan eğilimden ayrılmadan önce test eder.",
+      "answer": "Tek seferlik kalem, büyük olasılıkla tekrarlanmayacak bir gider ya da gelirdir. Örneğin bir hukuki uzlaşma, bir varlığın satışı ya da yangından doğan bir stok zararı. Bunu ayrı bir satırda, kısa bir nedenle ve tutarıyla gösteririm ki okuyucu görebilsin. Sessizce çıkarmam. Her çeyrek tek seferlik bir kalem bulan bir ekip aslında tekrarlayan bir gideri gizliyordur. Bir kalemi tek seferlik saymadan önce, konunun sorumlusuna ileride ödeme çıkma ihtimali olup olmadığını sorarım ve cevabını rapora yazarım. Eğilim için sonuçları kalemli ve kalemsiz gösteririm, böylece yönetim kurulu altta yatan işi görür. Aynı tür kalem altı ayın üçünde çıkıyorsa artık tek seferlik demem, normal giderlere alırım. Bu karar bir yargıdır ve kimin verdiğini kaydederim.",
+      "followups": [
+        "Hukuk ekibi daha fazla ödeme gelebileceğini söylüyor. Bunu nasıl gösterirsin?",
+        "Bir gideri tekrarlayan yapan nedir, tek seferlik olandan farkı ne?"
+      ],
+      "redflag": "Hiçbir kanıt olmadan canını sıkan her gideri tek seferlik diye etiketleyip çıkarır."
+    },
+    {
+      "level": "mid",
+      "q": "Fiyat ve hacim sapmasını adım adım anlatır mısın?",
+      "listening": "Fiyatı gerçekleşen adetlerle, hacmi bütçelenen fiyatla hesaplar, böylece iki parça toplama eşit olur.",
+      "answer": "Toplam gelir sapması, gerçekleşen gelirden bütçelenen gelirin çıkarılmasıyla bulunur. Bunu iki parçaya ayırırım, çünkü her parçanın kendi anlamı olsun. Hacim etkisi, adet değişiminin bütçelenen fiyatla çarpılmasıdır. Şunu sorar: Planlanan adedi satsaydık, planlanan fiyattan gelir ne olurdu? Fiyat etkisi ise fiyat değişiminin gerçekleşen adetle çarpılmasıdır. Şunu sorar: Gerçekten sattığımız adet üzerinde fiyat farkı ne kaybettirdi ya da ne kazandırdı? Bu şekilde hesaplanınca iki parça tam olarak toplanır, artakalan olmaz. Aynı ayrımı brüt kâr için de kullanırım, fiyat yerine birim marj koyarak. Sık yapılan hata, hacmi gerçekleşen fiyattan değerlendirmektir. O zaman fiyat etkisinin bir kısmı hacim satırına kayar. Raporda formülü ve her etki için bir cümle gösteririm, çünkü okuyucunun açıklayamadığı bir etki göz ardı edilir.",
+      "followups": [
+        "Üç farklı fiyatlı ürün sattığında ne değişir?",
+        "Yönetim kuruluna önce hangi etkiyi gösterirsin ve neden?"
+      ],
+      "redflag": "Sapmayı toplamına eşit olmayan iki sayıya böler."
+    },
+    {
+      "level": "mid",
+      "q": "Bir tahmin bir çeyrek sonra gerçekleşenden yüzde 8 saptı. Ne yaparsın?",
+      "listening": "Tutmayan sürücüyü bulur, toplamı değil varsayımı düzeltir ve bir örüntü olup olmadığını kontrol eder.",
+      "answer": "Önce tutmayan sürücüyü bulurum. Tahmin bir varsayımlar kümesidir. Yani yüzde 8'lik bir sapma, varsayımlardan birinin yanlış olduğu ya da birkaçının biraz yanlış olduğu anlamına gelir. Her sürücüyü gerçekleşen değeriyle karşılaştırırım: adet, fiyat, birim maliyet ve ödemelerin zamanlaması. Adet yüzde 8 saptıysa sebep satışta, birim maliyet değiştiyse sebep satın almada ya da üretimdedir. Sürücüyü bulunca toplamı değil varsayımı düzeltirim. Toplamı gerçekleşene uyacak şekilde değiştirmem, çünkü bu bir sonraki tahminin yanlış sebeplerle doğru görünmesini sağlar. Hatanın bir örüntüsü olup olmadığını da kontrol ederim. Her zaman yüzde 3 fazla tahmin eden bir model, rastgele sapan bir modelden farklı bir düzeltme ister. Sonra bütçe sorumlusuna neyin değiştiğini ve yeni tahminin artık neyi varsaydığını söylerim.",
+      "followups": [
+        "Bütçe sorumlusu, prim hesabı için eski tahminin tutulmasını istiyor. Ne dersin?",
+        "Ne sıklıkla yeniden tahmin yaparsın ve ekstra bir tahmini neyin tetikler?"
+      ],
+      "redflag": "Hiçbir sürücüyü değiştirmeden toplamı gerçekleşene uyacak şekilde ayarlar."
+    },
+    {
+      "level": "mid",
+      "q": "Ne zaman duyarlılık tablosu yerine senaryo kullanırsın?",
+      "listening": "Duyarlılık tek bir girdiyi oynatır. Senaryo ise her birinin arkasında bir neden olan birkaç girdiyi birlikte oynatır.",
+      "answer": "Duyarlılık tablosu, fiyat gibi tek bir girdiyi her seferinde değiştirir ve kârın ne kadar oynadığını gösterir. En çok hangi varsayımın önemli olduğunu bulmak için kullanışlıdır. Senaryo ise birkaç girdiyi birlikte değiştirir, çünkü gerçekte bunlar birlikte hareket eder. Fiyat indirimi daha çok adet getirebilir, ama satış ekibinden daha fazla iskonto da isteyebilir ve teslimat maliyetini yükseltebilir. Senaryonun arkasında bir hikâye vardır: bir daralma, yeni bir rakip ya da önemli bir müşterinin kaybı. Temel senaryoyu yanına koyar ve değişen her varsayımı listelerim. Yönetim kurulu kararı için, yönetimin inandığı iki ya da üç senaryo tercih ederim, çünkü uzun bir sayı tablosu karara ulaştırmaz. Ödünleşim şu: Senaryo hikâyesi kadar iyidir, bu yüzden her varsayımı onu sahiplenen kişiyle sınarım.",
+      "followups": [
+        "Tek bir yönetim kurulu toplantısı için kaç senaryo fazla olur?",
+        "Planda kötü senaryoyu kim sahiplenmeli?"
+      ],
+      "redflag": "Arkasında hikâye olmayan yirmi senaryo sunar ya da yalnızca en iyi durumu gösterir."
+    },
+    {
+      "level": "senior",
+      "q": "Bu yıl işin hangi bölümleri yatırım alacak, buna nasıl karar verirsin?",
+      "listening": "Gereken sermayeye karşı getiriye ve nakdin zamanlamasına göre sıralar. Bilançonun taşıyabileceği bir sınır içinde kalır.",
+      "answer": "Bilançoyu riske atmadan şirketin harcayabileceği sermayeyle başlarım. Bu sınır hırstan değil, nakit ve borçtan gelir. Sonra seçenekleri, ihtiyaç duydukları sermaye başına getiriye, paranın geri dönmesine kadar geçen süreye ve getirinin hiç gelmeme riskine göre karşılaştırırım. Yeni bir ürün üç yıllık bir modelde cazip görünebilir. Ama ilk nakdi üçüncü yılda geliyorsa, bir yılda geri ödeyen daha ucuz bir tesisle yarışır. Sıralamayı sahipleriyle birlikte kurar ve her varsayımı gösteririm. Neyi finanse etmeyeceğimizi de söylerim, çünkü her şeyi finanse eden bir bütçe bütçe değildir. Yönetim kurulunun bir ödünleşimi kabul etmesi gerekir, genelde bugünkü büyüme ile sonraki nakit arasında. Benim işim o seçimi tek bir sayfada, arkasındaki sayılarla göstermektir.",
+      "followups": [
+        "En yüksek getirili proje aynı zamanda en fazla riski taşıyor. Hangisini önerirsin?",
+        "Yıl ortasında sıralamayı neyin değiştirmesine izin verirsin?"
+      ],
+      "redflag": "Her talebi orantılı olarak finanse eder, bu yüzden hiçbir gerçek seçim yapılmaz."
+    },
+    {
+      "level": "senior",
+      "q": "Bir iş ortağı, maliyet dağıtımına katılmadığı için sayılarının yanlış olduğunu söylüyor. Nasıl yanıt verirsin?",
+      "listening": "Dağıtım anahtarını, onu destekleyen kararla ayırır ve kendi alternatifini göstermelerini ister.",
+      "answer": "Önce dağıtımı savunmam. Hangi karar için kullandıklarını sorarım. Dağıtım bir kuraldır ve bir karar için doğru, bir başka karar için yanlış olabilir. Ofis kirası gibi ortak bir maliyet, fiyatlandırma kararında personel sayısına göre bölünebilir. Ama bir ürün hattını kapatmak için bölünmez, çünkü hat kapansa bile kira devam eder. Sonra hangi anahtarın daha iyi olduğunu düşündüklerini ve neyi değiştireceğini göstermelerini isterim. Mantığımı yazılı olarak, çalışılmış bir örnekle koyarım. Böylece bir toplantıya gerek kalmadan kontrol edebilirler. Dağıtım gerçekten onlara haksızlık ediyorsa anahtarı değiştiririm ve herkese eskisinin neden kullanıldığını anlatırım. Anlaşmazlık karardaysa iki görüşü yan yana gösteririm. Kaçındığım şey, kararı değiştirmeyen bir sayı üzerinde tartışmayı kazanmaktır.",
+      "followups": [
+        "Konuyu finans direktörüne taşıyorlar. Bu toplantıdan önce neyi hazırlarsın?",
+        "Anlaşmazlıktan sonra onlarla birlikte çalışmaya nasıl devam edersin?"
+      ],
+      "redflag": "Tablonun hangi kararı desteklemesi gerektiğini sormadan tabloyu savunur."
+    },
+    {
+      "level": "senior",
+      "q": "Yönetim kuruluna nakit hakkında ne söylersin ve önce neyi kontrol edersin?",
+      "listening": "Nakit pistini (runway) ve en düşük noktasını, yalnızca kâra bakmadan, geç tahsilatlara karşı test eder.",
+      "answer": "Nakit pistinden başlarım: Yeni para gelmezse ve satışlar bugünkü seviyede kalırsa şirket faturalarını kaç ay ödeyebilir? Sonra yalnızca toplama değil zamanlamaya bakarım. Müşteriler 90 günde ödeyip tedarikçiler 30 günde ödeme isterse, kârlı bir işletme bile batabilir. Bu yüzden vadesi geçmiş alacaklara, ödeme koşullarına ve önümüzdeki çeyrekte ödenecek büyük tutarlara bakarım. En büyük müşteri iki ay geç ödediğinde pistin ne kadar hızla kısalacağını da test ederim. Yönetim kuruluna üç sayı gösteririm: temel senaryoda pist, kötü senaryoda pist ve onu uzatacak aksiyon. Ortalama nakit bakiyesini sunmam, çünkü hesabın neredeyse boşaldığı ayı gizler. Her ay yaptığım ilk kontrol, bu çeyreğin sonundaki bakiye değil, önümüzdeki çeyrekteki en düşük nakit bakiyesidir.",
+      "followups": [
+        "Hangi tahsilat sorunu seni en çok endişelendiriyor ve neden?",
+        "Pisti ne sıklıkla güncellersin ve kim onaylar?"
+      ],
+      "redflag": "Yalnızca kâr ve dönem sonu nakit bakiyesini raporlar, dönem içindeki en düşük noktayı göstermez."
+    }
+  ],
+  "case": {
+    "title": "Gelir artmış, kâr düşmüş",
+    "minutes": 35,
+    "brief": "Ticari mutfak fırınlarının tek bir modelini satan bir şirkette finans analisti olarak işe başladın. Yönetim kurulu paketinde faaliyet kârı bütçenin altında görünüyor. Satış ekibi ise gelirin arttığı için ayı başarılı sayıyor. Ayın bütçe ve gerçekleşen rakamları elinde. Tek bir ürün ve tek bir ortalama fiyat olduğunu varsay.",
+    "table": {
+      "head": [
+        "Kalem",
+        "Bütçe",
+        "Gerçekleşen",
+        "Gerçekleşen eksi bütçe"
+      ],
+      "rows": [
+        [
+          "Satılan adet",
+          "2.000",
+          "2.150",
+          "+150"
+        ],
+        [
+          "Ortalama fiyat",
+          "1.200 €",
+          "1.160 €",
+          "-40 €"
+        ],
+        [
+          "Gelir",
+          "2.400.000 €",
+          "2.494.000 €",
+          "+94.000 €"
+        ],
+        [
+          "Birim maliyet",
+          "700 €",
+          "710 €",
+          "+10 €"
+        ],
+        [
+          "Satılan malın maliyeti",
+          "1.400.000 €",
+          "1.526.500 €",
+          "+126.500 €"
+        ],
+        [
+          "Tek seferlik hukuki uzlaşma (aşağıdaki toplama dahil)",
+          "0 €",
+          "35.000 €",
+          "+35.000 €"
+        ],
+        [
+          "Toplam faaliyet giderleri",
+          "600.000 €",
+          "615.000 €",
+          "+15.000 €"
+        ],
+        [
+          "Faaliyet kârı",
+          "400.000 €",
+          "352.500 €",
+          "-47.500 €"
+        ]
+      ]
+    },
+    "ask": "Satış ekibi ayın başarılı olduğu konusunda haklı mı? Faaliyet kârı farkını nedenlerine ayır, tek seferlik kalemi adlandır ve yönetim kuruluna ne söyleyeceğini anlat.",
+    "points": [
+      "Gelir sapmasını +94.000 € olarak hesaplar ve bunu +180.000 € hacim etkisi ile -86.000 € fiyat etkisine böler.",
+      "Fiyat etkisini gerçekleşen adetle, hacim etkisini bütçelenen fiyatla ölçer. Böylece iki parça toplama tam olarak eşit olur.",
+      "Ek hacmi bütçelenen 500 € marjla değerlendirir. Yani 180.000 € değil, 75.000 € kâr ekler.",
+      "35.000 €'luk hukuki uzlaşmayı altta yatan faaliyet giderlerinden ayırır. Bu giderler uzlaşma olmadan bütçenin 20.000 € altındaydı.",
+      "Faaliyet kârının bütçenin 47.500 € altında olduğunu, tek seferlik kalem çıkarıldığında ise 12.500 € altında olduğunu belirtir.",
+      "Yönetim kurulu için net bir mesajla, satış ekibine de indirimler ve bunları kimin onayladığı hakkında bir soruyla bitirir."
+    ],
+    "model": "Satış ekibi hacim konusunda haklı, ama ayın durumu hakkında yanılıyor. Bütçenin 150 fırın üstünde sattık. Bu, bütçelenen fiyattan 180.000 € gelir ekliyor. Ortalama fiyat 40 € düştü ve bu, sattığımız 2.150 adet üzerinde 86.000 € tutuyor. Yani gelir 94.000 € arttı, satış ekibinin gösterdiği sayı da bu. Ama kâr başka bir hikâye anlatıyor, bu yüzden faaliyet kârındaki farkı adım adım açıyorum. Fazladan 150 adet, her biri için bütçelenen 500 € marjı kazandırır: 75.000 € artı. Düşük fiyat 86.000 € götürür. Birim maliyetin 700 € yerine 710 € olması 21.500 € götürür. Brüt kâr bu nedenle bütçenin 32.500 € altında. Hukuki uzlaşma hariç faaliyet giderleri bütçenin 20.000 € altında, uzlaşmanın kendisi ise 35.000 €. Toplamda bütçenin 47.500 € altındayız, uzlaşma hariç 12.500 € altında. Yönetim kuruluna şunu söylerdim: Daha çok sattık ama fırın başına daha az kazandık ve sebep talep değil, fiyat ile birim maliyet. Satış ekibine hangi indirimlerin verildiğini ve bunları kimin onayladığını, satın almaya ise birim maliyetin neden arttığını sorardım. Uzlaşmayı ancak hukuk ekibi başka ödeme gelmeyeceğini doğrularsa tek seferlik sayarım.",
+    "trap": "Gelir yüzde 3,9 arttı ve manşet gibi görünüyor. Ama fiyat düştü ve birim maliyet yükseldi. Bu yüzden ek hacmin getirdiği kâr, fiyat ve maliyetin götürdüğünden azdı."
+  },
+  "proof": [
+    "Gerçek bir ay için yazdığın sapma raporu, isimler çıkarılmış: hacim, fiyat, maliyet ve tek seferlik etkilere ayrımı ve bundan çıkan karar.",
+    "Küçük bir işletmenin üç tablolu modeli. Bilanço kontrolü görünür olsun ve ilk test edeceğin varsayımı bir notla belirt.",
+    "Yaptığın ve sonra düzelttiğin bir tahmin: hata, tutmayan sürücü ve yerine koyduğun yeni varsayım."
+  ],
+  "ai": {
+    "helps": "AI bütçeden gerçekleşene köprü kurmakta, bir modelin dengeye gelip gelmediğini kontrol etmekte ve her sapmayı açıklayan ilk cümleyi yazmakta hızlıdır. Mekanik işte saatler kazandırır, böylece zamanını yargıya harcayabilirsin.",
+    "breaks": "Makul görünen sektör büyüme oranları uydurur, maliyetler hacimle değişirken onları sabit sayar ve eksik bir girişi gizleyen düzgün bir sapma tablosu üretir. Bir sözleşmenin ayın son gününde imzalandığını ya da bir indirimin telefonda kararlaştırıldığını bilemez.",
+    "prompt": "Sapma raporlarını hatalar açısından kontrol eden kıdemli bir finans analistisin.\n\nBağlam: Şirketimiz [ürün, tek satırda] satıyor ve müşterileri [müşteri tipi]. [dönem] için bütçe [sayı] adet, adet başına [fiyat], birim maliyet [sayı] ve faaliyet giderleri [sayı] olarak yapılmıştı. Gerçekleşen sonuç [sayı] adet, [fiyat] fiyat, birim maliyet [sayı] ve faaliyet giderleri [sayı] oldu. Bunun içinde [tek seferlik kalem ve tutarı] vardı.\n\nŞunları sırayla yap:\n1. Gelir sapmasını hesapla ve hacim ile fiyat etkisine böl. Hacim için bütçelenen fiyatı, fiyat için gerçekleşen adedi kullan. Her adımı göster.\n2. Aynı ayrımı brüt kâr için birim marjı kullanarak yap ve parçaların toplama eşit olduğunu göster.\n3. Tek seferlik kalemi altta yatan faaliyet giderlerinden ayır ve faaliyet kârını bu kalemle ve bu kalem olmadan belirt.\n4. Sapmanın bizi yanıltabileceği en olası üç nedeni listele.\n\nEksik bir sayı varsa bana sor. Sektör kıyası uydurma.",
+    "check": [
+      "Fiyat ve hacim ayrımını kendin yeniden hesapla ve iki parçanın toplam gelir sapmasına tam olarak eşit olduğunu doğrula.",
+      "Yapay zekânın fiyat etkisinde gerçekleşen adedi, hacim etkisinde bütçelenen fiyatı kullanıp kullanmadığını kontrol et. Tersini yapmamış olsun.",
+      "Verdiği bir kıyas değerini ara, kaynağını aç ve aynı sayıyı orada bulamazsan sil."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Hangi tahmini kaçırdın ve hangi sürücü yanlıştı?",
+      "why": "Cevap her zaman piyasa ise kişi kendi varsayımlarına hiç bakmamıştır."
+    },
+    {
+      "q": "Bir gideri tek seferlik mi tekrarlayan mı saymaya nasıl karar verirsin?",
+      "why": "Kural, kişinin eğilimi mi yoksa yalnızca manşet sonucu mu koruduğunu gösterir."
+    },
+    {
+      "q": "Raporladığın bir sayı yüzünden işte ne değiştirdin?",
+      "why": "İyi bir analist bir kararı adlandırabilir. Kararı olmayan bir cevap, raporun yalnızca okunduğunu gösterir."
+    }
+  ],
+  "plan": [
+    "1. gün: Halka açık bir şirketin son yıllık raporunu aç, gelir tablosunu, bilançosunu ve nakit akış tablosunu bul. Bir sayıyı kârdan nakde kadar izle.",
+    "2. gün: Kurgusal bir dükkân için küçük bir üç tablolu model kur. Bilançoyu dengele, sonra bir girdiyi değiştir ve neyin hareket ettiğine bak.",
+    "3. gün: Bu sayfadaki sapma vakasını süre tutarak çöz, sonra modelin cevabına bakmadan her etkiyi yeniden hesapla.",
+    "4. gün: Kendi işinden iki hikâye yaz. Biri yanlış çıkan bir tahmin, biri bir kararı değiştiren bir rapor. İkisinde de bir sayı ve bir sonuç olsun.",
+    "5. gün: Sapma köprüsünü finans dışından birine 90 saniyede sesli anlat, kaydet ve kararı değiştirmeyen her kelimeyi çıkar."
+  ],
+  "own": {
+    "line": "Kârın neden değiştiğini ve bu değişimin hangi kısmının tekrar edeceğini açıklamayı öğrenirsin.",
+    "take": [
+      { "skill": "Fiyat ve hacim ayrımı", "use": "Kendi aylık satış değişimini bir fiyat ve bir hacim kısmına böl, artışın daha çok satmaktan mı yoksa daha yüksek fiyattan mı geldiğini gör." },
+      { "skill": "Tek seferlik kalemleri ayırmak", "use": "Kendi defterinde alışılmadık her geliri ya da ödemeyi, örneğin bir iadeyi ya da bir vergi borcunu, ayrı işaretle ve aylık trendin dışında tut." },
+      { "skill": "Nakit tahminini ay sonunda sına", "use": "Gelecek ay için kendi nakit tahminini yaz, ay sonunda gerçek banka bakiyesiyle karşılaştır ve farkı tek satırda not et." }
+    ],
+    "gap": "Bu iş bir şirketin defteri, bütçesi ve sistemleriyle çalışır. Yeni bir ürünü satmayı ya da fiyatlandırmayı öğretmez.",
+    "business": ["bookkeeping", "consulting"],
+    "first": "Geçen ayın kendi gelirlerini ve giderlerini bankadan çıkar, en büyük üç gideri bul ve her birinin neye harcandığını yaz."
+  },
+  "sources": [
+    {
+      "title": "Financial and Investment Analysts, O*NET OnLine, US Department of Labor",
+      "url": "https://www.onetonline.org/link/summary/13-2051.00",
+      "evidence": "Employ financial models to develop solutions to financial problems or to assess the financial or capital impact of transactions.",
+      "why": "İşin ölçülmüş görevlerini listeler, böylece kendi örneklerinin hangilerini kapsadığını kontrol edebilirsin."
+    },
+    {
+      "title": "What Is Variance Analysis?, Financial Professionals",
+      "url": "https://www.financialprofessionals.org/training-resources/resources/articles/details/what-is-variance-analysis",
+      "evidence": "Variance analysis is a quantitative method for assessing the difference between planned and actual financial outcomes",
+      "why": "Yöntemi ve raporların kullandığı lehe ve aleyhe işaret kuralını tanımlar."
+    },
+    {
+      "title": "How and why a standard cost is developed, OpenStax Managerial Accounting",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/8-1-explain-how-and-why-a-standard-cost-is-developed",
+      "evidence": "A variance is the difference between a standard cost and actual performance.",
+      "why": "Ücretsiz bir üniversite ders kitabı bölümü. Fiyat ve miktar sapmalarını temelden kurar."
+    }
+  ]
+}

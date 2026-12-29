@@ -1,0 +1,101 @@
+{
+  "oneLine": "Name where each piece of state lives first, then handle the server copy's staleness, races and failure path.",
+  "know": [
+    "Most client state is a copy of server data, a URL value or local UI.",
+    "A server-state cache is keyed and timed, and concurrent reads share one request.",
+    "An optimistic write needs a snapshot to roll back on failure.",
+    "Responses can arrive out of order, so the latest request must win."
+  ],
+  "learn": [
+    "Put filters and the page number in the URL when users share them.",
+    "Invalidate the affected list key after each successful write.",
+    "Restore the snapshot in the error branch of an optimistic update.",
+    "Use a cursor for a list that changes while users read it.",
+    "Initialise a form once, and reset it when its source changes."
+  ],
+  "why": {
+    "problem": "A user saves a new price. The list still shows the old one, because its cached copy was never invalidated after the write.",
+    "fix": "The write invalidates the list key on success, so the next read fetches the saved price. On failure, the optimistic change rolls back to the snapshot.",
+    "useWhen": [
+      "Designing a list that other screens also edit",
+      "Adding an optimistic update to a toggle",
+      "Choosing offset or cursor pagination",
+      "Reviewing a form that copies server data"
+    ]
+  },
+  "flow": {
+    "title": "One write, end to end",
+    "steps": [
+      {
+        "label": "Snapshot",
+        "note": "Keep the cached value so a failure can restore it",
+        "icon": "cache"
+      },
+      {
+        "label": "Apply locally",
+        "note": "Show the change at once, before the server answers",
+        "icon": "app"
+      },
+      {
+        "label": "Send write",
+        "note": "The request goes out with its own key and abort signal",
+        "icon": "server"
+      },
+      {
+        "label": "Settle",
+        "note": "Success replaces the entry; failure restores the snapshot and shows an error",
+        "icon": "check"
+      },
+      {
+        "label": "Invalidate",
+        "note": "Affected list keys refetch, so other screens show the saved value",
+        "icon": "branch"
+      }
+    ]
+  },
+  "remember": "Keep server state in a cache, snapshot before an optimistic write, and let the latest request win.",
+  "cheat": [
+    {
+      "q": "Where does each piece of state belong?",
+      "a": "I sort it first. Interface detail that one component owns stays local. Anything the user should share or refresh goes in the URL. Data the backend owns is server state, cached by key with a status. Only a rare value shared across unrelated parts becomes global state."
+    },
+    {
+      "q": "How do you handle a write with an optimistic update?",
+      "a": "I snapshot the cached value, apply the change, and send the write. On success I replace the entry with the server's answer. On failure I restore the snapshot and show the error. I invalidate the affected list keys either way, so the cache converges to the server's data."
+    },
+    {
+      "q": "A user types fast and sees results from an old query. Why, and how do you fix it?",
+      "a": "Responses can arrive out of order, so an older answer can overwrite a newer one. I abort the previous request when a new query starts, and I check the query before I set state. The newest query then wins, whatever order the responses arrive in."
+    },
+    {
+      "q": "Offset or cursor pagination for a feed that grows?",
+      "a": "A cursor. Offset pages shift when a new item arrives before the next page loads, so a row can repeat. A cursor points at the last item seen. The cost is that users cannot jump to a page number."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "React Query in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=novnyCaa7To",
+      "source": "Fireship",
+      "why": "A very short look at a server-state cache in React. Watch it before you compare cache libraries.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Preserving and Resetting State",
+      "url": "https://react.dev/learn/preserving-and-resetting-state",
+      "source": "React docs",
+      "why": "Explains when state survives a re-render and how to reset it with a key. Relevant to forms that copy server data.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "useOptimistic",
+      "url": "https://react.dev/reference/react/useOptimistic",
+      "source": "React docs",
+      "why": "Shows an optimistic value while an update runs. Read it for how the displayed value settles.",
+      "level": "deeper"
+    }
+  ]
+}

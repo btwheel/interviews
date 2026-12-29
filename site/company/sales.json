@@ -1,0 +1,91 @@
+{
+  "id": "sales",
+  "sources": [
+    { "title": "The Mom Test, Rob Fitzpatrick", "url": "https://www.momtestbook.com/", "evidence": "How to figure out whether someone is really going to buy" }
+  ],
+  "links": [
+    { "to": "marketing", "en": "Marketing brings the first conversations. Sales decides which of them are real.", "tr": "Pazarlama ilk konuşmaları getirir. Satış, bunlardan hangilerinin gerçek olduğuna karar verir." },
+    { "to": "pricing", "en": "Price and discount rules decide which objections you hear most often.", "tr": "Fiyat ve indirim kuralları, en sık hangi itirazları duyacağını belirler." },
+    { "to": "finance", "en": "Finance checks whether a deal's margin and payment terms are safe.", "tr": "Finans, bir anlaşmanın marjının ve ödeme koşullarının güvenli olup olmadığını kontrol eder." }
+  ],
+  "en": {
+    "name": "Sales",
+    "question": "Who will pay, why now, and what would stop them from saying yes?",
+    "blind": "Other teams know the product. Sales knows the buyer's real problem, what they will pay and why a deal stalls. It turns a conversation into a decision.",
+    "own": [
+      "Ask about the past, not the future. What did they try, what did it cost them, and what made them act this month?",
+      "A deal without a named problem, a budget owner and a date is a hope. Qualify it before you write a proposal.",
+      "A no is information. Ask what would have to be true for a yes, and write the answer down.",
+      "Every call ends with a written next step, a date and an owner. Without them, a deal drifts away quietly."
+    ],
+    "words": [
+      { "term": "Qualification", "meaning": "Deciding whether a prospect has the problem, the budget, the authority to buy and a reason to act now." },
+      { "term": "Discovery call", "meaning": "A conversation that finds the buyer's problem, what it costs them and who is involved, before anyone presents a product." },
+      { "term": "Pipeline", "meaning": "All open deals grouped by stage, with the value and the expected close date of each." },
+      { "term": "Stage", "meaning": "A step a deal passes through, with a clear rule for entering it. Vague stages make a forecast useless." },
+      { "term": "Objection", "meaning": "The reason a buyer gives for not buying yet. Price, timing, trust and risk are the usual kinds, and each needs a different answer." },
+      { "term": "Close", "meaning": "The moment the buyer agrees to a specific next step, such as a signed order or a pilot with a start date." },
+      { "term": "Win rate", "meaning": "Deals won divided by deals that reached a decision in a period. Count only deals that have ended." },
+      { "term": "Follow-up", "meaning": "A message after a call that restates what was agreed, the next step and its date." },
+      { "term": "Forecast", "meaning": "An estimate of revenue closed in a period, built from stages and win rates. Check it against what actually closed last quarter." },
+      { "term": "Champion", "meaning": "An insider who wants the deal to succeed and can explain it to others in the buyer's company." }
+    ],
+    "start": [
+      "Write down the last five customers you won. For each, record the problem they had, who paid and what made them decide.",
+      "Make a list of fifty companies or people who match those five. Find one named person in each with a reason to talk to you now.",
+      "Run five discovery calls this week. Ask only about past events. After each call, write the next step with a date, and review the pipeline on Friday."
+    ],
+    "talk": [
+      { "ask": "Tell me about the last time a customer bought something like ours. What happened first?", "listen": "A specific story with dates, the problem, the alternatives they tried and who said yes." },
+      { "ask": "Which deal did you lose last quarter, and what was the real reason?", "listen": "The actual cause, such as no budget owner or a cheaper competitor, not a vague 'they went quiet'." },
+      { "ask": "What do you say when a buyer tells you the price is too high?", "listen": "A question that first finds what the problem costs them, and a clear rule for when to discount and when not to." }
+    ],
+    "prompt": "You are a sales coach who has trained B2B sales teams at small companies. My product: [what it does, price, average deal size, typical buyer title]. My pipeline stages and the rule for entering each one: [list]. The last five deals I won, with the problem, who decided and what triggered the decision: [notes]. The last five deals I lost, with the stated reason: [notes].\n1. Show what my data says about which buyers to target first, and name what you could not check from it.\n2. Write a discovery call plan with five questions about past events. For each, describe what a good answer sounds like.\n3. Write three likely objections, a reply to each, and the question that finds out whether the objection is real.\nFor every rule of thumb you give, say where it comes from and how I can test it on my own deals. If a number is missing, ask me for it.",
+    "check": [
+      "Check every buyer on the AI's list against a real source and your own data. A plausible company name is not a lead until someone there has a need you can name.",
+      "Ask the AI to show how it reached a forecast. A forecast made without your stage rules and win rates is a guess.",
+      "Ask the AI to play the buyer and raise objections, then test the strongest one with a real buyer. The AI does not know what your market fears."
+    ],
+    "call": "When a deal is large enough to need contracts, legal review or a long security check, or when you promise revenue or discounts you may not be able to deliver."
+  },
+  "tr": {
+    "name": "Satış",
+    "question": "Kim ödeyecek, neden şimdi ve onu evet demekten ne alıkoyabilir?",
+    "blind": "Diğer ekipler ürünü tanır. Satış ise alıcının gerçek sorununu, ne kadar ödeyeceğini ve bir anlaşmanın neden takıldığını bilir. Bir sohbeti bir karara çevirir.",
+    "own": [
+      "Geleceğe değil geçmişe sor. Ne denediler, bu onlara neye mal oldu ve bu ay harekete geçmelerine ne sebep oldu?",
+      "Adı konmamış bir sorun, bütçe sahibi ve bir tarihi olmayan anlaşma bir umuttur. Teklif yazmadan önce elemeden geçir.",
+      "Hayır bir bilgidir. Evet demek için neyin doğru olması gerektiğini sor ve cevabı yaz.",
+      "Her görüşme yazılı bir sonraki adım, bir tarih ve bir sorumlu ile bitsin. Yoksa anlaşma sessizce dağılır."
+    ],
+    "words": [
+      { "term": "Qualification (nitelendirme)", "meaning": "Bir adayın sorununun, bütçesinin, satın alma yetkisinin ve şimdi harekete geçmek için bir nedeninin olup olmadığına karar vermek." },
+      { "term": "Discovery call (keşif görüşmesi)", "meaning": "Kimse ürün sunmadan önce alıcının sorununu, bunun maliyetini ve işe kimlerin karıştığını bulduğun görüşme." },
+      { "term": "Pipeline (satış hattı)", "meaning": "Açık tüm anlaşmaların aşamalarına göre gruplanmış hali. Her birinin değeri ve beklenen kapanış tarihi yazılır." },
+      { "term": "Stage (aşama)", "meaning": "Bir anlaşmanın geçtiği adım ve bu adıma girmenin net kuralı. Belirsiz aşamalar tahmini işe yaramaz hale getirir." },
+      { "term": "Objection (itiraz)", "meaning": "Alıcının henüz almamak için verdiği neden. Fiyat, zamanlama, güven ve risk en yaygın türler, her birinin cevabı farklıdır." },
+      { "term": "Close (kapanış)", "meaning": "Alıcının belirli bir sonraki adıma, örneğin imzalı siparişe ya da başlangıç tarihi olan bir pilota, razı olduğu an." },
+      { "term": "Win rate (kazanma oranı)", "meaning": "Bir dönemde karara ulaşan anlaşmalardan kazanılanların oranı. Sadece bitmiş anlaşmaları say." },
+      { "term": "Follow-up (takip)", "meaning": "Görüşmeden sonra, konuşulanı, sonraki adımı ve tarihini tekrar eden mesaj." },
+      { "term": "Forecast (tahmin)", "meaning": "Aşamalar ve kazanma oranlarından yola çıkarak bir dönemde kapanacak geliri tahmin etme. Geçen çeyrekte gerçekte kapananla karşılaştır." },
+      { "term": "Champion (şampiyon)", "meaning": "Anlaşmanın başarılı olmasını isteyen ve bunu alıcının şirketindeki başkalarına anlatabilen iç kişi." }
+    ],
+    "start": [
+      "Kazandığın son beş müşteriyi yaz. Her biri için yaşadığı sorunu, ödemeyi kimin yaptığını ve karar vermelerini sağlayanı not et.",
+      "Bu beşine benzeyen elli şirket ya da kişiden oluşan bir liste yap. Her birinde şimdi seninle konuşmak için nedeni olan adı belli bir kişi bul.",
+      "Bu hafta beş keşif görüşmesi yap. Sadece geçmiş olayları sor. Her görüşmeden sonra bir tarihle sonraki adımı yaz ve satış hattını cuma günü gözden geçir."
+    ],
+    "talk": [
+      { "ask": "Bize benzer bir şeyi son alan müşteri hakkında anlat. İlk olarak ne oldu?", "listen": "Tarihleri, sorunu, denedikleri alternatifleri ve evet diyeni içeren belirli bir hikâye." },
+      { "ask": "Geçen çeyrek hangi anlaşmayı kaybettin ve gerçek sebep neydi?", "listen": "Gerçek neden, örneğin bütçe sahibinin olmaması ya da daha ucuz bir rakip. 'Sessizleşti' gibi belirsiz bir cevap değil." },
+      { "ask": "Bir alıcı fiyatın çok yüksek olduğunu söylediğinde ne dersin?", "listen": "Önce sorunun onlara neye mal olduğunu bulan bir soru ve indirimin ne zaman yapılacağına dair net bir kural." }
+    ],
+    "prompt": "Küçük şirketlerde B2B satış ekiplerini eğitmiş bir satış koçusun. Ürünüm: [ne yaptığı, fiyatı, ortalama anlaşma büyüklüğü, tipik alıcının unvanı]. Satış hattımın aşamaları ve her birine girme kuralı: [liste]. Kazandığım son beş anlaşma, sorun, karar verenler ve kararı tetikleyen şey: [notlar]. Kaybettiğim son beş anlaşma ve söylenen neden: [notlar].\n1. Verilerime göre önce hangi alıcılara odaklanmam gerektiğini göster ve bunun hakkında kontrol edemediğin şeyleri belirt.\n2. Geçmiş olaylarla ilgili beş soruluk bir keşif görüşmesi planı yaz. Her biri için iyi bir cevabın nasıl olduğunu anlat.\n3. Muhtemel üç itiraz, her birine cevap ve itirazın gerçek olup olmadığını anlatan soruyu yaz.\nVerdiğin her pratik kural için nereden geldiğini ve kendi anlaşmalarımda nasıl test edebileceğimi söyle. Eksik bir sayı varsa bana sor.",
+    "check": [
+      "Listedeki her alıcıyı gerçek bir kaynakla ve kendi verilerinle karşılaştır. Akla yatkın bir şirket adı, ihtiyacını adlandırabileceğin biri çıkana kadar aday değildir.",
+      "Yapay zekâdan bir tahminin nasıl yapıldığını göstermesini iste. Aşama kuralların ve kazanma oranların yoksa çıkan sayı öngörü değil, temennidir.",
+      "Yapay zekâdan alıcı rolü oynayıp itiraz etmesini iste, sonra en güçlü itirazı gerçek bir alıcıyla dene. Yapay zekâ pazarının neden korktuğunu bilmez."
+    ],
+    "call": "Anlaşma sözleşme, hukuki inceleme ya da uzun bir güvenlik değerlendirmesi gerektirecek kadar büyükse ya da karşılayamayabileceğin bir gelir ya da indirim vaadediyorsan."
+  }
+}

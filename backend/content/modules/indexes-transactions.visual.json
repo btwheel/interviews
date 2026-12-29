@@ -1,0 +1,103 @@
+{
+  "oneLine": "Index the columns a query filters on, read the plan, and name the anomaly a transaction must prevent.",
+  "know": [
+    "A B-tree serves equality and ordered range queries in a few page reads.",
+    "Every index is updated on each write, so extra indexes slow inserts.",
+    "Read Committed does not stop two transactions from reading the same stock and both selling it."
+  ],
+  "learn": [
+    "Put equality columns first and the range column last in a composite index.",
+    "Confirm each index with EXPLAIN ANALYZE, before and after.",
+    "Use a conditional UPDATE when a check and a write must not race.",
+    "Keep external calls outside open transactions."
+  ],
+  "why": {
+    "problem": "Two checkouts read a stock of five, each sells three, and both write back two. Six items are sold from a stock of five, and no error is raised.",
+    "fix": "A conditional update, UPDATE stock SET qty = qty - 3 WHERE qty >= 3, checks the row count. The second checkout updates zero rows and learns the stock is low.",
+    "useWhen": [
+      "A slow query shows a sequential scan in the logs",
+      "Reviewing a migration that adds an index to a large table",
+      "Choosing isolation for a payment or stock update",
+      "Explaining timeouts that come from pool exhaustion"
+    ]
+  },
+  "flow": {
+    "title": "Reading a query plan",
+    "steps": [
+      {
+        "label": "Write the query",
+        "note": "Name the filter, the sort and the limit the request needs",
+        "icon": "code"
+      },
+      {
+        "label": "Plan the path",
+        "note": "The planner estimates rows for each access path and picks the cheapest",
+        "icon": "search"
+      },
+      {
+        "label": "Run EXPLAIN ANALYZE",
+        "note": "Actual rows and buffers replace the guesses and show the real cost",
+        "icon": "chart"
+      },
+      {
+        "label": "Compare estimates",
+        "note": "A large gap usually means stale statistics, so run ANALYZE and check again",
+        "icon": "alert"
+      },
+      {
+        "label": "Confirm the change",
+        "note": "Measure again, and check that writes did not slow down",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Index what the query filters, prove it with the plan, and pick the isolation level by the anomaly you must prevent.",
+  "cheat": [
+    {
+      "q": "How do you choose the column order of a composite index?",
+      "a": "Equality columns go first, then the range column, because a B-tree sorts by the first column and then by the second within it. For WHERE customer_id = ? ORDER BY created_at, an index on customer_id then created_at serves the filter and the sort together. I confirm it with EXPLAIN ANALYZE."
+    },
+    {
+      "q": "Why does an index slow down writes?",
+      "a": "Every index on a table is updated on each insert, and on an update to an indexed column. So each index adds write work. I add one only when a measured query needs it, and I check for indexes that nothing scans."
+    },
+    {
+      "q": "What does Serializable add over Repeatable Read?",
+      "a": "Repeatable Read gives one snapshot for the whole transaction, but two transactions can still each check a rule and both write, which is write skew. Serializable detects that and aborts one, so the app must retry. I choose it when the rule matters and retries stay affordable."
+    },
+    {
+      "q": "Why does an open transaction make a table grow?",
+      "a": "Vacuum can only remove dead row versions that no open snapshot can still see. A transaction that stays idle, often while it waits on an external call, pins an old snapshot. The table then grows. I keep external calls out of the transaction and set idle_in_transaction_session_timeout."
+    },
+    {
+      "q": "A request holds a database connection while it calls a payment service. What goes wrong?",
+      "a": "The connection stays checked out while the request waits, so the pool empties even when the database is idle. Requests then time out waiting for a connection. I would move the call out of the transaction, shorten the hold, and set a wait timeout on the pool."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "DB Indexing in System Design Interviews - B-tree, Geospatial, Inverted Index, and more!",
+      "url": "https://www.youtube.com/watch?v=BHCSL_ZifI0",
+      "source": "Hello Interview",
+      "why": "Index types as they come up in a system design interview, starting with the B-tree.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Use The Index, Luke",
+      "url": "https://use-the-index-luke.com/",
+      "source": "Markus Winand",
+      "why": "A free guide to SQL indexes with concrete plans, including why column order and the leftmost-prefix rule matter.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "source": "PostgreSQL docs",
+      "why": "The official definition of each isolation level in PostgreSQL, with the anomalies each one allows.",
+      "level": "deeper"
+    }
+  ]
+}

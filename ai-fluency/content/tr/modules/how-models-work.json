@@ -1,0 +1,245 @@
+{
+  "id": "how-models-work",
+  "summary": "Bir dil modelinin token'ları nasıl okuduğu, neden unuttuğu ve uydurduğu ve aynı prompt'un neden farklı cevaplar verebildiği.",
+  "signal": "Davranışı mekanizmalarla açıklarsın: context window, örnekleme ve eğitim kesim tarihi gibi. Modeli asla bir veritabanı ya da kontrolünü yapmış bir meslektaş gibi görmezsin.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "Bir model token'ları okur ve yazar; token'lar çoğu zaman bir kelimenin parçası olan metin parçalarıdır. Bu yüzden limitler ve fiyatlar sayfa değil token sayar.",
+      "Modelin tek bir istekte kullanabildiği her şey context window'un içine sığmalıdır; bu pencerenin dışındaki metin görülmez.",
+      "Eğitim verisi bir kesim tarihinde biter; bu yüzden bir araç onları sağlamadıkça yeni yasalar, fiyatlar ve sürümler bilinmez.",
+      "Her çıktı token'ı bir olasılık dağılımından seçilir; bu yüzden aynı prompt farklı ifadeler ya da farklı sonuçlar üretebilir.",
+      "Kendinden emin bir cevap kanıt değildir, çünkü model olası metni üretir ve yazarken bir veritabanını kontrol etmez.",
+      "Muhakeme modelleri, son cevaptan önce ara adımlar için ekstra token harcar; bu çok adımlı görevlere yardımcı olur, ama süre ve maliyet ekler."
+    ],
+    "explain": [
+      "Uzun bir sohbet neden erken talimatları kaybeder ve bunu yeniden ifade etmek ya da yeniden başlamak neden düzeltir.",
+      "Rastgeleliğin düşük olması neden tekrarlanabilir çıktı verir, ama yanlış bir gerçeği neden doğru yapamaz.",
+      "Kaynak istemek neden kaynak yaratmaz ve bir geri getirme aracı neyi değiştirir.",
+      "Bir muhakeme modelinin maliyetine ne zaman değer, standart bir model ne zaman yeterlidir."
+    ],
+    "lookup": [
+      "Her modelin context window boyutu; her yeni sürümle değişir.",
+      "Token başına güncel fiyatlar; bunlar sık değişir.",
+      "Her model ailesinin hangi tokenizer'ı kullandığı ve İngilizce dışındaki dillerde metni nasıl böldüğü.",
+      "Her modelin eğitim kesim tarihi."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Context windows",
+      "why": "Sınır, bir modelin neyi görebileceğine karar verir ve en çok uzun belgelerde önemlidir.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source": "Anthropic docs"
+    },
+    {
+      "topic": "Muhakeme modelleri",
+      "why": "Ekstra muhakeme token'larının ne zaman yardımcı olduğunu ve nasıl faturalandırıldığını açıklar.",
+      "url": "https://platform.openai.com/docs/guides/reasoning",
+      "source": "OpenAI docs"
+    },
+    {
+      "topic": "Metnin token'lara nasıl bölündüğü",
+      "why": "Kendi cümlelerini yapıştır ve bölünmenin nerede olduğunu izle. Bu, sezgiyi hızla kazandırır.",
+      "url": "https://platform.openai.com/tokenizer",
+      "source": "OpenAI"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "token",
+      "meaning": "Bir modelin okuduğu ve yazdığı, çoğu zaman bir kelimenin parçası olan metin birimi.",
+      "say": "Sözleşme uzun, bu yüzden benim için token sayısı sayfa sayısından daha önemli."
+    },
+    {
+      "term": "context window",
+      "meaning": "Bir modelin tek bir istekte, yanıtı dahil, kullanabildiği toplam metin.",
+      "say": "Önceki ek context window'un dışında kaldı, bu yüzden model o maddeyi hiç görmedi."
+    },
+    {
+      "term": "training cutoff",
+      "meaning": "Modelin eğitim verisinin olmadığı tarih.",
+      "say": "Kesim tarihi değişiklikten önceydi, bu yüzden yeni metni yapıştırdım ve yalnızca o metin için cevap istedim."
+    },
+    {
+      "term": "sampling",
+      "meaning": "Modelin atadığı olasılıklardan bir sonraki token'ı seçmek.",
+      "say": "Örnekleme, aynı prompt'un iki çalıştırmasının neden ifadede farklılaştığını açıklar."
+    },
+    {
+      "term": "temperature",
+      "meaning": "Örnekleme değişkenliğini kontrol eden bir ayar.",
+      "say": "Alan adlarının tüm parti boyunca aynı kalması için sıcaklığı düşürdüm."
+    },
+    {
+      "term": "hallucination",
+      "meaning": "Akıcı ama yanlış bir şey söyleyen bir çıktı; çoğu zaman uydurulmuş bir kaynak.",
+      "say": "Atıf gerçek görünüyordu, ama bir halüsinasyondu; bu yüzden kullanmadan önce resmi veritabanını kontrol ettim."
+    },
+    {
+      "term": "reasoning model",
+      "meaning": "Cevaplamadan önce ara adımlar için ekstra token harcayan bir model.",
+      "say": "Bir muhakeme modeli çok adımlı bütçe için uygundur, ama tek satırlık bir yeniden yazım için israftır."
+    },
+    {
+      "term": "multimodal input",
+      "meaning": "Modelin okumadan önce dönüştürdüğü, metin dışındaki girdi; örneğin görüntüler, taramalar ya da grafikler.",
+      "say": "Grafik metni küçüktü, bu yüzden model eksen etiketlerini yanlış okumuş olabilir."
+    },
+    {
+      "term": "system prompt",
+      "meaning": "Ürünün ya da geliştiricinin mesajlarından önce modele verdiği kalıcı talimatlar.",
+      "say": "Sistem prompt'u tonu belirler, benim mesajım ise görevi ekler."
+    },
+    {
+      "term": "grounding",
+      "meaning": "Bir cevabı, kontrol edilebilmesi için sağladığın ya da geri getirilen bir kaynağa bağlamak.",
+      "say": "Grounding istedim, bu yüzden her rakam yapıştırdığım tablodaki bir satıra işaret etmek zorunda."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir satın alma incelemesi için 90 sayfalık bir tedarikçi sözleşmesini özetlemesini modelden istiyorsun. Bunu, bu sabah farklı bir tedarikçiyi tartıştığın aynı sohbette yapmayı planlıyorsun.",
+    "context": [
+      "Tam sözleşme ya da kapsanmasını istediğin sayfa aralığı",
+      "Yapıştırmada eksik olduğunu bildiğin maddeler",
+      "Önceki tartışmanın göz ardı edilmesi mi, yoksa yeni bir sohbet mi başlatılması gerektiği",
+      "Yenileme, sorumluluk ve fesih gibi inceleme sorusu",
+      "Sözleşmenin imzalandığı tarih ve geçerli hukuk"
+    ],
+    "weak": "Bu tedarikçi sözleşmesini benim için özetle.",
+    "strong": "Yalnızca aşağıda yapıştırılan sözleşme metnini, bir satın alma incelemesi için özetle. Bu sohbette daha önce başka bir tedarikçi hakkında konuştuğumuz her şeyi yok say.\n\nYapıştırılan metin, mart ayında imzalanmış 90 sayfalık bir hizmet sözleşmesinin 1-30 ve 88-90. sayfalarıdır. 31-87. sayfalar dahil değildir, bu yüzden ne içerdiklerini tahmin etme.\n\nGörevler:\n1. Yenileme ve fesih şartları, madde numaralarıyla.\n2. Sorumluluk tavanları ve istisnalar, madde numaralarıyla.\n3. Yapıştırılan metinde, yapıştırmadığım bir sayfaya bağlı olan her şey.\n\nÇıktı: Konu, Madde, Özet ve Eksik bağlam sütunlarından oluşan bir tablo; ardından ekip lideri için 120 kelimenin altında bir paragraf.\n\nCevap vermeden önce, alıntıladığın her madde numarasının yapıştırılan metinde geçtiğini kontrol et. Geçmiyorsa, 'bulunamadı' yaz ve özetten çıkar.",
+    "why": [
+      "Modele diğer tedarikçiyi yok saymasını söylemek, karışmaya yol açabilecek ilgisiz bir konuyu kaldırır.",
+      "Sayfa listesi modelin neyi görebildiğini belirtir; böylece 31-87. sayfaları okumuş gibi davranamaz.",
+      "Madde numaraları saniyeler içinde kontrol edilebilir; bu da çıktıyı doğrulanabilir bir kanıta dönüştürür.",
+      "Son kontrol, modelin cevap vermeden önce kendi alıntılarını yapıştırılan metne karşı test etmesini sağlar."
+    ],
+    "checks": [
+      "Modele hangi sayfa ya da bölümlere gerçekten sahip olduğunu söyledin mi?",
+      "İlgisiz önceki malzemeyi yok saymasını söyledin mi, ya da yeni bir sohbet başlattın mı?",
+      "Yalnızca 'özetle' kelimesini değil, inceleme sorusunu adlandırdın mı?",
+      "Her iddia için bir referans, örneğin bir madde numarası, istedin mi?",
+      "Bir madde eksik olduğunda ne yazılacağını söyledin mi?",
+      "Eksik bağlam için bir sütun dahil olmak üzere çıktı biçimini belirttin mi?"
+    ],
+    "verify": [
+      "Orijinal PDF'yi aç ve modelin alıntıladığı her madde numarasını bul.",
+      "Modelin kapsadığı sayfaları, yapıştırdığın sayfa listesiyle karşılaştır.",
+      "Kimse ona güvenmeden önce, ekibindeki avukattan sorumluluk satırını okumasını iste.",
+      "Aynı prompt'u yeni bir sohbette çalıştır ve kelimelere değil madde numaralarına bak."
+    ],
+    "human": [
+      "Bir maddenin kabul edilebilir bir risk olup olmadığı. Hukuk ekibi karar verir, özet değil.",
+      "İmzalamak ya da yeniden müzakere etmek; bu, modelin göremediği bir tedarikçi ilişkisine bağlıdır.",
+      "Ne yapıştırılacağı. Neyin gizli olduğuna ve sözleşmenin bir AI aracına girip giremeyeceğine sen karar verirsin."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir modelin aynı anda görebildiği metin miktarı",
+      "how": "Context window sayfasını oku ve kullandığın model için sınırı not et.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source": "Anthropic docs"
+    },
+    {
+      "need": "Bir token nedir, canlı örneklerle",
+      "how": "Bir cümleyi tokenizer'a yapıştır ve nerede bölündüğünü izle.",
+      "url": "https://platform.openai.com/tokenizer",
+      "source": "OpenAI"
+    },
+    {
+      "need": "Bir muhakeme modeli token'larını nasıl harcar",
+      "how": "Muhakeme rehberini oku ve ekstra token'ların nasıl sayıldığını not et.",
+      "url": "https://platform.openai.com/docs/guides/reasoning",
+      "source": "OpenAI docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Token nedir ve iş kullanıcısı için neden önemlidir?",
+      "level": "junior",
+      "listening": "Teknik bir birimi limitlere, maliyete ve modelin neyi görebileceğine bağlarsın.",
+      "answer": "Token, modelin okuduğu ve yazdığı bir metin parçasıdır; çoğu zaman bir kelimenin parçasıdır. İki pratik nedenden dolayı önemlidir. Her modelin token cinsinden ölçülen bir context window'u vardır; bu yüzden uzun bir sözleşme sığmayabilir ve sığmayan kısım modele hiç ulaşmaz. Birçok ürün de kullanımı token'a göre fiyatlandırır; bu yüzden uzun bir prompt ve uzun bir cevap daha pahalıya gelir. Sayım dillere ve biçimlere göre değişir, bu yüzden aynı anlam bir dilde diğerinden daha fazla token alabilir. Büyük bir belge yapıştırmadan önce boyutunu sınıra karşı kontrol ederim. Sınıra yakınsa bölümlere ayırırım. Ayrıca ihtiyacım olmayan malzemeyi çıkarırım; çünkü alakasız metin, önemli metinle aynı pencereyi kullanır.",
+      "followups": [
+        "Bir belgenin pencereye sığıp sığmadığını nasıl anlarsın?",
+        "Aynı anlam iki dilde neden farklı miktarda maliyet olabilir?"
+      ],
+      "redflags": [
+        "Bir token'ın her zaman tek bir kelime olduğunu sanır.",
+        "Modelin dosya ne kadar büyük olursa olsun tüm dosyayı okuduğunu söyler."
+      ]
+    },
+    {
+      "q": "Aynı model, iki farklı günde aynı soruya neden iki farklı cevap verdi?",
+      "level": "mid",
+      "listening": "Değişkenliği örnekleme ve durumla açıklarsın; modeli suçlamadan önce girdileri kontrol edersin.",
+      "answer": "Model cevabını token token yazar ve her token bir olasılık dağılımından örneklenir. Girdideki küçük bir değişiklik ya da örneklemenin rastgeleliği cevabı farklı bir yola taşıyabilir; bu yüzden ifade ve bazen sonuç değişir. Ürün, dün ile bugün arasında modeli ya da sistem talimatlarını da değiştirmiş olabilir. Beğendiğim cevabı seçmem. Önce sorunun, eklerin ve konuşma geçmişinin aynı olup olmadığını kontrol ederim. Fark önemliyse görevi daha tekrarlanabilir kılarım: ürünün izin verdiği yerde rastgeleliği düşürür, çıktı biçimini sabitler ve sonucu kaynağa karşı kontrol ederim. Cevap yine de kayarsa, soru muhtemelen belirsizdir ve onu yeniden yazarım.",
+      "followups": [
+        "Sonuç yerine ne zaman değişkenlik istersin?",
+        "Bir sonucun kararlı olup olmadığını nasıl test edersin?"
+      ],
+      "redflags": [
+        "Girdileri kontrol etmeden tek bir cevabı doğru sayar.",
+        "Modelin dünkü konuşmayı hatırladığını söyler."
+      ]
+    },
+    {
+      "q": "Bir model, var olmayan kendinden emin bir hukuki atıf veriyor. Hatayı nasıl açıklarsın ve süreçte neyi değiştirirsin?",
+      "level": "senior",
+      "listening": "Mekanizmayı adlandırır ve yalnızca prompt'u değil, süreci değiştirirsin.",
+      "answer": "Model davayı aramadı. Soru için olası olan bir atıfın biçimine sahip metin üretti. Bu bir halüsinasyondur ve nadir bir hata değildir; üretim sürecinden kaynaklanır, bu yüzden dikkatli bir prompt onu ortadan kaldırmaz. Çözüm süreçtedir. Kaynağı ben sağlarım, örneğin yapıştırdığım bir karar ya da geri getirilmiş bir pasaj, ve bulabileceğim alıntılar isterim. Her atıf, kimse ona güvenmeden önce resmi veritabanında kontrol edilir. Yüksek riskli işlerde, alanı bilen biri sonucu ayrıca gözden geçirir. Bedeli zamandır. Doğrulama, taslak yazmaktan yavaştır; ama bir dilekçedeki uydurulmuş bir atıfın maliyeti, kazanılan dakikalardan çok daha fazladır.",
+      "followups": [
+        "Dava hukuku için bir geri getirme adımını nasıl tasarlarsın?",
+        "Ekibinizde son belgeyi kim onaylar?"
+      ],
+      "redflags": [
+        "Kötü soru sorduğu için kullanıcıyı suçlar.",
+        "Yeni modellerin halüsinasyon yapmadığını söyler."
+      ]
+    },
+    {
+      "q": "Bir muhakeme modelini standart bir modele ne zaman tercih edersin?",
+      "level": "mid",
+      "listening": "Maliyeti ve süreyi ölçülmüş bir kazançla tartarsın.",
+      "answer": "Görevde birbirine bağlı birkaç adım olduğunda, erken bir hatanın sonrakileri bozduğu durumlarda bir muhakeme modelini seçerim. Bağlantılı varsayımlı çok senaryolu bir bütçe buna örnektir; birçok kısıtı aynı anda sağlaması gereken bir plan da öyledir. Ekstra token'lar süre ve maliyet ekler ve cevabı her zaman iyileştirmez. Kısa bir yeniden yazım, tek sayfalık bir özet ya da seçenek listesi için standart model daha hızlıdır ve genellikle eşdeğerdir; bu yüzden ekstra maliyet bir şey kazandırmaz. Küçük bir örneklemle karar veririm. Zor vakaları önce standart modelde çalıştırırım. Aynı hatayı yaparsa, bir muhakeme modeli deneyip sonucu ve maliyeti karşılaştırırım. Daha uzun bir cevap kendiliğinden daha iyi değildir, bu yüzden sonucu yine de doğrularım.",
+      "followups": [
+        "Muhakeme modelinin değip değmediğini nasıl ölçersin?",
+        "Zor bir görev için bile muhakeme modelinden kaçınmana ne neden olurdu?"
+      ],
+      "redflags": [
+        "Her görev için en pahalı modeli kullanır.",
+        "Görünür muhakemenin her zaman doğru olduğuna inanır."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Context windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source": "Anthropic docs",
+      "why": "Bir modelin görebildiği sınır, modeli çalıştıran satıcı tarafından açıklanır."
+    },
+    {
+      "kind": "docs",
+      "title": "Tokenizer",
+      "url": "https://platform.openai.com/tokenizer",
+      "source": "OpenAI",
+      "why": "Kendi metninin token'lara nasıl bölündüğünü görebileceğin güvenli bir yer."
+    },
+    {
+      "kind": "docs",
+      "title": "Reasoning models",
+      "url": "https://platform.openai.com/docs/guides/reasoning",
+      "source": "OpenAI docs",
+      "why": "Ekstra muhakemenin ne zaman yardımcı olduğu ve token'larının nasıl sayıldığı."
+    },
+    {
+      "kind": "repo",
+      "title": "Prompt Engineering Guide",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "source": "GitHub",
+      "why": "Modeller nasıl davranır ve nasıl prompt'lanır üzerine açık bir referans."
+    }
+  ]
+}

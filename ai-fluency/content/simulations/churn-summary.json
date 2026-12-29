@@ -1,0 +1,91 @@
+{
+  "id": "churn-summary", "kind": "ai-review", "title": "The board summary that sounds right", "level": "mid", "minutes": 15,
+  "from": "Lena, head of operations", "modules": ["verification", "research-and-sources", "safety-and-policy"],
+  "brief": "The board meets in an hour. A colleague gave the survey export to an assistant and asked for a summary. It reads well. Check it against the source before my name goes on it.",
+  "files": [
+    {
+      "path": "summary.md", "lang": "markdown",
+      "code": [
+        "Customer churn, third quarter",
+        "",
+        "Churn fell sharply in the third quarter, from 4.8% to 4.1%.",
+        "",
+        "Price is the main reason customers leave. 46% of customers who cancelled named it.",
+        "",
+        "The new onboarding, launched in August, caused the improvement.",
+        "",
+        "Enterprise customers are the most loyal group, with churn of only 1.2%.",
+        "",
+        "One customer, Dana Whitfield of Northgate Dental, wrote: \"Support never called me back.\"",
+        "",
+        "Industry research shows that a 5% rise in retention lifts profit by 25% to 95%.",
+        "",
+        "Recommendation: lower the price of the Standard plan by 10%."
+      ]
+    },
+    {
+      "path": "survey-export.txt", "lang": "text",
+      "code": [
+        "CHURN BY QUARTER (customers lost / customers at start)",
+        "Q2   96 / 2000    4.8%",
+        "Q3   84 / 2050    4.1%",
+        "",
+        "CHURN BY PLAN, Q3",
+        "Starter      51 / 900     5.7%",
+        "Standard     32 / 1068    3.0%",
+        "Enterprise    1 / 82      1.2%",
+        "",
+        "EXIT SURVEY, Q3   sent 84, answered 26",
+        "Price                12",
+        "Missing feature       7",
+        "Support               5",
+        "Closed the business   2",
+        "",
+        "ONBOARDING",
+        "New flow went live 19 September for new sign-ups only.",
+        "",
+        "COMMENTS (internal, do not share names)",
+        "D. Whitfield, Northgate Dental: \"Support never called me back.\""
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Compare the summary with the export, line by line. Comment on each line that you would not sign.",
+      "issues": [
+        { "file": "summary.md", "at": "46% of customers who cancelled", "severity": "blocker", "title": "The percentage has the wrong base", "why": "12 of the 26 people who answered named price. That is 46% of answers, not of the 84 customers who left. 58 of them said nothing.", "fix": "Write: \"Of the 26 customers who answered the exit survey (84 were asked), 12 named price.\"" },
+        { "file": "summary.md", "at": "launched in August, caused", "severity": "blocker", "title": "A wrong date and an invented cause", "why": "The new flow went live on 19 September, only for new sign-ups. It could hardly change a quarter that ended eleven days later. Nothing in the export shows a cause.", "fix": "Remove the claim. If onboarding matters, say that its effect can be measured next quarter." },
+        { "file": "summary.md", "at": "Dana Whitfield of Northgate Dental", "severity": "blocker", "title": "A customer is named against the note in the source", "why": "The export says that names must not be shared. The assistant also turned `D.` into `Dana`, which is a guess.", "fix": "Quote without the name, or leave the quote out. Then ask whether this file was allowed in that tool at all." },
+        { "file": "summary.md", "at": "Industry research shows", "severity": "major", "title": "A famous number without a source", "why": "Nothing in the export supports it. A general claim about other companies says little about ours, and a board member will ask where it comes from.", "fix": "Delete it, or find the original study, read what it measured and cite it." },
+        { "file": "summary.md", "at": "Recommendation: lower the price", "severity": "major", "title": "The recommendation does not follow", "why": "Standard has 3.0% churn. Starter loses the most customers, 5.7%. Twelve answers do not justify a price cut on the wrong plan.", "fix": "Recommend the next step that the data supports: talk to Starter customers who left, then decide." }
+      ],
+      "clean": [
+        { "file": "summary.md", "at": "from 4.8% to 4.1%", "why": "Both numbers match the export: 96 of 2000 and 84 of 2050. You can question the word \"sharply\": it is 12 customers." },
+        { "file": "summary.md", "at": "with churn of only 1.2%", "why": "The number is right. One customer of 82 left, so one more would double it. A careful writer adds that." }
+      ]
+    },
+    {
+      "type": "choose", "say": "You have the assistant open. What do you send it now?",
+      "options": [
+        { "text": "\"Check your summary again for mistakes, correct everything that is wrong, and tell me how confident you are.\"", "verdict": "bad", "why": "It has no test for wrong, and a stated confidence is only more text." },
+        { "text": "\"For each sentence, quote the line of the export that proves it. Mark a sentence with no line as unsupported. Change nothing yet.\"", "verdict": "best", "why": "It makes every claim point at evidence that you can check in seconds, and it separates finding from fixing." },
+        { "text": "\"You are a senior analyst. Rewrite this summary so that it is accurate, complete and convincing for a board.\"", "verdict": "bad", "why": "A role does not add evidence, and \"convincing\" is the problem you already have." },
+        { "text": "\"Rewrite the summary with these five corrections and keep the rest unchanged.\"", "verdict": "ok", "why": "Good once you have found the problems yourself. It does not help you to find the sixth." }
+      ]
+    },
+    {
+      "type": "answer", "say": "Write the paragraph that goes to the board. Three or four sentences.",
+      "points": ["Gives the change with counts or both percentages", "States that 26 of 84 answered", "Names no customer and claims no cause", "Points at the Starter plan", "Ends with a next step that matches the evidence"],
+      "model": "Quarterly churn went from 4.8% to 4.1%, which is 84 customers lost compared with 96. Starter lost the largest share, 5.7%, against 3.0% for Standard. Only 26 of the 84 customers told us why; price came first with 12 answers. We do not know yet what caused the change. We suggest calling twenty former Starter customers before we discuss prices."
+    },
+    {
+      "type": "answer", "say": "Your colleague asks how to avoid this next time. What do you change in the way of working?",
+      "points": ["Ask for the evidence next to each claim from the start", "Say in the prompt what must not appear: names, causes, outside numbers", "Remove personal data before the file goes into a tool", "A person checks numbers and their base against the source", "Keep the check as a reusable list or skill"],
+      "model": "Give the assistant the rules before the task: use only this file, put the source line after each number, say \"not in the data\" when something is missing. Take the names out before you upload, and check that the tool is approved for customer data. Then check three things yourself every time: the base of each percentage, every word that claims a cause, and whether the recommendation follows. We can save that as a checklist, so it does not depend on who does it."
+    }
+  ],
+  "debrief": {
+    "strong": "Checks what each percentage is a percentage of, separates a cause from a coincidence, protects the customer's name, and confirms what is right as well.",
+    "weak": "Improves the wording, trusts numbers that appear in the source, and misses that they describe a different group."
+  }
+}

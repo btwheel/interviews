@@ -1,0 +1,96 @@
+{
+  "oneLine": "Sabit bir ilk teklif, yedeklerle ve yazılı bir bitişle desteklenmiş, tek kişinin küçük bir işi yürütmesinin yoludur.",
+  "know": [
+    "Alıcı, genel becerine değil, kontrol edebileceği sabit bir sonuç için öder.",
+    "Güven, alıcının kontrol edebileceği küçük adımlardan ve adıyla anılan sonuçlardan büyür.",
+    "Tek başına çalıştırdığın bir sistem erişim, yedekler ve yazılı bir bitiş tarihi gerektirir."
+  ],
+  "learn": [
+    "Tek girdi, tek çıktı ve tek devirle bir ilk teklif yaz.",
+    "Git veya dur anlamına gelen bir sonuçla ücretli bir pilot çalıştır.",
+    "Üç kopya tut, iki farklı ortam türünde, bir kopyası kurum dışında ve geri yükleme testlerini yap.",
+    "Sahip olduğun erişimi ve müşterinin sahip olduğu erişimi açıkça yaz.",
+    "Müşteri görmeden önce her YZ iddiasını bir kaynakla karşılaştır."
+  ],
+  "why": {
+    "problem": "Bir firma her şey için yardım ister. Sen evet dersin, geç teslim edersin ve hastalandığında sistem durur, kimse şifreleri bilmez.",
+    "fix": "Sabit bir teklif, yazılı bir destek penceresi ve bir runbook. Alıcı ne alacağını bilir, sen meşgul ya da uzakta olsan da sistem çalışmaya devam eder.",
+    "useWhen": [
+      "Backend becerin için ilk müşteri seçmek",
+      "Tek bir ofis için ilk teklif yazmak",
+      "Başkasının kurduğu bir sistemi devralmak",
+      "Desteğin ne zaman biteceğine karar vermek"
+    ]
+  },
+  "flow": {
+    "title": "İlk görüşmeden devre kadar",
+    "steps": [
+      {
+        "label": "Dinle",
+        "note": "Alıcının son manuel adımını ve bunun onlara maliyetini öğren",
+        "icon": "user"
+      },
+      {
+        "label": "Teklif",
+        "note": "Tek sabit kapsam, yazılı bir bitiş ve bir destek penceresi",
+        "icon": "doc"
+      },
+      {
+        "label": "Pilot",
+        "note": "Gerçek dosyalar üzerinde ücretli bir deneme, git veya dur anlamına gelen bir sonuçla",
+        "icon": "check"
+      },
+      {
+        "label": "Çalıştır",
+        "note": "Yedekler, geri yükleme testleri ve yabancı birinin izleyebileceği bir runbook",
+        "icon": "server"
+      },
+      {
+        "label": "Devret",
+        "note": "Müşteri hesapları devralır, senin erişimin biter",
+        "icon": "lock"
+      }
+    ]
+  },
+  "remember": "Kanıtlayabildiğin tek bir sonucu sat ve sen orada olmadığında da çalışır tut.",
+  "cheat": [
+    {
+      "q": "Yerel bir firmaya yapacağın ilk teklif ne olurdu?",
+      "a": "Tek girdi ve tek çıktılı bir iş akışı, gerçek dosyalarda ücretli bir pilot, yazılı bir devir ve bir destek penceresi. Alıcı işi kontrol edebilir, reddedebilir ya da net bir kapsam içinde değişiklik isteyebilir. Pilot işin tekrarlanabilir olduğunu gösterene kadar daha büyük bir teklif beklemeli."
+    },
+    {
+      "q": "Daha önce yazılım satın almamış bir alıcıyla nasıl güven kurarsın?",
+      "a": "Önce son manuel adımlarını sorarım, sonra sonucu kendi işlerinin yanına koyarım. Her fark açıklanır. Otomasyonun nerede güvenilmez olduğunu söylerim ve onlara arayabilecekleri bir kişi veririm. Referans, sonuçtan önce değil sonradan gelir."
+    },
+    {
+      "q": "Sistemi desteklemeyi bıraktığında ne olur?",
+      "a": "Sözleşme desteğin ne zaman biteceğini ve ne kadar önceden haber verileceğini yazar. Bu tarihten önce hesapları, alan adını, yedekleri ve bir runbook'u devreder, kendi erişimimi kaldırırım. Müşteri sistemi tutabilir ya da değiştirebilir."
+    },
+    {
+      "q": "YZ işletmeye nerede yardım eder, nerede başarısız olur?",
+      "a": "Teklif, kontrol listesi ve test soruları taslağını hızlıca hazırlamaya yardım eder. Bir yasayı, fiyatı ya da özelliği güvenle ifade ettiğinde başarısız olur. Anthropic'in rehberine göre teknikler halüsinasyonları azaltır ama ortadan kaldırmaz, bu yüzden müşteri görmeden her iddia bir kaynakla kontrol edilir."
+    },
+    {
+      "q": "Yalnızca sen çalıştırdığın bir sistemi nasıl yedeklersin?",
+      "a": "3-2-1 kuralını uygularım: önemli verinin üç kopyası, iki tür depolama ortamı ve bir kopyası kurum dışında. CISA yedek bütünlüğünü doğrulamak için planlı kurtarma testleri önerdiği için bir kopyayı belirli aralıklarla geri yükleyip çalıştığını kanıtlarım."
+    }
+  ],
+  "media": [
+    {
+      "kind": "interactive",
+      "title": "Back Up Business Data",
+      "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
+      "source": "CISA",
+      "why": "Küçük işletmeler için yazılmış, 3-2-1 kuralı ve geri yüklemeleri test etme önerisi.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Reduce hallucinations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "source": "Anthropic documentation",
+      "why": "Bir asistanın iddialarının neden kontrol edilmesi gerektiği ve hata oranını hangi tekniklerin düşürdüğü.",
+      "level": "deeper"
+    }
+  ]
+}

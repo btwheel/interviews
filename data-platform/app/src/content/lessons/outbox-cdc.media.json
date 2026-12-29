@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "kind": "video",
+      "title": "What is the Dual Write Problem? | Designing Event-Driven Microservices",
+      "url": "https://www.youtube.com/watch?v=FpLXCBr7ucA",
+      "source": "Confluent",
+      "why": "Shows with diagrams how saving to a database and sending to Kafka can fail halfway.",
+      "minutes": 6,
+      "level": "start"
+    },
+    {
+      "kind": "video",
+      "title": "What is the Transactional Outbox Pattern? | Designing Event-Driven Microservices",
+      "url": "https://www.youtube.com/watch?v=5YLpjPmsPCA",
+      "source": "Confluent",
+      "why": "See how one transaction writes the business row and the event row, and a relay sends the event later.",
+      "minutes": 6,
+      "level": "start"
+    },
+    {
+      "kind": "video",
+      "title": "Debezium - Change Data Capture Made Easy",
+      "url": "https://www.youtube.com/watch?v=6VbRlQ0rL3I",
+      "source": "Jordan has no life",
+      "why": "Explains how Debezium reads the database log and publishes changes to Kafka.",
+      "minutes": 15,
+      "level": "deeper"
+    },
+    {
+      "kind": "video",
+      "title": "Stream your PostgreSQL changes into Kafka with Debezium",
+      "url": "https://www.youtube.com/watch?v=YZRHqRznO-o",
+      "source": "Irtiza Hafiz",
+      "why": "A hands-on demo of PostgreSQL, the WAL and a Debezium connector sending rows to Kafka.",
+      "minutes": 13,
+      "level": "deeper"
+    },
+    {
+      "kind": "docs",
+      "title": "Pattern: Transactional outbox",
+      "url": "https://microservices.io/patterns/data/transactional-outbox",
+      "source": "microservices.io",
+      "why": "A clear diagram and the trade-offs of the outbox pattern in one page.",
+      "level": "start"
+    },
+    {
+      "kind": "docs",
+      "title": "Pattern: Transaction log tailing",
+      "url": "https://microservices.io/patterns/data/transaction-log-tailing.html",
+      "source": "microservices.io",
+      "why": "Explains the relay that reads the database log, and why duplicates can still happen.",
+      "level": "deeper"
+    },
+    {
+      "kind": "docs",
+      "title": "Outbox Event Router",
+      "url": "https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html",
+      "source": "Debezium docs",
+      "why": "The official reference for the EventRouter that sends each outbox row to a topic.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "why": {
+    "problem": "Without this, a duplicate open from a second device is counted twice. A campaign with little traffic may never get the record that closes its window, so its counts are never sent.",
+    "fix": "Kafka Streams keeps state in local stores and joins each event with campaign and contact data. Dedup drops repeat events, and each window's count is sent once, when it is complete.",
+    "useWhen": [
+      "Deduplicating events that can arrive twice",
+      "Joining a stream with reference data such as campaigns",
+      "Counting events per hour or per window",
+      "Sending a result when a key goes quiet"
+    ]
+  },
+  "picture": {
+    "title": "How a push notification event flows",
+    "steps": [
+      {
+        "label": "Send, not-send, open",
+        "note": "Three source topics merge into one join topic.",
+        "icon": "queue"
+      },
+      {
+        "label": "Dedup with window store",
+        "note": "Repeat events are dropped. The store keeps 1440 minutes.",
+        "icon": "db"
+      },
+      {
+        "label": "Join campaign table",
+        "note": "The event is re-keyed by campaign id and joined to campaign data.",
+        "icon": "cache"
+      },
+      {
+        "label": "Title present?",
+        "note": "Yes: join contact data. No: retry through the join topic.",
+        "icon": "warn"
+      },
+      {
+        "label": "Write final topic",
+        "note": "The enriched result goes to the final topic.",
+        "icon": "stream"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A window count is like a bank teller's daily total",
+    "text": "A teller adds up the day's deposits and reports one total at closing time, not after each deposit. The analogy stops working because a teller can wait for a late deposit, while a stream only moves its clock forward when new records arrive.",
+    "icon": "clock"
+  },
+  "cheat": [
+    {
+      "q": "What is the difference between a KStream and a KTable?",
+      "a": "A KStream is a list of facts, and each record stands alone. A KTable keeps the latest value per key, and a null value deletes the key. Pick the type by what a record means."
+    },
+    {
+      "q": "Why does a window result not appear for a quiet key?",
+      "a": "Stream time moves only when new records arrive. Suppress.untilWindowCloses waits for stream time to pass the window end plus grace. Use a wall-clock punctuation when output must not wait for traffic."
+    },
+    {
+      "q": "What happens when a stream-table join finds no table row?",
+      "a": "It returns null, and nothing fails. Handle the null with a retry path or a buffer, and count null joins as a metric."
+    },
+    {
+      "q": "What is stream time?",
+      "a": "Stream time is the largest event time a task has seen. It never goes down, and window closing depends on it."
+    },
+    {
+      "q": "How does a state store recover after a crash?",
+      "a": "Kafka Streams rebuilds the store by replaying its changelog topic. A checkpoint lets it resume from the last saved position. Standby replicas keep a warm copy and shorten the wait."
+    },
+    {
+      "q": "How do you count the work per thread?",
+      "a": "Count tasks, not topics times partitions. Each sub-topology has as many tasks as its source partitions. Run topology.describe() to list the sub-topologies, then divide the tasks across threads."
+    },
+    {
+      "q": "Is Kafka Streams end-to-end exactly-once?",
+      "a": "No. exactly_once_v2 covers Kafka writes only. A database sink needs idempotent upserts keyed by the event id."
+    }
+  ],
+  "remember": "Records are facts or latest values, and time moves only when new records arrive."
+}

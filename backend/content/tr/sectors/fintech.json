@@ -1,0 +1,333 @@
+{
+  "id": "fintech",
+  "title": "Fintech",
+  "summary": "Defterler, ödemeler ve kartlar. Her tutar yıllar sonra kuruşu kuruşuna açıklanabilmelidir.",
+  "different": [
+    {
+      "what": "Bakiye bir sonuçtur, bir kolon değildir",
+      "code": "Hesaplar arasında toplamı sıfır eden kayıtlar eklersin ve bakiyeyi bunlardan türetirsin. Arkasında bir kayıt olmadan yapılan bir `UPDATE accounts SET balance = ...` açıklamayı yok eder."
+    },
+    {
+      "what": "Düzeltirsin, asla düzenlemezsin",
+      "code": "Yanlış bir kayıt, orijinaline referans veren bir ters kayıt alır. Tablo, uygulama rolüne hiçbir `UPDATE` ya da `DELETE` izni vermez."
+    },
+    {
+      "what": "Diğer taraf da defter tutar",
+      "code": "Banka ya da kart ağı, seninkiyle çelişen dosyalar ve webhook'lar gönderir. Günlük bir iş iki tarafı eşleştirir ve her farkın bir nedeni ve bir sorumlusu olur."
+    },
+    {
+      "what": "Tam bir kez, bir teslimat değil, bir sonuçtur",
+      "code": "Mesajlar birden fazla kez gelebilir. Kayıt ve işlenmiş anahtarın kaydı tek bir transaction'da commit edilir, böylece ikinci teslimat hiçbir şeyi değiştirmez."
+    },
+    {
+      "what": "Zaman aşımı bir hata değildir",
+      "code": "Banka yanıt vermediğinde ödeme `unknown` durumuna geçer. Bir durum sorgusu ya da mutabakat dosyası bunu çözer. Yeni bir referansla körü körüne yeniden denemek parayı iki kez gönderebilir."
+    },
+    {
+      "what": "Erişimin kendisi kanıttır",
+      "code": "Bir müşteri kaydını kimin okuduğu ve bir ödemeyi kimin onayladığı, aynı kişilerin değiştiremeyeceği, yalnızca eklemeye açık bir audit log'a yazılır."
+    }
+  ],
+  "rules": [
+    {
+      "name": "PCI DSS",
+      "region": "Dünya genelinde, kart şeması sözleşmeleri üzerinden",
+      "changes": "Kart numaralarını saklayan, işleyen ya da ileten her sistem kapsamdadır, ona bağlı olan her şey de öyledir. Token'ları servislerinde tutarsın ve gerçek kart verisini gören birkaç servisi izole edersin.",
+      "url": "https://www.pcisecuritystandards.org/standards/pci-dss/",
+      "source": "PCI Security Standards Council"
+    },
+    {
+      "name": "Digital Operational Resilience Act, Regulation 2022/2554",
+      "region": "Avrupa Birliği",
+      "changes": "Finansal firmalar teknoloji riskini yönetmek, büyük olayları raporlamak ve dayanıklılıklarını test etmek zorundadır. Bir mühendis için bu, bilinen kurtarma sürelerini, denenmiş geri yüklemeleri ve kritik tedarikçilerin bir listesini demektir.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Payment Services Directive 2, Directive 2015/2366",
+      "region": "Avrupa Birliği",
+      "changes": "Güçlü müşteri kimlik doğrulaması gerektirir ve lisanslı üçüncü tarafların rıza ile hesaplara erişmesine izin verir. API'n yalnızca token'ı değil, her çağrıda lisansı ve rızayı kontrol etmelidir.",
+      "url": "https://eur-lex.europa.eu/eli/dir/2015/2366/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "double-entry ledger",
+      "meaning": "Her hareket, en az iki hesapta kayıt olarak yazılır ve kayıtların toplamı sıfırdır.",
+      "say": "Çift taraflı defterin değişmezi, transaction başına sıfır toplamıdır ve veritabanı bunu kontrol eder."
+    },
+    {
+      "term": "posting",
+      "meaning": "Bir transaction'ın kayıtlarını deftere yazmak.",
+      "say": "Bir kayıt değiştirilemez, bu yüzden bir düzeltme yeni bir kayıttır."
+    },
+    {
+      "term": "idempotency key",
+      "meaning": "Tek bir amaçlanan işlem için benzersiz bir değer; tekrarı ilk sonucu döndürür.",
+      "say": "Idempotency key'i isteğin bir hash'iyle birlikte saklarım, böylece aynı key farklı bir tutarla gelirse hata olur."
+    },
+    {
+      "term": "reconciliation",
+      "meaning": "Kayıtlarımızı bir banka ya da ağın kayıtlarıyla eşleştirmek ve her farkı açıklamak.",
+      "say": "Mutabakat, protokolün çözemediği durumlar için güvenlik ağımdır."
+    },
+    {
+      "term": "suspense account",
+      "meaning": "Sahibi henüz bilinmeyen parayı tutan bir defter hesabı.",
+      "say": "Eşleşmeyen bir alacak bir suspense hesabına gider, böylece defter yine dengede kalır."
+    },
+    {
+      "term": "authorisation and capture",
+      "meaning": "Önce issuer bir tutarı rezerve eder, sonra merchant bunun tamamını ya da bir kısmını alır.",
+      "say": "Bir capture kısmi ya da geç olabileceği için yetkilendirme ve capture ayrı durumlardır."
+    },
+    {
+      "term": "settlement",
+      "meaning": "Kurumlar arasındaki gerçek para hareketi; genellikle müşteri başarıyı gördükten sonra gerçekleşir.",
+      "say": "Durum makinemiz kabul edilmiş ile yerleşmiş olanı ayırır, çünkü yerleşme hâlâ başarısız olabilir."
+    },
+    {
+      "term": "available balance",
+      "meaning": "Rezerve edilmiş tutarlar çıkarıldıktan sonra kalan kayıtlı bakiye.",
+      "say": "Yeterli para kontrolü, kullanılabilir bakiyeyi kullanır ve hesaptaki bir kilit altında çalışır."
+    },
+    {
+      "term": "transactional outbox",
+      "meaning": "Bir olayı değişiklikle aynı veritabanı transaction'ında kaydetmek ve sonra göndermek.",
+      "say": "Outbox, diğer servislere haber vermeden para kaydetmemizi önler."
+    },
+    {
+      "term": "chargeback",
+      "meaning": "Kart sahibi itiraz ettikten sonra issuer'ın geri verdiği bir kart ödemesi.",
+      "say": "Bir chargeback haftalar sonra gelebilir, bu yüzden defter kapanmış bir siparişe karşı onu kabul etmelidir."
+    },
+    {
+      "term": "cut-off time",
+      "meaning": "Bir ödemenin bir sonraki iş gününe sayıldığı zaman sınırı.",
+      "say": "Kesim saati ödeme şemasına ve onun saat dilimine aittir, sunucumuza değil."
+    }
+  ],
+  "modules": [
+    {
+      "id": "data-modeling",
+      "twist": "Tutarları, bir para birimiyle birlikte, minör birimlerde tam sayı ya da kesin decimal olarak sakla. Asla kayan noktalı bir kolon kullanma. Bir şeyin olduğu zamanı, kaydedildiği zamandan ayır, çünkü raporlar ikisini de ister."
+    },
+    {
+      "id": "indexes-transactions",
+      "twist": "Bir hesaptan yapılan iki transfer, ikisi de yeterli parayı okuyup ikisi de commit edebilir. Hesap satırını kilitle ya da yeniden denemeli serializable izolasyon kullan ve bunu eşzamanlı bir testle kanıtla."
+    },
+    {
+      "id": "api-design",
+      "twist": "Bir ödeme oluşturmak bir idempotency key ister ve yanıt bir durumla 202 olabilir. İstemcinin, senin tanımlayıcını hiç görmediği durumlar için kendi referansıyla sorgulayabileceği bir yola ihtiyacı vardır."
+    },
+    {
+      "id": "queues-events",
+      "twist": "Bir webhook iki kez, geç ve yanlış sırayla gelebilir. İmzayı doğrula, ham olayı sakla, hızlıca yanıt ver ve durum makinesinin settled durumdan pending durumuna geri adımı reddetmesini sağla."
+    },
+    {
+      "id": "distributed-systems",
+      "twist": "İki servis arasındaki para bir clearing hesabı ve bir saga üzerinden hareket eder. Her anda para defterde bir yerdedir, ikinci adım başarısız olduğunda da."
+    },
+    {
+      "id": "observability-incidents",
+      "twist": "Yalnızca hatalarda değil, parada da uyarı kur: suspense hesabının büyüklüğü, yaşa göre eşleşmeyen kalemler ve çok uzun süre unknown kalan ödemeler."
+    },
+    {
+      "id": "security",
+      "twist": "Saldırgan çoğu zaman geçerli bir girişe sahiptir. Oluşturma hakkını onaylama hakkından ayır, tutarları sınırla ve müşteri verisinin okumalarını logla."
+    },
+    {
+      "id": "testing",
+      "twist": "Rastgele transfer, yeniden deneme ve ters kayıt dizileri üret ve her birinden sonra defterin sıfıra toplandığını kontrol et. Kaçırılan bir olay sırası, kaçırılan bir şubeden daha pahalıya mal olur."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir tablo tutarları DOUBLE olarak saklıyor ve aylık rapor 3 kuruş sapıyor. Nedenini açıkla ve değişikliği planla.",
+      "strong": "Bir double, çoğu ondalık kesri tam olarak tutamaz, bu yüzden her toplam küçük bir hata taşır ve satırların sırası sonucu değiştirebilir. Minör birimlerde tam sayılara ya da kesin bir NUMERIC tipine geçerim, para birimi kendi kolonunda. Yeni kolonu eklerim, ikisini de yazarım, eski satırları açık bir yuvarlama kuralıyla doldururum ve toplamları gün bazında karşılaştırırım. Farklar finans için bir listeye gider, çünkü onları gizleyemem. Sonra okumalar değişir ve eski kolon kaldırılır. Kodda ayrıca hiçbir adımın değeri tekrar float'a çevirmediğini kontrol ederim.",
+      "followups": [
+        "Hangi para birimlerinin iki ondalığı yoktur?",
+        "Yuvarlama kuralına kim karar verir?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Servisin ödemeler için bir banka API'sini çağırıyor. Yaklaşık 1.000 çağrıdan 1'inde zaman aşımına uğruyor ve geçen hafta iki tedarikçiye iki kez ödeme yapıldı. Tasarımı düzelt.",
+      "strong": "Çağrıdan önce ödemeyi kendi referansımla ve gönderildi durumuyla kaydederim. Banka her denemede aynı referansı alır. Zaman aşımı ödemeyi failed değil unknown durumuna taşır. Sonra bir worker, artan beklemelerle bankadan referansımla durumu sorar. Banka referansa göre tekrarları siliyorsa tekrar güvenlidir; silmiyorsa durum ya da bir kişi olmadan kimse tekrar etmez. Günlük banka dosyası kalanı kapatır. Benzersiz bir kısıtlama, bir faturaya ikinci bir ödemeyi durdurur. unknown ödemelerin yaşını uyarı olarak izlerim ve ödeyip sonra bağlantıyı koparan bir stub ile test ederim.",
+      "followups": [
+        "Bankanın bir durum endpoint'i yok. Ne değişir?",
+        "Defterdeki iki çift ödemeyi nasıl geri alırsın?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Bakiyeler beş servisin güncellediği tek bir kolonda duruyor. Finans artık farkları açıklayamıyor. Ödemeleri durdurmadan deftere geçişi yönet.",
+      "strong": "Önce finansla değişmez üzerinde anlaşırım: her hareket sıfıra toplanır ve her bakiye yeniden kurulabilir. Yalnızca bir servis yazma hakkı alır. Bunu, her hesap için sabit bir zamanda bir açılış bakiyesiyle açarım; bu bakiye bir migration hesabına karşı kaydedilir, böylece eski hatalar görünür kalır ve yayılmaz. Servisler birer birer geçer: eski kolon hâlâ yazılırken deftere yazarlar ve bir iş iki tarafı saat başı karşılaştırır. Bir hesap grubunda okumaları, fark tam bir ay sonu boyunca sıfır olduğunda ya da açıklandığında değiştiririm. Ücret hesabımız gibi sıcak hesaplar alt hesaplara bölünür. Bedeli, birkaç ay boyunca daha yavaş özellik geliştirmesidir, bu yüzden bunu önce ürün lideriyle kararlaştırırım.",
+      "followups": [
+        "Bir servis bu yıl değiştirilemiyor. Ne yaparsın?",
+        "Okumalar taşındıktan sonra geri dönüşü nasıl yaparsın?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Kullanıcılar arası transferi ve bankaya ödemeyi destekleyen bir cüzdan tasarla; para yükleme dahil.",
+    "requirements": [
+      "Paralel isteklerde bile hiçbir transfer bir hesabı limitinin altına indiremez",
+      "Her bakiye kayıtlardan yeniden kurulabilir",
+      "Her istek güvenle tekrarlanabilir",
+      "Bir ödeme settled, returned ya da under investigation olarak biter; asla lost olarak değil",
+      "Destek ekibi, geçmişteki herhangi bir tarihte bir bakiyeyi açıklayabilir"
+    ],
+    "decisions": [
+      "Tek bir ilişkisel veritabanı defteri yönetir; bir transfer deadlock'u önlemek için iki hesabı sabit bir sırayla kilitler",
+      "Kayıtlar yalnızca eklenir ve bir bakiye satırı, bir iş tarafından yeniden kurulabilen bir cache ile aynı transaction'da güncellenir",
+      "Idempotency key, aynı transaction içinde benzersiz bir satırdır",
+      "Bir ödeme önce parayı bir clearing hesabına taşır, sonra outbox bankaya çağrıyı başlatır",
+      "Tek bir veritabanı yetmediğinde hesaba göre bölümle ve bölümler arasında bir clearing hesabı kullan"
+    ],
+    "failures": [
+      "Banka çağrısı zaman aşımına uğrar: durum bilinene kadar para clearing'de kalır",
+      "Outbox worker durur: yaş uyarıları çalışır ve durum saklandığı için hiçbir para kaybolmaz",
+      "Bir hata yanlış bir ücret kaydeder: ters kayıtlar onu düzeltir ve geçmiş kalır",
+      "Bir webhook, kendi commit'imizden önce gelir: onu sakla ve yeniden işle"
+    ],
+    "tradeoffs": [
+      "Satır kilitleri tek bir sıcak hesabın hızını sınırlar; alt hesaplar hızı artırır ama okumaları karmaşıklaştırır",
+      "Tek bir veritabanı basit doğruluk ve yazmalar için açık bir sınır sağlar",
+      "Her ödemeden önce sıkı bir kontrol daha fazla dolandırıcılığı durdurur, ama dürüst müşterileri geciktirir"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Bir ödeme durum makinesi için başarısız siparişleri listelemek",
+      "Defter değişmezleri için özellik testleri yazmak",
+      "Halka açık bir şema dokümanını okumak ve bankaya sorular taslağı çıkarmak"
+    ],
+    "never": [
+      "Kart numaraları, hesap numaraları ya da işlem dosyaları; isimler çıkarılmış olsa bile",
+      "Kimlik belgeleri ve dolandırıcılık vakaları",
+      "Üretim anahtarları, imzalama sırları ya da dolandırıcılık kurallarının eşikleri"
+    ],
+    "prompt": "Bir cüzdan servisinin transfer fonksiyonunu incelersin. Bağlam: READ COMMITTED seviyesinde PostgreSQL. Tablolar: accounts(id, balance_minor, currency), entries(id, transfer_id, account_id, amount_minor), requests(key unique, body_hash, response). Kural: bir transferin kayıtları sıfıra toplanır ve hiçbir hesap sıfırın altına inmez. Bütün veriler uydurmadır.\n\n[fonksiyonu buraya yapıştır]\n\nBir kuralı bozan iki paralel çağrının her serpiştirmesini listele. Her biri için adımları sırayla, yanlış son durumu ve en küçük düzeltmeyi ver. Sonra işlem iki ifade arasında durduğunda ne olacağını listele. Yeni bir mimari önerme. Yapıştırmadığım koda bağlı bir şey varsa adını ver.",
+    "verify": [
+      "Ayrı bağlantılarda iki transferi paralel olarak birçok kez çalıştır ve kayıtların toplamını kontrol et",
+      "İfadeler arasında süreci durdur, yeniden başlattıktan sonra durumu kontrol et",
+      "Aynı isteği aynı key ile ama farklı bir tutarla tekrarla ve bir hata bekle",
+      "Tüm bakiyeleri kayıtlardan yeniden kur ve saklananlarla karşılaştır"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Neden yalnızca bir bakiye kolonu değil de çift taraflı defter kullanıyoruz?",
+      "level": "junior",
+      "listening": "Aday değişmezi adlandırabilir ve onun neyi bulmanı sağladığını söyleyebilir.",
+      "answer": "Bir bakiye kolonu sana güncel sayıyı söyler, ama nedenini söyleyemez. Çift taraflı kayıtta her hareket en az iki kayıt olarak yazılır: para bir hesaptan çıkar ve başka bir hesaba ulaşır, kayıtların toplamı sıfırdır. Bu bana üç şey verir. Herhangi bir bakiyeyi kayıtlarını listeleyerek açıklayabilirim. Tüm sistemi basit bir kuralla kontrol edebilirim, çünkü toplam her zaman sıfır olmalıdır. Bir hata olduğunda, onu bozan transaction'ı bulabilirim. Yine de bir bakiye kolonu tutabilirim, çünkü her istekte milyonlarca satırı toplamak yavaştır. Ama o zaman bu, aynı transaction'da güncellediğim ve yeniden kurabildiğim bir cache'tir. İkisi uyuşmazsa kayıtlar doğrudur.",
+      "followups": [
+        "Yanlış bir kaydı nasıl düzeltirsin?",
+        "Bir ücret nereye gider?"
+      ],
+      "redflags": [
+        "Bakiye kolonunun daha basit ve yeterli olduğunu söyler",
+        "Bir hatayı düzeltmek için eski bir kaydı günceller"
+      ]
+    },
+    {
+      "q": "Yavaş bir ağ yüzünden bir istemci aynı ödeme isteğini iki kez gönderiyor. API'n ne yapmalı?",
+      "level": "junior",
+      "listening": "Benzersiz kısıtlamalı saklanmış bir key ve ikinci çağrıya net bir yanıt.",
+      "answer": "API tek bir ödeme yapmalı ve iki çağrıya da aynı sonucu vermelidir. İstemci bu ödeme için bir idempotency key oluşturur ve her seferinde bir header'da gönderir. Sunucu tarafında key'i, ödemeyle aynı transaction'da, benzersiz kısıtlamalı bir tabloya eklerim. Insert, key zaten var olduğu için başarısız olursa saklanmış yanıtı döndürürüm. Gövdenin bir hash'ini de saklarım. Aynı key farklı bir tutarla gelirse hata döndürürüm, çünkü bu istemcideki bir hatadır ve tahmin yürütmemeliyim. İlk çağrı hâlâ çalışıyorsa 409 ile yanıt verebilir ve istemciden kısa süre sonra tekrar denemesini isteyebilirim. Önce bir SELECT ile kontrol etmek yetmez, çünkü iki çağrı da bu kontrolü aynı anda geçebilir.",
+      "followups": [
+        "Key'leri ne kadar süre saklarsın?",
+        "İlk deneme bir sunucu hatasıyla başarısız olduysa ne olur?"
+      ],
+      "redflags": [
+        "Tutara ve zamana bakarak tekrarları tahmin etmeye çalışır",
+        "Kısıtlama olmadan bir SELECT ardından bir INSERT kullanır"
+      ]
+    },
+    {
+      "q": "Aynı anda iki transfer aynı hesaptan çıkıyor ve yalnızca birine yetecek kadar para var. Doğru sonucu nasıl garanti edersin?",
+      "level": "mid",
+      "listening": "Yarış tam olarak tanımlanmış ve kontrol seçiminin bir maliyeti var.",
+      "answer": "Tehlike, iki transaction'ın da aynı bakiyeyi okuyup yeterli olduğuna karar verip yazmasıdır. READ COMMITTED seviyesinde veritabanı bunu durdurmaz. Benim olağan seçimim, kontrolden önce hesap satırını SELECT FOR UPDATE ile kilitlemektir; böylece ikinci transfer bekler ve sonra yeni bakiyeyi görür. Transfer başına iki hesap olduğunda onları sabit bir sırayla, örneğin id'ye göre kilitlerim, yoksa iki zıt transfer deadlock yapabilir. Bir diğer yol, yalnızca bakiye yeterince yüksekse düşen tek bir koşullu UPDATE kullanmak ve değiştirilen satır sayısını kontrol etmektir. Serializable izolasyon da çalışır, ama kod bir çakışmada yeniden denemelidir. Kilitler meşgul bir hesapta hızı sınırlar, bu yüzden bir merchant hesabı gibi bir şey için onu bölerim. Seçimi paralel bir testle kanıtlarım.",
+      "followups": [
+        "Bakiye kayıtlar üzerinde bir toplam olduğunda ne olur?",
+        "İki veritabanı olduğunda bu nasıl değişir?"
+      ],
+      "redflags": [
+        "Bakiyeyi kilit olmadan uygulama kodunda kontrol eder",
+        "Yarışı tek başına bir transaction'ın önlediğine inanır"
+      ]
+    },
+    {
+      "q": "Banka dosyası, sisteminde olmayan 40 ödeme gösteriyor. Ne yaparsın?",
+      "level": "mid",
+      "listening": "Sakin bir sınıflandırma, dengede kalan defterler ve kaynağında bir düzeltme.",
+      "answer": "Satır eklemekle başlamam. Önce 40 tanesini ayırırım: zaman aşımından sonra unknown ya da failed olarak işaretlediğimiz ve gönderdiğimiz ödemeler, kesim saati nedeniyle başka bir tarihte kaydedilmiş ödemeler, tekrarlar ve gerçekten bilmediğimiz ödemeler. Dosyadaki referansımız genellikle ilk iki grubu çözer. Atayamadığımız para bir suspense hesabına gider, böylece biz bakarken defter bankayla uyuşur. Her kalemin bir nedeni ve bir sorumlusu olur. Çoğu aynı saatten geliyorsa, o saatteki bir incident'e bakarım, örneğin bir deploy ya da kaybolan webhook'lar. Sonra nedeni düzeltirim: bir zaman aşımı unknown'a yol açmalıydı, failed'a değil. Son olarak eşleşmeyen kalemlerin yaşı ve değeri üzerine bir uyarı eklerim, çünkü 40'ın bir anda görülmesi bunu geç fark ettiğimizi gösterir.",
+      "followups": [
+        "Hangi eşleştirme kuralları otomatik olabilir, hangileri bir kişi gerektirir?",
+        "Banka referansı kestiğinde nasıl eşleştirirsin?"
+      ],
+      "redflags": [
+        "Kayıtları, bir neden olmadan dosyaya uyacak şekilde değiştirir",
+        "Mutabakatı yalnızca finansın işi sayar"
+      ]
+    },
+    {
+      "q": "Ücret hesabın her ödeme için bir kayıt alıyor ve bir darboğaz oldu. Seçeneklerin neler?",
+      "level": "senior",
+      "listening": "Aday gerçek çekişmeyi bulur ve onu kaldırırken değişmezi korur.",
+      "answer": "Önce neyin beklediğini doğrularım. Her ödeme ücret hesabı için tek bir bakiye satırını güncelliyorsa, tüm ödemeler o kilit üzerinde sıraya girer. Kayıtlar sorun değildir, çünkü eklemeler birbirini bloklamaz. İlk seçenek orada canlı bir bakiye tutmayı bırakmaktır. Bir ücret hesabında kimse limit kontrol etmez, bu yüzden kayıtlar artı periyodik bir toplam yeterlidir. Bunu tercih ederim, çünkü kilidi kaldırır ve defteri kesin tutar. İkincisi, onu birkaç alt hesaba bölmek ve her ödemede birini seçmektir; okuma da onları toplar. Üçüncüsü, ücretleri toplu olarak daha sonra kaydetmektir, ama o zaman müşteri kaydı ile ücret tek bir transaction içinde olmaz, bu yüzden bir clearing hesabı ve bir kontrol gerekir. Bunun için defteri eventually consistent bir depoya taşımazdım. Zirvede önce ve sonra kilit bekleme süresini ölçerim.",
+      "followups": [
+        "Sıcak hesabın büyük bir merchant gibi bir limiti varsa ne değişir?",
+        "Bakiyedeki gecikmeyi finansa nasıl açıklarsın?"
+      ],
+      "redflags": [
+        "Kilidi bulmadan önce daha büyük bir veritabanı önerir",
+        "Hız için sıfır toplam kuralından vazgeçer"
+      ]
+    },
+    {
+      "q": "Şirket ödemeleri iki bölgede aktif çalıştırmak istiyor. Ne tavsiye edersin?",
+      "level": "senior",
+      "listening": "İsteğin arkasındaki gereksinim, fiziğin koyduğu sınır ve daha ucuz bir cevap.",
+      "answer": "Ne satın almak istediklerini sorarım: daha düşük gecikme mi, yoksa bir bölge çöktüğünde ayakta kalma mı? Para için, aynı hesaba yazı kabul eden iki bölge, her kayıtta mesafe ötesi bir anlaşma gerektirir. Bu her ödemeye bir gidiş-dönüş ekler ya da aynı paranın iki kez harcanmasına izin verir. Bu yüzden her hesabın aynı anda tek bir ana bölgesi olmasını tavsiye ederim. Müşteriler iki bölgeye yayılabilir ve aralarındaki transferler bir clearing hesabından geçer. Ayakta kalmak için her bölge diğerine çoğaltılır. Çoğaltma asenkronsa, bir failover'da son saniyeleri kaybedebiliriz ve onları nasıl bulacağımızı önceden belirlemeliyiz: outbox'tan, banka dosyalarından ve istemci referanslarından. İş sıfır kayba izin vermiyorsa, yakın bir bölgede senkron kopyalar için ödeme yaparız. Failover'ı her çeyrek test ederim, çünkü test edilmemiş bir plan yalnızca bir belgedir.",
+      "followups": [
+        "Failover'dan sonra eski bölgenin yazmaya devam etmesini nasıl durdurursun?",
+        "Hangi kurtarma noktasını kabul edersin ve bunu kim imzalar?"
+      ],
+      "redflags": [
+        "Sıfır kayıp, sıfır gecikme ve tam erişilebilirliği birlikte vaat eder",
+        "Bakiyelerdeki çakışmaları son yazma kazanır kuralıyla çözer"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe",
+      "why": "Tekrarlanan key'ler, hatalar ve değişen parametreler için kesin davranışı gösterir."
+    },
+    {
+      "title": "Explicit locking",
+      "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "source": "PostgreSQL",
+      "why": "Satır kilitleri ve deadlock'lar; doğru bir transfer'in temeli."
+    },
+    {
+      "title": "Transaction isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "source": "PostgreSQL",
+      "why": "Her seviyenin hangi yarışlara izin verdiğini ve ne zaman yeniden denemen gerektiğini söyler."
+    },
+    {
+      "title": "PCI DSS",
+      "url": "https://www.pcisecuritystandards.org/standards/pci-dss/",
+      "source": "PCI Security Standards Council",
+      "why": "Kart verisi yakınken hangi sistemlerin kapsamda olduğunu tanımlar."
+    }
+  ]
+}

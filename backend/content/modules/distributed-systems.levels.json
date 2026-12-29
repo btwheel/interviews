@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can say why a timeout is not a failure, why clocks cannot order events across machines, and how to make one job run once across several servers.",
+    "know": [
+      "A node that stops answering looks the same as a slow node, so a failure detector can only suspect a node, not prove that it died.",
+      "A heartbeat interval and a timeout set how fast a failure is noticed, and a timeout shorter than the normal pause of a busy process causes false alarms.",
+      "A TCP connection can sit silent for a long time without an error. Linux waits two hours before its first keepalive probe by default, so an application needs its own timeout on each remote call.",
+      "A process can freeze for seconds during a long garbage collection, a full disk or a CPU throttle, and the other machines see only silence, the same as a crash.",
+      "Each machine's clock drifts, so two events logged 4 milliseconds apart on different servers may have happened in either order."
+    ],
+    "task": "Three app servers each run a daily job that emails a receipt digest. All three start it at 08:00, so every user gets three emails. You have one PostgreSQL database and no other service. Make sure exactly one server sends each day, and say what happens if the server doing the job crashes halfway.",
+    "strong": "I add a table job_runs with a unique key on (job_name, run_date). Each server first runs INSERT ... ON CONFLICT DO NOTHING for today, and only the server that gets one row back sends the digest. The database makes that choice atomically, so exactly one server wins. If the winner crashes after the insert, the digest for that day is not sent, because the row already exists. I prefer a missed day to a duplicate, so I alert when a run row stays in a started state for 30 minutes, and a person re-runs it. A session-level advisory lock would be released on a crash, but it records nothing about the run, so I keep the row.",
+    "trap": "Adding a random delay or a sleep before each server runs the job, and calling it fixed because the copies rarely overlap."
+  },
+  "mid": {
+    "bar": "You choose a replication and quorum design for a stated failure, and you can say which reads may return old data and what a client sees during a partition.",
+    "know": [
+      "With N replicas, a write quorum W and a read quorum R overlap whenever R + W is greater than N, so a read after a successful write touches at least one new copy.",
+      "Overlap alone does not make reads linearizable: a quorum read can return a new value and then an old one, unless the read writes back the value it chose.",
+      "Two-phase commit holds locks on each participant from its prepare vote until the coordinator's decision arrives, so a coordinator that crashes after prepare blocks those rows.",
+      "A leader lease lets a leader answer reads without a round trip, but it is only safe while clock drift stays inside the bound the lease assumes.",
+      "Vector clocks show that two writes were concurrent. They do not pick a winner, so each field that can conflict needs a merge rule written on purpose."
+    ],
+    "task": "Two regions accept ticket purchases for a show with 100 seats. During a 300 ms network partition, both regions sell seat 100, and a manual refund is the only fix today. Design the data ownership so that no region can sell a seat another region has already sold, and say what a customer sees during a partition.",
+    "strong": "I split the 100 seats into blocks and give each block a home region, for example 60 to region A and 40 to region B. A region sells only from its own block, so the two sides never need to agree on the same seat. When a block is nearly sold out, the home region takes seats from the other block through a consensus write, and the one transaction accepts a short wait. During a partition, a customer whose region has no free seats sees sold out, and a customer whose region still has seats can buy. I would measure how often the sold-out answer appears during partitions, and tune block sizes to the traffic each region sees.",
+    "trap": "Choosing last-writer-wins for inventory, or calling the design CP without saying which purchases pause during the partition."
+  },
+  "senior": {
+    "bar": "You choose a consistency and failure design for money or stock across regions, state the latency it costs, and name the failure you accept and how you would detect it.",
+    "know": [
+      "PACELC adds the case that matters every day: without a partition, the trade-off is latency against consistency, because a stronger read or write waits for more replicas.",
+      "A quorum read that returns the newest value and writes it back to a majority is the ABD pattern. It makes the read linearizable at the cost of a second round trip.",
+      "Five voting members split two, two and one across three sites keep a majority when either of the two-member sites is lost. Three members across two sites lose quorum when the site with two members fails.",
+      "Raft and etcd change membership one node at a time or with joint consensus, because a single step from three to five members can create two disjoint majorities.",
+      "Spanner waits out its clock uncertainty bound at commit, so timestamps respect real-time order without trusting that machine clocks agree exactly."
+    ],
+    "task": "Settlement must run in two active regions 70 ms apart. No confirmed payment may be lost, and a balance read must reflect every confirmed write. Most accounts are used mainly in one region. Choose the replication design, the write path and the failure you accept.",
+    "strong": "I would partition accounts by home region, with one consensus group per partition. Each group has five voting members: two in region A, two in region B and one in a third site, so losing either region keeps a majority. A write commits when a majority acknowledges, so every write waits for a site outside its own region, which costs about 70 ms, or less if the third site is closer. Balance reads go to the leader under a lease or a read index, so they reflect every confirmed write. I accept that a region cut off from the majority stops accepting payments for its accounts, and I say that to product. I alert when any group loses its majority or its leader changes more than once in an hour.",
+    "trap": "Calling the system consistent without naming which reads pause during a partition, or using multi-leader last-writer-wins for money."
+  },
+  "questions": [
+    {
+      "q": "Why is a heartbeat timeout a guess, and what goes wrong when it is too short?",
+      "level": "junior",
+      "listening": "The candidate treats failure detection as a suspicion and knows the cost of a false alarm.",
+      "answer": "A heartbeat timeout does not tell you that a node has died. It tells you that no heartbeat arrived within the window. A long garbage collection, a full network queue or a busy CPU can delay a heartbeat for a second, and the detector cannot tell that apart from a crash. If the timeout is too short, the system declares healthy nodes dead, starts a failover or an election, and moves their load onto the others. That extra load can make the real slowness worse. I set the timeout from the observed pauses of a healthy node, not from the smallest value that looks fast, and I make the reaction to a suspicion reversible where I can.",
+      "followups": ["How would you choose a timeout for a leader that does long batches?", "What should happen to a request that was sent to a node now declared dead?"],
+      "redflags": ["Treats a missed heartbeat as proof of a crash", "Sets the timeout to the lowest value for faster failover"]
+    },
+    {
+      "q": "Two events are logged 4 ms apart on two servers. Can you say which one happened first?",
+      "level": "junior",
+      "listening": "The candidate knows that wall clocks drift and that a local timestamp is not a global order.",
+      "answer": "Not from the timestamps alone. Each server's clock is kept close to a time source, but close is not identical, so a 4 ms gap can sit inside the error of many setups. To order the events I need a causal link: a message that went from one server to the other, with a sequence number, or a version assigned by the one component that owns the record. Without that link I can say the two events were close in time, and that is all. If the business needs an order, I put a sequence in the data path and do not trust the log timestamps for it.",
+      "followups": ["How would a hybrid logical clock help here?", "Which order would you show a user who sees both events on a dashboard?"],
+      "redflags": ["Orders events by log timestamp without a caveat", "Assumes time synchronisation makes clocks identical"]
+    }
+  ]
+}

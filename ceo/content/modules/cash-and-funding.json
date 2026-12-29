@@ -1,0 +1,126 @@
+{
+  "id": "cash-and-funding",
+  "summary": "Know your runway, act before it is short, and understand what each kind of money costs you.",
+  "signal": "The interviewer listens for numbers you can calculate, early action and a clear view of dilution and risk.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Runway is cash divided by monthly burn, and burn is money out minus money in.",
+      "Money is not yours until it is in the account; a verbal yes is not cash.",
+      "Debt must be repaid on its schedule; equity is never repaid but gives away part of the company.",
+      "A forecast by week shows the dates when you cannot pay, which a yearly budget hides.",
+      "A post-money SAFE sells roughly the investment divided by the cap, before later dilution."
+    ],
+    "explain": [
+      "Default alive and default dead, and why founders answer too late.",
+      "When to take a loan instead of selling shares.",
+      "Why raising should start long before the money runs out.",
+      "What several early instruments do to your ownership together."
+    ],
+    "lookup": [
+      "The exact terms of a SAFE or term sheet.",
+      "Loan covenants and guarantee rules in your country.",
+      "Public grant programs and their dates.",
+      "Tax effects of raising money."
+    ]
+  },
+  "deepen": [
+    { "topic": "Default alive or dead", "why": "It changes how you plan a whole year.", "url": "https://paulgraham.com/aord.html", "source": "Paul Graham" },
+    { "topic": "Raising money", "why": "Explains why you talk to many investors in parallel.", "url": "https://paulgraham.com/fr.html", "source": "Paul Graham" },
+    { "topic": "How a SAFE converts", "why": "Early terms decide how much you own later.", "url": "https://www.ycombinator.com/safe", "source": "Y Combinator" }
+  ],
+  "keywords": [
+    { "term": "runway", "meaning": "The months you can continue before cash is gone.", "say": "Our runway is six months, so I start fundraising this month." },
+    { "term": "burn rate", "meaning": "How much cash you lose each month.", "say": "The burn rate rose to 30,000 a month after two hires." },
+    { "term": "default alive", "meaning": "You reach profit before money runs out if expenses and growth stay as they are.", "say": "We are not default alive yet, so costs are my first topic." },
+    { "term": "SAFE", "meaning": "A short contract: money now, shares later at a price rule.", "say": "We raised on a SAFE with a valuation cap, and I modelled the dilution." },
+    { "term": "valuation cap", "meaning": "The highest company value at which the SAFE turns into shares.", "say": "The valuation cap sets how much the early investor gets." },
+    { "term": "dilution", "meaning": "Your share getting smaller when new shares are issued.", "say": "Dilution from three SAFEs left the founders below what they expected." },
+    { "term": "term sheet", "meaning": "The short list of main terms before the full contract.", "say": "A term sheet is not money, and I will not stop talking to others yet." },
+    { "term": "cash forecast", "meaning": "Expected receipts and payments by week or month.", "say": "The cash forecast shows a gap in week nine." },
+    { "term": "bootstrapping", "meaning": "Building a business from its own revenue without investors.", "say": "We are bootstrapping, so price and collection matter a lot." },
+    { "term": "covenant", "meaning": "A promise in a loan, such as a minimum profit, that you must keep.", "say": "We would break a covenant in the third quarter if sales fall." }
+  ],
+  "ai": {
+    "scenario": "Your company has a few months of cash and you must decide between cutting costs and raising money.",
+    "context": [
+      "Bank balances today",
+      "Payments by date and open invoices with due dates",
+      "Payment habits of the large customers",
+      "What you can change and how fast"
+    ],
+    "weak": "How can I extend my runway?",
+    "strong": "Here are my bank balance, payments by date and open invoices: [paste, names replaced]. Customer A usually pays two weeks late.\n\nBuild a 13 week forecast with a formula for every row. Then calculate runway, and show the week cash falls below [limit].\nOffer three plans: raise prices or collect faster, cut costs, raise money. For each give the cash effect by week, how long before it works, what could go wrong and whether we can undo it.\nUse only my figures. Mark assumptions [ASSUMPTION]. Do not give legal or tax advice. I will compare the opening balance with the bank and check three rows by hand.",
+    "why": [
+      "\"A formula for every row\" lets you check instead of believe.",
+      "\"Customer A pays late\" stops optimistic receipts.",
+      "\"Three plans with time to work\" shows that cash from a raise arrives last.",
+      "\"Whether we can undo it\" separates a cut you can reverse from one you cannot."
+    ],
+    "checks": [
+      "Did you give bank balance and dated payments?",
+      "Did you include taxes and yearly bills?",
+      "Did you say which customers pay late?",
+      "Did you ask for formulas?",
+      "Did you ask how fast each plan works?",
+      "Did you set a minimum cash limit?"
+    ],
+    "verify": [
+      "Match the opening balance with the bank.",
+      "Recalculate the runway by hand.",
+      "Check one week where tax is due.",
+      "Ask your accountant which payments are missing."
+    ],
+    "human": [
+      "Whether and whom to let go.",
+      "What you promise to investors.",
+      "The amount of personal risk you accept, such as a guarantee."
+    ]
+  },
+  "find": [
+    { "need": "How a common early instrument works", "how": "Read the publisher's own page and documents.", "url": "https://www.ycombinator.com/safe", "source": "Y Combinator" },
+    { "need": "Whether you are default alive", "how": "Read the short essay and do the arithmetic.", "url": "https://paulgraham.com/aord.html", "source": "Paul Graham" },
+    { "need": "Startup costs to plan for", "how": "Use a government worksheet as a checklist.", "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs", "source": "US Small Business Administration" },
+    { "need": "Ways to get support in Turkey", "how": "Look at the small business agency's programs and dates.", "url": "https://www.kosgeb.gov.tr/", "source": "KOSGEB" }
+  ],
+  "questions": [
+    {
+      "q": "What is your runway and how do you calculate it?",
+      "level": "junior",
+      "listening": "A correct sum, with the right meaning of burn.",
+      "answer": "Runway is the number of months the cash lasts. I take the cash I have, for example 180,000, and divide by the monthly burn. Burn is money out minus money in, so if costs are 45,000 and revenue is 15,000, burn is 30,000 and runway is six months. I check it with a weekly forecast, because payments are not even: taxes and yearly fees can make one month much worse. Then I set a date to act, for example when runway is under nine months, so that I still have time to fix it. A simple average can look safe while one bad week is not.",
+      "followups": ["What do you do if revenue grows?", "What would you cut first?"],
+      "redflags": ["Divides cash by total costs without saying why", "Has no date to act"]
+    },
+    {
+      "q": "Cash is short. What do you do first?",
+      "level": "mid",
+      "listening": "Speed, ordering by time to effect, and care for people.",
+      "answer": "First I find the exact week we run out. Then I take actions by how fast they bring cash and whether we can undo them. I chase late invoices, ask good customers to pay a year early with a fair discount, pause spending that does not serve the main goal, and talk to suppliers about terms. Raising prices takes longer and needs care. Fundraising takes longest, so it starts now but I do not count on it. If cuts to people are needed, I do them once and clearly rather than in small waves, and I do not hide the reason. The trade-off is that a cut slows growth, so I protect what brings revenue.",
+      "followups": ["How do you tell staff?", "What if a key supplier refuses?"],
+      "redflags": ["Waits for the next investor", "Delays taxes or salaries without telling anyone"]
+    },
+    {
+      "q": "Loan or investor: how do you choose?",
+      "level": "mid",
+      "listening": "You match the money to the kind of business and the risk.",
+      "answer": "I look at how predictable the cash is and how large the business can become. A loan fits a business with steady sales, such as a workshop with regular orders, because the payments are known and I keep my shares. It can be dangerous when revenue jumps around, and a personal guarantee puts my home at risk. An investor fits a business that can grow far beyond its costs, because they accept that most bets fail and want a large return. The price is ownership and often a say in decisions. I would read the terms with a lawyer and work out my share after the next two rounds, not only after this one.",
+      "followups": ["What would a bank ask you for?", "What terms would you refuse?"],
+      "redflags": ["Says loans are always safer", "Ignores guarantees"]
+    },
+    {
+      "q": "An investor offers money with a higher valuation and strict control terms. What do you decide?",
+      "level": "senior",
+      "listening": "You see that price is one term of many and test what they change in a bad case.",
+      "answer": "I would not judge the offer by the valuation alone. I model what the terms do in three cases: we grow as planned, we grow slowly, and we need to sell at a low price. Some terms only matter in the bad case, and that is the case that hurts founders. I ask who can block a new round, a sale or my removal. I compare with the other offers I have, and if there are none, I say so to myself honestly. The trade-off is that a lower price with clean terms can be worth more than a higher one. I take legal advice and write down why I chose.",
+      "followups": ["Which single term would you never accept?", "How do you keep other investors warm?"],
+      "redflags": ["Takes the highest number", "Signs without a lawyer"]
+    }
+  ],
+  "resources": [
+    { "kind": "article", "title": "Default Alive or Default Dead?", "url": "https://paulgraham.com/aord.html", "source": "Paul Graham", "why": "The clearest statement of the first cash question." },
+    { "kind": "article", "title": "How to Raise Money", "url": "https://paulgraham.com/fr.html", "source": "Paul Graham", "why": "Advice on running a raise without wasting months." },
+    { "kind": "docs", "title": "What is a SAFE", "url": "https://www.ycombinator.com/safe", "source": "Y Combinator", "why": "The instrument explained by those who publish it, with a calculator." },
+    { "kind": "video", "title": "Kirsty Nathoo - Managing Startup Finances", "url": "https://www.youtube.com/watch?v=LBC16jhiwak", "source": "Y Combinator", "why": "Common cash mistakes and habits that prevent them." }
+  ]
+}

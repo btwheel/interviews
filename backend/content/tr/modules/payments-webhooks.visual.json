@@ -1,0 +1,103 @@
+{
+  "oneLine": "Her ödemeyi bir kez al, güvenle tekrar edilebilen durumlardan geçir ve kart numaralarını kendi sistemlerinin dışında tut.",
+  "know": [
+    "Bir ödeme, ortak bir işlem kaydı paylaşmayan iki sisteme dokunur, bu yüzden her iki taraf da tek başına başarısız olabilir.",
+    "Yeniden denemeler ve geç gelen webhook'lar işi tekrar eder, bu yüzden her adım iki kez çalışsa da güvenli olmalı.",
+    "Kendi sistemlerinde tutulan kart numaraları, kart ortamını PCI DSS kapsamına sokar."
+  ],
+  "learn": [
+    "Her sipariş denemesi için bir idempotency key gönder ve çağrıdan önce kaydet.",
+    "Her webhook imzasını ham gövde üzerinde doğrula, sonra olayın event id'sini yalnızca bir kez uygula.",
+    "Siparişleri yalnızca izin verilen durumlar arasında ilerlet, asla başarı sayfasından ilerletme.",
+    "Sağlayıcının kayıtlarını siparişlerinle her gece mutabakat et."
+  ],
+  "why": {
+    "problem": "Zaman aşımından sonra müşteri ödeye iki kez tıklar. İlk istek kartı çeker, ikinci istek kartı bir kez daha çeker, ama sipariş tek ödeme gösterir.",
+    "fix": "Her denemede tek bir kayıtlı idempotency key taşınır, böylece sağlayıcı kayıtlı sonucu geri verir ve mutabakat aynı gece her farkı işaretler.",
+    "useWhen": [
+      "Kartla veya banka ödemesi alırken",
+      "Ödeme sağlayıcısından webhook alırken",
+      "Tam veya kısmi iade yaparken",
+      "PCI kapsamını göz önünde bulundurarak ödeme sayfasını tasarlarken"
+    ]
+  },
+  "flow": {
+    "title": "Tek bir ödeme nasıl doğru kalır",
+    "steps": [
+      {
+        "label": "Deneme oluştur",
+        "note": "İstek gönderilmeden önce siparişle birlikte bir idempotency key kaydet",
+        "icon": "doc"
+      },
+      {
+        "label": "Tahsilat",
+        "note": "Sağlayıcı kartı onaylar ve sonucu bildirir",
+        "icon": "server"
+      },
+      {
+        "label": "Webhook gelir",
+        "note": "İmzayı doğrula, sonra event id'yi yalnızca bir kez kaydet",
+        "icon": "lock"
+      },
+      {
+        "label": "Siparişi ilerlet",
+        "note": "Durumu yalnızca izin verilen geçişlerle, tek bir işlemde değiştir",
+        "icon": "db"
+      },
+      {
+        "label": "Mutabakat",
+        "note": "Gece çalışan bir iş, siparişi olmayan tahsilatları ve tahsilatı olmayan siparişleri listeler",
+        "icon": "chart"
+      }
+    ]
+  },
+  "remember": "Her isteğin tekrar edebileceğini ve her olayın geç gelebileceğini varsay, her adımı ikisine karşı da güvenli yap.",
+  "cheat": [
+    {
+      "q": "Sipariş durumunu zaten kontrol ediyorsan neden idempotency key'e ihtiyacın var?",
+      "a": "Durum kontrolü, devam eden istekle yarışır. İlk istek siparişi henüz değiştirmediyse bir yeniden deneme ikinci bir tahsilat başlatabilir. Key, sağlayıcının ilk sonucu geri vermesini sağlar, böylece kopya hiç başlamaz."
+    },
+    {
+      "q": "Kendi yazman bitmeden webhook gelirse ne yaparsın?",
+      "a": "İşleyici siparişin hazır olduğunu varsaymamalı. Önce olayı kaydeder, 2xx döner ve değişikliği tek bir işlemde uygular. Yerleştiremediği bir durumda, karar vermeden önce sağlayıcının API'sinden güncel nesneyi okur."
+    },
+    {
+      "q": "Webhook, başarı sayfasından daha güvenilir bir kaynak ne zaman olur?",
+      "a": "Neredeyse her zaman. Müşteri yönlendirmeden önce tarayıcıyı kapatabilir, bir URL elle de açılabilir. İmzalı bir webhook veya gizli anahtarınla sunucu tarafından yapılan ödeme durumu okuması, sağlayıcının neyi kaydettiğini söyler."
+    },
+    {
+      "q": "İadeleri kolaylaştırmak için kart numaralarını neden kendi veritabanında tutmayasın?",
+      "a": "Buna ihtiyacın yok. İade ödemenin tanımlayıcısını kullanır ve iadeler yalnızca özgün ödeme yöntemine döner. Kart numaralarını saklamak sistemlerini PCI DSS kapsamına sokar ve her sunucuyu denetim kapsamına alır."
+    },
+    {
+      "q": "Mutabakat, webhook'ların yakalayamadığı neyi yakalar?",
+      "a": "Hiç teslim edilmemiş bir webhook, bir olayı atlayan işleyici hatası veya kimsenin kaydetmediği bir panel işlemi. Mutabakat, sağlayıcının kayıtlarını tanımlayıcı ve tutara göre seninkilerle karşılaştırır, bu yüzden hiçbir olay gelmese bile boşluğu görür."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Get Paid with Stripe in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=7edR32QVp_A",
+      "source": "Fireship",
+      "why": "Webhook ve durum ayrıntılarına girmeden önce, bir sağlayıcının ödemeyi nasıl aldığına dair kısa bir ilk bakış.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Receive Stripe events in your webhook endpoint",
+      "url": "https://docs.stripe.com/webhooks",
+      "source": "Stripe documentation",
+      "why": "İmza, yeniden deneme ve sıralama kuralları, olayları gönderen sağlayıcıdan.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "How Payment Intents and Setup Intents work",
+      "url": "https://docs.stripe.com/payments/paymentintents/lifecycle",
+      "source": "Stripe documentation",
+      "why": "Bir ödemenin geçtiği durumlar ve her birinin siparişin için ne anlama geldiği.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You can run a repeated task from a written procedure, check its output against a count before it leaves your desk, and say which inputs produced each result.",
+    "know": [
+      "Put the output check inside the procedure. A procedure that ends with a count to compare turns the review into a two-minute job.",
+      "Keep one job per skill. A skill that writes a report and also sends it can run the send step by mistake during a test.",
+      "Save each run's output next to the inputs it used. When a report is questioned months later, the inputs are the only proof of what it said.",
+      "Edit a skill under a version in its name. Otherwise colleagues cannot tell which procedure produced an old output, and neither can you.",
+      "Have a colleague run the procedure cold, with no help, and note every question they ask. Steps that the author does without thinking show up only in that run."
+    ],
+    "task": "You are an administrator in a hospital's nursing office. Each week you prepare a staffing summary for the ward managers: shifts filled, agency hours and open shifts. Your predecessor left the steps in a document. Turn the weekly task into a skill, and say what you check before the summary goes out.",
+    "strong": "I write one skill folder with a single instruction file. Its steps are: read the rota export for the week, count filled and open shifts per ward, total the agency hours, and compare those totals with the export's own footer. The output is a table with a row per ward and a total row. The skill holds no patient information and no figures from earlier weeks. Before a summary goes to a ward manager, I run the skill on a past week and check its totals against the payroll summary, then ask a colleague to run it cold.",
+    "trap": "Saving last week's summary as the template with its figures still in it, so the new report repeats old numbers under a new heading."
+  },
+  "mid": {
+    "bar": "You turn a repeated procedure into a skill the team uses, with an owner, a check on the output and a plan for the day the procedure changes.",
+    "know": [
+      "Give each step one action and one output. A step that asks for two things at once is hard to check when the result looks wrong.",
+      "Test the skill on three past cases, one of them with a missing input, and require it to stop and say so. A skill that never meets a gap in testing will meet one in use.",
+      "Log every change to a skill with its reason and the run that prompted it. The log explains a later change in behaviour better than anyone's memory.",
+      "Write an approval step as a stop, not as a note. A line that says check with the manager is skipped on quick days, while a stop cannot be.",
+      "Date each reference file against the policy it describes. A reference that outlives its policy teaches the old rule with full confidence."
+    ],
+    "task": "A permits team of six at a council produces a weekly backlog summary. It uses a checklist in a spreadsheet and a long prompt that one colleague wrote, and the results depend on who runs it. Turn the routine into a skill the team can share.",
+    "strong": "I write the procedure as numbered steps, each with one action and one output: read the backlog export, count applications by stage, flag any older than the agreed limit, and write the summary table. The skill stops if the export date is not in the current week, and it says why. The checklist moves into the skill folder, and the rules become a reference file with the policy date at its top. Before sharing, I run it on three past weeks, one with a missing column, and check that it stops there. It has an owner and a change log, and two colleagues run it cold before the team uses it.",
+    "trap": "Copying the colleague's long prompt into a shared folder as a skill, with no tests, then reporting that the team now has a standard."
+  },
+  "senior": {
+    "bar": "You decide which skills become shared standards, who owns each one, which may write to shared records, and when an old copy is retired.",
+    "know": [
+      "A skill becomes a standard the moment several teams run it. Give it a named owner, a version and a list of the teams that depend on it, so a change is announced before it lands.",
+      "Decide which skills may write to shared records and which may only produce drafts. Write access is a decision for the owner of the record, not for the person who wrote the skill.",
+      "Track human corrections per run, and note which step each correction sits in. Corrections that cluster in one step mean that step needs rewriting, not the whole skill.",
+      "Retire skills on a schedule. A skill that no one has run for six months still matches its trigger and can run on rules that have changed.",
+      "Agree who may publish a skill to the shared library. An unreviewed skill in a shared folder becomes an instruction that every later run follows."
+    ],
+    "task": "A hospital group with 12 sites wants a shared skill library for administrative routines: rota summaries, bed-capacity reports and supply orders. Each site has adapted its own copy. Decide who owns the library, which skills may act on shared records, and how old copies are retired.",
+    "strong": "I would name one owner for each skill, usually the administrative lead for that routine, and one owner for the library's standards. A skill that only drafts a report may be shared widely. A skill that writes to the rota or the supply system needs approval from the owner of that system, and it runs with that system's own permissions, not a shared service account. Sites may keep local changes only as registered variants with a reason. I measure human corrections per run, by step, and the number of sites still on old copies each quarter. Each old copy is retired on a fixed date, and any site that needs an exception justifies it in writing.",
+    "trap": "Letting each site keep its own copy because local staff know their wards best, then calling the library a success when it holds twelve versions."
+  },
+  "questions": [
+    {
+      "q": "A nursing office assistant asks whether the skill can hold the ward phone list. What do you tell them?",
+      "level": "junior",
+      "listening": "You protect personal data first, and you point to the approved source instead of copying it.",
+      "answer": "I would say no, not inside the skill folder. A skill is a shared set of files that many people and tools can open, so a phone list copied into it spreads personal data with no clear owner. The skill can say where the current list is kept and who maintains it, and the assistant can read it at run time from the approved source, with the access rights of the person running it. I would also ask whether the procedure needs a phone number at all, because most steps need a role, not a person. Before the skill is shared, I check that its folder holds only instructions and templates, with no names or contact details.",
+      "followups": [
+        "What would you do if the list is needed in the skill and cannot move?",
+        "How would you check the folder for personal data?"
+      ],
+      "redflags": [
+        "Copies the list into the skill because it is convenient",
+        "Assumes a folder inside the team's drive is private"
+      ]
+    },
+    {
+      "q": "A skill has worked well for a year, but the rules it encodes have changed. How do you find out which skills are affected?",
+      "level": "senior",
+      "listening": "You trace each skill back to the documents it depends on, so a rule change is found before the next run.",
+      "answer": "I would start with an inventory: each skill, its owner, and the documents its steps and reference files rely on, with their dates. When a rule changes, the owner of that document checks the inventory and lists the skills that cite it. For each one I run a fixed test case before and after the update, and I compare the result against the new rule, not against last year's output. Skills that fail are updated or retired before the next scheduled run. The trade-off is that the inventory takes effort to keep current, so I would keep it small and attach it to the library, not to a spreadsheet that nobody opens.",
+      "followups": [
+        "Who should be told when a skill changes?",
+        "What if a rule changes but no one owns the skill?"
+      ],
+      "redflags": [
+        "Waits for users to report wrong output",
+        "Has no record of which skills depend on which documents"
+      ]
+    }
+  ]
+}

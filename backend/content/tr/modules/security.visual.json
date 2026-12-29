@@ -1,0 +1,111 @@
+{
+  "oneLine": "Her istekte şunu sor: kim çağırıyor, neyi yapabilir ve bu tam nesne onun mu?",
+  "know": [
+    "Geçerli bir giriş, istenen nesnenin çağırana ait olduğunu kanıtlamaz.",
+    "JWT imzalanır, şifrelenmez; bu yüzden onu tutan herkes claim'lerini okuyabilir.",
+    "Bir iptal listesi kontrol etmediğin sürece, geçerli bir JWT süresi dolana kadar çalışır."
+  ],
+  "learn": [
+    "Her nesne sorgusunu aynı sorguda sahibine göre filtrele.",
+    "Beklenen JWT algoritmasını yapılandırmada sabitle.",
+    "Gizli bilgileri bir manager'da tut; image'lardan ve loglardan uzak tut.",
+    "Sunucunun kullanıcı adına çektiği her host'u izin listesine al."
+  ],
+  "why": {
+    "problem": "Bir kullanıcı URL'deki fatura ID'sini 1841'den 1842'ye değiştirir ve bir yabancının faturasını okur. Giriş başarılıydı; yani kullanıcının oturum açtığı kontrolü geçti.",
+    "fix": "Sorgu faturayı hem ID'ye hem de oturum açmış kullanıcının hesabına göre seçer. Başka bir hesabın ID'si satır döndürmez ve yanıt düz bir 404'tür.",
+    "useWhen": [
+      "Nesneyi ID ile yükleyen bir endpoint eklemek",
+      "Bir web uygulaması için session ya da JWT seçmek",
+      "URL çeken bir özelliği incelemek",
+      "Mülakat için bir tehdit modeli hazırlamak"
+    ]
+  },
+  "flow": {
+    "title": "Bir istek, üç kontrol",
+    "steps": [
+      {
+        "label": "Token'ı doğrula",
+        "note": "İmzayı, issuer'ı, audience'ı, expiry'yi ve sabitlenmiş algoritmayı kontrol et",
+        "icon": "lock"
+      },
+      {
+        "label": "Çağıranı belirle",
+        "note": "Subject claim'i, isteğin geri kalanının hangi hesap adına çalıştığını belirtir",
+        "icon": "user"
+      },
+      {
+        "label": "Sahibi kontrol et",
+        "note": "Sorgu nesne ID'si ile çağıranın hesabını birlikte filtreler",
+        "icon": "db"
+      },
+      {
+        "label": "Sessizce reddet",
+        "note": "Satır dönmezse 404 döner; böylece yanıt nesnenin var olduğunu açığa vurmaz",
+        "icon": "alert"
+      },
+      {
+        "label": "Erişimi logla",
+        "note": "Hassas okumalar, hesap ve nesneyle birlikte audit log'a gider",
+        "icon": "doc"
+      }
+    ]
+  },
+  "remember": "Çağıranın kimliğini doğrula, sonra her nesneyi aynı sorguda sahibine göre filtrele; çünkü giriş kontrolü tek başına yetmez.",
+  "cheat": [
+    {
+      "q": "Bir kullanıcının başka bir kullanıcının kaydını okumasını nasıl engellersin?",
+      "a": "Kaydı yükleyen aynı sorguda sahibine göre filtrelerim; böylece başka bir hesabın ID'si satır döndürmez. Yükledikten sonra kontrol etmek kolayca unutulur. Her endpoint'i iki hesapla test ederim ve yabancı bir ID'nin, olmayan bir ID ile aynı 404'ü aldığını kontrol ederim."
+    },
+    {
+      "q": "Bir JWT imzası neyi kanıtlar, neyi kanıtlamaz?",
+      "a": "JWT imzalanır, şifrelenmez; bu yüzden onu tutan herkes claim'lerini okuyabilir. İmza, token'ı kimin ürettiğini ve değiştirilmediğini kanıtlar. Sabitlenmiş algoritma, beklenen issuer ve audience ile expiry'yi doğrularım. İptal zayıf noktadır; bu yüzden ömürler kısa tutulur."
+    },
+    {
+      "q": "Bir içe aktarma özelliğinde SSRF'yi nasıl durdurursun?",
+      "a": "Sunucu, kullanıcının yazdığı herhangi bir URL'yi çekmemeli. Bir host izin listesi kullanır, adı çözer ve özel ile metadata adreslerini reddederim; listede olmayan hostlara yönlendirmeleri de reddederim. Böylece dışa giden istekler yalnızca ürünün ihtiyaç duyduğu yerlere ulaşır."
+    },
+    {
+      "q": "Bir tarayıcı uygulaması için session mı, JWT mi?",
+      "a": "Bir tarayıcı için genellikle HttpOnly cookie'li sunucu tarafı session seçerim, çünkü hemen iptal edilebilir. JWT, token'ları kısa ömürle yerel olarak doğrulayan servislere uygundur. Public bir istemci, kullanıcıları bir client secret ile değil OAuth 2.0 ve PKCE ile giriş yaptırır."
+    },
+    {
+      "q": "Bir token bir log'da göründü. Ne yaparsın?",
+      "a": "Sızmış kabul ederim: token'ı ya da session'ını iptal ederim, verdiği yetkileri döndürürüm ve ne kadar süre loglandığını ve logları kimlerin okuyabildiğini öğrenirim. Sonra loglama middleware'inde Authorization başlığını maskelerim, logları token desenlerine karşı tarar ve audit izini kontrol ederim."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Understanding the #1 OWASP API vulnerability, Broken Object Level Authorization  #cybersecurity.",
+      "url": "https://www.youtube.com/watch?v=MeG91keofuo",
+      "source": "APIsec University",
+      "why": "Bu modülün merkezindeki açığa, nesne düzeyinde yetkilendirme hatasına, dair bir alıştırma.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "JSON Web Token Best Current Practices",
+      "url": "https://www.rfc-editor.org/rfc/rfc8725",
+      "source": "IETF RFC 8725",
+      "why": "Bir JWT doğrulayıcısının yapması gereken kontroller; örneğin algoritmayı sabitlemek ve claim'leri doğrulamak.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "OWASP API Security Top 10",
+      "url": "https://owasp.org/API-Security/",
+      "source": "OWASP",
+      "why": "Test edilmesi gereken API riskleri; listenin başında nesne düzeyinde yetkilendirme hatası var.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Server Side Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Kullanıcı girdisinden oluşturulan her dışa giden isteğe uygulanacak izin listesi ve yönlendirme kuralları.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "quiz": [
+    {
+      "id": "kubernetes-q1",
+      "q": "A container's readiness probe fails, but its liveness probe still passes. What does Kubernetes do?",
+      "options": [
+        "It restarts the container right away",
+        "It removes the Pod IP from the Service endpoints and keeps the container running",
+        "It deletes the Pod and creates a new one on the same node",
+        "It scales the Deployment up by one replica"
+      ],
+      "answer": 1,
+      "explain": "Readiness controls traffic, not restarts. When the readiness probe fails, the Pod is removed from the endpoints. So no new requests arrive, and the container keeps running. Only liveness or startup failures cause restarts. Option A mixes up readiness and liveness. Options C and D do not happen when readiness fails.",
+      "concept": "liveness and readiness"
+    },
+    {
+      "id": "kubernetes-q2",
+      "q": "A container sets CPU and memory requests of 2000m and 4Gi and limits of 2000m and 4Gi. Which QoS class does the Pod get?",
+      "options": [
+        "Burstable",
+        "BestEffort",
+        "Excluded",
+        "Guaranteed"
+      ],
+      "answer": 3,
+      "explain": "Guaranteed needs every container to set CPU and memory requests equal to limits. Burstable is used when at least one container does not meet that rule. BestEffort is used when no requests or limits are set. Excluded is not a QoS class.",
+      "concept": "requests and QoS"
+    },
+    {
+      "id": "kubernetes-q3",
+      "q": "An LLM proxy queues requests inside when a pod is busy. CPU stays low. Which autoscaling signal fits best?",
+      "options": [
+        "Requests per minute per pod from a Prometheus query, through KEDA",
+        "CPU utilisation averaged across pods, through a standard HPA",
+        "Memory utilisation of the node, through the cluster autoscaler",
+        "The number of ConfigMaps in the namespace"
+      ],
+      "answer": 0,
+      "explain": "The queue is the bottleneck, and CPU does not show it. So a CPU HPA does not add pods. A request-rate signal per pod tracks the load the proxy really gets. The cluster autoscaler adds nodes, not replicas. The ConfigMap count has nothing to do with load.",
+      "concept": "HPA versus KEDA"
+    },
+    {
+      "id": "kubernetes-q4",
+      "q": "A PodDisruptionBudget has minAvailable 3 on a Deployment with 3 replicas. An operator runs kubectl drain on a node that hosts one of them. What happens?",
+      "options": [
+        "All three Pods are evicted at once and then recreated",
+        "The PDB has no effect on node drains",
+        "The Deployment scales to four replicas automatically",
+        "Each eviction waits until a replacement Pod is Ready, so the drain pauses"
+      ],
+      "answer": 3,
+      "explain": "The eviction API refuses any eviction that would leave fewer than three available Pods. The drain pauses and retries until the replacement is Ready somewhere else. With exactly three replicas and minAvailable 3, no voluntary eviction can ever succeed. So a drain can hang. Option A ignores the budget. Option C does not happen, because the PDB does not scale anything.",
+      "concept": "pod disruption budgets"
+    },
+    {
+      "id": "kubernetes-q5",
+      "q": "A Deployment has replicas 3, maxSurge 1 and maxUnavailable 0. What is the minimum number of ready Pods during a rolling update?",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explain": "maxUnavailable 0 means the controller never removes a Pod before a new one is ready. So the ready count never drops below the desired 3. maxSurge 1 allows a fourth Pod for a short time. The answer 2 would apply only with maxUnavailable 1. The answer 4 is the peak count, not the minimum.",
+      "concept": "rolling updates"
+    },
+    {
+      "id": "kubernetes-q6",
+      "q": "Why is storing a database password in a ConfigMap a bad choice compared with a Secret?",
+      "options": [
+        "ConfigMaps cannot be mounted as files",
+        "ConfigMap values are plain text, and RBAC often grants wider read access to them",
+        "ConfigMaps force a Pod restart on every read",
+        "ConfigMaps exist only in the default namespace"
+      ],
+      "answer": 1,
+      "explain": "Secrets get separate RBAC handling and can be encrypted at rest with an encryption configuration. ConfigMaps are plain text, and teams often give read access to them widely. ConfigMaps can be mounted as files. They do not restart Pods when read, and they exist in any namespace.",
+      "concept": "configmaps and secrets"
+    },
+    {
+      "id": "kubernetes-q7",
+      "q": "A Pod uses IRSA to call Bedrock. Where do its temporary AWS credentials come from?",
+      "options": [
+        "A projected service account token exchanged for temporary credentials through the role in the ServiceAccount annotation",
+        "A static access key stored in a Secret",
+        "The node instance profile only",
+        "The Helm values file"
+      ],
+      "answer": 0,
+      "explain": "IRSA projects a token for the ServiceAccount. The AWS SDK exchanges it through STS for credentials of the role named in eks.amazonaws.com/role-arn. A static key in a Secret is what IRSA avoids. The node instance profile would give every Pod on the node the same permissions. Helm values are not a credential source.",
+      "concept": "IRSA pod identity"
+    },
+    {
+      "id": "kubernetes-q8",
+      "q": "kubectl describe shows Last State Terminated with Reason OOMKilled and Exit Code 137. What does this mean and what do you check first?",
+      "options": [
+        "The liveness probe timed out, so raise timeoutSeconds",
+        "The image pull failed, so check the image tag",
+        "The kernel killed the container for exceeding its memory limit, so compare real usage with the limit",
+        "The Service has no endpoints, so fix the selector"
+      ],
+      "answer": 2,
+      "explain": "Exit code 137 with OOMKilled means the kernel stopped the process after it went over the memory limit. Compare actual usage with the limit, and look for a leak, before you raise it. A probe timeout, an image pull error and an empty endpoint list each show different events. None of them cause OOMKilled.",
+      "concept": "crashloop and oomkilled"
+    }
+  ],
+  "interview": [
+    {
+      "id": "kubernetes-i1",
+      "level": "warm-up",
+      "q": "What is the difference between a Pod and a Deployment?",
+      "keyPoints": [
+        "A Pod is the smallest schedulable unit, one or more containers sharing network and volumes",
+        "A Deployment is a controller that declares the desired Pod template and replica count",
+        "The Deployment owns a ReplicaSet, and the ReplicaSet creates and replaces Pods",
+        "Deleting a bare Pod is permanent, deleting a Pod owned by a Deployment is repaired by the controller",
+        "Updates create a new ReplicaSet and roll Pods over, with rollback history"
+      ],
+      "strongAnswer": "A Pod is the smallest unit Kubernetes schedules. It holds one or more containers that share an IP address and volumes. A Deployment is the object I write instead. It sets the Pod template and the number of replicas. It owns a ReplicaSet that keeps that many Pods running. If a Pod dies or I delete one, the ReplicaSet creates another. When I change the template, the Deployment creates a new ReplicaSet and moves Pods over, using the rolling update settings. The old ReplicaSet stays for rollback. So I never create bare Pods for a service. I use a Deployment, because it gives me declared replicas, updates and history.",
+      "followUps": [
+        "When would you use a Job or a StatefulSet instead of a Deployment?",
+        "What happens to the old ReplicaSet after a rollout completes?"
+      ],
+      "mistakes": [
+        "Saying a Deployment runs containers directly",
+        "Not knowing the ReplicaSet exists",
+        "Saying a Pod is a container, which misses the shared network namespace"
+      ]
+    },
+    {
+      "id": "kubernetes-i2",
+      "level": "core",
+      "q": "Your API returns 502 errors for about twenty seconds during every rollout. How do you find and fix it?",
+      "keyPoints": [
+        "Check whether the readiness probe reports ready before the app can serve requests",
+        "Check maxUnavailable and maxSurge so the ready count never drops",
+        "Check the preStop hook and terminationGracePeriodSeconds so old Pods drain in-flight requests",
+        "Check the load balancer deregistration delay against the Pod shutdown time",
+        "Use kubectl get endpoints and rollout status to see what the Service sends to"
+      ],
+      "strongAnswer": "I start from the symptom. It points to traffic reaching Pods that cannot serve yet, or to Pods being killed while requests are still in flight. First I check the Deployment strategy. With maxUnavailable at zero and a sensible surge, the ready count never drops. Next I check whether readiness is honest. If it passes before the database connection is up, new Pods get traffic too early. Then I look at shutdown. Old Pods need a preStop delay or a graceful handler. terminationGracePeriodSeconds must cover the longest request. The load balancer must keep sending traffic to a draining target for the deregistration delay. I confirm with kubectl get endpoints during a rollout, and with the 502 timing in the ingress logs. The fix is usually readiness plus graceful shutdown, not a bigger replica count.",
+      "followUps": [
+        "How would you tell a readiness problem from a shutdown problem in the logs?",
+        "What does the load balancer do with a target that is draining?"
+      ],
+      "mistakes": [
+        "Increasing replicas without finding the cause",
+        "Blaming Kubernetes without checking readiness",
+        "Forgetting that the load balancer keeps sending traffic after the Pod is removed"
+      ]
+    },
+    {
+      "id": "kubernetes-i3",
+      "level": "core",
+      "q": "Explain the three probe types. Which one would you use to check database connectivity, and why?",
+      "keyPoints": [
+        "Startup probe guards slow boots and disables liveness until the app has started",
+        "Readiness controls whether the Pod receives traffic and does not restart it",
+        "Liveness restarts a process that cannot recover, so it should not check dependencies",
+        "Database checks belong in readiness so a short outage removes traffic instead of restarting every Pod",
+        "A failing liveness probe on a dependency causes restart storms and longer outages"
+      ],
+      "strongAnswer": "The startup probe covers slow boots. While it runs, the other probes wait, so a long migration does not get the container killed. Readiness decides whether the Pod gets traffic. If the Pod cannot reach the database, it should stop receiving requests. But it should not restart, because a restart does not fix the database. Liveness checks whether the process is stuck in a way only a restart can fix, such as a deadlocked event loop. For database connectivity I put the check in readiness. When PostgreSQL has a short failover, Pods stop taking traffic and resume when the connection returns. If I put the same check in liveness, every Pod restarts at once. The caches go cold, and the outage gets longer. A gateway with a readiness path that waits for its database and Redis follows that split.",
+      "followUps": [
+        "What timeouts would you set on a readiness probe that calls the database?",
+        "How do you stop a readiness probe from flapping under load?"
+      ],
+      "mistakes": [
+        "Using liveness for dependency checks",
+        "Saying probes restart Pods when readiness is the one that controls traffic",
+        "Setting probe timeouts shorter than the normal database latency"
+      ]
+    },
+    {
+      "id": "kubernetes-i4",
+      "level": "core",
+      "q": "An LLM proxy queues requests when a pod is busy, but CPU stays at about 20 percent. How do you scale it?",
+      "keyPoints": [
+        "CPU is the wrong signal when the bottleneck is internal queueing",
+        "Use a per-pod request rate or in-flight count as the scaling signal",
+        "Find the saturation point per pod with a load test against a fake backend",
+        "Set min replicas for availability and max replicas for cost and provider limits",
+        "Use a cooldown period so scale-in does not flap during bursty traffic"
+      ],
+      "strongAnswer": "First I check what the latency curve looks like against concurrency. If the proxy queues requests above a certain concurrency per pod, CPU stays low while users wait. So a CPU-based HPA never adds pods. I load test against a fake backend with a fixed delay. That isolates the proxy's behaviour from the provider. The test gives me a per-pod saturation point, the number of in-flight requests where p95 starts to rise. Then I scale on request rate per pod with KEDA. I use a Prometheus query and a threshold below the saturation point. I set minReplicaCount for availability. I set a maxReplicaCount that fits the budget and provider quotas. I set a cooldownPeriod so the scaler does not oscillate. KEDA helps, but it does not remove the per-pod ceiling. So the load test still decides the threshold.",
+      "followUps": [
+        "How would you convert a requests-per-minute threshold into in-flight concurrency?",
+        "What would you monitor to know the scaler is working?"
+      ],
+      "mistakes": [
+        "Adding a CPU HPA and expecting it to help",
+        "Picking a threshold without a load test",
+        "Ignoring the cost of scaling to the maximum"
+      ]
+    },
+    {
+      "id": "kubernetes-i5",
+      "level": "deep",
+      "q": "Walk me through what happens after kubectl apply on a Deployment until a user request reaches a new Pod.",
+      "keyPoints": [
+        "The API server validates and stores the Deployment in etcd",
+        "The Deployment controller creates or updates a ReplicaSet, which creates Pod objects",
+        "The scheduler assigns each Pod to a node using requests, affinity and taints",
+        "The kubelet pulls the image, starts the container and runs startup, then readiness probes",
+        "The endpoints controller adds the Pod IP to the Service only after it is Ready",
+        "The Service or ingress forwards a request to a ready endpoint, and the load balancer targets follow the same readiness"
+      ],
+      "strongAnswer": "kubectl sends the manifest to the API server. The API server validates it and writes the Deployment to etcd. The Deployment controller sees a new template and creates a ReplicaSet. The ReplicaSet controller creates Pod objects that have no node yet. The scheduler filters and scores nodes using requests, affinity and taints. Then it binds each Pod to one node. The kubelet on that node pulls the image and starts the container. The startup probe runs first, then readiness. Only when readiness passes does the endpoints controller add the Pod IP to the Service's endpoint list. kube-proxy or the CNI then sets up the traffic path. A request arriving at the ingress goes through the load balancer, which also needs the target to be healthy. The important point is that nothing gets traffic until readiness passes. The rollout continues only when the new Pods are ready.",
+      "followUps": [
+        "Where would a Pod stay Pending, and how do you find out why?",
+        "What changes if the new image fails its startup probe?"
+      ],
+      "mistakes": [
+        "Skipping the ReplicaSet step",
+        "Saying the scheduler starts containers",
+        "Ignoring readiness in the traffic path"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Deploy and break a stateless API on a kind cluster",
+    "steps": [
+      "Create a kind cluster with image kindest/node:v1.30.0 and namespace payments",
+      "Create ConfigMap orders-api-config with LOG_LEVEL info and Secret orders-api-db with a placeholder url key",
+      "Save the Deployment, Service, PodDisruptionBudget and ScaledObject from the lesson as orders-api.yaml and validate with kubeconform -strict",
+      "Build a small test image, load it into kind, pin its digest in the Deployment and apply",
+      "Watch kubectl get pods during a new rollout and confirm the ready count never falls below three",
+      "Make /ready return 503 for one revision, apply, and check kubectl get endpoints orders-api",
+      "Set a 32Mi memory limit on an image that allocates 100 MB and confirm OOMKilled with exit code 137"
+    ],
+    "evidence": "Paste the kubeconform summary, the rollout status output, the endpoints output during the failed readiness step, and the describe lines showing OOMKilled and exit code 137."
+  }
+}

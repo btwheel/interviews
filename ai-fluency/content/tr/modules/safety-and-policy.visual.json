@@ -1,0 +1,91 @@
+{
+  "oneLine": "Görevden veri seç, web ve belge metnini veri say ve dış dünyaya yönelik her eylemde bir insanı süreçte tut.",
+  "know": [
+    "Bir model, kullanıcının sözleriyle bir sayfadaki gizli metni ayırt edemez.",
+    "Savunma mimariden gelir: başarılı bir saldırının ne yapabileceğini sınırla.",
+    "Herkese açık bir araca kendi kişisel hesabınla girmen, onaylı bir hesap değildir."
+  ],
+  "learn": [
+    "Yapıştırmadan önce görevin ihtiyaç duymadığı kişisel alanları kaldır.",
+    "Web sayfası okuyan çalıştırmalardan gönderme, yükleme ve silme araçlarını çıkar.",
+    "Dış etkisi olan her adım için onay iste.",
+    "Kendi notlarından yaz ve yalnızca kısa alıntılar kullan."
+  ],
+  "why": {
+    "problem": "Bir ekip, tekrar eden şikâyetleri bulmak için tüm müşteri dökümünü herkese açık bir sohbete yapıştırır. Artık isimler ve telefon numaraları, şirketin hiç onaylamadığı bir serviste duruyor.",
+    "fix": "Yalnızca şikâyet metnini ve bir ürün kodunu dışa aktarır, tanımlayıcıları çıkarır ve analizi onaylı çalışma alanında yapar. Kişisel hiçbir şey şirketin hesabının dışına çıkmaz.",
+    "useWhen": [
+      "Müşteri ya da müşteri materyalini bir araca yapıştırırken",
+      "Web sayfası okuyan bir asistan kurarken",
+      "Bir kaynağı yeniden kullanmış olabilecek metni yayınlarken",
+      "Bir ekibin hangi hesabı kullanabileceğine karar verirken"
+    ]
+  },
+  "flow": {
+    "title": "Enjekte edilmiş bir talimat nasıl durdurulur",
+    "steps": [
+      {
+        "label": "Senin talimatın",
+        "note": "Tek bir sayfanın özetini istiyorsun",
+        "icon": "user"
+      },
+      {
+        "label": "Sayfa içeriği",
+        "note": "Sayfada ayrıca bir gönderme isteyen gizli bir satır da var",
+        "icon": "browser"
+      },
+      {
+        "label": "Veri olarak etiketlenmiş",
+        "note": "Talimatlar, sayfa metninin komut değil materyal olduğunu söyler",
+        "icon": "doc"
+      },
+      {
+        "label": "Gönderme aracı yok",
+        "note": "Çalıştırmada gönderebilen ya da yükleyebilen bir araç yok",
+        "icon": "lock"
+      },
+      {
+        "label": "Bir kişi onaylar",
+        "note": "Dış etkisi olan her eylem bir insanın evetini bekler",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Bir sayfanın ya da belgenin söylediği her şeyi veri say ve başarılı bir hilenin hiçbir şeyi gönderememesini ya da silememesini sağla.",
+  "cheat": [
+    {
+      "q": "Bir saldırıyı fark etmesi için neden modele güvenemezsin?",
+      "a": "Model, talimatını ve sayfayı tek bir metin akışı olarak okur ve hangisinin hangisi olduğunu hiçbir şey işaretlemez. Bariz bir saldırıyı yakalayabilir, ince bir saldırıyı kaçırabilir. Bu yüzden çalıştırmayı, başarılı bir enjeksiyonun yapabileceği zararlı bir şey olmayacak biçimde tasarlarım."
+    },
+    {
+      "q": "Bir taslak bir rakibin makalesi gibi okunuyor. Ne yaparsın?",
+      "a": "Kendi notlarımdan yazarım, bir bağlantıyla yalnızca kısa bir alıntı kullanırım ve yayınlamadan önce hakları kontrol ederim. Bir başkasının makalesine çok yakın bir yeniden ifade, her cümle değişmiş olsa bile kopya riski taşır."
+    },
+    {
+      "q": "Model veri sildiğini ya da bir sohbeti unuttuğunu söylerse ne olur?",
+      "a": "Modeller bazen hiçbir şey olmadığı hâlde veri sildiklerini ya da bir sohbeti unuttuklarını iddia edebilir. Aracın kendi saklama ayarlarına bakarım ve bu konuda modelin sözüne asla güvenmem. Sağlayıcının belgelenmiş ayarları tek geçerli kanıttır."
+    },
+    {
+      "q": "Kontrol edemediğin özgüvenli bir hukuki cevap veren bir aracı nasıl ele alırsın?",
+      "a": "Bunu şirketin hukuk sorumlusuna yöneltilecek bir soru sayarım ve yargı alanı için birincil metni kontrol ederim. Hukuk hakkında akıcı bir cevap kaynak değildir; kesin görünen bir çıktı ise iletilmesi en riskli olanıdır."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Prompt Injection, explained",
+      "url": "https://www.youtube.com/watch?v=FgxwCaL6UTA",
+      "source": "Simon Willison",
+      "why": "Bir sayfa ya da belgedeki metnin bir asistanı nasıl yönlendirebileceğine dair sade bir açıklama.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "LLM01: Prompt Injection",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "source": "OWASP GenAI",
+      "why": "Bu riskin OWASP maddesi; örnekleri ve önleme önerileriyle birlikte.",
+      "level": "deeper"
+    }
+  ]
+}

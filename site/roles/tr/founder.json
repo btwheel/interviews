@@ -1,0 +1,117 @@
+{
+  "id": "founder",
+  "title": "Kurucu",
+  "also": ["Ortak kurucu", "Girişim kurucusu", "Şirket kurucusu"],
+  "line": "Sorunu bulabileceğini, cevabı kurabileceğini ve ilk plan başarısız olduğunda şirketi ayakta tutabileceğini yatırımcılara, ortak kurucularına ve hızlandırıcılara ikna eder.",
+  "real": "Kurucu görüşmeleri bir konu sınavı değildir. Yatırımcılar ve hızlandırıcılar müşterilerle konuştuğuna, sayılarını bildiğine ve ilk plan çöktüğünde de orada olacağına dair kanıt ister. Ortak kurucular ise anlaşmazlık olduğunda işi ve parayı nasıl paylaştığını bilmek ister.",
+  "levels": {
+    "junior": "Net bir sorunu, gerçek insanlarla yapılmış bir ilk testi ve öğrendiklerini anlatan kısa bir hikâyesi vardır. Elindeki parayla önümüzdeki ay ne yapacağını söyleyebilir.",
+    "mid": "Küçük bir tur toplamış ya da bir hızlandırıcıya katılmıştır. Çalışan bir ürünü ve birkaç ödeyen müşterisi vardır. Haftalık sayıları ezberinden bilir ve plandaki her değişikliği açıklayabilir.",
+    "senior": "Yatırımcıları ve yönetim kurulu olan bir şirketi yönetir. Ne kadar para toplayacağına, neyi ne zaman vereceğine karar verir ve şirket şekil değiştirdiğinde kurucuları aynı hizada tutar."
+  },
+  "rounds": [
+    { "name": "Hızlandırıcı görüşmesi", "tests": "Sorunu, müşterini ve ilerlemeni beş dakikada anlatıp anlatamadığın ve zor bir soruyu dinleyip dinlemediğin.", "prepare": "Bu hafta konuştuğun bir müşteriyi, her gün izlediğin sayıyı ve ortakların cevaplamasını istediğin soruyu getir." },
+    { "name": "İlk yatırımcı görüşmesi", "tests": "Pazarı, ilerlemeni ve talebini nasıl anlattığın ve henüz bilmediğin şeyi söyleyip söyleyemediğin.", "prepare": "Mevcut müşterilerini, aylık gelirini, her müşterinin maliyetini ve tam olarak ne kadar paraya ihtiyacın olduğunu ve neden olduğunu bil." },
+    { "name": "Ortak kurucu görüşmesi", "tests": "İşi, kararları ve hisseleri nasıl paylaştığın ve bir ortağını suçlamadan bir anlaşmazlığı anlatıp anlatamadığın.", "prepare": "Kimin neyi yaptığını, kimin neye karar verdiğini ve diğerinin ayrılması halinde her birinin ne yapacağını yaz. Sonra bunu diğer kişiyle konuş." },
+    { "name": "Due diligence görüşmesi", "tests": "Yatırımcı kontrol ettiğinde sayıların, sözleşmelerin ve müşteri iddiaların tutup tutmadığı ve henüz cevaplayamadığın bir soruyu nasıl yanıtladığın.", "prepare": "Gelirini, giderlerini ve müşteri listeni her sayının kaynağıyla tek bir klasörde tut. Henüz kontrol etmediğin sayıyı belirt." },
+    { "name": "Ortak ya da yönetim kurulu turu", "tests": "Şirketi beş yıl sonra nasıl gördüğünü anlatıp anlatamadığın ve oraya varmak için neyi verebileceğini bilip bilmediğin.", "prepare": "Bir sonraki tur gelmezse planını ve üç seçeneğini bil: maliyet kesmek, ürünün bir parçasını satmak ya da daha küçük bir tur toplamak." }
+  ],
+  "numbers": [
+    { "name": "Turdan sonra sahiplik", "how": "Turdan sonra elindeki hisseler, yeni yatırımcılar ve opsiyon havuzu dahil tüm hisselere bölünür.", "trap": "Fiyatlı bir turdan önce yüzde 12,5 olan bir pay, yeni hisseler eklendiği için sonra genellikle daha azdır." },
+    { "name": "Hisse fiyatı", "how": "Yeni para girmeden önceki değerleme, yeni paydan önceki tüm hisselere bölünür. Böylece her yeni hissenin fiyatı aynıdır.", "trap": "Burada turdan sonraki değerlemeyi kullanmak çok yüksek bir fiyat verir ve kurucuların payı olduğundan büyük görünür." },
+    { "name": "SAFE hisseleri", "how": "Yatırım, tavan fiyatına bölünür. Tavan fiyatı, turdan önceki tüm hisselere bölünen tavan değerlemesidir.", "trap": "Yatırımı turun değerlemesine değil tavana bölmek yatırımcıya olması gerekenden az hisse verir." },
+    { "name": "Yatırımcının payı", "how": "Yeni para, turun turdan sonraki değerlemesine bölünür.", "trap": "Turdan önceki değerlemeyi kullanmak, yatırımcının gerçekte aldığından büyük bir pay alıyormuş gibi görünmesine neden olur." }
+  ],
+  "words": [
+    { "term": "Yeni para öncesi değerleme", "meaning": "Yeni paranın girmesinden önce şirketin değeri. Verilmiş hisseler de buna dahildir." },
+    { "term": "Yeni para sonrası değerleme", "meaning": "Yeni para öncesi değerleme artı yeni para. Turdan sonraki toplam değerdir." },
+    { "term": "Değerleme tavanı", "meaning": "Bir SAFE'in hisseye dönüştüğü en yüksek şirket değeri. Tavan ne kadar düşükse yatırımcı için o kadar iyidir." },
+    { "term": "Opsiyon havuzu", "meaning": "Gelecekteki çalışanlar için ayrılmış hisseler. Yatırımcılar bunun turdan önce oluşturulmasını isteyebilir." },
+    { "term": "Pro rata hakkı", "meaning": "Aynı payı korumak için bir sonraki turda daha fazla hisse alma hakkı." },
+    { "term": "Term sheet", "meaning": "Tam hukuki belgeler yazılmadan önce yatırımın ana koşullarını belirleyen kısa belge." },
+    { "term": "Seyreltme", "meaning": "Yeni hisseler çıkarıldığında, sahibin hisseleri aynı kalırken payının düşmesi." },
+    { "term": "Kanıtlanmış ilerleme (traction)", "meaning": "Müşterilerin ürünü kullandığını ve ödediğini gösteren kanıt, örneğin ödemeli kullanım, tekrar eden siparişler ya da imzalı sözleşmeler." },
+    { "term": "Hızlandırıcı", "meaning": "Erken ekiplere para, mentorluk ve bir son tarih veren, çoğu zaman bir demo günüyle biten kısa program." },
+    { "term": "Hak kazanma (vesting)", "meaning": "Kurucuların ve çalışanların hisselerini zamanla kazandığı takvim. Genellikle ilk yıl için bir uçurum süresi vardır." }
+  ],
+  "questions": [
+    { "level": "junior", "q": "Bu probleme neden doğru kurucu olduğunu düşünüyorsun?", "listening": "Diplomalar listesi değil, kanıtlı kişisel bir neden ve kurucunun neyi bilmediğine dair dürüst bir his.", "answer": "Sorunu yaşamadan bilemeyeceğin bir gerçekle başla, örneğin bir hemşirenin her gün tek bir form türüne ne kadar süre harcadığı gibi. Sonra bunla ne yaptığını göster: sorunu yaşayan insanlarla konuştun, hangi adımın en çok zaman kaybettirdiğini sordun ve ilk birkaç kullanıcı için zamandan tasarruf sağlayan küçük bir test yaptın. Sonra henüz bilmediğin şeyi söyle, örneğin müşterilerin nasıl ödeyeceği. Kendi bilgisinin sınırını bilen bir kurucu, her şeyi bildiğini iddia edenden daha kolay desteklenir. Kısa ve somut tut ve sonraki soruyu okuyucunun sormasına bırak.", "followups": ["Biri bunu zaten yaptıysa ne olur?", "İlk on görüşmeden ne öğrendin?"], "redflag": "Tutkudan ve büyük bir pazardan bahseder, sorunun kendisinden tek bir gerçek vermez." },
+    { "level": "junior", "q": "Ne kadar küçük olursa olsun, şimdiye kadar ne inşa ettin ya da sattın?", "listening": "Tarihi, sayısı ve bir şey yapan bir müşterisi olan gerçek bir şey, ödemese bile.", "answer": "Tam olarak ne yaptığını, ne zaman yaptığını ve bir müşterinin onunla ne yaptığını söyle. Bir prototipi kullanan birkaç kişiyle yapılan ve neyin başarısız olduğunu anlatan bir test gerçek bir sonuçtur. Ölçeklenmese bile ilk müşterilere verdiğin elle yürütülen bir hizmet de öyledir. Elindeki sayıyı ver, örneğin kaç kullanıcı geri döndü, küçük olsa bile. Şişirme. Sonra bunun sana ne öğrettiğini ve sonra neyi değiştirdiğini söyle. Yatırımcılar ve hızlandırıcılar bitmiş bir ürün istemiyor. Bir şey yaptığını, ölçtüğünü ve hızla değiştirdiğini görmek istiyorlar.", "followups": ["Hiç müşterin yoksa ne yapardın?", "Bu sonuçlardan hangisini bir yatırımcıya önce gösterirdin?"], "redflag": "Yalnızca bir sunum ve bir logo gösterir, ölçülmüş bir müşteri ya da sayı yoktur." },
+    { "level": "junior", "q": "Bu hızlandırıcıyı neden seçtin ve programdan altı ayda ne istiyorsun?", "listening": "Programa özgü net nedenler ve sonunda ölçebileceğin hedefler, genel övgü değil.", "answer": "Programın, başka yerden alamayacağın iki şeyini adlandır. Örneğin pazarında şirket kurmuş insanlardan geri bildirim ya da haftalık sürüm çıkarmanı zorlayan bir son tarih. Sonra altı ayda ne istediğini sayılarla söyle: ödeyen müşteriler, tekrar kullanım ya da ilk sözleşme. Markayı övmekten kaçın. Görüşmeciler bunu bütün gün duyar ve sana hiçbir şey söylemez. Programın ilk haftasında ne yapacağınla bitir ki yalnızca dinlemeye değil, çalışmaya hazır olduğunu görsünler.", "followups": ["Programın tavsiyesi planınla çelişirse ne yaparsın?", "Hangi mentora önce ve ne için danışırsın?"], "redflag": "Markayı över ve bir ilk hafta planı olmadan para ya da logo ister." },
+    { "level": "mid", "q": "Ortağın yüzde 50, sen yüzde 60 istiyorsun. Nasıl karar verirsin?", "listening": "Rollere ve riske dayalı hisse paylaşımı için bir yöntem ve sayı belirlenmeden önce konuşmaya hazır olmak.", "answer": "Sayıyla başlamam. Her birimizin neyi getirdiğine ve neyi riske attığına bakarım. Birkaç şeye bakarım: fikri kim başlattı, kim tam zamanlı çalışacak, kim maaşından ya da işinden vazgeçiyor ve kim nakit koyuyor. Bunları ikimiz için yazarım ve her satırı birlikte konuşuruz. Sonra herkes için standart bir hak kazanma takvimi gibi bir kuralla paylaşımı belirleyebiliriz. Biri ayrılırsa paylaşım sonradan değişebilir. Hâlâ anlaşamazsak bu önemli bir bilgidir. İlk müşteriden önce hisse üzerinde kavga eden bir ortak, sonraki her kararda kavga eder ve bunu şimdi bilmeyi tercih ederim.", "followups": ["Hak kazanma süresi konusunda anlaşamazsanız ne olur?", "Oy verecek danışmanları bu konuya nasıl dahil edersin?"], "redflag": "Tartışmadan kaçmak için paylaşımın yarı yarıya olduğunu söyler ya da nedeni sonra bulup önce sayıyı seçer." },
+    { "level": "mid", "q": "Önümüzdeki 18 ayda 500.000 euroyla ne yapardın ve neyi yapmazdın?", "listening": "Bir teste bağlı harcama, ilk bir ölçü ve ödenmeyecek şeylerin kısa bir listesi.", "answer": "Parayı adım adım harcardım ve her adım bir testle biterdi. İlk altı ay parasının çoğu müşteri bulup onlarla konuşabilen insanlara, küçük bir kısmı araçlara ve hukuki işlere giderdi. Sonra yalnızca hayal ettiğimi değil, testin kanıtladığı şeye harcardım. Tekrarlanabilir tek bir müşteri kazanma yolu oluşmadan bir satış ekibi kurmazdım ve kimsenin istemediği özellikler geliştirmezdim. Ayrıca yaklaşık altı aylık giderlik bir nakit tabanı tutardım, böylece yavaş bir çeyrek beni kötü bir anlaşmaya zorlamazdı. Bu planı yatırımcıya her adım için testi ve ölçüyü göstererek anlatırım.", "followups": ["İlk test başarısız olursa ne olur?", "İlk satış elemanını ne zaman işe alırsın?"], "redflag": "Bir test ve ilk ölçü olmadan bir harcama planı sunar ve parayı büyümeye ayıracağını söyler." },
+    { "level": "mid", "q": "Kaybettiğin bir müşteriyi anlat. Bunun üzerine neyi değiştirdin?", "listening": "Müşteriden gelen nedeni içeren gerçek bir kayıp, yaptığın bir değişiklik ve değişikliğin gerçekleştiğine dair kanıt.", "answer": "Özetini değil, müşterinin kendi sözlerini kullanarak başla. Sonra öğrendiğin nedeni söyle ve müşteriye doğrudan mı sorduğunu, yoksa tahmin mi ettiğini. Sonra değişikliği anlat: bir özellik, bir fiyat, bir kayıt adımı ya da farklı bir müşteriye hizmet etme kararı. Değişiklikten sonra ne olduğunu göster, küçük de olsa: bir sonraki müşteri daha uzun kaldı mı, yoksa aynı soruyu mu sordu? Son olarak neyi hâlâ bilmediğini söyle. Bir müşterinin neden ayrıldığını adlandırabilen bir kurucu, hiç kayıp yaşamamış birinin öğrenmediği bir şeyi öğrenmiştir. Gerçek bir kayıp kullan ve şirket değişmediyse ona ders deme.", "followups": ["Ayrılan müşteriyi nasıl buldun?", "Bir sonraki müşteri imzalamadan önce neyi farklı yapardın?"], "redflag": "Müşteriyi ayrılmakla suçlar ya da kaybın hiçbir şey öğretmediğini ve hiçbir şeyin değişmediğini söyler." },
+    { "level": "senior", "q": "Bir sonraki tur gelmezse planın ne?", "listening": "Ay olarak nakit ömrü, önce yapacağın kesintiler ve yatırımcıya ihtiyaç duymayan ikinci bir nakit kaynağı.", "answer": "Paranın değil ayın cinsinden nakit ömrüyle başlarım, çünkü gerçek son tarihi bilmek isterim. Sonra maliyetleri, müşterilere ve nakde ne kattıklarına göre sıralarım. İlk kesinti, gelir getirmeyen ya da müşteri tutmayan harcamadır. İkincisi, daha küçük bir işe alım planına ya da yarı zamanlı bir ekibe bakarım. Üçüncüsü, ikinci bir nakit kaynağını test ederim: özel bir iş için ödeme yapan bir müşteri, bir hibe ya da küçük bir sözleşme. Üç seçeneği, her birinin ne zaman başlaması gerektiği tarihiyle birlikte yönetim kuruluna erkenden söylerim. Başarısız bir tur planı kötümserlik değildir. Piyasa yavaşken şirketin ayakta kalacağını yatırımcıya gösterir.", "followups": ["Seni şirketi satmaya iten ne olurdu?", "Önce hangi maliyeti keserdin?"], "redflag": "Yatırımcıların geleceğini söyler, nakit ömrü rakamı ve hazır bir kesinti yoktur." },
+    { "level": "senior", "q": "Bir ortak kurucuyu ne zaman değiştirirsin ya da ayrılmasını istersin?", "listening": "Net performans gerçekleri, erkenden yapılmış bir konuşma ve karardan önce hisse ve roller için bir plan.", "answer": "Bu soruyu yalnızca kişinin neyi kabul ettiğine, neyi yaptığına ve neyi yapmadığına dair net bir kayıt olduktan sonra sorarım. Sonra erken, yazılı bir değişiklik listesi ve tarihle birlikte doğrudan bir konuşma yaparım. Rol değiştiyse ve kişi buna ayak uyduramıyorsa, dürüst cevap kovulmak değil yeni bir rol olabilir. Hisse sahipliği ve hak kazanma da bir plan ister. Biri ayrılırsa kurucu sözleşmesi hisselerine ne olacağını söylemelidir. Bu sözleşme yoksa ayrılan bir ortak hiç iş yapmadan büyük bir pay tutabilir ve yatırımcılar bunu kurucularla ilgili bir sorun olarak görür.", "followups": ["Yatırımcılar bunu bilmek ister mi?", "Kurucu sözleşmen ayrılmalarla ilgili ne diyor?"], "redflag": "Tek başına, geç ve hisse ya da roller için yazılı koşullar olmadan karar verir." },
+    { "level": "senior", "q": "Şirket on kişiden elliye büyürken kurucuları nasıl aynı hizada tutarsın?", "listening": "Yazılı bir karar süreci, rollerin düzenli gözden geçirilmesi ve kurucuların özel olarak anlaşmazlık dile getirebileceği bir yol.", "answer": "Şirket büyüdükçe ve her kurucu, diğerlerinin ayrıntılarını bilmeden farklı bir bölümü yönettikçe kurucular birbirinden uzaklaşır. Sabit bir gündemle aylık bir kurucu toplantısı kurarım: sayılar, insanlar, büyük kararlar ve anlaşmazlıklar. Her kurucu bir işlevi sahiplenir ve o işlevin ölçüsünü bildirir. Belirli bir büyüklüğün üzerindeki kararlar tüm gruba gider ve gerekçesini tek sayfaya yazarım. Ayrıca anlaşmazlıklar için özel bir kanal tutarım, böylece çatışmalar personelin önünde değil erkenden çözülür. Yılda bir kez her kurucuya hâlâ sahip olduğu rolü isteyip istemediğini sorarım. Rolü sessiz bir bölünme olmadan, erkenden değiştirmek çok daha iyidir.", "followups": ["İki kurucu işe almada anlaşamazsa ne yaparsın?", "Şirketten ayrılmak isteyen bir kurucuyla nasıl başa çıkarsın?"], "redflag": "Tüm kararları bir kurucunun kafasında tutar ya da kavga başlayana kadar rolleri belirsiz bırakır." }
+  ],
+  "case": {
+    "title": "Küçülen yüzde 12,5",
+    "minutes": 35,
+    "brief": "Bir yıldır birlikte bir girişim kuruyorsun. Birlikte 7.000.000 hisseniz var, yüzde 60 ve 40 olarak bölünmüş durumda. Personel için 1.000.000 hisselik bir opsiyon havuzu ayrılmış. Bir SAFE yatırımcısı (SAFE, gelecekte hisseye dönüşen kısa bir sözleşmedir) 4.000.000 euro yeni para sonrası tavanıyla 500.000 euro koyuyor. Sonra fiyatlı bir seed turu, 8.000.000 euro yeni para öncesi değerlemeyle 2.000.000 euro topluyor.",
+    "ask": "Seed turundan sonra SAFE sahibi ne sahip olur ve iki kurucu birlikte ne sahip olur? İmzalamadan önce kontrol edeceğin bir şeyi söyle.",
+    "table": {
+      "head": ["Sahip", "Hisse ya da koşullar", "Notlar"],
+      "rows": [
+        ["Kurucu A", "4.200.000 hisse", "Kurucuların hisselerinin yüzde 60'ı"],
+        ["Kurucu B", "2.800.000 hisse", "Kurucuların hisselerinin yüzde 40'ı"],
+        ["Opsiyon havuzu", "1.000.000 hisse", "Personel için ayrılmış"],
+        ["SAFE yatırımcısı", "500.000 € ve 4.000.000 € yeni para sonrası tavan", "Tur sırasında dönüşür"],
+        ["Seed turu", "2.000.000 € ve 8.000.000 € yeni para öncesi", "Fiyatlı tur, yeni hisseler"]
+      ]
+    },
+    "points": [
+      "Turdan önceki hisse sayısını hesaplar: SAFE'in hisseleri dahil 9.142.857 hisse.",
+      "SAFE'in 0,4375 euro'luk tavan fiyatından 1.142.857 hisseye sahip olduğunu bulur.",
+      "Tur fiyatını, 0,875 euro, ve seed yatırımcıları için 2.285.714 yeni hisseyi hesaplar.",
+      "Kurucuların birlikte yüzde 61,25 tuttuğunu gösterir: Kurucu A yüzde 36,75, Kurucu B yüzde 24,5.",
+      "SAFE'in fiyatlı turdan sonra yüzde 12,5'ten yüzde 10'a düştüğünü not eder.",
+      "Opsiyon havuzunun ne için olduğunu ve seed yatırımcılarının imzalamadan önce onu büyütmek isteyip istemediğini sorar."
+    ],
+    "trap": "İyi adaylar yüzde 12,5 görüp SAFE yatırımcısının bu payı sonunda koruyacağını söyler. Turun yeni hisseler eklediğini ve SAFE dahil her eski payı düşürdüğünü gözden kaçırırlar.",
+    "model": "SAFE, turdan önce yüzde 12,5 değerinde bir şirket payı karşılığında 500.000 euro verir. Fiyatlı turdan önce 9.142.857 hisse vardır ve bunların 1.142.857'si SAFE'e aittir, çünkü 500.000 bölü 0,4375 euro tavan fiyatı bu sayıyı verir. Seed turu fiyatı 8.000.000 bölü 9.142.857 hisse ile 0,875 euro'ya koyar. İki milyon euro 2.285.714 yeni hisse alır ve şirketin toplam hisse sayısı 11.428.571 olur. Turdan sonra SAFE yüzde 10 tutar, seed yatırımcıları yüzde 20, havuz yüzde 8,75 ve kurucular birlikte yüzde 61,25: Kurucu A yüzde 36,75, Kurucu B yüzde 24,5. Kurucuların ortak payı turdan önce yüzde 76,56 iken turdan sonra yüzde 61,25'e düşer. İmzalamadan önce SAFE'teki dönüşüm maddesini kontrol ederim, çünkü yatırımcının hangi fiyatı alacağını ve opsiyon havuzunun hesaba katılıp katılmadığını o madde belirler. Seed yatırımcılarına da havuzu büyütmek isteyip istemediklerini sorarım, çünkü daha büyük bir havuz kurucuları yeniden aşağı çeker."
+  },
+  "proof": [
+    "Turdan önce ve sonra hisse sayısını gösteren tek sayfalık bir özet. Her sayı elle kontrol edilmiş ve her birinin kaynağı yazılmış olmalı.",
+    "Ortak kurucu paylaşımı için kısa bir not: roller, risk, nakit ve kabul ettiğin hak kazanma planı, her satırın nedeniyle birlikte.",
+    "Yaptığın ve yazdığın ilk müşteri görüşmesi: sorduğun soru, müşterinin söyledikleri ve sonra neyi değiştirdiğin."
+  ],
+  "ai": {
+    "helps": "Yapay zekâ bir pay tablosunu satır satır kontrol edebilir, birkaç turdan sonra hisse sayısını yeniden hesaplayabilir ve bir yatırımcının term sheet'ini cevaplayabileceğin açık sorulara çevirebilir. Saatlerce aritmetikten kurtarır ve okumadığın koşulları listeleyebilir.",
+    "breaks": "Seyreltmeyi tek düzgün bir sayının arkasına gizler, yatırımcının kullanmadığı standart bir term sheet varsayar ve bir hızlandırıcının ne istediğini uydurur. Ortağının gerçek planını bilemez ve gösterdiğin her seçeneğe evet der.",
+    "prompt": "Bir kurucunun pay tablosunu kontrol eden ve hata arayan deneyimli bir yatırımcı analistisin.\n\nBağlam: şirketin [sayı] hissesi var ve bunlar [sahipler] arasında. Opsiyon havuzu [sayı]. SAFE [tutar], [tür] tavanı [tutar] ile. Fiyatlı tur [tutar] topluyor, [yeni para öncesi ya da sonrası] değerlemeyle.\n\nŞunları sırayla yap:\n1. Turdan önceki hisse sayısını, SAFE hisselerini, tur fiyatını hisse başına ve yeni hisseleri hesapla. Her adımı formülüyle göster.\n2. Her sahibin turdan sonraki payını yüzde olarak ver ve toplamın yüzde 100 olduğunu kontrol et.\n3. Cevabı değiştiren her varsayımı adlandır, örneğin tavanın türü ya da havuzun turdan önce sayılıp sayılmadığı.\n4. İmzalamadan önce yatırımcıya sormam gereken üç soru yaz.\n\nBir sayı eksikse bana sor. Adını vermediğim standart bir koşul varsayma.",
+    "check": [
+      "Turdan sonraki sahiplik yüzdelerini kendin topla. Toplam yüzde 100 olmalı.",
+      "Tavan fiyatını kontrol et: tavan, turdaki fiyat değil, turdan önceki hisse sayısına bölünmüş tavan olmalı.",
+      "Tur fiyatı daha düşükse SAFE hisselerinin ne olacağını sor."
+    ]
+  },
+  "ask": [
+    { "q": "İki tur daha sonra kurucular ne sahip olur ve hangi turu kabul ederdin?", "why": "Bunu cevaplayabilen bir kurucu şirketini planlamıştır ve yalnızca bir sonraki teklife tepki vermemiştir." },
+    { "q": "Pay tablonu kendine hangi tarihte ve hangi hisselerle verdin?", "why": "Cevap, kurucunun pay tablosunu yatırımcılar önünde savunacak kadar iyi bilip bilmediğini gösterir." },
+    { "q": "Opsiyon havuzunun değeri nedir ve ilk yılda kimler alacak?", "why": "Planı olmayan bir havuz, sonraki çalışanlara hediye gibi görünür ve yatırımcılar bunu erkenden soracaktır." }
+  ],
+  "plan": [
+    "1. gün: Yatırımcı term sheet'lerini açmadan önce kendi pay tablonu bir tabloda yaz: her sahip, hisse ve opsiyon.",
+    "2. gün: Bu sayfadaki kurucu vakasını süre tutarak çöz, sonra hisse sayını ve payını maddelerle karşılaştır.",
+    "3. gün: İki hikâye yaz: kaybettiğin bir müşteri ve bir ortakla ayrılık yaşadığın bir karar, her biri bir sayı ve bir değişiklikle.",
+    "4. gün: Finans dışından birine seed turunu tek sayfada anlat: hisse sayısı, fiyat ve pay.",
+    "5. gün: Üç soruyu sesli olarak, her biri 90 saniye, cevapla. Kaydet ve kontrol edilemeyen her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Bir sorunu yatırımcıya anlatmayı öğrenirsin; bu pratik şirketine tek ve net bir hikâye ile kontrol edilmiş rakamlar kazandırır.",
+    "take": [
+      { "skill": "Sorunu yaşayanlarla görüşmek", "use": "Ürünü yapmadan önce sorunu yaşayan insanlarla konuş. Son yaşadıkları anı ve sorunu çözmek için ne ödediklerini sor, bir araç isteyip istemediklerini değil." },
+      { "skill": "Hisse tablosunu açıklamak", "use": "Her hisseyi, opsiyonu ve SAFE'i (yatırımı ileride hisseye çeviren kısa anlaşma) tek sayfada tut. İmzalamadan önce, yeni paradan sonra her payın ne olacağını hesapla." },
+      { "skill": "Yatırım olmadan plan yapmak", "use": "İki plan yaz: biri sonraki turla, biri onsuz. Her birinde önce keseceğin maliyeti ve nakdin hangi ayda biteceğini belirle." }
+    ],
+    "gap": "Girişimci görüşmesi pratiği şirketin günlük işini yürütmeyi, insanları yönetmeyi ya da on kişiden elli kişiye büyürken ekibi aynı yönde tutmayı öğretmez.",
+    "business": ["niche-software", "mobile-app"],
+    "first": "Kaybettiğin bir müşteriyi, nedenini onların kendi sözleriyle yaz ve bunun yüzünden yaptığın tek değişikliği ekle."
+  },
+  "sources": [
+    { "title": "How to Get Startup Ideas, Paul Graham", "url": "https://paulgraham.com/startupideas.html", "evidence": "look for problems, preferably problems you have yourself", "why": "Kurucuların, sevdikleri bir fikirle değil, sahip oldukları bir sorunla başlamaları gerektiğini açıklar." },
+    { "title": "Do Things that Don't Scale, Paul Graham", "url": "https://paulgraham.com/ds.html", "evidence": "to do things that don't scale", "why": "Erken kurucuların, ilk müşterileri için otomatikleştirmeden önce elle iş yapmaları gerektiğini açıklar." },
+    { "title": "The SAFE, Y Combinator", "url": "https://www.ycombinator.com/documents", "evidence": "A SAFE (Simple Agreement for Future Equity) is a short contract an investor signs", "why": "Bir yatırımcının SAFE'ten ne aldığını açıklar, böylece kurucu ilk görüşmede bunu tartışabilir." }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "oneLine": "This lesson shows how to send database events to Kafka safely, a common interview topic for backend roles.",
+  "know": [
+    "What a database transaction is: a group of changes that save together or not at all",
+    "What Kafka is: a system that stores and delivers events to other services",
+    "What a duplicate message means for a consumer"
+  ],
+  "learn": [
+    "Explain why saving to a database and sending to Kafka cannot be atomic",
+    "Describe how the outbox table saves an event with its business row",
+    "Compare polling and Debezium log tailing for a relay",
+    "Explain why consumers must deduplicate on the idempotency key",
+    "Explain how a replication slot can fill the disk"
+  ],
+  "words": [
+    {"word": "outbox", "meaning": "a table where events are saved with the business data, then sent later"},
+    {"word": "relay", "meaning": "the process that reads outbox rows and sends them to Kafka"},
+    {"word": "WAL", "meaning": "PostgreSQL's ordered log of every database change"},
+    {"word": "replication slot", "meaning": "a record of how far a reader has read the WAL"},
+    {"word": "idempotency key", "meaning": "a stable id that lets a consumer spot a repeated event"},
+    {"word": "at-least-once", "meaning": "each event arrives one or more times, so duplicates can happen"},
+    {"word": "offset", "meaning": "the position number of a record in a Kafka partition"}
+  ],
+  "tips": [
+    "Draw the two failure cases of saving then sending. Interviewers often ask you to explain them first.",
+    "Say at-least-once, not exactly-once. Overclaiming delivery guarantees is a common trap.",
+    "Name the idempotency key and the unique constraint that makes the consumer's dedup safe.",
+    "Mention the replication slot risk. A stopped connector can fill the disk on the database server.",
+    "Practise the strong answers aloud. Keep each answer under two minutes."
+  ]
+}

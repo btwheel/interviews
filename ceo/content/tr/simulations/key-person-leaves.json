@@ -1,0 +1,97 @@
+{
+  "id": "key-person-leaves",
+  "kind": "design",
+  "title": "Her şeyi bilen tek kişi",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Priya, kurucu",
+  "modules": [
+    "team",
+    "hard-days",
+    "operating-rhythm"
+  ],
+  "brief": "Marta dört hafta önceden istifa etti. Faturalamayı yalnızca Marta yürütüyor, sunucu şifresi onda ve en büyük müşterimizi yalnızca o tanıyor. 6 kişilik bir ekibim var ve üç hafta sonra lansman var. Şimdi ne yapacaksın?",
+  "files": [
+    {
+      "path": "marta-duties.txt",
+      "lang": "text",
+      "code": [
+        "Monthly invoicing of 40 clients   only Marta",
+        "Server and domain passwords       only Marta, in a personal file",
+        "Largest client contact            Marta, one call a week",
+        "Launch checklist                  half written by Marta",
+        "Payroll run                       accountant does it"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "choose",
+      "say": "İlk gün ne yaparsın?",
+      "options": [
+        {
+          "text": "Marta'ya hemen büyük bir zam teklif edip ne pahasına olursa olsun kalmasını sağla.",
+          "verdict": "ok",
+          "why": "İşe yarayabilir, ama neden ayrıldığını sorgulamaz ve her şeyi tek kişinin elinde tutmanın riskini ortadan kaldırmaz."
+        },
+        {
+          "text": "Marta'dan ayrılmadan önceki son hafta her şeyi tek başına yazmasını iste.",
+          "verdict": "bad",
+          "why": "Bütün bilgiyi sona bırakır; o noktada test edecek zaman kalmaz."
+        },
+        {
+          "text": "Marta'ya teşekkür et, bir devir planı üzerinde anlaş ve bu hafta şifreleri ortak güvenli erişime taşı.",
+          "verdict": "best",
+          "why": "Önce erişimi korur, Marta buradayken bilgiyi yaygınlaştırır ve ilişkiyi korur."
+        },
+        {
+          "text": "Ayrılacak biri zarar verebilir diye bugün Marta'nın hesaplarını kapat.",
+          "verdict": "bad",
+          "why": "Kötü niyet belirtisi yokken faturalamayı ve güveni bozar; herkes bunu görür."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Marta yardım etmeyi kabul ediyor. Faturalamayı nasıl devredersin?",
+      "options": [
+        {
+          "text": "Marta izleyip düzeltirken bu ayın faturalarını ikinci bir kişi kessin.",
+          "verdict": "best",
+          "why": "Gerçek işi yaptırmak, uzman hâlâ cevap verebilirken boşlukları ortaya çıkarır."
+        },
+        {
+          "text": "Marta'nın faturalamayı anlattığı uzun bir video kaydet ve ileride kullanmak üzere arşivle.",
+          "verdict": "ok",
+          "why": "Destek olarak faydalı, ama kimse bunu yapabildiğini kanıtlamış değil."
+        },
+        {
+          "text": "Kimsenin Marta'nın çalışma biçimine bağımlı kalmaması için şimdi yeni bir faturalama sistemi satın al.",
+          "verdict": "bad",
+          "why": "Dört haftada yapılacak bir geçiş, ilk riskin üstüne ikinci bir risk ekler."
+        },
+        {
+          "text": "Lansman her dakikayı alsın diye başlamayı lansmandan sonraya bırak.",
+          "verdict": "bad",
+          "why": "Marta lansmandan bir hafta sonra ayrılır, bilgi de onunla birlikte gider."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Dört haftalık planını ve en büyük müşterine ne söyleyeceğini yaz.",
+      "points": [
+        "Şifreleri erken aşamada ortak erişimde güvence altına alır",
+        "Her görev için bir yedek kişi belirler ve bunu test eder",
+        "Müşteriye erken haber verir ve yeni bir irtibat kişisi bildirir",
+        "Gerekirse lansman kapsamını daraltır ya da kaydırır",
+        "Hiçbir görevin tek kişide kalmaması için bir kural ekler"
+      ],
+      "model": "Birinci hafta: şifreler ortak bir yöneticiye taşınır, iki kişi eklenir, müşteriye Marta'nın ayrıldığı ve Deniz'in görüşmelere katılacağı bildirilir. İkinci hafta: Deniz, Marta izlerken faturaları keser ve lansman listesi ikiye bölünür. Gerekirse bir lansman özelliğini keserim. Üçüncü hafta: lansman, Marta yalnızca yedek olarak. Dördüncü hafta: Marta sorulara cevap verir, Deniz müşteri görüşmesini tek başına yürütür. Sonrasında her görevin ikinci bir kişisi ve yazılı bir sayfası olur."
+    }
+  ],
+  "debrief": {
+    "strong": "Müşteriyi ve erişimi önce korur, uzman buradayken işi başkalarına yaptırır ve tek hata noktasını kalıcı olarak çözer.",
+    "weak": "Parayla ya da suçlamayla zaman satın alır ve bütün bilgiyi tek bir kafada bırakır."
+  }
+}

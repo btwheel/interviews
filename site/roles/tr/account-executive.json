@@ -1,0 +1,347 @@
+{
+  "id": "account-executive",
+  "title": "Account Executive",
+  "also": [
+    "AE",
+    "Enterprise Account Executive",
+    "Satış Yöneticisi",
+    "Closer"
+  ],
+  "line": "Nitelendirilmiş bir sorunu imzalı bir sözleşmeye çevirir ve bu süreçte her anlaşma hakkında forecast'e (satış tahmini) doğruyu söyler.",
+  "real": "Herkesi kapatabilen birini aramıyorlar. Parayı kimin ödediğini, kararı kimin verdiğini ve hayır diyebilecek kişiyi bilen, alıcıyı kaybetmeden bir fiyatı koruyabilen ve müdür alıcıdan öğrenmeden önce riskli bir anlaşmayı kendisi riskli diye bildiren birini istiyorlar.",
+  "levels": {
+    "junior": "Bir satış geliştirme temsilcisinin ya da müdürün nitelendirdiği anlaşmalarla çalışır. Keşif görüşmelerini (discovery) bir rehbere göre yürütür, anlaşma kaydını tam tutar ve söz verdiği gün takip mesajlarını gönderir.",
+    "mid": "Bir grup anlaşmanın ve onların forecast'inin sorumluluğunu taşır. Satın alma grubunu haritalandırır, satın alma (procurement) ve güvenlik adımlarını yürütür ve müdürün belirlediği sınır içinde şartları pazarlık eder.",
+    "senior": "Bir bölgenin çeyrek hedefinden sorumludur. Commit (kesin kapanacak) sayılacak şeyin kurallarını koyar, hangi anlaşmadan vazgeçeceğine karar verir ve başkalarına stage gate (aşama geçiş kuralı) ve pazarlık konusunda koçluk yapar."
+  },
+  "rounds": [
+    {
+      "name": "Keşif görüşmesi",
+      "tests": "Tek bir görüşmede sorunu (pain), bütçeyi ve zamanlamayı nasıl bulduğun ve alıcıdan daha az konuşup konuşmadığın.",
+      "prepare": "Bildiğin bir ürün için on beş dakikalık bir keşif görüşmesi yap. Sonra kendi görüşmeni üç şeye göre puanla: sorun, sahip ve tarih."
+    },
+    {
+      "name": "Müdürle anlaşma incelemesi",
+      "tests": "Bir tahmin rakamını nasıl savunduğun ve üç haftadır ilerlemeyen bir anlaşma hakkında ne söylediğin.",
+      "prepare": "Zayıf bir aşamada duran bir anlaşmayı getir. Hangi kanıtın onu ilerletebileceğini söyle ve o kanıtı almak için bu hafta ne yapacağını anlat."
+    },
+    {
+      "name": "Pazarlık canlandırması",
+      "tests": "Bir taviz verirken karşılığında bir şey alıp almadığın ve alıcı baskı yaptığında fiyatını koruyup koruyamadığın.",
+      "prepare": "Yüzde yirmi indirim isteyen bir satın alma lideri rolü yap. Başlamadan önce sunacağın takası yaz."
+    },
+    {
+      "name": "Satın alma grubu vakası",
+      "tests": "Henüz tanışmadığın bir insan grubunu nasıl haritalandırdığın ve toplantı için kimden isteyeceğini nasıl seçtiğin.",
+      "prepare": "Tek bir temasın olduğu bir banka anlaşması için satın alma grubunu çiz. Kiminle tanıştığını ve kimden isteyeceğini, nedenleriyle birlikte işaretle."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Kazanma oranı (win rate)",
+      "how": "Aynı çeyrekte kapatılan, kazanılan ya da kaybedilen tüm anlaşmalara bölünen kazanılan anlaşma sayısı.",
+      "trap": "Yalnızca kazanımları saymak, kayıplara harcanan zamanı gizler ve bu zaman aynı anda kaç anlaşmayı taşıyabileceğini belirler."
+    },
+    {
+      "name": "Aşama dönüşümü",
+      "how": "Bir çeyrekte, aşamaya giren anlaşmalara bölünen bir sonraki aşamaya geçen anlaşmalar.",
+      "trap": "Keşifte yüksek bir oran, anlaşmaların teklif aşamasına ulaşıp orada takılmasını gizleyebilir."
+    },
+    {
+      "name": "Ağırlıklı pipeline",
+      "how": "Her anlaşmanın tutarı ile şirket geçmişinden gelen aşama oranının çarpımı, çeyrekte kapanacak anlaşmalar için toplanır.",
+      "trap": "Aşama oranlarını kendi geçmişin yerine bir satıcının blogundan alırsan tahmin kendinden emin görünür ama yanlış çıkar."
+    },
+    {
+      "name": "Satış döngüsü uzunluğu",
+      "how": "İlk toplantıdan imzalı sözleşmeye kadar geçen gün sayısının, aynı büyüklükteki anlaşmalar için medyanı.",
+      "trap": "Tüm anlaşmalar üzerinden alınan ortalama, birkaç çok uzun anlaşmayla yukarı çekilir ve tahmin çok geç gelir."
+    }
+  ],
+  "words": [
+    {
+      "term": "Economic buyer (ekonomik alıcı)",
+      "meaning": "Satın almayı onaylayacak bütçe yetkisine sahip kişi. Sıklıkla ilk tanıştığın kişi değildir ve her zaman kullanıcı da değildir."
+    },
+    {
+      "term": "Champion (şampiyon)",
+      "meaning": "Alıcının içinde anlaşmanın başarılı olmasını isteyen ve sen odada değilken onu savunan kişi."
+    },
+    {
+      "term": "Mutual action plan (ortak eylem planı)",
+      "meaning": "Alıcıyla kararlaştırılan, her adım için iki tarafta birer sorumlusu olan, tarihli adımlar listesi."
+    },
+    {
+      "term": "Multi-threading (çoklu temas)",
+      "meaning": "Satın alma grubundaki birkaç kişiyle ilişki kurmak. Böylece tek bir kişinin ayrılması anlaşmayı bitirmez."
+    },
+    {
+      "term": "Procurement (satın alma)",
+      "meaning": "Alıcının sözleşme şartlarını, fiyatları ve tedarikçi riskini kontrol eden ekibi. Genellikle anlaşmanın sonlarında, kendi takvimiyle çalışır."
+    },
+    {
+      "term": "Commit (kesin kapanacak)",
+      "meaning": "AE'nin bu dönemde kapanacağına emin olduğu anlaşmalar. Karar vericiyle görüşülmüş ve bir sonraki adım ayarlanmıştır."
+    },
+    {
+      "term": "Best case (en iyi senaryo)",
+      "meaning": "Commit artı, her şey yolunda giderse bu dönemde kapanabilecek anlaşmalar. Bu iyimser bir görünümdür, bir söz değildir."
+    },
+    {
+      "term": "Walk-away price (vazgeçme fiyatı)",
+      "meaning": "Şirketin kabul edeceği en düşük fiyat ya da şart. Bunun altında, anlaşmaya hizmet vermek getirisinden daha pahalıya mal olur."
+    },
+    {
+      "term": "BATNA (en iyi alternatif)",
+      "meaning": "Best Alternative to a Negotiated Agreement. Anlaşma olmazsa alıcının yapacağı şeydir ve her pazarlığın sınırını o belirler."
+    },
+    {
+      "term": "Stage gate (aşama kapısı)",
+      "meaning": "Bir anlaşmanın bir sonraki aşamaya geçmeden önce karşılaması gereken kural. Örneğin adı belli bir bütçe sahibi ya da üzerinde anlaşılmış bir ortak eylem planı."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Bir demo harcamadan önce bir lead'i nasıl nitelendirirsin?",
+      "listening": "Sorunu, bütçe sahibini ve zamanlamayı söyler, alıcıyı durduracak şeyin ne olduğunu anlatır.",
+      "answer": "Demo ayarlamadan önce üç şey isterim: sorunu onların kendi sözleriyle, düzeltmenin parasını ödeyen kişiyi ve zamanlamanın neden şimdi önemli olduğuna dair bir neden. Önce sorunu sorarım, çünkü sorunu olmayan birine yapılan demo ikimizin de öğleden sonrasını boşa harcar. Mesela: Bir fatura itiraz edildiğinde bugün ne oluyor? Bir maliyet, bir son tarih ya da kızgın bir kişi adı verirlerse devam ederim. Sonra bütçeyi kimin imzaladığını ve bu tür bir araca zaten para verip vermediklerini sorarım. Son soru, neyin satın almalarını durduracağıdır, çünkü cevap bir rakibi, bir bütçe dondurmasını ya da bir yeniden yapılanmayı ortaya çıkarır. Sorunu, sahibi ve tarihi bulamazsam demoyu ayarlamam. Öğrendiğim tek şeyi ve tekrar konuşacağımız bir tarihi içeren kısa bir takip mesajı gönderirim.",
+      "followups": [
+        "Sorun acil değil derlerse ne yaparsın?",
+        "Bir no-show'dan sonra takip mesajını nasıl yazarsın?"
+      ],
+      "redflag": "Sorunu bilmeden ürünü anlatmaya başlamak ya da bütçe sahibi olmayan biriyle demo ayarlamak."
+    },
+    {
+      "level": "junior",
+      "q": "Ortak eylem planı nedir ve ne zaman başlatırsın?",
+      "listening": "Bunun, bir karar yaklaşırken alıcıyla birlikte yapılan, tarihli ve paylaşılan bir plan olduğunu, bir satış dokümanı olmadığını bilir.",
+      "answer": "Ortak eylem planı, alıcıyla benim üzerinde anlaştığımız, tarihli adımlardan oluşan bir listedir: güvenlik incelemesi, hukuk, pilot ve imza. Her satırın iki tarafta birer sorumlusu ve bir tarihi vardır. Bunu alıcı bir kararın geleceğini kabul ettiğinde başlatırım, genelde ilk değerlendirme görüşmesinin sonunda, ilk görüşmede değil. Anlaşmanın dağılmasını önler. Bu olmadan alıcının satın alma ekibi sözleşme incelemesini son tarihten üç gün önce öğrenir ve anlaşma bir ay kayar. Her görüşmeden sonra güncellerim ve yeni sürümü aynı gün gönderirim, böylece alıcı yanlış yazdığım bir tarihi düzeltebilir. Hiçbir tarihi kabul etmezlerse, bu da bir bilgidir: Kararın henüz bir sahibi yok demektir.",
+      "followups": [
+        "Alıcı değişirse planın sahibi kim olur?",
+        "Alıcı bir tarihi paylaşmak istemezse ne yaparsın?"
+      ],
+      "redflag": "Planı yalnızca AE'nin düzenlediği bir belge gibi görmek ve anlaşma kaybedildikten sonra göndermek."
+    },
+    {
+      "level": "junior",
+      "q": "Bir potansiyel müşteri ilk görüşmede indirim istiyor. Ne yaparsın?",
+      "listening": "Değer konuşulmadan fiyatta taviz vermez ve indirimin karşılığında ne alması gerektiğini sorar.",
+      "answer": "İlk görüşmede indirim istemek genellikle alıcının değeri henüz görmediği anlamına gelir. Neyi çözdüğümüzü bilmeden fiyatta taviz vermem. Sorunu ve kapsamı üzerinde anlaştıktan sonra ticari seçeneklerden konuşabileceğimi söylerim. Alıcı ısrar ederse indirimin neyi satın alması gerektiğini sorarım: daha uzun bir süre, bir referans görüşmesi, bir vaka çalışması ya da daha hızlı bir imza. Her taviz bir şey geri almalıdır ve bunu anlaşma notlarına yazarım, böylece bir sonraki kişi konuyu yeniden açmaz. Karşılıksız bir indirim sadece daha düşük bir fiyattır. Ayrıca alıcıya ilk rakamın pay bıraktığını da söyler.",
+      "followups": [
+        "Alıcı bir rakibin daha ucuz olduğunu söylerse ne olur?",
+        "Anlaşmayı kaybetmeden hayır demeyi nasıl söylersin?"
+      ],
+      "redflag": "Görüşmeyi kapatmak için yerinde indirim vermek."
+    },
+    {
+      "level": "mid",
+      "q": "Bir bankada tek bir temasın var ve anlaşma büyük. Kararı veren diğer kişileri nasıl bulursun?",
+      "listening": "Temasa sorduğu sorularla satın alma grubunu haritalandırır ve kiminle konuşulduğunu kayıt altına alır.",
+      "answer": "Teklif istemeden önce satın alma grubunu haritalandırırım. Temasıma, proje başarısız olursa kimin etkileneceğini, daha önce benzer bir sistemi kimin satın aldığını ve kimin hayır diyeceğini sorarım. Bu cevaplardan ekonomik alıcı, teknik inceleyen ve risk ya da uyum sorumlusu için isimler çıkar. Her isim için, benim sunumum değil, onların incelemesiyle ilgili bir konuşma nedeni bulurum. Risk sorumlusu veri işlemeyle ilgili kısa bir bilgilendirme isteyebilir, teknik inceleyen ise veri akışını isteyebilir. Her kişiyi rolü ve onunla en son ne zaman konuştuğumla birlikte anlaşma kaydına yazarım. Sonraki iki aşamadan sonra hâlâ ekonomik alıcıyla tanışmadıysam, tahmin yanlıştır ve bunu söylerim. Tek bir dost temas, bir satın alma grubu değildir.",
+      "followups": [
+        "Tek üst düzey temasın şampiyonunsa ne olur?",
+        "Seni tanıştırmayı reddeden bir alıcıyla nasıl başa çıkarsın?"
+      ],
+      "redflag": "Tek bir dost temasa güvenip bunu satın alma grubu saymak."
+    },
+    {
+      "level": "mid",
+      "q": "Satın alma 40 sayfalık bir güvenlik anketi gönderdi ve son tarih iki hafta sonra. Ne yaparsın?",
+      "listening": "Soruları ayırır, mühendislik cevaplarını erken başlatır ve ürünün yapmadığı hiçbir şeyi vaat etmez.",
+      "answer": "Anketi bir gün içinde okurum ve her soruyu üç gruba ayırırım: standart belgelerimizle cevaplanan, kısa bir açıklamayla cevaplanan ve bir mühendis gerektiren. İlk cevaplar için alıcıya bir sorumlu ve bir tarih veririm. Hızlı olduğu için belge grubuyla başlarım. Güvenlik mühendisimizi yalnızca üçüncü gruba dahil ederim ve bu soruları erken gönderirim, çünkü bir mühendislik cevabı bir satış haftasından daha uzun sürer. Belgemiz söylemediği sürece bir standarda sertifikalı olduğumuzu asla yazmam. Dürüst cevap hayırsa, hayır yazar ve planı eklerim. Denetimde başarısız olan bir evet, anlaşmaya ve güvene mal olur. Hiçbir şey değişmese bile iki günde bir güncelleme gönderirim.",
+      "followups": [
+        "Evet dediğin cevapları kim onaylar?",
+        "Son tarih kaçırılırsa ne olur?"
+      ],
+      "redflag": "Cevabı kontrol etmeden ürünün bir standarda uygun olduğunu vaat etmek."
+    },
+    {
+      "level": "mid",
+      "q": "Alıcı fiyattan yüzde yirmi indirim istiyor. Bunu nasıl pazarlık edersin?",
+      "listening": "Vazgeçme fiyatını ve alıcının alternatifini bilir, her tavizi karşılığında bir şey alarak verir.",
+      "answer": "Görüşmeden önce iki sayıyı bilirim: vazgeçme fiyatını, yani bunun altında satmayacağımız fiyatı ve alıcının BATNA'sını, yani anlaşamazsak ne yapacağını. Alternatifleri bir elektronik tablo tutmak ya da bir yıl beklemek olabilir. Bu alternatif zayıfsa, alıcının sandığından daha fazla alanım vardır. Yüzde yirmi teklif etmem. Bir takas öneririm: üç yıllık bir süre karşılığında ikinci ve üçüncü yıl için indirim, ya da bu ay imza karşılığında daha küçük bir indirim. Her tavizin bir karşılığı olmalıdır. Alıcı karşılığında hiçbir şey vermezse teklifin geçerli olduğunu söylerim ve fikrini neyin değiştireceğini sorarım. Tavizi ve şartını anlaşma notlarına yazarım, böylece imza görüşmesinde kimse onu yeniden açmaz.",
+      "followups": [
+        "Alıcı görüşmeden önce indirimi yazılı isterse ne yaparsın?",
+        "Müdürünü ne zaman devreye alırsın?"
+      ],
+      "redflag": "Önce tam indirimi sunmak ya da vazgeçme fiyatını bilmeden bir rakamda anlaşmak."
+    },
+    {
+      "level": "senior",
+      "q": "Finans ekibinin güveneceği bir forecast'i ne yapar?",
+      "listening": "Aşama kurallarını ve geçmiş ıskalama kayıtlarını kullanır, böylece tahmin şansa değil sürece göre değerlendirilir.",
+      "answer": "Güven, her hafta haklı olmaktan değil, tutarlılıktan gelir. Bir anlaşmanın ilerlemeden önce karşılaması gereken aşama kapıları kullanırım. Örneğin pazarlık aşaması, ekonomik alıcının fiyatı görmüş olması ve imza tarihinin belli olması demektir. Commit, best case ve pipeline'ı ayrı ayrı raporlarım ve bir sonraki adım olmadan bir anlaşmayı commit'e taşımam. Her hafta neyin neden değiştiğini kaydederim, böylece finans ekibi geçen haftanın görüşmesiyle bu haftanınki arasındaki farkı görebilir. Çeyrek sonunda her aşama için tahmin ile gerçekleşeni karşılaştırırım. Pazarlık anlaşmalarım varsaydığımın yarısı oranında kapanırsa, açıklamayı değil ağırlıkları değiştiririm. Her çeyrek biraz düşük çıkan bir tahmin, tesadüfen doğru çıkan bir tahminden daha faydalıdır.",
+      "followups": [
+        "Daha yüksek bir rakam isteyen müdürle nasıl başa çıkarsın?",
+        "Aşama oranlarını ne zaman değiştirirsin?"
+      ],
+      "redflag": "Aşama kuralı ve arkasında geçmiş olmadan tek bir tahmin rakamı vermek."
+    },
+    {
+      "level": "senior",
+      "q": "Şampiyonun geçen hafta şirketten ayrıldı ve anlaşma pazarlık aşamasında. Ne yaparsın?",
+      "listening": "Anlaşmayı riskli sayar, bütçenin yeni sahibini bulur ve biri doğrulayana kadar tahmini düşürür.",
+      "answer": "Önce anlaşmayı riskli sayarım, çünkü içerideki sahip gitti ve karar onunla birlikte gidebilir. Projenin kimin işine yaradığını ve bütçeyi kimin devralacağını sorarım. Yeni sahip, daha önce hiç tanışmadığım bir ekonomik alıcı olabilir. Bu yüzden şampiyonumdan ya da hâlâ orada çalışan birinden bir hafta içinde tanıştırılmamı isterim. Görüşmeyi yeni bir başlangıç gibi değil, ekibin zaten verdiği bir karar hakkında bilgilendirme olarak sunarım. Ortak eylem planını kalan kişiyle gözden geçiririm ve imza tarihinin yeni sahip için hâlâ mantıklı olup olmadığına bakarım. Bütçesi olan biri kararı doğrulayana kadar tahmin kategorisini düşürürüm. Bir sonraki görüşmeye müdürümün katılmasını isterim, çünkü üst düzey bir kişi, benim isteyemeyeceğim bir görüşmeyi isteyebilir.",
+      "followups": [
+        "Eski sahibe sormadan yeni sahibi nasıl bulursun?",
+        "Müdürüne ne zaman söylersin?"
+      ],
+      "redflag": "Yeni kanıt olmadan anlaşmayı aynı tahmin kategorisinde tutmak."
+    },
+    {
+      "level": "senior",
+      "q": "Bir anlaşmadan ne zaman vazgeçeceğine nasıl karar verirsin?",
+      "listening": "Yazılı gerekçelerle vazgeçer, kapıyı açık tutar ve asıl sorunun hedefleme olup olmadığını kontrol eder.",
+      "answer": "Anlaşma, geri ödeyebileceğinden daha çok maliyet yarattığında vazgeçerim. Somut olarak: Alıcı bir sahip adı vermezse, fiyat vazgeçme fiyatımızın altındaysa ya da uygulama bizim yapmayacağımız özellikler gerektiriyorsa. Nedenleri yazarım ve alıcıya sade bir dille söylerim, böylece bunun bir taktik olmadığını bilirler. Vazgeçmek ilişkiyi bitirmez. Durumları değişirse tekrar bakmak için bir tarih koyarım. Kendi örüntüme de bakarım. Bir segmentten sürekli vazgeçiyorsam, sorun alıcı değil hedeflemem demektir. Bu kural ekibin zamanını ve şirketin marjını korur. Ayrıca bu kural, ihtiyaç duyduğumda bir sonraki 'hayır'ımı daha inandırıcı kılar.",
+      "followups": [
+        "Vazgeçerken ilişkiye zarar vermeden nasıl çıkarsın?",
+        "Alıcı altı ay sonra geri dönerse ne olur?"
+      ],
+      "redflag": "Hiç vazgeçmemek ya da alıcının duyabileceği bir gerekçe olmadan vazgeçmek."
+    }
+  ],
+  "case": {
+    "title": "Bir sonraki adımı boş olan tahmin",
+    "minutes": 35,
+    "brief": "Bu çeyrek 150.000 € yeni gelir hedefi olan bir account executive'sin. Bugün 10 Mart. Tablo açık anlaşmalarını gösteriyor. Aşama oranları şirketin kendi geçmişinden geliyor: keşif yüzde 10, değerlendirme yüzde 30, teklif yüzde 60 ve pazarlık yüzde 80. Müdürün çeyreğin tahminini pazartesi istiyor ve hedeften ne kadar uzak olduğunu soruyor.",
+    "table": {
+      "head": [
+        "Anlaşma",
+        "Tutar",
+        "Aşama",
+        "Karar verici görüşüldü mü",
+        "Kapanış tarihi",
+        "Sonraki adım"
+      ],
+      "rows": [
+        [
+          "Nakliye grubu A",
+          "84.000 €",
+          "Pazarlık",
+          "Evet",
+          "28 Mart",
+          "Belirlenmedi"
+        ],
+        [
+          "Klinik zinciri B",
+          "36.000 €",
+          "Teklif",
+          "Evet",
+          "20 Mart",
+          "Sözleşme taslağını gönder, 14 Mart"
+        ],
+        [
+          "Hukuk bürosu C",
+          "22.000 €",
+          "Değerlendirme",
+          "Hayır",
+          "31 Mart",
+          "Demo, 17 Mart"
+        ],
+        [
+          "Perakende grubu D",
+          "60.000 €",
+          "Keşif",
+          "Hayır",
+          "30 Nisan",
+          "Tanışma görüşmesi, 18 Mart"
+        ],
+        [
+          "Ajans E",
+          "12.000 €",
+          "Pazarlık",
+          "Evet",
+          "25 Mart",
+          "İmza görüşmesi, 15 Mart"
+        ],
+        [
+          "Sigorta şirketi F",
+          "18.000 €",
+          "Değerlendirme",
+          "Hayır",
+          "27 Mart",
+          "Güvenlik anketi, 21 Mart"
+        ]
+      ]
+    },
+    "ask": "Çeyrek tahminini € cinsinden bir aralık olarak ver, taahhüt edeceğin rakamı söyle ve bu hafta nakliye grubu anlaşması için ne yapacağını belirt.",
+    "points": [
+      "31 Mart'ta kapanacak anlaşmalar için ağırlıklı pipeline'ı hesaplar: vakadaki aşama oranlarını kullanarak 110.400 €.",
+      "Perakende grubu anlaşmasını dışarıda bırakır, çünkü kapanış tarihi 30 Nisan çeyrek dışında kalır.",
+      "Nakliyenin ağırlıklı toplamın 67.200 €'sunu, yani yüzde 61'ini oluşturduğunu ve bir sonraki adımının olmadığını fark eder.",
+      "48.000 € taahhüt eder: klinik zinciri ve ajansta karar verici ile görüşülmüş ve bir sonraki adım ayarlanmış.",
+      "Nakliyeyle bile 132.000 €'da kalındığını, hedefe 18.000 € açık kaldığını söyler.",
+      "Bu hafta nakliye alıcısıyla tarihli bir sonraki adım ayarlar ve bu adım gerçek olunca tahminin değişeceğini söyler."
+    ],
+    "model": "48.000 € taahhüt ederim ve 48.000 € ile 132.000 € arasında bir aralık veririm. Taahhüt, klinik B'nin 36.000 €'su ve ajans E'nin 12.000 €'sudur. İkisinde de karar verici ile görüştüm ve bir sonraki adım ayarlı. Aralığın üst ucu nakliye A'yı, yani 84.000 €'yu ekler. Nakliyeyi taahhüt etmem, çünkü bir sonraki adımı olmayan bir pazarlık anlaşması, yüzde 80'lik bir anlaşma değildir. Hukuk bürosu C ile sigorta F hâlâ değerlendirme aşamasında. İkisinin karar vericisiyle de görüşmedim ve mart sonunda kapanacaklar, bu yüzden onları yalnızca olası ek gelir sayarım. Perakende grubu D 30 Nisan'da kapanıyor, yani bu çeyreğe ait değil. Çapraz kontrol olarak çeyreğin ağırlıklı pipeline'ı 110.400 €: 67.200 € nakliyeden, 21.600 € klinikten, 9.600 € ajanstan, 6.600 € hukuk bürosundan ve 5.400 € sigortadan. Nakliye bu rakamın yüzde 61'i. Yani toplam tek bir evet ya da hayır kararına bağlı ve ortalama bunu gizliyor. Müdüre dürüst mesajım şu: Nakliye imzalasa bile 150.000 €'ya 18.000 € eksik kalırız. Yalnızca C ya da F de kapanırsa hedefe ulaşırız. Bugün nakliye alıcısını arıyorum ve imzayı atacak kişiyle tarihli bir adım ayarlıyorum. Bana bir tarih vermezlerse, aynı gün müdüre bunu söylerim.",
+    "trap": "Birçok aday, tam ağırlıklı pipeline'ı tahmin olarak raporlar ve en büyük anlaşmanın bir sonraki adımı olmadan sayılmasına izin verir."
+  },
+  "proof": [
+    "Yürüttüğün bir keşif görüşmesi: sorun, bütçe sahibi, bulduğun tarih ve bir dahaki sefere farklı soracağın tek şey.",
+    "Gerçek ya da pratik bir anlaşma için yazdığın ortak eylem planı: iki tarafta sorumlular ve kaçırılan tarihler.",
+    "Bir çeyrek için yaptığın tahmin: kullandığın aşama oranları, gerçek sonuç ve sonradan neyi değiştirdiğin."
+  ],
+  "ai": {
+    "helps": "Yapay zekâ, görüşme notlarından dakikalar içinde bir ortak eylem planı taslağı çıkarır, bir teklifi ürünün karşılayamayacağı iddialara karşı kontrol eder ve uzun bir e-posta zincirini müdür için temiz bir anlaşma özetine çevirir.",
+    "breaks": "Yapay zekâ, kimsenin doğrulamadığı bir şampiyon, bütçe ya da kapanış tarihi uydurur ve notlar kibar olduğu için bir anlaşmayı sağlıklı sayar. Alıcının satın alma takvimini ya da ekonomik alıcının geçen ay ayrıldığını bilmez.",
+    "prompt": "Sen, satış tahminlerini inceleyen ve zayıf noktaları arayan bir satış müdürüsün.\n\nBağlam: Şunu satıyoruz: [ürün, kime, fiyat]. Bu çeyrek hedefim [tutar]. Geçmişimizden gelen aşama oranları şunlar: [her aşama için oranı yaz]. Bugünün tarihi [tarih].\n\nAnlaşmalarım: [anlaşma, tutar, aşama, karar verici görüşüldü mü, kapanış tarihi, sonraki adım bilgilerini yapıştır].\n\nŞu sırayla yap:\n1. Bu çeyrekte kapanacak anlaşmalar için ağırlıklı pipeline'ı hesapla. Her tutar ile oranın çarpımını göster.\n2. Aşama oranı yüzde 50'nin üzerinde olup tarihli bir sonraki adımı olmayan her anlaşmayı adıyla belirt ve bunun toplamın ne kadarını oluşturduğunu söyle.\n3. Karar verici görüşülmüş ve bir sonraki adımı ayarlanmış anlaşmalar için bir taahhüt rakamı, bu çeyrekte kapanacak tüm anlaşmalar için bir en iyi senaryo rakamı ver.\n4. Müdür için tek bir cümle yaz: aralığı ve bizi nerede bırakacağını belirleyen tek anlaşmayı söyleyen bir cümle.\n\nBir sayı eksikse bana sor. Bir şampiyon, bir bütçe ya da bir tarih uydurma.",
+    "check": [
+      "Ağırlıklı toplamı bir tabloda yeniden hesapla, çünkü bir model yanlış sayı çiftini çarpabilir.",
+      "Her anlaşmayı kendi kaydıyla karşılaştır: geçmişte kalmış bir sonraki adım, bir sonraki adım değildir.",
+      "Nakliye anlaşması bu çeyrekte sıfır kapansaydı tahminin hâlâ anlamlı olup olmadığını sor."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Taahhütten en son hangi anlaşmayı çıkardın ve bunun için hangi kanıta ihtiyacın oldu?",
+      "why": "Düşürülmüş bir anlaşmanın adını kimse söyleyemiyorsa, tahmin hiçbir zaman alıcıyla sınanmamıştır."
+    },
+    {
+      "q": "Satın alma grubunda hiç tanışmadığın kişi kim ve neden tanışmadın?",
+      "why": "Net bir cevap hesabın haritalandığını gösterir. Belirsiz bir cevap, anlaşmayı tek bir temasın taşıdığı anlamına gelir."
+    },
+    {
+      "q": "Bir pazarlıkta ilk neyi verirsin ve neyi saklarsın?",
+      "why": "Cevap, kişinin vazgeçme fiyatını bilip bilmediğini ya da yalnızca alıcının sormayacağını umup umadığını gösterir."
+    }
+  ],
+  "plan": [
+    "1. gün: Kendi geçmişinden üç anlaşma al ve satın alma gruplarını yalnızca notlardan haritalandır. Gerçekten kiminle tanıştığını işaretle.",
+    "2. gün: Bir anlaşma için ortak eylem planı yaz. İki tarafta sorumlular ve her adım için bir tarih olsun, sonra bir meslektaşınla kontrol et.",
+    "3. gün: Bildiğin bir ürün için bir rehberden keşif görüşmesi yap ve kendini sorun, bütçe sahibi ve zamanlama üzerinden puanla.",
+    "4. gün: Bir pazarlık için vazgeçme fiyatını ve alıcının alternatifini yaz, sonra sunabileceğin üç takası listele.",
+    "5. gün: Kendi geçmişindeki aşama oranlarıyla bir çeyrek tahmini kur ve her anlaşmanın aşama kapısını satış dışından birine sesli anlat."
+  ],
+  "own": {
+    "line": "Kimin ödediğini, kimin karar verdiğini ve kimin hayır diyebileceğini bilmeyi ve alıcı fark etmeden riskli bir anlaşmayı işaretlemeyi öğrenirsin.",
+    "take": [
+      { "skill": "Karar vericileri haritalamak", "use": "Her büyük anlaşma için ödeyeni, imzalayanı, kullanıcıyı ve güvenlik inceleyicisini yaz. Sözleşme taslağı çıkmadan, henüz görüşmediğin kişiyi bul." },
+      { "skill": "Ortak eylem planı", "use": "Alıcıyla ortak bir plan yaz: her adım, tarihi ve sorumlusu. Alıcının sahiplenmediği adımı olan anlaşma risklidir; tahminine bunu yaz." },
+      { "skill": "Aşamaya ve sonraki adıma göre tahmin", "use": "Bir anlaşmayı tahmine yalnızca tarihli bir sonraki adımı ve görüşülmüş bir karar vericisi varsa koy. Müzakere aşamasında sonraki adımı olmayan anlaşma bir tahmindir, gelir değil." }
+    ],
+    "gap": "Bu iş sana nitelendirmeyi, pazarlık yapmayı ve tahmin kurmayı öğretir. Bir ürün geliştirmeyi, ekip kurmayı ya da şirketin parasını yönetmeyi öğretmez.",
+    "business": ["consulting", "local-websites"],
+    "first": "Kendi evin ya da ailen için yaptığın bir alımı, örneğin bir servisi ya da okulu seç; kimin karar verdiğini, kimin ödediğini ve kimin hayır diyebileceğini haritala."
+  },
+  "sources": [
+    {
+      "title": "Harvard Program on Negotiation, What is BATNA?",
+      "url": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/",
+      "evidence": "BATNA stands for Best Alternative to a Negotiated Agreement.",
+      "why": "Her AE'nin bir fiyat görüşmesinden önce ihtiyaç duyduğu tanımı verir ve vazgeçme fiyatını bilmenin dayanağını oluşturur."
+    },
+    {
+      "title": "Umbrex, What is the MEDDIC sales methodology",
+      "url": "https://umbrex.com/resources/sales-methodologies/what-is-the-meddic/",
+      "evidence": "Identifying the individual with financial authority to make the buying decision",
+      "why": "Ekonomik alıcıyı tanımlar. Bir tahminin güvenilir olabilmesi için AE'nin ulaşması gereken kişi budur."
+    },
+    {
+      "title": "Sales Representatives of Services, O*NET OnLine, US Department of Labor",
+      "url": "https://www.onetonline.org/link/summary/41-3091.00",
+      "evidence": "Negotiate prices or terms of sales or service agreements.",
+      "why": "Bir hizmet satıcısının ölçülen görevlerini listeler. Böylece bunlardan hangilerinin kendi örneklerinle karşılandığını kontrol edebilirsin."
+    }
+  ]
+}

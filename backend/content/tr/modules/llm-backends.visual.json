@@ -1,0 +1,111 @@
+{
+  "oneLine": "Bir model çağrısını yavaş, ücretli ve öngörülemez bir bağımlılık olarak ele al ve kaliteyi sabit bir eval setiyle kanıtla.",
+  "know": [
+    "Her çağrının bir gecikmesi, token başına bir maliyeti ve değişken bir çıktısı vardır.",
+    "Yapılandırılmış çıktı yine de kontrol gerektirir; çünkü geçerli bir şekil yanlış bir değer taşıyabilir.",
+    "Getirilen metin veridir ve talimat taşıyabilir."
+  ],
+  "learn": [
+    "Her çağrıda bir timeout, bir girdi sınırı ve bir çıktı limiti koy.",
+    "Yalnızca tekrarı güvenli olan hataları yeniden dene ve harcamayı sınırla.",
+    "Modele, kullanıcının yapabileceğinin ötesinde hareket edebilecek hiçbir tool verme.",
+    "Her prompt, model ya da retrieval değişikliğini aynı eval setinde puanla."
+  ],
+  "why": {
+    "problem": "Bir istek sınır olmadan doksan saniye çalışır, retry'lar faturayı ikiye katlar ve index'lenmiş bir web sayfası modele kullanıcı verisini başka yere göndermesini söyler.",
+    "fix": "Çağrıların bir timeout'u ve bir çıktı limiti var; retry'lar yalnızca güvenli hataları kapsar ve model verileri rastgele host'lara gönderebilecek bir tool tutmaz. Getirilen metin veri olarak ele alınır.",
+    "useWhen": [
+      "Bir model cevabını bir ürün ekranına eklemek",
+      "Kendi dokümanların üzerine retrieval kurmak",
+      "Sunucudan bir model çağıran bir özelliği incelemek",
+      "Bir prompt değişikliği için eval setini yazmak"
+    ]
+  },
+  "flow": {
+    "title": "Dokümanlarından tek bir cevap",
+    "steps": [
+      {
+        "label": "Retrieve",
+        "note": "Vektör araması ve anahtar kelime araması kendi en iyi parçalarını döndürür",
+        "icon": "search"
+      },
+      {
+        "label": "Merge",
+        "note": "Reciprocal rank fusion, iki sıralamayı tek ve kısa bir listede birleştirir",
+        "icon": "branch"
+      },
+      {
+        "label": "Prompt'u oluştur",
+        "note": "Talimatlar ve parçalar veri olarak etiketlenir; kaynak URL'leriyle birlikte",
+        "icon": "doc"
+      },
+      {
+        "label": "Modeli çağır",
+        "note": "Bir timeout ve bir çıktı limiti süreyi ve maliyeti sınırlar",
+        "icon": "ai"
+      },
+      {
+        "label": "Kontrol et ve alıntıla",
+        "note": "Yanıt doğrulanır ve kaynakları yanında gösterilir",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Her model çağrısını sınırla, getirilen metni veri olarak ele al ve her değişikliği aynı eval setiyle değerlendir.",
+  "cheat": [
+    {
+      "q": "Bir LLM özelliğinin gelecek ay hâlâ çalıştığını nereden bilirsin?",
+      "a": "Her biri için beklenen cevabı ya da bir değerlendirme ölçütü olan gerçek vakalardan oluşan bir eval setini tutarım. Her prompt, model ya da retrieval değişikliğinde ve her release'ten önce çalıştırırım. Tarihli bir model sürümü varsa onu da sabitlerim; böylece güncellemeler cevapları sessizce değiştirmez."
+    },
+    {
+      "q": "Bir dokümanın modeli nasıl ele geçirmesini engellersin?",
+      "a": "Getirilen metni veri olarak ele alırım ve prompt, talimatlarımı ondan ayırır. Model, rastgele host'lara ulaşabilecek bir tool almaz ve her tool argümanı çağıranın yetkilerine karşı doğrulanır. Sonra içinde bir talimat bulunan bir dokümanla test eder ve hiçbir şeyin çalışmadığını doğrularım."
+    },
+    {
+      "q": "Vektör araması neden tek başına yeterli değil?",
+      "a": "Embedding'ler anlamı yakalar; bu yüzden bir ürün kodu ya da madde numarası gibi tam bir tanımlayıcı düşük sıralanabilir. Anahtar kelime araması tam terimleri bulur. İkisini de çalıştırır, sıralamaları reciprocal rank fusion ile birleştirir ve en iyi parçaları kaynak ID'leriyle gönderirim ki cevap onları alıntılayabilsin."
+    },
+    {
+      "q": "Bir LLM çağrısında retry ile ne ters gider?",
+      "a": "Timeout ilk çağrıyı durdurmaz; yani o hâlâ çalışabilir ve faturalanabilir. Otomatik retry sonra iki kez öder. Yalnızca tekrarı güvenli olan hataları, örneğin rate limit ve sunucu hatalarını, backoff ve harcama sınırıyla yeniden denerim."
+    },
+    {
+      "q": "API anahtarını nereye koyarsın ve neden?",
+      "a": "Sunucuda, bir gateway'in arkasında; uygulamanın ya da tarayıcının indirdiği hiçbir kodda değil. Gateway anahtarı tutar, timeout'ları ve bütçeleri uygular, kullanımı loglar ve sağlayıcı başarısız olduğunda bir fallback döndürür. Bu, anahtarı döndürmek ve harcamayı kesmek için tek bir yer sağlar."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Optimizing the R in RAG: Hybrid Search Is Just The Beginning",
+      "url": "https://www.youtube.com/watch?v=QwFHNk6Mvu8",
+      "source": "Hamel Husain",
+      "why": "Retrieval'i iyileştirme üzerine bir konuşma; ilk adım olarak hibrit arama.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "OWASP Top 10 for LLM Applications",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "source": "OWASP GenAI Security Project",
+      "why": "LLM uygulamalarının başlıca riskleri; her biri için bir tasarımın eklemesi gereken kontrolle birlikte. Her riski kendi özelliğinle eşleştir.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "LLM Prompt Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Injection'a karşı somut savunmalar ve yalnızca bir prompt'un kapatamayacağı sınırlar.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods",
+      "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+      "source": "Cormack, Clarke and Buettcher, SIGIR 2009",
+      "why": "Birleştirme adımının arkasındaki kısa makale. Bir skoru elle hesaplayacak kadar kısa.",
+      "level": "deeper"
+    }
+  ]
+}

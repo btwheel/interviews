@@ -1,0 +1,101 @@
+{
+  "oneLine": "A page load passes through DNS, TLS, caching, parsing and paint, and a symptom points to one of them.",
+  "know": [
+    "A fresh cached response is reused with no server call.",
+    "Without one, DNS, TCP and TLS run before the first request byte leaves.",
+    "Stylesheets block rendering, and classic head scripts block parsing.",
+    "CORS is enforced by the browser on what the page may read."
+  ],
+  "learn": [
+    "Name the phase where the time goes before you pick a fix.",
+    "Use hashed file names for assets that may cache for a year.",
+    "Revalidate the HTML so a deploy cannot leave stale pointers.",
+    "Allow exact origins, methods and headers on the API.",
+    "Check the preflight response when a request has a custom header."
+  ],
+  "why": {
+    "problem": "A user opens the site after a deploy and sees a blank page. The cached HTML still points to a script the new release removed.",
+    "fix": "The HTML is revalidated on each visit, and only hashed files are cached for a long time. The browser fetches the current HTML, and its scripts match the release.",
+    "useWhen": [
+      "Debugging a slow first load",
+      "Explaining a CORS error to a backend team",
+      "Setting cache headers for static assets",
+      "Reviewing a third-party script in the head"
+    ]
+  },
+  "flow": {
+    "title": "One request, step by step",
+    "steps": [
+      {
+        "label": "Cache check",
+        "note": "A fresh cached response is reused, so no request leaves the browser",
+        "icon": "cache"
+      },
+      {
+        "label": "Resolve and connect",
+        "note": "DNS, TCP and TLS run before any HTTP request is sent",
+        "icon": "server"
+      },
+      {
+        "label": "First byte",
+        "note": "Slow server or CDN time shows here, before any bundle runs",
+        "icon": "clock"
+      },
+      {
+        "label": "Parse and block",
+        "note": "Stylesheets and head scripts pause the page; defer does not",
+        "icon": "code"
+      },
+      {
+        "label": "Paint",
+        "note": "Layout and paint produce pixels for the user to see",
+        "icon": "browser"
+      }
+    ]
+  },
+  "remember": "Find the phase where the time or error appears first, then fix that step rather than guessing.",
+  "cheat": [
+    {
+      "q": "What happens in a request before the server sees it?",
+      "a": "The browser resolves the host name, opens a TCP connection and runs the TLS handshake. TLS 1.3 takes one round trip, while 1.2 takes two. Only then is the HTTP request sent. A cached response that is still fresh skips all of this."
+    },
+    {
+      "q": "Why does a CORS error appear when the server works fine?",
+      "a": "CORS is enforced by the browser on the response. The server runs the request, but the browser hides the answer unless the Access-Control-Allow-Origin header matches the page's origin. A custom header adds a preflight, so the server must answer OPTIONS. I would check the headers in the network panel."
+    },
+    {
+      "q": "Why is a long max-age dangerous for the HTML?",
+      "a": "A long max-age lets the browser reuse the HTML without asking the server. After a deploy, the old HTML can point to files the new release removed, so the page breaks. I use long caching only for hashed asset names, and revalidate the HTML with no-cache and an ETag."
+    },
+    {
+      "q": "What does defer change in a script tag?",
+      "a": "A classic script in the head stops the HTML parser until it downloads and runs. defer downloads in parallel and runs after the document is parsed, so it does not hold up the first paint. I use it for application code that does not need to run early."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "CORS in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=4KHiSt0oLJ0",
+      "source": "Fireship",
+      "why": "A short overview of CORS, the browser rule that hides cross-origin responses from the page.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "HTTP caching",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "source": "MDN Web Docs",
+      "why": "How caches decide to reuse a response and how revalidation works. Read it before you set any Cache-Control header.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "source": "MDN Web Docs",
+      "why": "Covers preflight requests and the headers the server must send. Use it to check the server side of a CORS fix.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "id": "hard-days",
+  "summary": "Kötü güne, tek bir sorumlu kişi, bilinen yasal yükümlülükler, test edilmiş yedekler ve sade bir dille hazırlan.",
+  "signal": "Mülakatçı, baskı altındaki düzeni, insanları erkenden koruyup korumadığını ve sonradan neyi değiştirdiğini dinler.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Açıklama yapmadan önce zararı durdur ve insanları koru.",
+      "Müdahaleyi tek bir kişi yönetir.",
+      "Yasal bildirim süreleri birkaç gün ya da saat kadar kısa olabilir.",
+      "Hiç geri yüklenmemiş bir yedek, henüz bir yedek değildir.",
+      "Kriz bittikten sonra, suçlanacak bir kişi aramadan nedenleri gözden geçir."
+    ],
+    "explain": [
+      "Bir hizmeti kapatıp kapatmama kararını nasıl verirsin?",
+      "Nedeni bilmeden önce müşterilere ne söylersin?",
+      "Küçük bir şirkette hangi tek hata noktaları en çok önem taşır?",
+      "Ekibin tükenmesini nasıl önlersin?"
+    ],
+    "lookup": [
+      "Bulunduğun ülkelerdeki veri ihlali bildirim yükümlülükleri.",
+      "Sigorta koşulları ve kimi arayacağın.",
+      "Olaylar ve hizmet seviyeleri hakkındaki sözleşme maddeleri.",
+      "Banka, barındırma sağlayıcısı ve önemli tedarikçiler için acil durum iletişim bilgileri."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Veri ihlali bildirimi",
+      "why": "Çok bilinen 72 saatlik kuralın arkasındaki yasal metin.",
+      "url": "https://gdpr-info.eu/art-33-gdpr/",
+      "source": "GDPR text"
+    },
+    {
+      "topic": "Küçük işletme güvenliği",
+      "why": "Güvenlik ekibi olmayan şirketler için kısa bir resmi rehber.",
+      "url": "https://www.ncsc.gov.uk/collection/small-business-guide",
+      "source": "UK National Cyber Security Centre"
+    },
+    {
+      "topic": "Süreklilik planlaması",
+      "why": "İşi ayakta tutmak için hükümet şablonları.",
+      "url": "https://www.ready.gov/business",
+      "source": "Ready.gov"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "incident commander",
+      "meaning": "Müdahaleyi yöneten tek kişi.",
+      "say": "Olay kapanana kadar olay yöneticisi Deniz."
+    },
+    {
+      "term": "breach notification",
+      "meaning": "Bir veri ihlali konusunda düzenleyiciye ya da insanlara haber vermek.",
+      "say": "Veri ihlali bildiriminin bir süresi var, bu yüzden hukuk danışmanı şimdi katılır."
+    },
+    {
+      "term": "business continuity",
+      "meaning": "Bir aksama sırasında temel işi sürdürmek.",
+      "say": "Sistem kapalıysa, iş sürekliliği planımız bordroyu kapsar."
+    },
+    {
+      "term": "triage",
+      "meaning": "Sorunları aciliyet ve zarara göre sıralamak.",
+      "say": "Önce sıralama: şu anda kimler etkileniyor?"
+    },
+    {
+      "term": "holding statement",
+      "meaning": "Bilinen gerçekler ve bir sonraki güncelleme zamanıyla kısa bir ilk mesaj.",
+      "say": "İlk saat içinde bir ilk bilgilendirme açıklaması göndeririz."
+    },
+    {
+      "term": "cash preservation",
+      "meaning": "Parayı korumak için zorunlu olmayan harcamaları durdurmak.",
+      "say": "Müşteriyi kaybedince nakit korumaya geçtik."
+    },
+    {
+      "term": "root cause",
+      "meaning": "Arızanın olmasına izin veren temel neden.",
+      "say": "Kök neden, sunucuyu yalnızca bir kişinin bilmesiydi."
+    },
+    {
+      "term": "single point of failure",
+      "meaning": "Kaybı her şeyi durduracak tek bir parça.",
+      "say": "Muhasebecimiz beyanlar için tek hata noktasıydı."
+    },
+    {
+      "term": "wartime CEO",
+      "meaning": "Tehdit altında doğrudan ve hızlı hareket eden bir lider.",
+      "say": "İki hafta boyunca savaş zamanı CEO'su olarak hareket ettim, sonra kararları geri devrettim."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir personelin hesabına girildi ve sonraki bir saat içinde harekete geçmelisin.",
+    "context": [
+      "Ne olduğu ve bunu ne zaman fark ettiğin",
+      "Hesabın neye erişebildiği",
+      "Hangi ülkenin kuralları geçerli",
+      "Şimdiye kadar neler yaptığın"
+    ],
+    "weak": "Hacklendik, ne yapmalıyız?",
+    "strong": "Bir personel hesabına [sistem] üzerinden başka biri erişti. [saat] saatinde fark edildi. [liste, kişisel veri yok] alanlarına erişebilir. Biz [ülke] içindeyiz, müşterilerimiz ise [yerler] içinde. Şimdiye kadar yapılanlar: [adımlar].\n\nSonraki 60 dakika için, sonra 72 saat için sıralı bir kontrol listesi ver. Her adım için nedenini ve değiştirmeden önce hangi kanıtı koruyacağını yaz. Bir avukata sorulacak yasal bildirim sorularını listele ve her biri için resmi kaynağı ver, emin değilsen bunu belirt. Yalnızca yukarıdaki gerçeklerle bir ilk bilgilendirme açıklaması taslağı hazırla. Log silmemi önerme. Parola ya da müşteri kaydı isteme.",
+    "why": [
+      "“Sonraki 60 dakika” eylemleri aciliyete göre sıralar.",
+      "“Değiştirmeden önce kanıtı koru” incelemeyi korur.",
+      "“Resmi kaynağın bağlantısını ver” süreleri kontrol etmeni sağlar.",
+      "“Parola ya da müşteri kaydı isteme” ikinci bir sızıntıyı önler."
+    ],
+    "checks": [
+      "Ne zaman fark ettiğini yazdın mı?",
+      "Hesabın neye eriştiğini yazdın mı?",
+      "Ülkeleri adlandırdın mı?",
+      "Kanıtın saklanmasını istedin mi?",
+      "Resmi bağlantı istedin mi?",
+      "Kişisel veriyi dışarıda tuttun mu?"
+    ],
+    "verify": [
+      "Her resmi bağlantıyı aç ve süreyi oku.",
+      "Hesabın kilitlendiğini ve oturumların kapatıldığını doğrula.",
+      "Avukatını ya da sigortacını ara.",
+      "Açıklamayı başka birine okut."
+    ],
+    "human": [
+      "Kimin sorumlu olduğu.",
+      "Bir hizmeti kapatıp kapatmayacağın.",
+      "Etkilenen insanlara ne söyleneceği."
+    ]
+  },
+  "find": [
+    {
+      "need": "AB'de veri ihlalini bildirme süresi",
+      "how": "Madde metnini oku ve ülkenin kılavuzunu kontrol et.",
+      "url": "https://gdpr-info.eu/art-33-gdpr/",
+      "source": "GDPR text"
+    },
+    {
+      "need": "Küçük bir firma için temel koruma",
+      "how": "Kısa rehberi bitir ve her maddeyi işaretle.",
+      "url": "https://www.ncsc.gov.uk/collection/small-business-guide",
+      "source": "UK National Cyber Security Centre"
+    },
+    {
+      "need": "Bir felaketten sonra kurtarma",
+      "how": "Hangi destek ve planlamanın var olduğunu oku.",
+      "url": "https://www.sba.gov/business-guide/manage-your-business/recover-disasters",
+      "source": "US Small Business Administration"
+    },
+    {
+      "need": "Türkiye'de veri ihlali kuralları",
+      "how": "6698 sayılı Kanun'un 12. maddesini oku, sonra Kurumun güncel sürelerini kontrol et.",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf",
+      "source": "Official legislation database"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Müşteri siparişlerinin alındığı web siten çalışmıyor. İlk ne yaparsın?",
+      "level": "junior",
+      "listening": "Sakin sıra: kontrol et, bilgilendir, düzelt, takip et.",
+      "answer": "Neyin bozulduğunu ve ne zamandan beri bozuk olduğunu, ayrıca verinin riske girip girmediğini ya da yalnızca hizmetin mi durduğunu kontrol ederim. Bekleyen müşterilere siparişlerin çalışmadığını dürüstçe söylerim; telefon ya da e-posta gibi ne yapabileceklerini ve ne zaman güncelleme yapacağımı belirtirim. Düzeltebilecek kişiyle iletişime geçer, denediklerimizi yazarım. Çalışınca bir sipariş deneyip müşterileri bilgilendiririm, kaybolmuş olanları kontrol ederim. Sonra nedeni ve bir değişikliği not ederim, mesela siparişleri almanın ikinci bir yolunu. Ödün, düzeltmek isterken konuşmaya zaman harcamak; bu yüzden biri düzeltir, biri konuşur.",
+      "followups": [
+        "Tek başına çalışıyorsan ne olur?",
+        "Bir dahaki sefere neye hazırlanırsın?"
+      ],
+      "redflags": [
+        "Müşterilere hiçbir şey söylemez",
+        "Değişiklikleri not etmeden yapar"
+      ]
+    },
+    {
+      "q": "En büyük müşterin, gelirin %40'ını oluşturan müşteri, ihbar veriyor. Ne yaparsın?",
+      "level": "mid",
+      "listening": "Gerçekler, nakit görünümü, elde tutma ve tarihli bir plan.",
+      "answer": "Önce onunla konuşurum; neden ayrıldığını ve bir şeyin değişip değişemeyeceğini öğrenirim, ihbar süresini ve devri de dahil. Sonra onsuz önümüzdeki aylar için nakdi yeniden hesaplar ve sorunun hangi tarihte başlayacağını bulurum. Nakit koruma moduna geçerim: bir sonraki hedefe hizmet etmeyen harcamaları durdururum. Liderleri yeni ve mevcut müşterilere yönlendiririm ve yönetim kuruluna erkenden haber veririm. Ekibe neyin doğru olduğunu söylerim, ama iş güvencesi sözü vermeden. Bu müşterinin neden bu kadar büyük olduğunu gözden geçiririm. Ödün, maliyette hızlı hareket ederken işi geri kazanma kapasitesini korumak; bu yüzden gelirini geri getirecek şeylere göre kesintileri sıralarım.",
+      "followups": [
+        "Ekibe nasıl anlatırsın?",
+        "Bunu bir dahaki sefere nasıl önlersin?"
+      ],
+      "redflags": [
+        "Hemen büyük bir indirim sunar",
+        "Beklemeyi tercih eder"
+      ]
+    },
+    {
+      "q": "Bir ihlal müşteri verisini açığa çıkarmış olabilir. İlk günü adım adım anlat.",
+      "level": "senior",
+      "listening": "Sınırlama, kanıt, yükümlülükler, net roller ve dürüst sözler.",
+      "answer": "Bir olay yöneticisi atarım ve kanıtı korurken zararı durdururum. Hangi verinin, kimin verisinin ve ne kadar süredir etkilendiğini birlikte çalışırız. Hukuk müşaviri hemen katılır, çünkü GDPR kapsamındaki 72 saatlik gibi bildirim süreleri, biz farkına vardığımızda başlar. Kimin bilgilendirilmesi gerektiğine karar veririz ve neyin bilindiğini ve ne zaman güncelleme yapacağımızı içeren sade bir ilk bilgilendirme açıklaması hazırlarız. Personel, kamuya açıklamadan önce duyar. Yaptığımız işlemlerin bir zaman çizelgesini tutarım. Durdurma sonrasında nedeni bulur, düzeltir ve yönetim kuruluna rapor veririm. Ödün, hız ile doğruluk arasında; bu yüzden tahmin etmek yerine neyin belirsiz olduğunu söyleriz.",
+      "followups": [
+        "Süre ne zaman başlamış sayılır?",
+        "Hırsızlığa dair hiçbir kanıt bulamazsan ne olur?"
+      ],
+      "redflags": [
+        "Kayıtları siler",
+        "Emin olmak için haftalarca bekler"
+      ]
+    },
+    {
+      "q": "Öngöremediğin sorunlara nasıl hazırlanırsın?",
+      "level": "mid",
+      "listening": "Kırılgan noktaları azaltır ve pratik yaparsın.",
+      "answer": "Bunları öngöremem, ama şirketi daha az kırılgan yapabilirim. Bizi durdurabilecek şeyleri listelerim: bir şeyi bilen tek kişi, tek tedarikçi, tek hesap, tek sunucu. En kötü üç durum için ikinci bir yol eklerim. Sistemler kapalıyken de ulaşılabilecek yerlerde yazılı iletişim bilgilerini ve adımları tutarım. Bir yedeği geri yükleme denemesini takvime bağlarım. Bir nakit rezervi tutar, sigorta koşullarını bilirim. Yılda bir kez bir senaryoyu prova eder ve bizi karıştıran şeyleri düzeltiriz. Maliyet, belki hiç olmayacak olaylar için zaman ve paradır; bu yüzden her birini ne kadar kötü ve ne kadar olası olduğuna göre seçerim.",
+      "followups": [
+        "Son provanda ne ortaya çıktı?",
+        "Hangisini korumamayı seçtin?"
+      ],
+      "redflags": [
+        "Tek bir kişiye bağımlı",
+        "Hiç yedeği geri yüklemedi"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Small business guide",
+      "url": "https://www.ncsc.gov.uk/collection/small-business-guide",
+      "source": "UK National Cyber Security Centre",
+      "why": "Birçok yaygın sorunu önleyen basit adımlar."
+    },
+    {
+      "kind": "docs",
+      "title": "Ready Business",
+      "url": "https://www.ready.gov/business",
+      "source": "Ready.gov",
+      "why": "Aksamalar için planlar ve şablonlar."
+    },
+    {
+      "kind": "docs",
+      "title": "Article 33 GDPR",
+      "url": "https://gdpr-info.eu/art-33-gdpr/",
+      "source": "GDPR text",
+      "why": "Bildirim yükümlülüğünün tam metni."
+    },
+    {
+      "kind": "article",
+      "title": "Peacetime CEO, Wartime CEO",
+      "url": "https://a16z.com/peacetime-ceo-wartime-ceo/",
+      "source": "Andreessen Horowitz",
+      "why": "Şirket tehdit altındayken liderlik nasıl değişir."
+    }
+  ]
+}

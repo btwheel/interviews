@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "kind": "video",
+      "title": "Kafka Delivery Semantics | At-Least-Once, At-Most-Once & Exactly-Once",
+      "url": "https://www.youtube.com/watch?v=V0c0qAP7sWk",
+      "source": "Irtiza Hafiz",
+      "why": "Shows how the order of processing and committing the offset gives each of the three guarantees.",
+      "minutes": 7,
+      "level": "start"
+    },
+    {
+      "kind": "video",
+      "title": "Kafka Exactly-Once Explained in 5 Minutes | Why Your Customer Got Charged Twice",
+      "url": "https://www.youtube.com/watch?v=HRP7fmBbfqQ",
+      "source": "SketchedOut",
+      "why": "A money example that shows how a retry can charge twice, and what stops it.",
+      "minutes": 5,
+      "level": "start"
+    },
+    {
+      "kind": "video",
+      "title": "Fix Duplicate Messages with the Idempotent Consumer Pattern",
+      "url": "https://www.youtube.com/watch?v=GsZ_ZtlRCBg",
+      "source": "Milan Jovanovic",
+      "why": "Build a consumer that stores processed message ids so a repeated message does no harm.",
+      "minutes": 14,
+      "level": "deeper"
+    },
+    {
+      "kind": "video",
+      "title": "Apache Kafka Transactions: Message Delivery and Exactly-Once Semantics",
+      "url": "https://www.youtube.com/watch?v=Ki2D2o9aVl8",
+      "source": "Confluent",
+      "why": "Explains what Kafka exactly-once covers (Kafka to Kafka) and how transactions work.",
+      "minutes": 14,
+      "level": "deeper"
+    },
+    {
+      "kind": "docs",
+      "title": "Kafka Message Delivery Guarantees",
+      "url": "https://docs.confluent.io/kafka/design/delivery-semantics.html",
+      "source": "Confluent docs",
+      "why": "The official page on at-most-once, at-least-once and exactly-once, with the settings behind each.",
+      "level": "start"
+    },
+    {
+      "kind": "article",
+      "title": "Delivery semantics",
+      "url": "https://docs.conduktor.io/learn/advanced/consumers/delivery-semantics",
+      "source": "Conduktor",
+      "why": "A plain guide to commit order and why at-least-once with idempotent handlers is the usual choice.",
+      "level": "deeper"
+    }
+  ]
+}

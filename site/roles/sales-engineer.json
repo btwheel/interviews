@@ -1,0 +1,339 @@
+{
+  "id": "sales-engineer",
+  "title": "Sales Engineer",
+  "also": [
+    "Solutions Engineer",
+    "Pre-Sales Engineer",
+    "Solutions Consultant"
+  ],
+  "line": "Proves that the product solves the customer's technical problem, and says clearly where it does not.",
+  "real": "They are not hiring someone who can give a polished demo. They want a person who can sit with a customer's architects and security team, find the requirement that will kill the deal, and say so early, before the proof of concept has used up everyone's time.",
+  "levels": {
+    "junior": "Runs demos from a script and answers technical questions with the documentation open. Records every question the customer asks and follows up on the ones the team has not answered yet.",
+    "mid": "Leads technical discovery and proofs of concept for a set of accounts. Writes success criteria with the customer, answers security questionnaires from evidence, and escalates gaps to product with a clear case.",
+    "senior": "Decides which technical deals to take and which to decline. Sets how the company describes its roadmap and its gaps to customers, and settles disputes between sales, product and the customer's security team."
+  },
+  "rounds": [
+    {
+      "name": "Demo to a skeptical engineer",
+      "tests": "Whether you can show the product against the engineer's own problem, and answer a question you cannot answer without bluffing.",
+      "prepare": "Ask a colleague to play an engineer who wants to see the API. Answer one question you do not know, and say how you would find out."
+    },
+    {
+      "name": "Proof of concept plan",
+      "tests": "How you turn a vague wish list into success criteria, a timeline and a daily check that both sides accept.",
+      "prepare": "Take six requirements from a fictional bank. Mark each as must or nice, and write one test for each must-have requirement."
+    },
+    {
+      "name": "Security questionnaire",
+      "tests": "Which answers you can back with evidence, and when you say no and attach a plan.",
+      "prepare": "Answer five questions from a sample questionnaire. For each, name the document that proves it, or write no."
+    },
+    {
+      "name": "Gap disclosure",
+      "tests": "How you tell a customer about a missing feature without losing the deal or overpromising.",
+      "prepare": "Write a short email that states a gap, its effect on the customer's process, and a workaround with an honest date."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Must-haves met",
+      "how": "Must-have requirements supported without a workaround, divided by all must-have requirements in the proof of concept.",
+      "trap": "Counting workarounds as met makes a proof of concept look passed when the customer's own process has changed."
+    },
+    {
+      "name": "Proof of concept pass rate",
+      "how": "Proofs of concept that met every must-have by the end date, divided by all proofs of concept started in a year.",
+      "trap": "A high pass rate can mean the tests were scoped to what the product already does well."
+    },
+    {
+      "name": "Engineering days per won deal",
+      "how": "Days of solution engineering spent on proofs of concept and questionnaires, divided by the deals won in the same period.",
+      "trap": "Leaving out questionnaire work makes pre-sales look cheap, and the engineers' calendars fill with unpaid work."
+    },
+    {
+      "name": "Time to first technical answer",
+      "how": "Hours from the customer's technical question to the first written answer from us, even if it is partial.",
+      "trap": "Measuring from the moment the answer is final hides the days the question waited for an engineer."
+    }
+  ],
+  "words": [
+    {
+      "term": "Proof of concept",
+      "meaning": "A limited test that shows whether an idea can work for this customer, usually against written success criteria."
+    },
+    {
+      "term": "Proof of value",
+      "meaning": "A test that measures the customer's benefit, such as hours saved, instead of only checking that the product works."
+    },
+    {
+      "term": "Success criteria",
+      "meaning": "Written conditions that decide whether a proof of concept passed. They are agreed before the first test runs."
+    },
+    {
+      "term": "Workaround",
+      "meaning": "A way to meet a need that the product does not support directly. It must be named to the customer as a workaround."
+    },
+    {
+      "term": "Must-have requirement",
+      "meaning": "A need the customer will not sign without. If the product cannot meet it, the deal stops or changes shape."
+    },
+    {
+      "term": "Technical discovery",
+      "meaning": "The early conversation in which the sales engineer learns the customer's systems, data and security rules before any demo."
+    },
+    {
+      "term": "Security questionnaire",
+      "meaning": "A long list of questions a customer's security team sends before signing. Each answer needs evidence behind it."
+    },
+    {
+      "term": "Data residency",
+      "meaning": "The rule for which country or region customer data is stored in. It is often set by law or by the customer's own policy."
+    },
+    {
+      "term": "Customer-managed keys",
+      "meaning": "Encryption keys that the customer controls, not the vendor. Some customers require them, and not every product supports them."
+    },
+    {
+      "term": "Roadmap commitment",
+      "meaning": "A promise about a future feature with a date. Without engineering approval, it is a hope, not a commitment."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "What is the difference between a demo and a proof of concept?",
+      "listening": "Knows that a demo shows the product, while a proof of concept tests the customer's own case against written criteria.",
+      "answer": "A demo shows what the product can do, on our example data, in the order we choose. It is a story, and the customer watches. A proof of concept tests whether the product can do what this customer needs, on their own data or a close copy, against success criteria that we write with them before the first test. The customer does the work, and I support them. The difference matters because a demo can be polished in a week, while a proof of concept takes weeks and uses the customer's time. I do not start one without a named business owner, a list of must-have requirements, and a date when we will both say pass or fail. Without those, the test never ends, and nobody learns anything.",
+      "followups": [
+        "What do you do when the customer asks for a demo first?",
+        "Who writes the success criteria?"
+      ],
+      "redflag": "Describes a proof of concept as a longer demo, with no criteria or end date."
+    },
+    {
+      "level": "junior",
+      "q": "A prospect asks whether the product is secure. What do you say?",
+      "listening": "Points to evidence, separates what is certified from what is planned, and never says fully secure.",
+      "answer": "I do not say that the product is fully secure. No honest person can say that about any product. I say what we have, and I show the evidence: the independent audit report, the encryption settings, the access controls and the incident process. I say which items are certified and by whom, and which are planned, with the date when they will be. If they ask about a control we do not have, I say that we do not have it, and I write it down for the security questionnaire. Then I offer to put them in touch with our security engineer, because the questions about how our staff access data are better answered by the person who runs that process.",
+      "followups": [
+        "What if they ask for a certificate you do not hold?",
+        "Who should see the audit report?"
+      ],
+      "redflag": "Says the product is fully secure, or claims a certification from memory."
+    },
+    {
+      "level": "junior",
+      "q": "How do you prepare a demo on a customer's data that you have not seen?",
+      "listening": "Builds a realistic sample, says what it does not show, and asks for the real format early.",
+      "answer": "I ask for a small sample of the real data format first, with names and numbers removed. If the customer cannot share it, I build a synthetic set with the same columns, the same date formats and the same odd cases, such as missing values or duplicate invoices. I tell the customer at the start that the demo uses a sample, and I show them which fields I changed. That way they do not assume the product handled their own data when it did not. Then I ask for one real file as early as possible, because the gap between a sample and real data is where most proofs of concept lose their first week.",
+      "followups": [
+        "What if the customer insists on the real data in the demo?",
+        "How do you explain a missing field?"
+      ],
+      "redflag": "Runs the demo on invented data and presents it as the customer's own."
+    },
+    {
+      "level": "mid",
+      "q": "A customer asks for a feature that is on the roadmap but has no date. What do you say?",
+      "listening": "Describes the state honestly, gives no date, and finds out the need behind the request.",
+      "answer": "I say that the feature is on the roadmap, that engineering has not committed to a date, and that I will not guess one. A date from me would be a commitment I cannot make, and it would come back in the procurement review. Then I ask what the customer needs the feature for: which report, which process, which deadline. Often a feature we have now meets the same need in a different way. If it does not, I write the need down exactly, in their words, and send it to the product manager with the deal size and the decision date. The customer gets a clear answer on what is possible today, and a promise to tell them when the product team decides.",
+      "followups": [
+        "What if the customer says the deal depends on that feature?",
+        "How do you tell them when the team decides no?"
+      ],
+      "redflag": "Gives a quarter as a date to keep the deal moving."
+    },
+    {
+      "level": "mid",
+      "q": "A security questionnaire asks whether all customer data is encrypted with customer-managed keys. We do not support that. What do you write?",
+      "listening": "Writes no with the facts, adds the nearest real control, and does not hide the gap in a yes.",
+      "answer": "I write no. I do not write yes with a footnote, because the security team reads the answer, not the footnote. Then I write what we do have: data is encrypted at rest with keys managed by our cloud provider, rotated on a schedule, and access to the keys is logged. I add whether customer-managed keys are on the roadmap, and I say that I cannot give a date. I send the answer to the product manager to confirm before it leaves, because the wording must match what the product does. If the customer's policy requires customer-managed keys, I say that early, because it may end the deal, and that is better than a surprise in the last week.",
+      "followups": [
+        "What if the customer's policy makes this a must-have?",
+        "Who checks the wording before it is sent?"
+      ],
+      "redflag": "Writes yes because the feature exists on a partner product or in a planned release."
+    },
+    {
+      "level": "mid",
+      "q": "How do you run the technical side of a four-week proof of concept?",
+      "listening": "Sets scope and criteria in week one, syncs daily, and writes a closing report that both sides sign.",
+      "answer": "In the first two days I write the success criteria with the customer's technical lead and the business owner. Each must-have gets a test that can pass or fail, and each nice-to-have is marked as such. Then I agree the data, the users and the environment. Every day I post a short update: what passed, what failed, what is blocked, and who is blocked on whom. Blockers are the real risk, so I call the customer when a blocker is older than a day. In the last week I write a closing report with a table of requirements, each marked pass, workaround or fail, with the effort behind each workaround. Both sides sign it before the commercial talks start.",
+      "followups": [
+        "What if the customer adds a new requirement in week three?",
+        "What do you do when a must-have fails on day two?"
+      ],
+      "redflag": "Starts testing without success criteria, and writes the report after the customer has already decided."
+    },
+    {
+      "level": "senior",
+      "q": "How do you decide whether to take a technically difficult deal?",
+      "listening": "Weighs the engineering cost and the product risk against the deal, and names the conditions for a yes.",
+      "answer": "I start with the must-have requirements. If the product meets them with a workaround the customer accepts in writing, I can usually take the deal. If a must-have needs new product work, I ask three questions: how many customers will need the same work, how long it takes, and whether the work improves the product for others. If the answer is one customer and a long build, I say no, or I offer a narrower scope. I also count the engineering days the deal will use, because they come from the same team that serves the paying customers. A yes that puts the support queue at risk is a bad deal, even if it looks large in the forecast. I write the conditions of a yes down, so the account executive cannot promise more than the team agreed.",
+      "followups": [
+        "Who has the final say on a no?",
+        "How do you say no to a senior executive?"
+      ],
+      "redflag": "Takes every deal, then asks engineering to build what was promised."
+    },
+    {
+      "level": "senior",
+      "q": "The proof of concept passed technically, but the customer's security team blocks the project. What do you do?",
+      "listening": "Finds the real objection behind the block, and brings the right person from our side to the customer's security team.",
+      "answer": "A technical pass does not mean the security team agrees, and I do not argue with them in the sales call. I ask the security lead which rule blocks the project: a data location, a vendor review, a missing report or a policy that was never written down. Often it is a process the customer has not yet defined, and the fix is a shared checklist. I bring our security engineer to the next meeting, not the account executive, because the questions are about controls. I agree what evidence they need and by when. If the block is a policy the customer will not change, I tell the account executive that the deal is at risk, and I write down what the customer would need to change. I do not promise a control to unblock the project.",
+      "followups": [
+        "What if the security lead refuses to meet with us?",
+        "How do you record the blocker for the forecast?"
+      ],
+      "redflag": "Promises a control the product does not have to unblock the project."
+    },
+    {
+      "level": "senior",
+      "q": "How should a company describe its roadmap and gaps to customers?",
+      "listening": "Separates committed work from intended work, and sets a rule that the sales team cannot break.",
+      "answer": "I would split three categories and never mix them: shipped features that the customer can test today, committed work that engineering has scheduled with a date, and intended work that has no date. Only the first two can appear in a proposal. The third can be discussed as an interest, never as a promise. Every gap goes into a shared list with the customers who asked for it and the deals affected, so the product team sees the cost in revenue. I review the list each month with product and sales together. The rule protects the company when a deal depends on a date that engineering never agreed to, and it protects the account executive from a promise they cannot keep.",
+      "followups": [
+        "How do you handle a customer who saw the feature in a conference talk?",
+        "Who has the authority to change a commitment?"
+      ],
+      "redflag": "Lets sales present intended work as committed, because it helps close the deal."
+    }
+  ],
+  "case": {
+    "title": "The import that takes three hours",
+    "minutes": 35,
+    "brief": "You are a sales engineer for a reporting platform. A regional bank asks for a four-week proof of concept before it signs. The table lists its requirements and what we have checked so far. Must-have means the bank will not sign without it. Nice means the bank uses it if it exists. The team can give 20 engineering days to the proof of concept.",
+    "table": {
+      "head": [
+        "Requirement",
+        "Priority",
+        "Supported",
+        "Workaround",
+        "Effort (days)"
+      ],
+      "rows": [
+        [
+          "SSO with the bank's identity provider",
+          "Must-have",
+          "Yes",
+          "None needed",
+          "1"
+        ],
+        [
+          "Data stored only in the EU region",
+          "Must-have",
+          "Yes",
+          "None needed",
+          "0"
+        ],
+        [
+          "Audit log of every export, kept seven years",
+          "Must-have",
+          "One year only",
+          "Nightly export to the bank's own storage",
+          "8"
+        ],
+        [
+          "Import 4,000,000 transactions in one hour",
+          "Must-have",
+          "No, about 1,200,000 an hour",
+          "Overnight batch of about 3.3 hours",
+          "3"
+        ],
+        [
+          "Dashboards built by business users",
+          "Nice",
+          "Yes",
+          "None needed",
+          "2"
+        ],
+        [
+          "Mobile app for branch managers",
+          "Nice",
+          "No",
+          "Responsive web page",
+          "5"
+        ]
+      ]
+    },
+    "ask": "Decide go or no-go, name the success criteria you would put in writing, and write the sentence you would send about the import gap.",
+    "points": [
+      "Calculates that 4,000,000 transactions at 1,200,000 an hour takes about 3.3 hours, so the one-hour requirement is not met.",
+      "Asks the bank what the hour protects: if the data must be ready by morning, an overnight batch meets the need.",
+      "Adds the must-have effort: 1 plus 0 plus 8 plus 3 is 12 days, and the nice items add 7 more, so 19 days fit in 20.",
+      "Names the audit log as a second gap, with a workaround that the bank must accept in writing.",
+      "Writes success criteria that can pass or fail, agreed before the first test, with a closing report both sides sign.",
+      "Says the gap in plain words and does not describe the overnight batch as meeting a one-hour requirement."
+    ],
+    "model": "I would go, with two conditions, and not say yes to every must-have. Two of the four must-haves have a gap. That gap is the import. We load about 1,200,000 transactions an hour, so 4,000,000 take about 3.3 hours. The bank asked for one hour, and I will not hide that. I would ask what the hour protects. If the data must be ready when branches open, the overnight batch meets the need, and the bank accepts that in writing. If they truly need one hour, that is a no, and I tell them now. The audit log is the second gap: we keep one year, and the bank needs seven. A nightly export to their own storage closes it, at 8 days of work. The must-have effort is 12 days, and with the nice items we reach 19 of the 20 days. The success criteria are written before we start: the import finishes inside the agreed window for a 4,000,000-row file, every export reaches the audit log within 24 hours, and SSO works for every user in the pilot group. The sentence I would send is: our load rate is about 1,200,000 transactions an hour, so the full file takes about 3.3 hours, which is ready by morning if it starts overnight, but does not meet one hour.",
+    "trap": "Many candidates say yes to every must-have and tell the customer later, or count a workaround as support without the bank agreeing to it."
+  },
+  "proof": [
+    "A demo you built on a customer-like data set, with a note on what the sample did not show and how you told the audience.",
+    "A proof of concept plan you wrote with success criteria, a timeline and the daily check, with the one requirement you would now change.",
+    "A security questionnaire you answered from evidence, with the document behind each answer and one answer you wrote no to."
+  ],
+  "ai": {
+    "helps": "AI drafts a first answer to a security questionnaire from the company's policy documents, checks a proof of concept plan for missing success criteria, and turns a long call transcript into a list of open technical questions.",
+    "breaks": "AI writes a yes to a control the product does not have, because a policy document said it was planned. It does not know which release is shipping this month, or that the customer's security team rejects a cloud region.",
+    "prompt": "You are a senior solutions engineer who checks proof of concept plans and security answers for claims the product cannot support.\n\nContext: our product is [what it does, for whom]. The customer is [type of customer, with its region and rules]. Their must-have requirements are [list them].\n\nOur current capabilities are: [paste the requirement table with supported, workaround and effort].\n\nDo this in order:\n1. Sort each requirement into supported, supported with a workaround, or not supported, and quote the line that decides it.\n2. Add up the must-have effort in days and show the sum. Add the nice-to-have effort and check whether the total fits in [days available].\n3. Write one pass or fail test for each must-have requirement.\n4. Write one sentence for the customer that states each gap and its workaround, with no date we cannot commit to.\n\nIf a capability is missing or unclear, ask me. Do not claim a control or a date that the table does not show.",
+    "check": [
+      "Check every supported line against the product's own documentation, because a planned feature can look like a shipped one.",
+      "Recalculate the effort sums in a spreadsheet, and check that the total still fits the days available after one must-have grows by 50 percent.",
+      "Ask whether the customer's security team would accept each answer as written, and remove any answer that says more than the evidence shows."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Which deal did the team decline because of a technical gap, and what did it cost?",
+      "why": "If nobody can name a declined deal, gaps are being hidden in yes answers that fail later."
+    },
+    {
+      "q": "How many proofs of concept passed last year, and how many were scoped to what we already do?",
+      "why": "The answer shows whether the team measures results or only activity."
+    },
+    {
+      "q": "Who decides whether a roadmap date is given to a customer, and when did that last change?",
+      "why": "A clear owner means dates are controlled. A shrug means every seller invents one."
+    }
+  ],
+  "plan": [
+    "Day 1: take one product feature you know well and write its limits in one paragraph, as you would for a customer who must not be surprised.",
+    "Day 2: answer five security questions from a sample questionnaire, naming the document that proves each answer, or writing no.",
+    "Day 3: write success criteria for a fictional proof of concept with six requirements, marking each as must-have or nice.",
+    "Day 4: give a demo on a sample data set that has missing values and duplicates, and tell the audience which fields you changed.",
+    "Day 5: write the gap email from the case, then read it aloud to someone outside sales and check that it promises no date."
+  ],
+  "own": {
+    "line": "You learn to find the requirement that will kill a deal early, before a proof of concept has used everyone's time.",
+    "take": [
+      { "skill": "List must-have requirements first", "use": "Before you promise a feature to a firm that wants your tool, split its wishes into must-have and nice-to-have, and ask which ones they will not sign without." },
+      { "skill": "Answer security questions honestly", "use": "When a buyer's questionnaire asks about encryption or data location, answer 'not yet' for what you do not support, and write the date you plan to add it." },
+      { "skill": "Test on a sample file", "use": "Ask a prospect for a sample file with the fields they use, test the import yourself on a copy, and time it before you say yes." }
+    ],
+    "gap": "A sales engineer has a sales team and a product team behind them. This job does not teach you to close the deal yourself or to carry a broken promise alone.",
+    "business": ["consulting", "niche-software"],
+    "first": "Ask one small shop owner you know what they need from a tool they already use, and write down the three things they say they would not give up."
+  },
+  "sources": [
+    {
+      "title": "Sales Engineers, O*NET OnLine, US Department of Labor",
+      "url": "https://www.onetonline.org/link/summary/41-9031.00",
+      "evidence": "Plan and modify product configurations to meet customer needs.",
+      "why": "Lists the measured tasks of the job, from technical presentations to configuring the product for one customer."
+    },
+    {
+      "title": "TechTarget, proof of concept (POC)",
+      "url": "https://www.techtarget.com/searchcio/definition/proof-of-concept-POC",
+      "evidence": "The purpose of a proof of concept is to help decide whether the idea is feasible and to ensure it will work as intended.",
+      "why": "Separates a proof of concept from a prototype, so the customer knows what the test answers."
+    },
+    {
+      "title": "Cloud Security Alliance, What is the CAIQ",
+      "url": "https://cloudsecurityalliance.org/articles/what-is-caiq",
+      "evidence": "Therefore, CAIQ is best used for documentation and auditing.",
+      "why": "Explains that a standard security questionnaire serves documentation and audit, so every answer needs evidence behind it."
+    }
+  ]
+}

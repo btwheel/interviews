@@ -1,0 +1,83 @@
+{
+  "why": {
+    "problem": "Every team uses one shared database user. A leaked connection string then opens all customer deposits, and nobody can tell which rows were read.",
+    "fix": "Each service gets its own role with only the rights it needs. The database filters rows and hides columns, and every sensitive read leaves a record.",
+    "useWhen": [
+      "Giving a reporting job or support tool read-only access",
+      "Restricting which customer rows an app can see",
+      "Keeping API keys out of code, charts and images",
+      "Proving who read a customer's data during an incident"
+    ]
+  },
+  "picture": {
+    "title": "How a service reads customer data safely",
+    "steps": [
+      {
+        "label": "Vault holds the secret",
+        "note": "Secrets are stored in one place, not in code",
+        "icon": "lock"
+      },
+      {
+        "label": "Kubernetes Secret",
+        "note": "Vault syncs a copy into the namespace",
+        "icon": "cloud"
+      },
+      {
+        "label": "Service pod",
+        "note": "The pod reads the value as an environment variable",
+        "icon": "server"
+      },
+      {
+        "label": "Role in the database",
+        "note": "The role has only the grants it needs",
+        "icon": "user"
+      },
+      {
+        "label": "PostgreSQL with RLS",
+        "note": "The policy filters rows for the current user",
+        "icon": "db"
+      },
+      {
+        "label": "Audit log",
+        "note": "Each sensitive read adds an insert-only row",
+        "icon": "file"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "Row-level security is like a clerk with a filing cabinet",
+    "text": "A clerk gives each person only the drawers they are cleared for. It does not matter how the request is worded. The analogy stops working here. The clerk checks the person asking. RLS depends on a session setting that the application must set correctly.",
+    "icon": "lock"
+  },
+  "cheat": [
+    {
+      "q": "What is least privilege?",
+      "a": "Each service or user gets only the rights its job needs. A reporting role reads the curated schema and nothing else."
+    },
+    {
+      "q": "How does row-level security work?",
+      "a": "A policy filters rows for each query. Set the user id with set_config inside the transaction, never from the request body."
+    },
+    {
+      "q": "Why is the table owner dangerous for an app?",
+      "a": "Owners skip RLS unless FORCE is set. Run the app as a separate login role with only the needed grants."
+    },
+    {
+      "q": "How do you hide part of a sensitive column?",
+      "a": "Create a view with security_barrier that computes the masked value. Grant SELECT on the view only."
+    },
+    {
+      "q": "Are Kubernetes Secrets encrypted?",
+      "a": "No. They are base64-encoded. Restrict get and list with RBAC and enable encryption at rest for etcd."
+    },
+    {
+      "q": "What is IRSA?",
+      "a": "A pod gets short-lived AWS credentials through its service account and an IAM role. No static key is stored."
+    },
+    {
+      "q": "How do you prove who read customer data?",
+      "a": "Write an audit row in the same transaction as the read. Grant the app INSERT only, and add database auditing for direct logins."
+    }
+  ],
+  "remember": "Give every service its own narrow role, and let the database enforce the limits."
+}

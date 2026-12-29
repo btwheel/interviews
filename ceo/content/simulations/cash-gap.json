@@ -1,0 +1,130 @@
+{
+  "id": "cash-gap",
+  "kind": "review",
+  "title": "The forecast that looks safe",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Sara, finance lead",
+  "modules": [
+    "cash-and-funding",
+    "financial-statements"
+  ],
+  "brief": "Our six week cash forecast shows we are fine. The board asks tomorrow. Check it against my notes before I send it, and tell me what the real picture is.",
+  "files": [
+    {
+      "path": "forecast.txt",
+      "lang": "text",
+      "code": [
+        "WEEKLY CASH FORECAST (euros)",
+        "week     opening   receipts   payments   closing",
+        "week 1    40,000     10,000     22,000    28,000",
+        "week 2    28,000     25,000     12,000    41,000",
+        "week 3    41,000     35,000     22,000    54,000",
+        "week 4    54,000      8,000     12,000    60,000",
+        "week 5    60,000      8,000     22,000    46,000",
+        "week 6    46,000      5,000     12,000    39,000",
+        "",
+        "receipts in week 2: Harbor invoice 20,000 and other customers 5,000",
+        "receipts in week 3: Norvik new deal 30,000 and other customers 5,000"
+      ]
+    },
+    {
+      "path": "notes.txt",
+      "lang": "text",
+      "code": [
+        "Harbor paid our last five invoices 14 days after the due date.",
+        "Norvik: we sent a proposal last week. Nothing is signed.",
+        "VAT and payroll tax, 18,000, is due in week 5. It is not in the sheet yet.",
+        "Salaries are inside the payments of weeks 1, 3 and 5."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Compare the forecast with the notes. Comment on every line you would not send to the board.",
+      "issues": [
+        {
+          "file": "forecast.txt",
+          "at": "week 2    28,000",
+          "severity": "blocker",
+          "title": "Harbor is counted on the due date",
+          "why": "The notes say Harbor pays two weeks late. The 20,000 belongs in week 4, so week 2 has only 5,000 of receipts.",
+          "fix": "Move 20,000 to week 4."
+        },
+        {
+          "file": "forecast.txt",
+          "at": "week 3    41,000",
+          "severity": "blocker",
+          "title": "An unsigned deal is treated as cash",
+          "why": "Norvik has a proposal, not a contract. 30,000 of the week 3 receipts may never arrive.",
+          "fix": "Remove it, and show it separately as a possible upside."
+        },
+        {
+          "file": "forecast.txt",
+          "at": "week 4    54,000",
+          "severity": "major",
+          "title": "The closing balance is added wrong",
+          "why": "54,000 plus 8,000 minus 12,000 is 50,000, not 60,000. Every later row inherits the error.",
+          "fix": "Let a formula compute closing balances."
+        },
+        {
+          "file": "forecast.txt",
+          "at": "week 5    60,000",
+          "severity": "blocker",
+          "title": "The tax payment is missing",
+          "why": "18,000 is due in week 5 and is not in the payments.",
+          "fix": "Add it, so that week 5 payments are 40,000."
+        }
+      ],
+      "clean": [
+        {
+          "file": "forecast.txt",
+          "at": "week 1    40,000",
+          "why": "40,000 plus 10,000 minus 22,000 is 28,000. The salaries are already inside the payments."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Corrected, cash goes below zero in week 5. What do you do today?",
+      "options": [
+        {
+          "text": "Send the board the old sheet now and fix the forecast after the meeting.",
+          "verdict": "bad",
+          "why": "It puts a number you know is wrong in front of the people who oversee you."
+        },
+        {
+          "text": "Call the chair with the gap and your actions, then send the fixed pack.",
+          "verdict": "best",
+          "why": "The gap is four weeks away, so there is time to act, and the board hears it early from you."
+        },
+        {
+          "text": "Wait until Norvik signs, because one signature could remove the whole gap.",
+          "verdict": "bad",
+          "why": "A hope is not a plan. If it slips you lose the weeks you had to act."
+        },
+        {
+          "text": "Cut all spending and announce job cuts today, before you look at any other way to close the gap.",
+          "verdict": "ok",
+          "why": "Speed is right, but cuts are one lever. Collecting, deferring and financing come first and are quicker to reverse."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Write the short note to the board. Lead with the number.",
+      "points": [
+        "States that cash turns negative in week 5 and by how much",
+        "Names the causes: late payer, unsigned deal, addition error, missing tax",
+        "Gives actions with dates before week 5",
+        "Says what you need from the board"
+      ],
+      "model": "Corrected forecast: cash falls to minus 12,000 in week 5 and minus 19,000 in week 6. The earlier sheet counted an unsigned deal, Harbor on time and no tax payment, and had an addition error. By Friday I will ask Harbor to pay on time, ask two customers to pay early, and hold spending that is not essential. I will call our bank about a short credit line. I ask the board to agree that we meet again next week."
+    }
+  ],
+  "debrief": {
+    "strong": "Moves late money to when it will arrive, removes hopes from receipts, checks the arithmetic and acts weeks before the gap.",
+    "weak": "Trusts the closing column, counts signed and unsigned money alike, and waits for a deal to save the plan."
+  }
+}

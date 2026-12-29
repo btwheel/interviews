@@ -1,0 +1,81 @@
+{
+  "oneLine": "The event loop decides when each callback runs, so the order of tasks and microtasks explains many race bugs.",
+  "know": [
+    "One thread runs your code, event handlers and promise callbacks.",
+    "Microtasks run before the next task, as soon as the current one ends.",
+    "Closures capture variables, not the values they held at creation.",
+    "AbortController cancels an in-flight fetch, so its old result is dropped."
+  ],
+  "learn": [
+    "Draw the task and microtask order before you touch a bug.",
+    "Abort the older request when a newer one starts.",
+    "Remove window listeners in the cleanup function.",
+    "Store interval ids and clear them when the work ends.",
+    "Treat an AbortError as a normal outcome."
+  ],
+  "why": {
+    "problem": "A search box sends a request on each keystroke. The slow answer for the first letters arrives last and overwrites the list for the full query.",
+    "fix": "Each new keystroke aborts the previous request, and the handler ignores any answer whose query is stale. The list always shows the result for what the user typed last.",
+    "useWhen": [
+      "Debugging a stale value in a component",
+      "Fixing a request that finishes out of order",
+      "Reviewing a listener added in an effect",
+      "Explaining why a timer fires late"
+    ]
+  },
+  "flow": {
+    "title": "What runs next",
+    "steps": [
+      { "label": "Run one task", "note": "Event handlers, timers and network callbacks take turns", "icon": "code" },
+      { "label": "Drain microtasks", "note": "Every promise callback runs before the next task starts", "icon": "queue" },
+      { "label": "Render if due", "note": "The browser may paint here, but never in the middle of a task", "icon": "browser" },
+      { "label": "Next task", "note": "A setTimeout callback waits until the current task has finished", "icon": "clock" },
+      { "label": "Hold references", "note": "A closure or listener keeps its variables alive until removed", "icon": "cache" }
+    ]
+  },
+  "remember": "The event loop runs one task, then all microtasks, so cancel stale work and remove the references it holds.",
+  "cheat": [
+    {
+      "q": "Why does a promise callback run after the code below it?",
+      "a": "A promise callback is a microtask. The runtime finishes the current task, including the synchronous code below, and then drains every microtask before any timer or input runs. Even a resolved promise waits, so the callback runs after the rest of the current task."
+    },
+    {
+      "q": "How do you stop a stale request from overwriting new state?",
+      "a": "I create an AbortController for each request and abort the previous one when a newer query starts. The aborted fetch rejects with an AbortError, which I treat as a normal outcome. I also compare the query before setting state, so a late response can never replace a newer result."
+    },
+    {
+      "q": "What causes a memory leak in a component with a listener?",
+      "a": "The component adds a window listener on mount and never removes it. Each mount adds another listener, and each handler keeps the old component's data alive. I remove the listener in the cleanup, or pass an AbortSignal to addEventListener and abort it on unmount."
+    },
+    {
+      "q": "What is the difference between debounce and throttle?",
+      "a": "Debounce waits for a pause and then runs once, so the final value wins, which suits search. Throttle runs at most once per interval and drops the events in between, which suits scroll position. I pick by asking whether the last value or regular updates matter more."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Jake Archibald on the web browser event loop, setTimeout, micro tasks, requestAnimationFrame, ...",
+      "url": "https://www.youtube.com/watch?v=cCOL7MC4Pl0",
+      "source": "JSConf",
+      "why": "A talk by Jake Archibald on how the browser orders setTimeout, microtasks and requestAnimationFrame. Good for the order of work in a browser.",
+      "level": "deeper"
+    },
+    {
+      "kind": "video",
+      "title": "What the heck is the event loop anyway? | Philip Roberts | JSConf EU",
+      "url": "https://www.youtube.com/watch?v=8aGhZQkoFbQ",
+      "source": "JSConf",
+      "why": "Covers how the runtime, web APIs, the event loop and the callback queue fit together. A gentle start before the browser-level talk.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "The event loop",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+      "source": "MDN Web Docs",
+      "why": "Reference for how JavaScript queues work. Use it to check the task and microtask order before you fix a bug.",
+      "level": "deeper"
+    }
+  ]
+}

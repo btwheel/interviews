@@ -1,0 +1,30 @@
+{
+  "oneLine": "This lesson shows how to stop slow or failing services from breaking your system, which interviewers test a lot.",
+  "know": [
+    "What an HTTP call is, and that it can time out",
+    "What a database transaction is",
+    "Basic retry logic, such as trying a failed request again"
+  ],
+  "learn": [
+    "Set a timeout budget that flows down a chain of calls",
+    "Explain why retries need full jitter and a limit",
+    "Describe the three states of a circuit breaker",
+    "Explain how a bulkhead and bounded queues protect a service",
+    "Use an idempotency key so a retry does not repeat a payment"
+  ],
+  "words": [
+    {"word": "idempotent", "meaning": "An operation that gives the same result when you run it again."},
+    {"word": "partial failure", "meaning": "A call whose result is unknown, for example after a timeout."},
+    {"word": "jitter", "meaning": "A small random change in a wait time, so many clients do not act together."},
+    {"word": "circuit breaker", "meaning": "A guard that stops calls to a failing service for a while."},
+    {"word": "bulkhead", "meaning": "A separate limit of resources for each dependency, so one cannot block others."},
+    {"word": "backpressure", "meaning": "A signal from a slow consumer that tells a fast producer to slow down."},
+    {"word": "deadline", "meaning": "The latest time by which a call or a whole request must finish."}
+  ],
+  "tips": [
+    "Start each answer with the failure case. Say what happens after a timeout, because the server may still have done the work.",
+    "Name the operation when you talk about consistency. A balance read and a withdrawal need different choices.",
+    "Do not retry a 400 error. Interviewers check that you retry only temporary failures.",
+    "Say where your retries happen. Retries at many layers multiply the load on the service below."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "oneLine": "Bir sorgunun filtrelediği kolonları index'le, planı oku ve bir transaction'ın önlemesi gereken anomaliyi adlandır.",
+  "know": [
+    "Bir B-tree, eşitlik ve sıralı aralık sorgularına birkaç sayfa okumasıyla hizmet eder.",
+    "Her index her yazmada güncellenir; bu yüzden fazladan index'ler insert'leri yavaşlatır.",
+    "Read Committed, iki transaction'ın aynı stoku okuyup ikisinin de satmasını engellemez."
+  ],
+  "learn": [
+    "Bileşik bir index'te eşitlik kolonlarını önce, aralık kolonunu sona koy.",
+    "Her index'i öncesi ve sonrası EXPLAIN ANALYZE ile doğrula.",
+    "Bir kontrol ile yazmanın yarışmaması gerektiğinde koşullu bir UPDATE kullan.",
+    "Dış çağrıları açık transaction'ların dışında tut."
+  ],
+  "why": {
+    "problem": "İki checkout stokta beş adet okur, her biri üç adet satar ve ikisi de ikiyi geri yazar. Beş adetlik stoktan altı adet satılmış olur ve hiçbir hata oluşmaz.",
+    "fix": "Tek bir koşullu güncelleme, UPDATE stock SET qty = qty - 3 WHERE qty >= 3, satır sayısını kontrol eder. İkinci checkout sıfır satır günceller ve stokun yetersiz olduğunu öğrenir.",
+    "useWhen": [
+      "Yavaş bir sorgu loglarda sıralı tarama gösterir",
+      "Büyük bir tabloya index ekleyen bir migration'ı gözden geçirmek",
+      "Bir ödeme ya da stok güncellemesi için izolasyon seçmek",
+      "Pool tükenmesinden gelen timeout'ları açıklamak"
+    ]
+  },
+  "flow": {
+    "title": "Bir sorgu planını okumak",
+    "steps": [
+      {
+        "label": "Sorguyu yaz",
+        "note": "İsteğin ihtiyaç duyduğu filtreyi, sıralamayı ve limiti adlandır",
+        "icon": "code"
+      },
+      {
+        "label": "Yolu planla",
+        "note": "Planlayıcı her erişim yolu için satırları tahmin eder ve en ucuzunu seçer",
+        "icon": "search"
+      },
+      {
+        "label": "EXPLAIN ANALYZE çalıştır",
+        "note": "Gerçek satırlar ve buffer'lar tahminlerin yerini alır ve gerçek maliyeti gösterir",
+        "icon": "chart"
+      },
+      {
+        "label": "Tahminleri karşılaştır",
+        "note": "Büyük bir fark genellikle eskimiş istatistik demektir; bu yüzden ANALYZE çalıştır ve yeniden kontrol et",
+        "icon": "alert"
+      },
+      {
+        "label": "Değişikliği doğrula",
+        "note": "Yeniden ölç ve yazmaların yavaşlamadığını kontrol et",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Sorgunun filtrelediği şeyi index'le, planla kanıtla ve izolasyon seviyesini önlemen gereken anomaliye göre seç.",
+  "cheat": [
+    {
+      "q": "Bileşik bir index'in kolon sırasını nasıl seçersin?",
+      "a": "Eşitlik kolonları önce gelir, sonra aralık kolonu; çünkü bir B-tree birinci kolona göre, sonra da içinde ikinci kolona göre sıralar. WHERE customer_id = ? ORDER BY created_at için customer_id, sonra created_at üzerindeki bir index, hem filtreye hem sıralamaya birlikte hizmet eder. Bunu EXPLAIN ANALYZE ile doğrularım."
+    },
+    {
+      "q": "Bir index yazmaları neden yavaşlatır?",
+      "a": "Bir tablodaki her index, her insert'te ve index'lenmiş bir kolonun her güncellemesinde güncellenir. Bu yüzden her index yazma işi ekler. Yalnızca ölçülmüş bir sorgu ihtiyaç duyduğunda eklerim ve hiçbir sorgunun taramadığı index'leri kontrol ederim."
+    },
+    {
+      "q": "Serializable, Repeatable Read'e ne ekler?",
+      "a": "Repeatable Read tüm transaction için tek bir snapshot verir; ama iki transaction yine de her biri bir kuralı kontrol edip ikisi de yazabilir; bu write skew'dır. Serializable bunu tespit eder ve birini iptal eder; bu yüzden uygulamanın yeniden denemesi gerekir. Kural önemli olduğunda ve yeniden denemeler karşılanabilir kaldığında onu seçerim."
+    },
+    {
+      "q": "Açık bir transaction bir tabloyu neden büyütür?",
+      "a": "Vacuum yalnızca hiçbir açık snapshot'ın göremediği ölü satır sürümlerini kaldırabilir. Boşta kalan bir transaction, çoğu zaman dış bir çağrıyı beklerken, eski bir snapshot'a tutunur. Tablo bu yüzden büyür. Dış çağrıları transaction'ın dışında tutar ve idle_in_transaction_session_timeout ayarlarım."
+    },
+    {
+      "q": "Bir istek bir ödeme servisini çağırırken veritabanı bağlantısını tutuyor. Ne yanlış gider?",
+      "a": "İstek beklerken bağlantı ödünç alınmış kalır; bu yüzden veritabanı boşta olsa bile pool boşalır. İstekler bağlantı beklerken timeout'a uğrar. Çağrıyı transaction'ın dışına taşır, tutma süresini kısaltır ve pool'a bir bekleme timeout'u koyarım."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "DB Indexing in System Design Interviews - B-tree, Geospatial, Inverted Index, and more!",
+      "url": "https://www.youtube.com/watch?v=BHCSL_ZifI0",
+      "source": "Hello Interview",
+      "why": "Bir sistem tasarımı mülakatında ortaya çıkan index tipleri; B-tree ile başlayarak.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Use The Index, Luke",
+      "url": "https://use-the-index-luke.com/",
+      "source": "Markus Winand",
+      "why": "Sorguları gerçek planlarla açıklayan, index'lerin nasıl çalıştığına dair ücretsiz bir SQL rehberi; kolon sırası ve en soldaki ön ek kuralının neden önemli olduğunu da içerir.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "source": "PostgreSQL docs",
+      "why": "PostgreSQL'de her izolasyon seviyesinin resmi tanımı ve her birinin izin verdiği anomaliler.",
+      "level": "deeper"
+    }
+  ]
+}

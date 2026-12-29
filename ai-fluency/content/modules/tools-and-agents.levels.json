@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You use a connected tool only where its result can be checked, read what it returned before you trust a summary, and can say which action changed which record.",
+    "know": [
+      "A tool that writes data should run a dry run first. A dry run that lists the rows it would change lets a person check the change before the system makes it.",
+      "A summary written by the model can report a failed tool call as a success. Read the tool's own result, not the sentence about it, before you rely on the outcome.",
+      "Permissions belong to the connected account, not to the chat. Any other chat that uses the same account has the same reach, whatever its instructions say.",
+      "Keep a log of every tool call with its arguments and the time it ran. When a record is wrong, the log is the only quick way to see which action produced it.",
+      "A retry after an error can repeat an action that already worked. Before you retry a send or an update, check whether the first attempt went through."
+    ],
+    "task": "You are a sales operations assistant. Your manager wants the account owners in the CRM updated for 200 accounts after a territory change, using a spreadsheet of new owners. You have a connected CRM tool with write access. What do you let the assistant do, and in what order?",
+    "strong": "I let the assistant read the CRM and the spreadsheet first, and write nothing. It returns a dry run that lists each account, its current owner and the new owner from the sheet. I check ten rows by hand against the sheet and confirm that every new owner is an active user. Only then do I allow the update, in batches of 50, with the log open. After each batch I compare the CRM count with the sheet count. An account that matches no user, or two users, goes onto a list for me to decide, not a guess.",
+    "trap": "Giving the assistant write access and asking it to update all 200 owners in one go, then checking the result only when a rep complains."
+  },
+  "mid": {
+    "bar": "You build a tool-using workflow that colleagues rely on: each tool has one job, read and write actions are separated, and a person signs where money or customers are affected.",
+    "know": [
+      "Name each tool with one verb and one object, such as read invoice or draft list. A tool that does two things makes the model's choice harder to predict and your audit harder to read.",
+      "Separate read tools from write tools in the configuration, so a permission review can see every action that changes data.",
+      "Test each tool alone on past data before it joins a chain. A tool that works in isolation can still fail when the model passes it an argument you did not expect.",
+      "Record which version of a tool description each run used. When results change after an edit, you need to know which text the model read.",
+      "Give each run a stop condition tied to the goal, not only a step count. A run can use all its steps without finishing, or finish early with the wrong result."
+    ],
+    "task": "You run accounts payable for a 40-person company. The team wants a weekly workflow: pull supplier invoices from the shared drive, match them to purchase orders in the ledger, flag mismatches and draft a payment list for the controller. The workflow touches the drive and the ledger. Design it so colleagues can rely on it.",
+    "strong": "I split the workflow into four tools, each with one verb: read invoices, read purchase orders, flag mismatches and draft a payment list. The first two are read-only, and the draft is a file, not a ledger entry. Only a person writes to the ledger. I test each tool alone on last month's invoices before the chain runs, and I record the description version each run used. Every run stops when every invoice is matched or flagged, or when it meets a supplier not on the approved list. The controller approves the list before anything is paid. I track the share of flags that prove to be real errors, and I change the matching rule when that share is low.",
+    "trap": "Connecting write access to the ledger so the list posts payments directly, then calling the workflow reliable because it ran without an error."
+  },
+  "senior": {
+    "bar": "You decide which sales actions an agent may take, which stay with a person or a desk, and which measures show that the agent is worth its risk.",
+    "know": [
+      "Price the agent's errors, not its speed. A wrong discount sent to a client can cost more than the hours saved, and that cost sets where the checkpoints go.",
+      "Give an agent the narrowest write scope the task needs, and review that scope whenever the team changes. Scope usually grows through convenience, not through a decision.",
+      "Measure how often people reverse the agent's actions, by action type. A low overall rate can hide a rule that fails quietly in one segment of accounts.",
+      "Set a budget per run in tool calls and tokens. An unbounded loop turns one bad prompt into a large bill, and a budget is the cheapest control you can apply.",
+      "Keep the audit log outside the agent's own access. An agent that can edit its record can also hide the error it made."
+    ],
+    "task": "A sales organisation of 90 reps wants an agent that updates CRM fields after calls, drafts follow-up emails and proposes discounts up to 10 percent. It would have write access to the CRM and permission to send emails. The CFO asks what will be measured, and who is liable for a wrong discount. Decide the scope, the checkpoints and the measures.",
+    "strong": "I would split the work into three. Field updates after calls get write access, with a daily log that a sales operations lead samples. Follow-up drafts can be sent only after the rep approves each one, because a wrong email reaches the customer. Discounts stay with the deal desk: the agent may propose one within the existing rule, and a person approves it. Each action type has a budget and a log that the agent cannot edit. I measure the reversal rate per action type, the share of drafts sent unchanged, and discount leakage compared with deals handled without the agent. The rep who approves a send answers for it, and the deal desk owns every discount.",
+    "trap": "Giving one agent the same write and send rights for every task because it saves review time, and judging success only by the hours saved."
+  },
+  "questions": [
+    {
+      "q": "A colleague says the assistant looked up the latest price in the system. What do you ask to confirm it?",
+      "level": "junior",
+      "listening": "You ask for the record of the lookup, not the assistant's description of it.",
+      "answer": "I ask which tool was called and what it returned. The log should show the call, its arguments and the record it read. I look for the timestamp in the result, because a cached or old value can look like a fresh lookup. Then I compare the price with the system myself, using the record identifier from the log. If the record identifier is missing, the answer came from text, not from the system, and I do not treat it as a lookup. The trade-off is a few minutes of checking, which is small beside a quote sent at the wrong price to a customer.",
+      "followups": [
+        "What do you do if the tool returned an error but the answer shows a price?",
+        "How would you check the timestamp when the system shows none?"
+      ],
+      "redflags": [
+        "Accepts the assistant's statement that it looked the price up",
+        "Does not know where a tool result is recorded"
+      ]
+    },
+    {
+      "q": "A team says its agent saved 400 hours last quarter. What do you ask before you report that to the board?",
+      "level": "senior",
+      "listening": "You ask how the saving was measured and what the agent cost in review and errors.",
+      "answer": "I ask how the hours were measured. Self-reported time saved is often inflated, and it usually ignores the time spent checking output and fixing errors. I want the list of tasks in scope, the share of outputs that people changed or reversed, and the cost of any error that reached a customer. I also compare the same tasks done without the agent over the same weeks, because a busy quarter makes almost any tool look good. The trade-off is that a fair measure takes weeks to build, and the board may want a number now. I report the figure with its method and its gap, not the headline alone. If the reversal rate is high or the errors are costly, the saving is not real, whatever the hour count says.",
+      "followups": [
+        "Which single measure would you put in the board summary?",
+        "What would change your view if the reversal rate were low?"
+      ],
+      "redflags": [
+        "Reports the hour count without asking how it was measured",
+        "Ignores the time spent reviewing the agent's output"
+      ]
+    }
+  ]
+}

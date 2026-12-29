@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can read one query plan, choose the index that serves a filtered lookup, and state what that index costs on every write.",
+    "know": [
+      "A primary key and a UNIQUE constraint each create an index on their columns, so a second index on the same columns only adds write cost.",
+      "PostgreSQL does not index the referencing column of a foreign key by itself, so deleting a parent row scans the child table unless you add that index.",
+      "A plain index scan visits the table once per matching row, so a query that matches a large share of the table can run faster as a sequential scan.",
+      "COUNT(*) must visit each visible row, because MVCC keeps several versions of a row and the number of visible rows is not stored anywhere.",
+      "In psql each statement commits by itself unless you write BEGIN, so two UPDATE statements can both run, and the second can fail and leave half a change."
+    ],
+    "task": "The users table has 12 million rows. Login runs SELECT id, password_hash FROM users WHERE email = $1 and takes 1.8 seconds. The plan shows a sequential scan, and there is no index on email. Add the index to production without blocking logins, prove that the planner uses it, and state its cost.",
+    "strong": "First I check for duplicate emails, because a unique index cannot be built over them. I run a GROUP BY email query with HAVING count(*) > 1 and resolve any rows that show up. Then I run CREATE UNIQUE INDEX CONCURRENTLY users_email_key ON users (email). CONCURRENTLY lets logins continue, but it cannot run inside a transaction block, and a failed build leaves an invalid index, so I check pg_index for indisvalid afterwards. I run EXPLAIN ANALYZE on the login query and expect an index scan. The cost is one more index write on each signup and each email change, plus the storage for the index.",
+    "trap": "Adding an index on every column that appears in a WHERE clause, then saying login is fast without reading the plan or checking for duplicate rows."
+  },
+  "mid": {
+    "bar": "You design a rule that the database enforces under concurrency, choose the constraint or lock that matches it, and check the behaviour with two sessions.",
+    "know": [
+      "A partial unique index, such as UNIQUE (seat_id) WHERE status = 'held', allows one active row per key, and the same key can appear again once its old row leaves the condition.",
+      "An ON CONFLICT clause must name the partial index's predicate as its conflict target, otherwise PostgreSQL cannot infer which unique index to check and raises an error.",
+      "In Read Committed, a SELECT FOR UPDATE that waits on a row changed by another transaction re-checks its WHERE clause against the new version, so a filtered lock can skip that row.",
+      "PostgreSQL detects a deadlock only after deadlock_timeout, which defaults to one second, so two transactions locking rows in opposite order can wait that long before one is aborted.",
+      "A plain CREATE INDEX blocks writes to the table for the whole build, while CREATE INDEX CONCURRENTLY takes longer and lets writes continue."
+    ],
+    "task": "A ticket shop allows one active hold per seat. A hold lasts 5 minutes, and a sweeper that marks expired holds runs every 10 seconds, so a hold can look active for up to 10 seconds after it expires. Two clients request seat 14C in the same second. Design the table constraint, the insert and the expiry path.",
+    "strong": "I model each hold as a row in seat_holds with a status column, and I add CREATE UNIQUE INDEX seat_holds_one_active ON seat_holds (seat_id) WHERE status = 'held'. The insert is INSERT ... ON CONFLICT (seat_id) WHERE status = 'held' DO NOTHING. One client gets a row back, and the other gets none and an immediate sold-out answer, with no lock wait. The sweeper marks expired holds as expired. I accept that a seat can stay blocked for up to 10 seconds after expiry, and I state that to product. The API shows a seat as free only when expires_at has passed, but the insert result is the authority, so a late sweeper never sells a seat twice.",
+    "trap": "Running a SELECT to check whether the seat is free, then an INSERT, and calling it safe because one client passed the test."
+  },
+  "senior": {
+    "bar": "You own the write path of a hot table: you read the database's own counters, separate bloat, lock and plan causes, and change one of them with a measured rollback.",
+    "know": [
+      "A HOT update needs the new row version on the same page and no indexed column changed. An index on a column that changes on every update, such as updated_at, turns each update into new index entries.",
+      "Lowering fillfactor, for example to 90 on a hot table, reserves free space on each page for HOT updates. The change applies to pages written after it, so measure n_tup_hot_upd against n_tup_upd before and after.",
+      "A bloated index keeps dead entries after many updates. REINDEX CONCURRENTLY, available from PostgreSQL 12, rebuilds it without blocking writes, while a plain REINDEX blocks writes to the table.",
+      "A row lock on a parent row, such as the account, serialises every transfer that touches that account. It costs less than Serializable for one hot account, but each transaction holds its connection longer.",
+      "Planner estimates come from sampled statistics with a default target of 100. A skewed column with rare values needs a higher ALTER COLUMN ... SET STATISTICS target before the estimate is usable."
+    ],
+    "task": "An accounts table has 80 million rows. Balance updates run at 6,000 per second, and a dashboard index on (tenant_id, updated_at) has grown three times in a month. Updates are slowing down, and the table keeps growing. Find the cause and fix it without downtime.",
+    "strong": "I check pg_stat_user_tables for n_tup_upd and n_tup_hot_upd. If the HOT ratio is near zero, the likely cause is the index on updated_at, because every balance update changes that column and so cannot be HOT. I would remove that index from the hot table and serve the dashboard from a read model. I set fillfactor to 90 so new pages keep room for HOT updates, and I rebuild the bloated index with REINDEX CONCURRENTLY. I watch the HOT ratio, the p99 of balance writes and the index size for a week. The cost is a dashboard that is seconds behind, which the dashboard must say.",
+    "trap": "Recommending Serializable for the whole database, or a bigger instance, before reading the update ratio, the HOT ratio and the lock waits."
+  },
+  "questions": [
+    {
+      "q": "What does a unique index give you that a plain index does not?",
+      "level": "junior",
+      "listening": "The candidate separates speed from rule enforcement and names the concurrent case.",
+      "answer": "A plain index only makes lookups faster. A unique index also makes the database reject a second row with the same key, for every writer. The check happens inside the write. If a concurrent insert uses the same key, it waits until the first transaction commits or rolls back, and then it is rejected or accepted. That matters more than an application check, which runs before the insert and can race with another request. For a login email, the unique index is the rule that says one account per address, and it holds for scripts and imports too. Before I add one to an existing table, I must find and remove duplicates, because the build fails on them.",
+      "followups": ["How would you find duplicate emails before you create the index?", "What happens to a second insert while the first transaction is still open?"],
+      "redflags": ["Says the unique index only speeds up searches", "Relies on an application check to stop duplicates"]
+    },
+    {
+      "q": "When should you run ANALYZE, and what does it change?",
+      "level": "junior",
+      "listening": "The candidate knows that the planner relies on statistics and can read a bad estimate.",
+      "answer": "ANALYZE samples a table and stores statistics: approximate row counts, the most common values and a histogram of the values in each column. The planner uses those numbers to choose between an index and a sequential scan and to pick a join order. Autovacuum runs ANALYZE after enough changes, but right after a large import or a big delete the statistics can be far off. I run it after a bulk load, then compare estimated rows with actual rows in EXPLAIN ANALYZE. If one column is far off, I raise that column's statistics target rather than rewriting the query. ANALYZE does not change any data, so it is safe to run in production.",
+      "followups": ["Why does an estimate of one row, for a result of 50,000 rows, matter?", "Can ANALYZE make a query slower?"],
+      "redflags": ["Thinks ANALYZE rebuilds indexes", "Changes the query before reading the plan"]
+    }
+  ]
+}

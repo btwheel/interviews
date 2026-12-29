@@ -1,0 +1,239 @@
+{
+  "id": "evals-and-iteration",
+  "summary": "Evals as fixed test sets with pass rules, so a prompt change becomes a measured result with regression checks, not an opinion.",
+  "signal": "You ask for a test set before you tune a prompt. You separate a tuning set from a held-out set, and you read the cases that got worse.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "An eval is a fixed set of inputs with a pass rule, run the same way for each version of a prompt or workflow.",
+      "Compare versions on the same cases, and list the cases that changed from pass to fail, not only the totals.",
+      "A model used as judge needs calibration against human labels before its scores mean anything.",
+      "Model judges have known biases, such as a preference for longer answers and for their own style.",
+      "Outputs can vary between runs, so one passing run is weak evidence for a case.",
+      "Keep a held-out part of the set that you do not look at while tuning, or the score will flatter the prompt."
+    ],
+    "explain": [
+      "How to choose between exact match, rule checks, a rubric and a model judge for one task.",
+      "Why a regression check matters more than the best single score.",
+      "How to write a rubric that two people would score the same way.",
+      "How cost and latency measures add to a quality score, and when they decide the result."
+    ],
+    "lookup": [
+      "The current configuration syntax of a specific eval tool.",
+      "The input length limits of a given judge model.",
+      "Statistical methods for comparing two pass rates on a small set.",
+      "The price of running an eval on a given model."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Writing tests for prompts",
+      "why": "Shows how to turn a prompt into test cases you can grade, which is the first skill of this module.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "source": "Claude API docs"
+    },
+    {
+      "topic": "Graders and eval design",
+      "why": "Graders are how a test decides pass or fail. Choosing the right one is a judgement you will be asked about.",
+      "url": "https://platform.openai.com/docs/guides/evals",
+      "source": "OpenAI API docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "eval",
+      "meaning": "A repeatable test of a model or workflow, with inputs, a pass rule and a score.",
+      "say": "Before I changed the prompt, I ran the eval on the same sixty messages."
+    },
+    {
+      "term": "test set",
+      "meaning": "The fixed collection of inputs, with expected results or rules, that an eval runs on.",
+      "say": "The test set comes from anonymised real messages, not from invented examples."
+    },
+    {
+      "term": "rubric",
+      "meaning": "A written list of criteria with clear levels, used to score an output consistently.",
+      "say": "The rubric defines what a complete answer is, so two reviewers score it the same way."
+    },
+    {
+      "term": "pass rate",
+      "meaning": "The share of test cases that meet the pass rule.",
+      "say": "The pass rate rose from 80 to 88 percent, but I still read the cases that got worse."
+    },
+    {
+      "term": "regression",
+      "meaning": "A case that passed on the old version and fails on the new one.",
+      "say": "The new prompt fixed three themes and caused one regression on bug reports."
+    },
+    {
+      "term": "held-out set",
+      "meaning": "A part of the test set that is kept back from tuning and used only for the final decision.",
+      "say": "I tuned on the first set and kept the held-out set untouched until the decision."
+    },
+    {
+      "term": "model judge",
+      "meaning": "A model that scores another model's output against a rubric.",
+      "say": "The model judge is cheap, but I trust its score only after it agreed with the human labels."
+    },
+    {
+      "term": "calibration",
+      "meaning": "Checking how well an automatic score agrees with human judgement, and correcting for the gap.",
+      "say": "I calibrated the judge on fifty human-labelled cases before I used it."
+    },
+    {
+      "term": "grader",
+      "meaning": "The rule, script or model that decides whether one output passes a case.",
+      "say": "The grader is an exact match on the tag, and I review the arguable cases by hand."
+    },
+    {
+      "term": "baseline",
+      "meaning": "The current version, run on the same cases, that every new version is compared with.",
+      "say": "The baseline is the current prompt, and every candidate is judged against it on the same cases."
+    }
+  ],
+  "ai": {
+    "scenario": "Your product team receives free-text feedback every week and wants an assistant to tag each message with one of six themes. You must show that a new prompt is better than the current one before it replaces it.",
+    "context": [
+      "The six themes, each with a one-line definition and an example",
+      "A sample of real messages, anonymised, with the tag the team agreed on",
+      "The current prompt and its output for the same messages",
+      "The rule for a message that fits two themes, or none",
+      "What you will report: pass rate, cases that changed, and cost per message"
+    ],
+    "weak": "Make a better prompt for tagging feedback.",
+    "strong": "Help me build a small eval for a feedback-tagging prompt. Do not change the prompt yet.\n\nTask: the model assigns one of six themes to each message: pricing, performance, onboarding, missing feature, bug, other. Themes and definitions are in themes.md. A message that fits two themes gets the theme the customer complains about most, as stated in themes.md.\n\nFiles: labelled_sample.csv has 60 anonymised messages with the agreed tag. held_out.csv has 20 more that nobody will look at while we tune.\n\nReturn:\n1. A grader for each theme: an exact match on the tag, with a note on any case where the tag is arguable.\n2. A short rubric for the other theme, so that two people score it the same way.\n3. A script outline that runs the current prompt and a candidate prompt on both files, and reports the pass rate, the cases that changed from pass to fail, and the tokens used.\n4. Three cases you expect the grader to get wrong, and why.\n\nDo not invent messages or labels. If a theme definition is unclear, name the theme and stop.",
+    "why": [
+      "The held-out file is named and off limits while tuning, which protects the score from flattering the prompt.",
+      "Asking for the cases that changed from pass to fail catches regressions that a total would hide.",
+      "Asking where the grader will be wrong makes the model reason about the limits of its own test.",
+      "'Do not invent messages or labels' stops the model from producing a neat, fake test set."
+    ],
+    "checks": [
+      "Did you name the existing labels and the rule for messages with two themes?",
+      "Did you separate a tuning set from a held-out set?",
+      "Did you ask for the cases that changed, not only the total?",
+      "Did you ask for token use or cost beside quality?",
+      "Did you forbid invented examples and labels?",
+      "Did you ask where the grader might be wrong?"
+    ],
+    "verify": [
+      "Run the current prompt on the held-out set twice, and compare the two runs to see how much the output varies.",
+      "Have a second person tag the held-out messages blind, and count the disagreements with the agreed tags.",
+      "Read every case that changed from pass to fail before you accept the candidate.",
+      "Compare the candidate's pass rate on the held-out set only, not on the tuning set, before you decide."
+    ],
+    "human": [
+      "Which failure matters most. A bug report tagged as other is a serious error, and that weight is a product decision.",
+      "Whether a small loss on one theme is worth a gain on another.",
+      "When the set is good enough to trust. Only the team can say whether it reflects the messages it receives."
+    ]
+  },
+  "find": [
+    {
+      "need": "How to write test cases for a prompt and grade them",
+      "how": "Follow the tutorial's steps, then write five cases from your own anonymised inputs.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "source": "Claude API docs"
+    },
+    {
+      "need": "How to run prompt tests and compare versions side by side",
+      "how": "Open the getting started page and run the example against your own prompt.",
+      "url": "https://promptfoo.dev/docs/intro",
+      "source": "promptfoo docs"
+    },
+    {
+      "need": "Which graders a platform offers, and when each fits",
+      "how": "Read the evals guide and note which grader types match your task.",
+      "url": "https://platform.openai.com/docs/guides/evals",
+      "source": "OpenAI API docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How do you know a new prompt is better than the old one?",
+      "level": "mid",
+      "listening": "You compare on fixed cases, keep a held-out set, and look past the total.",
+      "answer": "I compare both prompts on the same fixed set of cases, scored the same way, and I look beyond the total. The set is built from real inputs and split: one part is used while I tune, and a held-out part is left alone until the decision. I report the pass rate for each, the cases that moved from pass to fail, and the tokens and time per item. If the total improves but the regressions cluster in one theme, the new prompt is not better for us. I also run each case more than once when the output varies, because one good run proves little. The trade-off is effort up front, but without it every prompt change is an opinion.",
+      "followups": [
+        "How do you choose the held-out cases?",
+        "What do you do when the candidate wins on the total and loses on one theme?"
+      ],
+      "redflags": [
+        "Compares prompts by reading two outputs",
+        "Uses the same cases to tune and to score"
+      ]
+    },
+    {
+      "q": "When would you let a model judge score outputs, and what must you check first?",
+      "level": "senior",
+      "listening": "You treat the judge as a biased instrument that needs calibration.",
+      "answer": "A model judge is useful when there are too many outputs for a person to score and the criteria can be written down. It is not a neutral referee. Model judges tend to prefer longer answers and answers that resemble their own style, and their scores can vary between runs. So before I trust one, I have people label a sample of outputs, and I measure how often the judge agrees with them, especially on the disagreements. I also check that the judge scores one criterion at a time against a rubric, and that its scores move when the thing they measure changes. The trade-off is that calibration takes human time, which is the cost the judge was meant to save.",
+      "followups": [
+        "What is a disagreement case, and why do you read those?",
+        "Which judge would you avoid for this task?"
+      ],
+      "redflags": [
+        "Trusts the judge because it sounds expert",
+        "Uses the judge to grade its own prompt with no human labels"
+      ]
+    },
+    {
+      "q": "What is a regression in this context?",
+      "level": "junior",
+      "listening": "You know that a total can rise while individual cases get worse.",
+      "answer": "A regression is a case that passed on the old version and fails on the new one. The overall pass rate can rise while some cases get worse, so a total alone can hide the damage. That is why I list the cases that changed. A regression check runs every time the prompt or the model changes, and it treats an existing pass as protected. It matters most for rare cases, which a total barely moves but which often matter to customers. For a feedback tagger, a regression on bug reports matters more than a gain on general praise.",
+      "followups": [
+        "How would you keep the regression list short?",
+        "What counts as a regression for a rare theme?"
+      ],
+      "redflags": [
+        "Thinks regression only means slower code",
+        "Treats a higher total as proof of no regression"
+      ]
+    },
+    {
+      "q": "What should you measure besides quality?",
+      "level": "mid",
+      "listening": "You put cost and format reliability next to quality, and you set limits first.",
+      "answer": "Quality is the first measure, but a prompt that is slightly better and several times more expensive, or much slower, may be the wrong choice. I record tokens per item, the time to a result, and the rate of outputs that break the required format, because a format failure can break the next step in a pipeline. Then I agree the acceptable trade-off with the team before the test runs. For a tagger that runs once a night, time matters little and cost matters a lot. For a tool that a support agent waits on, a delay changes the work. The point is to set the limits before the test, so the result cannot be read to fit a preference.",
+      "followups": [
+        "How would you measure format failures?",
+        "Who sets the cost limit?"
+      ],
+      "redflags": [
+        "Looks at quality alone",
+        "Moves the limits after seeing the results"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Develop tests",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "source": "Claude API docs",
+      "why": "How to write test cases and grade them, step by step."
+    },
+    {
+      "kind": "docs",
+      "title": "Evals guide",
+      "url": "https://platform.openai.com/docs/guides/evals",
+      "source": "OpenAI API docs",
+      "why": "Graders and how evals are structured on a hosted platform."
+    },
+    {
+      "kind": "docs",
+      "title": "promptfoo documentation",
+      "url": "https://promptfoo.dev/docs/intro",
+      "source": "promptfoo",
+      "why": "An open-source tool for running prompt tests and comparing versions."
+    },
+    {
+      "kind": "repo",
+      "title": "promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "source": "GitHub",
+      "why": "The source of that tool, with examples you can run against your own prompt."
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "id": "research-and-sources",
+  "summary": "Learning a new field fast with AI, checking its claims against primary sources, and knowing how deep to go before you speak as an expert.",
+  "signal": "You build the vocabulary first, go to the primary source before you repeat a claim, and say plainly what you have not verified.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "A citation from a model is a guess until you open the source and find the sentence it supports.",
+      "A primary source is the original text, such as the law, standard, paper, filing or vendor documentation, and a secondary source can simplify or misstate it.",
+      "Triangulation means confirming a claim with two independent sources, not two articles that copy the same release.",
+      "A keyword map of a field, with about twelve terms, tells you what to search for before you ask for explanations.",
+      "Dates matter, because a guide written before a change can describe features and rules that no longer apply."
+    ],
+    "explain": [
+      "How to choose the depth: enough to answer the question you will be asked, not an encyclopedia of the field.",
+      "Why an AI summary of a research paper can reverse its finding, and how to check the abstract and the results section.",
+      "How to map each requirement in a job posting to a real example you have, without writing experience you lack.",
+      "The trade-off between a quick overview and a verified claim, and when each is appropriate."
+    ],
+    "lookup": [
+      "The current version numbers and release dates of tools in a fast-moving field.",
+      "The contents of paywalled articles, which you should note as unread rather than guess.",
+      "The full reference list of a standard, which the publisher controls.",
+      "Which secondary sources a journal or publisher has corrected or retracted."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Prompt engineering as a field",
+      "why": "A structured map of the terms and techniques, useful as a worked example of building a keyword map.",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "source": "GitHub"
+    },
+    {
+      "topic": "Prompt engineering roadmap",
+      "why": "Shows how a field can be broken into skills, so you can choose the depth you need.",
+      "url": "https://roadmap.sh/prompt-engineering",
+      "source": "roadmap.sh"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "primary source",
+      "meaning": "The original document or data that a claim is based on, such as the law itself or the original paper.",
+      "say": "I cite the regulator's own text rather than a blog summary, so the date and wording are reliable."
+    },
+    {
+      "term": "secondary source",
+      "meaning": "A document that explains or summarises a primary source, and can be incomplete or wrong.",
+      "say": "The article is a secondary source, so I used it only to understand the rule and checked the rule itself."
+    },
+    {
+      "term": "triangulation",
+      "meaning": "Confirming a claim with two independent sources that do not simply copy each other.",
+      "say": "I confirmed the deadline in the regulator's text and in a second independent guide before I used it."
+    },
+    {
+      "term": "citation check",
+      "meaning": "Opening a cited source and finding the sentence that supports the claim.",
+      "say": "Every citation in the draft went through a citation check, and two of them did not exist."
+    },
+    {
+      "term": "keyword map",
+      "meaning": "A short list of the terms a field uses, each with a plain definition.",
+      "say": "I built a keyword map of twelve terms before I read anything, so the sources made sense on the first read."
+    },
+    {
+      "term": "glossary",
+      "meaning": "A list of the terms of a field with definitions, usually from an authoritative body.",
+      "say": "I checked the definition in the official glossary, because the blog used the term loosely."
+    },
+    {
+      "term": "retraction",
+      "meaning": "A formal withdrawal of a published paper or article, usually because it is wrong.",
+      "say": "The paper I cited was retracted, so I removed it from the reading list."
+    },
+    {
+      "term": "grounding",
+      "meaning": "Tying an answer to a source that was supplied or retrieved, so that it can be checked.",
+      "say": "I asked for grounding, so each claim points to a passage I can open."
+    },
+    {
+      "term": "evidence gap",
+      "meaning": "A claim you need that no reliable source yet supports.",
+      "say": "The evidence gap is the effect size, so I marked that sentence as unverified in the brief."
+    },
+    {
+      "term": "depth",
+      "meaning": "How far you need to understand a topic, set by what you must do with it.",
+      "say": "My depth is a briefing for the team, so I need the rules and the sources, not the case law."
+    }
+  ],
+  "ai": {
+    "scenario": "A marketing team has asked you to advise on cookie consent for a website that serves visitors in the EU. You have two weeks, little background, and you will present the basics on Friday.",
+    "context": [
+      "Your role and the decision you must support, such as which consent tool to use",
+      "The countries and the channels in scope, such as websites but not apps",
+      "The sources you already trust, such as the regulator's own site",
+      "Your depth: what you must explain on Friday, and what you leave to the legal team",
+      "The date you are working on, since rules change"
+    ],
+    "weak": "Explain cookie consent law to me.",
+    "strong": "Help me learn enough about EU cookie consent to brief my marketing team on Friday. I am not a lawyer, and the legal team makes the decisions.\n\nStep 1: a keyword map of 12 terms I must know, each with one plain sentence. Mark any term you are unsure of.\nStep 2: for each term, the primary source I should read: the exact law, guideline or regulator page, with its date. If you are not certain of a URL, write NEEDS CHECK instead of a link.\nStep 3: three claims a marketer commonly gets wrong in this area, each with the source that corrects it.\n\nScope: websites serving EU visitors. No apps.\nDo not state a fine amount or a percentage unless you give its source. Do not cite a source you cannot name precisely.\n\nOutput: three numbered sections matching the steps, then a list titled Unverified with everything you could not source.",
+    "why": [
+      "The keyword map comes first, so the vocabulary is in place before the sources are read.",
+      "NEEDS CHECK lets the model admit it does not know a link, instead of inventing one.",
+      "The rule about figures blocks the most common invented number in this kind of answer.",
+      "The Unverified list turns the model's uncertainty into a checklist for you."
+    ],
+    "checks": [
+      "Did you say what you must be able to explain, and by when?",
+      "Did you name the scope: countries, websites, apps and channels?",
+      "Did you ask for primary sources with their dates?",
+      "Did you forbid figures that have no source?",
+      "Did you ask for a list of what the model could not verify?",
+      "Did you state who makes the legal decision?"
+    ],
+    "verify": [
+      "Open each primary source the model names and find the sentence it refers to.",
+      "Check that the page you reached is the regulator's own, not a copy on a blog.",
+      "Compare each claim with a second independent source before you repeat it.",
+      "Check the date on each source against today's date.",
+      "Send the Unverified list to the legal team."
+    ],
+    "human": [
+      "What the company must do. Legal interpretation belongs to lawyers, not to a summary.",
+      "How much to present on Friday, since you judge what your audience needs.",
+      "Which claim to drop when two sources disagree."
+    ]
+  },
+  "find": [
+    {
+      "need": "The official text of an EU regulation",
+      "how": "Search the EU law database for the regulation and read the article itself, not a summary of it.",
+      "url": "https://eur-lex.europa.eu/",
+      "source": "EUR-Lex"
+    },
+    {
+      "need": "The definitions of AI terms",
+      "how": "Check each term in the vendor glossary before you use it in a brief.",
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+      "source": "Anthropic docs"
+    },
+    {
+      "need": "A map of the skills in a new field",
+      "how": "Read the roadmap, then pick the branches you need for your own depth.",
+      "url": "https://roadmap.sh/prompt-engineering",
+      "source": "roadmap.sh"
+    }
+  ],
+  "questions": [
+    {
+      "q": "You must explain an unfamiliar regulation to your team next week. What is your first step?",
+      "level": "junior",
+      "listening": "You build the vocabulary and the source list before you form a view.",
+      "answer": "I start with the vocabulary. I ask an assistant for the twelve or so terms a practitioner uses, each with a plain definition, and I mark the ones it is unsure of. Then I find the official text of the regulation, and I read the articles that matter for my team's work rather than a summary. For each claim I plan to repeat, I write down the article number and the date, and I look for an independent second source that agrees. I keep anything I cannot verify on a separate list. The trade-off is time. The reading takes longer than a summary, but the team can rely on what I say.",
+      "followups": [
+        "How do you decide which articles matter for your team?",
+        "What would you do if the official text is hard to read?"
+      ],
+      "redflags": [
+        "Starts with a summary and never opens the text",
+        "Presents a claim without a source or a date"
+      ]
+    },
+    {
+      "q": "A research paper summary from an assistant says the study found the opposite of its title. How do you check it?",
+      "level": "mid",
+      "listening": "You go to the abstract and the results, and you do not trust the summary's framing.",
+      "answer": "I open the paper and read the abstract and the results section myself. Assistant summaries often compress a finding, and they can invert a qualified result, for example by dropping 'not significant' or 'in one subgroup'. So I compare the summary's sentences with the exact wording of the results. If the paper was retracted or has a later correction, I check that as well. I also look for a second study on the same question, because one paper rarely settles a field. The trade-off is that this takes longer than the summary, but a reversed finding in a briefing is far harder to repair.",
+      "followups": [
+        "How would you check that a paper has been retracted?",
+        "What would you do if two good studies disagree?"
+      ],
+      "redflags": [
+        "Repeats the summary without opening the paper",
+        "Assumes a finding is reliable because it is published"
+      ]
+    },
+    {
+      "q": "How do you decide how deep to go when learning a new field for work?",
+      "level": "mid",
+      "listening": "You set depth by the decision you must support, not by curiosity.",
+      "answer": "I start by stating what I must do with the knowledge: brief a team, make a recommendation, or decide something myself. That sets the depth. For a briefing, I need the key terms, the main rules, the sources behind them and the open questions. For a decision that carries legal or financial risk, I need enough to ask the right questions of a specialist, and I hand the conclusion to that specialist. I also set a stopping point, such as a fixed number of primary sources. Without one, reading expands without end. The trade-off is that a shallow brief can miss an exception, so I list what I did not cover, and I say so.",
+      "followups": [
+        "What would make you go deeper than you planned?",
+        "How do you tell the team what you did not cover?"
+      ],
+      "redflags": [
+        "Reads until they feel confident, with no stopping point",
+        "Presents an overview as expert knowledge"
+      ]
+    },
+    {
+      "q": "A job posting asks for experience with a tool you have only used briefly. How do you use AI to prepare without misrepresenting yourself?",
+      "level": "senior",
+      "listening": "You separate learning from claiming, and you protect your credibility.",
+      "answer": "I use the assistant to map the requirement into the skills it contains, and to list the questions an interviewer would ask about that tool. Then I practise those questions honestly, using the tool on a small real task, and I note what I did and what I could not do. In an application I describe that experience accurately, for example 'used it for two weeks on a reporting task', rather than claiming production use. I do not let the assistant write experience I do not have, because an interviewer will probe the claim. The trade-off is that an honest statement looks smaller on paper, but it survives the first follow-up question.",
+      "followups": [
+        "How would you describe a project you only read about?",
+        "What would you do if the interviewer asks for details you do not have?"
+      ],
+      "redflags": [
+        "Lets the assistant write experience they do not have",
+        "Claims depth the interview would expose in one question"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/",
+      "source": "EU Publications Office",
+      "why": "The official database of EU law, the place to read the text rather than a summary."
+    },
+    {
+      "kind": "docs",
+      "title": "Prompt engineering roadmap",
+      "url": "https://roadmap.sh/prompt-engineering",
+      "source": "roadmap.sh",
+      "why": "A map of the field's skills, useful for choosing how deep to go."
+    },
+    {
+      "kind": "repo",
+      "title": "Prompt Engineering Guide",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "source": "GitHub",
+      "why": "An open, cited guide to a fast-moving field, with its sources listed for checking."
+    },
+    {
+      "kind": "docs",
+      "title": "Glossary",
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+      "source": "Anthropic docs",
+      "why": "Definitions of terms used in AI work, from the vendor that runs the models."
+    }
+  ]
+}

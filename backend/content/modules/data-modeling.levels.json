@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can pick column types and constraints that keep money and identity correct, and you can tell when the database, not the application, should refuse bad data.",
+    "know": [
+      "In SQL, NULL is not equal to anything, so WHERE discount = NULL matches no rows. Test for a missing value with IS NULL, or with IS NOT DISTINCT FROM when two nulls should compare equal.",
+      "PostgreSQL allows several NULLs in a UNIQUE column by default, because each NULL is treated as distinct. NULLS NOT DISTINCT, added in PostgreSQL 15, changes that.",
+      "numeric(12,2) stores exact decimal digits, while double precision stores binary approximations, so sums of money stored as floats can differ from the provider's total by a cent.",
+      "timestamptz stores an instant and shows it in the session's time zone, while timestamp without time zone stores a wall-clock value that has no zone at all.",
+      "A CHECK constraint can read only its own row, so a rule that compares two tables needs a foreign key, a trigger or a constraint trigger."
+    ],
+    "task": "An orders table stores total as a double precision column. Finance's report differs from the payment provider by one cent on some days. Choose the column type, migrate production without a freeze, and show that the totals match.",
+    "strong": "I store the amount as a bigint of minor units, such as 1250 for 12.50 EUR, with a separate currency column, so no decimal rounding happens in the database. The migration follows expand and contract. I add total_minor, backfill it in batches by primary key, and change the write path to fill both columns. I compare the daily sums of the two columns with the provider's report, and I switch reads only when every day matches. Then I stop writing the float column, and I drop it after the rollback window. The proof is a day with a known rounding case, checked against the provider's figures.",
+    "trap": "Changing the column type in one ALTER on the live table and calling the report fixed without comparing the totals with the provider."
+  },
+  "mid": {
+    "bar": "You decide which rules the database must enforce, use the constraint type that expresses each rule, and keep a denormalised copy correct under concurrent writes.",
+    "know": [
+      "A composite foreign key such as (tenant_id, account_id) referencing (tenant_id, id) makes a cross-tenant link impossible, even when a query forgets its tenant filter.",
+      "An exclusion constraint built with EXCLUDE USING gist can forbid overlapping ranges, such as two bookings for one room. A unique index cannot express overlap.",
+      "A deferrable constraint is checked at commit, so one transaction can swap two unique values without a temporary placeholder value.",
+      "A partial unique index such as UNIQUE (email) WHERE deleted_at IS NULL keeps addresses unique among live rows while soft-deleted rows stay for audit.",
+      "A stored generated column is recomputed by PostgreSQL on each write, so a derived value kept beside its source cannot drift from it."
+    ],
+    "task": "A booking service stores room bookings with start and end times as timestamptz. The team wants a unique index on (room_id, start_time) to prevent double bookings. Explain why that is insufficient, and design the constraint that prevents overlaps for every writer at any concurrency.",
+    "strong": "A unique index on the start time stops two bookings that begin at the same instant. A booking from 10:00 to 12:00 and another from 11:00 to 11:30 do not share a start, so both pass. I would store the period as a tstzrange and add EXCLUDE USING gist (room_id WITH =, during WITH &&). The btree_gist extension lets the equality on the integer room_id sit in the same GiST index. The database then rejects any overlapping insert or update, under concurrency, from every writer. Ranges are half-open by default, so a booking that ends at 12:00 does not block one that starts at 12:00, and I state that in the schema.",
+    "trap": "Checking for overlap with a SELECT before the INSERT, which two concurrent requests can both pass."
+  },
+  "senior": {
+    "bar": "You change a live schema on tables that cannot be locked for long, choose the constraints for a multi-tenant workload, and name the migration risks before you run them.",
+    "know": [
+      "A logical replication slot keeps WAL until its consumer confirms it, so an idle or stuck consumer can fill the primary's disk. Alert on slot lag as a disk alert.",
+      "Child inserts share a FOR KEY SHARE lock on the parent row. A SELECT FOR UPDATE on that parent, such as a tenant row, blocks them all, and FOR NO KEY UPDATE does not.",
+      "UUIDv7 puts a timestamp first, so inserts cluster at the right edge of a B-tree. A random UUIDv4 primary key scatters inserts across the index and causes more page splits.",
+      "A partitioned table requires every unique constraint, including the primary key, to include the partition key, so a global uniqueness rule needs a different design.",
+      "Row-level security policies do not apply to the table owner unless FORCE ROW LEVEL SECURITY is set, so an application that connects as the owner silently bypasses tenant isolation."
+    ],
+    "task": "The events table has 900 million rows, takes 4,000 inserts per second, and is referenced by four tables through foreign keys. You must partition it by month without downtime. Describe the design, the migration steps, and the constraint you give up or rebuild.",
+    "strong": "A partitioned table needs its primary key to include the partition key, so events(id) can no longer be the key the child tables reference. I would change those four tables to store event_id together with event_created_at and reference the composite key. The other choice is to drop those foreign keys and check them in a scheduled job, which I would name as a deliberate loss. I create the partitioned table, route new writes to it through the application or a trigger, backfill old months in batches, and attach each finished range as a partition. The cutover is a rename under a short lock, with lock_timeout set so the DDL cannot queue behind long transactions. I keep the old table until the rollback window closes.",
+    "trap": "Recommending a document store to avoid the migration, or partitioning without deciding what happens to the foreign keys."
+  },
+  "questions": [
+    {
+      "q": "Why does a WHERE clause with discount = NULL return no rows, and what do you write instead?",
+      "level": "junior",
+      "listening": "The candidate knows SQL's three-valued logic and writes the test that works.",
+      "answer": "In SQL, NULL means unknown, and a comparison with unknown is unknown, not true. So discount = NULL is never true, and the filter removes every row, including the rows where discount is NULL. The correct test is discount IS NULL. When two values may both be null and should compare equal, as in a change detection query, I use IS NOT DISTINCT FROM. I also check the schema. If a column should never be null, NOT NULL states that, and the queries no longer need to handle a case the data cannot contain. The mistake is common in reports, where it silently drops rows, and no error shows it.",
+      "followups": ["How would you find the rows that a filter is silently dropping?", "When would you add NOT NULL to an existing column?"],
+      "redflags": ["Writes = NULL and does not notice the empty result", "Treats NULL as zero"]
+    },
+    {
+      "q": "What is a surrogate key, and what does it cost?",
+      "level": "junior",
+      "listening": "The candidate separates identity from natural data that can change.",
+      "answer": "A surrogate key is an identifier the database generates, such as a bigint identity or a UUID, and it has no business meaning. It stays the same when the business data changes, for example when a customer changes an email address or a product changes its SKU format. Foreign keys then point at a value that never moves. The cost is one more column, one more index, and a join to read the natural key. A UUID is larger than a bigint, and a random UUID spreads inserts across the index. A natural key still needs a UNIQUE constraint, because the surrogate does not stop two rows from sharing an email.",
+      "followups": ["Why does a random UUID primary key make writes to the index slower?", "When would you keep a natural key as the primary key?"],
+      "redflags": ["Says a surrogate key makes uniqueness unnecessary", "Uses a changing value such as an email as the target of a foreign key"]
+    }
+  ]
+}

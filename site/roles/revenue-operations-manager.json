@@ -1,0 +1,330 @@
+{
+  "id": "revenue-operations-manager",
+  "title": "Revenue Operations Manager",
+  "also": [
+    "RevOps Manager",
+    "Sales Operations Manager",
+    "Head of Revenue Operations"
+  ],
+  "line": "Keeps the numbers that sales, finance and the board all use, and makes sure they agree.",
+  "real": "They are not hired to build dashboards. They are hired because the sales forecast, the pipeline report and the finance revenue number must match, and someone must own the rules that make them match. When a stage name changes in the CRM, that person decides whether the old and new numbers can still be compared.",
+  "levels": {
+    "junior": "Maintains reports and data quality in the CRM. Checks that fields are filled, that duplicate accounts are merged, and that a report uses the agreed definition before someone takes it into a meeting.",
+    "mid": "Owns one process end to end, such as forecasting or lead routing. Writes the rules, trains the teams who use them, and explains why a number moved when the sales team says nothing changed.",
+    "senior": "Owns the revenue system: definitions, stage rules, territory design and the commission plan. Decides which change is worth breaking the history for, and tells leadership when an old comparison is no longer valid."
+  },
+  "rounds": [
+    {
+      "name": "Recruiter call",
+      "tests": "Whether you have changed a number that other people trusted, and how you handled the people who depended on it.",
+      "prepare": "One story where a definition or a report changed, who was affected, and how you told them before the change went live."
+    },
+    {
+      "name": "Pipeline case",
+      "tests": "How you read a table of stage counts, which trends you check first, and whether you notice a change in the rules before a change in buyers.",
+      "prepare": "Practise with three quarters of stage counts. Find the quarter where a ratio jumps and ask what changed in the CRM that week."
+    },
+    {
+      "name": "Forecast method",
+      "tests": "How you build a forecast from open deals, how you judge its accuracy, and who decides when a deal counts.",
+      "prepare": "Write a short forecast method for one team: stages, win rates, the rule for moving a close date, and the review each week."
+    },
+    {
+      "name": "Cross-team round",
+      "tests": "How you work with sales leaders who want a higher number and finance people who need a true one.",
+      "prepare": "A case where sales asked to count deals before the contract was signed. What you said, what you measured and what you agreed."
+    },
+    {
+      "name": "Executive round",
+      "tests": "Whether you see the revenue system as a tool for decisions, and not only as a set of reports.",
+      "prepare": "Know the length of the company's sales cycle and one forecast it missed. Bring one honest guess about the biggest gap in its data."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Stage conversion",
+      "how": "Deals that entered a stage in a period, divided by deals that entered the stage before it in the same period.",
+      "trap": "When a stage rule changes, the rate jumps for a reason that has nothing to do with buyers."
+    },
+    {
+      "name": "Weighted pipeline",
+      "how": "Open deals at each stage, multiplied by the win rate that stage has had under the current rules, then added up.",
+      "trap": "One overall win rate for all open deals treats a deal at the first stage the same as a deal with a signed proposal."
+    },
+    {
+      "name": "Win rate",
+      "how": "Deals won divided by deals that reached a final outcome in the same period. Open deals are left out of both numbers.",
+      "trap": "Dividing by all deals, including open ones, makes a healthy team look weak early in the quarter."
+    },
+    {
+      "name": "Forecast error",
+      "how": "Forecast minus actual result, divided by the actual result, measured at the same point in the quarter every time.",
+      "trap": "Measured in the last week, a forecast looks accurate, because by then most deals are already known."
+    }
+  ],
+  "words": [
+    {
+      "term": "Stage definition",
+      "meaning": "The written rule that says when a deal enters a stage, such as when a demo is booked or when it is held."
+    },
+    {
+      "term": "Pipeline coverage",
+      "meaning": "Open pipeline value divided by the target still to be won. It shows whether the team has enough deals to reach its goal."
+    },
+    {
+      "term": "Win rate",
+      "meaning": "Deals won divided by deals that reached a final outcome in the same period. Open deals are not counted."
+    },
+    {
+      "term": "Stage-to-win rate",
+      "meaning": "The share of deals at one stage that end as won, measured under the rules that apply today."
+    },
+    {
+      "term": "Forecast category",
+      "meaning": "A label on each deal, such as commit or best case, that shows how sure the seller is that it will close."
+    },
+    {
+      "term": "Sales cycle length",
+      "meaning": "The number of days from the creation of a deal to its win. Teams use the median, because one slow deal skews the average."
+    },
+    {
+      "term": "Commit",
+      "meaning": "The part of the forecast that a sales leader will sign as likely to close in the period."
+    },
+    {
+      "term": "Close date",
+      "meaning": "The date a deal is expected to be signed. Sellers often move it, and each move changes the quarter the deal counts in."
+    },
+    {
+      "term": "Territory",
+      "meaning": "The accounts or regions that a seller or team owns. It decides who receives a lead and who gets the credit."
+    },
+    {
+      "term": "Bookings and revenue",
+      "meaning": "Bookings are contracts signed in a period. Revenue is recognised over the months in which the service is delivered."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "How would you check that a pipeline report can be trusted before you send it to the sales leader?",
+      "listening": "A check against a source of truth, a look at definitions and duplicates, and a reaction to a sudden change.",
+      "answer": "I start with the total, not the chart. I compare the open amount in the report with the open deals in the CRM, and I check that each stage shows the same deals. Then I check the definitions. Is a deal in Demo because the demo happened, or because someone booked it? A report can look correct while the rule behind it has changed. Next I look for duplicates, such as one company with two open deals created on the same day, and for deals with no amount or no close date. I also compare with last month. If one stage jumps more than the others, I ask what changed in the CRM that week before I believe the buyers changed. I send the report with a short note on what I checked and what I could not check.",
+      "followups": [
+        "What if the sales leader insists the report is right and you are wrong?",
+        "Which check takes the longest, and which one would you never skip?"
+      ],
+      "redflag": "Trusts the dashboard without opening the rules, or fixes a number by hand without writing down why."
+    },
+    {
+      "level": "junior",
+      "q": "What is the difference between a lead, an opportunity and a customer, and why does it matter for reporting?",
+      "listening": "Clear boundaries for each stage, and a reason why mixing them makes a conversion rate wrong.",
+      "answer": "A lead is a person or a company that may want the product. An opportunity is a deal that a seller has qualified, with an amount and an expected close date. A customer has signed and paid. The boundaries matter because every rate needs a clear start and a clear end. If a seller creates an opportunity for every lead, the lead-to-opportunity rate tells us nothing, and the team argues about the wrong number. If marketing counts a free trial as a customer, the win rate looks better than sales can deliver. In the CRM I write the rule for each boundary in one sentence, put it in the field help text, and check that the report counts a deal only at the step where the rule says it should. Then the rates mean the same thing to everyone.",
+      "followups": [
+        "Where would you draw the line for a lead that a partner sent?",
+        "How would you explain the rule to a new seller in five minutes?"
+      ],
+      "redflag": "Gives the textbook definitions but cannot name the field or the step that proves each one."
+    },
+    {
+      "level": "junior",
+      "q": "A seller says a deal will close this month, but its close date has moved three times. What do you do?",
+      "listening": "Looks at the history and the evidence, not at the seller's mood, and sets a rule for future moves.",
+      "answer": "I do not delete the deal and I do not treat the seller as a liar. I look at the close-date history and the activity log. Three moves can mean three real delays, or one buyer who keeps asking for a discount. Then I check the evidence: a signed order form, a named budget owner, a date given by the buyer and not by the seller. If there is none, the deal moves to the forecast category that fits the evidence, which is probably best case, not commit. I talk to the sales manager, because a pattern across the team is the real problem, not one deal. I suggest a simple rule: a deal can move its close date twice in a quarter before it needs a manager review. The rule goes in the CRM help text. It protects sellers too, because it stops surprises at the end of the quarter.",
+      "followups": [
+        "The manager says the seller is always right. What do you say?",
+        "Who should approve a change to that rule?"
+      ],
+      "redflag": "Changes the forecast category to match the seller's promise, or removes the deal from the report to make the report look cleaner."
+    },
+    {
+      "level": "mid",
+      "q": "How do you decide when a change to a stage definition is worth breaking the history?",
+      "listening": "Weighs the cost of breaking comparisons against the cost of wrong decisions, and plans the switch.",
+      "answer": "A new stage rule breaks the comparison from the day it starts, so I change a rule only when the old one misleads the business. Suppose a demo counted when it was booked. The team then fills the funnel with demos that never happen. Before I change anything, I measure the size of the problem: how many deals would move stage, and how far each conversion rate changes under the new rule. I rebuild the history under the new rule where the data allows it. I mark the change in every report with a date and a short note. I tell the sales leaders in advance, because their targets depend on the old counts. I run both rules side by side for one month, so the team sees the difference before anyone is judged on it. If the change is small, I keep the history and add a note. If it is large, I restate the rates and say so in every review for two quarters.",
+      "followups": [
+        "How long do you run two rules side by side?",
+        "What do you do when a seller has already been paid on the old rule?"
+      ],
+      "redflag": "Changes the rule quietly, or keeps an old rule forever because a new one would make the history look bad."
+    },
+    {
+      "level": "mid",
+      "q": "How do you build a quarter forecast, and how do you measure whether it was any good?",
+      "listening": "A stage-weighted method, open deals, an accuracy measure, and a review at the same point each quarter.",
+      "answer": "I start with open deals and their stages. Each stage has a win rate, measured under the rules that apply today, so I use the last one or two quarters and not a five-year average that includes an old definition. I multiply the open amount of each stage by its win rate and add the results. Then I compare the total with the commit category, the deals sellers expect to sign. If the weighted number sits below commit, either the rates or the sellers are wrong, and I open those deals one by one. I measure accuracy at the same point every quarter, for example in week six, not in the last week, when the answer is obvious. I track the error for each team and its direction. A team that is always ten percent high needs a different conversation from a team that misses at random. The method is written down, so the sales leader can challenge an input without rejecting the whole model.",
+      "followups": [
+        "What do you do with a deal that is likely to close but has no close date?",
+        "How do you explain the method to the CEO in one minute?"
+      ],
+      "redflag": "Forecasts from the sales leader's gut feeling, or uses one overall win rate for every stage."
+    },
+    {
+      "level": "mid",
+      "q": "A sales team wants to count a deal as booked when the buyer says yes on a call. Finance says no. What do you do?",
+      "listening": "Asks what each side needs the number for, finds the written rule, and proposes one that both can use.",
+      "answer": "I ask what each side needs the number for. Sales wants to measure effort and forecast the quarter. Finance wants a number that can turn into revenue and cash. Those are two different numbers, so I do not pick a winner in the meeting. I check the written definition of booked. Most companies require a signed order form and an agreed amount, and I check whether we have both. Then I offer two fields: a verbal yes for the sales forecast, with its own category, and a booked stage that needs the signed document. Sales still gets credit for the call, but the revenue report counts only signed deals. I write the decision on one page, name the owner of the definition and set a date to review it. I expect pushback, so I make the cost visible with our own deal history, not with a guess. If the history shows no problem, I do not ask anyone to change.",
+      "followups": [
+        "The CFO wants the strict rule now. Does that change your answer?",
+        "What if commissions depend on the verbal yes?"
+      ],
+      "redflag": "Picks the side with the bigger title, or changes the definition without writing it down."
+    },
+    {
+      "level": "senior",
+      "q": "Revenue from new accounts is growing, but revenue from older accounts is falling. How do you decide where to focus?",
+      "listening": "Uses a revenue bridge and retention measures, and names the condition that changes the answer.",
+      "answer": "I start with the revenue bridge: new, expansion, contraction and churn, quarter by quarter. If new revenue hides a loss from old accounts, the forecast is right only by luck. I check whether the loss sits in one segment, one product or one region. If it sits in one segment, the problem is fit or support, and more sales effort there only buys more churn. If it is broad, pricing or the product has changed. Then I look at payback for each new account by the channel it came from, because a cheap channel that brings short-lived accounts looks good in the sales report. My recommendation depends on the balance. When the old base shrinks faster than sales can refill it, I move some sales capacity to expansion, and I tell the board why. I do not ask sales to forecast a retention number they do not control.",
+      "followups": [
+        "Which retention level would make you change the plan?",
+        "Who owns the number when two teams share the same account?"
+      ],
+      "redflag": "Treats the company as one bucket, and answers with more pipeline before it has split the revenue bridge."
+    },
+    {
+      "level": "senior",
+      "q": "How do you design territories and quotas so that the forecast stays believable?",
+      "listening": "Balances potential against coverage, and avoids quotas that depend on three people.",
+      "answer": "I start with the potential of each territory: the number of accounts that fit our profile, not the number of companies in the region. Then I check coverage, which is how many sellers and how many working hours a territory has for those accounts. Quotas follow potential and capacity. I set them so the team total sits above the plan by a known margin, not by a rounding guess. I look for concentration. If three sellers make half the target, the forecast depends on three people's deals, and it breaks when one of them leaves. Territory changes have a cost, because sellers lose relationships and pipeline. So I move accounts only when the change is large, and I give a transition period. I also tell finance the expected effect on the forecast, because a new territory shows up as a new number in the next quarter.",
+      "followups": [
+        "How do you handle a seller who loses a large account in a territory change?",
+        "How often do you rebalance territories?"
+      ],
+      "redflag": "Sets quotas from last year's revenue with a fixed growth rate, without looking at accounts or capacity."
+    },
+    {
+      "level": "senior",
+      "q": "What would you ask in your first ninety days, before you change any process?",
+      "listening": "Asks for history, owners and the decisions the data must support, not a list of tools.",
+      "answer": "I would ask which decision each report supports, and who makes that decision. A number nobody uses for a decision is a cost. Then I ask who owns each definition. If two people own the same stage, the report will change when they disagree. I ask for the last three forecast misses and the reason for each one, because those reasons teach me more than the CRM setup. I ask what sales leaders do when a number looks wrong, and what finance does when it disagrees with sales. Those answers show where the process breaks. Only after that do I look at the CRM: fields, automations and duplicate rules. I change the process in one small step each month, so the teams can see each effect. Tools come last. A clean CRM with the wrong definition is still wrong.",
+      "followups": [
+        "Which question would you ask first in a room of skeptical managers?",
+        "What would you refuse to change in the first quarter?"
+      ],
+      "redflag": "Starts with a new tool or a new dashboard before knowing which decision the data must support."
+    }
+  ],
+  "case": {
+    "title": "The demo that changed its meaning",
+    "minutes": 35,
+    "brief": "You join a company that sells yearly software contracts to mid-size firms. The leadership wants next quarter's forecast by Friday. The first three rows count deals that entered each stage in that quarter. The last row counts deals open today. Sales says the win rate has been 10 percent for a year and asks you to forecast with that number. You can see the CRM report and the stage notes.",
+    "table": {
+      "head": [
+        "Quarter",
+        "Qualified",
+        "Demo",
+        "Proposal",
+        "Won"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "400",
+          "200",
+          "100",
+          "40"
+        ],
+        [
+          "Q2",
+          "420",
+          "210",
+          "105",
+          "42"
+        ],
+        [
+          "Q3",
+          "440",
+          "330",
+          "110",
+          "44"
+        ],
+        [
+          "Open today",
+          "380",
+          "120",
+          "60",
+          "n/a"
+        ]
+      ]
+    },
+    "ask": "What is your forecast for Q4 wins, and what would you ask sales before you sign it?",
+    "points": [
+      "Sees that demo counts jump in Q3 while proposals stay flat, so the rule for a demo probably changed.",
+      "Notices that the 10 percent overall win rate is stable, and that the change sits in the middle stages.",
+      "Calculates stage win rates from Q3 only: 13.3 percent from demo and 40 percent from proposal.",
+      "Forecasts 78 wins: 38 from qualified, 16 from demo and 24 from proposal. Rejects 56 and 86.",
+      "States the limits: 78 leaves out deals that qualify and close inside Q4, and the demo rate rests on one quarter.",
+      "Ends with a forecast of 78, one question to sales about the demo rule, and a check in week six."
+    ],
+    "model": "I would not use the overall 10 percent on all open deals, because that gives 56 and treats a deal with a proposal like a new lead. I also would not keep the 20 percent demo rate from the first two quarters. In Q1 and Q2, half of the qualified deals reached a demo. In Q3 that share jumped to 75 percent, while proposals stayed near 110 and still won 40 percent. So the rule for a demo changed, probably from booked to held, and the extra demos are not real progress. I use the Q3 rate only: 44 wins from 330 demos, which is 13.3 percent. The forecast is each open stage times its win rate: 380 times 10 percent, plus 120 times 13.3 percent, plus 60 times 40 percent. That is 38 plus 16 plus 24, so 78 wins. The old demo rate would give 86. With only 120 open demos, chance alone moves that stage by about 4 wins either way. Before I sign, I ask sales when the demo rule changed and whether Q3 counts demos that never took place. I also say that 78 covers open deals only. Deals that qualify and close inside Q4 come on top.",
+    "trap": "Many candidates keep the old 20 percent demo rate, or apply the overall 10 percent to every open deal. Both numbers look neat, and both are wrong for this table."
+  },
+  "proof": [
+    "One page on a stage rule you changed or fixed: the old rule, how many deals it moved, the decision, and the report that now uses it.",
+    "A short forecast review from one past quarter: the forecast, the actual result, the miss by team, and the one change you made because of it.",
+    "A CRM cleanup you ran: the duplicate rule, the field you made required, and the record counts before and after, with customer names removed."
+  ],
+  "ai": {
+    "helps": "AI is quick at finding a ratio that jumps in a table, drafting a clear stage definition for a team, and turning a forecast method into a checklist. Use it to draft the rules, then test them on real deals.",
+    "breaks": "It invents a win rate for your market, makes up a sales cycle length and treats every open deal the same. It does not know that a sales leader changed a definition in a meeting that nobody wrote down.",
+    "prompt": "You are a revenue operations lead who checks forecasts for errors.\n\nContext: we sell [product, price, contract length] to [customer type]. Our stages and their written rules are: [list each stage and its rule]. Stage counts for the last [number] quarters, plus the deals open today: [paste the table].\n\nDo this in order:\n1. Find any quarter where a stage ratio moves by more than [number] points, and list what might have changed in the rules that quarter.\n2. Calculate the win rate from each open stage, using only quarters that follow the current rules.\n3. Multiply each open stage count by its rate and add the results. Show every step.\n4. Name the three reasons this forecast could be wrong.\n\nIf a number or a rule is missing, ask me. Do not use an industry benchmark unless I give you its source.",
+    "check": [
+      "Recalculate the weighted total in a spreadsheet and compare it with the answer, step by step.",
+      "Ask the AI which quarter it flagged and why, then read that quarter's stage notes in the CRM yourself.",
+      "Change the demo rate by ten points and see whether the decision changes. If it does, the case needs more data."
+    ]
+  },
+  "ask": [
+    {
+      "q": "When did the stage rules last change, and who wrote them down?",
+      "why": "If nobody knows, the reports before and after that date cannot be compared, and you need to learn that before you start."
+    },
+    {
+      "q": "Which report do sales leaders use to make a decision, and which one do they ignore?",
+      "why": "The answer shows whether the team trusts its numbers and where your work will be used or set aside."
+    },
+    {
+      "q": "How do you count a deal that is verbally agreed but not yet signed?",
+      "why": "Finance and sales often count it differently. The answer shows whether the company has one rule or several."
+    }
+  ],
+  "plan": [
+    "Day 1: Read the stage definitions of a CRM you know, or a public guide to sales stages. Write down where each rule could be read in two ways.",
+    "Day 2: Solve the case on this page with a timer. Then recalculate the forecast without looking at the model answer.",
+    "Day 3: Write two stories from your own work: one data rule you changed and one forecast you missed, each with a number and a decision.",
+    "Day 4: Write a one-page forecast method for a team you know, with stages, win rates, the rule for close dates and the review day.",
+    "Day 5: Answer three questions aloud in ninety seconds each, record yourself, and cut every sentence that does not name a number or a rule."
+  ],
+  "own": {
+    "line": "You learn to keep the forecast, pipeline and finance numbers equal, and to own the rules behind them.",
+    "take": [
+      { "skill": "Keeping a stage changelog", "use": "Keep a dated log of every stage rule. Before you change a stage, decide whether old and new numbers can still be compared." },
+      { "skill": "Forecast with stage rates", "use": "Use stage rates from your own past quarters, not one win rate for all deals. Then compare last quarter's forecast with what was booked." },
+      { "skill": "Booked means signed", "use": "Count a deal as booked only when it is signed and finance agrees. A yes on a call is a stage change, and the deal stays in the pipeline." }
+    ],
+    "gap": "Revenue operations work teaches you to define stages and check reports. It does not teach you to close a deal yourself or to choose which market to enter next.",
+    "business": ["bookkeeping", "consulting"],
+    "first": "Take the last three months of your own income or sales records, and write one rule that says when a sale counts as paid."
+  },
+  "sources": [
+    {
+      "title": "Go to Market, GitLab Handbook",
+      "url": "https://handbook.gitlab.com/handbook/sales/field-operations/gtm-resources/",
+      "evidence": "Opportunities should be moved to new stage within 48 hours of IQM.",
+      "why": "Shows what a written stage rule looks like in a real company, with an owner and a time limit."
+    },
+    {
+      "title": "Sales Managers, O*NET OnLine, US Department of Labor",
+      "url": "https://www.onetonline.org/link/summary/11-2022.00",
+      "evidence": "Review operational records and reports to project sales and determine profitability.",
+      "why": "Lists the measured tasks of the sales leaders who read your forecast, so you can see which decisions it serves."
+    },
+    {
+      "title": "SaaS Metrics 2.0, David Skok",
+      "url": "https://forentrepreneurs.com/saas-metrics-2/",
+      "evidence": "Net MRR Churn rate (including MRR expansion)",
+      "why": "Defines the subscription revenue measures a team must agree on before a forecast can be trusted."
+    }
+  ]
+}

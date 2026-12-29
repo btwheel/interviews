@@ -1,0 +1,237 @@
+{
+  "id": "strategy",
+  "summary": "Gerçek sorunu adlandır, bunun içinden bir yol seç ve neyi yapmayacağını söyle.",
+  "signal": "Mülakatçı bir plandan önce teşhis, bedeli olan gerçek bir seçim ve fikrini değiştirecek bir sinyal arar.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "Hedefler neyi istediğini söyler. Strateji ise belirli bir engele karşı oraya nasıl varacağını söyler.",
+      "Rumelt'in üç parçası: teşhis, yol gösteren ilke ve uyumlu adımlar.",
+      "Hiçbir şeyi dışarıda bırakmayan bir seçim, seçim değildir.",
+      "Her adımın bir sahibi, bir tarihi ve işe yarayıp yaramadığını söyleyen bir sinyali olmalı.",
+      "Harcanmış para, bir sonraki en iyi adımın ne olduğunu değiştirmez."
+    ],
+    "explain": [
+      "Dar bir pazar dilimi, daha büyük bir rakibe karşı neden kazanabilir.",
+      "Bir özelliği kalıcı bir üstünlükten nasıl ayırt edersin.",
+      "Stratejiyi ne zaman değiştirirsin, ne zaman korursun.",
+      "Bir bütçe, bir şirketin gerçek stratejisini nasıl gösterir."
+    ],
+    "lookup": [
+      "Sektörün pazar büyüklüğü rakamları.",
+      "Strateji çerçevelerinin adları ve tam adımları.",
+      "Rakiplerin fiyat sayfaları.",
+      "Hangi seçimlerin yasal olduğunu belirleyen sektör düzenlemesi."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Teşhis ve uyumlu eylem",
+      "why": "Zayıf stratejilerin çoğu, herhangi bir plandan önce teşhiste başarısız olur.",
+      "url": "https://www.youtube.com/watch?v=4uWKEG0s9Kc",
+      "source": "Lenny's Podcast, interview with Richard Rumelt"
+    },
+    {
+      "topic": "Çözmeye değer bir sorun bulmak",
+      "why": "Yeni bir şirket için strateji, hangi sorunu üstleneceğinle başlar.",
+      "url": "https://paulgraham.com/startupideas.html",
+      "source": "Paul Graham"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "diagnosis",
+      "meaning": "Gerçekte neyin olup bittiğinin ve neden zor olduğunun kısa, dürüst bir açıklaması.",
+      "say": "Bir plandan önce teşhis istiyorum: büyümeyi ne engelliyor ve bunu nereden biliyoruz?"
+    },
+    {
+      "term": "guiding policy",
+      "meaning": "Sorunla genel olarak nasıl başa çıkacağın.",
+      "say": "Yol gösteren ilkemiz, işe alım çalışana kadar yalnızca küçük kliniklere hizmet vermek."
+    },
+    {
+      "term": "coherent actions",
+      "meaning": "Birbirini çekmek yerine birbirini destekleyen birkaç eylem.",
+      "say": "Bu eylemler tutarlı: fiyat, satış yaklaşımı ve ürün, hepsi aynı alıcıya odaklanıyor."
+    },
+    {
+      "term": "focus",
+      "meaning": "Çabanın çoğunu az sayıda şeye vermek ve gerisini reddetmek.",
+      "say": "Bizim için odak, bu yıl özel proje almamak demek."
+    },
+    {
+      "term": "competitive advantage",
+      "meaning": "Alıcıların rakiplerin hızla kopyalayamayacağı bir nedenle sizi seçmesi.",
+      "say": "Üstünlüğümüz özellik değil, klinikler verilerini bize şimdiden emanet ediyor olmamız."
+    },
+    {
+      "term": "market segment",
+      "meaning": "Aynı sorunu ve benzer satın alma biçimini paylaşan bir alıcı grubu.",
+      "say": "Haftalık olarak acının yaşandığı tek bir pazar diliminden başlardım."
+    },
+    {
+      "term": "opportunity cost",
+      "meaning": "Paranın ya da zamanın bir kullanımını diğerine tercih ettiğinde vazgeçtiğin şey.",
+      "say": "İkinci dükkânın fırsat maliyeti, açmayacağımız hafta sonu tezgâhı."
+    },
+    {
+      "term": "positioning",
+      "meaning": "Alıcının seni diğer seçeneklerin yanında nasıl görmesini istediğin.",
+      "say": "Konumlandırmamız, muhasebecisi olmayan bir dükkân için en basit araç."
+    },
+    {
+      "term": "moat",
+      "meaning": "Üstünlüğünü zaman içinde koruyan bir şey.",
+      "say": "Henüz bir hendek görmüyorum, bu yüzden hız ve hizmet en çok önemli."
+    },
+    {
+      "term": "milestone",
+      "meaning": "Bir tarihe kadar ilerlemeyi gösteren görünür bir nokta.",
+      "say": "İlk kilometre taşı Haziran'a kadar elli ödeyen dükkân, yoksa dilimi yeniden düşünürüz."
+    }
+  ],
+  "ai": {
+    "scenario": "Tamir dükkânının satışları düz ve gelecek yıl için yönü belirlemek istiyorsun.",
+    "context": [
+      "Hizmete ve aya göre satışlar, müşteri adları çıkarılmış",
+      "Geçen yıl denediğin şeyler ve ne olduğu",
+      "İnsanların, saatlerin ve para sınırların",
+      "İki ya da üç rakip ve herkese açık fiyatları"
+    ],
+    "weak": "Tamir dükkânım için bir iş stratejisi yaz.",
+    "strong": "Dört kişiyle bir tamir dükkânı işletiyorum. Hizmete ve aya göre satışlar, müşteri adları çıkarılmış: [yapıştır]. Geçen yıl denediğimiz şeyler: [yapıştır]. Sınırlarımız: [saatler, nakit, konum].\n\nAdım 1: 120 kelimeyi geçmeyen bir teşhis yaz. Her iddia için verimin hangi satırını desteklediğini ver. Tahmin ettiğin her şeyi [TAHMİN] diye işaretle. Dur ve bekle.\nAdım 2: Ben yanıtladıktan sonra, birbirini dışlayan iki yol gösteren ilke ver. Her biri için birbirini destekleyen üç eylem, neyi durduracağımız, maliyeti ve üç ay içinde yanlış olduğunu gösterecek sinyal ver.\nYeni konum ya da kredi önerme. Rakamları defterimle karşılaştıracağım.",
+    "why": [
+      "\"Verimin satırını ver\" teşhisi kontrol edebileceğin gerçeklere bağlar.",
+      "\"Birbirini dışlayan iki yol gösteren ilke\" gerçek bir seçim yapmaya zorlar.",
+      "\"Neyi durduracağız\" maliyeti görünür kılar.",
+      "\"Üç ay içinde sinyal\" bir planı teste dönüştürür."
+    ],
+    "checks": [
+      "Verileri ve geçen yılın sonuçlarını verdin mi?",
+      "Plandan önce teşhis istedin mi?",
+      "En az iki birbirini dışlayan seçeneği zorladın mı?",
+      "Neyi durduracağını sordun mu?",
+      "Sınırlarını belirttin mi?",
+      "Bir sinyal ve tarih istedin mi?"
+    ],
+    "verify": [
+      "Teşhiste kullanılan satış toplamlarını yeniden hesapla.",
+      "Adlandırdığın sorunun onlar için gerçek olup olmadığını iki müşteriye sor.",
+      "Rakip fiyatlarını bugünün tarihiyle kendi sayfalarında kontrol et.",
+      "Bağlanmadan önce en ucuz eylemi iki hafta test et."
+    ],
+    "human": [
+      "Hangi müşterilere hizmet etmek istediğin.",
+      "Ailen ve personelin hangi riski taşıyabilir.",
+      "Sevdiğin bir şeyi durdurmanın zamanı."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir plandan önce bir sorunu nasıl tanımlarsın",
+      "how": "Konuyla ilgili en bilinen kitabın yazarını dinle.",
+      "url": "https://www.youtube.com/watch?v=4uWKEG0s9Kc",
+      "source": "Lenny's Podcast"
+    },
+    {
+      "need": "Basit bir iş planı taslağı",
+      "how": "Yatırımcıların beklediği başlıkları kullan ve kanıtlayamadığın şeyleri çıkar.",
+      "url": "https://www.sequoiacap.com/article/writing-a-business-plan/",
+      "source": "Sequoia Capital"
+    },
+    {
+      "need": "Pazar araştırmasının temelleri",
+      "how": "Bir devlet rehberiyle başla, sonra alıcılarla konuş.",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+      "source": "US Small Business Administration"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Hedef ile strateji arasındaki fark nedir?",
+      "level": "junior",
+      "listening": "Bir örnek verebilirsin ve stratejin bir engel ile bir seçim içeriyor.",
+      "answer": "Hedef, istediğim bir sonuçtur, örneğin satışları iki katına çıkarmak. Strateji ise bu hedefe beni durduran şeye karşı nasıl varacağımdır. Dükkânım, hafta içi ekmeğin yarısının çöpe gitmesi yüzünden zarar ediyorsa, daha fazla satış hedefi işe yaramaz. Strateji şunu söyler: hafta içi siparişe göre pişir, hafta sonu satışlarını artır ve ikinci bir dükkân açma. Bir teşhisi, bir seçimi ve birbiriyle uyumlu eylemleri vardır. Ödün şu: net bir seçim bazı kapıları kapatır. Her şeyi denemek küçük bir ekibi o kadar yayar ki hiçbir şey düzelmez, bunu kabul ediyorum.",
+      "followups": [
+        "Önce neyi durdururdun?",
+        "Teşhisin yanlış olduğunu nereden anlarsın?"
+      ],
+      "redflags": [
+        "Stratejiyi vizyon ya da misyon olarak tanımlıyor",
+        "Yalnızca bir hedef veriyor"
+      ]
+    },
+    {
+      "q": "Daha büyük bir rakip pazarına daha düşük fiyatla giriyor. Ne yaparsın?",
+      "level": "mid",
+      "listening": "Tepki vermeden önce teşhis koyar ve fiyatını yalnızca kesmezsin.",
+      "answer": "Önce kimin risk altında olduğunu bulurum. Müşterilerin hangisinin fiyata göre, hangisinin hizmet ya da güven için aldığına bakarım ve yalnızca cironun değil, kârımızdaki paylarına da bakarım. Fiyata duyarlı grup küçükse fiyatı olduğu gibi bırakır, geri kalanı korurum. Büyükse, daha büyük bir firmayla fiyat savaşı genelde rakibin daha uzun dayanmasıyla sonuçlanır. O zaman, neyi hızla yapamadıklarını ihtiyaç duyan alıcılara daralır ve bunu o alıcılarla kontrol ederim. Ödün, bir miktar hacim kaybetmek. Kabul edebileceğim kaybın bir sınırını ve tekrar bakacağım bir tarihi belirlerim.",
+      "followups": [
+        "Müşterilerin neden seni seçtiğini nasıl öğrenirsin?",
+        "Rakip dar teklifini kopyalarsa ne olur?"
+      ],
+      "redflags": [
+        "Fiyatı hemen eşitler",
+        "Kalitemizin müşterilere sormadan kazanacağını söyler"
+      ]
+    },
+    {
+      "q": "Neyi reddedeceğine nasıl karar verirsin?",
+      "level": "mid",
+      "listening": "Zevk ya da en yüksek sesle sorana göre değil, ilke ve fırsat maliyetiyle karar verirsin.",
+      "answer": "Talebi yol gösteren ilkeye göre kontrol ederim. İlkemiz kurulum çalışana kadar küçük klinikler ise, büyük bir özel proje iyi para getirse de bu testi geçemez. Sonra, evet dersek ne yapmayacağımızı, insan ve hafta cinsinden sorarım, çünkü gerçek bedel budur. Nedenini, talep edenin anlayıp itiraz edebileceği şekilde yazarım. Ödün şu: bazen hayır yanlıştır ve bir rakip anlaşmayı alır. Reddettiğimiz şeylerin bir listesini tutar ve her çeyrek gözden geçiririm, böylece ilke tek bir yüksek sesli talep yerine kanıtla değişebilir.",
+      "followups": [
+        "Bir hayırda kim seni geçersiz kılabilir?",
+        "Pişman olduğun bir evet'i anlat."
+      ],
+      "redflags": [
+        "Ödeme yapan her müşteriye evet diyor",
+        "Reddettiği hiçbir şeyi sayamıyor"
+      ]
+    },
+    {
+      "q": "Bir stratejiyi ne zaman değiştirirsin?",
+      "level": "senior",
+      "listening": "Zayıf uygulama ile yanlış teşhisi birbirinden ayırırsın.",
+      "answer": "İki başarısızlığı ayırıyorum. Eylemler yapılmadıysa strateji henüz test edilmemiştir, bu yüzden önce sahipliği ve zamanı düzeltirim. Yapıldıysa ama sinyal kıpırdamadıysa, teşhis ya da ilke büyük olasılıkla yanlıştır. Bu sinyalleri önceden tarihleriyle belirlerim, çünkü sonradan çizgiyi kaydırmak kolaydır. Ayrıca dışarıda, örneğin satığımız şeyin fiyatını düşüren yeni bir yasa ya da yeni bir araç gibi bir değişikliğe de bakarım. Ödün sabır ile israf arasındadır. Kısa bir şüphe dönemini kabul ederim, ama açık uçlu bir şüpheyi kabul etmem. Gözden geçirme tarihinde devam ederiz, değiştiririz ya da durdururuz ve hangisini neden yaptığımızı söylerim.",
+      "followups": [
+        "Geçen sefer ne sinyal belirledin?",
+        "Bir değişim sürecinde personeli yanında nasıl tutarsın?"
+      ],
+      "redflags": [
+        "Her çeyrek yön değiştirir",
+        "Harcanmış paradan dolayı asla değişmez"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "video",
+      "title": "Good Strategy, Bad Strategy | Richard Rumelt",
+      "url": "https://www.youtube.com/watch?v=4uWKEG0s9Kc",
+      "source": "Lenny's Podcast",
+      "why": "Yazar, teşhisi, ilkeyi ve eylemi örneklerle açıklar."
+    },
+    {
+      "kind": "article",
+      "title": "How to Get Startup Ideas",
+      "url": "https://paulgraham.com/startupideas.html",
+      "source": "Paul Graham",
+      "why": "Gerçek insanların yaşadığı sorunları nasıl fark edersin."
+    },
+    {
+      "kind": "article",
+      "title": "Writing a Business Plan",
+      "url": "https://www.sequoiacap.com/article/writing-a-business-plan/",
+      "source": "Sequoia Capital",
+      "why": "Sorunu ve neden şimdi olduğunu söylemeni isteyen kısa bir taslak."
+    },
+    {
+      "kind": "docs",
+      "title": "Market research and competitive analysis",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+      "source": "US Small Business Administration",
+      "why": "Taahhüt etmeden önce talebi incelemek için sade adımlar."
+    }
+  ]
+}

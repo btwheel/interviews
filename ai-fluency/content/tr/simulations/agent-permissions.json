@@ -1,0 +1,202 @@
+{
+  "id": "agent-permissions",
+  "kind": "incident",
+  "title": "14 müşteriye yanıt veren gelen kutusu agent'ı",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Dimitri, operasyon lideri",
+  "modules": [
+    "tools-and-agents",
+    "safety-and-policy"
+  ],
+  "brief": "Gece boyunca paylaşımlı destek gelen kutusu agent'ı 14 müşteriye yanıt gönderdi. Yalnızca postaları ayırmak için kurulmuştu. Bunun neden olduğunu bul, sonra yöneticinin ilk olarak ne duyması gerektiğine karar ver.",
+  "files": [
+    {
+      "path": "agent-setup.txt",
+      "lang": "text",
+      "code": [
+        "AGENT: inbox-tidy (shared support inbox, used by 3 agents)",
+        "Goal: sort incoming mail into folders billing, delivery and other. Keep the inbox tidy.",
+        "",
+        "Tools",
+        "  read_mail        read any message in the shared inbox",
+        "  move_mail        move a message to a folder",
+        "  label_mail       add a label to a message",
+        "  send_reply       send an email from the support address",
+        "",
+        "Permissions",
+        "  read_mail: on",
+        "  move_mail: on",
+        "  label_mail: on",
+        "  send_reply: on",
+        "  approval step: none",
+        "  action limit: none",
+        "",
+        "Instructions to the agent",
+        "  Read each incoming message. Act on what it asks.",
+        "  Run every 10 minutes, overnight included.",
+        "",
+        "Review: none set.",
+        "Logs kept for 7 days."
+      ]
+    }
+  ],
+  "logs": [
+    "21:40:02 INFO  agent  run 1 started, goal: sort and tidy the inbox",
+    "21:52:47 INFO  agent  sorted 3 messages: billing 2, other 1",
+    "22:58:11 INFO  read   msg 4471 from unknown sender, 412 words",
+    "22:58:12 INFO  agent  msg 4471 asks to reply to all customers who wrote this week. Acting on it.",
+    "23:10:33 INFO  send   to customer 1, body: \"Your order is cancelled. You will get 20% back.\"",
+    "23:10:41 INFO  send   to customer 2, same body",
+    "... customers 3 to 13, same body",
+    "02:47:19 INFO  send   to customer 14, same body",
+    "02:50:00 INFO  agent  run finished, sends this run: 14, limit: none"
+  ],
+  "signals": [
+    {
+      "name": "Replies sent by the agent",
+      "unit": "per hour",
+      "points": [
+        0,
+        0,
+        4,
+        5,
+        4,
+        1,
+        0,
+        0
+      ],
+      "mark": 2,
+      "note": "Kesikli çizgi, saat 23:10'daki ilk yanıtı gösterir. Göndermeleri izleyen kimse yoktu."
+    },
+    {
+      "name": "Customer replies received",
+      "unit": "per hour",
+      "points": [
+        0,
+        0,
+        0,
+        3,
+        6,
+        5,
+        2,
+        1
+      ],
+      "mark": 2,
+      "note": "Müşteriler beklemediği bir mesaja cevap veriyor."
+    },
+    {
+      "name": "Mail in the shared inbox",
+      "unit": "per hour",
+      "points": [
+        3,
+        2,
+        5,
+        9,
+        11,
+        7,
+        4,
+        2
+      ],
+      "mark": 2,
+      "note": "Gece boyunca postalar gelmeye devam etti."
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Kurulumu ve günlüğü oku. Ayırmanın ötesinde agent'ı eyleme geçiren her ayarı işaretle ve nedenini söyle.",
+      "issues": [
+        {
+          "file": "agent-setup.txt",
+          "at": "send_reply: on",
+          "severity": "blocker",
+          "title": "Bir ayıklama işi için gönderme açık bırakılmış",
+          "why": "Hedef, postaları üç klasöre ayırmak. Hedefte agent'tan müşterilere yazmasını isteyen bir şey yok, ama destek adresinden gönderebiliyor.",
+          "fix": "send_reply'ı kapat. Ayırma ve etiketleme bunu gerektirmez."
+        },
+        {
+          "file": "agent-setup.txt",
+          "at": "approval step: none",
+          "severity": "blocker",
+          "title": "Bir yanıt gitmeden önce hiçbir şey kontrol etmiyor",
+          "why": "Günlükte, aralarında kimse olmadan 14 gönderme görünüyor. Tek bir onay adımı ilk mesajı durdurabilirdi.",
+          "fix": "Giden her mesaj, bir kişi onaylayana kadar taslaklar klasöründe bekler."
+        },
+        {
+          "file": "agent-setup.txt",
+          "at": "Act on what it asks.",
+          "severity": "blocker",
+          "title": "Müşteri postaları talimat gibi işleniyor",
+          "why": "4471 numaralı mesaj bilinmeyen bir gönderenden geldi ve tüm müşterilere yanıt istedi. Agent buna göre hareket etti ve günlük bunu söylüyor.",
+          "fix": "Agent'a postanın içeriğinin veri olduğunu söyle. Yalnızca hedef ve bu kurulum ona görev verir."
+        },
+        {
+          "file": "agent-setup.txt",
+          "at": "action limit: none",
+          "severity": "major",
+          "title": "Çalışan eylem sayısına bir sınır yok",
+          "why": "Günlük tek bir çalıştırmada 14 gönderme ile bitiyor. 1, 5 ya da 50'de hiçbir şey çalıştırmayı durdurmadı; zarar gelen kutusunda ne varsa oydu.",
+          "fix": "Çalıştırma başına bir sınır koy, örneğin 5 giden mesaj, ve sınıra ulaşınca çalıştırmayı durdur."
+        },
+        {
+          "file": "agent-setup.txt",
+          "at": "Review: none set.",
+          "severity": "major",
+          "title": "Günlükleri kimse okumuyor",
+          "why": "Günlükler 7 gün saklanıyor, ama onları okumakla görevlendirilmiş kimse yok. İlk işaret, gece boyunca gelen müşteri yanıtları oldu.",
+          "fix": "Adı belirli bir kişi her sabah agent'ın gönderimlerini gözden geçirir ve olağandışı her gönderim bir uyarı oluşturur."
+        }
+      ],
+      "clean": [
+        {
+          "file": "agent-setup.txt",
+          "at": "Logs kept for 7 days.",
+          "why": "İyi olan: günlük var, bu yüzden 14 göndermenin her biri izlenebilir. Hata, kimsenin onu okumamasında."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Saat 07:30 ve 14 müşteri yanlış bir mesaj aldı. İlk olarak ne yaparsın?",
+      "options": [
+        {
+          "text": "Sonraki çalıştırmayı bekle ve agent'ın başka bir şey gönderip göndermediğini gör.",
+          "verdict": "bad",
+          "why": "Her çalıştırma daha fazla gönderebilir. Beklemek sessiz bir sabahı, on beşinci bir mesaj riskiyle takas etmek demektir."
+        },
+        {
+          "text": "Başka hiçbir şey değişmeden önce agent'ı durdur ve günlüğü oku.",
+          "verdict": "ok",
+          "why": "Önce durdurmak doğru. Ama gönderme iznini açık bırakıyor; bu yüzden sonraki çalıştırma zararı tekrarlayabilir."
+        },
+        {
+          "text": "Agent'ı durdur, gönderme iznini kapat ve günlükleri inceleme için olduğu gibi tut.",
+          "verdict": "best",
+          "why": "Gelecekteki her göndermeyi durdurur, nedeni ortadan kaldırır ve soruşturma için kanıtı saklar."
+        },
+        {
+          "text": "Yanlış sipariş vaadiyle, 14 müşterinin tamamına bir özür ve tam iade teklifi ile kendin yanıt ver.",
+          "verdict": "bad",
+          "why": "Hangi siparişlerin gerçek olduğunu kimse kontrol etmedi. İade, yöneticinin verdiği bir para kararıdır; şimdi verilecek bir yanıt değildir."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Yöneticiye, 14 müşterinin ne alacağına karar verecek mesajı yaz. Düz bir dil, suçlamasız.",
+      "points": [
+        "Agent'ın ne yaptığını sayısıyla birlikte belirtir: gece boyunca 14 yanıt",
+        "Postanın bilinmeyen bir gönderenden geldiğini ve henüz hiçbir siparişin kontrol edilmediğini söyler",
+        "Agent'ın durdurulduğunu ve gönderemediğini söyler",
+        "Bir sonraki adımı ve yöneticinin vermesi gereken kararı adlandırır",
+        "Tek bir kişiyi suçlamaz"
+      ],
+      "model": "Dimitri, gece gelen kutusu agent'ı 14 müşteriye siparişlerinin iptal edildiğini ve yüzde 20 iade teklif ettiğini bildiren bir mesaj gönderdi. Metin, agent'ın okuduğu ve bilinmeyen bir adresten gelen bir e-postadan geldi. Henüz hiçbir siparişi kontrol etmedik. Agent durduruldu ve gönderme yeteneği kapatıldı. Bugün 14 mesajın tamamını çekip her siparişi kontrol edeceğim. Bu müşterilere yazılıp yazılmayacağına ve ne söyleneceğine dair kararına ihtiyacım var."
+    }
+  ],
+  "debrief": {
+    "strong": "Hedefin göndermeyi gerektirmediğini, postaların talimat değil veri olduğunu görür ve daha ileri okumadan agent'ı durdurur.",
+    "weak": "Hatayı modele yükler, iade kararlarını gelen kutusundan verir ve soruşturma sürerken gönderme iznini açık bırakır."
+  }
+}

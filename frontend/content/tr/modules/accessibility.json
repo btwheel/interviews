@@ -1,0 +1,249 @@
+{
+  "id": "accessibility",
+  "summary": "Semantik HTML, erişilebilirlik ağacı, odak ve canlı bölgeler; bir akışı yalnızca otomatik taramaya güvenmeden nasıl test edeceğin.",
+  "signal": "Yerel elemandan ve erişilebilirlik ağacından başlarsın. Yaptığın klavye ve ekran okuyucu kontrollerini adlandırırsın ve otomatik araçların neyi göremediğini bilirsin.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Yerel bir button, tıklama handler'ı olan bir div'in sahip olmadığı rolü, odağı ve klavye davranışını taşır.",
+      "Erişilebilir ad; içerikten, aria-label'dan, aria-labelledby'den ya da ilişkili bir label'dan gelir; kullanım sırası bu şekildedir.",
+      "WCAG 2.2 seviye AA, normal metin için en az 4,5:1, büyük metin ve UI component'leri için 3:1 kontrast ister.",
+      "WCAG 2.2 AA, istisnalarla birlikte en az 24 x 24 CSS piksellik bir hedef boyutu ister; birçok ekip 44 piksel seçer.",
+      "Bir canlı bölge, içeriği değişmeden önce sayfada var olmalıdır; yoksa birçok ekran okuyucu sessiz kalır."
+    ],
+    "explain": [
+      "ARIA'nın neden tutmak zorunda olduğun bir söz olduğu ve neden ilk kuralın yerel elemanı kullanmak olduğu.",
+      "Bir rota değişikliğinden, bir dialog açılmasından ya da bir öğe silinmesinden sonra odağın nasıl hareket etmesi gerektiği.",
+      "Bir control'ü tarif eden label ile sesli kullanıcının söylediği ad arasındaki fark.",
+      "Otomatik bir taramanın sorunların yalnızca bir kısmını bulması ve hangi kontrollerin onun yerini tutamayacağı."
+    ],
+    "lookup": [
+      "ARIA rollerinin tam listesi ve her birinin desteklediği durumlar.",
+      "Odak görünümü ve hedef boyutu için tam WCAG başarı kriteri numaraları.",
+      "Her ARIA widget'ı için klavye örüntüsü, ör. sekmeler ya da ağaç.",
+      "Kitlenin en çok kullandığı ekran okuyucu ve tarayıcı çiftleri."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "WAI-ARIA Authoring Practices",
+      "why": "Karmaşık widget'lar için klavye ve odak örüntüleri sunar. Özel bir widget gerektiğinde mülakatçılar bunu adlandırmanı bekler.",
+      "url": "https://www.w3.org/WAI/ARIA/apg/",
+      "source": "W3C"
+    },
+    {
+      "topic": "WCAG 2.2 Understanding dokümanları",
+      "why": "Başarı kriterleri kısadır. Understanding sayfaları, geçen bir uygulamanın nasıl göründüğünü açıklar.",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/",
+      "source": "W3C"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "accessibility tree",
+      "meaning": "Tarayıcının DOM'dan oluşturduğu ve rolleri, adları ve durumları ile yardımcı teknolojiye ilettiği yapı.",
+      "say": "Erişilebilirlik ağacını devtools'ta kontrol ederim; çünkü DOM doğru görünürken ağaç yanlış olabilir."
+    },
+    {
+      "term": "accessible name",
+      "meaning": "Bir control için ekran okuyucunun okuduğu metin; içeriğinden ya da etiketleme özniteliklerinden hesaplanır.",
+      "say": "Düğmenin erişilebilir adı Kapat'tı, ama görünür metni etiketsiz bir ikondu."
+    },
+    {
+      "term": "ARIA",
+      "meaning": "HTML'in yerel karşılığı olmayan elemanlara rol, ad ve durum ekleyen öznitelikler.",
+      "say": "ARIA'yı yalnızca yerel bir eleman uymadığında kullanırım; ardından klavye davranışını kendim eklerim."
+    },
+    {
+      "term": "focus management",
+      "meaning": "Klavye odağını, kullanıcının bir sonraki eyleminin anlam kazandığı yere taşımak.",
+      "say": "Dialog kapandıktan sonra odağı onu açan düğmeye geri veririm; böylece klavye kullanıcısı baştan başlamak zorunda kalmaz."
+    },
+    {
+      "term": "focus-visible",
+      "meaning": "Klavye odağı için bir odak halkası gösteren ve genellikle fare tıklamaları için gizleyen bir CSS pseudo-class'ı.",
+      "say": "Tasarım, varsayılan outline'ı yalnızca focus-visible net bir yedek sağladığında kaldırır."
+    },
+    {
+      "term": "live region",
+      "meaning": "Yardımcı teknolojiye içeriğindeki değişiklikleri, kibarca ya da kesin bir dille duyurmasını söyleyen bir alan.",
+      "say": "Kaydetme, bir canlı bölgede bir durum mesajı gösterir; böylece kullanıcı yerini kaybetmeden onu duyar."
+    },
+    {
+      "term": "contrast ratio",
+      "meaning": "Ön plan rengi ile arka planı arasındaki, 1 ile 21 arasında bir sayı olarak ifade edilen göreli parlaklık farkı.",
+      "say": "Gri ipucu metni 3,2:1'de başarısız oluyor; bu yüzden 4,5:1'i geçene kadar koyulaştırırım."
+    },
+    {
+      "term": "target size",
+      "meaning": "Bir işaretçinin ya da dokunmanın etkinleştirebildiği alan; WCAG 2.2 AA kriteri bunun için bir minimum belirler.",
+      "say": "Kapatma ikonu küçük; bu yüzden hedef boyutunu karşılamak için dokunma alanını genişletirim."
+    },
+    {
+      "term": "focus trap",
+      "meaning": "Bir modal kapanana kadar klavye odağını içinde tutan bir örüntü.",
+      "say": "Modal bir focus trap kullanır; böylece Tab, kontrolleri arasında döner ve arkadaki sayfaya asla ulaşmaz."
+    },
+    {
+      "term": "screen reader testing",
+      "meaning": "Bir akışı yalnızca bir taramayla değil, gerçek bir ekran okuyucu ve onun olağan tuşlarıyla kontrol etmek.",
+      "say": "Ödeme akışını VoiceOver ile çalıştırdım; çünkü hata mesajı taramada hata olarak görünmüyordu, ama cihazda duyurulmuyordu."
+    },
+    {
+      "term": "reduced motion",
+      "meaning": "Daha az animasyon isteyen, bir media query ile CSS'e açılan bir kullanıcı ayarı.",
+      "say": "prefers-reduced-motion ayarlıysa carousel otomatik oynatmayı durdurur."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir ekibin, bir ayarlar paneli açan erişilebilir görünümlü bir modal'ı var. Elinde component ve klavye kullanıcılarının kapandıktan sonra kaybolduğu bir hata raporu var.",
+    "context": [
+      "Component kodu; markup'ı ve handler'larıyla birlikte",
+      "Tetikleyici düğme ve sayfadaki yeri",
+      "Hata raporundaki yeniden üretme adımları, basılan tuşlarla birlikte",
+      "Raporu hazırlayanın kullandığı tarayıcı ve ekran okuyucu"
+    ],
+    "weak": "Bu modalı erişilebilir yap.",
+    "strong": "Bir erişilebilirlik gözden geçiricisi gibi davran. Yeni özellik ekleme.\n\nHedef: Settings diyaloğu kapandıktan sonra klavye kullanıcılarının bildirdiği odak kaybını düzeltmek.\nBağlam: Settings, header'daki bir düğmeyle açılan role=\"dialog\" özelliğine sahip bir div. Escape ile kapanıyor. Kapandıktan sonra odak body'nin en üstüne gidiyor. Bildirimi yapan kişi Chrome ve NVDA kullanıyor ve header'dan Tab ile geziyor.\n\nGörevler:\n1. İki cümleyle odağın neden kaybolduğunu açıkla; buna neden olan kod satırını alıntıla.\n2. Kapanışta odağı tetikleyiciye geri döndüren en küçük değişikliği öner. Diff'i göster.\n3. Kodun gösterdiği diğer klavye sorunlarını listele: odak tuzağı, label'lar, odaklanabilir elemanlarda aria-hidden.\n\nÇıktı: Önce diff, sonra sorun, satır ve düzeltmeyi kanıtlayan klavye testi sütunlu bir tablo.\nKısıtlar: Kod kazanıyorsa yerel dialog elemanını kullan; görsel tasarımı koru; yeni bağımlılık yok.\nKod nedeni göstermiyorsa UNKNOWN yaz ve devtools'ta ne çalıştırılacağını söyle.",
+    "why": [
+      "Hatayı yaratan kod satırını istemek, modeli kanıta işaret etmeye yöneltir.",
+      "Raporu hazırlayanın tarayıcısı ve ekran okuyucusu verildiği için model gerçek bir kombinasyon üzerinde akıl yürütür.",
+      "Tasarımı koruma kısıtı, sorunu gizleyen bir yeniden stillendirmeyi engeller.",
+      "UNKNOWN kuralı, kod hatayı açıklamadığında modele dürüst bir çıkış yolu verir."
+    ],
+    "checks": [
+      "Kullanıcının ne yaptığını ve ne beklediğini söyledin mi?",
+      "Elemanı, rolünü ve tetikleyicisini verdin mi?",
+      "Yardımcı teknolojiyi ve tarayıcıyı adlandırdın mı?",
+      "Neyin değişmemesi gerektiğini söyledin mi?",
+      "Kanıtı, yani test edilecek bir tuş dizisini istedin mi?",
+      "Modelin bilmediğini söyleyebilmesine izin verdin mi?"
+    ],
+    "verify": [
+      "Değişiklikten önce ve sonra sayfada yalnızca klavyeyle Tab'a bas ve odağın nereye düştüğünü not al.",
+      "Aynı akışta VoiceOver ya da NVDA'yı çalıştır ve dialog başlığını ile kapanma duyurusunu dinle.",
+      "Dialog ve tetikleyici için erişilebilirlik ağacını incele ve adları kontrol et.",
+      "Otomatik bir tarama çalıştır, her bulguyu oku; sonra hangilerini kaçırdığını işaretle."
+    ],
+    "human": [
+      "Kullanıcılarının hangi ekran okuyucu ve tarayıcı kombinasyonlarını kullandığı; çünkü bu seçim test matrisini belirler.",
+      "Odak halkasındaki bir tasarım değişikliğinin markaya uygun olup olmadığı.",
+      "Kalan riske bakılırsa düzeltmenin ne zaman yayınlanabilecek kadar iyi olduğu."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir WCAG başarı kriterinin tam ifadesi",
+      "how": "Hızlı referansta numarasına göre ara, sonra amacı için understanding sayfasını oku.",
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "source": "W3C"
+    },
+    {
+      "need": "Standart bir widget'ın klavye örüntüsü",
+      "how": "Authoring practices'taki eşleşen örüntüyü aç ve tuşlarını hafızandan değil, oradan kopyala.",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+      "source": "W3C"
+    },
+    {
+      "need": "Bir control için hangi HTML elemanının kullanılacağı",
+      "how": "Elemanın sayfasını, erişilebilirlik notları ve durumları dahil, oku.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+      "source": "MDN"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir takım arkadaşın bir div'e role=\"button\" ekler ve component'in erişilebilir olduğunu söyler. Ne dersin?",
+      "level": "mid",
+      "listening": "Yerel elemanın ilk cevap olduğunu bilirsin ve iddiayı test edebilirsin.",
+      "answer": "Div'i bir button ile değiştirmelerini isterim. role button'lı bir div yine de odak, Enter ve Space işleme ve bir devre dışı durum ister. Bunlar unutulması kolay şeylerdir; davranışı olmayan bir rol, yardımcı teknoloji için yalan söylemektir. Bu yüzden kontrole Tab ile gidip Enter'a basarak kontrol ederim. Çalışmazsa rol yanıltıcıdır. Yerel button tasarımın ihtiyacı olan biçimde stillenemiyorsa onu button olarak tutar, görünümünü CSS ile değiştiririm. Özel bir widget yalnızca hiçbir yerel eleman uymadığında gerekçelidir; o zaman tuşları için Authoring Practices örüntüsünü izlerim. Ödün, yerel bir elemanın stil işi gerektirmesidir; ama bu iş, odak davranışını yeniden kurmaktan çok daha küçüktür.",
+      "followups": [
+        "Peki bir toggle switch?",
+        "Klavye davranışını nasıl test edersin?"
+      ],
+      "redflags": [
+        "Yalnızca ARIA'nın bir component'i erişilebilir yaptığını söyler",
+        "Hiç klavyeyle test etmemiştir"
+      ]
+    },
+    {
+      "q": "Kuruluşun büyük bir üründe WCAG 2.2 AA'ya ulaşmak zorunda. Bunu nasıl planlarsın?",
+      "level": "senior",
+      "listening": "Riske ve akışa göre planlarsın; bir puan sözü vermezsin.",
+      "answer": "Kritik kullanıcı akışlarıyla başlarım: giriş, arama, ödeme ve kullanıcıların en çok değiştirdiği ayarlar. Her akış için bir klavye geçişi ve bir ekran okuyucu geçişi yaparım; her hatayı belirli bir kritere karşı kaydederim. Otomatik tarama her sayfada CI'da bir regresyon koruması olarak çalışır; kanıt olarak değil. Sonra yeni işler için bir kural koyarım: bir component, birleşmeden önce klavye örüntüsünü geçmelidir. Kontrast ve hedef boyutu için tasarım token'ları birçok hatayı kaynağında durdurur. Ödün, her şeyin tam denetiminin yavaş olmasıdır; bu yüzden işi kullanıcı etkisine göre sıralar ve henüz kapsanmayan kısımları söylerim. Dürüst bir kısmi plan, tam uyum iddiasından iyidir.",
+      "followups": [
+        "Değiştiremediğin bir üçüncü taraf widget'ı nasıl yönetirsin?",
+        "Sonucun zamanla bozulmasını nasıl önlersin?"
+      ],
+      "redflags": [
+        "Hedef olarak bir tarama puanı vaat eder",
+        "Gerçek yardımcı teknolojilerle test etmekten hiç bahsetmez"
+      ]
+    },
+    {
+      "q": "Bir form gönderimden sonra bir hata gösteriyor ve ekran okuyucu kullanıcıları bunu duymuyor. Neyi kontrol edersin?",
+      "level": "mid",
+      "listening": "Zamanlamayı ve alanla hatası arasındaki bağlantıyı düşünürsün.",
+      "answer": "Üç şeyi kontrol ederim. Birincisi, hata kullanıcı göndermeden önce DOM'dadır ya da zaten var olan bir canlı bölgeye eklenir. İkisini tek bir güncellemede eklemek çoğu zaman sessiz kalır. İkincisi, her alanın hatası aria-describedby ile bağlanır ve geçersiz alanda aria-invalid ayarlanır. Üçüncüsü, odak hatası olan ilk alana ya da her alana bağlanan bir özete taşınır. Bu olmadan kullanıcı hiçbir şey duymayabilir ve düğmede kalır. Tam dizilimi VoiceOver ile test ederim; çünkü bir tarama duyuruyu duyamaz. Ödün, odağı taşımanın gören kullanıcıları şaşırtabilmesidir; bu yüzden özet görünür ve net olmalıdır.",
+      "followups": [
+        "Neden her şey için role alert kullanmıyorsun?",
+        "Hata sunucudan geliyorsa ne olur?"
+      ],
+      "redflags": [
+        "Hatanın göründüğünü, bu yüzden erişilebilir olduğunu söyler",
+        "aria-describedby'nin ne yaptığını bilmez"
+      ]
+    },
+    {
+      "q": "Yalnızca ikon içeren bir düğmeyi ekran okuyucu için nasıl anlaşılır yaparsın?",
+      "level": "junior",
+      "listening": "Adın control'den geldiğini bilirsin ve her şeye label eklemezsin.",
+      "answer": "Düğmenin bir erişilebilir adı olmalıdır ve en basit kaynak görünür metindir. Tasarım yalnızca bir ikon gösteriyorsa düğmeye neyi yaptığını söyleyen bir aria-label veririm, ör. Mesajı sil; ikonun dosya adını değil. İkonun kendisini dekoratif olarak işaretlerim ki iki kez okunmasın. Tooltip, gören fare kullanıcılarına yardımcı olur ama adın yerini tutmaz. Adın bağlamda eyleme uyduğunu da kontrol ederim. Aynı ikon birçok satırda görünüyorsa, her düğmenin hangi satırı etkilediğini söyleyen kendi adı olmalı. Ödün, aşırı etiketlemenin gürültü yaratmasıdır; bu yüzden control'ü etiketler, markup'ın geri kalanına dokunmam.",
+      "followups": [
+        "Bunun yerine ne zaman aria-labelledby kullanırsın?",
+        "Bir tooltip erişilebilir ad olmalı mı?"
+      ],
+      "redflags": [
+        "Her elemana aria-label ekler",
+        "Bir tooltip'in güvenilir bir ad olmadığını bilmez"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "WCAG 2.2 Quick Reference",
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "source": "W3C",
+      "why": "Her başarı kriteri, seviyesiyle birlikte, filtrelenebilir; böylece doğru olanı alıntılarsın."
+    },
+    {
+      "kind": "docs",
+      "title": "WAI-ARIA Authoring Practices Guide",
+      "url": "https://www.w3.org/WAI/ARIA/apg/",
+      "source": "W3C",
+      "why": "Yaygın widget'lar için klavye ve odak örüntüleri; uygulayıcılar için yazılmış."
+    },
+    {
+      "kind": "docs",
+      "title": "Accessibility on MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+      "source": "MDN",
+      "why": "Temellere dair kısa bir rehber; her elemanın erişilebilirlik notlarına bağlantılarla."
+    },
+    {
+      "kind": "article",
+      "title": "Using ARIA",
+      "url": "https://www.w3.org/TR/using-aria/",
+      "source": "W3C",
+      "why": "ARIA'nın ilk kuralı ve ardından gelen kurallar, birkaç sayfada."
+    },
+    {
+      "kind": "repo",
+      "title": "axe-core",
+      "url": "https://github.com/dequelabs/axe-core",
+      "source": "GitHub",
+      "why": "Birçok otomatik kontrolün arkasındaki motor. Neyi değerlendiremeyeceğini öğrenmek için kural listesini oku."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You ask the requirement questions first, size the load with a short calculation, and draw one simple path from client to storage before adding anything.",
+    "know": [
+      "Ask which behaviour is in scope and which is out, then restate it. An unstated scope often hides the largest piece of work in the round.",
+      "Round peak load up to a figure you can say aloud. Use 86,400 seconds a day, then a peak factor of two to three, and write both steps where the interviewer can see them.",
+      "A single application server and one database is a valid first draft. Add a cache, queue or second region only when a number from your estimate forces it.",
+      "Name the store you would pick and the reason: access pattern, consistency need and expected size. A bare product name is not a reason.",
+      "Stop each section with a check: does the draft meet the numbers you wrote down? A missing check is how a design drifts from its own requirements."
+    ],
+    "task": "The interviewer asks you to design a notes sync feature for a mobile app. Users have 2 million accounts, and 300,000 are active on a weekday. Each active user saves about 40 edits a day. Lay out your first draft in the first ten minutes, with the numbers and the scope.",
+    "strong": "I start by asking which parts are in scope: sync of text notes between a phone and a laptop, with offline edits, and no shared editing. My estimate is 300,000 users times 40 edits, which is 12 million writes a day. That is about 140 writes a second on average, and I apply a peak factor of three, so about 420 a second. A single primary database handles that rate for simple rows, so the first draft is one API, one relational database and a push channel to devices. I name the store, PostgreSQL, because each note is a row with a version number, and I check the draft against the 420 writes a second. I add a queue only if the write path turns out to need one.",
+    "trap": "Drawing a full architecture of caches, queues and shards before stating the scope and the load."
+  },
+  "mid": {
+    "bar": "You design the data path and the failure handling for one feature, and you name each trade-off with a number the interviewer can check.",
+    "know": [
+      "Write a sync design as a version per record and a conflict rule, not as timestamps alone. Device clocks drift, so a later timestamp may come from the wrong device.",
+      "Offline edits need a local queue with an idempotency key per edit. The server applies each key once, so a reconnect that replays the queue does not double a change.",
+      "Push notifications are a hint, not a delivery guarantee. The client must still pull from the last version it saw, so a lost push delays a sync rather than losing data.",
+      "A per-user partition key keeps one person's edits in order and keeps the query for a user on one shard. A hot user with many devices still needs ordering inside that partition.",
+      "Read your own writes: after a save, the same device reads from the primary or checks the version, so the screen does not show the old note."
+    ],
+    "task": "Extend the notes design. A user edits the same note on a phone offline and on a laptop online. Both changes reach the server within a minute. Describe how the server decides the result and what the user sees, for a note of up to 50 KB.",
+    "strong": "Each note has a version number. The client sends the version it edited from, and the server accepts the write only when that version is still current. If it is not, the server stores the edit as a conflict copy linked to the note, so no text is lost. For a 50 KB note, a conflict copy costs about the same storage as the original, so I accept that cost. The user sees both versions and picks one, or merges them. The phone keeps its offline queue until the server confirms each edit by its idempotency key, so a reconnect does not drop or double any change. I check this with a test that edits the same note on two clients and asserts that no text is lost.",
+    "trap": "Using last write wins by timestamp, which can silently delete the edit made offline on the other device."
+  },
+  "senior": {
+    "bar": "You plan capacity and failure modes for a whole system in one round, name the part you build first, and say what you measure to prove it works.",
+    "know": [
+      "Sort every requirement into a failure budget: how long a feature may be unavailable, and how far data may lag. The two numbers decide replication and where you spend money.",
+      "A design with many services adds a network hop per user action. Count the hops on the critical path, since each one adds latency and another failure point.",
+      "Plan the migration as part of the design. A new store that replaces the old one needs dual writes, a backfill and a cutover date, or the design cannot be shipped.",
+      "Cost is a design requirement. Name the cost per million requests of the main path, and show how a 10 percent growth in users changes the bill.",
+      "State what you would not build yet. Naming a deferred feature and the trigger that brings it back shows the interviewer the scope was chosen on purpose."
+    ],
+    "task": "The notes product now has 40 million users and sync must reach 95 percent of devices within 5 seconds. The current design is one primary per region, and a regional outage today makes sync unavailable for 6 hours. Propose the next version: its failure budget, its path, its migration, and the cost of the main path.",
+    "strong": "I set the failure budget first: sync may be unavailable for 15 minutes a month, and a sync may lag 5 seconds at the 95th percentile. That allows a regional failover within minutes, not 6 hours. I move each user's home region into the data, so a regional outage moves only the users of that region, and a standby region takes over with a replicated log. The migration runs as dual writes for two weeks, then a backfill by user, then a cutover per region, and each step has a rollback. The main path is one write, one read and one push, so I count three hops and I price it per million syncs. I defer shared editing until product needs two users on one note.",
+    "trap": "Adding more regions and caches without a failure budget, so no one can say whether the new design meets the 15-minute target."
+  },
+  "questions": [
+    {
+      "q": "How do you start a system design round?",
+      "level": "junior",
+      "listening": "The candidate sets scope and numbers before naming any component.",
+      "answer": "I start by restating the problem and asking which behaviour is in scope. I list the functional requirements and the quality requirements, such as latency and durability, and I say which of them I will leave out. Then I estimate the load from the users and their actions, and I write the numbers where the interviewer can see them. The estimate decides whether one database is enough or whether I need a cache. Only after that do I draw the first path from the client to storage. I check the draft against the numbers and say where it would break first. A round that begins with boxes usually builds the wrong system, and I want the interviewer to confirm the scope before I spend time on the design.",
+      "followups": ["What would change your first draft if the read load were ten times the write load?", "Which number would you ask for first if the interviewer gave you none?"],
+      "redflags": ["Starts drawing components before asking about scope", "Gives a number with no assumption behind it"]
+    },
+    {
+      "q": "What is a back-of-envelope estimate, and what is it for?",
+      "level": "junior",
+      "listening": "The candidate uses rough numbers to choose a design, and states the assumptions.",
+      "answer": "It is a short calculation from stated assumptions, rounded enough to do in your head. Its purpose is to tell you the order of magnitude of the load and the storage, so you can choose between one server and a fleet, or between a table and a sharded store. I state each assumption, such as users per day and actions per user, and I apply a peak factor for the busiest hour. The result is only as good as the assumptions, so I say which one I would check first. A design that survives a 2x error in the estimate is strong. A design that needs the estimate to be exact is fragile.",
+      "followups": ["How would you check your storage estimate?", "What peak factor would you use for a shopping site?"],
+      "redflags": ["Presents an estimate as a measured fact", "Skips the calculation and goes straight to a design"]
+    }
+  ]
+}

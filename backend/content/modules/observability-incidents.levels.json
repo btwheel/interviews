@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can explain what each signal answers, read a percentile and a counter correctly, and find one request's path from a customer's report.",
+    "know": [
+      "A summary's quantiles cannot be combined across instances, but a histogram's bucket counts can be summed and turned into a percentile. That is why histograms are used for fleet-wide latency.",
+      "A counter only goes up and resets when its process restarts, so you read it with rate(), which detects the reset. The raw value of a counter has no useful meaning.",
+      "A gauge is a value that can go up or down, such as a queue length or memory in use. You sample it, and a short sampling interval can miss a spike.",
+      "A span's parent ID links it to its caller. A missing parent makes one request look like two unrelated traces, so check context propagation at every boundary.",
+      "A 404 for a missing record is a client outcome, and a 500 is a server fault. Decide which status classes count as errors in your SLI before you draw any chart."
+    ],
+    "task": "A customer says a checkout failed at 14:05 UTC and gives an order number. Logs are in one tool and metrics are in another. Show how you find the failing request, which signal you read at each step, and what you check before you conclude.",
+    "strong": "I search the logs for the order number in a window from 14:00 to 14:10, with UTC on both ends. The matching line carries a trace ID, so I open that trace and find the span that failed or ran long. That tells me the service and the call. Then I check the metric panel for that route and minute, to see whether the failure was a one-off or part of a spike. Before I conclude, I check that the trace is complete, with no missing parent span, and that the time zone matches the customer's report. I write down the trace ID, the service and the error, so the next person can find it quickly.",
+    "trap": "Concluding from a dashboard average, or reading the customer's local time as UTC without converting it."
+  },
+  "mid": {
+    "bar": "You define an SLI, choose labels whose cardinality you can count, and write alerts that page on user-visible burn rather than resource noise.",
+    "know": [
+      "A burn rate of 14.4 sustained for one hour uses 2 percent of a 30-day error budget. A fast burn can page, while a slow leak only needs a ticket.",
+      "Exemplars attach a trace ID to a histogram sample, so a spike on a latency panel links straight to one slow trace in the tracing backend.",
+      "The sampled flag in the W3C traceparent header travels to every hop, so each service keeps or drops the same trace and sampling stays consistent along the chain.",
+      "Cardinality multiplies. 10 routes, 5 methods, 6 status classes and 4 regions give 1,200 series for each metric before histogram buckets, so count it before you add a label.",
+      "Synthetic probes run from outside the service, so they see DNS, TLS and the load balancer, which internal metrics never measure."
+    ],
+    "task": "A payment service has three payment methods, two regions and four outcomes: approved, declined, provider error and validation error. Define its SLI, the labels you allow, and the alert that pages on user harm.",
+    "strong": "The SLI is the share of valid payment attempts that finish as approved or declined within 3 seconds. A decline is correct behaviour, so it counts as good. Provider errors and timeouts count as failures. Validation errors leave the denominator, because they are client mistakes. The labels are method, region and outcome. Three methods times two regions times four outcomes is 24 label sets, multiplied by the histogram buckets, and I add no order or customer label. The page is a fast-burn rule on the failure share with a minimum request count, so a quiet hour cannot page. A separate ticket rule covers the slow burn, and each alert links to the dashboard for its method and region.",
+    "trap": "Adding the order ID as a label for debugging, or paging on every single provider error."
+  },
+  "senior": {
+    "bar": "You design alerts from budget arithmetic, run an open incident for user impact first, and write postmortems that name conditions, not people.",
+    "know": [
+      "A ratio alert needs a minimum request count. One percent errors on 20 requests an hour is noise, so the expression must add a floor on the denominator.",
+      "Queue age, the time since the oldest message was enqueued, reveals saturation better than queue depth when workers run at varying speed, because depth can look flat while the oldest item waits.",
+      "Tail sampling holds spans until the trace's decision, so collector memory grows with trace size times the decision window. Size the window from the slowest traces you need to keep.",
+      "Clock offset between hosts can make a child span start before its parent. That looks like a bug in the trace, and the fix is usually an NTP check, not a code change.",
+      "Set freeze rules before an incident. Decide which error budget state stops launches, so the decision comes from a written rule and not from pressure during the call."
+    ],
+    "task": "Checkout's SLO is 99.9 percent of requests under 1 second over 30 days. After a deploy it fast-burns for 25 minutes, but the alert that fired was CPU on one node. Redesign the alerting so the page reflects the burn, and say what a fast-burn page shows the on-call engineer.",
+    "strong": "The page should follow the budget, not a resource. I use the multi-window pairs from the SRE Workbook. A fast burn of 14.4 over one hour, checked with a five-minute window, pages. A slower burn of 6 over six hours, checked with a 30-minute window, also pages. A burn of 1 over three days opens a ticket. The CPU alert becomes a dashboard panel tied to the likely cause. A fast-burn page shows the burn rate, the budget left, the route and region that burn, any deploy in the last hour, and a link to a trace of a slow request. The first question for the on-call is whether to roll back, because that is usually the fastest mitigation.",
+    "trap": "Tuning thresholds by feel after each page, without the burn arithmetic, so the alerts drift toward silence."
+  },
+  "questions": [
+    {
+      "q": "What is the difference between a counter and a gauge, and when do you use each?",
+      "level": "junior",
+      "listening": "The candidate matches the metric type to what is measured and knows the reset rule.",
+      "answer": "A counter counts events that only increase, such as requests served or errors, and it resets only when the process restarts. You read its rate over a window, not its raw value. A gauge is a current level that goes up and down, such as open connections, memory in use or the length of a queue. You read it as a value at a point in time, and a short sampling interval can miss a spike. I use a counter when I want to know how many things happened, and a gauge when I want to know how full something is. A common mistake is graphing a counter as if it were a level, which shows a rising line that means nothing.",
+      "followups": ["Which type would you use for the number of jobs waiting in a queue?", "Why does rate() handle a process restart?"],
+      "redflags": ["Graphs a raw counter as if it were a current value", "Uses a gauge for the total number of requests served"]
+    },
+    {
+      "q": "What does a p99 latency of 800 ms tell you, and what does it not tell you?",
+      "level": "junior",
+      "listening": "The candidate reads percentiles correctly and knows their limits.",
+      "answer": "It tells you that one request in a hundred took 800 ms or longer in the window measured. It does not tell you how many users were affected, because one user can send many requests, and the slow ones may come from one route or one region. It does not tell you the cause. It also says nothing about requests that never completed, which a latency histogram may leave out. I check the request count in the window, split the percentile by route and region, and read the error rate next to it. A single p99 with no sample size is a number I do not trust.",
+      "followups": ["How would you split p99 by route without creating too many series?", "Why can a timed-out request be missing from a latency histogram?"],
+      "redflags": ["Says p99 is the typical user experience", "Ignores requests that never finish"]
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "id": "accountant",
+  "title": "Accountant",
+  "also": [
+    "Staff Accountant",
+    "Senior Accountant",
+    "Financial Controller"
+  ],
+  "line": "Makes sure every number in the books is correct to the cent, and can prove it with a document.",
+  "real": "They are not hiring someone who knows every rule by heart. They want a person who can close a month that is right to the cent, explain each entry with a document, and refuse to hide a difference in a suspense account. A good accountant is the first person who notices when a number is wrong.",
+  "levels": {
+    "junior": "Posts invoices, payments and routine entries, and matches bank lines to the cash book. Learns the chart of accounts and the cut-off rules, and sends each unexplained difference to a named owner.",
+    "mid": "Owns the close for one or more ledgers, such as bank, payables or VAT. Prepares the reconciliations, runs the controls, and explains each adjustment to the controller in writing.",
+    "senior": "Owns the accounting policy and the control environment. Decides how an error is corrected, whether a prior period is restated, and what evidence the auditors receive and when."
+  },
+  "rounds": [
+    {
+      "name": "Technical test",
+      "tests": "Debits and credits, accruals, and whether you know which side of an entry each item belongs to.",
+      "prepare": "Practise ten entries from memory: payroll, an accrued expense, a prepayment, a bank fee and a VAT invoice."
+    },
+    {
+      "name": "Reconciliation case",
+      "tests": "How you find a difference, and whether you search by likelihood or by what is easiest to check.",
+      "prepare": "Reconcile a bank statement with one duplicate payment and one unrecorded fee. Time yourself, then write the entries."
+    },
+    {
+      "name": "Close and controls discussion",
+      "tests": "How you design a control that catches an error, and what it costs the team in time and delay.",
+      "prepare": "Pick one control, such as payment approval. Describe who runs it, what evidence they keep and what happens when it fails."
+    },
+    {
+      "name": "Controller or audit round",
+      "tests": "How you explain an adjustment to someone who did not prepare it, and how you answer an auditor's question.",
+      "prepare": "Bring one case where an auditor asked for evidence you had to find, and what you gave them in the end."
+    },
+    {
+      "name": "Head of accounting round",
+      "tests": "Whether you judge a material error well, and when a correction goes into this period or restates an earlier one.",
+      "prepare": "Know how you would judge materiality for a small company, and one case where you called an error material."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Bank reconciliation difference",
+      "how": "Bank balance plus deposits in transit minus outstanding payments, compared with the cash book adjusted for bank items.",
+      "trap": "Forcing the two sides to agree with a suspense account hides a real error and moves it into next month."
+    },
+    {
+      "name": "Days to close",
+      "how": "Calendar days from month end to the day the ledgers are locked, counted the same way every month.",
+      "trap": "A short close can come from skipping accruals, so the number looks good while the month is wrong."
+    },
+    {
+      "name": "Aged payables",
+      "how": "Supplier balances grouped by days since the invoice was due, shown as a share of the total owed.",
+      "trap": "Netting a supplier's credit note against an unrelated invoice hides a receivable that should be recovered."
+    },
+    {
+      "name": "VAT return difference",
+      "how": "VAT charged on sales minus VAT paid on purchases, compared with the balance on the VAT account.",
+      "trap": "Claiming VAT on a pro-forma invoice or a delivery note gives a figure that the return cannot support."
+    }
+  ],
+  "words": [
+    {
+      "term": "Accrual",
+      "meaning": "Recording a cost or income in the period it belongs to, even if the cash moves later."
+    },
+    {
+      "term": "Deposit in transit",
+      "meaning": "A receipt recorded in the books that the bank has not yet credited at the period end."
+    },
+    {
+      "term": "Outstanding payment",
+      "meaning": "A payment recorded in the books that the bank has not yet paid out."
+    },
+    {
+      "term": "Suspense account",
+      "meaning": "A holding account for differences you cannot yet explain. It should be empty when the month closes."
+    },
+    {
+      "term": "Cut-off",
+      "meaning": "The rule that decides which period a transaction belongs to, usually by the date of supply."
+    },
+    {
+      "term": "Journal entry",
+      "meaning": "A record of debit and credit lines that changes the ledger and must carry its own document."
+    },
+    {
+      "term": "Materiality",
+      "meaning": "The size of an error that could change the decision of someone who reads the accounts."
+    },
+    {
+      "term": "Control",
+      "meaning": "A step that is likely to catch an error, with an owner and evidence that it actually ran."
+    },
+    {
+      "term": "Input VAT",
+      "meaning": "VAT paid on purchases, which you may reclaim only with a valid invoice."
+    },
+    {
+      "term": "Reversal",
+      "meaning": "An entry that cancels an earlier entry, so a correction is visible instead of a deletion."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "What is an accrual, and why do we need one?",
+      "listening": "A cost belongs to the month in which it was used, even when the invoice arrives later.",
+      "answer": "An accrual records a cost or income in the period it belongs to, even when the cash moves in another period. Take a consultant who works through March and sends the invoice in April. The work happened in March, so March should carry the cost. If I wait for the invoice, March looks cheaper than it was, and April looks more expensive than it really was. At month end I list the work done without an invoice, estimate the amount from the contract or the timesheet, and post an accrued expense. In April I reverse that entry, so the real invoice is not counted twice. The accrual is only as good as its estimate, so I write down the basis and review it when the invoice arrives. Without accruals, monthly profit tells you about the timing of invoices, not about the business.",
+      "followups": [
+        "How do you accrue a cost when you cannot estimate it yet?",
+        "What happens if you forget to reverse the accrual?"
+      ],
+      "redflag": "Describes accruals as a way to delay bills, with no link to the period of use."
+    },
+    {
+      "level": "junior",
+      "q": "How do you reconcile a bank account at month end?",
+      "listening": "Starts from the bank statement, adjusts both sides for timing and missing items, and ends with equal balances.",
+      "answer": "I start with two numbers: the closing balance on the bank statement and the balance in the cash book. Then I list the items that explain the difference. Deposits recorded in the books but not yet credited by the bank are deposits in transit. Payments in the books but not yet paid by the bank are outstanding payments. Those are timing differences and need no entry. Bank charges, interest and direct debits that appear on the statement but not in the books need journal entries. I post them, with the statement line as the document. Then I adjust both sides to one figure. If they do not agree to the cent, I keep looking, because a small difference often hides a duplicate or a wrong amount. I do not force the balance with a suspense account. I sign the reconciliation, date it, and attach the statement, so the controller can check it without asking me.",
+      "followups": [
+        "A deposit is missing from the bank statement entirely. What do you do?",
+        "Why do you attach the statement to the reconciliation?"
+      ],
+      "redflag": "Adjusts the cash book to match the bank without knowing what each difference is."
+    },
+    {
+      "level": "junior",
+      "q": "What do you check before you post a supplier invoice?",
+      "listening": "Supplier, amount, VAT, period of supply, and whether the invoice duplicates something already posted.",
+      "answer": "I check five things before I post a supplier invoice. First, the supplier and the bank details match the supplier record, because a changed bank account is a common fraud. Second, the amount and the VAT are correct and the VAT number is valid. A pro-forma invoice or a delivery note cannot support a VAT claim. Third, the period is right. If the work was done last month, it belongs there, even if the invoice is dated today. Fourth, I search for the same supplier, amount and invoice number, to catch a duplicate before it is paid. Fifth, I check that someone approved the spend against a purchase order or a contract. If any check fails, I hold the invoice and send a question to the supplier or the budget owner. I do not post it now and fix it later, because payment runs do not wait for me.",
+      "followups": [
+        "A supplier emails you new bank details. What do you do?",
+        "An invoice arrives for work done last year. Where does it go?"
+      ],
+      "redflag": "Posts the invoice quickly and plans to correct it later, after the payment has gone out."
+    },
+    {
+      "level": "mid",
+      "q": "The month-end close is two days late. What do you look at first?",
+      "listening": "Finds the open items that block the close, and separates the ones that change the numbers from the ones that do not.",
+      "answer": "I look at the close checklist and sort the open items by effect, not by age. Some items block everything, such as an unreconciled bank account or a missing payroll journal. Those come first. Others are small and can wait, such as a minor accrual with no effect on profit. Then I ask each owner for a date and a reason. A common cause is a late invoice that needs a manual accrual, and the fix is to estimate it and move on, not to wait for the paper. I also check whether the delay comes from a control that did not run, such as a bank reconciliation done late, or from a process that is slow by design. The first kind needs a fix this month. The second needs a change to the calendar. I tell the controller the expected date of final numbers and what is still open, so the board pack can be planned.",
+      "followups": [
+        "The controller wants to close without the payroll item. Do you agree?",
+        "Which step of the close would you automate first, and why?"
+      ],
+      "redflag": "Works through the checklist in order and does not ask which open items change the numbers."
+    },
+    {
+      "level": "mid",
+      "q": "How do you decide whether an error is material?",
+      "listening": "Size and nature together, tested against the decisions that readers of the accounts make.",
+      "answer": "Materiality is a judgement, not a single percentage. I look at the size of the error against profit, revenue and the balance it sits in, and then at its nature. A small error can be material if it turns a loss into a profit, breaks a loan covenant, or hides a fraud. A large error in a balance that nobody uses may not matter. For a small company I start from a percentage of profit, but I test the result against the decisions that readers make, such as lenders, owners and the tax authority. I document the reasoning in writing, with the calculation, because an auditor will ask for it. If the error is material, I restate the prior period where the rules require it, and I tell the people who relied on the earlier figures. If it is not material, I correct it in the current period and note why it was not restated.",
+      "followups": [
+        "The error is small, but it sits in a covenant calculation. What now?",
+        "Who approves a materiality decision in your company?"
+      ],
+      "redflag": "Uses a fixed percentage without asking which decision the reader makes with the number."
+    },
+    {
+      "level": "mid",
+      "q": "What controls would you put around supplier payments?",
+      "listening": "Segregation of duties, approval against a purchase order, a check on bank changes, and a review that catches duplicates.",
+      "answer": "I would split three steps between different people: creating a supplier, approving an invoice, and releasing the payment. The person who can change a bank account should not also approve payments. I would require a purchase order or a contract for any invoice above a set amount, and check it before the bill is paid. For duplicates, I run a report each week that groups payments by supplier, amount and invoice number, and a person reviews each match. A change of bank details needs a call back to a contact we already know, never a reply to the email that asked for the change. Each control needs an owner, a frequency and evidence that it ran, such as a signed report. A control with no evidence is only a hope. The cost is some delay, so I agree with operations which invoices can wait for the review.",
+      "followups": [
+        "The team says the approval step is slowing payments. What do you change?",
+        "How do you test that the duplicate check actually works?"
+      ],
+      "redflag": "Lists controls with no owner, no frequency and no evidence that they ran."
+    },
+    {
+      "level": "senior",
+      "q": "When do you restate an earlier period, and when do you correct in the current one?",
+      "listening": "The accounting framework and materiality together, with the choice explained in writing.",
+      "answer": "The starting point is the accounting framework the company reports under. Under IFRS, a material error in a prior period is corrected by restating the comparative figures. Other frameworks have different rules, so I check the framework first. If the error is not material, I correct it in the current period and disclose it where needed. The harder question is whether errors are material in total. Several small errors, each below the threshold, can add up to a misstatement, or push a ratio past a covenant. So I track the errors we have not corrected, and I review them with the controller every quarter. A restatement has costs: the board must approve the new figures, the bank may need to be told, and the tax return may change. I prepare the evidence before I propose one. My recommendation goes to the audit committee in writing, with the calculation and the options, and the decision is theirs.",
+      "followups": [
+        "The auditors call the error immaterial, but the board disagrees. Who decides?",
+        "How do you keep track of errors you chose not to correct?"
+      ],
+      "redflag": "Corrects everything in the current period without any view on materiality or on who relies on the figures."
+    },
+    {
+      "level": "senior",
+      "q": "How do you prepare for an audit that starts next week?",
+      "listening": "The evidence the auditor will ask for and the people who must answer, both ready before the request.",
+      "answer": "I start from the risks the auditor cares about, not from last year's file. Those are usually revenue cut-off, estimates such as provisions, related party transactions, and manual journals posted late in the year. For each one I prepare the evidence before it is asked for: the contract, the calculation, the approval and the bank confirmation. I also list who must answer questions, and I check that they are free that week. Then I review the largest manual journals myself, because the auditor will sample them. A common failure is a journal with no document, posted by someone who has since left. So I check that every manual entry above the threshold has a support file. I keep one index that says where each item sits and who provided it. The audit goes faster when the answer is ready before the question, and everyone uses the same numbers.",
+      "followups": [
+        "The auditor asks for a document that does not exist. What do you do?",
+        "How do you handle a question you cannot answer on the spot?"
+      ],
+      "redflag": "Reopens last year's file and waits for the auditor's request before collecting anything."
+    },
+    {
+      "level": "senior",
+      "q": "What do you tell the board about a control failure that caused a loss?",
+      "listening": "The facts, the size of the loss, the fix, and whether the same gap exists elsewhere.",
+      "answer": "I tell them the facts first, in plain words: what happened, when it was found, and what it cost. I give the loss in euros, and I say whether it is recovered, partly recovered or lost. Then I name the control that failed and why it failed. If a person made a mistake, I describe the process that allowed it, because the process is what the board can change. Next I say what has been fixed and what is still open, with dates and owners. The most important part is scope. Could the same failure happen in another payment run, another country or another product? I check that before I present, and I say what I checked and what I did not. I do not soften the number to protect the team, and I do not inflate it to look thorough. The board should leave knowing what they must decide and what they can safely leave alone.",
+      "followups": [
+        "The board asks who is to blame. What do you say?",
+        "How soon after the loss do you report it to the board?"
+      ],
+      "redflag": "Explains the loss as one person's mistake, and does not check whether the same control has the same gap elsewhere."
+    }
+  ],
+  "case": {
+    "title": "The bank that does not agree",
+    "minutes": 35,
+    "brief": "You are the accountant for a company that makes cardboard packaging for bakeries. It is 4 April, and the March bank statement is in your inbox. The cash book shows 90,393.40 € at 31 March, and the bank shows 84,512.60 €. The controller wants the reconciliation signed before the March close is locked.",
+    "table": {
+      "head": [
+        "Item",
+        "Amount (€)",
+        "Where it comes from",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Bank statement balance, 31 Mar",
+          "84,512.60",
+          "Bank statement",
+          "Start point"
+        ],
+        [
+          "Deposit in transit",
+          "+3,640.00",
+          "Recorded 31 Mar, credited 2 Apr",
+          "Add to bank"
+        ],
+        [
+          "Outstanding payments",
+          "-2,215.40",
+          "Two supplier payments not cleared",
+          "Deduct from bank"
+        ],
+        [
+          "Cash book balance, 31 Mar",
+          "90,393.40",
+          "Cash book",
+          "Start point"
+        ],
+        [
+          "Duplicate supplier payment",
+          "-4,380.00",
+          "Our payment run sent one invoice twice",
+          "Post receivable from supplier"
+        ],
+        [
+          "Bank charges not in book",
+          "-118.50",
+          "Bank statement",
+          "Post expense"
+        ],
+        [
+          "Interest received not in book",
+          "+42.30",
+          "Bank statement",
+          "Post income"
+        ],
+        [
+          "Adjusted balance, both sides",
+          "85,937.20",
+          "Calculated",
+          "Must match on both sides"
+        ]
+      ]
+    },
+    "ask": "Does the reconciliation balance? Name the item that is not an expense, and list the journal entries you post.",
+    "points": [
+      "Adds the deposit in transit and deducts the two outstanding payments, 1,215.40 € and 1,000.00 €, to reach the adjusted bank balance.",
+      "Adjusts the cash book for the 118.50 € bank charges and the 42.30 € interest, both missing from the books.",
+      "Spots the second 4,380.00 € supplier payment, which left the bank and does not appear in the cash book.",
+      "Records the duplicate as a receivable from the supplier, not as an expense, and asks for a refund or a credit note in writing.",
+      "Checks that both adjusted balances agree to the cent, and refuses to park the difference in a suspense account.",
+      "Explains that VAT follows the invoice, not the payment, then files the reconciliation with the statement attached."
+    ],
+    "model": "The adjusted balances agree at 85,937.20 €, so the reconciliation balances to the cent. The gap of 5,880.80 € between the two starting balances has four routine causes and one that matters. A customer paid 3,640.00 € on 31 March. I recorded it, but the bank credited it on 2 April, so it is a deposit in transit. Two supplier payments, 1,215.40 € and 1,000.00 €, left the books but had not cleared the bank, so they are outstanding. The bank also charged 118.50 € in fees and paid 42.30 € of interest, and neither was in the cash book. The one that matters is the 4,380.00 €. Our payment run sent one invoice twice, and the cash book shows one payment. I would not expense it, because we received nothing for that money. I post a receivable from the supplier, and I write to them today with both bank references, asking for a refund or a credit note. There is one invoice, so there is one VAT deduction. The second payment carries none. The entries are: debit bank charges 118.50 and credit bank 118.50; debit bank 42.30 and credit interest income 42.30; debit supplier receivable 4,380.00 and credit bank 4,380.00. I would not post the gap to a suspense account, because that hides the question.",
+    "trap": "Many people post the 4,380.00 € to an expense or to a suspense account, because either one makes the reconciliation look finished. That hides a supplier debt and overstates March costs."
+  },
+  "proof": [
+    "A bank reconciliation you prepared for a real month, with names removed: the timing items, the entries you posted and the final check that both balances agree.",
+    "A month-end close checklist you wrote or improved, with the owner, the deadline and the evidence for each line.",
+    "A control you designed or tested, with its owner, how often it runs, and the record that proves it ran."
+  ],
+  "ai": {
+    "helps": "AI is quick at matching bank lines to ledger lines by amount and date, drafting journal entries from a description, and checking a reconciliation for arithmetic. It saves time on the matching, so you can spend your time on the items that do not match.",
+    "breaks": "It matches a duplicate to the wrong original, invents an account code that is not in your chart, and suggests a suspense account to close a gap. It cannot see the contract that changes the treatment, or the payment that was approved by phone.",
+    "prompt": "You are a senior accountant who reviews month-end reconciliations for errors.\n\nContext: our company is [type of business] in [country]. The bank statement closing balance at [date] is [amount]. The cash book balance at [date] is [amount]. The items I have found are listed below.\n\nItems:\n[item, date, amount, bank or book, my note]\n\nDo this in order:\n1. Adjust the bank balance for timing items only, and adjust the cash book for items that need a journal entry. Show both adjusted balances.\n2. Check whether the two adjusted balances agree to the cent. If they do not, list what could explain the remaining difference.\n3. For each item that needs a journal entry, write the debit and credit lines, using the account names from my chart.\n4. Flag any item that could be a duplicate, and say why.\n\nIf an account name or a document is missing, ask me. Do not post a difference to a suspense account.",
+    "check": [
+      "Recalculate both adjusted balances yourself, and confirm that the journal entries move the cash book to the bank figure to the cent.",
+      "Check that every account name in the entries exists in your chart, and that the AI has not invented one.",
+      "Ask whether a duplicate payment is an expense, a receivable or a refund claim before you accept the entry it proposes."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Which reconciliation difference took you longest to find, and what was it?",
+      "why": "The answer shows whether the person searched in a system or only checked what they expected to find."
+    },
+    {
+      "q": "What did you post to a suspense account, and how did you clear it?",
+      "why": "If the answer is nothing, or a long list, the person may have hidden problems rather than solved them."
+    },
+    {
+      "q": "Who reviews your work, and what happens when they disagree with you?",
+      "why": "A good accountant can name the reviewer and the route for escalation, not only the process."
+    }
+  ],
+  "plan": [
+    "Day 1: take a published set of accounts and find the accrued expenses and the prepayments. Explain in one sentence why each one exists.",
+    "Day 2: prepare a bank reconciliation from a sample statement you make yourself, with one duplicate payment and one unrecorded fee. Find both.",
+    "Day 3: solve the reconciliation case on this page with a timer, then post every journal entry again without looking at the model answer.",
+    "Day 4: write two stories from your own work: one error you found before it mattered, and one control that failed. Each needs a number and a fix.",
+    "Day 5: explain the close process aloud in 90 seconds to someone outside accounting, record it, and cut every step that does not change a number."
+  ],
+  "own": {
+    "line": "You learn to close a month that is right to the cent, and to explain every entry with a document you can show.",
+    "take": [
+      { "skill": "Reconcile the bank each month", "use": "Match every line of your own bank statement with your sales records each month, and keep any unmatched amount in a separate list, not in a catch-all account." },
+      { "skill": "Attach a document to each entry", "use": "For each expense of your own business, save the invoice in a folder named by month, and write one line on why you paid it." },
+      { "skill": "Check a supplier bill before posting", "use": "Before you record a supplier bill, compare its amount, date and bank details with the order and the delivery note, and ask for a corrected copy if they differ." }
+    ],
+    "gap": "A company accountant works with a controller and an auditor. This job does not teach you to sign a set of books alone, or to answer the tax office yourself.",
+    "business": ["bookkeeping", "office-automation"],
+    "first": "Take ten lines from last month's bank statement of your own account, match each one to a receipt, and write down the lines you cannot match."
+  },
+  "sources": [
+    {
+      "title": "Bank reconciliation, OpenStax Financial Accounting",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/8-6-define-the-purpose-of-a-bank-reconciliation-and-prepare-a-bank-reconciliation-and-its-associated-journal-entries",
+      "evidence": "both the bank balance and the company balance will be the same amount",
+      "why": "Works through a full reconciliation with timing differences and the journal entries that follow."
+    },
+    {
+      "title": "Types of adjusting entries, OpenStax Financial Accounting",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/4-2-discuss-the-adjustment-process-and-illustrate-common-types-of-adjusting-entries",
+      "evidence": "Accrued expenses are expenses incurred in a period but have yet to be recorded, and no money has been paid.",
+      "why": "Defines the accrued expense used in the junior answer and shows the month-end entry."
+    },
+    {
+      "title": "Journal entries and T-accounts, OpenStax Financial Accounting",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/3-5-use-journal-entries-to-record-transactions-and-post-to-t-accounts",
+      "evidence": "The debit account title(s) always come first and on the left.",
+      "why": "Shows the form of a journal entry, which every correction in the case follows."
+    }
+  ]
+}

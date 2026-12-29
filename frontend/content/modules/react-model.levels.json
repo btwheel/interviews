@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You can read a component as a function of props and state, keep each list item's state with its data, and spot a rendering trap before it ships.",
+    "know": [
+      "JSX compiles to function calls, so `<Badge label=\"New\" />` becomes a call that passes one props object to `Badge`.",
+      "A function assigned to a `const` takes that name, so `const Badge = () => ...` shows as `Badge` in React DevTools instead of an anonymous component.",
+      "`{count && <Alert />}` renders the text `0` when count is zero, because React renders numbers. Use `count > 0 &&` or a ternary.",
+      "A child cannot change its own props. It calls a callback prop such as `onSelect`, and the parent that owns the state decides what changes.",
+      "Without a stable `key`, React matches list items by position, so inserting an item at the top moves each item's state to the row below it."
+    ],
+    "task": "A todo list renders each row with `key={index}`, and each row has its own checkbox state. A user checks the second item, then deletes the first. The check mark now appears on a different todo.",
+    "strong": "I check the key first. With `key={index}`, React keeps each checkbox's state at its position, not with the todo. After the delete, the state at position 2 belongs to the todo that now sits there. I change the key to the todo's id, which the data already has, so the state follows the item. If an id is missing, I create it once when the item is added, not during render, because a new id on every render remounts each row. Then I repeat the steps: check the second item, delete the first, and confirm the check stays with its original todo. I also clear the duplicate-key warning from the console.",
+    "trap": "Replacing the list with a new component, or moving the checkbox state to the parent, without changing the key that decides which state belongs to which item."
+  },
+  "mid": {
+    "bar": "You separate state that changes often from state that does not, choose a form pattern that keeps user input, and can show what a memo or a re-render costs.",
+    "know": [
+      "`useReducer` moves update logic into a pure function `(state, action) => newState`, so every transition can be tested without rendering the component.",
+      "In React 19, `ref` is an ordinary prop on function components, so `forwardRef` is not needed in new code, and a ref callback may return a cleanup function.",
+      "`useActionState(action, initialState)` returns `[state, formAction, isPending]`, and the action receives the previous state, so a server error reaches the form without extra state variables.",
+      "`useOptimistic(state, updateFn)` shows the optimistic value only while the action is pending. When the action finishes, React shows the real state, so a failed action reverts the view on its own.",
+      "`React.memo` compares each prop with `Object.is`, so an inline object or arrow function passed as a prop defeats the memo unless the parent memoises that prop."
+    ],
+    "task": "A profile form posts to a React 19 server action. The server returns a 422 because the username is taken. The user must keep the other fields they typed, and the message must sit next to the username field.",
+    "strong": "I use `useActionState` on the form. The action returns the submitted values and the field error from the server, so the state carries both, and the inputs use `defaultValue` from that state, so typed values survive the response. I connect the message to the username with `aria-describedby`, and I set `aria-invalid` on the input. `isPending` disables the submit button so a second click cannot send the form again. I do not copy the server response into a `useEffect`, because the action state already holds it. In the test, I submit a taken name and check that the other fields keep their values and the message appears once.",
+    "trap": "Storing every input in `useState` and copying the server response into state with `useEffect`, which adds a render and shows stale values for a frame."
+  },
+  "senior": {
+    "bar": "You decide which state must stay consistent, where the render cost sits, and what a context, memo or transition changes, shown with numbers before and after.",
+    "know": [
+      "`useSyncExternalStore(subscribe, getSnapshot)` calls `getSnapshot` on every render, and it must return the same value while the store is unchanged, because a new object each call makes React re-render without end.",
+      "`use(promise)` suspends the component until the promise settles, and the promise must be created once and cached, because a new promise on every render suspends forever.",
+      "`startTransition` marks an update as non-urgent. React can discard that render when a newer urgent update arrives first, so the work inside a transition must be safe to repeat.",
+      "After a hydration mismatch, React 18 and later re-render the nearest Suspense boundary on the client, so one mismatch can throw away the server HTML for that whole boundary.",
+      "The Profiler's `onRender` callback reports `actualDuration` for each committed tree, so a context change can be compared before and after with a number."
+    ],
+    "task": "A checkout page re-renders the whole cart tree on each keystroke in the address field. One `CartContext` holds the cart items, the address, the shipping options and the setters. Fourteen components read it, and the Profiler shows 38 ms per keystroke.",
+    "strong": "I first move the address state into the address form, since only that form reads it. The cart context keeps only what the cart needs, and I split it into a state context and an actions context, so components that only dispatch do not re-render when items change. I memoise each provider value, and I use `useReducer`, whose `dispatch` is stable, so the actions context never changes. Then I record the same keystroke with the Profiler and compare `actualDuration` for the cart subtree. I keep the change only if the cart subtree stops rendering and the keystroke cost falls. I do not wrap all fourteen components in `memo` without that proof.",
+    "trap": "Wrapping every consumer in `memo` and `useMemo` while the provider still creates a new value object each render, so the cost stays and the code gets harder to read."
+  },
+  "questions": [
+    {
+      "q": "What does a React component return, and what happens if you name it in lowercase?",
+      "level": "junior",
+      "listening": "The candidate knows that a component is a function that returns elements, and that the capital letter is how JSX tells a component from an element.",
+      "answer": "A component is a function that returns elements, such as JSX, or null when it has nothing to show. React calls that function with a props object and renders what comes back. The capital letter matters because JSX decides by the first character. A lowercase tag such as `<badge />` is treated as a built-in HTML element named `badge`, which the browser does not know, so React never calls my function. The output is an unknown element with no styling and no logic. When I see a component that renders nothing, I check the name first, then the props that were passed, and then the return value. I also check the console, because React usually warns about an unknown element.",
+      "followups": [
+        "What does returning null do differently from returning an empty fragment?",
+        "How would you find which component renders an unexpected element?"
+      ],
+      "redflags": [
+        "Says lowercase names are a style choice only",
+        "Thinks a component must return a string"
+      ]
+    },
+    {
+      "q": "A teammate wraps a store in useSyncExternalStore, but getSnapshot returns a new object on every call. What happens, and how do you check it?",
+      "level": "senior",
+      "listening": "The candidate knows the snapshot contract, can name the symptom, and proves the fix in a repeatable way.",
+      "answer": "React calls getSnapshot during render and compares the result with the previous value. A new object each time looks like a change, so React asks for another render, and the new snapshot looks new again. The result is a loop, and React reports that the result of getSnapshot should be cached. I would confirm it in development, where the error appears in the console, and then fix the store so getSnapshot returns the same reference until the data actually changes. The fix can be a stored object that the store replaces on each update. I would add a test that calls getSnapshot twice without a change and checks that both results are the same reference.",
+      "followups": [
+        "Where else does React compare values by reference, and what does that mean for props?",
+        "How would you handle a store that must derive an array from its state?"
+      ],
+      "redflags": [
+        "Says the loop is a performance issue that a memo can solve",
+        "Cannot say what the same reference means in this contract"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Tekrar edeceğin her rakamı kaynak satırına kadar izler, kendin yeniden hesaplar ve neyi kontrol ettiğini ve neyi kontrol edemediğini yazarsın.",
+    "know": [
+      "Bir tablodan kopyalanan bir rakam, sütun başlığı iki satıra sarıldığında anlamını değiştirebilir. Değerlerini okumadan önce kullandığın her sütunun başlığını kontrol et.",
+      "Birimler sessizce değişir. Yanında milyon cinsinden bir rakam olan bin cinsinden bir rakam, birlikte toplanana kadar tutarlı görünür.",
+      "Bir özetteki en yaygın sessiz hata yanlış tarihtir: yürürlük tarihinin yerine imza tarihinin yazılması. Her cümlenin hangi tarihe atıf yaptığını kontrol et.",
+      "Satırların toplamına eşit bir toplam, ikisi de aynı yanlış kaynaktan geldiyse zayıf bir kanıttır. Satırları toplama değil, özgün kaynağa kadar izle.",
+      "Kontrol ettiğin bir rakam, taslakta biri onu düzenleyince yeniden kontrol edilmemiş olur. Son kontrol, önceki bir kopyayı değil, son metni okumalıdır."
+    ],
+    "task": "Bir pazarlama analistisin. AI'ın yazdığı bir kampanya raporu, bahar kampanyasının kayıtları %34 artırdığını ve kayıt başına maliyeti %18 düşürdüğünü söylüyor. Rapor yarın pazarlama başkanına gidecek. Neyi kontrol edersin ve bunu nasıl kaydedersin?",
+    "strong": "%34'ü tablosuna kadar izlerim: hangi dönem, hangi kayıt tanımı ve hangi taban. Sonra yuvarlanmış rakama güvenmek yerine ham sayımlardan yeniden hesaplarım. Kayıt başına maliyet de aynı harcama ve aynı dönemi gerektirir, onu da yeniden hesaplarım ve para birimini kontrol ederim. Rapor kampanyanın artışa yol açtığını söylediği yerde bir kontrol grubu ararım. Yoksa ifadeyi 'ile ilişkili' olarak değiştiririm. Kısa bir doğrulama notu yazarım: her rakam, tablosu ve hücresi, verinin tarihi ve neyi yeniden hesapladığım. Not rapora eklenir.",
+    "trap": "İki sayının makul göründüğünü kontrol edip, nedensel iddiası yerinde duran raporu göndermek."
+  },
+  "mid": {
+    "bar": "Bir ekibin AI çıktısı için kontrol adımını tasarlarsın: her çıktı türünün bir risk sınıfı var, her sınıfı adlandırılmış bir kişi kontrol eder ve kaydı başka biri tekrar edebilir.",
+    "know": [
+      "Kontrol edilmeden önce her çıktı türünü bir risk sınıfına ata. Sınıf, incelemenin ne kadar derin olacağını belirler; böylece ekip her seferinde aynı tür hataları aynı biçimde arar.",
+      "Yalnızca en üst sınıf için ikinci bir kişi iste. Düşük riskli işte her maddeye ikinci bir kontrol, nadir yakalanan hatanın maliyetinden fazlasına mal olur.",
+      "Kontrol listesini geçen çeyreğin gerçek hatalarından oluştur. Genel bir kontrol listesi düşünmeden işaretlenir; gerçek hatalardan yapılmış olan ise nereye bakılacağını söyler.",
+      "Okuyuculara yayından sonra ulaşan hataları türüne göre izle. Bir tür iki kez geçerse, sınıfını yükselt.",
+      "Doğrulama kaydını ayrı bir gelen kutusunda değil, çıktının yanında tut. Başka yerde tutulan bir kayıt, belge yeniden kullanıldığında kaybolur."
+    ],
+    "task": "Her ay tüketici markası için performans raporu yazan dört kişilik bir ekibe liderlik ediyorsun. Raporlar bir AI aracıyla taslaklanıyor. Geçen çeyrek, müşteriye iki yanlış rakam ulaştı. Kontrol adımını, riskin haklı çıkardığının ötesinde ekibi yavaşlatmadan, önemli hataları yakalayacak şekilde tasarla.",
+    "strong": "İki hatayla ve raporlardaki her rakamın listesiyle başlarım. Rakamları üç sınıfa ayırırım: para ve hedefler, kullanıcı sayıları ve oranlar, anlatı iddiaları. Birinci sınıf, ikinci bir kişi tarafından kaynağına kadar tam olarak izlenir. İkinci sınıf, yazarın yeniden hesaplaması ve bir meslektaşın örnek kontrolünden geçer. Üçüncü sınıfta her iddia kaynağa karşı okunur. Kontrol listesi iki hatadan gelir: bir dönem uyuşmazlığı ve bir para birimi değişikliği. Her rapor, hangi rakamların izlendiğini, kimin izlediğini ve hangi veri tarihine karşı izlendiğini gösteren bir kayıt taşır. Yayından sonra bulunan hataları türüne göre izlerim; bir tür yeniden bir müşteriye ulaşırsa sınıfı yükselir.",
+    "trap": "Her gözden geçirenin tüm raporu, bir gün süren bir okumayla yeniden okumasını istemek ve gelecek çeyrekte aynı hataları yeniden bulmak."
+  },
+  "senior": {
+    "bar": "Her çıktı türü için hata bütçesini belirlersin, hatalı bir kontrolü geçen bir çıktıyı kimin yayınlayabileceğine karar verirsin ve kontrolün kendisinin hâlâ işe yarayıp yaramadığını ölçersin.",
+    "know": [
+      "Her çıktı türü için bir hata bütçesi önceden belirle: süreç değişmeden önce kabul ettiğin hatalı öğelerin payı. Bütçe yoksa her hata, ne kadar kötü olduğu üzerine bir tartışmaya dönüşür.",
+      "Gözden geçirenleri de çıktıyı da ölç. İki gözden geçiren, ekibin beklediğinden daha az maddede anlaşıyorsa, kontrol işi değil gözden geçirenleri ölçüyordur.",
+      "Bir kontrolden geçemeyen çıktıyı kimin yayınlayabileceğini adlandır ve yazılı bir gerekçe iste. İsimsiz bir geçersiz kılma bir yayın kararı değildir ve sonradan kimse bunu açıklayamaz.",
+      "Kontrolü kontrol et. Gerçek işin bir örneğine sabit bir oranda bilerek hata yerleştir ve gözden geçirenlerin bunları yakalayıp yakalamadığını gör. Hiç yerleştirilmiş bir hatayı bulamayan bir gözden geçirme, bakmayı bırakmış demektir.",
+      "Doğrulama maliyetini, her sınıftaki hatanın maliyetiyle karşılaştır. Önleyeceği hatadan daha pahalı olan bir kontrol, o hatayı kabul etme kararıdır ve bu karar bilerek verilmelidir."
+    ],
+    "task": "Bir tüketici bankası, faiz oranı değişiklikleri hakkında ayda yaklaşık 3.000 AI taslaklı mektup istiyor. Uyum birimi, hiçbir mektubun yanlış bir oran söylememesini şart koşuyor. Operasyon direktörü, tam bir elle kontrol için 40 personel gerekeceğini söylüyor. Doğrulama tasarımına, hata bütçesine ve yayından kimin sorumlu olacağına karar ver.",
+    "strong": "Metindeki hata sıfırı için tasarlamazdım, çünkü örnekleme bunu asla sağlamaz. Bunun yerine oranı sert bir durma noktası yapardım. Her mektup oranını koda göre oran tablosundan alır, böylece model rakamı hiç yazmaz; yayından önce bir kod kontrolü oranın tabloyla eşleştiğini doğrular. Metin örneklenir: her hafta sabit bir pay, personel tarafından okunur; metin için küçük ve anlaşılmış bir hata bütçesi, oranlar için ise sıfır. Ürün başkanı yayını onaylar ve her geçersiz kılmayı gerekçesiyle imzalar. Kod kontrolünün yakaladığı oran uyuşmazlıklarını, örnekte gözden geçirenlerin uyumunu ve personel saatlerini ölçerim. Örnekte tek bir yanlış oran, nedeni bulunana kadar çalıştırmayı durdurur.",
+    "trap": "Modelin kendi oranlarını iki kez kontrol etmesini isteyip, ikinci geçiş birincisiyle uyuştu diye mektupları doğrulanmış saymak."
+  },
+  "questions": [
+    {
+      "q": "AI tarafından oluşturulmuş bir tablonun bir satırında yanlış bir rakam buldun. Tablonun geri kalanıyla ne yaparsın?",
+      "level": "junior",
+      "listening": "Tek bir hatayı, tek bir yazım hatası değil, sürece dair bir kanıt olarak ele alırsın.",
+      "answer": "Diğer satırların iyi olduğunu varsaymam; yalnızca bulduğum satırı da düzeltmem. Önce o satırın neden yanlış gittiğini sorarım. Yanlış bir sütun, bir birim uyumsuzluğu ya da modelin her satıra uyguladığı bir kural olabilir. Nedeni bilince, yalnızca rastgele birkaç satırı değil, onu paylaşan her satırı kontrol ederim. Neden belirsizse örneği genişletir ve aynı partideki satırları tamamen kontrol ederim. Sonra tabloyu düzeltir ve hatayı ile nedenini kaydederim. Bedeli zamandır, ama tek bir yanlış satır çoğu zaman sistematik bir arızanın görünen işaretidir ve yalnızca hücreyi düzeltmek arızayı yerinde bırakır.",
+      "followups": [
+        "Yeni örnek büyüklüğüne nasıl karar verirsin?",
+        "Nedenle ilgili nota ne yazardın?"
+      ],
+      "redflags": [
+        "Yalnızca bir hücreyi düzeltip tabloyu gönderir.",
+        "Çoğu satır doğru olduğu için diğerlerinin de doğru olması gerektiğini varsayar."
+      ]
+    },
+    {
+      "q": "Bir ekip, personel zamanından tasarruf etmek için ikinci insan gözden geçirenin yerine aynı modelin ikinci bir çalıştırmasını önermekte. Ne karar verirsin?",
+      "level": "senior",
+      "listening": "Yüksek riskli işte sahte tasarrufu reddeder ve gerçekten bağımsız bir kontrol bulursun.",
+      "answer": "En üst sınıf için reddederim, çünkü aynı modelin ikinci bir çalıştırması ilk çalıştırmanın kör noktalarını paylaşır; hatayı yakalamak yerine onaylar. Daha düşük riskli öğeler için yöntem açısından bağımsız bir kontrol ararım: kaynak tabloya karşı bir kod karşılaştırması, bir aralığın dışındaki her rakamı işaretleyen bir kural ya da farklı bir gözden geçiren türü. Her yerine konan kontrolü yerleştirilmiş hatalardan oluşan bir örnekte test eder, yalnızca insan gözden geçirenin yakaladığı hataları yakalarsa kabul ederim. Bedeli, bağımsız kontrollerin kurulmasının ikinci bir çalıştırmadan daha pahalı olmasıdır. Bu maliyet tek seferliktir; oysa müşteriye ulaşan yanlış bir rakamın maliyeti her seferinde ödenir.",
+      "followups": [
+        "Gözden geçirenler bilmeden bir örneğe hata nasıl yerleştirirsin?",
+        "Daha düşük bir sınıf için ikinci bir modeli kabul etmene ne neden olurdu?"
+      ],
+      "redflags": [
+        "İki model çalıştırmasını iki bağımsız kontrol sayar.",
+        "Kesintinin neyi kaçırdığını ölçmeden inceleme maliyetini düşürür."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Gizli bilgileri ve parolaları doğru saklayabilir, her token'ın ve başlığın ne işe yaradığını anlatabilir ve bir sızıntıyı doğru sırayla sınırlandırabilirsin: önce döndür, sonra temizle.",
+    "know": [
+      "Parola, Argon2id, scrypt ya da bcrypt gibi yavaş ve salt'lı bir fonksiyonla saklanmalıdır; çünkü hızlı bir hash, saldırganın tahminlerini çok daha yüksek bir hızda denemesine izin verir.",
+      "Dururken şifreleme, çalınan bir diski ya da yedeği korur. Anahtarı tutan uygulamayı durdurmaz; bu yüzden verileri kimin okuyabileceğine yine erişim kontrolü karar verir.",
+      "Parametreli sorgular SQL metnini ve değerleri ayrı gönderir; böylece kullanıcı girdisi sorgunun yapısını değiştiremez. String birleştirme, SQL injection'ın olağan nedenidir.",
+      "Sertifika doğrulaması, sertifikanın çağırdığın hostu adlandırdığını kontrol eder. Yerel bir hatayı düzeltmek için doğrulamayı kapatmak, aynı açığı üretime taşır.",
+      "CORS, bir tarayıcının bir sayfanın başka bir origin'den gelen yanıtı okumasına izin verip vermediğini denetler. Bir sunucunun, bir script'in ya da mobil uygulamanın API'yi çağırmasını engellemez."
+    ],
+    "task": "Bir geliştirici, production veritabanı parolasını içeren bir .env dosyasını herkese açık bir repository'ye commit etti ve dosya orada iki gün kaldı. Maruziyeti sınırla, geçmişi temizle ve bunun bir daha olmaması için kontrol ekle.",
+    "strong": "Önce veritabanı parolasını döndürür ve eskisini iptal ederim. Silinmiş bir dosya git geçmişinde ve her clone ile fork'ta hâlâ durur; bu yüzden gizli bilgiyi okunmuş kabul etmeliyim. Sonra o iki günde bilinmeyen adreslerden gelen veritabanı girişlerini kontrol ederim. Dosyayı kaldırmak için git filter-repo ile geçmişi yeniden yazarım; herkesin yeniden clone alması gerektiği için bunu ekiple koordine ederim. Değeri secret manager'a taşır, .env'i .gitignore'a eklerim ve pre-commit ile CI'da bir secret scanner'ı açarım; böylece bir sonraki anahtar içeren commit laptop'tan çıkmadan başarısız olur.",
+    "trap": "Dosyayı yeni bir commit'te silip sorunun çözüldüğünü ekibe söylemek."
+  },
+  "mid": {
+    "bar": "Tam olarak güvenemeyeceğin bir istemci için kimlik doğrulamayı ve token ömürlerini tasarlarsın; her seçimin neyi koruduğunu ve neyi açık bıraktığını gösterebilirsin.",
+    "know": [
+      "PKCE, yetkilendirme kodunu akışı başlatan istemciye bağlar. İstemci gizli bir verifier'ın hash'ini gönderir ve sonra verifier'ı kanıtlar; bu yüzden ele geçirilen tek bir kod işe yaramaz.",
+      "state parametresi, bir callback'i girişi başlatan tarayıcıya bağlar. Bu olmazsa saldırgan kendi hesabını kurbanın session'ına bağlayabilir.",
+      "Refresh token rotasyonu, her kullanımda yeni bir refresh token verir ve eskisini geçersiz kılar. Eski bir token'ın yeniden kullanılması çalındığını gösterir; bu yüzden tüm token ailesi iptal edilmelidir.",
+      "Webhook imzasını ham istek baytları üzerinden doğrula. JSON'u parse edip yeniden serileştirmek boşlukları ve anahtar sırasını değiştirir; o zaman imza artık eşleşmez.",
+      "Uygulamanın veritabanı rolünde DDL ya da DROP yetkisi olmamalı; böylece bir injection satırları okuyup değiştirebilir ama şemayı değiştiremez."
+    ],
+    "task": "Bir mobil uygulama refresh token'ı cihazın keychain'inde saklar. Ürün, 90 günlük 'oturumu açık tut' seçeneği istiyor. Session'ı tasarla: token ömürleri, rotasyon, cihaza bağlama, çıkış ve çalınan bir cihazın neler yapabileceği.",
+    "strong": "Access token'ı 15 dakikada tutarım, refresh token'ı 90 gün; yalnızca kullanıldıkça kayar. Her yenilemede token döndürülür ve cihaz kaydedilir; döndürülmüş bir token'ın yeniden kullanılması o cihazın tüm ailesini iptal eder. Çıkış, yerel kopyayı değil, sunucudaki aileyi siler. Keychain öğesi yalnızca cihaz kilidi açıkken erişilebilen ve diğer cihazlara senkronize olmayan bir erişilebilirlik sınıfı kullanır. Çalınan ve kilidi açık bir cihaz, ailesi iptal edilene kadar işlem yapabilir; bu yüzden hassas işlemler yeni bir giriş ister ve kullanıcı ayarlarda cihazları görüp kaldırabilir. Rotasyon yeniden kullanımını, başka bir cihazdan çıkışı ve süre dolmasını test ederim.",
+    "trap": "Yenilemek zahmetli olduğu için 90 günlük bir access token ayarlamak ya da refresh token'ı başka bir uygulamanın okuyabileceği bir yerde saklamak."
+  },
+  "senior": {
+    "bar": "Bir gizli bilgi ya da anahtar olayını zamanlamasıyla planlarsın, her rotasyonun hangi artefact'ı geçersiz kıldığını bilirsin ve neyin dokunulduğunu gösteren audit izini tutarsın.",
+    "know": [
+      "Bir JWT imzalama anahtarını üç adımda döndür: yeni public anahtarı JWKS'te yayınla, yeni anahtarla imzala ve eski anahtarı yalnızca en uzun token ömrü geçtikten sonra kaldır.",
+      "DNS rebinding saldırısı, bir host'u kontrol sırasında herkese açık bir adrese, bağlantı anında ise özel bir adrese çözer. Kontrol ettiğin adresi sabitle ve o adrese bağlan.",
+      "SSRF kontrolü yalnızca ilk URL'de değil, her yönlendirme hedefinde çalışmalıdır; yoksa izinli bir host istemciyi iç bir adrese yönlendirebilir.",
+      "Refresh token'ları yüksek entropili rastgele bir değerin hash'i olarak sakla; böylece bir veritabanı dökümü saldırgana kullanılabilir token vermez.",
+      "Audit log'ların uygulamanın düzenleyemeyeceği ya da silemeyeceği bir yazma yolu olmalı; örneğin ayrı, yalnızca eklemeli bir hedef. Yoksa uygulamaya giren saldırgan izi de siler."
+    ],
+    "task": "JWT imzalama anahtarının sızdığından şüpheleniyorsun ve refresh token tablosunun bir kopyası da dışarı çıkmış olabilir. 40.000 aktif session var. Access token'lar 15 dakika, refresh token'lar 90 gün geçerli. Saldırganı 15 dakika içinde kesmeli ve yalnızca etkilenen kullanıcıların oturumunu kapatmalısın. Yanıtı planla.",
+    "strong": "İmzalama anahtarının ele geçirildiğini varsayarım, çünkü sahibi herhangi bir kullanıcının access token'ını taklit edebilir. Yeni bir anahtar yayınlar, yalnızca onunla imzalar ve eski anahtarı 15 dakika beklemeden hemen kaldırırım. Her doğrulayıcının önbelleğindeki JWKS'i de atmasını sağlarım; yoksa eski anahtara güvenmeye devam eder. Geçerli refresh token'ı olan kullanıcılar bir sonraki istekte yeni bir access token alır, yani oturumları kapanmaz. Refresh tablosu için token'ların nasıl saklandığına bakarım. Rastgele değerlerin hash'iyse döküm tekrar oynatılamaz; olağandışı kullanım gösteren aileleri iptal ederim. Şüphelenilen zamandan beri girişleri incelerim ve logların okunduğunu gösterdiği kullanıcıları bilgilendiririm. Her adımı zamanıyla loglarım.",
+    "trap": "Önce eski anahtarı silerek anahtarları döndürmek (herkesi çıkış yaptırır) ya da token'ların nasıl hash'lendiğine bakmadan hash'li token'ların tekrar oynatılamayacağını varsaymak."
+  },
+  "questions": [
+    {
+      "q": "Bir parolayı hash'lemek ile şifrelemek arasındaki fark nedir ve hangisini kullanırsın?",
+      "level": "junior",
+      "listening": "Aday, bir parolanın tek yönlü ve bilerek yavaş bir fonksiyon gerektirdiğini ve şifrelemenin tasarımı gereği geri çevrilebilir olduğunu bilir.",
+      "answer": "Şifreleme geri çevrilebilir: anahtarı olan herkes orijinali geri alabilir. Parola hiçbir zaman geri alınabilir olmamalı; bu yüzden tek yönlü bir fonksiyonla hash'lenir. Hızlı bir düz hash, tabloyu ele geçiren saldırgana yardım eder; bu yüzden güncel önerilere uygun parametrelerle Argon2id, scrypt ya da bcrypt gibi yavaş ve salt'lı bir fonksiyon kullanırım. Salt her kullanıcıya özgüdür; böylece aynı parolalar farklı hash'ler üretir ve önceden hesaplanmış tablolar işe yaramaz. Giriş doğrulamasını, gönderilen parolayı saklı salt ile hash'leyip sonuçları karşılaştırarak yaparım. Parolanın kendisini asla saklamam ve bir hata mesajında bile olsa asla loglamam.",
+      "followups": [
+        "Donanım geliştikçe hash'in maliyetini nasıl artırırsın?",
+        "Salt neden bir gizli bilgi değildir?"
+      ],
+      "redflags": [
+        "Parolaları şifreler ve bunu güvenli sayar",
+        "Parolalar için yalnızca SHA-256 gibi hızlı bir hash kullanır"
+      ]
+    },
+    {
+      "q": "CORS neyi korur, neyi korumaz?",
+      "level": "junior",
+      "listening": "Aday, CORS'un bir tarayıcı kuralı olduğunu ve sunucudaki bir erişim kontrolü olmadığını bilir.",
+      "answer": "CORS, tarayıcıya bir sayfanın başka bir origin'den gelen yanıtı okuyup okuyamayacağını söyler. Kötü niyetli bir sayfanın, kullanıcının session'ının erişebildiği bir API yanıtını okumasını engelleyerek kullanıcının tarayıcısını korur. API'yi kimin çağırabileceğine karar vermez. Bir sunucu, bir script ya da mobil uygulama CORS'u tamamen yok sayar; bu yüzden API her istekte yine kimlik doğrulama ve yetkilendirmeye ihtiyaç duyar. Credential'lar gönderilirken herhangi bir Origin'i geri yansıtmak gibi bir yanlış yapılandırma gerçek bir açıktır, ama onu düzeltmek endpoint'i güvence altına almaz. CORS'u tek bir tarayıcı politikası katmanı olarak görürüm, erişim kontrolü olarak değil.",
+      "followups": [
+        "Credential'lar gönderildiğinde joker (wildcard) origin neden çalışmaz?",
+        "Bir saldırganın bir script'ten çağırabileceği bir endpoint'i nasıl test ederdin?"
+      ],
+      "redflags": [
+        "CORS'un saldırganları engellediğini söyler",
+        "Sunucunun her istemci için CORS'u zorunlu kılması gerektiğine inanır"
+      ]
+    }
+  ]
+}

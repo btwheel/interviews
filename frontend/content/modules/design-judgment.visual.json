@@ -1,0 +1,101 @@
+{
+  "oneLine": "Judge a screen by its main action and by its empty, error and partial states.",
+  "know": [
+    "The user's main job should be the most prominent thing on screen.",
+    "Every state the user can meet needs its own design.",
+    "Labels should name the result of an action, such as Save.",
+    "Spacing should follow a scale so similar things match."
+  ],
+  "learn": [
+    "Name the one main action before you judge anything else.",
+    "Design the empty, loading, error and partial states.",
+    "Write each review point as one named problem with its reason.",
+    "Push back with the reason and an alternative.",
+    "Check every label against the data the backend returns."
+  ],
+  "why": {
+    "problem": "A screen shows a blank white area when the list is empty and a raw error code when the request fails. Users meet both on their worst day.",
+    "fix": "Each state gets a short message and one clear action. The review checks every state before sign-off, so the worst day is designed too.",
+    "useWhen": [
+      "Reviewing a generated screen before it ships",
+      "Giving feedback in a team design review",
+      "Pushing back on a feature the backend cannot support",
+      "Writing error and empty-state copy"
+    ]
+  },
+  "flow": {
+    "title": "A review in fixed order",
+    "steps": [
+      {
+        "label": "Main action",
+        "note": "Name the one thing the user came to do",
+        "icon": "user"
+      },
+      {
+        "label": "Hierarchy",
+        "note": "Check that the main action is the largest, most visible control",
+        "icon": "chart"
+      },
+      {
+        "label": "States",
+        "note": "Design empty, loading, error and partial states as well as the normal view",
+        "icon": "alert"
+      },
+      {
+        "label": "Words",
+        "note": "Labels name the result, and errors say what to do next",
+        "icon": "doc"
+      },
+      {
+        "label": "Spacing",
+        "note": "Values follow one scale so similar things look alike",
+        "icon": "code"
+      }
+    ]
+  },
+  "remember": "Judge every screen by its main action and its worst-day states, because those decide whether users succeed.",
+  "cheat": [
+    {
+      "q": "A designer shows a screen you think is cluttered. How do you respond?",
+      "a": "I start with the user's job and ask what they need to decide here. Then I name each element that does not help that decision and say why it competes with the main action. I offer one alternative, such as moving detail behind a link."
+    },
+    {
+      "q": "What states must a screen design before it ships?",
+      "a": "The normal view, the empty state, the loading state, the error state and a partial state where one section fails. Each needs a message and a next action. I would not sign off a screen until these are designed, because users meet them on their worst day."
+    },
+    {
+      "q": "How do you push back on a design that needs data the backend lacks?",
+      "a": "I name the field the design needs and confirm that the API does not return it. Then I say what adding it costs, or propose a version that uses data we already return. I raise it before approval, not after the build."
+    },
+    {
+      "q": "What makes a useful critique of a generated screen?",
+      "a": "It names one problem per line, with the element or state it affects and the reason it matters. A vague comment such as make it cleaner gives the designer nothing to act on. I also check every label against the data contract, because generated screens often invent a metric."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Steve Schoger | Refactoring UI | CSS Day 2019",
+      "url": "https://www.youtube.com/watch?v=7Z9rrryIOC4",
+      "source": "Web Conferences Amsterdam",
+      "why": "A conference talk by the designer behind Refactoring UI, about improving interfaces. Watch it to practise naming what makes a screen weak.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "source": "Apple Developer",
+      "why": "Apple's guidance on hierarchy, states and clear copy in native apps. A reference for what a good review checks.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Error-Message Guidelines",
+      "url": "https://www.nngroup.com/articles/error-message-guidelines/",
+      "source": "Nielsen Norman Group",
+      "why": "What an error message should say and what the user can do next. Useful when you review error states.",
+      "level": "deeper"
+    }
+  ]
+}

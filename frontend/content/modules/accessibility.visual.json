@@ -1,0 +1,93 @@
+{
+  "oneLine": "Accessibility means the browser's accessibility tree tells assistive technology the truth about every control.",
+  "know": [
+    "A native button has the role, focus and keyboard behaviour built in.",
+    "A div with a click handler has none of them.",
+    "The accessible name is what a screen reader or voice user speaks.",
+    "Each ARIA attribute is a promise your code must keep."
+  ],
+  "learn": [
+    "Start with the native element before you add any ARIA.",
+    "Move focus to the new heading after each route change.",
+    "Render a live region before its text changes.",
+    "Test the main flow with a keyboard and a screen reader.",
+    "Treat an automated scan as the first pass, not the last."
+  ],
+  "why": {
+    "problem": "A shop uses a styled div as its Buy button. Keyboard users cannot reach it, and a screen reader does not announce it as a button.",
+    "fix": "The team uses a real button. It takes focus, answers Enter and Space, and announces its name. A keyboard run then confirms checkout works without a mouse.",
+    "useWhen": [
+      "Reviewing a pull request with new controls",
+      "Building a modal, menu or tab set",
+      "Fixing focus after navigation",
+      "Checking that an error message reaches a screen reader"
+    ]
+  },
+  "flow": {
+    "title": "From markup to what users hear",
+    "steps": [
+      {
+        "label": "HTML element",
+        "note": "The element sets its default role and focus behaviour",
+        "icon": "code"
+      },
+      {
+        "label": "Accessibility tree",
+        "note": "The browser builds roles, names and states from the DOM",
+        "icon": "branch"
+      },
+      {
+        "label": "Accessible name",
+        "note": "Content, aria-label or a label gives the spoken name",
+        "icon": "doc"
+      },
+      {
+        "label": "Assistive tech",
+        "note": "Screen readers and voice control read the tree, not the paint",
+        "icon": "user"
+      },
+      {
+        "label": "Your test",
+        "note": "Keyboard and screen reader runs find what the tree hides",
+        "icon": "search"
+      }
+    ]
+  },
+  "remember": "Use the native element first, because the browser keeps its role, focus and keys correct for free.",
+  "cheat": [
+    {
+      "q": "Why use a button instead of a div with a click handler?",
+      "a": "A button gets focus, the Enter and Space keys, and its name in the accessibility tree without extra code. A div gets none of that, so I would have to rebuild each behaviour and keep it working. The native element is the cheaper and safer choice."
+    },
+    {
+      "q": "How do you handle focus when a single-page app changes view?",
+      "a": "The old page is removed, so focus falls to the top of the document. I move focus to the new main heading after each route change. Keyboard users then continue from a sensible place, and screen readers announce the new page."
+    },
+    {
+      "q": "What can an automated accessibility scan not tell you?",
+      "a": "A scan checks rules it can read in the markup. It cannot tell whether a modal traps focus, whether an error is announced, or whether a control works from the keyboard. I would run keyboard and screen reader checks on the main flow."
+    },
+    {
+      "q": "How do you choose between a custom widget and a native dialog?",
+      "a": "I use a native dialog with showModal when a modal fits, because the browser handles focus, the Escape key and the inert background. I write a custom widget only when no native element fits, such as a tree, and then I implement the keyboard pattern myself."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Debugging accessibility with Chrome DevTools",
+      "url": "https://www.youtube.com/watch?v=Th-nv-SCj4Q",
+      "source": "Chrome for Developers",
+      "why": "Debugging accessibility in Chrome DevTools, from the Chrome team. Use it to check what the browser exposes for a control.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "ARIA live regions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions",
+      "source": "MDN Web Docs",
+      "why": "How a live region announces changes. Read it before you add a status message.",
+      "level": "deeper"
+    }
+  ]
+}

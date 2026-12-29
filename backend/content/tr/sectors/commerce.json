@@ -1,0 +1,344 @@
+{
+  "id": "commerce",
+  "title": "E-ticaret",
+  "summary": "Yoğun dönemlerde satış yapan bir mağazada stok, fiyatlar, sepetler ve ödemeler. Fazla satılan bir ürün ya da iki kez sayılan bir ödeme, iade ve güven kaybı demektir.",
+  "different": [
+    {
+      "what": "Stok bir sayı değil, bir sözdür",
+      "code": "Sepet ödemeye geçtiğinde stoğu tek bir koşullu güncellemeyle ayır ve rezervasyonu sabit bir süre tut. Önce okuyup sonra yazmak, iki ödemenin aynı sayıyı okuyup son ürünü almasına izin verir."
+    },
+    {
+      "what": "Sunucu her ödemeyi yeniden fiyatlandırır",
+      "code": "Sepet yalnızca satır id'lerini ve adetleri tutar. Ödeme, o pazar ve para birimi için fiyat listesi sürümüne göre sepeti yeniden fiyatlandırır ve bu sürümü siparişle birlikte saklar. Tutarlar, para birimi koduyla birlikte tam sayı minör birimler olarak tutulur."
+    },
+    {
+      "what": "Siparişler bir durum makinesini izler",
+      "code": "Bir sipariş verildi, ödendi, yerine getirildi, iade edildi ya da iptal edildi durumlarından geçer ve izin verilen geçişleri tek bir fonksiyon tutar. Geç gelen bir ödeme webhook'u, iptal edilmiş bir siparişi tekrar ödendi durumuna taşıyamaz."
+    },
+    {
+      "what": "Ödeme sağlayıcıları geri çağırır, genellikle iki kez",
+      "code": "Önce ham webhook'u sakla, imzasını doğrula ve her sağlayıcı olay id'si için bir kez işle. Zaman aşımına uğrayan bir çekim siparişi beklemede bırakır ve bir durum sorgusu bunu daha sonra çözer."
+    },
+    {
+      "what": "Arama, kataloğun ikinci bir kopyasıdır",
+      "code": "Ürünler arama index'ine bir değişiklik akışından, her değişiklikte bir sürümle gelir, bu yüzden daha eski bir olay atılır. Index'teki stok ve fiyat yalnızca ipucudur. Checkout bunlara hiçbir zaman güvenmez ve kaldırılan bir ürün belirtilen bir süre içinde index'ten çıkmalıdır."
+    },
+    {
+      "what": "Yoğunluk dakikalar içinde gelir",
+      "code": "Bir indirim, trafiği dakikalar içinde katlayabilir. Yazma yolunun önüne bir bekleme odası, oturum başına rate limit ve bir yük atma kuralı koy. Veritabanını ortalama istek için değil, birkaç sıcak stok satırı için boyutlandır."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Price Indication Directive 98/6/EC, as amended by Directive (EU) 2019/2161",
+      "region": "Avrupa Birliği",
+      "changes": "Bir mağaza fiyat indirimi gösterdiğinde, indirimden önceki 30 gün içinde uygulanan en düşük fiyatı göstermek zorundadır. Bu yüzden backend, her ürün ve pazar için bir fiyat geçmişi tutar ve ürün API'si indirimli her fiyatla birlikte bu değeri döndürür.",
+      "url": "https://eur-lex.europa.eu/eli/dir/1998/6/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Payment Services Directive 2, Directive (EU) 2015/2366",
+      "region": "Avrupa Birliği",
+      "changes": "Çoğu çevrim içi kart ödemesi güçlü müşteri kimlik doğrulaması gerektirir. Checkout servisi doğrulama sonucunu ödeme sağlayıcısına taşımalı ve alışverişçinin bıraktığı bir challenge'ı, siparişi ödendi olarak işaretlemeden ele almalıdır.",
+      "url": "https://eur-lex.europa.eu/eli/dir/2015/2366/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "PCI DSS, Payment Card Industry Data Security Standard",
+      "region": "Dünya genelinde, kart şeması sözleşmeleri üzerinden",
+      "changes": "Kart numaralarını alan bir servis kapsamdadır ve ona bağlı her sistem de öyledir. Kart verisinin hiçbir zaman sunucularına ulaşmaması için hosted field'ları ya da sağlayıcı token'larını kullan ve checkout servisi değiştiğinde kapsamı yeniden kontrol et.",
+      "url": "https://www.pcisecuritystandards.org/standards/pci-dss/",
+      "source": "PCI Security Standards Council"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "inventory reservation",
+      "meaning": "Bir sepet ya da sipariş için stoğu ayırmak, böylece diğer alıcılar onu alamasın.",
+      "say": "Envanter rezervasyonu tek bir koşullu güncellemedir, bu yüzden iki checkout son ürünü birlikte alamaz."
+    },
+    {
+      "term": "oversell",
+      "meaning": "Elde olan stoktan fazla ürün satmak.",
+      "say": "Fazla satış, kontrol ve azaltma iki ayrı adım olduğunda olur."
+    },
+    {
+      "term": "conditional update",
+      "meaning": "Yalnızca bir koşul sağlanıyorsa bir satırı değiştiren ve kaç satırın değiştiğini bildiren bir yazma.",
+      "say": "Koşullu güncellemeden sonra satır sayısını kontrol ederim, çünkü sıfır satır stokun bittiği anlamına gelir."
+    },
+    {
+      "term": "reservation hold",
+      "meaning": "Ödeme gelmezse belirli bir süre sonra kendiliğinden biten bir stok rezervasyonu.",
+      "say": "Tutma on beş dakika sürer ve alışverişçi ayrıldığında bir süre sonu işi ürünleri geri verir."
+    },
+    {
+      "term": "price list version",
+      "meaning": "Bir pazar ve para birimi için tarihli bir fiyat kümesi; siparişler bunu tutarlarıyla birlikte saklar.",
+      "say": "Her sipariş fiyat listesi sürümünü kaydeder, böylece iade ve denetim aynı fiyatları kullanır."
+    },
+    {
+      "term": "minor units",
+      "meaning": "Kuruşlar gibi, en küçük para biriminin tam sayı olarak tutulan bir tutar.",
+      "say": "Tutarlar para birimi koduyla birlikte minör birimlerdir, bu yüzden hiçbir toplam kayan nokta yuvarlamasına bağlı değildir."
+    },
+    {
+      "term": "order state machine",
+      "meaning": "Sipariş durumları arasında yalnızca belirli geçişlere izin veren kural kümesi.",
+      "say": "Sipariş durum makinesi, webhook ne derse desin iptal edilmiş bir siparişin ödendi durumuna geçmesini reddeder."
+    },
+    {
+      "term": "webhook event id",
+      "meaning": "Bir ödeme sağlayıcısının her olaya verdiği, olayı yalnızca bir kez işlemek için kullanılan benzersiz id.",
+      "say": "Sağlayıcı olay id'si üzerindeki benzersiz bir kısıtlama, tekrarlanan bir webhook'u işlem yapmayan bir çağrıya dönüştürür."
+    },
+    {
+      "term": "change data capture",
+      "meaning": "Satır değişikliklerini veritabanı logundan okuyup olay olarak yayınlamak.",
+      "say": "Change data capture arama index'ini besler, böylece bir ürün düzenlemesi çift yazma olmadan orada görünür."
+    },
+    {
+      "term": "waiting room",
+      "meaning": "Alışverişçileri sistemin sunabileceği bir hızda checkout'a alan bir kuyruk.",
+      "say": "Bekleme odası, alışverişçileri stok servisinin kaldırabileceği bir hızda içeri alır."
+    },
+    {
+      "term": "available to promise",
+      "meaning": "Tutmalar ve rezervasyonlar düşüldükten sonra şimdi satılabilecek stok.",
+      "say": "Satılabilir miktar, elde olan eksi rezerve olan miktardır ve asla sıfırın altına inmez."
+    },
+    {
+      "term": "strong customer authentication",
+      "meaning": "İstisna uygulanmadıkça, AB'de bir çevrim içi ödeme için kontrol edilen iki bağımsız faktör.",
+      "say": "Ödeme akışı doğrulama sonucunu sağlayıcıya geçirir, böylece challenge tekrarlanmaz."
+    }
+  ],
+  "modules": [
+    {
+      "id": "data-modeling",
+      "twist": "Stok, her varyant ve konum için bir satırdır; elde olan ve rezerve miktarlar ile rezerve miktarın elde olanı asla aşmadığını kontrol eden bir koşul vardır. Para, para birimi koduyla birlikte minör birimlerde bir tam sayıdır ve her fiyat hangi liste sürümünden geldiğini adlandırır."
+    },
+    {
+      "id": "indexes-transactions",
+      "twist": "Son ürünü ayırmak iki transaction arasında bir yarıştır. Yalnızca yeterli ürün kaldığında düşen tek bir koşullu güncelleme kullan, satır sayısını kontrol et ve transaction'ı kısa tut. Çok sıcak bir varyantın sayacı daha uzun bir kilit yerine birkaç satıra bölünmelidir."
+    },
+    {
+      "id": "api-design",
+      "twist": "Checkout, sepet sürümüne bağlı bir idempotency key alır. Bir ödeme beklemedeyse yanıt sipariş durumuyla birlikte 202'dir ve istemci dahili sipariş id'si yerine kendi referansıyla yoklar."
+    },
+    {
+      "id": "queues-events",
+      "twist": "Ödeme ve tamamlama webhook'ları ham olarak saklanır, doğrulanır ve sağlayıcı olay id'si başına bir kez işlenir. Arama index'i güncellemeleri bir değişiklik akışından gelir ve bir sürüm taşır, bu yüzden geç ya da sırası karışmış bir olay atılır."
+    },
+    {
+      "id": "caching",
+      "twist": "Katalog sayfaları kısa bir yaşam süresiyle kenarda durur. Stok ve fiyat checkout'ta hiçbir zaman cache'ten okunmaz. Bir ürün kaldırılması ya da bir fiyat değişikliği, etkilenen sayfaları temizler."
+    },
+    {
+      "id": "reliability",
+      "twist": "Bir indirim trafiği katlar. Bir bekleme odası, oturum başına rate limit ve gezinmeden önce checkout'u koruyan bir yük atma kuralı kullan. Yalnızca idempotent olan çağrıları yeniden dene, diğerlerinde timeout uygula."
+    },
+    {
+      "id": "security",
+      "twist": "Kupon kodları tahmin edilebilir. Yeniden kullanımı istemci başına ve kod başına sınırla, her kullanımı sepet ve sonuçla birlikte logla. Sunucu her indirimi yeniden hesaplar ve istemcinin gönderdiği toplam asla güvenilmez kabul edilmez."
+    },
+    {
+      "id": "system-design",
+      "twist": "Önce satın alma yolunu çiz: kenar, katalog, sepet, rezervasyon, ödeme sağlayıcısı ve sipariş deposu. Her adımın ne kadar eski olabileceğine karar ver. Eski bir katalog az zarar verir, eski bir rezervasyon ise iade demektir."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "İki alışverişçi aynı saniyede son çifti satın alıyor ve iki sipariş de oluşuyor. Nedenini ve ilk düzeltmeyi açıkla.",
+      "strong": "Stok kontrolü ve azaltma iki ayrı adımda çalışıyor, bu yüzden iki istek de bir adet okuyor ve ikisi de sipariş yazıyor. Düzeltme, yalnızca elde olan miktar isteği karşıladığında azaltan ve satır sayısı kontrol edilen tek bir koşullu güncelleme. Hiçbir satır değişmezse checkout stokta yok sonucuyla başarısız olur ve sepet diğer satırlarını korur. Ayrıca azaltma ile sipariş ekleme tek bir transaction'da commit edilmeli ki bir hata, siparişi olmayan bir adedi rezerve bırakmasın. Test, tek bir adet için iki paralel checkout'u birçok kez tekrarlamak ve her seferinde tam bir başarı görmektir. Ardından, ayrılan alışverişçinin tutma süresi dolduğunda adedi geri aldığını kontrol ederim.",
+      "followups": [
+        "Sonucun kendisi değil, kontrol edilecek sinyal neden satır sayısıdır?",
+        "Alışverişçi sayfadan ayrıldığında rezervasyon nerede biter?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Bir ödeme sağlayıcısı her başarılı webhook'u iki kez gönderiyor ve bazı siparişler ödendi görünüp sonra yeniden beklemede oluyor. Webhook işlemesini tasarla.",
+      "strong": "İşlemeden önce ham olayı sağlayıcı olay id'siyle benzersiz bir kısıtlama altında saklarım ve imzayı ham gövdeye karşı doğrularım. İşleme, siparişin güncel durumunu okur ve yalnızca durum makinesinin izin verdiği geçişleri uygular. Ödenmiş bir sipariş tamamlanmış durumuna geçebilir, ama geç gelen bir beklemede olayı onu geri alamaz. Durum değişikliği ve olayın işlendiğine dair kayıt tek bir transaction'da commit edilir, böylece ikinci teslimat bir şey yapmaz. Olaylar sırası karışmış gelirse işleyici eskisini yok sayar ve loglar. Zaman aşımına uğrayan bir çekim beklemede kalır ve geri çekilmeli bir durum sorgusu onu çözer. Bir tekrarı, sırası karışmış bir çifti ve durum değişikliği ile onayın arasındaki bir çökmeyi test ederim.",
+      "followups": [
+        "Sağlayıcı başarılı olayı hiç göndermezse ne olur?",
+        "Hangi sipariş durumları sonlandırıcıdır, hangileri hâlâ değişebilir?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Öğlen 20.000 adetlik bir flash sale başlıyor. Stok tek bir veritabanında, katalog ise bir arama index'inde duruyor. İlk on dakika için backend'i tasarla.",
+      "strong": "Tam olması gerekenle başlarım: rezervasyonlar ve ödemeler. Katalog, fiyat gösterimi ve arama birkaç saniye eski olabilir, çünkü eski bir liste az zarar verir. Rezervasyonlar sıcak stok satırlarında koşullu güncellemeler kullanır. En sıcak varyant için sayacı birkaç satıra bölerim ve bir kontrol toplam gerektirdiğinde bunları toplarım, ya da alıcıları kısa bir kuyrukta geliş sırasına göre içeri alırım. Bekleme odası checkout'tan önce durur, böylece yazma yolu kaldırabileceği bir hız görür. Tutmalar sabit bir süre sonra biter ve süresi dolan bir tutma, iki kez çalışması güvenli bir işle ürünlerini geri verir. Checkout'u ödeme sağlayıcısının sandbox'ında yük testine tabi tutar, rezervasyonların p95 değerini ve ödenmeden süresi dolan tutmaların oranını izlerim. Bunun bedeli, bazı alışverişçilerin beklemesi, karşılığında stok olmadan hiçbir siparişin alınmamasıdır.",
+      "followups": [
+        "Sıcak bir varyantı kaç sayaç satırına böleceğini nasıl seçersin?",
+        "Ödeme sırasında bir tutmanın süresi dolarsa alışverişçi ne görür?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "150.000 ürün, dört ülke, flash sale'ler, ödeme webhook'ları ve sipariş takibi olan bir pazar yeri checkout'unun backend'ini tasarla.",
+    "requirements": [
+      "Flash sale'ler dahil, elde olan stoktan fazla ürün satılmaz",
+      "Bir ödeme sonucu, sağlayıcının olayından sonra on saniye içinde siparişe ulaşır ya da sipariş bir nedenle birlikte beklemede görünür",
+      "Sepetteki fiyat sunucu fiyatından farklıysa alışverişçinin onayı olmadan asla çekim yapılmaz",
+      "Katalog ve arama bir ürün değişikliğini birkaç dakika içinde yansıtır",
+      "Her sipariş sepetten iadeye kadar tek bir logda izlenebilir"
+    ],
+    "decisions": [
+      "Varyant ve konum başına bir stok satırı üzerinde, sabit uzunlukta bir tutmayla koşullu güncellemeler olarak rezervasyonlar",
+      "Checkout siparişi ve rezervasyonu, istemcinin idempotency key'iyle anahtarlanmış tek bir transaction'da oluşturur",
+      "Her pazar için sürümlenmiş bir fiyat listesi; her sipariş sürümünü ve minör birimlerdeki tutarlarını saklar",
+      "Webhook'lar ham olarak saklanır, doğrulanır ve sağlayıcı olay id'si başına bir kez işlenir",
+      "Katalog ve arama değişiklik yakalamayla (change data capture) beslenir, her değişiklikte bir sürüm vardır ve eski olaylar atılır"
+    ],
+    "failures": [
+      "Alışveriş yapan kişi öderken tutma süresi biter: ödeme reddedilir ya da sipariş yalnızca ürün kaldığında yeniden oluşturulur ve alışverişçi hangisinin olduğunu görür",
+      "Ödeme sağlayıcısı yavaştır: sipariş beklemede kalır, geri çekilmeli bir durum sorgusu çalışır ve sorgu karar verene kadar tutma devam eder",
+      "Arama index'i bir ürün kaldırılmasını kaçırır: katalogla yapılan gecelik bir karşılaştırma boşluğu bulur ve düzeltir",
+      "Sepet ile checkout arasında fiyat değişir: checkout yeni toplamı ve yeni bir sepet sürümü döndürür, böylece ödeme eski fiyatı kullanamaz"
+    ],
+    "tradeoffs": [
+      "Tutmalar ödeme sırasında stoku korur ve sepeti bırakan alışverişçilerin ürünleri başkasına gitmesini engeller",
+      "Bekleme odası bir yoğunluğu yumuşatır ve bazı alışverişçilerin hoşlanmadığı bir adım ekler",
+      "Her siparişte fiyat listesi sürümünü saklamak iadeleri ve denetimi tam yapar, ama eski fiyat listelerini yıllarca tutmak gerekir"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Bir rezervasyonun durumlarını listelemek ve her geçişi bir test planında kontrol etmek",
+      "Uydurma ürünlerle bir flash sale için yük testi planı yazmak",
+      "Bir yazmayı besleyen, kilit ya da koşul olmadan okunan SQL'i incelemek"
+    ],
+    "never": [
+      "Müşteri adları, adresler, kart verisi ya da sipariş geçmişi",
+      "Ödeme sağlayıcısı anahtarları, webhook sırları ya da satıcı hesap numaraları",
+      "Gerçek tedarikçi maliyetleri ya da iç marjlar"
+    ],
+    "prompt": "Bir checkout servisinin rezervasyon kodunu incelersin. Bağlam: READ COMMITTED seviyesinde PostgreSQL 16. Tablolar: stock(variant_id, location_id, on_hand, reserved), reserved değerinin on_hand değerini aşmadığını kontrol eden bir koşulla; holds(id, cart_id, variant_id, qty, expires_at) ve orders(id, cart_id, state). Servis hiçbir zaman on_hand üstünde rezerve etmemeli. Tutmalar sabit bir süre sonra biter ve bir süre sonu işi miktarı geri verir. Bütün id'ler ve sayılar uydurmadır.\n\n[reserve fonksiyonunu, süre sonu işini ve sipariş oluşturmayı buraya yapıştır]\n\nİki paralel checkout'un ve bir checkout ile süre sonu işinin, on_hand değerinden fazla rezerve edebilen, siparişi olmayan bir tutma bırakan ya da hâlâ ödenmekte olan bir tutmayı serbest bırakan her karşılıklı geçişini listele. Her biri için adımları sırayla, yanlış son durumu ve en küçük düzeltmeyi ver. Sonra iki ifade arasında işlem durduğunda ne olacağını listele. Yeni bir mimari önerme. Bir şey, yapıştırmadığım koda bağlıysa adını ver.",
+    "verify": [
+      "Son ürün için iki checkout'u paralel olarak birçok kez çalıştır ve tek bir başarı bekle",
+      "Tutma ile sipariş ekleme arasında servisi durdur ve süre sonu işinin ürünü serbest bıraktığını kontrol et",
+      "Bir ödeme sürerken süre sonu işini çalıştır ve tutmanın korunduğunu kontrol et",
+      "Yük testinden sonra rezerve miktarları on_hand ile topla ve negatif stok olmadığını bekle"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Sepet zaten bir fiyat gösterse bile checkout neden sepeti sunucuda yeniden fiyatlandırmak zorunda?",
+      "level": "junior",
+      "listening": "Aday sepet fiyatının bir ipucu olduğunu ve çekimi sunucu fiyatının belirlediğini bilir.",
+      "answer": "Sepet fiyatı kolaylık için gösterir, ama alışverişçi ürünü ekledikten sonra fiyat değişebilir. Bir promosyon bitebilir, bir kur hareket edebilir ya da bir indirim bir satıra uygulanmayı bırakabilir. Checkout sepetteki fiyattan çekseydi, alışverişçi sunucunun kabul etmeyeceği bir rakamı ödeyebilir ya da güncel fiyattan daha az ödeyebilirdi. Bu yüzden checkout, sepetin satır id'lerini ve adetlerini okur, her satırı o pazar ve para birimi için fiyat listesi sürümünden fiyatlandırır, sunucunun tuttuğu indirimleri uygular ve toplamı bir sepet sürümüyle birlikte döndürür. Alışverişçinin gördüğünden farklı bir şey varsa sayfa ödemeden önce değişikliği gösterir. Sipariş de kullandığı sürümü saklar, böylece iade ve denetim aynı rakamları kullanır.",
+      "followups": [
+        "Alışveriş yapan kişi yeni toplamı onaylamazsa ne olur?",
+        "Yuvarlama kuralı nerede yaşar?"
+      ],
+      "redflags": [
+        "Sepetin sakladığı fiyatı çeker",
+        "Toplamı tarayıcıda yeniden hesaplayıp sunucuya gönderir"
+      ]
+    },
+    {
+      "q": "Beklemedeki bir sipariş ile ödenmiş bir sipariş arasındaki fark nedir ve onu hangi olaylar değiştirir?",
+      "level": "junior",
+      "listening": "Aday durumları ve onları değiştirebilecek olayları adlandırır, bir webhook'un tek kaynak olmadığını bilir.",
+      "answer": "Beklemedeki bir sipariş verilmiştir, ama ödeme onaylanmamıştır. Ödenmiş bir sipariş, tutarı için onaylanmış bir çekime sahiptir. Beklemededen ödenmişe geçiş, bir sağlayıcı başarı olayında ve çekimin başarılı olduğunu bulan bir durum sorgusunda olur, çünkü bir webhook geç ya da hiç gelmeyebilir. Başarısız bir çekim siparişi başarısız ya da açık bir duruma taşır ve sepet, alışverişçi yeniden deneyebilsin diye saklanır. Bir iade, ödenmiş bir siparişi yalnızca iade edilen tutar kadar iade edilmiş durumuna taşır, ödemeden önceki bir iptal ise siparişi iptal edilmiş durumuna taşır. Kural şu: her geçişe yalnızca önceki durumundan izin verilir ve daha eski bir durum isteyen geç bir olay loglanır ve yok sayılır.",
+      "followups": [
+        "Hangi durumlar geri dönebilir, hangileri sonlandırıcıdır?",
+        "Sipariş beklemedeyken alışverişçi ne görür?"
+      ],
+      "redflags": [
+        "Tarayıcı ödeme sayfasından döndüğünde siparişi ödenmiş olarak işaretler",
+        "Her olayın herhangi bir durumu ayarlamasına izin verir"
+      ]
+    },
+    {
+      "q": "Bir flash sale sırasında hiç fazla satmadan stoku nasıl ayırırsın ve kimsenin ödemediği adetlere ne olur?",
+      "level": "mid",
+      "listening": "Aday koşullu bir güncelleme, süresi olan bir tutma ve adetleri geri veren bir işi seçer.",
+      "answer": "Rezervasyon, satır başına tek bir koşullu güncellemedir. İstenen miktarı yalnızca elde olan miktar eksi rezerve miktar onu karşılıyorsa düşer ve tutmayı aynı transaction'da oluşturur. Satır sayısını kontrol ederim, sıfır stokun bittiği anlamına gelir ve checkout temiz biçimde başarısız olur. Her tutmanın bir süre sonu vardır. Bir süre sonu işi, ödenmiş bir sipariş olmadan süresi dolan tutmaların adetlerini geri verir ve bu iş iki kez çalışabilecek biçimde çalışır, çünkü ikinci çalıştırma serbest bırakılacak bir şey bulmaz. Hâlâ ödenmekte olan bir tutma serbest bırakılmamalıdır, bu yüzden iş önce sipariş durumunu kontrol eder. En sıcak varyant için sayacı birkaç satıra bölerim, böylece tek bir satır darboğaz olmaz. Satış sırasında tutma süre sonu oranını ölçerim, çünkü yüksek bir oran, alışverişçilerin ödemede çok uzun beklediği anlamına gelir.",
+      "followups": [
+        "Bir tutma ne kadar sürmeli ve bunu kim belirler?",
+        "Süre sonu işi geç kalırsa tutmaya ne olur?"
+      ],
+      "redflags": [
+        "Stoku okur, sonra yeni sayıyı yazar",
+        "Ödemenin sürüp sürmediğine bakmadan tutmaları serbest bırakır"
+      ]
+    },
+    {
+      "q": "Sipariş iptal edildikten sonra bir ödeme webhook'u gelirse, işleyicin ne yapar?",
+      "level": "mid",
+      "listening": "Aday olayı saklar, siparişi değiştirmez ve uyuşmazlığı bir kişiye iletir.",
+      "answer": "İşleyici önce ham olayı sağlayıcı id'siyle saklar, böylece gelişi kayıtta kalır. Sonra sipariş durumunu okur. İptal edilmiş bir sipariş ödendi durumuna geçemez, çünkü stok zaten serbest bırakılmış ya da başkasına satılmış olabilir. Bu yüzden işleyici siparişi değiştirmez. Olayı iptal edilmiş bir sipariş için alındı olarak kaydeder ve artık var olmayan bir sipariş için para alındığından ödeme ekibine bir vaka açar. Sonraki adım, bir kişinin karar verdiği bir iade ya da geri alma olur ve karar kaydedilir. Tasarım, defterlerin sağlayıcıyla çelişmesine yol açabilecek sessiz bir değişikliği önler. Vakayı, iptalden sonra gelen bir başarı olayıyla test eder ve siparişin, stokun ve vakanın hepsinin bunu yansıtıp yansıtmadığını kontrol ederim.",
+      "followups": [
+        "İade ile geri almaya kim karar verir?",
+        "Aynı olayın ikinci bir vaka açmasını nasıl önlersin?"
+      ],
+      "redflags": [
+        "Siparişi tekrar ödendi durumuna taşır",
+        "Sipariş iptal edildiği için olayı yok sayar"
+      ]
+    },
+    {
+      "q": "Katalogun okunduğu bir cache ve bir arama index'i var ve bir fiyat değişikliğinin checkout tarafından saniyeler içinde görülmesi gerekiyor. Her okumanın tazeliğini nasıl tasarlarsın?",
+      "level": "senior",
+      "listening": "Aday okuma başına bir tazelik kuralı koyar ve her eski değerin maliyetini belirtir.",
+      "answer": "Tazeliğe sistem bazında değil, okuma bazında karar veririm. Ürün sayfası kısa bir yaşam süresiyle bir kenar cache'i kullanabilir, çünkü eski bir başlık az zarar verir. Arama index'i saniyeler gecikebilir, çünkü arama sonuçları ipucudur ve sayfa ürüne bağlantı verir. Ürün sayfasındaki fiyat ve stok, zaman damgalı gösterim ipuçlarıdır. Checkout yetkili fiyat listesini ve stoğu her seferinde doğrudan okur, çünkü orada eski bir fiyat bir çekime dönüşür. Bunların arasında, katalogdan gelen değişiklik akışı bir sürüm taşır, böylece daha eski bir olay daha yeni bir fiyatın üzerine yazamaz. Bir fiyat değişikliği etkilenen kenar sayfalarını temizler ve temizlemenin ölçülmüş bir gecikmesi vardır. Bir alışverişçi ürün sayfasındayken ve sonra checkout'ta bir fiyat değişikliğini test ederim, temizlenmemiş en eski sayfanın yaşını izlerim, çünkü gerçek tazelik rakamı budur.",
+      "followups": [
+        "İşletmeye hangi tazelik rakamını raporlarsın?",
+        "Değişiklik akışı geride kalırsa ne yaparsın?"
+      ],
+      "redflags": [
+        "Her okuma için tek bir yaşam süresi kullanır",
+        "Checkout'un arama index'ini okumasına izin verir"
+      ]
+    },
+    {
+      "q": "Pazarlama, her alışverişçi için profiline göre bir fiyat istiyor. Backend neye karar vermeli ve risk nedir?",
+      "level": "senior",
+      "listening": "Aday yasal ve adillik risklerini, sunucudan çıkmaması gereken veriyi ve gereken denetimi adlandırır.",
+      "answer": "Backend, kişisel bir girdisi olan bir fiyatlandırma motoruna dönüşür ve riskler büyüktür. Önce kural yasal olmalıdır. Kişisel veri kullanan fiyatlandırmanın bir dayanağı olmalıdır ve AB'de bir mağaza, bir otomatik kararın fiyatı kişiselleştirdiğini alışverişçilere de söylemelidir. İkincisi, alışverişçinin gördüğü fiyat ödediği fiyatla aynı olmalı ve fiyat listesi sürümü neden seçildiğini göstermelidir. Üçüncüsü, profil verisi sunucuda kalmalıdır, böylece tarayıcı daha düşük bir fiyat almak için sahte bir profil gönderemez. Tasarım, bir fiyatı bir sürümden ve izin verilen bir sinyal kümesinden hesaplar, nedenini siparişle birlikte saklar ve ekibin her kuralın ne sıklıkla uygulandığını görmesini sağlar. Kural üzerinde hukuk ve ürün anlaşana kadar bunu kurmam ve kuralın hangi sinyalleri kullandığının denetimiyle başlarım. Durdurmak için kanıt, bir denetimde korunan bir özellik yüzünden farklılaşan bir fiyat olur.",
+      "followups": [
+        "Sunucu, bir istemcinin sahte bir profil göndermesini nasıl engeller?",
+        "Bir fiyatı soran alışverişçiye açıklamak için neyi saklarsın?"
+      ],
+      "redflags": [
+        "Tarayıcının profili ve fiyatı göndermesine izin verir",
+        "Fiyatlandırma kuralını denetimi olmayan bir pazarlama ayarı olarak ele alır"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Explicit locking",
+      "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "source": "PostgreSQL",
+      "why": "Satır kilitleri ve koşullu güncellemeler, fazla satamayan bir stok rezervasyonunun temeli."
+    },
+    {
+      "title": "Product structured data",
+      "url": "https://schema.org/Product",
+      "source": "schema.org",
+      "why": "Arama motorlarının bir ürün sayfasından okuduğu ürün, teklif ve fiyat sözlüğü."
+    },
+    {
+      "title": "The Idempotency-Key HTTP Header Field",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+      "source": "IETF",
+      "why": "Bir istemcinin bir anahtarı nasıl göndereceğini tanımlayan, böylece tekrarlanan bir istek bir kez işlenen taslak."
+    },
+    {
+      "title": "Webhooks",
+      "url": "https://docs.stripe.com/webhooks",
+      "source": "Stripe",
+      "why": "Bir ödeme sağlayıcısının olayları nasıl imzaladığını ve yeniden denediğini; sipariş işleyicisinin buna tahammül etmesi gerekir."
+    },
+    {
+      "title": "Debezium documentation",
+      "url": "https://debezium.io/documentation/reference/stable/",
+      "source": "Debezium",
+      "why": "Bir veritabanı logundan değişiklik yakalama (change data capture); arama index'ini katalogla uyumlu tutar."
+    }
+  ]
+}

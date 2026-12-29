@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You choose cookie flags for each goal, escape output for the place it lands, and can say which control stops which attack.",
+    "know": [
+      "`SameSite=Strict` cookies are not sent on a cross-site navigation at all, so a user who follows a link from another site arrives signed out. That is the trade-off of the strictest setting.",
+      "`HttpOnly` stops page script from reading a cookie with `document.cookie`. It does not stop the browser from sending the cookie, so script injected by XSS can still make authenticated requests.",
+      "A cookie named with the `__Host-` prefix must be `Secure`, must have `Path=/`, and must have no `Domain` attribute. The browser refuses to store it otherwise.",
+      "A URL in an `href` can use the `javascript:` scheme, which runs script when the link is clicked. Parse user-entered URLs with `new URL()` and allow only `http:` and `https:`.",
+      "Browsers treat `target=\"_blank\"` links as if they had `rel=\"noopener\"`, so the new page cannot reach `window.opener`. Older browsers did not, so keep the attribute explicit."
+    ],
+    "task": "A profile page shows a user's website as a link: `<a href={user.website}>`. A user saved `javascript:fetch('/api/...')` in the field, and it runs when a visitor clicks the link.",
+    "strong": "The sink is the problem. An `href` accepts the `javascript:` scheme, so escaping the text does not help. I parse the value with `new URL(value)` when the user saves it and again when it renders. Only `http:` and `https:` become links. If the parse fails or the scheme is different, I show the plain text without a link. The server applies the same rule, because a client check does not protect other clients. I test with `javascript:alert(1)`, a capitalised `JAVASCRIPT:` value, a relative path and a valid https address. The first two must never become links.",
+    "trap": "Escaping the input with a regex that strips `<script>`, which leaves a `javascript:` URL that runs on click."
+  },
+  "mid": {
+    "bar": "You design the policy and the token rules for a feature, and you test each control against the attack it stops, not only against the normal path.",
+    "know": [
+      "A CSP `script-src` with a nonce needs a new random value for each response, made on the server. A static nonce in a cached page is the same as no nonce, because anyone can copy it.",
+      "`'strict-dynamic'` lets a nonced script load other scripts, and every script it loads is trusted. It suits a tag manager loader, but a loader that is compromised gets everything.",
+      "Subresource Integrity, as in `integrity=\"sha384-...\"` on a script tag, makes the browser refuse a file whose bytes differ from the hash. A changed CDN file then fails closed.",
+      "`Sec-Fetch-Site` is a request header that browsers send. A server can reject `cross-site` requests to state-changing routes as a CSRF defence, without a token.",
+      "A `postMessage` listener must compare `event.origin` with an exact value. Checking with `includes` fails on `example.com.evil.net`, which contains the text of the real origin."
+    ],
+    "task": "A marketing team adds a tag manager and an inline analytics snippet. The site's policy is `script-src 'self'`. After the release the tag manager does not load and the snippet is blocked, and the team asks you to add `'unsafe-inline'`.",
+    "strong": "I do not add `'unsafe-inline'`, because it lets any injected inline script run. The snippet gets a nonce that the server creates for each response and puts on the script tag and in the policy. The tag manager's loader gets the same nonce, and `'strict-dynamic'` lets it load the tag scripts it needs. I list only the domains that `connect-src` and `img-src` must reach. I deploy the policy in report-only mode first and read the violation reports for two days, then enforce it. I test by injecting a script without a nonce on staging, and I confirm the browser blocks it.",
+    "trap": "Adding an allow-list of every third-party host, which lets any script on those hosts run, and calling the policy done without a blocked-injection test."
+  },
+  "senior": {
+    "bar": "You plan trust boundaries across origins, sessions and third-party code, and you decide which risk the team accepts, in writing.",
+    "know": [
+      "Trusted Types, enabled with `require-trusted-types-for 'script'`, makes the browser refuse a string assigned to `innerHTML` unless a policy created the `TrustedHTML` value. Chromium shipped it first, so check the support table.",
+      "`Cross-Origin-Opener-Policy: same-origin` cuts the link to a cross-origin popup's `window.opener`, which stops tab-nabbing. An OAuth or payment popup that must message its opener then breaks, so that page needs a deliberate exception.",
+      "A sandboxed iframe with `sandbox` and no `allow-same-origin` gets an opaque origin. It cannot read the parent's storage or cookies, which makes it the right container for untrusted HTML.",
+      "A report-only policy blocks nothing and sends violation reports. Without a collector and an owner, the team enforces a policy that it has never seen fail.",
+      "Refresh token rotation with reuse detection lets the server revoke a whole token family when an old refresh token is presented again, as the OAuth security best practice describes."
+    ],
+    "task": "Customers paste HTML into an email template editor. The preview renders with `innerHTML` after DOMPurify, inside the admin console's origin. The admin console keeps its token in localStorage.",
+    "strong": "I move the preview into an iframe with `sandbox` and no `allow-same-origin`, served from a different origin. It gets an opaque origin, so it cannot read the admin console's storage. The admin console moves its session to an HttpOnly, Secure cookie with the `__Host-` prefix, so a script bug in the admin app cannot read it. DOMPurify stays, as a second line, but it is not the boundary. I add a CSP to the admin app with `script-src 'self'` and a nonce. I run a payload list against the preview, including an `img` with `onerror`, an `svg` with `onload` and a `javascript:` link. The change ships on a dated checklist. The residual risk is a sandboxed frame that shows a fake login form, so the product warns about external links.",
+    "trap": "Relying on DOMPurify as the whole defence, while the token stays readable by every script on the admin origin."
+  },
+  "questions": [
+    {
+      "q": "Why does innerHTML with user text create an XSS problem, while textContent with the same text does not?",
+      "level": "junior",
+      "listening": "The candidate knows that innerHTML parses its input as markup, and textContent does not.",
+      "answer": "`innerHTML` parses its string as HTML. If the text contains a tag such as an img with an onerror attribute, the browser creates that element and runs its handler, so the attacker's text becomes code in the page. `textContent` sets a text node. The browser stores the string as characters and never parses it as markup, so the same input shows as plain text. The rule is about the sink, not the data: any value placed in innerHTML needs an HTML sanitiser, and a value that is only text should go to textContent. I check that in code review by searching for innerHTML and asking where each value comes from.",
+      "followups": [
+        "What about a value placed in an attribute with setAttribute?",
+        "Why does escaping the text before innerHTML sometimes fail?"
+      ],
+      "redflags": [
+        "Says the same escaping works for every sink",
+        "Thinks textContent is unsafe because it is slow"
+      ]
+    },
+    {
+      "q": "An OAuth single-page client gets invalid_grant on refresh, and the user is logged out. What must the server implement, and what does the client do?",
+      "level": "senior",
+      "listening": "The candidate knows refresh token rotation and reuse detection, and can separate a server policy from client behaviour.",
+      "answer": "A refresh token that is presented twice can mean a stolen copy is in use. The server should rotate refresh tokens: each refresh returns a new refresh token and marks the old one as used. If a used token is presented again, the server treats it as reuse and revokes the whole family, so the attacker's copy and the legitimate session both end. On the client, invalid_grant means the session is gone, so the app should clear its tokens and send the user to sign in again, rather than retry in a loop. I would check the server logs for reuse events, and test two refreshes in parallel from one client, because a race in the client can cause a false reuse alarm.",
+      "followups": [
+        "Where should the client store the refresh token, and why?",
+        "How would a multi-tab app avoid two refreshes at the same time?"
+      ],
+      "redflags": [
+        "Retries the refresh in a loop until it works",
+        "Says the access token should be extended instead"
+      ]
+    }
+  ]
+}

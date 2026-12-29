@@ -1,0 +1,33 @@
+{
+  "oneLine": "This lesson shows how to control who reads customer data, and why this matters for a fintech data job.",
+  "know": [
+    "What a database table, a row and a column are",
+    "What a database user or role is, and that it can have permissions",
+    "What an API key or password is, and why it must stay secret",
+    "The basic idea of SQL SELECT and INSERT"
+  ],
+  "learn": [
+    "Give a service its own role with only the rights it needs",
+    "Explain how row-level security filters rows for each user",
+    "Hide or mask sensitive columns with a view",
+    "Explain how secrets reach a pod from Vault, and why IRSA avoids stored AWS keys",
+    "Design an audit table that the application can add to but cannot change"
+  ],
+  "words": [
+    {"word": "least privilege", "meaning": "Giving a user or service only the rights its job needs, and no more."},
+    {"word": "role", "meaning": "A named set of database permissions that a user or service can use."},
+    {"word": "row-level security", "meaning": "A database rule that shows each user only the rows they may see."},
+    {"word": "masking", "meaning": "Showing a partial value, such as the last four digits, instead of the full value."},
+    {"word": "Vault", "meaning": "A tool that stores secrets in one place and gives them to apps safely."},
+    {"word": "IRSA", "meaning": "A way for a Kubernetes pod to get short-lived AWS credentials without a stored key."},
+    {"word": "audit log", "meaning": "A record of who read or changed data, and when."},
+    {"word": "append-only", "meaning": "Rows can be added to a table, but never changed or deleted."}
+  ],
+  "tips": [
+    "Read the access rules first. Then ask who each rule protects and from what.",
+    "Interviewers check whether you avoid shared admin accounts and owner logins for apps.",
+    "A common trap is filtering rows only in application code. One missed filter can leak all rows.",
+    "Practise the SQL blocks on a local PostgreSQL database. Then explain each line in your own words.",
+    "When asked about secrets, name where they are stored, how they reach the pod, and how they rotate."
+  ]
+}

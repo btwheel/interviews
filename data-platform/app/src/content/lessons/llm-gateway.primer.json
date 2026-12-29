@@ -1,0 +1,33 @@
+{
+  "oneLine": "A gateway sits between apps and AI model providers, so a company can control keys, budgets, retries and scaling in one place.",
+  "know": [
+    "What an API call is: one program sends a request and gets a response",
+    "What an AI model provider is: a company that runs AI models you can call",
+    "What a retry is: sending the same request again after it fails",
+    "What CPU and memory are: how hard a server's processor and RAM are working"
+  ],
+  "learn": [
+    "Explain why a gateway holds the provider keys and gives apps virtual keys",
+    "Explain why a gateway should scale on request count instead of CPU",
+    "Choose which errors to retry, and which to stop on",
+    "Set timeouts so each outer layer waits longer than the one inside it",
+    "Design a load test that uses a fake provider with a fixed delay"
+  ],
+  "words": [
+    {"word": "gateway", "meaning": "One service that all AI calls pass through, for control and records."},
+    {"word": "virtual key", "meaning": "A key the gateway gives a team. The real provider key stays hidden."},
+    {"word": "budget", "meaning": "The maximum amount of money a key may spend over a period."},
+    {"word": "fallback", "meaning": "A backup model the gateway tries when the first model fails."},
+    {"word": "idle timeout", "meaning": "How long a connection can stay silent before it is closed."},
+    {"word": "jitter", "meaning": "A random wait added to retries, so many clients do not retry at once."},
+    {"word": "queueing", "meaning": "Requests waiting in line inside a service because it is busy."},
+    {"word": "saturation point", "meaning": "The load level where latency starts to rise sharply."}
+  ],
+  "tips": [
+    "Learn the four environments in order. Interviewers often ask why production is separate.",
+    "Say why CPU is the wrong signal. Then name the signal you would use instead.",
+    "When asked about retries, name the errors you would not retry, such as 400 and budget errors.",
+    "Expect a question on timeouts. Explain that each outer layer must wait longer than the inner one.",
+    "Do not quote a queueing number without the version and the test data behind it."
+  ]
+}

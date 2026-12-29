@@ -1,0 +1,213 @@
+{
+  "slug": "ceo",
+  "title": "CEO",
+  "role": "Running a whole company",
+  "tagline": "Show that you can set direction, keep the cash, choose people and tell the truth on hard days.",
+  "intro": "A CEO interview and a shop of five people ask the same questions. Where are we going? Can we pay for it? Who does what? What do we do when it goes wrong? This course answers them in plain words, with numbers you can calculate yourself. It works if a board is interviewing you, and it works if you are about to open something of your own. AI can explain, draft and check. It cannot earn trust or be brave for you.",
+  "accent": {
+    "light": "oklch(50% 0.13 265)",
+    "dark": "oklch(78% 0.10 265)"
+  },
+  "phases": [
+    { "n": 1, "title": "Understand", "note": "What the job is and where the company is going." },
+    { "n": 2, "title": "Money", "note": "Statements, cash, funding, price and the profit of one customer." },
+    { "n": 3, "title": "Build", "note": "Customers, people and the weekly rhythm that moves the company." },
+    { "n": 4, "title": "Own", "note": "Board, trust, crises, AI and opening a company of your own." }
+  ],
+  "modules": [
+    { "id": "the-job", "title": "The job and the CEO interview", "phase": 1, "prereqs": [] },
+    { "id": "strategy", "title": "Direction and strategy", "phase": 1, "prereqs": ["the-job"] },
+    { "id": "financial-statements", "title": "The three financial statements", "phase": 2, "prereqs": [] },
+    { "id": "cash-and-funding", "title": "Cash, runway and raising money", "phase": 2, "prereqs": ["financial-statements"] },
+    { "id": "pricing-unit-economics", "title": "Pricing and unit economics", "phase": 2, "prereqs": ["financial-statements"] },
+    { "id": "first-customers", "title": "First customers and selling as CEO", "phase": 3, "prereqs": ["strategy"] },
+    { "id": "team", "title": "Hiring, firing and the leadership team", "phase": 3, "prereqs": ["strategy"] },
+    { "id": "operating-rhythm", "title": "Operating rhythm and decisions", "phase": 3, "prereqs": ["strategy"] },
+    { "id": "board-and-owners", "title": "Board, owners and governance", "phase": 4, "prereqs": ["financial-statements"] },
+    { "id": "trust-and-communication", "title": "Trust, honesty and communication", "phase": 4, "prereqs": [] },
+    { "id": "hard-days", "title": "Crisis and hard days", "phase": 4, "prereqs": ["cash-and-funding", "trust-and-communication"] },
+    { "id": "ai-run-company", "title": "Running a company with AI", "phase": 4, "prereqs": ["operating-rhythm"] },
+    { "id": "owner", "title": "From employee to owner", "phase": 4, "prereqs": ["first-customers", "cash-and-funding"] }
+  ],
+  "rounds": [
+    {
+      "name": "First conversation with a search firm or investor",
+      "tests": "Whether your record matches the problem this company has now.",
+      "prepare": "Write three results with numbers, what you owned in each, and one failure with what you changed.",
+      "ai": "Ask an assistant to interview you about each result and to attack every number. Keep only what you can defend alone.",
+      "modules": ["the-job", "trust-and-communication"]
+    },
+    {
+      "name": "Strategy discussion with the board",
+      "tests": "If you can name the real problem, choose, and say what you will not do.",
+      "prepare": "Read what the company publishes. Write one page: the problem, your guess at the cause, the first 90 days.",
+      "ai": "Use it to collect public facts with links, then open each link. Never present a guess as a finding.",
+      "modules": ["strategy", "operating-rhythm"]
+    },
+    {
+      "name": "Numbers round",
+      "tests": "If you can read statements, find the cash problem and answer without bluffing.",
+      "prepare": "Practise on one public annual report: profit, cash from operations, debt, and what moved.",
+      "ai": "Ask it for questions about a set of statements, then answer before you read its view.",
+      "modules": ["financial-statements", "cash-and-funding", "pricing-unit-economics"]
+    },
+    {
+      "name": "People and hard decisions",
+      "tests": "How you hire, give bad news and keep people who trust you.",
+      "prepare": "Prepare one hire you got wrong, one person you let go, and one day something broke.",
+      "ai": "Role play the hard conversation. Do not let it write what you will say to a real person.",
+      "modules": ["team", "hard-days"]
+    },
+    {
+      "name": "References and owners",
+      "tests": "If people who worked with you trust you, and if you can work for the owners.",
+      "prepare": "Tell each reference what role you are up for. Never script them.",
+      "ai": "Do not use AI to write or invent references. It ends the process if it is found.",
+      "modules": ["board-and-owners", "trust-and-communication"]
+    }
+  ],
+  "method": [
+    { "step": "Frame", "you": "Say which decision the work serves and what a wrong answer costs.", "ai": "Asks you questions before it advises.", "evidence": "One sentence a colleague can repeat." },
+    { "step": "Feed", "you": "Give real figures and documents, with names removed.", "ai": "Says what is missing or does not match.", "evidence": "A list of sources and dates." },
+    { "step": "Draft", "you": "Ask for options with their costs, not one answer.", "ai": "Proposes two or three options.", "evidence": "An option you rejected and why." },
+    { "step": "Check", "you": "Recalculate every number that changes a decision.", "ai": "Looks for gaps in a fresh session.", "evidence": "A note of what you checked." },
+    { "step": "Decide", "you": "Choose, write the reason and the date you will look again.", "ai": "Argues the other side.", "evidence": "A decision log entry." },
+    { "step": "Tell", "you": "Say it in your own words to the people it affects.", "ai": "Points out unclear sentences.", "evidence": "They can repeat the decision and the reason." }
+  ],
+  "recipes": [
+    {
+      "id": "weekly-cash",
+      "title": "Build a 13 week cash view",
+      "when": "You are not sure when money runs short, and the accountant's monthly report arrives too late.",
+      "youDecide": "Which receipts are real and which are hopes.",
+      "steps": [
+        { "title": "Start from the bank", "detail": "Today's balance in every account, not the figure in the accounts." },
+        { "title": "List payments by week", "detail": "Payroll, rent, taxes and suppliers, each in the week it leaves." },
+        { "title": "List receipts by week", "detail": "Only invoices with a due date. Mark late payers." },
+        { "title": "Update every Monday", "detail": "Compare last week's plan with what happened and fix the next weeks." }
+      ],
+      "prompt": "Help me build a 13 week cash forecast. I will paste [bank balance, payment list, open invoices with due dates], with customer names replaced by letters.\n\nBefore you calculate, list what is missing or looks wrong. Then give a table: week, opening cash, receipts, payments, closing cash. Show the sum behind each row as a formula.\n\nRules\n- Do not add receipts that are not on my invoice list.\n- Mark any week where closing cash is below [minimum balance].\n- Show a second table where the two largest customers pay four weeks late.\n\nI will check the opening balance against the bank and three rows by hand.",
+      "proof": [
+        "The opening balance matches the bank on the same day",
+        "Three rows recalculated by hand give the same result",
+        "Last week's plan was compared with what happened"
+      ],
+      "traps": [
+        "Invoices counted as paid on the due date for a customer who is always late.",
+        "Taxes forgotten because they are not monthly.",
+        "A forecast made once and never updated."
+      ],
+      "skill": "xlsx"
+    },
+    {
+      "id": "board-memo",
+      "title": "Write a board memo that survives questions",
+      "when": "A meeting is next week and your draft is long, cheerful and vague.",
+      "youDecide": "What you want the board to decide and what bad news to lead with.",
+      "steps": [
+        { "title": "Name the decision", "detail": "One sentence at the top: what you ask for and by when." },
+        { "title": "Put bad news first", "detail": "What missed, why, and what you changed." },
+        { "title": "Separate fact from view", "detail": "Label numbers, estimates and opinions." },
+        { "title": "Send it early", "detail": "Directors need days, not minutes, to read." }
+      ],
+      "prompt": "Review my board memo: [paste]. Reader: [directors who know the sector but not this month].\n\nReturn four lists.\n1. Every number, with where I said it comes from. Mark numbers with no source.\n2. Every sentence that states an opinion as a fact.\n3. Bad news that appears after page one.\n4. The five questions a sceptical director would ask.\n\nDo not rewrite the memo and do not add facts. If the memo does not say what decision I want, say so first.",
+      "proof": [
+        "The decision is on the first page",
+        "Each number has a source and a date",
+        "You can answer the five questions without the tool"
+      ],
+      "traps": [
+        "A summary that reads smoothly and drops the miss.",
+        "A chart whose base changed since last quarter.",
+        "Sending confidential figures into a tool that the company has not approved."
+      ],
+      "skill": "doc-coauthoring"
+    },
+    {
+      "id": "customer-interviews",
+      "title": "Turn customer talks into evidence",
+      "when": "You have notes from talks and you want them to say what you hoped.",
+      "youDecide": "Which problem is real enough to build for.",
+      "steps": [
+        { "title": "Record facts", "detail": "What they did last time, what it cost, what they already pay for." },
+        { "title": "Keep praise apart", "detail": "\"Great idea\" is not evidence." },
+        { "title": "Count behaviour", "detail": "Who paid, booked a next step or sent data." },
+        { "title": "Write the disproof", "detail": "State what would show you are wrong." }
+      ],
+      "prompt": "Here are notes from [eight] customer talks, names removed: [paste].\n\nMake a table: person, problem in their words (quote), what they did about it, what it costs them, any commitment they made.\n\nThen list statements that are only politeness or prediction, and say why. Do not count them as demand. Mark a cell \"not in notes\" when it is missing.\n\nEnd with the question I should ask in the next talk to test the weakest point.",
+      "proof": [
+        "Each quote is in your notes",
+        "You counted commitments, not compliments",
+        "You named what would prove the idea wrong"
+      ],
+      "traps": [
+        "The model turns a polite comment into demand.",
+        "Eight talks with friends.",
+        "Asking what people would pay in the future."
+      ]
+    },
+    {
+      "id": "hiring-scorecard",
+      "title": "Hire with a scorecard",
+      "when": "You are about to hire because someone felt right in the first five minutes.",
+      "youDecide": "What the role must deliver and who gets the offer.",
+      "steps": [
+        { "title": "Write outcomes", "detail": "Three results expected in the first year." },
+        { "title": "Fix the questions", "detail": "The same questions and the same scale for every candidate." },
+        { "title": "Score alone first", "detail": "Each interviewer writes scores before the talk." },
+        { "title": "Ask references for examples", "detail": "What the person did, not whether they are nice." }
+      ],
+      "prompt": "Help me write a scorecard for a [first sales hire] in a company of [6] people selling [product] to [buyer].\n\nStep 1: ask me what the person must achieve in twelve months. Wait.\nStep 2: give four skills that predict those results, each with one behaviour question, one situation question and a 1 to 4 scale with a written example per level.\n\nDo not include questions about age, family plans, health, religion or other protected matters. Tell me which of my own draft questions are risky and why.",
+      "proof": [
+        "Every question links to one outcome",
+        "Two interviewers can score the same answer the same way",
+        "Protected topics are absent"
+      ],
+      "traps": [
+        "Skills that sound good and cannot be tested.",
+        "Scoring after the team has talked.",
+        "Using a tool to reject people with no human review."
+      ]
+    },
+    {
+      "id": "decision-record",
+      "title": "Record a hard decision",
+      "when": "The choice is large or hard to reverse, and in a year nobody will remember why.",
+      "youDecide": "What you choose and what would make you change your mind.",
+      "steps": [
+        { "title": "State the question", "detail": "One sentence with the deadline." },
+        { "title": "List real options", "detail": "Including doing nothing." },
+        { "title": "Write the bet", "detail": "What must be true for your choice to work." },
+        { "title": "Set a review date", "detail": "Name the signal you will look at." }
+      ],
+      "prompt": "I must decide [whether to close the second location] by [date]. Facts: [paste, names removed].\n\nList the options, including doing nothing. For each give the best case for it, the strongest case against it, what must be true for it to work, and whether it can be undone.\n\nUse only my facts. Mark each assumption [ASSUMPTION]. Do not recommend. End with the two facts I should check before I choose.",
+      "proof": [
+        "Doing nothing is one of the options",
+        "Each assumption is checked or listed",
+        "The review date is in your calendar"
+      ],
+      "traps": [
+        "The model agrees with the option you described best.",
+        "Deciding slowly on a choice you can undo.",
+        "No signal that would change your mind."
+      ]
+    }
+  ],
+  "skills": [
+    { "name": "xlsx", "repo": "anthropics/skills", "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx", "use": "Builds spreadsheets with live formulas, so you can check a cash or price model cell by cell." },
+    { "name": "doc-coauthoring", "repo": "anthropics/skills", "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring", "use": "A structured way to write a memo together with AI without losing your own judgement." }
+  ],
+  "repos": [
+    { "name": "skills", "repo": "anthropics/skills", "url": "https://github.com/anthropics/skills", "use": "Examples of how a repeatable task is written down, which you can copy for your own company." }
+  ],
+  "sources": [
+    { "title": "How Boards Can Assess the Potential and Readiness of Future CEOs", "url": "https://corpgov.law.harvard.edu/2022/09/26/how-boards-can-assess-the-potential-and-readiness-of-future-ceos/", "source": "Harvard Law School Forum on Corporate Governance", "used": "How boards and their advisers build a success profile for the role." },
+    { "title": "Developments in Predicting CEO Success", "url": "https://www.spencerstuart.com/research-and-insight/developments-in-predicting-ceo-success", "source": "Spencer Stuart", "used": "What a search firm says it measures in candidates." },
+    { "title": "Default Alive or Default Dead?", "url": "https://paulgraham.com/aord.html", "source": "Paul Graham", "used": "The first question about a young company's cash." },
+    { "title": "What is a SAFE", "url": "https://www.ycombinator.com/safe", "source": "Y Combinator", "used": "How a common early funding instrument works." },
+    { "title": "How to Read a 10-K", "url": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k", "source": "Investor.gov (US SEC)", "used": "Where a public company puts its statements and its risks." },
+    { "title": "OECD Legal Instruments: Principles of Corporate Governance", "url": "https://legalinstruments.oecd.org/public/doc/322/322.en.pdf", "source": "OECD", "used": "What a board is responsible for." },
+    { "title": "Companies Act 2006, section 172", "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/172", "source": "legislation.gov.uk", "used": "An example of a director's duty written into law." },
+    { "title": "Jeff Bezos' 2016 Letter to Amazon Shareholders", "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders", "source": "Amazon", "used": "Reversible decisions, speed and disagree and commit." }
+  ]
+}

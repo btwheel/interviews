@@ -1,0 +1,86 @@
+{
+  "id": "bookkeeping",
+  "title": "Küçük firmalara defter desteği",
+  "line": "Küçük firmaların kayıtlarını temiz ve zamanında tut; sayıların ne dediğini sahibine açıkça göster.",
+  "sell": "Aylık defter tutma: fişlerin toplanması, banka hareketlerinin eşleştirilmesi, açık faturaların takibi ve sade bir dille kısa bir rapor. Alıcı; vergi tarihinden korkan bir esnaf, bir kafe ya da serbest çalışan. Kutudaki fiş yığınını ve beklenmedik faturayı sen ortadan kaldırırsın. Vergi beyannamesi ve danışmanlık için ülkende lisans gerekebilir.",
+  "now": "Muhasebe yazılımları artık fişleri okuyup hesap kodu öneriyor; bir model de müşteriye anlaşılmayan bir ödeme hakkında soru taslağı yazabiliyor. Rutin yazım azalıyor; bu yüzden müşteriler doğru kayda, hızlı yanıta ve tuhaf bir şeyi fark eden bir kişiye para ödüyor. Artık işin büyük kısmı yazılımı kontrol etmek.",
+  "fit": {
+    "good": [
+      "Hesapları biliyorsun, ödemeler ve ofis muhasebesi yaptın ve her şeyin dengelenmesini seviyorsun.",
+      "Fiş kaybeden insanlara sabırlısın ve tarihli sözlerini tutuyorsun.",
+      "Bir muhasebe paketini derinlemesine öğrenebilirsin."
+    ],
+    "bad": [
+      "Ayı daha hızlı kapatmak için bir hesap kodunu tahmin ediyorsun.",
+      "Ülkenin lisanslı kişilere ayırdığı bir vergi danışmanlığı vermek istiyorsun."
+    ]
+  },
+  "money": {
+    "how": "Müşteri başına aylık ücret; işlem sayısına ve verdiğin raporlara göre belirlenir. Maliyetler yazılım koltukları, sigorta, olası denetim ücreti ve kontrol süren. Eski defterlerin temizliği ayrı, sabit bir fiyattır.",
+    "first": "Tek bir sahip için üç aylık ücretli bir temizlik ve neyin yanlış olduğunu gösteren kısa bir rapor."
+  },
+  "test": {
+    "do": [
+      "Ülkende defter tutmanın kayıt, denetim ya da lisans gerektirip gerektirmediğini kontrol et.",
+      "Beş sahibe bir fişin bugün nereye gittiğini ve son ödeme tarihinin onlara ne maliyet getirdiğini sor.",
+      "Uydurma 100 işlemlik bir veriyle, banka mutabakatı sıfır olana kadar çalış.",
+      "Bir sahibe üç aylık sabit fiyatlı bir temizlik ve görüş değil, soru listesi teklif et.",
+      "Tarihinde teslim et ve sor: bu düzeni böyle korumak için her ay ödeme yapar mısın?"
+    ],
+    "pass": "Sahip temizliği gördükten sonra aylık ücretle devam etmeyi kabul eder.",
+    "stop": "Sahipler yalnızca saat ücretinin altında bir fiyat ister ya da kurallar lisans olmadan bu hizmeti yasaklar."
+  },
+  "steps": [
+    { "title": "İlk iki müşteri", "do": "Aynı sektörden iki müşteri al ve her ay belgeler için sabit bir gün belirle.", "ai": "Fişleri okur ve belirsiz kalemlerin listesini taslak olarak hazırlar.", "you": "Her banka hareketini eşleştirirsin ve tahmin etmek yerine sorarsın." },
+    { "title": "Ay kapanış kontrol listesini yaz", "do": "Aylık kapanış listesi yap: banka, kartlar, açık faturalar, bordro, tuhaf kayıtlar.", "ai": "Notlarını kontrol listesine çevirir ve olağandışı tutarları işaretler.", "you": "İşaretleri incelersin ve ayı onaylarsın." },
+    { "title": "Belgeleri peşinden koşmadan topla", "do": "Tek bir yükleme yeri ve eksik kalemler için otomatik hatırlatma kur.", "ai": "Kibar hatırlatmalar yazar ve dosyaları işlemlerle eşleştirir.", "you": "Hatırlatmaları görmezden gelen müşteriyi sen ararsın." },
+    { "title": "Sade bir dille raporla", "do": "Bir sayfalık rapor gönder: nakit, ödenmemiş faturalar, en büyük giderler, ayrılan vergi.", "ai": "Rakamlardan metni taslak olarak hazırlar.", "you": "Göndermeden önce her rakamı deftere karşı kontrol edersin." },
+    { "title": "Uzman bir ortak bul", "do": "Beyannameleri ve senin veremeyeceğin danışmanlık işini yapan bir mali müşavirle anlaş.", "ai": "Mali müşavir için temiz bir devir paketi hazırlar.", "you": "Hizmetinin nerede bittiğini bilir ve bunu söylersin." },
+    { "title": "Küçük ofis", "do": "Bir defter tutucu işe al ve her ay işinden bir örneği incele.", "ai": "Müşterinin geçmiş kayıtlarından farklı olan kayıtları işaretler.", "you": "Kalite ve müşteri sırlarından sorumlu olursun." }
+  ],
+  "trust": [
+    { "title": "Paralarını asla hareket ettirme", "how": "Bankaya ödeme yetkisi değil, yalnızca görüntüleme erişimi iste. İlk görüşmede bunu açıkça söyle." },
+    { "title": "Aynı gün teslim et", "how": "Ay raporunu sabit bir tarihte gönder. Geç gelen rapor, müşteriye başka neyin geç olduğunu düşündürür." },
+    { "title": "Hatayı hemen kabul et", "how": "Müşteriye neyin yanlış olduğunu, neyi değiştirdiğini ve nasıl düzelttiğini yazılı olarak anlat." }
+  ],
+  "numbers": [
+    { "name": "Kapanışa kadar geçen gün", "how": "Ay sonundan müşterinin raporu eline geçene kadar geçen gün.", "trap": "Eşleşmemiş kalemlerle erken kapatmak işi yalnızca gelecek aya taşır." },
+    { "name": "Eşleşmeyen kalemler", "how": "Kapanışta belgesi olmayan banka hareketleri, müşteri başına.", "trap": "Onları geçici bir hesaba atarsan sayı sıfır görünür ama defter yanlış olur." },
+    { "name": "Müşteri başına saat", "how": "Her müşteri için her ay kaydedilen süreyi, ücretle karşılaştır.", "trap": "Küçük soruları kaydetmezsen en pahalı müşterini görmezsin." }
+  ],
+  "words": [
+    { "term": "Reconciliation (mutabakat)", "meaning": "Defter ile banka ekstresinin satır satır uyuştuğunu kontrol etmek." },
+    { "term": "Accounts receivable (alacaklar)", "meaning": "Müşterilerin işletmeye borçlu olup henüz ödemediği para." },
+    { "term": "Accrual (tahakkuk)", "meaning": "Gelir ya da gideri para hareket ettiğinde değil, gerçekleştiğinde kaydetmek." },
+    { "term": "Chart of accounts (hesap planı)", "meaning": "Her işlemin yerleştirildiği kategorilerin listesi." },
+    { "term": "Suspense account (geçici hesap)", "meaning": "Henüz sınıflandıramadığın kayıtlar için geçici bir yer." },
+    { "term": "Month end close (ay sonu kapanışı)", "meaning": "Bir ayın rakamlarının değişmemesi için ayı kilitleyen adımlar." },
+    { "term": "Audit trail (denetim izi)", "meaning": "Kimin neyi ne zaman değiştirdiğini gösteren kayıt." },
+    { "term": "Anti-money laundering (kara para aklamayla mücadele)", "meaning": "Bazı firmaların müşterilerini kontrol edip şüpheli parayı bildirmesini gerektiren kurallar." }
+  ],
+  "risks": [
+    { "title": "Yanlış defter, yanlış vergi", "how": "Bir hata bir yıl boyunca tekrarlanır. Erken işaret: belgeleri açmadan yazılım önerilerini kabul ediyorsun." },
+    { "title": "Denetimsiz çalışmak", "how": "Bazı ülkeler işe başlamadan önce kayıt ister. Erken işaret: bunu kontrol etmedin." },
+    { "title": "Gizlemene yardım ettiğin müşteri sahtekârlığı", "how": "Bir müşteri özel harcamalarını işletme gideri olarak yeniden sınıflandırmanı ister. Erken işaret: notu kaldırmak istiyorlar." },
+    { "title": "Son tarihlerin üst üste binmesi", "how": "Tüm müşteriler aynı gün kapatır. Erken işaret: her ay sonunda fazla mesai." }
+  ],
+  "ai": {
+    "helps": "Fişleri ve faturaları okur, hesap kodu önerir, çiftleri bulur, hatırlatma yazar ve bir muhasebe dışa aktarımını sahip için sade bir özete çevirir. Öğrenirken bir muhasebe terimini de açıklayabilir.",
+    "breaks": "Bulanık bir fotoğraftan tarihi ya da toplamı yanlış okur. Başka bir ülkenin vergi kurallarını uygular. Tuhaf bir ödeme için uydurma bir sebep bulur. Bir tedarikçinin banka numarasını değiştirdiğini fark etmez; bu sık görülen bir dolandırıcılıktır.",
+    "prompt": "Bir stajyerin işini kontrol eden, sert ve kıdemli bir muhasebeci gibi davran. Övme; hata bul.\n\nÜlke: [ülke]. Yazılım: [paket]. Müşterinin sektörü: [sektör]. Ay için işlemler: [kişisel veriler çıkarılmış dışa aktarım]. Belirsiz kalemlere yaklaşımım: [notlar].\n\nÖnce eksik olanı sor. Sonra: 1. yanlış görünen kayıtları ve nedenlerini listele; 2. müşteriye soracağın soruları listele; 3. hangi noktaların lisanslı bir muhasebeciye gerektiğini söyle; 4. ay kapanış kontrol listesini ver. Açabileceğim bir kaynak göstermeden vergi kuralı belirtme.",
+    "check": [
+      "Bir öneriye dayanarak değiştirdiğin her kaydın altındaki orijinal belgeyi aç.",
+      "Rapor göndermeden önce banka ve defter bakiyelerinin kuruşu kuruşuna eşleştiğini doğrula.",
+      "Yeni bir tedarikçinin banka numarasını, daha önce sahip olduğun bir numarayla telefonda doğrula.",
+      "Bir modele veri yapıştırmadan önce isimleri ve hesap numaralarını kaldır."
+    ]
+  },
+  "law": "Kimin defter tutabileceği, beyanname ve danışmanlık yapabileceği kurallar ülkeye göre değişir. İngiltere'de bazı muhasebe hizmet sağlayıcılarının işe başlamadan önce kara para aklama denetimine kayıt olması gerekir. ABD'de ücret karşılığı federal vergi beyannamesi hazırlayan herkesin hazırlayıcı numarası olmalıdır. Kendi durumunu kontrol et ve sigorta yaptır. Çalışma materyalidir, hukuki tavsiye değildir.",
+  "jobs": ["accountant", "financial-analyst", "operations-manager"],
+  "sources": [
+    { "title": "US Bureau of Labor Statistics: bookkeeping clerks", "url": "https://www.bls.gov/ooh/office-and-administrative-support/bookkeeping-accounting-and-auditing-clerks.htm", "why": "Dürüst bir tablo: rutin işler otomatikleşiyor ve iş analiz ve danışmanlığa kayıyor.", "evidence": "Software innovations have automated many of the tasks performed by bookkeeping, accounting, and auditing clerks" },
+    { "title": "GOV.UK: who needs to register for money laundering supervision", "url": "https://www.gov.uk/guidance/money-laundering-regulations-who-needs-to-register", "why": "Bazı hizmet sağlayıcıların işe başlamadan önce neden kayıt olması gerektiğini gösterir.", "evidence": "A business must not trade without registering with HMRC under the regulations" },
+    { "title": "IRS: recordkeeping", "url": "https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping", "why": "ABD'de küçük işletmenin hangi kayıtları tutması ve neden tutması gerektiğini anlatır.", "evidence": "clearly shows your income and expenses" },
+    { "title": "IRS: PTIN requirements", "url": "https://www.irs.gov/tax-professionals/ptin-requirements-for-tax-return-preparers", "why": "ABD'de ücret karşılığı vergi beyannamesi işinin nerede numara gerektirdiğini çizer.", "evidence": "Anyone who prepares or assists in preparing federal tax returns for compensation must have a valid" }
+  ]
+}

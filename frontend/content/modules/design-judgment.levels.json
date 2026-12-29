@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You can name the one action a screen must make easy, check each state for it, and point to the element that causes a problem.",
+    "know": [
+      "A `<button>` without an explicit `type` inside a form has type submit. A stray button in a form submits it on click, so give every non-submit button `type=\"button\"`.",
+      "WCAG 2.2 criterion 2.5.8 sets a 24 by 24 CSS pixel minimum for a target, and Apple's Human Interface Guidelines recommend 44 by 44 points for a touch target.",
+      "Normal body text needs a contrast of 4.5:1 for WCAG AA. A grey hint at 3:1 passes only for large text, so it fails as body copy.",
+      "Plural rules differ by language. `1 item` and `0 items` need a platform or ICU plural rule, because a simple ternary is wrong in languages with more than two forms.",
+      "A date written as `05/06` means May 6 in one locale and June 5 in another, so a form must show its format in the label or the placeholder."
+    ],
+    "task": "A list shows an invoice status as a coloured dot: green for paid, amber for due, red for overdue. A reviewer asks whether it works for people who cannot tell red from green.",
+    "strong": "Colour alone is not enough, so the dot needs a second signal: a text label beside it, such as Paid, Due or Overdue, and a different shape or icon for each. Then I check the contrast of the text against its background at 4.5:1, since the label is body copy. I also simulate red-green colour blindness in the design tool and confirm the three states still differ by label. The status is announced in the row's text, not only by colour, so a screen reader reads Overdue. I would reject the review comment if the label is already there and the shapes differ, and I would point to the exact element.",
+    "trap": "Keeping the dots and adding a tooltip that appears only on hover, which keyboard and touch users never see."
+  },
+  "mid": {
+    "bar": "You review a screen by its states and its actions, and you name each problem so that a designer can change one thing and check it.",
+    "know": [
+      "Nielsen's response-time limits are 0.1 second, which feels instant, 1 second, which keeps the flow, and 10 seconds, which holds attention. Past about a second, a spinner or skeleton tells the user the work is running.",
+      "A skeleton must match the final height of each row. A mismatch between the skeleton and the loaded content moves the page and raises CLS, which is a performance and an accessibility cost.",
+      "A destructive confirmation should name the object and the consequence. Its default focus should be on the safe action, so Enter does not delete by accident.",
+      "An empty state should explain why the area is empty and offer one next action. A filtered table with no rows needs Clear filters, not the words No data.",
+      "A multi-step form that loses input when the user goes back will lose users at that step. Keep each step's values until the form is submitted or the user leaves on purpose."
+    ],
+    "task": "A payment method screen has three buttons of equal weight: Remove in red, Make default and Edit. A product manager asks for a fourth button, Add new, with the same style.",
+    "strong": "I would not add the fourth button at the same weight. Four equal buttons make the user read every label before acting, and Remove sits beside the others with no separation, so a misclick deletes a card. My review names the problem as weight and order. Add new is the one action most users come for, so it gets the primary style and a clear place. Make default and Edit become a row action or a menu on each card. Remove moves behind a confirmation that names the card. I would check the empty state, one card and five cards in the same review.",
+    "trap": "Approving the fourth button because each action is technically available, without checking which action the user needs first."
+  },
+  "senior": {
+    "bar": "You weigh a design against data, cost and platform conventions, and you say which decision the team should make with which number.",
+    "know": [
+      "An A/B test needs a primary metric, a minimum effect worth detecting and a sample size, all set before it starts. Without them, the team reads noise as a win and stops the test when the chart looks good.",
+      "Every one-off variant of a card adds a state to test in each state of the screen. Count the variants before approving them, because the cost is multiplied by every state.",
+      "A platform convention, such as a system back gesture or a standard sheet, carries muscle memory from every other app. A custom pattern for the same action needs a reason that users can feel in one try.",
+      "A design change that needs data the API does not send is a backend change. Raise it in the review with the field name, the owner and the release it needs, not after the screens are built.",
+      "A design critique that changes the product scope is a product decision. An engineer who adds the cost, such as a 40 KB animation library for one transition, gives that decision a number to use."
+    ],
+    "task": "A B2B analytics dashboard has twelve widgets. The product manager wants all of them above the fold on a 1280 by 800 screen, and a new Quick actions row. Two widgets need data that the backend returns only for paid plans.",
+    "strong": "I start with the job: the user's first decision on this screen, and how often they make it. I would argue for three widgets above the fold, the ones that drive that decision, and move the others into tabs below with a clear label. The Quick actions row competes with the primary chart, so it goes beside the title, not above it. The two paid widgets need a plan check in the API, and a free user sees a locked state that says what the plan adds. I write the empty, loading and error states for each kept widget before the review. I would test the three-widget version against the twelve-widget version with a few users on the same task and measure the time to the first decision.",
+    "trap": "Arranging twelve widgets in a grid and calling the layout responsive, which leaves the user with no first action."
+  },
+  "questions": [
+    {
+      "q": "A status badge uses only colour to show paid, due and overdue. What is wrong with it, and what do you ask the designer to change?",
+      "level": "junior",
+      "listening": "The candidate knows that colour alone fails users who cannot tell the hues apart, and proposes a second signal that is testable.",
+      "answer": "Colour alone carries the meaning, so a user with a colour vision deficiency, or a screen reader user, cannot tell the states apart. A badge needs a second signal that is part of the content: a word such as Paid, Due or Overdue, and ideally a distinct shape or icon. The word also gives screen readers a name to announce. I ask the designer for the text label, a contrast check of the label against its background at 4.5:1 for body-size text, and a simulation of red-green colour blindness in the design file. I check the result in the browser with the same simulation, because a design file can hide a problem that the rendered page shows.",
+      "followups": [
+        "Which of the three states is hardest to tell apart without its label?",
+        "How would you check the colour choice before the screen is built?"
+      ],
+      "redflags": [
+        "Says the colours are clear enough for everyone",
+        "Adds a tooltip as the only label"
+      ]
+    },
+    {
+      "q": "How would you test whether a new dashboard layout helps users, before you ship it?",
+      "level": "mid",
+      "listening": "The candidate names a task, a measure and a sample, and separates a usability test from a production test.",
+      "answer": "I name the task first, for example finding the overdue invoices for one client. Then I choose a measure: time to complete, errors and whether the person finds the right number. A small task-based test with a few people on the old and the new layout shows the big problems quickly, and I watch where they hesitate. For a decision about the whole population, I run an experiment on production with a primary metric set before the test starts, such as completion of that task, and a sample size large enough to see the effect I care about. I would not decide from opinion, and I would not stop the experiment early because one day looks better.",
+      "followups": [
+        "What would you do if the usability test and the experiment disagree?",
+        "Which metric would you refuse as the primary one, and why?"
+      ],
+      "redflags": [
+        "Asks a team to vote on the layout",
+        "Stops the test as soon as the first numbers look good"
+      ]
+    }
+  ]
+}

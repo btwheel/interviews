@@ -1,0 +1,73 @@
+{
+  "why": {
+    "problem": "Without a gateway, each team holds its own provider key. Finance cannot see spend by team. One loop can use the whole monthly budget in one night.",
+    "fix": "The gateway holds the real keys and gives each team a virtual key. It sets budgets and limits, and it records spend per key before a call goes out.",
+    "useWhen": [
+      "Many services call the same AI providers",
+      "Finance needs spend by team or by model",
+      "You must switch providers without an app deploy",
+      "You plan load tests or autoscaling for AI traffic"
+    ]
+  },
+  "picture": {
+    "title": "How one AI call flows through the gateway",
+    "steps": [
+      {
+        "label": "App sends request",
+        "note": "The app uses its own virtual key, never the provider key.",
+        "icon": "app"
+      },
+      {
+        "label": "Gateway checks rules",
+        "note": "It checks allowed models, the budget and the rate limit.",
+        "icon": "lock"
+      },
+      {
+        "label": "Provider answers",
+        "note": "The gateway calls the provider with the real key.",
+        "icon": "ai"
+      },
+      {
+        "label": "Spend is recorded",
+        "note": "Tokens and cost are logged per key, team and model.",
+        "icon": "money"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A gateway is like a company switchboard",
+    "text": "A switchboard takes every call on one number. It routes each call to the right desk and logs the minutes. The gateway does this for AI calls, and it also enforces budgets. A switchboard cannot stop a call because the budget is spent, so the analogy stops there.",
+    "icon": "server"
+  },
+  "cheat": [
+    {
+      "q": "Why run a gateway instead of a client library in each service?",
+      "a": "One gateway gives one place for keys, budgets, routing and logs. A library in each service means changing every service for each new budget or provider switch."
+    },
+    {
+      "q": "What breaks when the gateway goes down?",
+      "a": "Every AI feature stops, because the gateway is a shared failure domain. Mitigate it with several replicas, a pod disruption budget and readiness checks."
+    },
+    {
+      "q": "Which errors should the gateway retry?",
+      "a": "Retry 429, 5xx and timeouts, with capped exponential backoff and full jitter. Never retry 400, 401, 403 or a budget error, because the same request fails again."
+    },
+    {
+      "q": "Why not scale an LLM gateway on CPU?",
+      "a": "The gateway queues requests while CPU stays low, so a CPU rule never reacts. Scale on requests per pod with KEDA, and measure the queueing point on your own version."
+    },
+    {
+      "q": "How do you attribute AI spend to teams reliably?",
+      "a": "Issue one virtual key per team or service with a clear label. Use a versioned price table. A shared key makes the report wrong without any error."
+    },
+    {
+      "q": "Why must each timeout be longer than the one inside it?",
+      "a": "If an outer layer cuts first, the client sees a confusing reset. Streaming keeps the idle timeout from firing during a long generation."
+    },
+    {
+      "q": "How do you run a safe load test of a gateway?",
+      "a": "Use a fake provider with a fixed delay, unique payloads and a separate node group. Ramp users in steps and find the knee where latency starts to rise."
+    }
+  ],
+  "remember": "A gateway holds the keys, sets the limits, and scales on the queue, not on the CPU."
+}

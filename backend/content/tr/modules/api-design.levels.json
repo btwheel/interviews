@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Durum kodlarını seçebilir, kişisel veriyi URL'lerin dışında tutabilir ve bir istemciye, yalnızca yanıta bakarak ne yapması gerektiğini söyleyebilirsin.",
+    "know": [
+      "İstemciler, proxy'ler ve önbellekler gövdeden önce durum kodunu okur; bu yüzden 200 ile gönderilen bir hata, yol boyunca her parça tarafından başarı sayılır.",
+      "Sorgu parametreleri sunucu erişim loglarında, proxy loglarında ve tarayıcı geçmişinde görünür; bu yüzden token'lar ve kişisel veri başlıkta ya da istek gövdesinde olmalıdır.",
+      "201 yanıtı, yeni kaynağı bir Location başlığında adlandırmalıdır; böylece istemci URL'yi tahmin etmeden kaynağı geri okuyabilir.",
+      "405 yanıtı, kaynağın kabul ettiği metotları bir Allow başlığında listelemelidir; böylece istemci dokümantasyonu okumadan kendini düzeltebilir.",
+      "Retry-After taşıyan bir 429 ya da 503 yanıtı, istemciye tekrar denemek için en erken zamanı verir ve istemci kendi tahmini yerine bunu kullanmalıdır."
+    ],
+    "task": "Destek ekibi, proxy loglarında müşteri e-posta adreslerini buluyor. Mobil uygulama, bir hesabı bulmak için GET /customers?email=jane@example.com çağırıyor. Endpoint'i, e-postanın bir URL'de olmayacağı şekilde değiştir; uygulama ekibine ne söyleyeceğini ve logları ne yapacağını belirt.",
+    "strong": "Bir URL, erişim loglarına ve tarayıcı geçmişine yazılır; bu yüzden adres kişisel veri taşımamalı. Aramayı, e-postayı JSON gövdesinde taşıyan POST /customer-searches'e taşırım. Yanıt eşleşen müşteri id'sini döndürür ve sonraki çağrılar bu opak id'yi yolda kullanır. Uygulama ekibi tek bir çağrıyı değiştirir ve yanıt şeklini diğerleri için korur. Loglar için proxy ve erişim loglarının saklama süresine bakar, adresi içeren satırları silerim; çünkü bir kod düzeltmesi eski logları kaldırmaz. Herhangi bir rota sorgu dizisine bir e-posta adresi koyarsa başarısız olan bir test eklerim.",
+    "trap": "E-postayı sorgu dizisinde tutup insanlardan loglamamalarını istemek ya da base64 ile kodlamak; bu da URL'de hâlâ okunabilir."
+  },
+  "mid": {
+    "bar": "İstemciler retry yaptığında, veri değişirken sayfaları okuduğunda ya da birbirlerinin üzerine yazdığında doğru kalan liste, oluşturma ve güncelleme endpoint'leri tasarlarsın.",
+    "know": [
+      "Keyset sayfalama, sıralamayla eşleşen bir sıraya sahip bir index ister, örneğin (created_at, id); aksi halde her sayfa önceki tüm satırları tarar ve sıralar.",
+      "Bir idempotency key çağırana kapsamlı olmalı ve istek gövdesine bağlı olmalıdır: aynı key farklı bir gövdeyle gelirse ilk yanıtı değil 422 dönmelidir.",
+      "Idempotency kaydı, istemcinin en uzun retry takvimini aşmalıdır. Bir kesinti sırasında süresi dolan bir key, retry'ın ikinci bir kayıt oluşturmasına izin verir.",
+      "RFC 7396'da tanımlanan JSON Merge Patch, değeri null olan bir alanı kaldırır; bu yüzden bu biçimle bir istemci bir alanı null yapamaz. JSON Patch yapabilir.",
+      "If-Match ile birlikte güçlü bir ETag, bir oku-değiştir-yaz işlemini koşullu bir yazmaya dönüştürür. Eski bir istemci sessizce üzerine yazmak yerine 412 Precondition Failed alır."
+    ],
+    "task": "Bir profil endpoint'i name, phone ve avatar_url alanlarını kabul ediyor. Mobil istemci her seferinde tüm nesneyi gönderiyor. İki cihaz çevrimdışıyken telefon numarasını değiştiriyor ve sonra senkronize olan, diğerinin değişikliğinin üzerine sessizce yazıyor. Güncelleme yolunu, eski bir yazmanın reddedilmesi ve kullanıcının iki değişikliği de tutması için tasarla.",
+    "strong": "GET /profile'dan bir ETag döndürür ve PATCH'te If-Match isterim. Eski bir ETag'e sahip cihaz 412 Precondition Failed alır ve hiçbir şey değişmez. İstemci sonra güncel profili alır, kendi düzenlediği alanları sunucudakilerle karşılaştırır ve yalnızca kullanıcının değiştirdiği alanları uygular. Yalnızca bu alanları içeren bir PATCH gönderir; böylece dokunulmamış alanlar asla üzerine yazılmaz. Aynı alan iki cihazda da değiştiyse, uygulama iki değeri de gösterip kullanıcıdan seçmesini ister; çünkü sessiz bir kazanan hatanın kendisidir. Merge Patch ile null alanı temizler, bu yüzden istemci null'u yalnızca kullanıcı alanı temizlediğinde gönderir.",
+    "trap": "Telefonun zaman damgasıyla son yazan kazanır yaklaşımını kullanmak ya da kontrol edilecek bir sürüm olmadan nesnenin tamamını bir PUT ile göndermek."
+  },
+  "senior": {
+    "bar": "Halka açık bir sözleşmeyi, göremediğin bir istemciyi bozmadan değiştirirsin ve eski davranışı kaldırmadan önce hâlâ kimin kullandığını ölçersin.",
+    "know": [
+      "Sunduğun bir sıralama ya da filtre her isteğin maliyetini belirler. Yalnızca index'li sıralama anahtarlarına izin ver; aksi halde tek bir sorgu her istemci için tam tarama çalıştırabilir.",
+      "Hız sınırları çağrıları değil maliyeti saymalıdır. Toplu ya da sorgu işlemi tek bir okumanın yüz katı iş yapabilir; bu yüzden sınırlayıcının işlem başına bir maliyeti olmalıdır.",
+      "Bir webhook imzası zaman damgasını ve ham gövdeyi kapsamalıdır ve alıcı tolerans dışındaki bir zaman damgasını reddetmelidir; böylece ele geçirilen bir istek daha sonra tekrar oynatılamaz.",
+      "Bir hata kodu sözleşmenin parçasıdır. İstemciler buna göre dallanır; bu yüzden insufficient_funds'ı yeniden adlandırmak, yeniden adlandırılmış bir alanın ayrıştırmayı bozması gibi retry mantığını bozar.",
+      "Zamanlar ve tutarlar tek bir tel biçimine sahip olmalıdır: UTC'de RFC 3339 zaman damgaları ve bir para birimi koduyla minör birimlerde tam sayılar. Yerel ayara göre biçimlendirilmiş bir sayıyı her istemci farklı okur."
+    ],
+    "task": "Yaklaşık 400 istemcilik bir partner entegrasyonu, offset sayfalarıyla GET /orders kullanıyor. Sıralama sayfalar arasında yinelenen satırlar döndürüyor ve ekibin yeni bir filtreye ihtiyacı var. Orders tablosunda 900 milyon satır var. Önce neyin yayınlanacağına, eski davranışın ne yapacağına ve onu nasıl emekliye ayıracağına karar ver.",
+    "strong": "Düzeltmeyi yeni bir cursor parametresi olarak yayınlarım ve offset sayfalamayı değiştirmem; çünkü mevcut istemciler buna bağlı. Cursor, eşleşen bir index'le desteklenen (created_at, id) üzerinde keyset'tir; böylece her sayfa derinliğe bakılmaksızın aynı maliyeti taşır. Offset biçimi, duyurulmuş bir pencere boyunca Sunset başlığıyla yanıtlarında kalır. Her çağrıda istemci kimliğini ve sayfalama modunu loglarım; böylece 400 istemciden hangilerinin hâlâ offset kullandığını görür ve adlarıyla iletişime geçerim. Yeni filtre yalnızca cursor yolunda yayınlanır; böylece test matrisi ikiye katlanmaz. Offset sayfalamayı yalnızca loglar tam bir pencere boyunca kullanım olmadığını gösterdiğinde kaldırırım.",
+    "trap": "Tek bir sayfalama düzeltmesi için tüm API'yi sürümlendirmek ya da istemci başına kullanım verisi olmadan eski sayfalamayı emekliye ayırmak."
+  },
+  "questions": [
+    {
+      "q": "Bir 201 yanıtı neleri içermeli ve istemci onunla ne yapar?",
+      "level": "junior",
+      "listening": "Aday, bir oluşturma işlemini artık var olan kaynağa kadar takip edebilir.",
+      "answer": "201 Created, sunucunun yeni bir kaynak oluşturduğunu söyler. Yanıt, URL'sini taşıyan bir Location başlığıyla onu adlandırmalıdır ve gövde genellikle temsili içerir; böylece istemci ikinci bir istek yapmadan sunucunun id'sini, varsayılanlarını ve zaman damgalarını alır. İstemci id'yi saklar ve sonraki okuma ve güncellemeler için Location URL'sini kullanır. Gövde yoksa, kaydı bulmanın tek yolu Location başlığıdır. Ayrıca aynı idempotency key ile gelen bir retry'ın ikinci bir kaynak değil aynı 201 ve Location'ı döndürdüğünü kontrol ederim. İlk deneme hâlâ çalışıyorsa sunucu 409 yanıtı verebilir ya da bekleyebilir; bu yüzden istemcinin iki durum için de bir planı olmalıdır.",
+      "followups": [
+        "Uzun süren bir iş için 202 Accepted yanıtı ne döndürmeli?",
+        "Saklanan sonucu bulan yeniden denenen bir oluşturma 201 mi yoksa 200 mü döndürmeli?"
+      ],
+      "redflags": [
+        "Location başlığını yok sayar",
+        "Sonucu düşünmeden her başarılı çağrıda 200 döndürür"
+      ]
+    },
+    {
+      "q": "İstemci gövdeyi okusa bile, gövdesinde hata olan bir 200 yanıtı neden bir sorundur?",
+      "level": "junior",
+      "listening": "Aday, ara katmanların ve izlemenin önce durum kodunu okuduğunu bilir.",
+      "answer": "İstemci gövdeyi okur, ama yolun diğer birçok parçası yalnızca durum kodunu okur. Retry ara yazılımları, önbellekler, izleme ve yük dengeleyiciler 200'ü başarı sayar. Bir önbellek hatayı normal bir cevap olarak saklayabilir ve 5xx yanıtlarına dayanan bir uyarı hiç tetiklenmez; böylece bir kesinti panoda sağlıklı görünür. Durum kodu ortak sinyaldir, gövde ise ayrıntıdır. İstemci hatası için 4xx, sunucu arızası için 5xx dönerim ve her rotada aynı hata gövdesi biçimini tutarım. Her hata durumu için bir test önce durum kodunu, sonra gövdeyi doğrular.",
+      "followups": [
+        "İş kuralını bozan geçerli bir istek için hangi durum kodunu kullanırsın?",
+        "503 olması gereken ama 500 olarak dönen bir arızayı nasıl ele alırsın?"
+      ],
+      "redflags": [
+        "Her tüketici için gövdenin yeterli olduğunu söyler",
+        "İstemci hatalarından kaçınmak için 200 döndürür"
+      ]
+    }
+  ]
+}

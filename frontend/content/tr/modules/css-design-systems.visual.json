@@ -1,0 +1,100 @@
+{
+  "oneLine": "Bir design system, ekiplerin yeniden kullandığı token'lar, layer'lar ve container query'ler olarak sunulan, paylaşılan stil kararlarıdır.",
+  "know": [
+    "Bir token, birincil bir eylemin rengi gibi bir kararı adlandırır.",
+    "Cascade layer'lar, specificity'leri ne olursa olsun kural gruplarını bütün olarak sıralar.",
+    "Layer'a alınmamış stiller, tanımlanmış her layer'ı geçer.",
+    "Bir container query, viewport'u değil, bir üst elemanın boyutunu okur."
+  ],
+  "learn": [
+    "Ham değerleri tek bir token dosyasında tut ve semantic token'lara referans ver.",
+    "Layer sırasını, component stillerinden önce tanımla.",
+    "Küçülmesi gereken bir flex öğesine min-width sıfır ver.",
+    "Yeniden adlandırılan bir token'ı bir sürüm boyunca alias olarak yaşat."
+  ],
+  "why": {
+    "problem": "Üç ekip aynı kart stillerini kopyalıyor ve her kopya sapıyor. Bir tema değişikliği, o zaman birkaç yerde yüzlerce selector'ü düzenlemek anlamına gelir.",
+    "fix": "Kart yalnızca semantic token'ları okur; tema tek bir koyu kapsamda değişir. Vendor CSS kendi layer'ında durur; bu yüzden ekibin override'ları yine kazanır.",
+    "useWhen": [
+      "Component'leri birkaç üründe paylaşmak",
+      "Mevcut bir siteye koyu tema eklemek",
+      "Ham renk ekleyen bir pull request'i incelemek",
+      "Tüketicileri bozmadan bir token'ı deprecate etmek"
+    ]
+  },
+  "flow": {
+    "title": "Karardan component'e",
+    "steps": [
+      {
+        "label": "Ham değer",
+        "note": "Bir hex rengi ya da piksel boyutu yalnızca değeri adlandırır",
+        "icon": "doc"
+      },
+      {
+        "label": "Semantic token",
+        "note": "Bir amacın adı, örneğin eylem rengi",
+        "icon": "branch"
+      },
+      {
+        "label": "Layer sırası",
+        "note": "Tanımlanan layer'lar hangi kural grubunun kazanacağına karar verir",
+        "icon": "code"
+      },
+      {
+        "label": "Component",
+        "note": "Semantic token'ları okur ve kendi container'ına uyum sağlar",
+        "icon": "app"
+      },
+      {
+        "label": "Görsel test",
+        "note": "Paylaşılan component'i her temada ve genişlikte render eder",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Component'ler semantic token'ları okumalı, asla ham değerleri değil; böylece tek bir tema değişikliği tek bir kapsamı düzenler.",
+  "cheat": [
+    {
+      "q": "Ham değerler ve semantic token'lar neden ayrı tutulur?",
+      "a": "Ham değerler bir rengin ne olduğunu söyler, semantic token'lar ise ne için kullanıldığını. Component'ler yalnızca semantic katmanı okur; bu yüzden bir tema değişikliği her selector'ü değil tek bir kapsamı düzenler. Ayrıca bir ekibin component'lere dokunmadan paleti yeniden ayarlamasına izin verir."
+    },
+    {
+      "q": "Cascade hangi kuralın kazanacağına nasıl karar verir?",
+      "a": "Önce origin ve önem derecesini, sonra layer'ları, sonra specificity'yi, en son sırayı karşılaştırır. Layer'a alınmamış stiller tanımlanmış her layer'ı geçer; bu yüzden başıboş bir stylesheet tüm sistemi ezebilir. Daha sonraki bir layer, selector'ü daha az specific olsa bile önceki bir layer'ı geçer."
+    },
+    {
+      "q": "Bir container query ne zaman doğru araçtır?",
+      "a": "Bir component, dar bir kenar çubuğu ve geniş bir sütun gibi farklı genişliklerde göründüğünde ve kendi kutusuna uyum sağlaması gerektiğinde. Bir viewport media query her iki yerde de aynı düzeni verir. Container bir üst eleman olmalıdır; çünkü bir eleman kendi boyutunu sorgulayamaz."
+    },
+    {
+      "q": "Ekipleri bozmadan bir token'ı nasıl emekliye ayırırsın?",
+      "a": "Eski adı bir sürüm boyunca alias olarak tutarım, deprecated olarak işaretlerim ve kullanımları yeniden adlandıran bir codemod yayınlarım. Bir token'ı yeniden adlandırmak minor bir sürümde breaking change'dir; bu yüzden alias tüketicilere zaman tanır. Paylaşılan component'lerdeki görsel regresyon testleri her sapmayı gösterir."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "\"Smart\" design patterns with container queries",
+      "url": "https://www.youtube.com/watch?v=DHj7JhH8ins",
+      "source": "Kevin Powell",
+      "why": "Kevin Powell, container query'lerle kurulan layout örüntüleri üzerine. Component'in kendi kutusuna uyum sağladığı adıma uyuyor.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "@layer",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer",
+      "source": "MDN Web Docs",
+      "why": "Cascade layer'ları ve sıralarını tanımlamak için referans. Bir design system için layer sırası belirlemeden önce oku.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "@container",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container",
+      "source": "MDN Web Docs",
+      "why": "Container query'ler için referans; kutularına uyum sağlayan component'ler için araç.",
+      "level": "deeper"
+    }
+  ]
+}

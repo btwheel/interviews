@@ -1,0 +1,101 @@
+{
+  "oneLine": "Önce saldırıyı ve sink'i adlandırırsın, sonra kontrolü: kaçışlama, bir CSP, SameSite çerezleri ya da PKCE.",
+  "know": [
+    "XSS, güvenilmeyen verinin markup ya da kod olarak ayrıştıran bir sink'e ulaştığı yerde oluşur.",
+    "localStorage'daki bir token, origin'deki her betik tarafından okunabilir.",
+    "CSRF, kullanıcının yapmak istemediği bir isteği gönderir.",
+    "CORS, bir sayfanın neyi okuyabileceğini kontrol eder, sunucunun neyi çalıştıracağını değil."
+  ],
+  "learn": [
+    "textContent ya da framework kaçışlamasını kullan ve kullanıcı verisiyle innerHTML'den kaçın.",
+    "Yeni bir CSP'yi zorlamadan önce yalnızca rapor modunda yayına al.",
+    "Her postMessage dinleyicisinde event.origin'i kontrol et.",
+    "Tarayıcı OAuth istemcisi için implicit akış yerine PKCE kullan.",
+    "Bağımlılıkları bir lockfile'dan npm ci ile kur."
+  ],
+  "why": {
+    "problem": "Bir yorum alanı kullanıcı metnini innerHTML ile yazıyor. Bir yorum, onerror işleyicisi olan bir resim içeriyor ve işleyici her ziyaretçide çalışıyor.",
+    "fix": "Alan textContent ayarlar, bu yüzden tarayıcı metni metin olarak gösterir. Nonce'lu bir CSP, ikinci savunma katmanı olarak enjekte edilmiş her satır içi betiği engeller.",
+    "useWhen": [
+      "HTML olarak gösterilen kullanıcı girdisini incelemek",
+      "Oturum token'ının nerede saklanacağını seçmek",
+      "Bir Content Security Policy yazmak",
+      "Üçüncü taraf bir betik ya da tag manager eklemek"
+    ]
+  },
+  "flow": {
+    "title": "Katmanlı tarayıcı savunması",
+    "steps": [
+      {
+        "label": "Girdi",
+        "note": "Güvenilmeyen veri bir kullanıcıdan, bir URL'den ya da üçüncü taraftan gelir",
+        "icon": "user"
+      },
+      {
+        "label": "Sink",
+        "note": "innerHTML, href ya da eval metni markup'a ya da koda dönüştürür",
+        "icon": "alert"
+      },
+      {
+        "label": "Kaçış",
+        "note": "textContent ve framework kaçışlaması değeri metin olarak tutar",
+        "icon": "code"
+      },
+      {
+        "label": "Politika",
+        "note": "Bir CSP, sayfanın hangi betik ve çerçeveleri kullanabileceğini sınırlar",
+        "icon": "lock"
+      },
+      {
+        "label": "Çerezler",
+        "note": "SameSite ve HttpOnly, oturumu kimin gönderebileceğini ya da okuyabileceğini sınırlar",
+        "icon": "server"
+      }
+    ]
+  },
+  "remember": "Güvenilmeyen veriyi sink'te kaçışla, sonra CSP ve çerez kurallarını katman olarak ekle. Hiçbir zaman tek savunma olarak yalnızca bunlara güvenme.",
+  "cheat": [
+    {
+      "q": "Bir tarayıcı uygulamasında oturum token'ını nerede saklamalısın ve neden?",
+      "a": "SameSite'lı bir HttpOnly çerez benim varsayılanım, çünkü JavaScript onu okuyamaz ve tarayıcılar onu yalnızca politikanın izin verdiği yerde gönderir. localStorage'daki bir token, origin'deki her betik tarafından okunabilir, bu yüzden tek bir XSS onu sızdırır. Bunun bedeli, isteklerde CSRF savunmasına ihtiyaç duymamdır."
+    },
+    {
+      "q": "Bir Content Security Policy neye karşı korur, neye karşı korumaz?",
+      "a": "Bir CSP, sayfanın yükleyebileceği betik, stil ve çerçeveleri sınırlar, bu yüzden enjekte edilmiş satır içi betik ve bilinmeyen host'lar başarısız olur. Veriyi temizlemez ve kendi güvendiğin kodundaki bir hatayı düzeltmez. Önce yalnızca rapor modunda yayına alır, sonra zorlarım."
+    },
+    {
+      "q": "Tarayıcıdaki bir OAuth istemcisi token'ları güvenli şekilde nasıl alır?",
+      "a": "PKCE ile yetkilendirme kodu akışını kullanırım, böylece token takasını başlatan istemciyi kanıtlar. Implicit akış tarayıcı istemcileri için artık önerilmez. Token'ları localStorage'ın dışında tutarım."
+    },
+    {
+      "q": "Siteler arası istek sahteciliğine karşı nasıl savunursun?",
+      "a": "Siteler arası bir istek kullanıcının çerezlerini taşır, bu yüzden oturum çerezine SameSite koyarım, bu da çoğu siteler arası gönderimi durdurur. Durum değiştiren istekler için ayrıca diğer sitenin okuyamadığı bir token ya da basit bir formun gönderemeyeceği özel bir başlık isterim."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Cracking Websites with Cross Site Scripting - Computerphile",
+      "url": "https://www.youtube.com/watch?v=L5l9lSnNMxg",
+      "source": "Computerphile",
+      "why": "Bu modülün başladığı saldırı olan siteler arası betik çalıştırmanın nasıl işlediğini açıklar.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Content Security Policy (CSP)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
+      "source": "MDN Web Docs",
+      "why": "Politika direktiflerini ve bir politika yazarken test için kullanılan yalnızca rapor modunu kapsar.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Her çıktı bağlamını ve her biri için kaçış kuralını listeler. Bir sink'i kontrol etmek için kullan.",
+      "level": "deeper"
+    }
+  ]
+}

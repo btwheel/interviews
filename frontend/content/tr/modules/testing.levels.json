@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Her öğe için doğru sorguyu seçersin, davranış bozulunca başarısız olan bir test yazarsın ve paketin sessizce olması gerekenden az çalışmasını engellersin.",
+    "know": [
+      "`screen.getByRole('button', { name: 'Save' })` hiçbir eşleşme yoksa ve iki öğe eşleşirse hata fırlatır. Yani belirsiz bir sorgu, ilk öğeyi seçmek yerine yüksek sesle başarısız olur.",
+      "`queryBy...` eşleşme yoksa null döndürür ve bir öğenin olmadığını doğrulamak içindir. `getBy...` hata fırlatır, bu yüzden doğru yokluk kontrolü `expect(screen.queryByText(msg)).not.toBeInTheDocument()` şeklindedir.",
+      "Bir test dosyasında kalmış bir `.only`, harness'in çalıştırmadaki diğer tüm testleri atlamasına yol açar. Böylece paketin çoğu hiç çalışmamışken CI yeşil görünebilir.",
+      "`beforeEach`, bulunduğu blokta her testten önce çalışır, bu yüzden oradaki kurulum tekrarlanır. `beforeAll` bir kez çalışır, bu yüzden orada paylaşılan veriyi değiştiren bir test sonraki her testi etkiler.",
+      "Vitest ve Jest, test dosyalarını varsayılan olarak paralel worker'larda çalıştırır. Bu yüzden aynı dosyaya ya da porta yazan iki dosya tek başına geçebilir, ama CI'da birlikte başarısız olabilir."
+    ],
+    "task": "Bir checkout testi Pay'e tıklar, sonra 'Order placed' metnini bekler. Yerelde geçer. CI'da aynı satırda başarısız olur ve log, düğmenin iki kez bulunduğunu, bir kez de gizli bir dialog içinde olduğunu gösterir.",
+    "strong": "Sorgu iki düğme buldu ve test ilkine tıkladı. Bu, gizli olan düğme olabilir. Sorguyu açık dialoga kapsarım, `within(dialog)` ya da dialog adıyla bir role sorgusu kullanarak, böylece yalnızca görünür kontrol eşleşir. Öğeyi `getByRole` ile kontrol ederim, çünkü gizli öğeler role sorgularından varsayılan olarak hariç tutulur. Sonra tıklamadan önce dialogun açık olduğunu doğrulayan bir assertion eklerim. Testi tek başına ve tüm paketle çalıştırırım, iki durumda da geçtiğinden emin olmak için, ve dosyada kalmış bir `.only` var mı diye bakarım.",
+    "trap": "Sabit bir bekleme ya da `getAllByRole(...)[0]` gibi bir indeks eklemek. Bu, belirsizliği gizler ve testin yanlış kontrole tıklamaya devam etmesine yol açar."
+  },
+  "mid": {
+    "bar": "Tek bir özellik için test seviyelerini planlarsın, ağ sınırında mock'larsın ve her testin, kullanıcının fark edebileceği bir davranışı kanıtlamasını sağlarsın.",
+    "know": [
+      "Playwright'ın `page.clock` API'si tarayıcı saatini kontrol eder. Bu yüzden 30 dakikalık bir oturum zaman aşımı testi, beklemeden zamanı ileri alabilir.",
+      "`test.describe.configure({ mode: 'serial' })`, bir gruptaki testleri sırayla çalıştırır ve ilk hatadan sonra kalanları atlar. Böylece bağımlı bir akış, birbirinden alakasız hataların zincirini üretmez.",
+      "Playwright'ın `trace: 'on-first-retry'` ayarı yalnızca bir test tekrar denendiğinde trace kaydeder. Böylece kararsız bir test, her çalıştırmayı izlemenin maliyeti olmadan CI'da bir trace bırakır.",
+      "Mock Service Worker'ın `http.get`'i metodu ve yolu eşleştirir, `HttpResponse.json` gövdeyi oluşturur. Tek bir handler dosyası aynı mock'u hem testlere hem yerel bir dev sunucusuna sunabilir.",
+      "Stryker bir mutation skoru raporlar. Bu, en az bir testin öldürdüğü mutant'ların oranıdır. Skor, mantık değiştiğinde testlerin başarısız olup olmadığını gösterir, satır kapsamının göstermediği bir şeyi."
+    ],
+    "task": "Checkout'ta yeni bir indirim kodu alanı testlere ihtiyaç duyar. Kodlar 6 ila 12 harfli, büyük küçük harf duyarsız. Süresi dolmuş bir kod HTTP 410 döndürür. Bir kod hesap başına bir kez kullanılabilir ve sunucu ikinci kullanımı 409 ile reddeder.",
+    "strong": "Riski seviyeye göre bölerim. Kodu normalize etmek, yani kırpmak ve küçük harfe çevirmek saf mantıktır, bu yüzden 5, 6, 12 ve 13 uzunluklarındaki uç durumları kapsayan bir unit testi yazılır. 410 ve 409 için alanın hata mesajları component durumlarıdır, bu yüzden mock'lanmış ağla çalışan bir component testi her durum kodunu döndürür ve görünür metni ile duyurulan hatayı kontrol eder. Gerçek bir sepetten sipariş sayfasına giden mutlu yolu tek bir uçtan uca test kapsar, çünkü sayfaları ve gerçek backend'i geçer. Bir contract testi, mock'un 410 ve 409 gövdelerinin sunucu şemasıyla eşleştiğini kontrol eder, böylece mock'lar sapamaz.",
+    "trap": "Her kural için bir uçtan uca test yazmak. Bu çalıştırması dakikalar sürer ve yine de ekran okuyucunun duyurması gereken hata mesajını kaçırır."
+  },
+  "senior": {
+    "bar": "Kararsızlığı ve paket hızını ölçülebilir özellikler olarak ele alırsın ve kırmızı bir sonucun neyi engellemesi gerektiğine ve bunu kimin düzelteceğine karar verirsin.",
+    "know": [
+      "`npx playwright test --repeat-each 20` bir testi yirmi kez çalıştırır. Böylece birleştirmeden önce yük altında başarısız olup olmadığını görürsün. Yirmide bir başarısız olan yeni bir test geçmiş değil, kararsız bir testtir.",
+      "Pact contract testleri, tüketicinin beklentilerini yazmasına ve sağlayıcının bunları doğrulamasına izin verir. Bir tüketiciyi bozan şema değişikliği, üretime ulaşmadan sağlayıcının build'ini başarısız kılar.",
+      "`--shard=1/4`, tek bir Playwright çalıştırmasını makinelere böler. Her shard'ın blob raporları tek bir rapora birleşir, böylece bir shard'ın çalıştırdığı testleri atmadan duvar saati süresi düşer.",
+      "Paylaşılan bir component'in görsel farkı, her story'yi birkaç kap genişliğinde ve iki renk şemasında render etmelidir, çünkü 320 px'te kesilmiş bir etiket varsayılan genişlikte görünmez.",
+      "Karantina listesinin bir sahibi ve bir bitiş tarihi olmalı. Bunlar olmazsa karantinadaki testler, kimsenin çalıştırmadığı ya da izlemediği ikinci bir pakete dönüşür."
+    ],
+    "task": "Uçtan uca paket 640 test içerir ve CI'da 52 dakika sürer. Çalıştırmaların yaklaşık beşte biri ödeme adımında timeout ile başarısız olur. Ödeme sağlayıcısının sandbox'ı hesap başına saniyede 10 isteğe izin veriyor ve paket tüm worker'lar için tek bir hesap kullanıyor.",
+    "strong": "Saate değil nedene bakarak başlarım. Ortak bir hesabı paylaşan tüm worker'lardaki ödeme adımı timeout'ları sağlayıcının hız sınırına işaret ediyor, bu yüzden ilk değişiklik shard başına bir sandbox hesabıdır. Sonra yalnızca bir sonuca ihtiyaç duyan testler için ödeme sağlayıcısının yanıtları ağ sınırında mock'lanır ve bir contract testi mock'u her gece sağlayıcının şemasına karşı kontrol eder. Gerçek ödeme akışı tek bir uçtan uca test olarak kalır. Paketi blob raporlarıyla dört makineye bölerim ve her yeni testi birleştirmeden önce `--repeat-each` ile çalıştırırım. Haftalık kararsızlık oranını ve çalıştırma süresini raporlarım. Contract testi gerçek bir değişikliği kaçırırsa mock seçimini geri alırım.",
+    "trap": "Her teste retry eklemek. Bu, hız sınırını gizler, çalıştırma süresini iki katına çıkarır ve gerçek nedeni olduğu yerde bırakır."
+  },
+  "questions": [
+    {
+      "q": "await user.click, fireEvent.click'in yapmadığı neyi yapar?",
+      "level": "junior",
+      "listening": "Aday, user-event'in tek bir olay değil, bir kişinin ürettiği dizilimi simüle ettiğini bilir.",
+      "answer": "`fireEvent.click`, öğe üzerinde tek bir click olayı gönderir ve başka hiçbir şey yapmaz. Gerçek bir tıklama bir dizidir: imleç öğenin üstüne gelir, basılır, odak öğeye geçer ve sonra click tetiklenir. user-event'in `user.click`'i bu diziyi çalıştırır, böylece odak değişiklikleri ve odağa ya da imleç olaylarına bağlı işleyiciler bir kişi için olduğu gibi çalışır. Adımlar arasında da bekler, bu da component'in güncellenmesine izin verir. Bu yüzden etkileşimler için user-event kullanır, fireEvent'i nadir olaylara ayırırım. fireEvent ile bir input üzerinde test geçebilir, ama odak ve klavye davranışı bozuk kalabilir.",
+      "followups": [
+        "Zaten metin içeren bir alanda user.type ne yapar?",
+        "Yine de fireEvent'i ne zaman seçersin?"
+      ],
+      "redflags": [
+        "İkisinin aynı olduğunu söyler ve her yerde fireEvent kullanır",
+        "Tek bir olayın kaçırdığı bir davranışı adlandıramaz"
+      ]
+    },
+    {
+      "q": "Kararsız bir testi silmek mi yoksa tutmak mı gerektiğine nasıl karar verirsin?",
+      "level": "senior",
+      "listening": "Aday kararsızlığı ölçer, nedenini bulur ve bir sahip ile bir çıkış tarihi belirler, testi silmez ya da görmezden gelmez.",
+      "answer": "Önce ölçerim. Testi CI ile aynı yük altında repeat-each ile çalıştırır ve ne sıklıkla başarısız olduğunu ve hatanın ne olduğunu kaydederim. Aynı assertion'da başarısız olan bir test gerçek bir kusur ya da test hatasıdır, nedenini düzeltirim. Timeout ya da yarış, yanlış bir şeyi beklemeye işaret eder, bunu sabit bekleme yerine görünür bir koşulla düzeltirim. Nedeni ekibimin dışındaysa, örneğin üçüncü taraf bir sandbox, testi bir etiket, bir sahip ve yaklaşık iki haftalık bir tarihle karantinaya alırım. Bir testi yalnızca başka bir testin zaten kapsadığı bir davranışı kapsıyorsa silerim ve bunu yazarım. Kararsız bir testi nedensiz silmek bir sinyali yok eder ve ekibe kırmızı build'lerin göz ardı edilebileceğini söyler.",
+      "followups": [
+        "Bir yarışı, üründeki gerçek aralıklı bir hatadan nasıl ayırt edersin?",
+        "Karantina etiketine ne koyarsın?"
+      ],
+      "redflags": [
+        "Yeşil bir build almak için kararsız testleri siler",
+        "Test geçene kadar yeniden dener ve bunu düzeltildi sayar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "plan-and-decompose",
+  "summary": "Belirsiz bir isteği, kabul kriterleri olan bir spec'e dönüştürmek ve ilerlemeden önce kontrol ettiğin küçük adımlarla çalışmak.",
+  "signal": "Çıktı istemeden önce tamamlanmayı tanımlayan soruları sorarsın ve işi her biri kontrol edilebilecek adımlara bölersin.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "Bir spec, çıktı yazılmadan önce hedefi, kitleyi, kapsamı, kapsam dışı maddeleri ve kabul kriterlerini adlandırır.",
+      "Kabul kriterleri evet ya da hayır testleridir, örneğin 'her rakamın adlandırılmış bir kaynak satırı var'; 'iyi bir plan' gibi açıklamalar değildir.",
+      "İsteğde bilinmeyenler varsa modelden önce soru sormasını istemek zaman kazandırır; istek zaten netse zaman kaybettirir.",
+      "Bir plan, her biri bir kontrol içeren adımlardan oluşur; böylece bir hata uzun bir çıktının sonunda değil, bir adım sonra görünür.",
+      "Spec'e dayalı çalışmada spec bir dosyada tutulur; böylece her yeni oturum bir özetin özeti yerine aynı tanımla başlar."
+    ],
+    "explain": [
+      "Yanlış bir erken seçime dayanan bitmiş bir çıktıyı incelemek yerine bir planı incelemek neden çok daha az maliyetlidir.",
+      "Bir adımın boyutu nasıl ayarlanır: bir adım, birkaç dakikada incelenebilecek tek bir şey üretmelidir.",
+      "Bir adımın ne zaman modele devredileceği ve ne zaman sen yapacağın; bu, riske ve sonucu değerlendirme becerine bağlıdır.",
+      "Bir spec çalışma sırasında nasıl kayar ve her değişiklik görünür bir karar olarak nasıl kaydedilir."
+    ],
+    "lookup": [
+      "Belirli bir aracın beklediği spec dosyası biçimi; bu biçim araçlar arasında değişir.",
+      "Bir kodlama agent'ının bir kontrol gerektirmeden ne kadar süre çalışabileceği; bu ürüne göre değişir.",
+      "Her ürünün sunduğu planlama özellikleri ve bunların adları.",
+      "Her planlama modunun varsayılan bütçesi ya da sınırı."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Spec'e dayalı geliştirme",
+      "why": "Bir agent'ın planlayabileceği bir spec yazmak için somut bir araç seti; kopyalayabileceğin bir örnekle birlikte.",
+      "url": "https://github.com/github/spec-kit",
+      "source": "GitHub"
+    },
+    {
+      "topic": "Planlama ve inceleme için agent skill'leri",
+      "why": "Deneyimli uygulayıcıların bir agent için planlama talimatlarını ve kontrol noktalarını nasıl yazdığını gösterir.",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "spec",
+      "meaning": "Bir iş parçası için hedefin, kapsamın, kısıtların ve kabul kriterlerinin yazılı tanımı.",
+      "say": "Plan istemeden önce, bütçesi ve yanıtlaması gereken üç soru olan bir sayfalık bir spec yazdım."
+    },
+    {
+      "term": "acceptance criteria",
+      "meaning": "Çıktının spec'i karşılayıp karşılamadığına karar veren evet ya da hayır testleri.",
+      "say": "Kabul kriterlerinden biri, her rolün bir başlangıç ayı olması; bunu herkes saniyeler içinde kontrol edebilir."
+    },
+    {
+      "term": "scope",
+      "meaning": "Görevin içine dahil olan iş.",
+      "say": "Planın genel bir veri stratejisine dönüşmemesi için kapsamı üç veri sorusuyla sınırladım."
+    },
+    {
+      "term": "out of scope",
+      "meaning": "Görevin açıkça dışarıda bıraktığı işler; böylece kapsam içeri sızmaz.",
+      "say": "Kapsam dışı: maaşlar ve ofis alanı; bunları finans ayrı bir incelemede ele alır."
+    },
+    {
+      "term": "decomposition",
+      "meaning": "Büyük bir görevi, her biri yapılıp kontrol edilebilecek daha küçük adımlara bölmek.",
+      "say": "Planı altı adıma böldüm; her adım, on beş dakikada çalıştırabileceğim bir kontrolle biter."
+    },
+    {
+      "term": "checkpoint",
+      "meaning": "Bir sonraki adım başlamadan önce işin inceleme için durduğu bir nokta.",
+      "say": "Veri kaynaklarından sonra bir kontrol noktası koydum, çünkü yanlış bir sorumlu, sonrasındaki her şeyi geçersiz kılardı."
+    },
+    {
+      "term": "assumption",
+      "meaning": "Planın dayandığı, henüz kimsenin doğrulamadığı bir gerçek.",
+      "say": "İşe alım süresini bir varsayım olarak işaretledim, böylece direktör hangi rakamların kontrol edilmesi gerektiğini bilir."
+    },
+    {
+      "term": "definition of done",
+      "meaning": "Bir iş parçasının ne zaman bittiğine dair ortak tanım.",
+      "say": "Bizim tamamlanma tanımımız, iyi okunan bir belge değil, her rakamı kaynaklı onaylı bir plandır."
+    },
+    {
+      "term": "delegation",
+      "meaning": "Bir görevi modele ya da başka bir kişiye, sonuç için net bir kontrolle devretmek.",
+      "say": "Özetin ilk taslağını devrediyorum, ama insan kararlarını kendim tutuyorum."
+    },
+    {
+      "term": "plan mode",
+      "meaning": "Bir kodlama agent'ının dosyaları değiştirmeden önce onay için bir plan önerdiği mod.",
+      "say": "Agent depoya dokunmadan önce adımları okuyabileyim diye plan modunu kullandım."
+    }
+  ],
+  "ai": {
+    "scenario": "Orta ölçekli bir şirkette yeni bir analitik ekibi için işe alım planı hazırlamalısın. Direktörünün isteği tek satır: 'Bir analitik ekibine ihtiyacımız var.'",
+    "context": [
+      "Sabit yıllık bütçe tavanı ve onaylandığı tarih",
+      "Ekibin ilk yılında yanıtlaması gereken iş soruları",
+      "Mevcut araçlar ve veri kaynakları, adlarıyla",
+      "Kısıtlar, örneğin yalnızca mevcut bölgede işe alım ve iki rolün iç transferle doldurulması",
+      "Tamamlanmanın görünümü: direktörün finansa götürebileceği onaylı bir plan"
+    ],
+    "weak": "Bir analitik ekibi için plan yaz.",
+    "strong": "Hiçbir şey yazmadan önce, planı değiştirecek en fazla beş soru sor. Cevaplarımı bekle.\n\nSonra birinci yıl analitik ekibi için bir planlama spec'i üret. Yalnızca şu gerçekleri kullan: yıllık sabit bütçe tavanı 600.000 para birimimizle; yalnızca mevcut bölgede işe alım; iki rol iç transferle doldurulacak; ekip üç soruyu yanıtlamalı: müşteri kaybını ne yönlendiriyor, fiyatlara ne kadar duyarlıyız ve pazarlama harcaması ne getiriyor.\n\nSpec şunları içermeli: kapsam, kapsam dışı, her rolün sayısı ve başlangıç ayı, her veri kaynağının sorumlusu ve kabul kriterleri evet ya da hayır testi olarak yazılmış hâlde.\n\nSpec'ten sonra en fazla altı adımlık bir plan ver. Her adım, benim on beş dakikadan kısa sürede kontrol edebileceğim bir kontrolle bitmeli ve hangi adımın benim kararımı gerektirdiğini belirt.\n\nBütçenin desteklediğinin ötesinde maaş ya da kadro uydurma. Her tahmini ASSUMPTION olarak işaretle.",
+    "why": [
+      "Önce soru sormak, modelin bütçeyi ve bölgeyi tahmin etmesini durdurur.",
+      "Yalnızca bu gerçekleri ve açıkça verilen kapsam dışı listesini kullanmak, planın büyümesini engeller.",
+      "On beş dakikadan kısa bir kontrol, her adımı kontrol edebileceğin kadar küçük tutar.",
+      "ASSUMPTION kuralı, sana söylenen şeyi modelin eklediğinden ayırır."
+    ],
+    "checks": [
+      "Modelin yazmadan önce soru sorması gerekip gerekmediğini söyledin mi?",
+      "Kullanması gereken gerçekleri listeledin mi, ve yalnızca onları mı?",
+      "Kapsamı ve kapsam dışını tanımladın mı?",
+      "Kabul kriterlerini evet ya da hayır testi olarak yazmasını istedin mi?",
+      "Adım sayısını sınırladın mı?",
+      "Uydurulan rakamların nasıl işaretleneceğini söyledin mi?"
+    ],
+    "verify": [
+      "Her kabul kriterini bütçeye ve soruların cevaplarına karşı kontrol et.",
+      "Her kadro rakamının, verdiğin bir gerçeğe bağlandığını doğrula.",
+      "Birinci adımı çalıştır, kontrolünü tamamla, sonra devam edip etmeyeceğine karar ver.",
+      "Ayrıntı yazılmadan önce direktörden kapsam paragrafını onaylamasını iste."
+    ],
+    "human": [
+      "Kimin işe alınacağı ve hangi iç transferlerin adil olduğu. İnsan kararları sende kalır.",
+      "Bütçenin çeyreklere nasıl bölüneceği; bu, senin bildiğin ama modelin bilmediği finans kurallarına bağlıdır.",
+      "Üç sorunun bu iş için doğru sorular olup olmadığı."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir agent'ın planlayabileceği bir spec nasıl yazılır",
+      "how": "README'yi ve örnek spec'i oku, sonra kendi görevlerinden birini bu biçimde yeniden yaz.",
+      "url": "https://github.com/github/spec-kit",
+      "source": "GitHub"
+    },
+    {
+      "need": "Planlamanın günlük agent işine nasıl uyduğu",
+      "how": "En iyi uygulamalar sayfasını oku ve değişikliklerden önce planlama bölümünü bul.",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "Planlama ve inceleme için pratik beceriler",
+      "how": "Bir skill dosyası aç; kontrol noktalarını ve onayın nasıl istendiğini not et.",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir paydaş cuma gününe kadar bir pano istiyor. Bir şey yapmaya başlamadan önce ne yaparsın?",
+      "level": "junior",
+      "listening": "Yapmaya başlamadan önce isteği bir spec'e dönüştürürsün.",
+      "answer": "Panonun hangi kararı destekleyeceğini, kimin kullanacağını ve ne sıklıkla kullanacağını soruyorum. Sonra neyin tamamlanmış sayılacağını soruyorum: hangi metrikler, hangi filtreler ve hangi verinin güvenilir olduğu. Bunları kapsam ve kapsam dışıyla kısa bir spec'e yazarım, böylece paydaş neyin dışarıda kaldığını görür. Önce veri kaynaklarını kontrol ederim, çünkü kimsenin güvenmediği bir kaynak üzerine kurulan pano boşa emektir. Sonra işi veri modeli, bir grafik ve gerisi gibi adımlara bölerim ve devam etmeden önce her adımı gözden geçiririm. Bedeli başta kısa bir gecikmedir. Bu, yanlış soruyu yanıtlayan bir panoyu yeniden yapmaktan daha ucuzdur.",
+      "followups": [
+        "Paydaş panoyu kimin kullanacağını söyleyemezse ne yaparsın?",
+        "İnşa sırasında büyüyen bir isteği nasıl ele alırsın?"
+      ],
+      "redflags": [
+        "Tamamlanmanın ne olduğu tanımlanmadan inşaya başlar.",
+        "İsteği yazıldığı haliyle tamamlanmış sayar."
+      ]
+    },
+    {
+      "q": "Bir görevi kendin yapmak, bir agent'a devretmekten ne zaman daha iyidir?",
+      "level": "mid",
+      "listening": "Riski ve sonucu değerlendirme becerini tartarsın.",
+      "answer": "Karar hassas olduğunda, geri almak zor olduğunda ya da değerlendirilen şey muhakemem olduğunda işi kendim yaparım. İşe alım kararları, bir tedarikçiye yapılan taahhüt ve bir hukuki yorum bu gruba girer. Çalışma tekrarlanabilir, kolay kontrol edilebilir ve geri alınabilir olduğunda devrederim; örneğin bir özetin ilk taslağı, doğrulanacak bir kaynak listesi ya da yeniden biçimlendirilecek bir tablo. Kullandığım test basittir: işi yeniden yapmadan sonucun yanlış olup olmadığını anlayabilir miyim? Anlayabiliyorsam devretmek ucuzdur. Anlayamıyorsam görevi kendimde tutarım ya da önce bunu mümkün kılacak kontrolü kurarım. Bedeli şudur: devretmek, yalnızca inceleme hızlıysa zaman kazandırır.",
+      "followups": [
+        "Devrettiğin bir görevi ve kullandığın kontrolü örnekle anlat.",
+        "Bir agent'ı görev ortasında hangi işaretler durdurmaya yetecek?"
+      ],
+      "redflags": [
+        "En yüksek riski taşıyan kararları devreder.",
+        "Çıktıyı nasıl kontrol edeceğini tarif edemez."
+      ]
+    },
+    {
+      "q": "Bir agent bir saattir çok adımlı bir görev üzerinde çalışıyor ve çıktı yanlış görünüyor. Nasıl toparlanırsın?",
+      "level": "senior",
+      "listening": "Görünen son belirtiyi değil, ilk yanlış adımı bulursun.",
+      "answer": "Çalışmayı durdurur, planı ve çıktıları ilk adımdan başlayarak sırayla okurum. Uzun çalışmalar hatanın nereden girdiğini gizler, bu yüzden kontrolüyle eşleşmeyen ilk çıktıyı ararım. Çoğu zaman birinci adımdaki yanlış bir varsayım sonraki her adıma yayılır. Bulduğumda spec'i ya da varsayımı düzeltir ve o adımdan yeniden çalıştırırım; öncesindeki iyi çıktıları tutarım. Bundan sonra da çalışmanın kontrol noktaları olmasını sağlarım; böylece bir sonraki hata tek adımdan sonra yakalanır. Bedeli, yeniden başlatmanın zaman almasıdır. Yine de yanlış bir önkoşula dayanan bir sonucu cilalamaktan daha ucuzdur.",
+      "followups": [
+        "Daha önceki hangi çıktıları tutacağına nasıl karar verirsin?",
+        "Belirgin bir testi olmayan bir görev için kontrol noktalarını nasıl tasarlarsın?"
+      ],
+      "redflags": [
+        "İlk hatayı bulmadan son çıktıyı düzeltir.",
+        "Uzun çalışmaların hiç kontrol noktası olmadan devam etmesine izin verir."
+      ]
+    },
+    {
+      "q": "Bir kabul kriterini kullanışlı yapan nedir?",
+      "level": "mid",
+      "listening": "Yazarından başka birinin çalıştırabileceği, ulaşılamayan hedefler değil, başarısız olabilen testler yazarsın.",
+      "answer": "Kullanışlı bir kriter, yazarından başka birinin çalıştırabileceği, net geçer ya da kalır sonucu olan bir testtir. 'Plan iyi' bu testi geçemez, çünkü kimse sonuç üzerinde anlaşamaz. 'Her rolün bir başlangıç ayı ve adlandırılmış bir bütçe kalemi var' ise geçer, çünkü okuyucu tabloyu bir dakikada kontrol edebilir. Kriterleri iş başlamadan yazarım, böylece üretilen şeye uyacak biçimde değiştirmem. Ayrıca kriterlerin birlikte spec'i kapsadığını kontrol ederim; eksiksiz bir test seti, kimsenin yazmadığı bir sonucu yine de kaçırabilir. Bedeli, kesin kriterlerin yazılmasının daha uzun sürmesidir, ama inceleme hızlanır.",
+      "followups": [
+        "Çok belirsiz olan bir kriteri ve nasıl düzelttiğini örnekle anlat.",
+        "Netlik gibi kaliteyle ilgili bir kriteri nasıl test edersin?"
+      ],
+      "redflags": [
+        "İyi, net ve eksiksiz gibi sıfatları kriter olarak kullanır.",
+        "Kriterleri çıktıyı okuduktan sonra yazar."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "repo",
+      "title": "spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "source": "GitHub",
+      "why": "Spec'e dayalı geliştirme için bir araç seti; agent'ların planlayabileceği spec örnekleriyle birlikte."
+    },
+    {
+      "kind": "docs",
+      "title": "Best practices for Claude Code",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "source": "Claude Code docs",
+      "why": "Bir kodlama agent'ını bir görev boyunca planlamak, kontrol etmek ve yönlendirmek için pratik tavsiyeler."
+    },
+    {
+      "kind": "repo",
+      "title": "Superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub",
+      "why": "Yapılandırılmış planlama ve inceleme için agent skill'leri; kontrol noktalarının nasıl yazıldığını gösterir."
+    },
+    {
+      "kind": "repo",
+      "title": "Skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub",
+      "why": "Adım adım, kontrol edilebilir talimatlar yazan bir uygulayıcının yeniden kullanılabilir agent skill'leri."
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "id": "own-business",
+  "summary": "Sell one fixed frontend job to one local business: a booking site, a faster shop front or a small tool, with clear ownership, a handover and an honest view of AI.",
+  "signal": "You name one buyer and one result, write a fixed scope and a handover, say who owns the domain and the accounts, and say where AI would fail before you claim it helps.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "A local booking site can be a small, fixed job: one page, one booking form, one map listing and a contact method the owner really answers.",
+      "A Google Business Profile belongs to the person who completes verification, and some verification methods send a code by mail to the listed address.",
+      "Google says not to share the verification code with anyone, even with the people who manage the profile for the business.",
+      "A domain registrant takes sole responsibility for the registration and its use, and must keep the contact data current with the registrar.",
+      "web.dev sets the good limits at 2.5 seconds for LCP, 200 milliseconds for INP and 0.1 for CLS, and asks that they hold for at least 75% of page visits."
+    ],
+    "explain": [
+      "Which buyer to start with, and why one owner with one weekly task is easier to sell than a whole company.",
+      "Why a visible address, a named contact and a real review are worth more to a local buyer than a clever layout.",
+      "How to write a fixed scope, list what is excluded, and handle a new request after the scope is signed.",
+      "Where AI helps you build and sell, and where it cannot judge a price, a legal rule or a claimed result."
+    ],
+    "lookup": [
+      "The exact clauses of the registration agreement your registrar offers, which the registrar publishes.",
+      "The current verification options for a Google Business Profile in your country.",
+      "The invoice, tax and consumer rules for a paid job where you live, which a licensed adviser should confirm."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Registrant rights and responsibilities",
+      "why": "Shows who holds the domain and what the registrant must do. It is the basis for the ownership clause in your offer.",
+      "url": "https://www.icann.org/resources/pages/benefits-2013-09-16-en",
+      "source": "ICANN"
+    },
+    {
+      "topic": "Core Web Vitals",
+      "why": "The three measures to quote for a faster shop front, with their limits and the share of visits they must meet.",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "fixed scope",
+      "meaning": "A written list of the work included, the work excluded and what the buyer receives at the end.",
+      "say": "I sell one fixed scope: one booking page, one contact form and a map listing, for one agreed price."
+    },
+    {
+      "term": "first offer",
+      "meaning": "The first paid package a small business can accept, with a fixed scope and a fixed price.",
+      "say": "My first offer is a booking page, and I do not start until the owner has signed the scope."
+    },
+    {
+      "term": "discovery call",
+      "meaning": "A short first conversation to learn the buyer's problem before you propose any solution.",
+      "say": "In a discovery call I ask what the owner does by hand each week before I name a fix."
+    },
+    {
+      "term": "trust signal",
+      "meaning": "A visible fact that helps a stranger believe a business, such as a real address, a named person or a verified listing.",
+      "say": "A visible address and a named contact are the first trust signals I put on the page."
+    },
+    {
+      "term": "baseline measurement",
+      "meaning": "A measurement taken before a change, so that the result of the change can be compared with it.",
+      "say": "I take a baseline measurement of the shop page before I touch it, so the result can be compared."
+    },
+    {
+      "term": "domain registrant",
+      "meaning": "The person or company that holds a domain name, and is responsible for its registration and use.",
+      "say": "The client is the registrant, so the owner decides who keeps working on the domain."
+    },
+    {
+      "term": "Business Profile",
+      "meaning": "A Google listing for a local business, which its owner verifies before anyone can manage it.",
+      "say": "The owner verifies the Business Profile, and I am added only as a manager."
+    },
+    {
+      "term": "runbook",
+      "meaning": "A written sequence of steps that someone who has never seen the system can follow to run and fix it.",
+      "say": "The runbook lists the three things to check when the booking form stops sending emails."
+    },
+    {
+      "term": "handover",
+      "meaning": "The point at which the client takes over the accounts, the files and the instructions, and you step back.",
+      "say": "At handover the owner holds every account, and I give them the runbook on paper."
+    },
+    {
+      "term": "scope creep",
+      "meaning": "Work added beyond the agreed scope without a new price or a new written agreement.",
+      "say": "Scope creep is the usual risk, so every extra request gets a written quote before I start it."
+    }
+  ],
+  "ai": {
+    "scenario": "A barber shop with one owner wants online bookings. You have an AI assistant to draft the page, the booking copy and the handover notes, and you must decide what the offer promises.",
+    "context": [
+      "The owner's weekly steps today, such as phone bookings and missed appointments",
+      "The services, opening hours and real address, checked by the owner",
+      "The tool or host you will use, and who holds its account",
+      "The claims you may make, and the ones you may not, such as rankings or results"
+    ],
+    "weak": "Write a website offer for a barber.",
+    "strong": "Act as a careful consultant who helps a freelance frontend developer offer a first project to a local barber shop owner.\n\nGoal: a one-page offer for an online booking page. The owner takes bookings by phone and has no website.\nFacts you may use: only the services and prices list, the opening hours, the address and the two busiest days that I give you.\nScope: one page with the services, prices, opening hours, a booking form that emails the owner, and a map link. Nothing else.\n\nTasks:\n1. Write the offer in plain English at B1 level. Say what the owner gets and what is excluded. Use [PRICE] and [DATE] as placeholders.\n2. Write three trust signals for the page, using only the facts I gave you.\n3. Write a handover list: which accounts the owner holds, and what the developer keeps as manager.\n4. Name the three claims in your draft that I must check before I send it, and say why.\n\nOutput: four labelled sections. Do not invent prices, results, reviews or legal rules. Write ASSUMPTION for any fact I did not give you.",
+    "why": [
+      "Naming one buyer and one page limits the model to a fixed scope, not a general website.",
+      "A list of the only facts allowed stops invented prices, hours and reviews.",
+      "The placeholders for price and date keep those numbers in your hands and the owner's.",
+      "Asking for the claims to check turns the draft into a list of things you verify before sending."
+    ],
+    "checks": [
+      "Did you name one buyer and one page?",
+      "Did you list the facts the model may use?",
+      "Did you mark prices and dates as placeholders?",
+      "Did you ask for the excluded work to be written down?",
+      "Did you ask who holds each account and what you keep?",
+      "Did you ask the model to name the claims you must check?"
+    ],
+    "verify": [
+      "Read each price and date in the draft against the owner's own list, and correct anything the model wrote.",
+      "Compare the opening hours and the address on the live page with the owner's sign and Google listing.",
+      "Submit the booking form on a phone, and confirm that the owner's email arrives.",
+      "Search the draft for words such as best, guaranteed or number one, and remove any claim you cannot prove."
+    ],
+    "human": [
+      "The fixed price and the scope you will sign, since only you know your time and your risk.",
+      "Whether the owner will answer bookings, because a page is only as good as the reply behind it.",
+      "Whether to take the job at all if the owner refuses to hold the accounts in their own name."
+    ]
+  },
+  "find": [
+    {
+      "need": "Who holds a domain and what the holder must do",
+      "how": "Read the registrant responsibilities page, and copy the duty to keep contact data current into the ownership clause of your offer.",
+      "url": "https://www.icann.org/resources/pages/benefits-2013-09-16-en",
+      "source": "ICANN"
+    },
+    {
+      "need": "Who owns a Google listing",
+      "how": "Read the Business Profile ownership help, and make sure the owner completes verification themselves.",
+      "url": "https://support.google.com/business/answer/7107242",
+      "source": "Google"
+    },
+    {
+      "need": "What makes a shop front fast enough to sell",
+      "how": "Read the Core Web Vitals page, and measure the shop page before your change so you can compare the result.",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev"
+    },
+    {
+      "need": "What a booking form must do for every visitor",
+      "how": "Read the labels rule, and test the form with a keyboard and a screen reader before the owner sees it.",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html",
+      "source": "W3C WAI"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A client asks you to build their website. Who should own the domain?",
+      "level": "junior",
+      "listening": "You say the client owns it, and you know what the registrant must keep current.",
+      "answer": "The client should own the domain, and the client should be the registrant. The registrant takes sole responsibility for the registration and its use, and must keep the contact data current with the registrar. If I register it in my name, the client depends on me for every renewal, every DNS change and every transfer. So I register it in their name, add my access as a manager or a technical contact only where the registrar allows it, and write the rule in the offer. The trade-off is a little more setup on the first day. It removes the risk that the business loses its web address when I am away.",
+      "followups": [
+        "What do you do if the client has no account with a registrar yet?",
+        "Which access do you keep after handover?"
+      ],
+      "redflags": [
+        "Registers the domain in the developer's name by default",
+        "Says the domain does not matter for a small business"
+      ]
+    },
+    {
+      "q": "A local owner asks you to set up their Google listing and their site. Who verifies and who holds the accounts?",
+      "level": "mid",
+      "listening": "You keep verification with the owner, and you do not share the code.",
+      "answer": "The owner verifies the Business Profile. Google says that verification gives ownership, and that some methods send a code to the listed address. Google also says not to share the code with anyone, even with people who manage the profile. So the owner receives the code, enters it, and then adds me as a manager if they want help. I do not ask for the code, and I do not verify on their behalf. The same rule applies to the site: the owner holds the hosting and the domain accounts, and I hold a named role. The trade-off is that the owner must act once, which slows the start. It avoids the case where the listing disappears with my account.",
+      "followups": [
+        "What do you say if the owner asks you to receive the code?",
+        "What would you put in the handover list?"
+      ],
+      "redflags": [
+        "Asks for the verification code to finish the job faster",
+        "Keeps the only admin login for the site"
+      ]
+    },
+    {
+      "q": "How do you write a first offer that protects you from scope creep?",
+      "level": "senior",
+      "listening": "You name the scope, the exclusions and the change process, and you say what you would refuse.",
+      "answer": "A first offer needs a fixed scope on one page: the pages or screens, the features, the content the client provides, and the date of handover. Then a list of exclusions, written as plainly as the inclusions. Most scope creep starts with a request that sounds small, such as a new service page or an extra email. So the offer includes a change rule: any request outside the list gets a written quote, and the work waits until the owner signs it. I would not take an open-ended retainer alone at first, because I cannot promise unlimited time. The trade-off is that a narrow offer sells less, but one person can deliver it well and hand it over cleanly.",
+      "followups": [
+        "How do you handle a request the owner says is urgent?",
+        "What would make you accept a monthly maintenance contract?"
+      ],
+      "redflags": [
+        "Promises to add small things for free as a goodwill gesture",
+        "Writes an offer without any list of exclusions"
+      ]
+    },
+    {
+      "q": "Where does AI help you sell and build a local site, and where does it fail?",
+      "level": "mid",
+      "listening": "You name real help, such as drafts and a first build, and real failure, such as invented claims and prices.",
+      "answer": "AI helps most with drafts: a first version of the page copy, a booking form that works, a list of questions for the discovery call, and the handover notes. It also helps me check my own code by explaining what a failing test or a broken label means. It fails where a fact must come from the world. It invents prices, opening rules, reviews and legal wording with full confidence. So I give it only the facts the owner has supplied, I mark prices and dates as placeholders, and I check every claim against a source before it leaves my desk. The trade-off is that the draft is fast, but the checking takes the time I saved. I still decide what I promise.",
+      "followups": [
+        "Which claim would you never let a model write?",
+        "How do you show the owner what AI did in the work?"
+      ],
+      "redflags": [
+        "Says AI can write the whole offer and no check is needed",
+        "Lists AI as a reason to promise a result"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Registrant rights and responsibilities",
+      "url": "https://www.icann.org/resources/pages/benefits-2013-09-16-en",
+      "source": "ICANN",
+      "why": "The duties of the person who holds a domain, which the ownership clause must reflect."
+    },
+    {
+      "kind": "docs",
+      "title": "Business Profile ownership and verification",
+      "url": "https://support.google.com/business/answer/7107242",
+      "source": "Google",
+      "why": "Who owns a listing, and why the verification code must not be shared."
+    },
+    {
+      "kind": "docs",
+      "title": "Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev",
+      "why": "The limits for LCP, INP and CLS that a faster shop front must measure against."
+    },
+    {
+      "kind": "docs",
+      "title": "Labels or Instructions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html",
+      "source": "W3C WAI",
+      "why": "Why every field of a booking form needs a label that people can read."
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "id": "saas",
+  "title": "SaaS",
+  "summary": "Birçok müşteri tek bir backend'i paylaşır. Kiracısız bir sorgu, yoğun bir müşteri ya da sessizce başarısız olan bir webhook, yavaş bir sayfadan daha pahalıya mal olur.",
+  "different": [
+    {
+      "what": "Her satır bir kiracıya aittir",
+      "code": "Paylaşılan her tabloda bir tenant id vardır ve bir row-level security politikası bunu, transaction'ın doğrulanmış oturumdan ayarladığı bir ayardan okur. Handler kiracıyı da geçirir, ama bir handler filtreyi unutsa bile veritabanı başka bir kiracının satırını reddeder."
+    },
+    {
+      "what": "Yoğun tek bir kiracı tüm havuzu alabilir",
+      "code": "Tek bir müşteri için yapılan toplu bir dışa aktarma, her bağlantıyı ve her worker'ı tutabilir. Her kiracıya bir istek rate limit'i, çalışan iş sayısı için bir üst sınır ve worker'lardan ağırlıklı bir pay ver. Bir kiracı payının üstünde kalmaya devam ederse uyarı kur."
+    },
+    {
+      "what": "Bir migration tüm kiracılara aynı anda ulaşır",
+      "code": "2.000 kiracının kullandığı bir tabloda kolon yeniden adlandırmak bir script değil, bir deploy'dur. Expand ve contract kullan: yeni kolonu ekle, ikisine de yaz, toplu olarak geriye doldur, okumaları değiştir, eski kolonu ancak tam bir yayın döngüsünden sonra kaldır."
+    },
+    {
+      "what": "Webhook'lar göremediğin endpoint'lere gider",
+      "code": "Bir müşterinin endpoint'i yavaş, kapalı ya da yanlış olabilir. Her teslimatı endpoint başına bir sırla ve bir zaman damgasıyla imzala, üstel backoff ve jitter ile yeniden dene ve hakkı biten olayları bir dead-letter deposuna taşı. Tekrarlayan hatalardan sonra bir endpoint'i duraklat, böylece tek bir ölü URL kuyruğu tutmaz."
+    },
+    {
+      "what": "Kullanım, müşterinin kontrol edebileceği bir faturadır",
+      "code": "Her kullanım olayı kaynağından bir id taşır, böylece yeniden denenen bir iş iki kez saymaz. Olaylar ham olarak saklanır. Bir düzeltme, nedeni olan yeni bir olaydır ve aylık bir iş fatura toplamını arkasındaki olaylarla karşılaştırır."
+    },
+    {
+      "what": "Silme, her kopyaya ulaşmalıdır",
+      "code": "Bir silme isteği, canlı satırları, cache girdilerini, arama dokümanlarını ve dosyaları kaldıran izlenen bir işe dönüşür. Yedekler bir takvime göre sona erer. Kiracı ya da kullanıcı başına bir şifreleme anahtarı, anahtar yok edildiğinde eski yedek kopyaları okunamaz hale getirir."
+    }
+  ],
+  "rules": [
+    {
+      "name": "General Data Protection Regulation, Regulation (EU) 2016/679, Articles 12, 17 and 28",
+      "region": "Avrupa Birliği ve orada kullanıcı verilerini işlediğin her müşteri",
+      "changes": "Bir SaaS sağlayıcısı genellikle işleyici olarak hareket eder. Silme talepleri gereksiz gecikme olmadan ve bir ay içinde yanıtlanmalıdır; bu da son tarihi olan izlenen bir silme işi gerektirir. İşleme sözleşmesi, onların da silmesi gereken alt işleyicileri adlandırır.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "Data Act, Regulation (EU) 2023/2854",
+      "region": "Avrupa Birliği",
+      "changes": "Bulut ve SaaS sağlayıcıları, müşterilerin başka bir sağlayıcıya geçmesine ve verilerini kullanılabilir bir formatta dışa aktarmasına izin vermelidir. Yükümlülük 12 Eylül 2025'ten itibaren geçerlidir. Dışa aktarma, elle yapılan bir destek işi değil, belgelenmiş bir formatı olan, test edilmiş bir backend özelliği olmalıdır.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "NIS2 Directive, Directive (EU) 2022/2555",
+      "region": "Avrupa Birliği, kapsamdaki bulut bilişim ve yönetilen servis sağlayıcıları için",
+      "changes": "Kapsamdaki sağlayıcılar siber riski yönetmeli ve önemli olayları belirli son tarihlerde ulusal otoritelerine bildirmelidir. Olay kaydı ve uyarı yolu, zamanları ve etkilenen kiracıları hızla üretmelidir.",
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "tenant scope",
+      "meaning": "Her okuma ve yazmanın tam olarak bir müşteri kuruluşuna ait olması kuralı.",
+      "say": "Her sorgu, doğrulanmış oturumdan gelen kiracı kapsamını taşır ve veritabanı da bunu kontrol eder."
+    },
+    {
+      "term": "row-level security",
+      "meaning": "Bir politikaya göre satırları, uygulama onları görmeden filtreleyen ya da reddeden bir veritabanı özelliği.",
+      "say": "Faturalar tablosundaki politika, kiracı id'si oturum ayarından farklı olan her satırı reddeder."
+    },
+    {
+      "term": "noisy neighbour",
+      "meaning": "Yükü diğerleri için servisi yavaşlatan tek bir kiracı.",
+      "say": "Gürültücü komşu, kiracı başına limitlerle sınırlanır, böylece tek bir dışa aktarma diğer müşterileri yavaşlatamaz."
+    },
+    {
+      "term": "token bucket",
+      "meaning": "Token'ların sabit bir hızla dolduğu ve bir patlamanın biriken token'ları kullanabildiği bir rate limit.",
+      "say": "Token bucket, kiracı başına kısa bir patlamaya izin verir, sonra sıfırlanma zamanıyla 429 döndürür."
+    },
+    {
+      "term": "webhook signature",
+      "meaning": "Paylaşılan bir sırla istek gövdesi ve bir zaman damgası üzerinden hesaplanan bir HMAC; alıcı göndereni doğrulayabilir.",
+      "say": "Alıcı, imzası ya da zaman damgası eşleşmeyen bir webhook'u reddeder, böylece tekrar oynatılan bir istek hiçbir şey yapmaz."
+    },
+    {
+      "term": "dead-letter store",
+      "meaning": "Mesajların yeniden denemeleri bittikten sonra gittiği, inceleme ve tekrar oynatma için tutulan bir yer.",
+      "say": "Başarısız teslimatlar son yanıtla birlikte dead-letter deposuna gider, böylece destek onları tekrar oynatabilir."
+    },
+    {
+      "term": "expand and contract",
+      "meaning": "Yeni şekli ekleyen, ikisine yazan, okumaları taşıyan ve eski şekli en son kaldıran bir migration deseni.",
+      "say": "Expand ve contract kullanıyoruz, böylece her yayın öncesindeki ve sonrasındaki şemayla çalışır."
+    },
+    {
+      "term": "crypto-shredding",
+      "meaning": "Şifrelenmiş veriyi, anahtarını yok ederek okunamaz kılmak; bu aynı zamanda eski yedekleri de temizler.",
+      "say": "Crypto-shredding, her yedeği geri yüklemeden bir silme talebini yedeklerde tamamlamamızı sağlar."
+    },
+    {
+      "term": "usage metering",
+      "meaning": "Her faturalanabilir birimi, tekrarları zararsız kılan bir id ile bir kaynak olaydan kaydetmek.",
+      "say": "Kullanım ölçümü, faturalanabilir her eylem için kaynak id'siyle anahtarlanmış bir olay yazar."
+    },
+    {
+      "term": "data subject request",
+      "meaning": "Bir kişinin kişisel verilerine erişmek, dışa aktarmak, düzeltmek ya da silmek için yaptığı talep.",
+      "say": "Bir veri sahibi talebi, son tarihi, durumu ve denetim kaydı olan bir işe dönüşür."
+    },
+    {
+      "term": "BOLA",
+      "meaning": "Kırık nesne düzeyinde yetkilendirme: bir API, o nesneyi okuma hakkı olmayan bir çağırana nesneyi döndürür.",
+      "say": "BOLA en yaygın API hatasıdır, bu yüzden her nesne aramasında nesnenin kiracısı kontrol edilir."
+    },
+    {
+      "term": "backfill",
+      "meaning": "Mevcut veriden, kontrollü toplu işlemlerle yeni bir kolon ya da tablo doldurmak.",
+      "say": "Geriye doldurma, birincil anahtara göre toplu çalışır ve saklanan bir cursor ile yeniden başlatma kaldığı yerden devam eder."
+    }
+  ],
+  "modules": [
+    {
+      "id": "data-modeling",
+      "twist": "Tenant id'sini her benzersiz anahtara koy, böylece iki kiracı da 1001 numaralı faturaya sahip olabilir. Tenant id'sini içeren bileşik yabancı anahtarlar kullan, böylece bir satır başka bir kiracının üst kaydına işaret edemez."
+    },
+    {
+      "id": "security",
+      "twist": "Kiracıyı doğrulanmış token'dan al ve her okumada nesnenin kiracısını kontrol et. Başka bir kiracının faturasını adlandıran bir URL, kaydın var olduğunu doğrulamamak için bulunamadı döndürür."
+    },
+    {
+      "id": "queues-events",
+      "twist": "Her iş bir tenant id taşır ve worker harekete geçmeden önce kiracı kaydını yeniden yükler. Bir webhook teslimatı gövdesini endpoint başına bir sırla ve bir zaman damgasıyla imzalar, böylece alıcı tekrarı reddedebilir."
+    },
+    {
+      "id": "caching",
+      "twist": "Cache anahtarları tenant id'sini ve rol kümesini içerir. Paylaşılan bir CDN, yanıtı yalnızca anahtarı kiracıya göre değiştiğinde önbelleğe alabilir. Bir rol değişikliği o kullanıcının cache'lenmiş yetkilerini hemen temizler."
+    },
+    {
+      "id": "reliability",
+      "twist": "Her kiracının bir istek rate limit'i, çalışan iş sayısı için bir üst sınırı ve worker havuzundan bir payı vardır. Önce paylaşımının üstündeki kiracıdan yük at ve diğerleri okumaya devam ederken bir kiracıyı tam hızda test et."
+    },
+    {
+      "id": "observability-incidents",
+      "twist": "Plan seviyesini bir metrik etiketi olarak kullan, tenant id'sini değil; çünkü binlerce kiracı için müşteri başına bir etiket metrik deposunu pahalılaştırır. Kiracı başına sayıları kullanım deposunda tut."
+    },
+    {
+      "id": "testing",
+      "twist": "İki kiracıyı tek bir test sürecinde çalıştır ve hiçbir sorgunun, cache girdisinin, dosyanın ya da işin diğer kiracının verisini döndürmediğini doğrula. Tek kiracılı bir test, izolasyon hakkında hiçbir şey kanıtlamaz."
+    },
+    {
+      "id": "system-design",
+      "twist": "Önce kiracı sınırını çiz: hangi depolar, kuyruklar, cache'ler, anahtarlar ve dosyalar kiracıya özel, hangileri paylaşılan. Bu çizgiyi geçen bir sızıntı, bu tasarımın sahip olabileceği en ciddi arızadır."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir liste endpoint'i, istemci bir kiracı parametresi eklediğinde diğer müşterilerin faturalarını döndürüyor. Sızıntıyı ve düzeltmeyi açıkla.",
+      "strong": "Handler kiracıyı istekten alıyor, bu yüzden hangi satırları sorgunun okuyacağına çağıran karar veriyor. Kiracı doğrulanmış token ya da oturumdan gelmeli ve handler onu asla gövdeden ya da sorgu dizesinden okumamalı. Her repository çağrısı o kiracıyı alır ve kiracısız bir çağrı reddedilir. Veritabanı kontrolünü de eklerim: her satırın kiracı id'sini, transaction'ın oturumdan ayarladığı değerle karşılaştıran bir row-level security politikası. Bu, unutulmuş tek bir filtrenin veriyi sızdırmasını önler. İki kiracıyla test ederim. A kiracısı olarak giriş yapıp API'nin kabul ettiği her yere B kiracısının id'sini gönderir ve bilinmeyen bir id için alınan yanıtın aynısını beklerim.",
+      "followups": [
+        "Bilinmeyen bir id ile başka bir kiracının id'si için neden aynı yanıtı dönersin?",
+        "Bir çağıran kiracıyı seçmeyi başka nerede deneyebilir?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Bir müşteri her saat 4 milyon satırlık toplu bir dışa aktarma başlatıyor. Diğer müşteriler sayfa sürelerinin 200 ms'den 4 saniyeye çıktığını görüyor. Düzeltmeyi tasarla.",
+      "strong": "Dışa aktarma, API ile aynı bağlantı havuzunu ve aynı worker'ları kullanıyor, bu yüzden bir kiracı diğerlerinin ihtiyaç duyduğu bağlantıları alıyor. Önce ölçerim: havuz bekleme süresini ve kiracı başına dakikadaki istek sayısını. Sonra dışa aktarmaları, kiracı başına bir ya da iki çalışan dışa aktarma sınırıyla kendi worker havuzlarına taşırım. Dışa aktarma, birkaç bin satırlık keyset sayfalı toplu okumalar yapar; veri biraz eski olabiliyorsa bir replica'dan okur, böylece hiçbir transaction uzun süre bir snapshot tutmaz. API'ye kiracı başına bir token bucket verilir; böylece bir patlama yalnızca o müşteriyi kısar ve yeniden deneme ipucuyla 429 döner. Sonucu bir yük testiyle kontrol ederim: ikinci bir kiracı normal okumalar yaparken dışa aktarmayı tam hızda tekrar oynatır ve onun p95 değerinin hedefinde kaldığını doğrularım.",
+      "followups": [
+        "Dışa aktarmanın tek bir zaman noktasında tutarlı olması gerektiğinde ne yaparsın?",
+        "Adaletin işlediğini hangi metrik gösterir?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Kurumsal müşteriler verilerinin saklandığı bölgeyi seçmek istiyor. Backend'i tasarla ve hangi parçaların paylaşılmış kalacağını söyle.",
+      "strong": "Önce bölgenin ne anlama geldiğini belirlerim: verinin nerede saklandığı, işlendiği ve yedeklendiği ve buna hangi alt işleyicilerin dokunduğu. Paylaşılan bir kontrol düzlemi, müşteri içeriği tutmadığı sürece kiracı dizinini ve faturalamayı tutabilir. Her bölge, aynı şemaya sahip kendi veritabanı kümesini çalıştırır ve her bölgede aynı migration hattı çalışır. Kiracı kaydı ana bölgesini tutar ve kenar her isteği oraya yönlendirir. Kiracılar arası özellikler, örneğin tüm müşteriler arasında arama ya da global yönetici raporları, ya kişisel alanları olmayan toplu veri kullanır ya da bir bölgeden çıkar. Bedeli, daha fazla operasyon, bölge başına bir yayın ve daha yüksek bir fatura. En büyük müşteriler için iki bölgeyle başlar ve üçüncüyü eklemeden önce bölge başına deploy ve incident sayılarını ölçerim.",
+      "followups": [
+        "Bir kiracıyı bir bölgeden diğerine nasıl taşıyorsun?",
+        "Kontrol düzleminde bir kiracının verisini kim görebilir?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "2.000 kiracısı olan bir proje yönetimi SaaS'ının backend'ini tasarla: görevler, yorumlar, izinler, kullanım faturalaması, giden webhook'lar ve veri dışa aktarma.",
+    "requirements": [
+      "Hiçbir istek, iş ya da cache girdisi başka bir kiracının satırlarını okumaz ya da yazmaz",
+      "Kotasında olan bir kiracı, diğer kiracıların p95 gecikmesini hedefinin üzerine çıkarmaz",
+      "Her webhook teslimatı başarılı olana ya da belirlenmiş bir sınıra ulaşana kadar yeniden denenir ve her deneme kaydedilir",
+      "Kullanım toplamları ham olaylarla eşleşir ve faturalama işinin yeniden çalıştırılması hiçbir şeyi değiştirmez",
+      "Bir silme talebi, kiracının verisini canlı depolardan kabul edilen süre içinde kaldırır"
+    ],
+    "decisions": [
+      "Her tabloda tenant id, bileşik anahtarlar ve paylaşılan tablolarda row-level security",
+      "Gateway'de kiracı başına token bucket'lar ve worker'larda kiracı başına iş eşzamanlılık sınırları",
+      "Olaylar değişiklikle aynı transaction'da bir outbox tablosuna yazılır ve bunları webhook teslimatlarıyla birlikte yayımlayan bir relay",
+      "Kullanım olayları kaynak id'siyle ham olarak saklanır ve aylık fatura türetilmiş bir toplam olarak",
+      "Dışa aktarma ve silme, kendi worker havuzlarında işler olarak çalışır ve her adım için bir denetim kaydı vardır"
+    ],
+    "failures": [
+      "Bir worker, doğrulayamadığı bir tenant id'siyle bir iş alır: worker kiracıyı mesajdan değil, saklanan satırdan yükler",
+      "Bir müşteri endpoint'i 200 döndürür ama olayı kaybeder: teslimat logu denemeyi gösterir ve müşteri olayı id'siyle tekrar oynatabilir",
+      "Bir migration büyük bir tabloyu kilitler: değişiklik bir lock timeout ile toplu çalışır ve ilk hatada durur",
+      "Bir refactor'dan sonra bir cache anahtarı kiracı id'sini kaybeder: CI'daki iki kiracılı test yayından önce başarısız olur"
+    ],
+    "tradeoffs": [
+      "Row-level security'li paylaşılan tablolar işletmesi ucuzdur, ama tek bir kötü politika her kiracıyı açığa çıkarabilir",
+      "Kiracı başına ayrı veritabanları güçlü izolasyon sağlar, ama migration'ları ve bağlantı havuzlarını çoğaltır",
+      "Ham kullanım olayları depolama maliyeti getirir, ama finansın her fatura satırını kaynağına kadar izlemesini sağlar"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Her endpoint'ten ve her işten iki kiracıyı geçiren bir test matrisi yazmak",
+      "Kiracı filtresi olmayan sorgular için SQL ve ORM kodunu incelemek",
+      "Kotasına ulaşan bir kiracı için bir runbook taslağı yazmak"
+    ],
+    "never": [
+      "Müşteri verileri, isimler, faturalar ya da dışa aktarılan dosyalar",
+      "Kiracı sırları, webhook imzalama anahtarları ya da veritabanı kimlik bilgileri",
+      "Bir prompt içinde gerçek kiracı id'leri, alan adları ya da kullanım sayıları"
+    ],
+    "prompt": "Çok kiracılı bir proje API'sinin veri erişim katmanını incelersin. Bağlam: PostgreSQL 16, tenant_id kolonu olan paylaşılan tablolar ve her transaction'ın başında servisin set_config(..., true) ile ayarladığı app.tenant_id değerini okuyan row-level security politikaları. Bağlantı havuzu bütün kiracılar tarafından paylaşılır. Worker'lar, mesajları bir tenant id taşıyan bir kuyruktan iş okur. Aşağıdaki bütün adlar ve sayılar uydurmadır.\n\n[repository metodlarını, bir iş handler'ını ve kiracıyı ayarlayan middleware'i buraya yapıştır]\n\nPolitikadan geçmeden bir satırı okuyabilen ya da yazabilen her sorguyu listele; örneğin row-level security'yi atlayan bir rol, FORCE ROW LEVEL SECURITY olmayan bir tabloda tablo sahibi ya da transaction'a yerel olmayan bir oturum ayarı üzerinden. Her bulgu için dosyayı, satırı, onu tetikleyen isteği ya da mesajı ve en küçük düzeltmeyi ver. Sonra kiracıya bağlı her cache anahtarını ve kuyruk mesajını listele ve her birinin kiracıyı içerdiğini kontrol et. Yeni bir mimari önerme. Kod sana gereken bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Her endpoint'i kiracı A'nın token'ı ve kiracı B'nin id'si ile çalıştır ve bulunamadı bekle",
+      "Her paylaşılan tablo için pg_class.relrowsecurity ve relforcerowsecurity değerlerini sorgula",
+      "İki kiracıyı tek bir worker sürecinden geçir ve cache anahtarlarının farklı olduğunu doğrula",
+      "Bir kiracının dışa aktarmasını tam hızda tekrar oynat ve başka bir kiracının okumalarının p95 değerini kontrol et"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Tenant id neden istekten değil doğrulanmış oturumdan gelmeli?",
+      "level": "junior",
+      "listening": "Aday çağıranın her istek alanını kontrol ettiğini görür ve ikinci savunma hattı olarak bir veritabanı kontrolünü adlandırır.",
+      "answer": "İstek gövdesini ya da sorgu dizesini çağıran yazar. Handler tenant id'sini oradan okursa, çağıran hangi satırları okuyacağını seçer ve değiştirilmiş tek bir sayı başka bir müşteriyi açığa çıkarır. Kiracı, sunucunun kendisinin imzaladığı ya da arayıp bulduğu doğrulanmış token ya da sunucu tarafı oturumdan gelir. Handler bu değeri her repository çağrısına geçirir ve repository, değer olmadan yapılan bir çağrıyı reddeder. Veritabanı ikinci bir kontrol ekler: her satırın kiracı id'sini, transaction'ın oturumdan ayarladığı bir değerle karşılaştıran bir row-level security politikası. Böylece gelecekteki bir sorgudaki unutulmuş bir filtre yine de hiçbir şey döndürmez. İki kiracıyla test ederim. A kiracısı olarak giriş yapıp API'nin kabul ettiği her yere B kiracısının id'sini gönderir ve bilinmeyen bir id için alınanla aynı yanıtı beklerim.",
+      "followups": [
+        "Bilinmeyen bir id ile başka bir kiracının id'si için neden aynı yanıtı dönersin?",
+        "Bir çağıran kiracıyı seçmeyi başka nerede deneyebilir?"
+      ],
+      "redflags": [
+        "Kiracı id'sini istek gövdesinden okur",
+        "Veritabanında hiçbir kontrol olmadan her handler'daki bir filtreye güvenir"
+      ]
+    },
+    {
+      "q": "Bir müşteri 50.000 satırlık bir CSV yüklüyor ve içe aktarma 31.000. satırda başarısız oluyor. İçe aktarma bir sonraki sefer ne yapmalı?",
+      "level": "junior",
+      "listening": "Aday parçaları ve kontrol noktalarını kullanır ve her satıra bir sonuç verir.",
+      "answer": "İçe aktarma birinci satırdan baştan başlamamalı ve satırların yarısını müşterinin göremeyeceği bir durumda bırakmamalı. Dosyayı yaklaşık bin satırlık parçalara bölerim ve her parçayı kendi transaction'ında commit ederim. İş, son commit edilen parçayı saklar, böylece bir yeniden deneme ondan sonra devam eder. Her satır bir duruma sahip olur: oluşturuldu, tekrar olduğu için atlandı ya da bir nedenle reddedildi. Tekrarlar, dosyadaki bir benzersiz anahtarla, örneğin müşterinin harici id'siyle bulunur; böylece var olan bir satır atlandı olarak sayılır ve yeniden eklenmez. Müşteri bir özet ve reddedilen satırların indirilebilir bir dosyasını görür. Uzun süren bir iş, kullandığı bağlantı havuzu payına bir sınır da gerektirir. 31.000. satırdaki bir hatayı, tekrarlayan anahtarlı bir dosyayı ve ilk çalıştırma hâlâ sürerken başlayan bir yeniden denemeyi test ederim.",
+      "followups": [
+        "Bir parça ne kadar büyük olmalı ve bunu ne belirler?",
+        "İki dosyada görünen bir satıra ne olur?"
+      ],
+      "redflags": [
+        "Tüm dosyayı tek bir transaction'da çalıştırır",
+        "Bir hatadan sonra birinci satırdan yeniden başlar"
+      ]
+    },
+    {
+      "q": "İki kiracı bir worker havuzunu paylaşıyor. Bir kiracı bir iş patlaması gönderiyor ve diğer kiracının işleri yirmi dakika bekliyor. Adil bir zamanlamayı nasıl yaparsın?",
+      "level": "mid",
+      "listening": "Aday tek bir kuyruktan ağırlıklı paylara geçer ve worker sayısı yerine bekleme süresini izler.",
+      "answer": "Geliş sırasında tek bir kuyruk, en meşgul kiracının onu doldurmasına izin verir, bu yüzden sakin bir kiracı uzun bir sıranın arkasında bekler. Her kiracıya kendi alt kuyruğunu verir ve işleri alt kuyruklardan sırayla, kiracının planına göre ağırlıklandırılmış olarak alırım. Adil pay bir sabit worker sayısı değil, bir ağırlıktır. Boşta olan bir kiracı kapasiteyi tutmaz ve meşgul bir kiracı boş worker'ları kullanabilir. Ayrıca kiracı başına çalışan işleri sınırlarım; böylece diğerleri boşta olsa bile bir kiracı tüm worker'ları alamaz. İzlenecek sayı, patlama sırasında sakin kiracının işlerinin 95. yüzdeliktaki bekleme süresidir. Bedeli, daha fazla zamanlayıcı kodu ve birinin gözden geçirmesi gereken ağırlıklardır. Ağırlık kiracı kaydında durur, böylece destek onu bir deploy olmadan değiştirebilir.",
+      "followups": [
+        "Her plan için ağırlıkları nasıl seçersin?",
+        "Sınır düşürüldüğünde çalışan bir işe ne olur?"
+      ],
+      "redflags": [
+        "Kiracı başına bir sınır olmadan worker ekler",
+        "Yalnızca iş boyutuna göre öncelik verir"
+      ]
+    },
+    {
+      "q": "Bir müşteri yedekler dahil bütün kişisel verilerinin silinmesini istiyor. Ne inşa edersin?",
+      "level": "mid",
+      "listening": "Aday her depoyu listeler, her silmeyi tekrarlanabilir yapar ve yedekleri anahtarlarla açıklar.",
+      "answer": "Talep, son tarihi, durumu ve denetim kaydı olan bir işe dönüşür. İş, müşterinin kişisel verisini tutan her depoyu listeler: ana tablolar, arama index'i, cache'ler, nesne depolama, kullanıcıları adlandıran loglar ve kopyalarını alan alt işleyiciler. Her depoda yeniden çalışabilen bir silme adımı vardır, böylece bir hatadan sonraki yeniden deneme yalnızca kalanları kaldırır. Yedekler daha zordur, çünkü bir geri yükleme silinmiş satırları geri getirebilir. Bu yüzden kişisel veri, kullanıcıya ya da kiracıya kapsamlı bir anahtarla şifrelenir ve o anahtarı yok etmek yedek kopyaları okunamaz yapar. Denetim kaydı her adımın zamanını ve deposunu tutar, ama silinen içeriği tutmaz. Müşteriye sistemin neyi yapamayacağını söylerim: bir alt işleyicinin kendi şartlarıyla tuttuğu bir kopyayı, o alt işleyiciden yazılı olarak istemek dışında değiştiremez.",
+      "followups": [
+        "Denetim kaydında neyi ve ne kadar süre tutarsın?",
+        "Bir yedek anahtar var olmadan önce alındıysa ne olur?"
+      ],
+      "redflags": [
+        "Canlı satırları siler ve isteği tamamlanmış sayar",
+        "Yedekleri ve alt işleyicileri yok sayar"
+      ]
+    },
+    {
+      "q": "Bir müşteri, kendi saydığından yüzde iki fazla olan bir kullanım satırına itiraz ediyor. Rakamı nasıl kanıtlarsın?",
+      "level": "senior",
+      "listening": "Aday toplamı ham olaylardan tekrarlanabilir kılar ve toplamları değil listeleri karşılaştırır.",
+      "answer": "Rakamı tekrarlanabilir kılarak başlarım. Her kullanım olayının bir kaynak id'si, saat dilimli bir zaman damgası, bir tenant id'si ve bir miktarı vardır; olaylar ham olarak saklanır ve asla düzenlenmez. Fatura satırı, sabit bir dönem ve sabit bir kesim kuralı için bu olaylar üzerinde bir toplamdır. Böylece itiraz edilen tutarın arkasındaki olayları listeleyebilir ve her birini zamanı ve kaynağıyla gösterebilirim. Sonra kesim tarihini kontrol ederim, çünkü dönemin kenarındaki olaylar küçük bir farkın yaygın nedenidir. Yeniden denemelerden gelen tekrarları da kontrol ederim; kaynak id'si bunları kaldırmış olmalıydı. Müşteri farklı sayıyorsa iki listeyi olay id'sine göre karşılaştırırım, çünkü toplamlar kesim tarihini aşan olayları gizler. Düzeltme, ya nedeni yazılı bir düzeltme olayı ya da ekli olaylarla bir açıklamadır. Eski bir faturayı sessizce değiştirmem. İtiraz, iki liste eşleşene ya da fark adlandırılana kadar açık kalır.",
+      "followups": [
+        "Müşteriye neyi gösterirsin ve neyi içeride tutarsın?",
+        "Geç bir olay geldiğinde bir dönemi nasıl yeniden hesaplarsın?"
+      ],
+      "redflags": [
+        "Müşteriyle eşleşmesi için fatura toplamını düzenler",
+        "Yalnızca toplamları karşılaştırır, olayları hiç karşılaştırmaz"
+      ]
+    },
+    {
+      "q": "2.000 kiracının hepsinin kullandığı, 600 GB'lık bir veritabanında, kesinti olmadan bir kolonu değiştirmen gerekiyor. Plan ve geri alma nedir?",
+      "level": "senior",
+      "listening": "Aday, tek başına geri alınabilen aşamaları, sınırlı kilitleri ve ölçülmüş bir geriye doldurmayı kullanır.",
+      "answer": "Plan dört aşamadan oluşur ve her biri tek başına geri alınabilir. Önce expand: mevcut hiçbir sorguyu değiştirmeyen yeni kolonu ya da tabloyu ekle ve ikisine de yazan kodu deploy et. İkinci olarak geriye doldurma: eski satırları birincil anahtara göre sıralı toplu işlerle yeni şekle kopyala, toplular arasında replikasyonu ve diğer kiracıları aç bırakmayacak bir bekleme koy. Her toplu iş tekrarlanabilir ve cursor saklanır, böylece yeniden başlatma kaldığı yerden devam eder. Üçüncü olarak, bir flag arkasında okumaları değiştir; önce dahili kiracılarla başla ve eski ile yeni arasında bir satır örneği karşılaştır. Dördüncü olarak contract: eski kolona yazmayı durdur ve onu ancak tam bir yayın döngüsünden sonra, hiçbir çalışan sürüm onu okumadığında kaldır. Contract'tan önce geri alma bir flag değişikliğidir, çünkü eski kolon hâlâ yazılmaktadır. Her DDL ifadesi bir lock timeout ayarlar, böylece engellenen bir değişiklik hızlıca başarısız olur. Tüm dizi aynı boyutta bir kopya üzerinde prova edilir ve geriye doldurma hem tam hızda hem sınırlandırılmış hızda ölçülür.",
+      "followups": [
+        "Geriye doldurma yayın takviminden yavaş olduğunda ne yaparsın?",
+        "Eski ve yeni değerlerin her kiracı için uyuştuğunu nasıl bilirsin?"
+      ],
+      "redflags": [
+        "Bir yayın sırasında tüm tabloda tek bir ALTER çalıştırır",
+        "Geçişle aynı yayında eski kolonu düşürür"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Row Security Policies",
+      "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+      "source": "PostgreSQL",
+      "why": "Politikalar satırları nasıl filtreler ve tablo sahipleri ile bypass rolleri neden FORCE ya da ayrı bir kontrole ihtiyaç duyar?"
+    },
+    {
+      "title": "Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Her nesne isteğinde erişimi kontrol etme kuralları; bir kiracı sınırı bunlara bağlıdır."
+    },
+    {
+      "title": "OWASP API Security Top 10",
+      "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+      "source": "OWASP",
+      "why": "Kırık nesne düzeyinde yetkilendirme dahil, en yaygın API riskleri."
+    },
+    {
+      "title": "Webhooks",
+      "url": "https://docs.stripe.com/webhooks",
+      "source": "Stripe",
+      "why": "Bir sağlayıcının teslimatları nasıl imzaladığı, yeniden denediği ve hızlı bir yanıt beklediği."
+    },
+    {
+      "title": "Timeouts, retries and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "source": "AWS Builders' Library",
+      "why": "Jitter olmadan yapılan yeniden denemeler neden yük artışlarına yol açar ve bunları nasıl aralıklandırırsın?"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "id": "javascript-runtime",
+  "summary": "Event loop, microtask'ler, closure'lar, this, promise hataları, AbortController ile iptal, sızıntılar ve debounce ile throttle.",
+  "signal": "Bir hataya dokunmadan önce kodun hangi sırayla çalıştığını açıklarsın. Belleği canlı tutan referansı ve bayat işi iptal eden kuralı adlandırırsın.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Event loop bir task'ı sonuna kadar çalıştırır, sonra bir sonrakini almadan önce tüm microtask kuyruğunu boşaltır.",
+      "Promise callback'leri microtask olarak çalışır; bu yüzden çözülmüş bir promise bile mevcut kod bittikten sonra callback'ini çağırır.",
+      "Closure'lar değişkenleri yakalar, değerleri değil; bu yüzden döngüdeki bir var her callback'e aynı binding'i verir.",
+      "İptal edilen bir fetch AbortError ile reddedilir ve çağıran bunu normal bir sonuç olarak ele almalıdır.",
+      "Mount'ta eklenip hiç kaldırılmayan bir listener, handler'ını ve handler'ın referans verdiği her şeyi canlı tutar."
+    ],
+    "explain": [
+      "Sıfır gecikmeli bir setTimeout'un, zaten kuyrukta bekleyen bir promise callback'inden neden önce çalışmadığı.",
+      "Bu değerin çağrı yerinde nasıl belirlendiği ve arrow fonksiyonun ne zaman doğru seçim olduğu.",
+      "Debounce ile throttle arasındaki fark; son çağrıyı hangisinin tuttuğu dahil.",
+      "Bir AbortController bayat bir isteği nasıl durdurur ve cevap UI'da neden yine de yok sayılmalıdır."
+    ],
+    "lookup": [
+      "Her tarayıcıda hangi kaynakların microtask kuyruğuna eleman eklediğinin tam listesi.",
+      "HTML spesifikasyonunda iç içe timer'ların kesin zamanlama kuralları.",
+      "addEventListener'ın kabul ettiği seçeneklerin tam kümesi.",
+      "Node gibi belirli bir runtime'ın event loop aşamalarının nasıl farklılaştığı."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "JavaScript event loop",
+      "why": "Mülakattaki sıra sorularının çoğu bu modele iner. Tam açıklamayı okumak microtask kuralını otomatik hâle getirir.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+      "source": "MDN"
+    },
+    {
+      "topic": "fetch isteklerini iptal etmek",
+      "why": "Bayat cevaplar, arama ve filtre arayüzlerindeki en yaygın hatalardan biridir. Signal API bunun için standart araçtır.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "event loop",
+      "meaning": "Bir sonraki task'ı seçen ve task'lar arasında microtask'leri çalıştıran mekanizma.",
+      "say": "Güncelleme click handler'dan sonra çalıştı, çünkü event loop bir sonraki task'tan önce promise kuyruğunu boşaltır."
+    },
+    {
+      "term": "microtask",
+      "meaning": "Tarayıcı bir sonraki task'a geçmeden önce çalışan, promise reaction gibi kısa bir callback.",
+      "say": "Uzun bir promise callback zinciri input'u geciktirebilir, çünkü microtask kuyruğu önce tamamen boşaltılır."
+    },
+    {
+      "term": "task",
+      "meaning": "Bir timer, kullanıcı event'i ya da network callback'i gibi bir kaynaktan gelen iş birimi.",
+      "say": "Ağır parse işini ayrı bir task'a taşıdım, böylece click handler önce bitebildi."
+    },
+    {
+      "term": "closure",
+      "meaning": "Dış fonksiyon dönmüş olsa bile hâlâ erişebildiği değişkenlerle birlikte bir fonksiyon.",
+      "say": "Sayaç bir closure'dır; bu yüzden her buton global bir değişken olmadan kendi sayacını tutar."
+    },
+    {
+      "term": "this binding",
+      "meaning": "Bir fonksiyon çağrıldığında this olarak kullanılan nesne; fonksiyonun nasıl çağrıldığına bağlıdır.",
+      "say": "Bir metodu nesnesinden ayrılmış halde listener'a verdiğimde this'ini kaybeder; bu yüzden bağlanmış (bound) bir metot veriyorum."
+    },
+    {
+      "term": "AbortController",
+      "meaning": "Sinyali fetch ve event listener'lara işi durdurmalarını söyleyen bir nesne.",
+      "say": "Her yeni arama önceki isteği abort eder; böylece eski cevap listeye hiç ulaşmaz."
+    },
+    {
+      "term": "debounce",
+      "meaning": "Yeni bir çağrı gelmeden sessiz bir süre geçtikten sonra çalıştırılan bir fonksiyon.",
+      "say": "Arama, son tuş vuruşundan 300 milisaniye sonra sorguyu gönderir."
+    },
+    {
+      "term": "throttle",
+      "meaning": "Kaç kez çağrılırsa çağrılsın, fonksiyonu bir aralıkta en fazla bir kez çalıştırmak.",
+      "say": "Scroll handler'ını throttle ediyorum; böylece konum her event'te değil, sabit bir hızda okunur."
+    },
+    {
+      "term": "memory leak",
+      "meaning": "Bir şey hâlâ ona referans verdiği için ayrılmış kalan ve program artık ihtiyaç duymadığı hâlde serbest bırakılmayan bellek.",
+      "say": "Her navigasyon bir window listener ekledi; hiçbir şey onu kaldırmadığı için bu bir sızıntı."
+    },
+    {
+      "term": "unhandled rejection",
+      "meaning": "Catch handler'ı olmayan reddedilmiş bir promise; runtime bunu hata olarak raporlar.",
+      "say": "İstek catch olmadan başarısız oldu, bu yüzden konsolda yakalanmamış bir rejection oluştu."
+    }
+  ],
+  "ai": {
+    "scenario": "Ürün listesindeki bir arama kutusu her tuş vuruşunda istek gönderiyor. Sonuçlar bazen önceki bir sorgunun cevabını gösteriyor ve tekrarlanan navigasyonlarda sayfa yavaş yavaş daha fazla bellek kullanıyor.",
+    "context": [
+      "Mevcut handler kodu, state'i nasıl set ettiği dahil",
+      "İstek kodu ve hata yönetimi",
+      "Sayfanın unmount'ta ne yaptığı ve hangi listener'ları eklediği",
+      "Trafik deseni: saniyede tuş vuruşu ve tipik yanıt süresi"
+    ],
+    "weak": "Aramam hatalı ve sayfa bellek sızdırıyor. Düzelt.",
+    "strong": "Bir düzeltmeyi inceleyen kıdemli bir frontend mühendisi gibi davran. Kodu değiştirmeden önce sebebi açıkla.\n\nBağlam: bir ürün araması her tuş vuruşunda bir fetch gönderiyor. Bazen liste önceki bir sorgunun sonuçlarını gösteriyor. Geri ileri gezindikçe bellek artmaya devam ediyor. Arama component'i ve effect'i, mount ve unmount kodu ile birlikte aşağıda.\n\nGörevler:\n1. Event loop sırasına göre, eski bir cevabın yeni olanın üzerine nasıl yazabileceğini açıkla.\n2. Unmount'ta kaldırılmayan her listener'ı ya da timer'ı adlandır ve satırını alıntıla.\n3. Bayat istekleri iptal eden ve listener'ları kaldıran en küçük değişikliği öner. Diff'i göster.\n4. İki düzeltmeyi bir tarayıcıda nasıl kanıtlayabileceğimi söyle: network panelinde ve heap snapshot'ında neyin kontrol edileceğini.\n\nKısıtlar: yeni bağımlılık yok, debounce 300 ms kalsın ve mevcut API korunsun.\nÇıktı: her görev için kısa bir bölüm.",
+    "why": [
+      "Event loop sırasını sormak, modeli kod önermeden önce yarış durumunu açıklamaya zorlar.",
+      "Kaldırılmayan her listener'ı alıntılamak, sızıntıyı reviewer'ın kontrol edebileceği belirli bir satıra bağlar.",
+      "En küçük değişiklik, modelin ne kadar yeniden yazabileceğini sınırlar.",
+      "Kanıt adımı bir iddia değil, bir ölçüm ister: kodun düzeldiği söylenmez."
+    ],
+    "checks": [
+      "Belirtiyi yalnızca kodu değil, açıkladın mı?",
+      "Effect'i ve unmount kodunu birlikte yapıştırdın mı?",
+      "Hangi zamanlamanın korunmasını istediğini, mesela 300 ms debounce'u, söyledin mi?",
+      "Tam bir yeniden yazım değil, bir diff istedin mi?",
+      "Network panelinde ve heap snapshot'ında bir kontrol istedin mi?",
+      "Yeni bağımlılığı yasakladın mı?"
+    ],
+    "verify": [
+      "Ağı yavaşlat, iki sorguyu hızlıca yaz ve listenin son sorgunun sonuçlarını gösterdiğini doğrula.",
+      "Heap snapshot'ını aç, sayfaya ve geri beş kez git, listener sayısını ve ayrılmış node'ları karşılaştır.",
+      "Varsa, projenin test runner'ında arama hook'unun birim testini çalıştır.",
+      "AbortError mesajları için konsola bak ve bunların yakalandığını doğrula."
+    ],
+    "human": [
+      "300 milisaniyelik gecikmenin ürüne uyup uymadığı; kullanıcıların sonucu ne kadar hızlı beklediğini yalnızca ekip bilir.",
+      "Önbellekleme için bir istek kütüphanesi eklenip eklenmeyeceği; bu bir bağımlılık kararıdır.",
+      "Başarısız bir aramada kullanıcının hangi hatayı gördüğü."
+    ]
+  },
+  "find": [
+    {
+      "need": "Görevlerin ve microtask'lerin tam sırası",
+      "how": "Event loop makalesini oku, sonra bir timer'dan, bir promise'den ve bir click'ten log basan küçük bir script çalıştır ve çıktıyı tahmininle karşılaştır.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+      "source": "MDN"
+    },
+    {
+      "need": "Bir signal ile fetch'i iptal etmek ve listener'ları kaldırmak",
+      "how": "AbortController sayfasını oku, addEventListener'ın signal seçeneği dahil.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    },
+    {
+      "need": "Bir heap snapshot neyi gösterir ve bir sızıntı nasıl bulunur",
+      "how": "Tarayıcının bellek araçları sayfasını oku, sonra bir navigasyon döngüsünün öncesinde ve sonrasında bir snapshot al.",
+      "url": "https://developer.chrome.com/docs/devtools/memory-problems",
+      "source": "Chrome for Developers"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Önce ne çalışır: bir promise callback'i mi, sıfır gecikmeli bir setTimeout mu?",
+      "level": "junior",
+      "listening": "Sırayı biliyorsun ve neden öyle olduğunu açıklayabilirsin.",
+      "answer": "Promise callback'i önce çalışır. Bir promise reaction bir microtask'tir ve tarayıcı mevcut task bittikten sonra tüm microtask kuyruğunu boşaltır. Bir setTimeout callback'i yeni bir task'tır ve mevcut task ile kuyruktaki her microtask bitene kadar bekler. Sıfır gecikmede bile timer yalnızca daha sonra çalıştırma isteğidir. Yani ikisini aynı handler'dan planlarsam promise callback'i her zaman önce gider. Pratik sonuç, uzun bir promise callback zincirinin input'u geciktirebilmesidir, çünkü tarayıcı microtask kuyruğu boşalmadan bir sonraki task'ı alamaz.",
+      "followups": [
+        "Bir microtask başka bir microtask planlarsa ne olur?",
+        "Tarayıcının input'u işlemesi için setTimeout'u ne zaman kullanırsın?"
+      ],
+      "redflags": [
+        "Timer'ın hemen çalıştığını söyler",
+        "Tarayıcının ne zaman render ettiğini söyleyemez"
+      ]
+    },
+    {
+      "q": "Bir arama eski bir sorgunun sonuçlarını gösteriyor. Nasıl düzeltirsin?",
+      "level": "mid",
+      "listening": "Yarış durumunu bulur ve belirtiyi gizlemek yerine onu kaldırırsın.",
+      "answer": "İki cevap yarışıyor. İlk istek ikincisinden sonra bitebilir ve geç cevap daha yeni sonucun üzerine yazar. İki yerde düzeltirim. Birincisi, her yeni istek önceki isteği AbortController ile abort eder, böylece eski fetch bir AbortError ile reddedilir. İkincisi, kod bu hatayı normal bir sonuç olarak ele alır ve state'i set etmez. Ayrıca güvenlik için, yazmadan önce cevabı üreten sorguyu mevcut sorguyla karşılaştırırım. Ödün istek başına bir ek nesne ve biraz hata yönetimi. Bu maliyet, yanlış ürünleri gösteren bir listeden çok daha küçüktür.",
+      "followups": [
+        "Abort'tan sonra sorguyu karşılaştırmak neden hâlâ işe yarar?",
+        "Bu yarış durumunu nasıl test ederdin?"
+      ],
+      "redflags": [
+        "Sorunu gizlemek için daha uzun bir timeout eklemek",
+        "Geç cevabın neden geldiğini açıklayamaz"
+      ]
+    },
+    {
+      "q": "Bir component her mount'ta bir window listener ekliyor. Ne olur ve bunu nasıl önlersin?",
+      "level": "mid",
+      "listening": "Eksik temizliği bellek büyümesine bağlarsın.",
+      "answer": "Her mount bir listener daha ekler ve eskilerini hiçbir şey kaldırmaz. Listener component'in closure'ını tutar, bu yüzden referans verdiği veri bellekte kalır. Tekrarlanan navigasyondan sonra sayfa büyümeye devam eder ve aynı handler her event'te birçok kez çalışabilir. Düzeltme bir cleanup'tır: component unmount olduğunda listener'ı kaldır ya da addEventListener'a bir signal verip cleanup'ta abort et. Sonucu birkaç navigasyon döngüsünden sonra bir heap snapshot ile kontrol ederim ve listener sayısını önce ve sonra karşılaştırırım. Ödün şu: cleanup ekleme ile birebir eşleşmeli, bu yüzden aynı fonksiyon referansı kullanılmalı.",
+      "followups": [
+        "Render içinde yeni bir arrow fonksiyon kaldırmayı neden bozar?",
+        "Kodu okumadan sızıntıyı nasıl bulurdun?"
+      ],
+      "redflags": [
+        "Çöp toplayıcının bunu halledeceğini söyler",
+        "Her seferinde farklı bir fonksiyonla listener'ı tekrar ekler"
+      ]
+    },
+    {
+      "q": "Bir ilerleme çubuğunu güncelleyen bir scroll konumu için debounce mı throttle mı doğru seçim?",
+      "level": "senior",
+      "listening": "Seçimini alışkanlıkla değil, kullanıcının ihtiyaç duyduğu davranışa göre yaparsın.",
+      "answer": "Throttle kullanırım. İlerleme çubuğu scroll'u sabit bir hızda izlemeli; debounce kullanıcı scroll'u bırakana kadar onu dondururdu. Throttle handler'ı bir aralıkta en fazla bir kez çalıştırır, bu da çubuğu hareket ettirir ve işi sınırlar. Ödün, bazı ara konumların atlanması; görsel bir çubuk için bu önemli değil. Arama kutusu için durum farklıdır: son sorgu önemlidir ve ara sorgular boşuna istek harcar, bu yüzden duraklamadan sonra ateşlenen bir debounce daha uygundur. Dikkat ettiğim hata, son çağrıyı düşüren bir debounce'tur; çünkü o zaman son konum ya da son sorgu state'e hiç ulaşmaz.",
+      "followups": [
+        "Throttle'da leading ya da trailing seçeneği neyi değiştirir?",
+        "Son çağrının kaybolmadığını nasıl test ederdin?"
+      ],
+      "redflags": [
+        "Her şey için alışkanlıkla debounce kullanır",
+        "Bir debounce'un son değeri düşürebileceğini bilmez"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "The event loop",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+      "source": "MDN",
+      "why": "Görevlerin, microtask'lerin ve render'ın en net kısa modeli."
+    },
+    {
+      "kind": "docs",
+      "title": "AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN",
+      "why": "İsteklerin iptali ve listener'ların kaldırılması için referans."
+    },
+    {
+      "kind": "docs",
+      "title": "Fix memory problems",
+      "url": "https://developer.chrome.com/docs/devtools/memory-problems",
+      "source": "Chrome for Developers",
+      "why": "Heap snapshot'ları ve ayrılmış DOM node'ları için adım adım rehber."
+    },
+    {
+      "kind": "article",
+      "title": "Tasks, microtasks, queues and schedules",
+      "url": "https://jakearchibald.com/2015/tasks-microtasks-queues-and-schedules/",
+      "source": "Jake Archibald",
+      "why": "Bir tarayıcıda çalıştırabileceğin örneklerle kuyrukların ayrıntılı bir anlatımı."
+    }
+  ]
+}

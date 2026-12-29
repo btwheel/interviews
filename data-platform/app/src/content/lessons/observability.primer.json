@@ -1,0 +1,33 @@
+{
+  "oneLine": "Observability lets you answer new questions about a running system, which helps you catch failures users feel before they grow.",
+  "know": [
+    "What an API and a database are",
+    "What a message queue such as Kafka does",
+    "Basic percentages, such as 1 percent of 30 days",
+    "That a server can fail even when every request returns 200"
+  ],
+  "learn": [
+    "Choose metrics, logs or traces for a question",
+    "Add a counter, a gauge and a histogram to a service",
+    "Write PromQL for error rate, p95 latency and consumer lag",
+    "Calculate an error budget and explain a burn-rate alert",
+    "Write a blameless postmortem with an owner and a proof for each action"
+  ],
+  "words": [
+    { "word": "metric", "meaning": "A number recorded over time, with labels that split it into groups" },
+    { "word": "SLI", "meaning": "A number that measures what users experience, such as the share of good requests" },
+    { "word": "SLO", "meaning": "A target for an SLI over a fixed time window" },
+    { "word": "error budget", "meaning": "The amount of failure an SLO allows, which is one minus the target" },
+    { "word": "burn rate", "meaning": "How fast the error budget is being used, compared with a steady rate" },
+    { "word": "p95", "meaning": "The time within which 95 percent of requests finish" },
+    { "word": "consumer lag", "meaning": "How many messages are written to a partition but not yet processed" },
+    { "word": "blameless postmortem", "meaning": "A written review of an incident that explains how the system allowed it, without blaming a person" }
+  ],
+  "tips": [
+    "Learn the error budget arithmetic by heart. Interviewers often ask you to convert a 99.9 percent SLO into minutes.",
+    "Say which metric type you chose and why. A counter needs rate, and a gauge does not.",
+    "Explain that uptime alone cannot see stale or partial data. A data pipeline also needs freshness and completeness checks.",
+    "Avoid user IDs as metric labels. Say that IDs belong in logs or traces, and explain the memory cost.",
+    "Name an owner, a date and a proof for each postmortem action. Without a proof, the same incident can come back."
+  ]
+}

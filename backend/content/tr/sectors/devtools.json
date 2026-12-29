@@ -1,0 +1,331 @@
+{
+  "id": "devtools",
+  "title": "Geliştirici araçları",
+  "summary": "Herkese açık API'ler, yüksek hacimli veri alımı, çok bölgeli kontrol düzlemleri ve yayımlanmış servis seviyeleri. API'deki bir kırılma ya da kaybolan bir olay, diğer geliştiricilerin güvenini kaybettirir.",
+  "different": [
+    {
+      "what": "API yıllarca süren bir sözleşmedir",
+      "code": "Herkese açık endpoint'ler ve SDK'lar, sen güncelleyemeyeceğin kodlar tarafından kullanılır. Alan eklemek serbesttir, ama bir sürüm içinde bir alanın anlamını ya da tipini asla değiştirme. Her kullanımdan kaldırmayı bir tarihle duyur ve hangi anahtarların hâlâ eski sürümü çağırdığını logla."
+    },
+    {
+      "what": "Rate limit'ler ortak altyapıyı korur",
+      "code": "Anahtar başına ve organizasyon başına, kısa bir patlamaya izin veren bir token bucket ile sınır koy. Her yanıtla birlikte limiti ve sıfırlanma zamanını döndür. Yalnızca kenarda uygulanan bir limit, arkasındaki veritabanını koruyamaz."
+    },
+    {
+      "what": "Veri alımı yalnızca saklayabildiğini kabul eder",
+      "code": "İstemciler logları, trace'leri ve metrikleri patlamalar halinde gönderir. Bölüm başına sınırlı bir buffer'a kabul et, buffer dolmadan 429 ya da 503 ile bir yeniden deneme ipucu döndür ve bir paketi yalnızca kalıcı olarak yazıldıktan sonra onayla."
+    },
+    {
+      "what": "Kontrol düzlemi istek yolunda değildir",
+      "code": "Anahtarlar, kapsamlar ve yapılandırma tek bir kontrol düzleminde yazılır ve kopyalanır. Her veri düzlemi düğümü bunları bir sürümle önbelleğe alır ve kontrol düzlemi kapalıyken son sürümü sunmaya devam eder, böylece bir dashboard kesintisi müşteri trafiğini durdurmaz."
+    },
+    {
+      "what": "Bir servis seviyesi ölçülmüş bir sözdür",
+      "code": "Endpoint başına bir servis seviyesi göstergesi tanımla; örneğin bir gecikme eşiğinin altındaki başarılı yanıtların oranı. Aylık hata bütçesi bundan çıkar, bir kredi ya da durum sayfası kaydı destek ekibinin izlenimine değil, ölçülen sayıya göre yapılır."
+    },
+    {
+      "what": "Hatalar sözleşmenin parçasıdır",
+      "code": "Sabit hata kodları, istek id'si içeren bir problem belgesi ve her sürümde aynı şekil döndür. Bir kodu değiştirmek ona göre eşleşen her istemciyi bozar, bu yüzden kodlar başka bir anlam için asla yeniden kullanılmaz."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Cyber Resilience Act, Regulation (EU) 2024/2847",
+      "region": "Avrupa Birliği",
+      "changes": "AB pazarındaki yazılım ürünleri, ürün olarak satılan geliştirici araçları dahil, temel siber güvenlik gerekliliklerini karşılamalı ve destek süreleri boyunca güvenlik güncellemeleri almalıdır. Üretici bir yazılım malzeme listesi (SBOM) ve güvenlik açığı bildirimlerini alma yolu tutar. Aktif olarak istismar edilen güvenlik açıkları için raporlama yükümlülükleri 11 Eylül 2026'da başlar.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "General Data Protection Regulation, Regulation (EU) 2016/679, Article 5(1)(c)",
+      "region": "Avrupa Birliği",
+      "changes": "Kişisel veri, amacın gerektirdiğiyle sınırlı olmalıdır. Trace'ler ve loglar sıklıkla kullanıcı id'leri, IP adresleri ve e-posta adresleri taşır. Alım, bu alanları varsayılan olarak çıkarır ya da hash'ler ve tutulan her alanın belirtilmiş bir amacı ve bir saklama süresi olmalıdır.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "API version",
+      "meaning": "Ömrü boyunca sabit kalan, istemcilerin alanlarına ve hatalarına güvenebileceği adlandırılmış bir sözleşme.",
+      "say": "İstemciler bir API sürümüne sabitlenir, böylece sürüm ikideki yeni bir alan, sürüm birin döndürdüklerini hiç değiştirmez."
+    },
+    {
+      "term": "deprecation period",
+      "meaning": "Bir sürümün sona ereceğinin duyurulması ile çalışmayı durdurduğu gün arasındaki süre.",
+      "say": "Kullanımdan kaldırma süresi on iki aydır ve tarihi yanıt başlıklarında yayımlarız."
+    },
+    {
+      "term": "token bucket",
+      "meaning": "Token'ların sabit bir hızla dolduğu ve her isteğin bir token harcadığı bir rate limit.",
+      "say": "Token bucket, anahtarın hızında dolar, bu yüzden kısa bir patlamaya izin verilir ama sürekli bir seli değil."
+    },
+    {
+      "term": "burst size",
+      "meaning": "Bir token bucket, yenileme hızına dönmeden önce aynı anda kaç isteğe izin verir.",
+      "say": "200'lük bir burst boyutu, bir scriptin o hızı sürdürmeden hızlı başlamasını sağlar."
+    },
+    {
+      "term": "backpressure",
+      "meaning": "Yavaş bir tüketiciden gelen, üreticiden yavaşlamasını ya da göndermeyi durdurmasını isteyen bir sinyal.",
+      "say": "Geri basınç, istemcinin üst üste yığmak yerine beklemesi için bir yeniden deneme ipucuyla 503 döndürür."
+    },
+    {
+      "term": "bounded buffer",
+      "meaning": "Dolduğunda büyümek yerine işi reddeden ya da bırakan, sabit boyutlu bir kuyruk.",
+      "say": "Sınırlı bir buffer, bir sel sırasında veri alımı belleğini sabit tutar."
+    },
+    {
+      "term": "OTLP",
+      "meaning": "OpenTelemetry Protocol; trace, metrik ve log için standart kablo formatı.",
+      "say": "OTLP'yi HTTP ve gRPC üzerinden kabul ederiz, böylece herhangi bir OpenTelemetry SDK'sı bize gönderebilir."
+    },
+    {
+      "term": "control plane",
+      "meaning": "Yapılandırmayı, anahtarları ve politikayı saklayan ve değiştiren sistem parçası.",
+      "say": "Kontrol düzlemi anahtarları tutar ve her isteğin yolunda değildir."
+    },
+    {
+      "term": "data plane",
+      "meaning": "Sahip olduğu yapılandırmayı kullanarak müşteri trafiğini işleyen sistem parçası.",
+      "say": "Veri düzlemi son yapılandırmayı önbelleğe alır, bu yüzden kontrol düzlemi kapalıyken sunmaya devam eder."
+    },
+    {
+      "term": "SLI",
+      "meaning": "Bir servis seviyesi göstergesi; başarılı yanıtların toplam yanıtlara oranı gibi ölçülmüş bir oran.",
+      "say": "Veri alımı için SLI'mız, iki saniye içinde onaylanan paketlerin oranıdır."
+    },
+    {
+      "term": "error budget",
+      "meaning": "Bir dönem boyunca hedefin izin verdiği hata oranı; SLI'dan hesaplanır.",
+      "say": "Hata bütçesi harcandığında, riskli yayınları bütçe yenilenene kadar durdururuz."
+    },
+    {
+      "term": "problem details",
+      "meaning": "HTTP hataları için, bir type, title, status ve detail içeren standart bir JSON formatı.",
+      "say": "Her hata, istemcinin eşleşebilmesi için kararlı bir type taşıyan problem detayları döndürür."
+    }
+  ],
+  "modules": [
+    {
+      "id": "api-design",
+      "twist": "Herkese açık endpoint'ler sürümlenir ve her sürümün bir şeması ile kaydedilmiş örnekleri vardır. Sayfalama, veri değişirken geçerli kalan cursor'lar kullanır ve hatalar her sürümde aynı problem detayı şeklini izler."
+    },
+    {
+      "id": "reliability",
+      "twist": "Rate limit'ler anahtar ve organizasyon başınadır; bir token bucket ve bir burst boyutuyla. Timeout'lar ve yeniden denemeler çağrı başına ayarlanır, yük atma ise sorgu API'sini korumadan önce veri alımını korur."
+    },
+    {
+      "id": "queues-events",
+      "twist": "Veri alımı, bölgenin içinde çoğaltmalı, sabit boyutlu bölümlenmiş kuyruklara yazar. Tüketici gecikmesi bir uyarıdır ve saklama süresi, kayıp bir saatin istemciden değil kuyruktan yeniden oynatılabilmesi için yeterince uzundur."
+    },
+    {
+      "id": "distributed-systems",
+      "twist": "Kontrol düzlemi ve veri düzlemi farklı arıza modlarına sahiptir. Yapılandırma bir sürümle yayılır ve bir veri düzlemi düğümü son iyi sürümü tutar. İptal edilmiş bir anahtar veri düzlemine itilir ve kısa bir sürede cache'ten de sona erer."
+    },
+    {
+      "id": "observability-incidents",
+      "twist": "Servis seviyeleri kenarda, yanıt kodlarından ve gecikmelerden ölçülür. Uyarılar hata bütçesinin iki pencere üzerindeki yanma oranlarını kullanır; böylece hızlı bir yanma nöbetçiyi hemen uyandırır, yavaş bir yanma ise bir kayıt açar."
+    },
+    {
+      "id": "security",
+      "twist": "API anahtarları kapsam taşır ve iptal edilebilir; yalnızca her anahtarın bir hash'i saklanır. Telemetri, alım sırasında header'lardaki token'lar ve kişisel alanlar için maskelenir, sorgu API'si maskelenmiş bir sırrı hiçbir zaman döndürmez."
+    },
+    {
+      "id": "cloud-delivery",
+      "twist": "Her bölge, bir öncekinden sonra bir yayın alır ve her adımda sağlık kontrolleri yapılır. Yeni bir API sürümü her organizasyon için bir bayrağın arkasında yayımlanır ve geri alma, deploy olmadan bayrağı kapatır."
+    },
+    {
+      "id": "testing",
+      "twist": "Sözleşme testleri, önceki API sürümünden kaydedilmiş yanıtları yeni koda karşı oynatır ve bir şema farkı, sürüm artırılmadan yapılan bir tip değişikliğini engeller. Yayımlanmış her SDK sürümüne karşı bir SDK test paketi çalıştırılır."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir yayından sonra, bir alanın string'den sayıya değişmesi yüzünden bir istemci SDK'sı bozulur. Nedenini ve süreç düzeltmesini açıkla.",
+      "strong": "Yanıt mevcut bir alanın tipini değiştirdi, bu yüzden onu string olarak ayrıştıran her istemci şimdi başarısız oluyor. Alan eklemek güvenlidir, ama tipi değiştirmek bozucudur, yeni tip daha doğru olsa bile. Hemen yapılacak düzeltme, eski alanı geri koymak ve sayıyı yeni bir adla ya da yeni bir API sürümünde eklemektir. Süreç düzeltmesi bir sözleşme testidir: önceki sürümden kaydedilmiş yanıtlar CI'da yeni kodla çalışır ve bir şema farkı, sürüm artırılmadan yapılan bir tip değişikliğini engeller. Ayrıca son birkaç haftanın istek loglarından alanı hâlâ okuyan istemcileri bulur ve sahiplerine değişikliğin tarihini bildiririm. Test, aynı kaydedilmiş kümedir ve yayın, bu test geçene kadar bekler.",
+      "followups": [
+        "Hangi değişiklikler bozucudur, hangileri aynı sürümde güvenle yayımlanabilir?",
+        "Eski alanı hâlâ okuyan istemcileri nasıl bulursun?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Bir müşterinin scripti saniyede 3.000 istek gönderiyor ve diğer müşterilerin gecikmesi artıyor. Limitleri tasarla.",
+      "strong": "Limit anahtar başına ve organizasyon başınadır, bir token bucket ile. Bucket belirli bir patlamaya izin verir ve sonra anahtarın hızında dolar; böylece kısa bir yükseliş geçer, sürekli bir sel ise yanıt başlıklarında limit ve sıfırlanma zamanıyla 429 alır. Sayaç gateway düğümleri arasında paylaşılmalıdır, yoksa limit düğüm başına yaklaşık olur. Bu paylaşılan depo her isteğe küçük bir gecikme ekler ve bu bedeli kabul edip ölçerim. Limiti geçen yazmalar yine sınırlı bir kuyruğa gider ve çok uzun bekleyen bir istek yeniden deneme ipucuyla 503 alır. Scripti tam hızında, ikinci bir müşteri normal yük altındayken test eder ve ikinci müşterinin p95 değeri ile hata oranının hedeflerinde kaldığını kontrol ederim.",
+      "followups": [
+        "Burada neden sabit pencere değil de token bucket?",
+        "Servis birden fazla bölgede çalışırken sayaç nerede yaşar?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Telemetri alımın üç bölgede saniyede iki milyon olay alıyor. Bir bölge kesintisi, istemcilerin yeniden denemesine yol açıyor ve bu da diğer bölgelerdeki yükü iki katına çıkarıyor. Failover ve yeniden deneme kurallarını tasarla.",
+      "strong": "Yeniden deneme aritmetiğiyle başlarım. Her istemci aynı anda yeniden denerse, sağ kalan bölgeler iki bölgenin yükünü alır, bu yüzden tasarım bunu sınırlamalı. İstemciler jitter'lı üstel backoff ve bir yeniden deneme bütçesi kullanır; bu bütçe trafiğin ne kadarının yeniden deneme olabileceğini sınırlar. Kenar, 429 ya da 503'ü bir yeniden deneme ipucuyla yanıtlar, böylece istemciler bir süre tahmin etmez. Her bölge failover için yedek kapasite tutar ve kenar yeni paketleri, yeri olan en yakın sağlıklı bölgeye yönlendirir. Her bölgenin sınırlı bir buffer'ı vardır ve önce en düşük öncelikli veriyi atar; her kaynak bir sıra numarası gönderir, böylece failover sonrası iki kez gelen bir paket depolamada düşer. Bedeli, çoğu zaman boşta duran yedek kapasitedir. Tek bölge kaybını bir takvime göre prova eder ve yeniden yönlendirme süresini ile kaybolan olay sayısını raporlarım; bu sayı saklanmadan açıkça belirtilmelidir.",
+      "followups": [
+        "Yeniden deneme bütçesini kim belirler ve nasıl ölçülür?",
+        "Failover sırasında olayları kaybolan müşterilere ne dersin?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Geliştiriciler için herkese açık bir observability API'sinin backend'ini tasarla: OTLP alımı, bir sorgu API'si, uyarılar, kapsamlı API anahtarları, bir durum sayfası ve yayımlanmış SDK'lar.",
+    "requirements": [
+      "Veri alımı bölge başına saniyede 500.000 olaylık patlamaları, kabul edilmiş tek bir olayı kaybetmeden alır",
+      "Yayımlanmış her API sürümü, kullanımdan kaldırması duyurulduktan sonra en az on iki ay desteklenir",
+      "Bir dashboard kesintisi müşteriler için veri alımını ya da sorgu API'sini durdurmaz",
+      "Her anahtarın kapsamı vardır ve sızdırılmış bir anahtar bir dakika içinde iptal edilebilir",
+      "Her endpoint'in aylık hata bütçesi müşteriye görünür"
+    ],
+    "decisions": [
+      "Kenardaki OTLP alıcıları her paketi doğrular ve kimlik doğrular, sonra bölge içinde çoğaltılmış, sınırlı, bölümlenmiş bir kuyruğa yazar",
+      "Paylaşılan hızlı bir depoda anahtar başına ve organizasyon başına token bucket'lar; bu depoya ulaşılamadığında yerel bir yedek limit",
+      "Anahtarları, kapsamları ve yapılandırmayı tutan bir kontrol düzlemi ve bunları bir sürümle önbelleğe alan veri düzlemi düğümleri",
+      "Her sürüm için bir şemaya sahip, kaydedilmiş yanıtlar üzerinde sözleşme testleri ve kullanımdan kaldırma header'ları olan sürümlü bir REST API",
+      "Kenar loglarından hesaplanan servis seviyeleri ve iki pencerede yanma oranı uyarıları"
+    ],
+    "failures": [
+      "Bir bölge bir kuyruk düğümünü kaybeder: çoğaltılmış kopya devralır ve yazma yavaşladığında kenar yeni paketleri başka bir bölgeye yönlendirir",
+      "Bir anahtar iptali veri düzlemi düğümlerine geç ulaşır: iptal itilir ve ikinci bir koruma olarak cache girdisi kısa sürede sona erer",
+      "Bir tüketici bir saat geride kalır: gecikme uyarısı çalışır ve saklama süresi o saati yeniden oynatacak kadar uzundur",
+      "Bir deploy bir hata kodunu değiştirir: sözleşme testi, yayın staging'den çıkmadan önce başarısız olur"
+    ],
+    "tradeoffs": [
+      "Sınırlı bir kuyruk depolamayı korur ve patlamalar sırasında istemcilere yeniden deneme ipuçları döndürür",
+      "Son bilinen yapılandırmada sunmak trafiği ayakta tutar ve iptal edilmiş bir anahtar kısa bir süre çalışabilir",
+      "Uzun kullanımdan kaldırma süreleri kullanıcıları korur, ama eski kod yollarını üretimde daha uzun tutar"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Bir OpenAPI açıklamasından, bir mühendisin gözden geçirmesi için sözleşme testi listesi üretmek",
+      "Eksik problem detayları ya da yeniden kullanılmış hata kodları için hata yönetimini incelemek",
+      "Bir farktan SDK değişiklik günlüğü taslağı yazmak; yayımlanmadan önce bir mühendis kontrol eder"
+    ],
+    "never": [
+      "Müşteri telemetrisi, trace'ler, loglar ya da olay yükleri",
+      "API anahtarları, token'lar, imzalama sırları ya da dahili hostname'ler",
+      "Bir prompt içinde müşteri adları, hesap id'leri ya da kullanım sayıları"
+    ],
+    "prompt": "Herkese açık bir telemetri API'sinin alım endpoint'ini incelersin. Bağlam: JSON gövdeli OTLP over HTTP'yi kabul eden, bir header'dan API anahtarını doğrulayan, her paketi bölümlenmiş bir kuyruğa yazan ve 200 döndüren bir HTTP handler. Handler'dan önce bir rate limiter çalışır ve yazmanın arkasında sınırlı bir kuyruk durur. Aşağıdaki bütün anahtar adları, limitler ve boyutlar uydurmadır.\n\n[handler'ı, limiter çağrısını ve kuyruk yazmasını buraya yapıştır]\n\nHandler'ın sonradan kaybolabilecek bir paketi onayladığı, limitten büyük bir gövdenin reddedilmeden önce ayrıştırıldığı, rate limit'in yalnızca kuyruk yazmasından sonra kontrol edildiği ve bir yanıt kodu ya da hata gövdesinin yeni bir sürüm olmadan değiştiği her yolu listele. Her bulgu için satırı, onu tetikleyen isteği ve en küçük düzeltmeyi ver. Dolu bir kuyruğu, ulaşılamayan bir limiter deposunu ve bir 503'ü hemen yeniden deneyen bir istemciyi de dahil et. Yeni bir mimari önerme. Kod sana gereken bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Limitin üç katında bir patlama gönder ve sıfırlanma başlığıyla birlikte 429 olduğunu kontrol et",
+      "Limiter deposunu ulaşılamaz yap ve yerel yedek limitin uygulandığını kontrol et",
+      "Kuyruğu doldur ve yeniden deneme ipucu içeren bir 503 olduğunu ve daha sonra kabul edilmiş hiçbir paketin eksik olmadığını kontrol et",
+      "Sözleşme testini önceki API sürümünden kaydedilmiş yanıtlara karşı çalıştır"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Hangi API değişiklikleri istemcileri bozar, hangileri güvenle yayımlanabilir?",
+      "level": "junior",
+      "listening": "Aday, istemcilerin anlama ve tipe bağlı olduğunu, eklemenin genellikle güvenli olduğunu bilir.",
+      "answer": "Bir değişiklik, istemcinin kodu yazıldığı gibi çalışmayı bıraktığında istemciyi bozar. Bir alanı silmek, yeniden adlandırmak, tipini değiştirmek, anlamını değiştirmek ya da istemcinin switch ettiği bir enum'a değer eklemek bozucudur. İsteğe bağlı bir alan eklemek genellikle güvenlidir, çünkü bilinmeyen alanları yok sayan bir istemci çalışmaya devam eder. Yeni bir hata kodu yalnızca istemci bilinmeyen kodları genel hata olarak ele alıyorsa güvenlidir. Bir sürümde güvenli olan bir değişiklik başka bir sürümde bozucu olabilir, bu yüzden kural, istemcilerin neye dayandığıyla ilgilidir. Her sürüm için yazılı bir kural listesi tutar, her yayını bir şema farkıyla bu listeye karşı kontrol eder ve yayımlamadan önce önceki sürümden kaydedilmiş yanıtları yeni koddan geçiririm.",
+      "followups": [
+        "Bir enum'a değer eklemek bozucu mudur? Neden?",
+        "Değiştirmek istediğin bir alana hangi istemcilerin dayandığını nasıl bulursun?"
+      ],
+      "redflags": [
+        "Alanın hâlâ var olduğu için her değişikliği güvenli sayar",
+        "Bir yeniden adlandırmayı ekleme olarak ele alır"
+      ]
+    },
+    {
+      "q": "Bir hata yanıtı neden kararlı bir kod, bir problem belgesi ve bir istek id'si taşır?",
+      "level": "junior",
+      "listening": "Aday, istemcilerin kodlarla eşleştiğini ve desteğin istek id'sine ihtiyaç duyduğunu bilir.",
+      "answer": "Bir istemci hataları koda göre işler, bu yüzden aynı hata için kod, sürümün ömrü boyunca aynı kalmalıdır. Bir problem belgesinin type, title, status ve detail alanları vardır, böylece her hatanın bir istemcinin ayrıştırabileceği tek bir şekli olur. İstek id'si hatayı loglara bağlar, böylece destek, müşteriden bir yükü kopyalamasını istemeden neyin olduğunu bulabilir. Detail insanlar içindir ve değişebilir, ama type ve kod değişmemelidir. Bir kod başka bir anlam için yeniden kullanılırsa, ona göre eşleşen her istemci yanlış davranır. Her hata yolunu, kodunun ve şeklinin sürümün sözleşmesiyle eşleştiğini kontrol etmek için test ederim.",
+      "followups": [
+        "Detay metni neden eşleştirme için kullanılmamalı?",
+        "İstek id'si nerede üretilir ve istemci bir tane gönderirse ne olur?"
+      ],
+      "redflags": [
+        "İstemcileri hata mesajı metnine göre eşleştirir",
+        "Sunucu hataları için düz metin gövdesi döndürür"
+      ]
+    },
+    {
+      "q": "Bir müşteri, bir yeniden denemeden sonra sorgu sonuçlarında çift olaylar görüyor. Nereye bakarsın ve neyi düzeltirsin?",
+      "level": "mid",
+      "listening": "Aday önce kimliği, sonra yeniden deneme yolunu, sonra depolama anahtarını kontrol eder.",
+      "answer": "Önce bir olayın kimliğini kontrol ederim. SDK bir olay id'si gönderiyor mu ve bu id benzersiz mi? Sonra yeniden deneme yolunu izlerim: istemci bir paket gönderdi, kenar onaylamadan önce zaman aşımına uğradı ve istemci onu tekrar gönderdi. İki kopya da kuyruğa ulaştı. Düzeltme depolamadadır: her olay kaynaktan, sıra numarasından ve olay id'sinden oluşan bir anahtarla yazılır, böylece ikinci kopya benzersiz anahtara çarpar ve atılır. Yazma, satırlar kalıcı olduktan sonra onaylamalıdır, böylece commit'ten sonraki bir timeout istemciyi tahmin yürütmeye bırakmaz. Etkilenen müşteri için pencere üzerinde bir tekilleştirme geçişi çalıştırır ve sorunun tek bir istemci mi yoksa platform mu olduğunu görmek için kaynak başına kopyaları sayarım. İki kez gelen bir paketi ve kısmi bir hatadan sonra gelen bir paketi test ederim.",
+      "followups": [
+        "SDK bir sıra numarası göndermezse ne olur?",
+        "Sorgu deposunda zaten bulunan verileri nasıl tekilleştirirsin?"
+      ],
+      "redflags": [
+        "Yalnızca sorgu anında DISTINCT ile tekilleştirir",
+        "İstemci timeout'unu değiştirir ve sorunun çözüldüğünü söyler"
+      ]
+    },
+    {
+      "q": "Bir endpoint için SLI ve hata bütçesini nasıl tanımlarsın ve bir yanma oranı uyarısı sana ne söyler?",
+      "level": "mid",
+      "listening": "Aday bütçeyi hedeften hesaplar ve harcanma hızına göre uyarır.",
+      "answer": "SLI, bir müşterinin tanıyacağı bir orandır; örneğin belirli bir gecikme eşiği içinde başarılı olan isteklerin oranı. Hedef, bu oran için bir dönemdeki (örneğin bir ay) hedeftir. Hata bütçesi, hedefin izin verdiği hata miktarıdır; bu da bir eksi hedef oranının dönemdeki istek sayısına uygulanmasıdır. Yanma oranı, bütçenin ne kadar hızlı harcandığını, dönemin sonunda tam olarak bitirecek hızla karşılaştırır. Kısa bir pencerede yüksek yanma oranı acil bir sorun demektir, uzun bir pencerede orta düzeyde bir yanma ise yavaş bir sızıntı demektir. İki pencerede uyarı ikisini de yakalar. Ölçüm kenardan gelmelidir, çünkü servisin kendi logları hiç ulaşmamış istekleri kaçırır. Hedefi ürün sahibiyle gözden geçiririm, çünkü kimsenin tutturamayacağı bir hedef, kimsenin okumadığı bir uyarıdır.",
+      "followups": [
+        "Hızlı yanma ve yavaş yanma için hangi pencereleri seçersin?",
+        "Hata bütçesi harcandığında ne yaparsın?"
+      ],
+      "redflags": [
+        "SLI'yı yalnızca sunucunun kendi başarı loglarından belirler",
+        "Bütçe olmadan her hataya uyarı verir"
+      ]
+    },
+    {
+      "q": "Kontrol düzlemi kapalıyken veri düzlemi servis vermeye nasıl devam eder ve bunun maliyeti nedir?",
+      "level": "senior",
+      "listening": "Aday erişilebilirlik kazancını ve güvenlik maliyetini görür, sınırlandırılması gerekenleri adlandırır.",
+      "answer": "Kontrol düzlemi istek yolunda değildir. Her veri düzlemi düğümü anahtarları, kapsamları ve yapılandırmayı bir sürümle önbelleğe alır ve kontrol düzlemine ulaşılamadığında son iyi sürümü kullanmaya devam eder. Müşteriler trafiğini korur ve dashboard, alımı durdurmadan kapalı olabilir. Bedeli, bir değişikliğin uygulanmadığı bir pencere. İptal edilmiş bir anahtar, iptali almamış bir düğümde hâlâ çalışabilir ve yeni bir limit henüz uygulanmamış olabilir. Bu yüzden cache'in, iptal edilmiş anahtarlar gibi güvenlik açısından hassas veri için bir azami yaşı vardır ve düğüm bu yaştan sonra o veriyi reddeder. Değişiklikler kontrol düzlemi açıkken itilir ve her düğüm sürümünü bildirir, böylece operatör hangi düğümlerin geride olduğunu görür. İptal penceresini servis koşullarında belirtir ve her yayında ölçerim.",
+      "followups": [
+        "İptal edilmiş bir önbellek için hangi azami yaşı belirlersin?",
+        "Bir operatör hangi düğümlerin geride olduğunu nasıl görür?"
+      ],
+      "redflags": [
+        "Veri düzleminin her istek için kontrol düzlemine ihtiyaç duyduğunu söyler",
+        "Eski bir iptalin güvenlik maliyetini yok sayar"
+      ]
+    },
+    {
+      "q": "Büyük bir müşteri, bölgesel bir arıza sırasında hiçbir olayın asla kaybolmayacağına dair bir garanti istiyor. Ona ne dersin?",
+      "level": "senior",
+      "listening": "Aday tasarımın neyi vaat edebildiğini, neyi edemediğini ve ona yaklaşmanın maliyetini söyler.",
+      "answer": "Sistemin neyi vaat edebildiğini ve neyi edemediğini söylerim. Kabul edilmiş bir paket, onay gönderilmeden önce bölge içindeki çoğaltılmış bir kuyruğa yazılır, bu yüzden tek bir düğümün kaybı onu kaybettirmez. Tüm bir bölgenin kaybı ise farklıdır. Çoğu veri alımı için bölgeler arası çoğaltma asenkrondur, bu yüzden bir arızadan hemen önce kabul edilen olaylar kaybolabilir ve tasarım bunu her isteğe bir maliyet yüklemeden sıfır yapamaz. Dürüst garanti, belirtilmiş bir kurtarma noktasıdır: saniye cinsinden ne kadar yakın verinin kaybolabileceği ve kaybolanın nasıl sayılacağı; kenar hangi paketleri onayladığını bildiği için bunu bilebilir. Sıfıra yaklaşmak için müşteri, her yazmaya gecikme ekleyen bölgeler arası senkron çoğaltmaya ücret ödeyebilir. İkisini de rakamlarıyla sunarım ve sözleşmeye sıfır kayıp vaadi yazmam.",
+      "followups": [
+        "Kenar, arızadan önce hangi paketleri onayladığını nasıl bilir?",
+        "Bu müşteri için senkron çoğaltmanın gecikme maliyeti nedir?"
+      ],
+      "redflags": [
+        "Sıfır kayıp ve tam erişilebilirliği birlikte vaat eder",
+        "Kuyruk çoğaltıldığı için kaybın yok sayılabileceğini söyler"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "OpenTelemetry Protocol (OTLP) Specification",
+      "url": "https://opentelemetry.io/docs/specs/otlp/",
+      "source": "OpenTelemetry",
+      "why": "Veri alım kenarının kabul etmesi gereken tel formatı; kısmi başarının nasıl bildirildiği dahil."
+    },
+    {
+      "title": "The Problem Details for HTTP APIs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457",
+      "source": "IETF RFC 9457",
+      "why": "API'nin her sürümde kullandığı standart hata şekli."
+    },
+    {
+      "title": "Alerting on SLOs",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "source": "Google SRE Workbook",
+      "why": "İki pencerede yanma oranı uyarılarının hızlı ve yavaş bütçe harcamasını nasıl ayırdığı."
+    },
+    {
+      "title": "OpenAPI Specification",
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "source": "OpenAPI Initiative",
+      "why": "Sürümlenmiş bir API'nin sözleşmesini yayımlamak için kullandığı ve bir şema farkının okuduğu şema formatı."
+    }
+  ]
+}

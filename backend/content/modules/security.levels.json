@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can store secrets and passwords correctly, explain what each token and header is for, and contain a leak in the right order: rotate first, then clean up.",
+    "know": [
+      "A password should be stored with a slow, salted function such as Argon2id, scrypt or bcrypt, because a fast hash lets an attacker test guesses at a much higher rate.",
+      "Encryption at rest protects a stolen disk or backup. It does not stop the application that holds the key, so access control still decides who can read the data.",
+      "Parameterised queries send the SQL text and the values separately, so user input cannot change the structure of the query. String concatenation is the usual cause of SQL injection.",
+      "Certificate verification checks that the certificate names the host you called. Turning verification off to fix a local error ships the same flaw to production.",
+      "CORS controls whether a browser lets a page read a response from another origin. It does not stop a server, a script or a mobile app from calling the API."
+    ],
+    "task": "A developer committed a .env file with a production database password to a public repository, and it stayed there for two days. Contain the exposure, clean up the history, and add checks so that it does not happen again.",
+    "strong": "First I rotate the database password and revoke the old one. A deleted file still exists in git history and in every clone and fork, so the secret must be treated as read. Then I check the database logs for logins from unknown addresses during those two days. I rewrite the history with git filter-repo to remove the file, and I coordinate that with the team, because everyone must re-clone. I move the value into the secret manager, add .env to .gitignore, and enable a secret scanner in pre-commit and in CI, so the next commit with a key fails before it leaves the laptop.",
+    "trap": "Deleting the file in a new commit and telling the team the problem is solved."
+  },
+  "mid": {
+    "bar": "You design authentication and token lifetimes for a client you cannot fully trust, and you can show which property each choice protects and which it leaves open.",
+    "know": [
+      "PKCE binds an authorisation code to the client that started the flow. The client sends a hash of a secret verifier and later proves the verifier, so an intercepted code alone is useless.",
+      "The state parameter ties a callback to the browser that started the login. Without it, an attacker can attach their own account to a victim's session.",
+      "Refresh-token rotation issues a new refresh token on each use and invalidates the old one. Reuse of an old token signals theft, so the whole token family must be revoked.",
+      "Verify a webhook signature over the raw request bytes. Parsing and re-serialising the JSON changes spacing and key order, and then the signature no longer matches.",
+      "The application's database role should have no DDL or DROP rights, so an injection can read and change rows but cannot change the schema."
+    ],
+    "task": "A mobile app stores a refresh token in the device keychain. Product wants a stay-signed-in option of 90 days. Design the session: token lifetimes, rotation, device binding, logout, and what a stolen device can do.",
+    "strong": "I keep the access token at 15 minutes and the refresh token at 90 days, sliding only on use. Each refresh rotates the token and records the device, and reuse of a rotated token revokes that device's whole family. Logout deletes the family on the server, not just the local copy. The keychain item uses an accessibility class that is available only when the device is unlocked and does not sync to other devices. A stolen unlocked device can act until its family is revoked, so sensitive actions ask for a fresh sign-in, and the user can see and remove devices in settings. I test rotation reuse, logout from another device, and expiry.",
+    "trap": "Setting a 90-day access token because refresh is tedious, or storing the refresh token where another app can read it."
+  },
+  "senior": {
+    "bar": "You plan a secret or key incident with a clock, know which artefact each rotation invalidates, and keep the audit trail that shows what was touched.",
+    "know": [
+      "Rotate a JWT signing key in three steps: publish the new public key in the JWKS, sign with the new key, and remove the old key only after the longest token lifetime has passed.",
+      "A DNS rebinding attack resolves a host to a public address during the check and to a private one at connect time. Pin the address you checked and connect to that address.",
+      "An SSRF check must run on every redirect target, not only on the first URL, or an allowed host can redirect the client to an internal address.",
+      "Store refresh tokens as a hash of a high-entropy random value, so a database dump does not give an attacker usable tokens.",
+      "Audit logs need a write path the application cannot edit or delete, such as a separate append-only sink. Otherwise an attacker who gets into the app also erases the trail."
+    ],
+    "task": "You suspect the JWT signing key has leaked, and a copy of the refresh-token table may be out as well. There are 40,000 active sessions. Access tokens last 15 minutes, and refresh tokens last 90 days. You must cut off the attacker within 15 minutes and sign out only the users who are affected. Plan the response.",
+    "strong": "I assume the signing key is compromised, because its holder can forge any user's access token. I publish a new key, sign only with it, and remove the old key at once, not after 15 minutes. I also force every verifier to drop its cached JWKS, or it keeps trusting the old key. Users with a valid refresh token get a new access token on their next request, so they are not signed out. For the refresh table, I check how the tokens were stored. If they are hashes of random values, the dump cannot be replayed, and I revoke the families that show unusual use. I review logins since the suspected time and notify users whose data the logs show was read. I log each step with its time.",
+    "trap": "Rotating keys by deleting the old one first, which signs everyone out, or assuming hashed tokens cannot be replayed without checking how they were hashed."
+  },
+  "questions": [
+    {
+      "q": "What is the difference between hashing and encrypting a password, and which one do you use?",
+      "level": "junior",
+      "listening": "The candidate knows that a password needs a one-way, deliberately slow function and that encryption is reversible by design.",
+      "answer": "Encryption is reversible: anyone with the key can recover the original. A password should never be recoverable, so it is hashed with a one-way function. A plain fast hash helps an attacker who has the table, so I use a slow, salted function such as Argon2id, scrypt or bcrypt, with parameters set to current guidance. The salt is unique per user, so identical passwords produce different hashes and precomputed tables are useless. I verify a login by hashing the submitted password with the stored salt and comparing the results. I never store the password itself, and I never log it, not even in an error message.",
+      "followups": ["How do you raise the cost of the hash as hardware improves?", "Why is a salt not a secret?"],
+      "redflags": ["Encrypts passwords and calls that secure", "Uses a fast hash such as SHA-256 alone for passwords"]
+    },
+    {
+      "q": "What does CORS protect, and what does it not protect?",
+      "level": "junior",
+      "listening": "The candidate knows that CORS is a browser rule and not an access control on the server.",
+      "answer": "CORS tells the browser whether a page from one origin may read a response from another origin. It protects a user's browser from a malicious page reading an API response that the user's session can reach. It does not decide who may call the API. A server, a script or a mobile app ignores CORS entirely, so the API still needs authentication and authorisation on every request. A misconfiguration, such as echoing any Origin back with credentials allowed, is a real flaw, but fixing it does not secure the endpoint. I treat CORS as one layer of browser policy, not as access control.",
+      "followups": ["Why does a wildcard origin not work when credentials are sent?", "How would you test an endpoint that an attacker could call from a script?"],
+      "redflags": ["Says CORS blocks attackers", "Believes the server must enforce CORS for every client"]
+    }
+  ]
+}

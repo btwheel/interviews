@@ -1,0 +1,278 @@
+{
+  "id": "slow-table",
+  "kind": "performance",
+  "title": "Her tuşta gecikme yapan sipariş tablosu",
+  "level": "mid",
+  "minutes": 20,
+  "from": "Ines, frontend lideri",
+  "modules": [
+    "performance",
+    "react-model"
+  ],
+  "brief": "Destek ekibi, filtre kutusundaki her tuş vuruşunda sipariş tablosunun gecikmeli çalıştığını söylüyor. 2.000 satırı var. Tabloyu ve satır bileşenini incele, yazmayı yavaşlatanı bul ve pencereleme hesabını düzelt.",
+  "files": [
+    {
+      "path": "OrdersTable.tsx",
+      "lang": "tsx",
+      "code": [
+        "import { useDeferredValue, useState } from 'react'",
+        "import { Row } from './Row'",
+        "",
+        "export type Order = {",
+        "  id: string",
+        "  customer: string",
+        "  total: number",
+        "  createdAt: string",
+        "  status: 'paid' | 'refunded' | 'pending'",
+        "}",
+        "",
+        "export function OrdersTable({ orders }: { orders: Order[] }) {",
+        "  const [filter, setFilter] = useState('')",
+        "  const [sortKey, setSortKey] = useState<'createdAt' | 'customer'>('createdAt')",
+        "  const [hovered, setHovered] = useState<string | null>(null)",
+        "  const deferredFilter = useDeferredValue(filter)",
+        "",
+        "  const sorted = orders.sort((a, b) =>",
+        "    a[sortKey] < b[sortKey] ? -1 : a[sortKey] > b[sortKey] ? 1 : 0)",
+        "  const visible = sorted.filter((order) =>",
+        "    order.customer.toLowerCase().includes(deferredFilter.toLowerCase()))",
+        "",
+        "  return (",
+        "    <div>",
+        "      <label htmlFor=\"filter\">Filter by customer</label>",
+        "      <input id=\"filter\" value={filter} onChange={(e) => setFilter(e.target.value)} />",
+        "      <select value={sortKey} onChange={(e) => setSortKey(e.target.value as typeof sortKey)}>",
+        "        <option value=\"createdAt\">Date</option>",
+        "        <option value=\"customer\">Customer</option>",
+        "      </select>",
+        "      <table>",
+        "        <thead>",
+        "          <tr>",
+        "            <th scope=\"col\">Select</th>",
+        "            <th scope=\"col\">Customer</th>",
+        "            <th scope=\"col\">Total</th>",
+        "            <th scope=\"col\">Status</th>",
+        "            <th scope=\"col\">Actions</th>",
+        "          </tr>",
+        "        </thead>",
+        "        <tbody>",
+        "          {visible.map((order, index) => (",
+        "            <Row",
+        "              key={index}",
+        "              order={order}",
+        "              hovered={hovered === order.id}",
+        "              onHover={() => setHovered(order.id)}",
+        "              onLeave={() => setHovered(null)}",
+        "            />",
+        "          ))}",
+        "        </tbody>",
+        "      </table>",
+        "    </div>",
+        "  )",
+        "}"
+      ]
+    },
+    {
+      "path": "Row.tsx",
+      "lang": "tsx",
+      "code": [
+        "import { useState } from 'react'",
+        "import { OrderMenu } from './OrderMenu'",
+        "import type { Order } from './OrdersTable'",
+        "",
+        "type Props = {",
+        "  order: Order",
+        "  hovered: boolean",
+        "  onHover: () => void",
+        "  onLeave: () => void",
+        "}",
+        "",
+        "export function Row({ order, hovered, onHover, onLeave }: Props) {",
+        "  const [checked, setChecked] = useState(false)",
+        "  const [menuOpen, setMenuOpen] = useState(false)",
+        "  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })",
+        "",
+        "  return (",
+        "    <tr className={hovered ? 'row hovered' : 'row'} onMouseEnter={onHover} onMouseLeave={onLeave}>",
+        "      <td>",
+        "        <input",
+        "          type=\"checkbox\"",
+        "          aria-label={`Select order for ${order.customer}`}",
+        "          checked={checked}",
+        "          onChange={(e) => setChecked(e.target.checked)}",
+        "        />",
+        "      </td>",
+        "      <td>{order.customer}</td>",
+        "      <td>{money.format(order.total)}</td>",
+        "      <td>{order.status}</td>",
+        "      <td>",
+        "        <button aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>",
+        "          Actions",
+        "        </button>",
+        "        {menuOpen && <OrderMenu orderId={order.id} />}",
+        "      </td>",
+        "    </tr>",
+        "  )",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "İkisini de çalıştırmadan önce oku. Engelleyeceğin ya da sorgulayacağın her satırı işaretle ve tabloyu kullanan kişinin ne gördüğünü söyle.",
+      "issues": [
+        {
+          "file": "OrdersTable.tsx",
+          "at": "const sorted = orders.sort((a, b) =>",
+          "severity": "major",
+          "title": "Sıralama, ebeveynin verdiği diziyi değiştiriyor",
+          "why": "`sort`, `orders` dizisini yerinde yeniden sıralar. Ebeveynin dizisi React'e haber verilmeden sırasını değiştirir ve onu okuyan her görünüm yeni sırayı görür. Sıralama ayrıca her render'da yeniden çalışır.",
+          "fix": "`[...orders].sort(...)` ile bir kopya sırala ve `orders` ile `sortKey` üzerinde `useMemo` ile hesapla."
+        },
+        {
+          "file": "OrdersTable.tsx",
+          "at": "const visible = sorted.filter((order) =>",
+          "severity": "major",
+          "title": "Filtre ve sıralama her render'da çalışıyor",
+          "why": "Bir satırın üzerine gelmek bu bileşendeki `hovered` değerini ayarlar; bu da 2.000 siparişin tamamını yeniden filtreler ve sıralar. Her tuş vuruşu da bu işi tekrarlar ve tüm tablo bununla yeniden render edilir.",
+          "fix": "`visible`'ı orders, sıralama anahtarı ve `deferredFilter` üzerinde `useMemo` ile hesapla; böylece üzerine gelmek işi tekrarlamaz."
+        },
+        {
+          "file": "OrdersTable.tsx",
+          "at": "key={index}",
+          "severity": "major",
+          "title": "Satır durumu konumu izler, sırayı izlemez",
+          "why": "Her satır kendi onay kutusunu ve menüsünü kendi durumunda tutar. Anahtar konum olduğu için sıralama ya da filtreden sonra durum yerinde kalır ve artık farklı bir siparişe aittir. Bir sipariş için işaretlenen satır, başka bir sipariş için de işaretli görünür.",
+          "fix": "Sipariş kimliğini anahtar olarak kullan: `key={order.id}`."
+        },
+        {
+          "file": "OrdersTable.tsx",
+          "at": "{visible.map((order, index) => (",
+          "severity": "major",
+          "title": "2.000 satırın tamamı bağlı",
+          "why": "Görünüm alanına yaklaşık 15 satır sığar, ama 2.000 satırın tamamı DOM'da. Her render ve her yerleşim, ekrandaki 15 satır yerine tüm satırların maliyetini öder.",
+          "fix": "Listeyi pencerele: görünümdeki satırları, üstte ve altta birkaç satır ekleyerek render et ve tam kaydırma yüksekliğini dolguyla koru."
+        },
+        {
+          "file": "Row.tsx",
+          "at": "const money = new Intl.NumberFormat(",
+          "severity": "minor",
+          "title": "Her satır için bir sayı biçimlendiricisi kuruluyor",
+          "why": "`Intl.NumberFormat` oluşturmak, var olan birinde `format` çağırmaktan çok daha yavaştır. Bu bileşen, her render'da render edilen her satır için bir tane kuruyor.",
+          "fix": "Biçimlendiriciyi modül kapsamında bir kez oluştur ve satırın içinde `format` çağır."
+        }
+      ],
+      "clean": [
+        {
+          "file": "OrdersTable.tsx",
+          "at": "const deferredFilter = useDeferredValue(filter)",
+          "why": "Filtreyi ertelemek iyi bir fikir, bunu koru. Ancak liste ve satırlar memoize edilmeden faydası görünmez, çünkü o zamana kadar acil render yine her satırı çizer."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Kodda herhangi bir değişiklik yapmadan önce ilk ne yaparsın?",
+      "options": [
+        {
+          "text": "Tarayıcıda bir tuş vuruşunu profille ve betik süresinin nereye gittiğini oku",
+          "verdict": "best",
+          "why": "Profil, satırların, sıralamanın ya da biçimlendiricinin en çok maliyet getirdiğini gösterir ve ilk değişiklik bunu izler."
+        },
+        {
+          "text": "Her satırı React.memo ile, tüm tabloyu da useMemo ile sar",
+          "verdict": "bad",
+          "why": "Her satır her render'da yeni bir onHover fonksiyonu alır, bu yüzden memo çok az şey atlar. Zamanın nereye gittiğini tahmin etmiş olursun."
+        },
+        {
+          "text": "Filtre çalışırken bir yükleme göstergesi göster, böylece bekleme bilinçli görünsün",
+          "verdict": "bad",
+          "why": "Gösterge gecikmeyi gizler ve aynı işi olduğu yerde bırakır. Tuş vuruşu yine onu bekler."
+        },
+        {
+          "text": "Tabloyu ilk 100 siparişle sınırla ve Daha fazla yükle düğmesi ekle",
+          "verdict": "ok",
+          "why": "İşi bir anda keser. Ama o zaman filtre yalnızca zaten yüklenmiş satırlarda arama yapar, bu yüzden geçici bir çözümdür."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "Render edilecek satır aralığını yaz. İki ucu da sınırla ve görünümün üstüne ve altına taşma satırlarını ekle.",
+      "file": "virtual.ts",
+      "exports": [
+        "visibleRange"
+      ],
+      "starter": [
+        "export function visibleRange(",
+        "  scrollTop: number,",
+        "  rowHeight: number,",
+        "  viewportHeight: number,",
+        "  total: number,",
+        "  overscan: number,",
+        "): [number, number] {",
+        "  return [Math.floor(scrollTop / rowHeight), Math.ceil((scrollTop + viewportHeight) / rowHeight)]",
+        "}"
+      ],
+      "solution": [
+        "export function visibleRange(",
+        "  scrollTop: number,",
+        "  rowHeight: number,",
+        "  viewportHeight: number,",
+        "  total: number,",
+        "  overscan: number,",
+        "): [number, number] {",
+        "  if (total <= 0) return [0, 0]",
+        "  const top = Math.max(0, scrollTop)",
+        "  const first = Math.min(total, Math.max(0, Math.floor(top / rowHeight) - overscan))",
+        "  const last = Math.min(total, Math.ceil((top + viewportHeight) / rowHeight) + overscan)",
+        "  return [first, last]",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "Taşma olmadan ilk ekran",
+          "code": "eq(visibleRange(0, 40, 400, 2000, 0), [0, 10])"
+        },
+        {
+          "name": "Taşma, üstte ve altta satır ekler",
+          "code": "eq(visibleRange(0, 40, 400, 2000, 2), [0, 12])"
+        },
+        {
+          "name": "Listenin ortasında bir kaydırma konumu",
+          "code": "eq(visibleRange(40000, 40, 400, 2000, 3), [997, 1013])"
+        },
+        {
+          "name": "Listenin sonu sınırlandırılır",
+          "code": "eq(visibleRange(79960, 40, 400, 2000, 5), [1994, 2000])"
+        },
+        {
+          "name": "Kısa bir liste ve boş bir liste",
+          "code": "eq(visibleRange(0, 40, 400, 3, 2), [0, 3]); eq(visibleRange(0, 40, 400, 0, 2), [0, 0])"
+        }
+      ],
+      "hints": [
+        "İlk satırı scrollTop'tan, son satırı görünümün alt kenarından bul.",
+        "Taşma iki ucu da hareket ettirir. Yalnızca sondaki değil, her iki ucu da listeye sınırla."
+      ],
+      "note": "Pencereleme 2.000 yerine yaklaşık 25 satır render eder. Tam kaydırma yüksekliğini dolguyla koru ki kaydırma çubuğu tüm listeyle eşleşsin."
+    },
+    {
+      "type": "answer",
+      "say": "Ürün yöneticimiz neden sadece bir yükleme göstergesi eklemiyoruz diye soruyor. Ona ne dersin?",
+      "points": [
+        "Göstergenin gecikmeyi gizlediğini ve işi olduğu yerde bıraktığını söyler",
+        "Hissi değil, her tuş vuruşunun arkasındaki işi adlandırır",
+        "İlk değişikliği ve ne zaman yayınlanacağını verir",
+        "Değişiklikten sonra kullanıcının neyi fark edeceğini söyler",
+        "Koda bağlı kalır, yazarı suçlamaz"
+      ],
+      "model": "Gösterge bekleme olduğunu söyler, ama her tuş vuruşu yine aynı işi yaptığı için gecikme sürer. Her tuş vuruşunda sayfa 2.000 satırın tamamını çizer, listeyi yeniden sıralar ve her satır için bir biçimlendirici kurar. Önce bir tuş vuruşunu kaydedeceğim, hangisinin en çok maliyet getirdiğini görmek için. Bu hafta satır anahtarlarını düzeltiyoruz, bir kopya sıralıyoruz ve yalnızca ekrandaki satırları render ediyoruz. Filtreyi hemen hissetmelisin. Yayından önce aynı kayıtla bunu doğrulayacağım."
+    }
+  ],
+  "debrief": {
+    "strong": "Kod değiştirmeden önce profil alır, render yolundaki her maliyeti adlandırır ve listeyi yalnızca ekrandaki satırları render edecek şekilde düzeltir.",
+    "weak": "Her şeyi memo ile sarar, bir gösterge ekler ya da filtrenin neyi aradığına bakmadan listeyi 100 satırla sınırlar."
+  }
+}

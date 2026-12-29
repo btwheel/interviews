@@ -1,0 +1,224 @@
+{
+  "quiz": [
+    {
+      "id": "processing-tradeoffs-q1",
+      "q": "A query adds up one column over 1 billion rows. Why is a columnar warehouse usually much faster than PostgreSQL for it?",
+      "options": [
+        "The warehouse keeps the whole table in RAM, so no disk reads happen",
+        "It reads only the needed column in compressed chunks and works on batches of values",
+        "PostgreSQL cannot compute sum() on numeric columns",
+        "The warehouse uses a B-tree index on every column"
+      ],
+      "answer": 1,
+      "explain": "A columnar store reads only the bytes of the queried column, in compressed form. It adds up the values in batches. PostgreSQL reads whole pages with every column, and it works one row at a time. Keeping data in RAM is not the reason. PostgreSQL can run sum(). A B-tree on every column is not how columnar engines work.",
+      "concept": "row vs columnar storage"
+    },
+    {
+      "id": "processing-tradeoffs-q2",
+      "q": "A consumer of Debezium outbox events crashes after it writes to the database but before it saves its Kafka offset. What happens after restart?",
+      "options": [
+        "The event is lost because the offset was not saved",
+        "Kafka sends the event again to all consumers in the group, including the database",
+        "The outbox row is deleted automatically, so nothing is sent again",
+        "The event is delivered again, so the consumer must handle a duplicate"
+      ],
+      "answer": 3,
+      "explain": "The offset was not saved, so the consumer reads the event again. The guarantee is at-least-once. Only an idempotent write makes the result correct. An example is an upsert on idempotency_key. Losing the event would need the offset to be saved before processing. That is the at-most-once choice.",
+      "concept": "at-least-once delivery"
+    },
+    {
+      "id": "processing-tradeoffs-q3",
+      "q": "Which workload fits PostgreSQL better than a columnar warehouse?",
+      "options": [
+        "Reading the balance of one user right after a trade is saved",
+        "Monthly cohort analysis over three years of trades",
+        "A nightly total of traded notional for all instruments",
+        "Distinct user counts per day over a full year"
+      ],
+      "answer": 0,
+      "explain": "A read of one row by key, right after a save, needs fresh data and low latency. PostgreSQL gives that inside one transaction. The other three are scans and totals over history. The warehouse is strong at those.",
+      "concept": "OLTP point reads"
+    },
+    {
+      "id": "processing-tradeoffs-q4",
+      "q": "A team counts daily active traders for each instrument. It also counts daily active traders in total. The total is made by adding the per-instrument numbers. What is wrong?",
+      "options": [
+        "Nothing, the sum is always correct",
+        "Adding numbers is slower than counting distinct users",
+        "A user who trades two instruments is counted once per instrument, so the sum counts that user twice",
+        "The per-instrument numbers are already rounded, so the sum drifts"
+      ],
+      "answer": 2,
+      "explain": "Distinct counts cannot be added across groups that share members. A user active in two instruments appears in both counts. So the total needs its own count of distinct users for the day.",
+      "concept": "distinct counts across groups"
+    },
+    {
+      "id": "processing-tradeoffs-q5",
+      "q": "A stream aggregator uses a 1-day tumbling window with 2 hours of allowed lateness. An event arrives 3 hours after its window has closed. What should the design do?",
+      "options": [
+        "Drop the event, count the drop as a metric, then fix the numbers with a batch rebuild",
+        "Reopen the window and quietly change the result that was already sent",
+        "Keep the event in the Kafka topic and wait for the window to reopen on its own",
+        "Stop the pipeline until the event is processed"
+      ],
+      "answer": 0,
+      "explain": "The event is later than the allowed lateness, so its window is closed and the event is dropped. The drop must show up in a metric. A batch rebuild later corrects the numbers. Quietly reopening the window breaks the watermark model. Stopping the pipeline for one late event costs far too much.",
+      "concept": "watermarks and late events"
+    },
+    {
+      "id": "processing-tradeoffs-q6",
+      "q": "A long analytics query runs on the PostgreSQL primary for 40 minutes. What is the most direct side effect?",
+      "options": [
+        "The query blocks all writes to the trades table",
+        "PostgreSQL switches the table to column storage for that time",
+        "The replica is always cancelled, but the primary is not affected",
+        "VACUUM cannot remove dead row versions that the query snapshot still needs, so tables bloat"
+      ],
+      "answer": 3,
+      "explain": "MVCC keeps old row versions visible to running snapshots. VACUUM cannot clean up past the oldest snapshot, so busy tables grow. Readers do not block writers in PostgreSQL, so the first option is wrong. PostgreSQL does not switch to columnar storage automatically.",
+      "concept": "MVCC and vacuum horizon"
+    },
+    {
+      "id": "processing-tradeoffs-q7",
+      "q": "Which use case most clearly justifies a streaming pipeline instead of a daily batch?",
+      "options": [
+        "A finance team's month-end reconciliation report",
+        "A quarterly board deck with cohort retention",
+        "A fraud score that must be decided within seconds of an order being placed",
+        "A data quality audit that runs on last week's data"
+      ],
+      "answer": 2,
+      "explain": "The fraud decision loses value within seconds. So freshness is the reason to pay for streaming, with its state and operating cost. The other three can wait days or weeks. For them, a batch is cheaper and simpler.",
+      "concept": "when streaming pays off"
+    },
+    {
+      "id": "processing-tradeoffs-q8",
+      "q": "The daily report counts trades by UTC day, but the business day is Europe/Istanbul. A trade at 01:30 on 2 January in Istanbul time is recorded on which business day in the UTC version?",
+      "options": [
+        "2 January, because the time is already on that date",
+        "1 January, because 01:30 in Istanbul is 22:30 UTC on 1 January",
+        "31 December, because the time zone moves the date back a full day",
+        "It depends on the warehouse region, not on the time zone"
+      ],
+      "answer": 1,
+      "explain": "Istanbul is UTC+3. So 01:30 on 2 January local time is 22:30 UTC on 1 January. The UTC version puts the trade on 1 January. The business version puts it on 2 January. The fix is one business time zone, used in every layer.",
+      "concept": "business day boundaries"
+    }
+  ],
+  "interview": [
+    {
+      "id": "processing-tradeoffs-i1",
+      "level": "warm-up",
+      "q": "What is the difference between OLTP and OLAP workloads?",
+      "keyPoints": [
+        "OLTP handles many small reads and writes, each with low latency",
+        "OLAP scans large history and runs totals over many rows",
+        "Storage layout differs: rows for OLTP, columns for OLAP",
+        "Consistency and freshness needs differ between the two"
+      ],
+      "strongAnswer": "OLTP is the workload of the application. Many short transactions read and write a few rows, usually by key. Each one needs a quick, correct answer. OLAP is the workload of analysis. A query scans a large history. It often reads one or a few columns across millions or billions of rows, and it adds them up. The two need different storage. A row store keeps all columns of a record together. That suits reads and writes of single rows. A columnar store keeps each column together. That suits scans, because it reads less data and compresses better. The consistency needs also differ. OLTP needs the latest saved state right after a write. OLAP can work from a snapshot that is minutes or hours old. So a common design keeps the transactional database for the application. It loads the data into a warehouse for analysis.",
+      "followUps": [
+        "Why does a columnar store compress better than a row store?",
+        "Can PostgreSQL run some analytical queries? Where does it stop working well?"
+      ],
+      "mistakes": [
+        "Saying OLAP is just bigger OLTP, with no mention of storage layout",
+        "Claiming the warehouse is always fresher than the transactional database"
+      ]
+    },
+    {
+      "id": "processing-tradeoffs-i2",
+      "level": "core",
+      "q": "Why is SELECT sum(amount) over a billion rows fast in a columnar warehouse and slow in PostgreSQL?",
+      "keyPoints": [
+        "Columnar storage reads only the requested column, not whole rows",
+        "Column chunks compress well, so fewer bytes are read",
+        "Vectorized execution works on batches of values in a tight loop",
+        "PostgreSQL reads heap pages with all columns and works one tuple at a time",
+        "Parallelism and pruning add to the difference, but the layout is the root cause"
+      ],
+      "strongAnswer": "The main reason is the storage layout. In PostgreSQL, the amount column sits in heap pages next to every other column of every row. The sum reads all those pages. It checks visibility for each tuple and goes through the executor one tuple at a time. That means many bytes and a lot of CPU work for each value. In a columnar warehouse, the amount values sit together and compress well. So the query reads only the amount chunks. That is often a small part of the table's size. Column chunks store min and max values, so chunks that cannot match a filter are skipped. The engine adds up the values in batches in a tight loop. A cluster spreads the chunks across nodes. The result is far less data read and much less CPU work for each value. PostgreSQL can run in parallel too. But it still reads the full width of each row.",
+      "followUps": [
+        "What would make PostgreSQL faster for this query without changing engines?",
+        "What does a columnar store do badly, and why?"
+      ],
+      "mistakes": [
+        "Saying the warehouse is fast because it uses more machines, with no mention of layout",
+        "Claiming PostgreSQL cannot compute sums quickly, without explaining the I/O"
+      ]
+    },
+    {
+      "id": "processing-tradeoffs-i3",
+      "level": "core",
+      "q": "When would you choose streaming over a daily batch for a metric like traded volume per instrument?",
+      "keyPoints": [
+        "Start from the freshness need, not from the technology",
+        "Streaming adds state, watermarks, late events and operating cost",
+        "Micro-batch or a daily batch is enough when hours of delay are acceptable",
+        "Streaming is justified for decisions that lose value within seconds"
+      ],
+      "strongAnswer": "I would start with the question the number answers. A daily volume report for the operations team can wait hours. So a daily batch into the warehouse is simpler, cheaper and easier to correct. If the team needs the volume during the trading day, a micro-batch every few minutes often fits. Streaming is worth it when the decision loses value in seconds. An example is a risk limit or a fraud score that must act before the next order. Then the cost is real. A stream job runs all the time. It keeps window state. It needs rules for late events. It needs a replay path for bugs. I would also keep the batch as the source of truth for the official number. I would use the stream only for the fresh view, and check the two against each other on a regular basis.",
+      "followUps": [
+        "How do you handle an event that arrives after its window has closed?",
+        "How would you test that the streaming and batch versions agree?"
+      ],
+      "mistakes": [
+        "Choosing streaming by default because it sounds more advanced",
+        "Ignoring the cost of state, replay and on-call work"
+      ]
+    },
+    {
+      "id": "processing-tradeoffs-i4",
+      "level": "core",
+      "q": "A consumer reads trade events from Kafka and writes to a table. The team says the pipeline is exactly-once. How do you respond?",
+      "keyPoints": [
+        "Brokers and producers can retry, so duplicates are normal",
+        "At-least-once delivery plus an idempotent write gives an effectively-once result",
+        "Use a unique key or idempotency key and an upsert, not a plain insert",
+        "The order of offset saves decides between at-most-once and at-least-once"
+      ],
+      "strongAnswer": "I would say the pipeline is at-least-once. The effect can be exactly-once only if the write is idempotent. A retry after a timeout or a rebalance can deliver an event twice. If the consumer saves its offset before it writes, a crash loses the event. That is at-most-once. If it writes first and saves the offset after, a crash repeats the event. That is at-least-once. The fix is on the write side. Give each trade a unique id. Use an upsert keyed on that id, or a unique constraint with ON CONFLICT DO NOTHING. Then processing the same event twice leaves the table in the same state. Kafka transactions can give exactly-once inside Kafka. But they do not cover a write to an outside database. So the idempotent write is still needed there.",
+      "followUps": [
+        "What changes if the consumer also publishes to another topic?",
+        "Where would you store the set of processed ids, and how long would you keep it?"
+      ],
+      "mistakes": [
+        "Accepting exactly-once as a property of Kafka without checking the sink",
+        "Proposing deduplication by timestamp, which fails for events with the same time"
+      ]
+    },
+    {
+      "id": "processing-tradeoffs-i5",
+      "level": "deep",
+      "q": "Design the daily active traders metric so that it is correct for a late correction, a timezone rule and a replay after a bug. Walk through the storage, the job and the checks.",
+      "keyPoints": [
+        "One fact table at the grain of one execution, with the business day computed at load time",
+        "A daily partition rebuilt idempotently, so corrections and replays are a rebuild, not a patch",
+        "Distinct traders computed per partition from the fact table, not summed from groups",
+        "Freshness and reconciliation checks: row counts, sums and late-correction counts against the source",
+        "Versioned outputs or a run id, so a bad rebuild can be rolled back"
+      ],
+      "strongAnswer": "I would keep one fact table at the grain of one execution. The business day is already computed in Istanbul time when each row is loaded. The mart for daily active traders is rebuilt for each day partition inside a transaction. So a late correction or a replay is just a rebuild of the affected days. Running it twice gives the same result. Distinct traders come from the fact table for that day. The daily total is its own distinct count, not a sum of groups. The job also records a run id and writes the mart rows with it. So a bad rebuild can be rolled back to the previous run. After each load, checks run. The row count and summed notional of the partition must match the source extract within a tolerance. The number of corrections applied must be reported. The freshness of the latest partition is a service level indicator with an alert. Replays after a bug fix use the same path, which keeps the code in one place.",
+      "followUps": [
+        "How do you rebuild 400 days of history without blocking the daily job?",
+        "What do you do when a correction changes the business day of a trade?"
+      ],
+      "mistakes": [
+        "Patching the mart with incremental updates that cannot be replayed",
+        "Summing distinct counts across instruments or days"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Measure row versus columnar on your own machine",
+    "steps": [
+      "Start a local PostgreSQL 16 instance. Create a trades table with 10 million rows using generate_series. Use numeric notional and timestamptz executed_at spread over 90 days",
+      "Run SELECT sum(notional) FROM trades twice and record the time of the second run",
+      "Run EXPLAIN (ANALYZE, BUFFERS) SELECT sum(notional) FROM trades and record the buffer count and the plan node type",
+      "Export the table to Parquet with the DuckDB CLI and run SELECT sum(notional) FROM 'trades.parquet', recording the time",
+      "Run a one-day filtered count in both systems and compare the plans",
+      "Write three sentences: why PostgreSQL is slower for the total, why it is faster for a point read, and what this means for a fintech reporting workload"
+    ],
+    "evidence": "The EXPLAIN (ANALYZE, BUFFERS) output from step 3, the two timings from steps 2 and 4, and the three sentences from step 6"
+  }
+}

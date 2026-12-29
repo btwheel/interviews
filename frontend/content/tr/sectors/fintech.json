@@ -1,0 +1,329 @@
+{
+  "id": "fintech",
+  "title": "Fintech",
+  "summary": "Ödeme, bankacılık ve işlem ekranları. Arayüz para hakkında asla yalan söylememeli, bir saniyeliğine bile.",
+  "different": [
+    {
+      "what": "Yanlış bir sayı, yavaş bir sayıdan daha kötüdür",
+      "code": "Tutarlar, para birimiyle birlikte küçük birimde tam sayı ya da ondalık dizge olarak gelir. Bunları asla JavaScript float'ı olarak toplama, çünkü `0.1 + 0.2`, `0.3` etmez."
+    },
+    {
+      "what": "İki kez basmak iki kez ödeme alabilir",
+      "code": "İstemci, her ödeme denemesi için bir idempotency key üretir ve her yeniden denemede onu gönderir. Devre dışı bırakılmış bir düğme kullanıcıya yardım eder, ama parayı korumaz."
+    },
+    {
+      "what": "Bilinmeyen de gerçek bir durumdur",
+      "code": "Bir zaman aşımından sonra ödeme başarılı olmuş olabilir. Ekran \"Bu ödemeyi kontrol ediyoruz\" der ve sunucuya sorar. Tahmine dayanarak \"Başarısız, tekrar deneyin\" asla göstermez."
+    },
+    {
+      "what": "İyimser güncellemelerin bir sınırı var",
+      "code": "Yeniden adlandırılmış bir kartı hemen gösterebilirsin. Defter onu almadan bir transferi tamamlanmış olarak göstermezsin; bekleyen olarak gösterirsin."
+    },
+    {
+      "what": "Ödeme sayfasındaki her script bir risktir",
+      "code": "Kart alanları ödeme sağlayıcısından gelen bir iframe içinde durur. Etiketler ve analitik sayfada yer almaz ya da listelenir, gerekçelendirilir ve değişiklikler için kontrol edilir."
+    },
+    {
+      "what": "Birinin kimin neyi yaptığını soracak",
+      "code": "Onaylar, kullanıcının gördüğü tam değerleri gösterir. İstek, teklifin ya da koşulların sürümünü taşır; böylece denetim kaydı ekranla eşleşir."
+    }
+  ],
+  "rules": [
+    {
+      "name": "PCI DSS",
+      "region": "Dünya çapında, kart şeması sözleşmeleri üzerinden",
+      "changes": "Barındırılan kart alanları kart numaralarını kodunun dışında tutar ve değerlendirilen kapsamı küçültür. Sürüm 4 ayrıca ödeme sayfalarındaki script'lerin bir envanterini ve bunlardaki değişikliklerin tespitini ister.",
+      "url": "https://www.pcisecuritystandards.org/standards/pci-dss/",
+      "source": "PCI Security Standards Council"
+    },
+    {
+      "name": "Strong customer authentication, Regulation 2018/389",
+      "region": "Avrupa Birliği",
+      "changes": "Uzaktan bir ödeme, tutara ve alıcıya bağlanmış iki bağımsız faktör gerektirir. Onaydan sonra bunlardan biri değişirse onay geçersizdir, bu yüzden arayüz yeniden sormalıdır.",
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2018/389/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "European Accessibility Act, Directive 2019/882",
+      "region": "Avrupa Birliği",
+      "changes": "Bireysel bankacılık hizmetleri kapsamdadır. Giriş, onay ve hata ekranları klavye ve ekran okuyucuyla çalışmalıdır; bu, kimlik doğrulama adımını da kapsar.",
+      "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "minor units",
+      "meaning": "Bir para biriminin en küçük birimi, örneğin kuruş gibi, tam sayı olarak. Her para biriminin iki ondalığı yoktur.",
+      "say": "API küçük birimi ve bir para birimi kodunu gönderir; ben bunları yalnızca en uçta biçimlendiririm."
+    },
+    {
+      "term": "idempotency key",
+      "meaning": "Tek bir amaçlanan eylem için benzersiz bir değer. Aynı anahtar tekrar geldiğinde sunucu ilk sonucu döndürür.",
+      "say": "Anahtar tıklamaya değil, denemeye aittir; bu yüzden zaman aşımından sonraki yeniden deneme güvenlidir."
+    },
+    {
+      "term": "pending state",
+      "meaning": "Kabul ile nihai uzlaşma arasındaki süre; bu sürede sonuç hâlâ değişebilir.",
+      "say": "Kabul edilmiş, uzlaşmış anlamına gelmez; bu yüzden defter onaylayana kadar liste bekleyen gösterir."
+    },
+    {
+      "term": "strong customer authentication",
+      "meaning": "İki bağımsız faktörle onay: bildiğin, sahip olduğun ya da olduğun bir şey.",
+      "say": "Doğrulama ödeme ortasında çıkabilir; bu yüzden akış, kullanıcı ayrılıp geri dönse de sürebilmelidir."
+    },
+    {
+      "term": "dynamic linking",
+      "meaning": "Onay tek bir tutara ve tek bir alıcıya bağlıdır.",
+      "say": "Sepet onaydan sonra değişirse dinamik bağlama gereği yeniden sorarız."
+    },
+    {
+      "term": "3-D Secure",
+      "meaning": "Çevrim içi bir ödeme sırasında kart çıkarıcısının kart sahibini doğrulamasına izin veren bir protokol.",
+      "say": "3-D Secure için üç sonucu tasarlarım: doğrulama yok, doğrulama var ve hiç geri dönmeyen bir doğrulama."
+    },
+    {
+      "term": "hosted fields",
+      "meaning": "Ödeme sağlayıcısının sayfandaki iframe'ler içinde sunduğu kart girdileri.",
+      "say": "Barındırılan alanlarla kodumuz kart numarasını hiç görmez; bu da kapsamımızı küçük tutar."
+    },
+    {
+      "term": "tokenisation",
+      "meaning": "Kart numarasını yalnızca tek bir sistemin dışında işe yaramayan bir değerle değiştirmek.",
+      "say": "Sayfa, kart numarasını değil, bir token'ı backend'imize gönderir."
+    },
+    {
+      "term": "reconciliation",
+      "meaning": "Aynı paranın iki kaydını, örneğin defterimizi ve banka dosyasını karşılaştırıp her farkı açıklamak.",
+      "say": "Destek ekranı her ödemeyi mutabakat durumuna bağlar."
+    },
+    {
+      "term": "four-eyes approval",
+      "meaning": "Hassas bir eylemi ikinci bir kişi onaylamalı ve bu kişi eylemi oluşturan kişi olamaz.",
+      "say": "Arayüz onayla düğmesini oluşturan kişiden gizler; bunu sunucu zorunlu kılar."
+    },
+    {
+      "term": "stale price",
+      "meaning": "Kabul edilen sınırdan daha eski olan ve bu fiyatla işlem yapılmaması gereken bir fiyat.",
+      "say": "Akış durduğunda fiyatı eski olarak işaretler ve sipariş düğmesini engellerim."
+    }
+  ],
+  "modules": [
+    {
+      "id": "javascript-runtime",
+      "twist": "Sayılar 64 bit float'tır; bu yüzden ondalık toplamlar kayar ve tam sayılar yalnızca 2^53 - 1'e kadar güvenlidir. Küçük birimde tam sayı, `BigInt` ya da bir ondalık kütüphanesi kullan. `BigInt`, `JSON.stringify` ile korunmaz; bu yüzden büyük tutarlar dize olarak taşınır."
+    },
+    {
+      "id": "state-data",
+      "twist": "Bakiyenin sahibi sunucudur. Bir transferden sonra yeniden çekersin ya da dönen durumu okursun; istemci önbelleğinde tutarı asla düşmezsin. Açık iki sekme uzun süre iki farklı bakiye göstermemelidir."
+    },
+    {
+      "id": "security",
+      "twist": "Tek bir enjekte edilmiş script, kullanıcının onayladığı hesap numarasını değiştirebilir. Sıkı bir içerik politikası, az sayıda üçüncü taraf ve ikinci bir cihazda onay yalnızca oturumu değil, parayı da korur."
+    },
+    {
+      "id": "accessibility",
+      "twist": "Bir tutar para birimi ve işaretiyle birlikte duyurulmalıdır. Yalnızca kırmızı, borç anlamına gelemez; oturum süresi sınırı ise uzatma yolu olan bir uyarı ister."
+    },
+    {
+      "id": "testing",
+      "twist": "Önemli testler çirkin olanlardır: tahsilattan sonra bir zaman aşımı, çift gönderim, yarıda bırakılan bir doğrulama ve yen gibi ondalığı olmayan bir para birimi."
+    },
+    {
+      "id": "performance",
+      "twist": "Bir fiyat tablosu saniyede yüzlerce güncelleme alabilir. Bunları toplarsın ve her karede bir kez çizersin; her mesajı render etmek yerine her enstrüman için en yeni değeri tutarsın."
+    },
+    {
+      "id": "system-design",
+      "twist": "Bileşenlerden önce bir ödemenin durum makinesini çiz: oluşturuldu, onay gerekiyor, bekliyor, uzlaştı, başarısız ve bilinmiyor. Her durumun bir ekranı ve bir sonraki eylemi olmalı."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Bir sepet 0,30000000000000004 euro toplam gösteriyor. Nedenini açıkla, düzelt ve Japon yeni ile ne olacağını söyle.",
+      "strong": "JavaScript 0,1 ve 0,2'yi ikilik kesirler olarak saklar; bu yüzden toplam tam değildir. Sonunda yuvarlamak yalnızca bunu gizler ve hatalar çok satırda birikir. Her tutarı küçük birimde tam sayı olarak tutar, tam sayıları toplar ve sonra bir kez `Intl.NumberFormat` ve para birimi kodu ile biçimlendirirdim. Her yerde 100'e bölmezdim, çünkü yen ondalık kullanmaz ve bazı para birimlerinin üç ondalığı vardır. Ondalık sayısı para biriminden gelir. Çok sayıda küçük satırın toplamı, bir yen tutarı ve bir iade için testler eklerim.",
+      "followups": [
+        "İndirim yüzde 15 olduğunda yuvarlamayı nerede yaparsın?",
+        "API ne gönderir?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Kullanıcılar Öde'ye basıyor, istek 10 saniye sonra zaman aşımına uğruyor ve bazıları iki kez ödüyor. Akışı yeniden tasarla.",
+      "strong": "Zaman aşımı tahsilat hakkında hiçbir şey söylemez; bu yüzden ekran yeni bir ödeme sunmamalıdır. İstemci, kullanıcı onayladığında bir idempotency key üretir, onu sepetle birlikte saklar ve her yeniden denemede aynı anahtarı gönderir. Zaman aşımından sonra ekran kontrol ettiğimizi söyler ve durumu bu anahtarla, giderek uzayan aralıklarla sorar. Sonuç ödendi, reddedildi ya da e-postayla yazacağımız açık bir mesaj olur. Sayfa yenilenince aynı deneme depodan geri yüklenir. Sepet değişirse yeni bir anahtar oluşur. Bunu, tahsil eden ama yanıtı düşüren bir sunucuyla test ederim.",
+      "followups": [
+        "Anahtarı kim üretir ve ne zaman sona erer?",
+        "Kullanıcı iki dakika boyunca yanıt almazsa ne görür?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Banka, web ve mobilde ödemeler, limitler ve yeni kullanıcılar için tek bir onay arayüzü istiyor. Altı ekip ona öğe gönderecek. Ön yüz tasarımına öncülük et.",
+      "strong": "Hukuken ve denetim için bir onayın ne anlama geldiğiyle başlarım: onaylayan tam değerleri görmeli ve bunu sonradan kanıtlayabilmeliyiz. Bu yüzden her ekip kendi HTML'ini değil, tür tanımlı ve sürümlü bir öğe açıklaması gönderir ve sunucu gösterileni imzalar. Arayüz bilinen alan türlerini çizer; önce tutar, alıcı ve değişiklikler gelir. Dört göz kuralları sunucudadır; arayüz yalnızca bunları açıklar. Biri okurken öğeler değişebilir; bu yüzden onay sürümü taşır ve sürüm eskiyse reddedilir. En zor kuralları olduğu için ödemelerle pilot yapardım ve karar süresini ile yanlış onayları ölçerdim. Bedeli ekipler için daha yavaş bir özgürlüktür; bu yüzden yeni bir alan türünü nasıl önerecekleri yayımlanır.",
+      "followups": [
+        "Bir ekip öğesine özel bir grafik istiyor. Ne dersin?",
+        "İnsanların okumadan onaylamasını nasıl engellersin?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Bir işlem ekranı için web istemcisini tasarla: 200 canlı fiyat, bir emir formu ve açık pozisyonlar.",
+    "requirements": [
+      "Görünen her enstrüman için en yeni fiyatı ve yaşını göster",
+      "Bir emri yeniden bağlantıdan sonra da tam olarak bir kez gönder",
+      "Eski fiyatlarda emirleri engelle",
+      "Tek bir sekmede sayfa yenilenmeden sekiz saat çalış",
+      "Klavyeyle çalış; değişiklikler kullanılabilir biçimde duyurulsun"
+    ],
+    "decisions": [
+      "Bir worker içinde tek bir WebSocket; boşlukların fark edilmesi için enstrüman başına bir sıra numarası",
+      "Bir boşluk ya da yeniden bağlantıdan sonra önce bir anlık görüntü al, sonra daha yeni güncellemeleri uygula",
+      "Enstrüman başına son fiyatı tut ve her karede bir kez çiz; böylece bir patlama render'ları kuyruğa almaz",
+      "Emirler HTTP üzerinden, bir idempotency key ile gider; emir durumu akışta ve bir durum isteğiyle geri gelir",
+      "Bilet, kullanıcının gördüğü fiyatı ve sürümü taşır; sunucu anlaşılan toleransın dışında kalanı reddeder"
+    ],
+    "failures": [
+      "Soket açık ama sessiz: kalp atışları bunu algılar ve fiyatlar eski olur",
+      "Dizüstü bilgisayar uykuya geçer: devam edince anlık görüntü gelene kadar her şey eskidir",
+      "Emir yanıtı kaybolur: bilet bilinmiyor gösterir ve anahtarla sorar",
+      "Grafik geçmişi yüzünden bellek büyür: sabit bir pencere tut ve heap'i ölç"
+    ],
+    "tradeoffs": [
+      "Ara fiyatları düşürmek ana thread'i korur, ama bir tick grafiği ayrı ve eksiksiz bir kaynak ister",
+      "Bir worker mesaj kopyalamasını ekler ve patlamalar sırasında girdiyi duyarlı tutar",
+      "Dar bir fiyat toleransı kullanıcıyı korur ama hızlı piyasalarda daha fazla emri reddeder"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Bir ödeme akışının durumlarını ve hata yollarını listelemek",
+      "Yuvarlama, yeniden deneme ve para birimleri için testler yazmak",
+      "Float'lar, eksik anahtarlar ve iyimser para işlemleri için bir değişikliği incelemek"
+    ],
+    "never": [
+      "Kart numaraları, hesap numaraları ya da gerçek işlemler; bir log'un içindeyken de",
+      "Müşteri adları, bakiyeler ya da kimlik belgeleri",
+      "Üretim anahtarları ya da şirketinizin dolandırıcılık kuralları"
+    ],
+    "prompt": "React ile yazılmış bir ödeme formunu inceliyorsun. Bağlam: tutarlar ISO para birimi koduyla birlikte küçük birimde tam sayılardır. API bir Idempotency-Key üstbilgisi kabul eder ve GET /payments/{key} sunar. Zaman aşımı başarısızlık anlamına gelmez. Aşağıdaki tüm veriler uydurmadır.\n\n[bileşeni ve API istemcisini yapıştır]\n\nÖnce bu kodun ulaşabileceği durumları listele; zaman aşımından sonraki durum dahil. Sonra bir kullanıcının iki kez ödeyebildiği, yanlış tutar görebildiği ya da sunucu onaylamadan başarı görebildiği her yolu bul. Her biri için tam satırı, yeniden üretme adımlarını ve en küçük değişikliği ver. Bileşeni yeniden yazma. Kodda bir şey görünmüyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "Her bulguyu, tahsil edip yanıtı düşüren bir sahte sunucuya karşı yeniden oynat",
+      "Yen, euro ve üç ondalıklı bir para birimiyle toplamları çalıştır",
+      "50 ms içinde iki kez gönder ve sunucudaki ödemeleri say",
+      "Beklemedeyken sayfayı yenile ve aynı denemenin sürdüğünü kontrol et"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Para için neden ondalıklı bir JavaScript sayısı kullanmamalısın?",
+      "level": "junior",
+      "listening": "Nedeni, tam bir alternatifi ve biçimlendirmenin hesaplamadan ayrı tutulmasını.",
+      "answer": "JavaScript sayıları ikilik kayan noktalıdır; bu yüzden 0,1 gibi değerler tam olarak saklanamaz. Tek bir toplam iyi görünebilir, ama çok satır eklendiğinde ya da iki toplam karşılaştırıldığında hatalar çıkar. Küçük birimde, örneğin kuruşta, tam sayılarla çalışır ve para birimini tutarın yanında gönderirim. Ondalık sayısı para birimine bağlıdır: euronun iki, yenin hiç yoktur; bu yüzden sabit bir 100'e bölme yazmam. Biçimlendirmeyi en sonda `Intl.NumberFormat` ile yaparım. Yüzdeler için işletmeden bir yuvarlama kuralı gerekir, çünkü son kuruşu kimin alacağına birinin karar vermesi gerekir. Tutarlar çok büyük olabilirse dize olarak geçirirdim.",
+      "followups": [
+        "10 euroyu üç kişi arasında nasıl bölersin?",
+        "JSON çok büyük tamsayılarla ne yapar?"
+      ],
+      "redflags": [
+        "Her toplamdan önce toFixed(2) kullanmayı önerir",
+        "Her para biriminin iki ondalığı olduğunu varsayar"
+      ]
+    },
+    {
+      "q": "Ödeme düğmesi ilk tıklamadan sonra devre dışı. Bu, çift ödemeyi önlemek için yeterli mi?",
+      "level": "junior",
+      "listening": "Aday, kullanıcı rahatlığı ile gerçek bir güvenceyi ayırır.",
+      "answer": "Hayır. Yardımcı olur, çünkü çoğu insan iki kez basmaz; ama yalnızca bu tek sayfayı korur. Kullanıcı sayfayı yenileyebilir, ikinci bir sekme açabilir ya da geri gidebilir. Tarayıcı ya da kendi kodumuz ağ hatasından sonra bir isteği yeniden deneyebilir. Güvence sunucuda olmalıdır. İstemci bu ödeme denemesi için bir anahtar üretir ve her istekle birlikte gönderir. Sunucu aynı anahtarı tekrar gördüğünde ilk sonucu döndürür ve yeniden tahsil etmez. Yine de düğmeyi devre dışı bırakır ve ilerlemeyi gösterirdim, çünkü bu kullanıcıya neler olduğunu söyler. Zaman aşımından sonra da kullanıcıya doğruyu söylerdim: kontrol ediyoruz, lütfen tekrar ödemeyin.",
+      "followups": [
+        "Yeni bir anahtarı ne zaman üretirsin?",
+        "Aynı anahtar farklı bir tutarla gelirse ne olur?"
+      ],
+      "redflags": [
+        "Devre dışı durumun bir güvence olduğuna inanır",
+        "Her yeniden denemede yeni bir anahtar üretir"
+      ]
+    },
+    {
+      "q": "Bir bankacılık uygulamasında iyimser güncellemeyi ne zaman kullanırsın, ne zaman kullanmazsın?",
+      "level": "mid",
+      "listening": "Kütüphane listesi değil, yanlış olmanın maliyetine dayanan bir kural.",
+      "answer": "Sunucu hayır derse ne olacağını sorarım. Bir kart takma adı ya da bir işlemin kategorisi için hemen güncellerim ve bir mesajla geri alırım; çünkü zarar küçüktür ve geri almak kolaydır. Bir transfer için nihai durumu erken göstermem. İnsanlar bakiyeye bakarak karar verir: başka bir ödeme gönderebilir ya da mağazadan ayrılabilirler. Bu yüzden transferi zaman ve sonrasında ne olacağıyla birlikte bekleyen olarak gösteririm ve bakiyeyi sunucu yanıtından alırım. Ara bir grup da vardır, örneğin bir kartı dondurmak. Orada \"donduruluyor\" gösterir ve yalnızca sunucu yanıt verdikten sonra onaylarım; çünkü kartın dondurulduğunu sanan kullanıcı artık endişelenmez.",
+      "followups": [
+        "Kullanılabilir ve ayrılmış bakiyeyi nasıl gösterirsin?",
+        "Geri alma kullanıcı sayfadan ayrıldıktan sonra gelirse ekran ne gösterir?"
+      ],
+      "redflags": [
+        "Hız için her yerde iyimser güncellemeleri kullanır",
+        "İstemci önbelleğinde bakiyeden düşer"
+      ]
+    },
+    {
+      "q": "Bankanın uygulamasında açılan ve hiç geri dönmeyebilecek bir ödeme doğrulamasını nasıl ele alırsın?",
+      "level": "mid",
+      "listening": "Kurtarılabilir bir durum, doğruluk kaynağı olarak sunucu ve her yol için bir sonuç.",
+      "answer": "Doğrulamayı sayfadaki bir adım değil, ödemenin bir durumu olarak ele alırım. Kullanıcı ayrılmadan önce sunucuda ödeme \"onay gerekiyor\" durumundadır ve sayfanın adresi onun kimliğini taşır. Kullanıcı bir yönlendirmeyle, uygulama değiştirerek ya da başka bir cihazda geri dönebilir; bu yüzden sayfa dönüş adresine tek başına asla güvenmez. Durumu sunucudan sorar. Durum hâlâ açıksa nasıl devam edileceğini ve iptal yolunu gösteririm. Süre sınırından sonra sunucu ödemeyi sona erdirir ve sayfa bunu söyler; yeni bir denemeyi yeni bir anahtarla başlatır. Her durumda kaç kişinin ayrıldığını ölçerim, çünkü paranın kaybolduğu yer burasıdır.",
+      "followups": [
+        "Doğrulama sürerken sepet değişirse ne yaparsın?",
+        "Bunun hangi kısmını otomatik test edebilirsin?"
+      ],
+      "redflags": [
+        "Dönüş adresindeki bir başarı parametresine güvenir",
+        "Durumu yalnızca bellekte tutar"
+      ]
+    },
+    {
+      "q": "Pazarlama ödeme sayfasına yeni bir analitik script istiyor. Sayfa sende. Ne karar verirsin?",
+      "level": "senior",
+      "listening": "Risk, standart, alternatifler ve insanların yaşayabileceği bir karar.",
+      "answer": "Varsayılanım, insanların ödediği sayfada script olmamasıdır ve bunu zevk değil risk olarak açıklarım. Orada çalışan her script sayfayı okuyabilir ve değiştirebilir; bir tedarikçi bizim tarafımızda bir değişiklik olmadan ele geçirilebilir. PCI DSS sürüm 4 ayrıca ödeme sayfalarındaki script'leri listelememizi ve gerekçelendirmemizi, değişiklikleri fark etmemizi bekler. Sonra pazarlamanın hangi kararı vermek istediğini sorarım. Genellikle her adımdaki kayıplardır. Bu olayları kendi kodumuzdan ya da ödeme durumu değiştiğinde sunucudan gönderebiliriz; bu daha doğrudur, çünkü reklam engelleyiciler onu kaldıramaz. Hâlâ araca ihtiyaçları varsa, araç ödemeden önceki ve sonraki sayfalarda çalışır. Kuralı bir sahip ve bir istisna süreciyle yazarım; böylece bir sonraki istek on dakika sürer.",
+      "followups": [
+        "Tedarikçi bir iframe içinde bir etiket sunuyor. Bu cevabını değiştirir mi?",
+        "Onaylanmış bir script'in değiştiğini nasıl fark edersin?"
+      ],
+      "redflags": [
+        "Tag manager kolay olduğu için onaylar",
+        "Verinin nasıl alınacağını önermeden reddeder"
+      ]
+    },
+    {
+      "q": "İşlem istemcin dört saat sonra yavaşlıyor. Araştırmayı nasıl yönetirsin ve uzun vadede neyi değiştirirsin?",
+      "level": "senior",
+      "listening": "Yavaş sızıntılar için bir yöntem ve düzeltmeyi yerinde tutan bir koruma.",
+      "answer": "Saatlerce süren bir yavaşlama büyümeye işaret eder: bellek, dinleyiciler ya da mesaj başına iş. Önce gerçek oturumlardan veri alırım: tarayıcının sunduğu yerde heap boyutu, uzun görevler, mesaj hızı ve oturum yaşı. Sonra kaydedilmiş bir akışı yirmi kat hızla oynatarak daha hızlı yeniden üretirim ve eşit aralıklarla heap anlık görüntüleri alırım. Büyüyen tick dizileri, ayrılmış grafik düğümleri ve kapatılmış bir panelden sonra yaşayan abonelikler ilk şüphelilerimdir. Arama sürerken, sipariş açık olmadığı gibi güvenli bir anda istemciyi yeniden yükler ve bunu açıkça söylerim. Uzun vadede her depo sabit bir pencereye sahip olur, abonelikler onları açan panele aittir ve tekrar oynatma her gece bir heap büyüme sınırıyla çalışır. Böylece bir gizem, başarısız bir kontrole dönüşür.",
+      "followups": [
+        "Sızıntı grafik kütüphanesinin içindeyse ne olur?",
+        "Heap büyümesi için hangi sayıları ve neden kabul edersin?"
+      ],
+      "redflags": [
+        "Çözüm olarak her gün yeniden yüklemeyi önerir",
+        "Yalnızca ağa bakar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Intl.NumberFormat",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat",
+      "source": "MDN",
+      "why": "Tutarları para birimi ve dile göre, doğru ondalık sayısıyla biçimlendirir."
+    },
+    {
+      "title": "Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe",
+      "why": "Bir anahtarın parametreler farklı olduğunda bile nasıl davrandığının kesin bir açıklaması."
+    },
+    {
+      "title": "PCI DSS",
+      "url": "https://www.pcisecuritystandards.org/standards/pci-dss/",
+      "source": "PCI Security Standards Council",
+      "why": "Barındırılan alanların ve script kontrolünün arkasındaki standart."
+    },
+    {
+      "title": "EMV 3-D Secure",
+      "url": "https://www.emvco.com/emv-technologies/3-d-secure/",
+      "source": "EMVCo",
+      "why": "Ödeme akışındaki doğrulama adımının arkasındaki protokol."
+    }
+  ]
+}

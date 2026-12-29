@@ -1,0 +1,238 @@
+{
+  "id": "live-round",
+  "summary": "Running a sixty-minute live round with AI: the first five minutes, a time plan, guided prompts, verification and a close that shows what you left out.",
+  "signal": "You ask the rules and restate the task before you prompt. You narrate each accepted change, cut scope out loud when time runs short, and close with what you verified.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Canva says it looks at how candidates break down ambiguous requirements, make technical decisions, and find and fix issues in AI-generated code.",
+      "Candidate reports on Meta's AI-enabled coding round say that reading the existing code first helped.",
+      "The same reports say that small guided prompts worked better than asking for the whole solution.",
+      "The same reports say that approach counts for more than finishing every part of the task.",
+      "Some employers forbid real-time AI in interviews, so you must ask about the rules before you open the tool."
+    ],
+    "explain": [
+      "How to narrate your choices while the AI works, without sounding passive.",
+      "When to stop prompting and make the decision by hand.",
+      "How to cut scope out loud when time runs short, and why that scores better than a silent miss.",
+      "How to recover when a generated answer is wrong, and how to explain the fix."
+    ],
+    "lookup": [
+      "The exact rules of a given employer's round, which the recruiter should confirm in writing.",
+      "Which AI tools a given employer allows, and which versions.",
+      "The question bank for a specific role and level.",
+      "An employer's policy on recording or screen sharing."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "What one company looks for when AI use is allowed",
+      "why": "A first-hand account of the skills an interviewer assesses in an AI-friendly round, from the people who run it.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "topic": "Candidate reports from an AI-enabled coding round",
+      "why": "Shows which habits candidates say helped, and which did not, so you can practise them.",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "live round",
+      "meaning": "A timed interview in which you solve a task in front of an interviewer, with or without AI.",
+      "say": "In the live round I restated the task before I opened any tool."
+    },
+    {
+      "term": "think aloud",
+      "meaning": "Narrating your reasoning as you work, so the interviewer can follow it.",
+      "say": "I think aloud, so the interviewer sees why I accepted the first suggestion and rejected the second."
+    },
+    {
+      "term": "guided prompt",
+      "meaning": "A small, specific request that asks for one step and gives the context it needs.",
+      "say": "I used guided prompts, one function at a time, rather than asking for the whole module."
+    },
+    {
+      "term": "time box",
+      "meaning": "A fixed amount of time for one part of the task.",
+      "say": "I gave the data check a time box of ten minutes, then moved on."
+    },
+    {
+      "term": "scope cut",
+      "meaning": "Deliberately dropping part of the task to finish the rest well, stated out loud.",
+      "say": "I cut the export feature and said so, so that the core flow could be tested."
+    },
+    {
+      "term": "checkpoint",
+      "meaning": "A moment where you stop, check the result and decide the next step.",
+      "say": "I put a checkpoint after the first query, to confirm the counts before I went on."
+    },
+    {
+      "term": "recovery",
+      "meaning": "The way you respond when an answer or a step goes wrong.",
+      "say": "My recovery was to read the error first, then ask for the one line that failed."
+    },
+    {
+      "term": "ambiguity",
+      "meaning": "A requirement that can be read in more than one reasonable way.",
+      "say": "The brief was ambiguous about refunds, so I asked which reading was meant before I built anything."
+    },
+    {
+      "term": "disclosure",
+      "meaning": "Telling the interviewer which AI tool you used and how.",
+      "say": "At the start I disclosed the tool and said I would show each prompt."
+    },
+    {
+      "term": "verify by running",
+      "meaning": "Checking an output by running it or recounting it, not by reading it alone.",
+      "say": "I did not trust the generated function until I had run it on one edge case."
+    }
+  ],
+  "ai": {
+    "scenario": "The interviewer shares a spreadsheet of about two thousand support tickets and asks for the three largest problems and what to fix first. You have sixty minutes, AI is allowed, and you must explain each choice as you go.",
+    "context": [
+      "The question you were asked, word for word, and the time limit",
+      "The file's columns and what each one means, such as category, date and status",
+      "What counts as a problem: the number of tickets, the delay, or the harm to customers",
+      "Which tools are allowed, and whether the interviewer can see your prompts",
+      "What the interviewer must see: the steps, the checks, and what you left out"
+    ],
+    "weak": "Look at this ticket file and tell me the top problems.",
+    "strong": "Goal: help me find the three largest problem areas in the support tickets, so I can recommend what to fix first. Work in steps, and stop after each one so I can check it.\n\nContext: tickets.csv has one row per ticket, with the columns created_at, category, status, product_area, first_reply_hours and text. Size a problem by how many tickets it has, and by how many are still open after seven days. Do not use customer names.\n\nStep 1: Read the column names and the number of rows. Then say what the file lacks for judging customer harm. Do not analyse yet.\nStep 2: Count tickets by category and by product_area, and show the top ten of each as a table.\nStep 3: For the top three categories, read ten random texts from each. Summarise the complaint in one sentence, and quote a short phrase from the text.\nStep 4: Propose the three problems in order, with the evidence for each, and one thing that could make my reading wrong.\n\nDo not invent a category that is not in the file. If a count does not add up, say so.",
+    "why": [
+      "Step 1 makes the model state what it understands before it analyses, so you can correct a wrong reading early.",
+      "Counts by category give numbers that you can reproduce with a pivot table in minutes.",
+      "Random quotes tie each summary to real text, which shows the reading is not invented.",
+      "Asking for one thing that could make the reading wrong is the kind of judgement the round is designed to see."
+    ],
+    "checks": [
+      "Did you state the goal and the decision it will support?",
+      "Did you describe the columns and what counts as a problem?",
+      "Did you split the work into steps, and ask the model to stop after each one?",
+      "Did you ask for a result that you can reproduce yourself?",
+      "Did you forbid invented categories?",
+      "Did you ask what could make the conclusion wrong?"
+    ],
+    "verify": [
+      "Build the same count in your spreadsheet with a pivot table, and compare the top categories with the table the model gave.",
+      "Find two of the quoted phrases in the file, to confirm they are real.",
+      "Compare the row count the model reported with the file's own count.",
+      "Say aloud which conclusion would change if the open-ticket rule became fourteen days."
+    ],
+    "human": [
+      "Which problem to fix first. That depends on priorities, which you should ask about rather than assume.",
+      "Whether a small category with severe harm outranks a large one with mild effects.",
+      "When the data is enough to decide, and when to say that it is not."
+    ]
+  },
+  "find": [
+    {
+      "need": "What the employer allows, and how it will judge AI use",
+      "how": "Ask the recruiter in writing which tools are allowed, whether prompts are shown, and what is scored.",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering"
+    },
+    {
+      "need": "What candidates report from AI-enabled coding rounds",
+      "how": "Read the reports, note what helped, and practise one of those habits on a task you have set yourself.",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview"
+    },
+    {
+      "need": "The everyday loop for working with a coding assistant",
+      "how": "Read the common workflows page, then practise one loop: read, prompt, check, decide.",
+      "url": "https://code.claude.com/docs/en/common-workflows",
+      "source": "Claude Code docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "How do you use AI in a live coding or analysis round?",
+      "level": "mid",
+      "listening": "You ask the rules first, read before you prompt, and keep the decisions yours.",
+      "answer": "First I ask whether AI is allowed and which tools, because some employers forbid real-time use. If it is allowed, I read the existing material before I prompt. Reports from AI-enabled coding rounds say that reading the code first helped. Then I work in small guided steps: a request, a check of the result, and my own decision. I avoid asking for the whole solution in one go, because I could not explain it, and the interviewer could not see my reasoning. I narrate what I accept and why. The trade-off is that I may finish less. I accept that, because approach counts for more than covering every part.",
+      "followups": [
+        "What would you do if the tool suggests a function that does not exist?",
+        "How would you tell the interviewer you are changing approach?"
+      ],
+      "redflags": [
+        "Pastes the whole question and accepts the output",
+        "Never asks about the rules"
+      ]
+    },
+    {
+      "q": "The interviewer asks why you chose one approach over another. How do you answer?",
+      "level": "senior",
+      "listening": "You answer with the trade-off, and you can name the option you rejected.",
+      "answer": "I answer with the trade-off, not with the tool. I name both options, what each costs, and what I chose. For example, I could let the model rewrite the whole module. That is fast, but it hides the logic I need to review. Or I could make one small change and test it. That is slower, but the change stays small enough to explain. I chose the second, because the requirement was ambiguous and I wanted to raise the questions first. If the interviewer pushes back, I say what would change my mind. I keep the first answer to about a minute, and I offer to go deeper.",
+      "followups": [
+        "What would make you choose the first option?",
+        "How do you show that you checked the result?"
+      ],
+      "redflags": [
+        "Credits the tool for the decision",
+        "Cannot name the option they rejected"
+      ]
+    },
+    {
+      "q": "What should you do in the first five minutes?",
+      "level": "junior",
+      "listening": "You frame the task before you touch the tool, and you say what done looks like.",
+      "answer": "I restate the task in my own words, and I ask the questions that change the approach. Which tools are allowed, whether my prompts are visible, what done looks like, and which details I may assume. Then I read the material before I touch the tool. This is where much of the signal sits, because interviewers look for framing: do you know what success means before you start? A short restatement also stops you from solving a different problem. The trade-off is the few minutes spent, which can feel wasteful. They are the cheapest minutes of the hour.",
+      "followups": [
+        "Which assumption would you state aloud?",
+        "What do you do if the question is unclear?"
+      ],
+      "redflags": [
+        "Opens the AI tool before asking anything",
+        "Never confirms what success means"
+      ]
+    },
+    {
+      "q": "The generated code fails a test in the last ten minutes. What now?",
+      "level": "mid",
+      "listening": "You read the failure before you change anything, and you make the smallest fix you can explain.",
+      "answer": "I read the failure before I change anything. The message often names the line or the assumption that broke. I give the model the exact error and the relevant excerpt, not the whole file, and I ask it to explain the failure before it proposes a fix. Then I apply the smallest change I can explain, and I run the test again. If time is nearly gone, I say so. I would rather show a known partial fix, with a note on what is left, than a large change I have not verified. The trade-off is that the fix may be incomplete, and I state that clearly.",
+      "followups": [
+        "How do you choose the smallest change?",
+        "What would you say in the close?"
+      ],
+      "redflags": [
+        "Regenerates the whole file and hopes",
+        "Hides the failure from the interviewer"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "why": "What one company says it assesses when candidates may use AI."
+    },
+    {
+      "kind": "article",
+      "title": "Meta AI-enabled coding round: candidate reports",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "why": "Candidate accounts of the round, including what helped and what did not."
+    },
+    {
+      "kind": "docs",
+      "title": "Common workflows",
+      "url": "https://code.claude.com/docs/en/common-workflows",
+      "source": "Claude Code docs",
+      "why": "The everyday loops for working with a coding assistant, useful for practice."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude API documentation",
+      "url": "https://platform.claude.com/docs",
+      "source": "Claude API docs",
+      "why": "The vendor's reference for the features you may meet in a practical round."
+    }
+  ]
+}

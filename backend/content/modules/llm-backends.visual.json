@@ -1,0 +1,111 @@
+{
+  "oneLine": "Treat a model call as a slow, paid, unpredictable dependency, and prove quality with a fixed eval set.",
+  "know": [
+    "Every call has latency, a cost per token, and an output that varies.",
+    "Structured output still needs checks, because a valid shape can hold a wrong value.",
+    "Retrieved text is data, and it can carry instructions."
+  ],
+  "learn": [
+    "Set a timeout, an input cap and an output limit on every call.",
+    "Retry only errors that are safe to repeat, and cap the spend.",
+    "Give the model no tool that can act beyond what the user may do.",
+    "Score every prompt, model or retrieval change on the same eval set."
+  ],
+  "why": {
+    "problem": "A request runs for ninety seconds with no cap, retries double the bill, and an indexed web page tells the model to send user data elsewhere.",
+    "fix": "Calls have a timeout and an output limit, retries cover only safe errors, and the model holds no tool that can send data to arbitrary hosts. Retrieved text is treated as data.",
+    "useWhen": [
+      "Adding a model answer to a product screen",
+      "Building retrieval over your own documents",
+      "Reviewing a feature that calls a model from the server",
+      "Writing the eval set for a prompt change"
+    ]
+  },
+  "flow": {
+    "title": "One answer from your documents",
+    "steps": [
+      {
+        "label": "Retrieve",
+        "note": "Vector search and keyword search each return their top chunks",
+        "icon": "search"
+      },
+      {
+        "label": "Merge",
+        "note": "Reciprocal rank fusion merges the two rankings into one short list",
+        "icon": "branch"
+      },
+      {
+        "label": "Build the prompt",
+        "note": "Instructions and chunks are tagged as data, with their source URLs",
+        "icon": "doc"
+      },
+      {
+        "label": "Call the model",
+        "note": "A timeout and an output limit bound the time and the cost",
+        "icon": "ai"
+      },
+      {
+        "label": "Check and cite",
+        "note": "The reply is validated, and its sources are shown beside it",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Bound every model call, treat retrieved text as data, and judge each change by the same eval set.",
+  "cheat": [
+    {
+      "q": "How do you know an LLM feature still works next month?",
+      "a": "I keep an eval set of real cases, with the expected answer or a rubric for each. I run it on every prompt, model or retrieval change, and before every release. I also pin a dated model version where one exists, so updates do not change answers silently."
+    },
+    {
+      "q": "How do you stop a document from hijacking the model?",
+      "a": "I treat retrieved text as data, and the prompt separates my instructions from it. The model gets no tool that can reach arbitrary hosts, and every tool argument is validated against the caller's permissions. Then I test with a document that contains an instruction, and confirm nothing runs."
+    },
+    {
+      "q": "Why is vector search alone not enough?",
+      "a": "Embeddings capture meaning, so an exact identifier such as a product code or a clause number can rank low. Keyword search finds exact terms. I run both, merge the rankings with reciprocal rank fusion, and send the top chunks with their source IDs so the answer can cite them."
+    },
+    {
+      "q": "What goes wrong with a retry on an LLM call?",
+      "a": "A timeout does not stop the first call, so it may still run and bill. An automatic retry then pays twice. I retry only errors that are safe to repeat, such as rate limits and server errors, with backoff and a cap on spend."
+    },
+    {
+      "q": "Where do you put the API key, and why?",
+      "a": "On the server, behind a gateway, never in code the app or the browser ships. The gateway holds the key, applies the timeouts and budgets, logs usage, and returns a fallback when the provider fails. That gives one place to rotate the key and to cut spend."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Optimizing the R in RAG: Hybrid Search Is Just The Beginning",
+      "url": "https://www.youtube.com/watch?v=QwFHNk6Mvu8",
+      "source": "Hamel Husain",
+      "why": "A talk on improving retrieval, with hybrid search as the first step.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "OWASP Top 10 for LLM Applications",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "source": "OWASP GenAI Security Project",
+      "why": "The main risks of LLM applications, each with the control a design should add. Map each risk to your feature.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "LLM Prompt Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Concrete defences against injection, and the limits that a prompt alone cannot close.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods",
+      "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+      "source": "Cormack, Clarke and Buettcher, SIGIR 2009",
+      "why": "The short paper behind the merge step. It is short enough to compute one score by hand.",
+      "level": "deeper"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "context-engineering",
+  "summary": "Choosing what a model sees, from source documents and project files to handoffs, retrieval and confidential data.",
+  "signal": "You decide what enters the context, why, and what must stay out, instead of pasting everything and hoping the model finds the right part.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "The model answers only from what is in its context window, so the quality of the answer depends on what you put there.",
+      "Long sessions degrade: old and noisy material crowds out what matters, which people call context rot.",
+      "A project instruction file such as AGENTS.md or CLAUDE.md is loaded as standing context for work in that folder, and different tools read different file names.",
+      "Retrieval splits documents into chunks, finds the chunks closest to a question, and places only those in the context.",
+      "Anything you paste into a hosted tool may leave your organisation, so check the data rules before you paste confidential material."
+    ],
+    "explain": [
+      "Why a short, specific context usually beats a long dump of everything you have.",
+      "How to write a handoff summary that lets a fresh session continue the work without repeating the debate.",
+      "When retrieval is worth its complexity, and when one pasted document is simpler and safer.",
+      "How to decide what to exclude, such as an old draft or a superseded policy, and how to name the exclusion."
+    ],
+    "lookup": [
+      "The context window size of each model and how a product trims older messages.",
+      "The file names each tool reads for instructions, and the order in which it loads them.",
+      "The chunk size and overlap settings of a retrieval product.",
+      "The data retention options your vendor offers for business accounts."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Effective context engineering for AI agents",
+      "why": "Explains why the right small set of tokens beats a large one, with examples from agent work.",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "source": "Anthropic Engineering"
+    },
+    {
+      "topic": "AGENTS.md",
+      "why": "The open format for a project's standing instructions, and what belongs in it.",
+      "url": "https://agents.md",
+      "source": "agents.md"
+    },
+    {
+      "topic": "Claude Code memory",
+      "why": "How standing instructions are loaded and which file takes precedence.",
+      "url": "https://code.claude.com/docs/en/memory",
+      "source": "Claude Code docs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "context window",
+      "meaning": "The total text a model can use in one request, including its reply.",
+      "say": "The approved figures sat outside the context window, so I pasted only the tab that the memo depends on."
+    },
+    {
+      "term": "context rot",
+      "meaning": "The decline in answer quality when a long session fills with old or noisy material.",
+      "say": "After two hundred messages the model started to repeat an early mistake, which is context rot, so I restarted with a handoff."
+    },
+    {
+      "term": "handoff",
+      "meaning": "A short summary of goals, decisions and open items that lets a new session continue the work.",
+      "say": "My handoff lists the decision, the sources in use and the two questions still open."
+    },
+    {
+      "term": "retrieval",
+      "meaning": "Searching a store of documents for passages that match a question, then giving those passages to the model.",
+      "say": "I used retrieval because the policy library is too large to paste, and I printed the passages it returned to check them."
+    },
+    {
+      "term": "chunk",
+      "meaning": "A piece of a document, cut to a size that can be stored and searched.",
+      "say": "The clause I needed was split across two chunks, so the search missed it."
+    },
+    {
+      "term": "AGENTS.md",
+      "meaning": "A project file that gives AI tools standing instructions for work in that folder.",
+      "say": "Our AGENTS.md holds the build command and the house style, so every session starts with them."
+    },
+    {
+      "term": "CLAUDE.md",
+      "meaning": "A project file that Claude Code reads as standing instructions for a project.",
+      "say": "I moved the release steps into CLAUDE.md, so they no longer depend on memory."
+    },
+    {
+      "term": "source of truth",
+      "meaning": "The one document or record that is authoritative when sources disagree.",
+      "say": "The approved decision page is our source of truth, and the email threads are background only."
+    },
+    {
+      "term": "redaction",
+      "meaning": "Removing identifying or confidential details from material before it is shared.",
+      "say": "I redacted customer names from the export before pasting it into the tool."
+    },
+    {
+      "term": "data retention",
+      "meaning": "How long a vendor keeps the data you send, and whether it is used for training.",
+      "say": "Before I paste the contract, I checked the vendor's retention terms for business accounts."
+    }
+  ],
+  "ai": {
+    "scenario": "You are preparing a board memo on a pricing change for a consumer app. You have 40 pages of notes, a spreadsheet and three email threads, and you want the draft to use the right material only.",
+    "context": [
+      "The approved pricing decision, as one page with its date",
+      "Only the spreadsheet tabs that support the memo, named",
+      "The memo's audience and what they already know",
+      "Items to exclude, such as the superseded March proposal",
+      "Whether the notes contain customer personal data that must be removed first"
+    ],
+    "weak": "Here are all my notes and emails. Write a board memo about pricing.",
+    "strong": "Draft a one-page board memo on the new pricing for our consumer app. Audience: board members who have not seen the pricing work.\n\nUse only these sources: (1) the approved decision page below, dated 3 November; (2) the spreadsheet tab named Q3 revenue, pasted below. Do not use the email threads. Do not use the superseded March proposal, even where it appears in the notes.\n\nStructure: decision, reason in two sentences, expected effect with the figure from the tab and its period, risk, open question. Under 350 words.\n\nWhere a figure is missing from the sources, write MISSING and name the missing item. Do not estimate.\n\nFinish with a list of every figure in the memo and the row or cell it came from.",
+    "why": [
+      "Naming the sources and excluding the superseded proposal gives the model no reason to mix versions.",
+      "The fixed structure gives the audience the same parts every time.",
+      "MISSING forces the model to say when a fact is absent, rather than filling the gap.",
+      "The list of figures gives you a trail to check against the spreadsheet."
+    ],
+    "checks": [
+      "Did you list the sources the model may use?",
+      "Did you name the material it must not use?",
+      "Did you say which version of a document is current?",
+      "Did you remove personal data before pasting?",
+      "Did you ask for the source of every figure?",
+      "Did you say what to write when information is missing?"
+    ],
+    "verify": [
+      "Trace each figure in the memo to its cell in the spreadsheet.",
+      "Check that no sentence depends on the superseded March proposal.",
+      "Confirm the decision date matches the approved page.",
+      "Ask the owner of the pricing decision to read the risk paragraph."
+    ],
+    "human": [
+      "What the board should be told. The memo shapes a decision, and the decision is yours.",
+      "Which notes are confidential and must stay in approved tools.",
+      "Whether the open question is ready to show, which depends on internal politics the model does not know."
+    ]
+  },
+  "find": [
+    {
+      "need": "How much text a model can see at once",
+      "how": "Read the context window page and note the limit for the model you use.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source": "Anthropic docs"
+    },
+    {
+      "need": "How a project instruction file is loaded",
+      "how": "Read the memory page and note the order in which files are read.",
+      "url": "https://code.claude.com/docs/en/memory",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "What an AGENTS.md file is for",
+      "how": "Read the format page, then compare it with one open-source project's file.",
+      "url": "https://agents.md",
+      "source": "agents.md"
+    }
+  ],
+  "questions": [
+    {
+      "q": "You have a 300-page document and a question about one clause. Paste it all, or select the part to send?",
+      "level": "mid",
+      "listening": "You weigh completeness against noise, and you name what you check.",
+      "answer": "I start by finding the clause in the document myself, so I know which section answers the question. If the whole document fits comfortably in the window and the clause depends on definitions elsewhere, I paste the whole document, because a selected part may hide a definition that changes the meaning. If it does not fit, I paste the defined terms, the clause and its cross-references. In both cases I ask the model to cite the clause number and quote the sentence. The trade-off is completeness against focus. Pasting everything can bury the clause, and selecting too little can drop the definition that matters. The quotation check tells me which way I went wrong.",
+      "followups": [
+        "How would you find the cross-references?",
+        "When would you switch to retrieval?"
+      ],
+      "redflags": [
+        "Always pastes everything without thinking about the window",
+        "Never checks that the quoted clause is really in the source"
+      ]
+    },
+    {
+      "q": "A long project chat has become unreliable. How do you recover without losing the work?",
+      "level": "mid",
+      "listening": "You separate what must survive from what can be discarded.",
+      "answer": "I stop adding to the chat and write a handoff. It holds the goal, the decisions made and why, the sources in use with their dates, the open questions and the next step. I check it against the chat myself, so nothing important is left out and nothing wrong is carried forward. Then I start a new session, paste the handoff and the current source material, and ask the model to restate the goal before it continues. If it restates the goal wrongly, the handoff is incomplete, and I fix it. The trade-off is effort: a handoff takes time to write well, but it stops the model repeating a settled debate.",
+      "followups": [
+        "What goes in the handoff that people usually forget?",
+        "How do you know the new session has understood the task?"
+      ],
+      "redflags": [
+        "Keeps adding to the same chat indefinitely",
+        "Carries the whole history into the new session"
+      ]
+    },
+    {
+      "q": "Why would an assistant sometimes answer confidently from a document you pasted, but miss the clause that matters?",
+      "level": "senior",
+      "listening": "You know the failure modes of retrieval and of crowded context.",
+      "answer": "There are two likely causes. The first is that the clause was not in the context at all: a retrieval step returned general passages, or the paste was cut off. The second is that the clause was present but drowned by a long, similar text, so the model answered from a neighbouring passage. I diagnose it by printing what the model actually received, then asking it to quote the source for each claim. If the clause is missing, I fix retrieval, for example by smaller chunks or by pasting the section directly. If it is present, I shorten the context and put the relevant part first. The trade-off is that more context is not safer. It can make the right passage harder to use.",
+      "followups": [
+        "How would you test a retrieval setup before trusting it?",
+        "What would you log in a production system to diagnose this?"
+      ],
+      "redflags": [
+        "Blames the model without checking what it received",
+        "Believes more pasted text always improves the answer"
+      ]
+    },
+    {
+      "q": "What must never enter a hosted AI tool, and how do you decide?",
+      "level": "senior",
+      "listening": "You put data rules before convenience and name the owner who decides.",
+      "answer": "Anything that the organisation or a contract forbids from leaving approved systems stays out. Personal data, customer records, unreleased financials and material under a confidentiality clause are the usual cases. I check the vendor's data terms for the account type we use, including retention and whether data trains models, and I check our own policy, which may be stricter. If the policy is unclear, I ask the data owner or the legal team before pasting. I also redact what I can: names, account numbers and addresses come out before the material is used. The trade-off is speed, since a redacted document is slower to prepare, but a data incident is far more costly than that delay.",
+      "followups": [
+        "How would you redact a spreadsheet quickly and safely?",
+        "Who decides whether a vendor is approved for confidential data?"
+      ],
+      "redflags": [
+        "Pastes material first and checks the rules later",
+        "Assumes a paid plan makes any data safe to paste"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "source": "Anthropic Engineering",
+      "why": "A practical account of choosing the smallest useful set of context for an agent."
+    },
+    {
+      "kind": "docs",
+      "title": "AGENTS.md",
+      "url": "https://agents.md",
+      "source": "agents.md",
+      "why": "The format for project instructions, with examples you can compare with your own."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude Code memory",
+      "url": "https://code.claude.com/docs/en/memory",
+      "source": "Claude Code docs",
+      "why": "How standing instructions are loaded, so you know what the model sees at the start."
+    },
+    {
+      "kind": "docs",
+      "title": "Context windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source": "Anthropic docs",
+      "why": "The vendor's explanation of the limit and how it affects long inputs."
+    },
+    {
+      "kind": "repo",
+      "title": "Superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub",
+      "why": "A collection of agent skills that shows how a well-scoped instruction file is written."
+    }
+  ]
+}

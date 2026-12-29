@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Yazılı bir prosedürden tekrarlanan bir işi çalıştırabilir, çıktıyı masandan çıkmadan önce bir sayıyla karşılaştırabilir ve her sonucu hangi girdilerin ürettiğini söyleyebilirsin.",
+    "know": [
+      "Çıktı kontrolünü prosedürün içine koy. Karşılaştırılacak bir sayıyla biten bir prosedür, gözden geçirmeyi iki dakikalık bir işe çevirir.",
+      "Her skill için tek bir iş tut. Hem rapor yazan hem de onu gönderen bir skill, bir testte gönderme adımını yanlışlıkla çalıştırabilir.",
+      "Her çalıştırmanın çıktısını kullandığı girdilerin yanında sakla. Bir rapor aylar sonra sorgulandığında, ne dediğinin tek kanıtı girdilerdir.",
+      "Bir skill'i adında bir sürüm numarasıyla düzenle. Aksi halde meslektaşların eski bir çıktıyı hangi prosedürün ürettiğini, sen de bilemezsin.",
+      "Bir meslektaşın prosedürü yardım almadan, sıfırdan çalıştırsın ve sorduğu her soruyu not et. Yazarın düşünmeden yaptığı adımlar yalnızca bu çalıştırmada ortaya çıkar."
+    ],
+    "task": "Bir hastanenin hemşirelik ofisinde yöneticisin. Her hafta servis sorumluları için bir personel özeti hazırlıyorsun: dolu vardiyalar, ajans saatleri ve boş vardiyalar. Selefin adımları bir belgeye yazmış. Haftalık işi bir skill'e dönüştür ve özet gönderilmeden önce neyi kontrol ettiğini söyle.",
+    "strong": "Bir skill klasörü ve tek bir talimat dosyası yazarım. Adımları şunlar: haftanın nöbet çizelgesi dökümünü oku, servis başına dolu ve boş vardiyaları say, ajans saatlerini topla ve bu toplamları dökümün kendi altbilgisiyle karşılaştır. Çıktı, her servis için bir satırı ve bir toplam satırı olan bir tablo. Skill hiçbir hasta bilgisi ve önceki haftalara ait rakam içermez. Özet servis sorumlusuna gitmeden önce skill'i geçmiş bir haftada çalıştırır, toplamlarını bordro özetiyle karşılaştırırım; sonra bir meslektaşımdan aynı skill'i sıfırdan çalıştırmasını isterim.",
+    "trap": "Geçen haftanın özetini, içinde hâlâ rakamları duran bir şablon olarak kaydetmek; böylece yeni rapor eski sayıları yeni bir başlık altında tekrarlar."
+  },
+  "mid": {
+    "bar": "Tekrarlanan bir prosedürü, ekibin kullandığı bir skill'e çevirirsin; sahibi, çıktı kontrolü ve prosedürün değişeceği gün için bir planla.",
+    "know": [
+      "Her adıma tek bir eylem ve tek bir çıktı ver. Aynı anda iki şey isteyen bir adım, sonuç yanlış göründüğünde kontrol etmesi zordur.",
+      "Skill'i geçmiş üç vakada test et; bunlardan biri eksik girdili olsun ve skill'in durup bunu söylemesini iste. Testte hiç boşlukla karşılaşmayan bir skill, kullanımda karşılaşacaktır.",
+      "Skill'deki her değişikliği nedeni ve onu tetikleyen çalıştırmayla birlikte kaydet. Kayıt, davranıştaki sonraki bir değişikliği kimsenin hafızasından daha iyi açıklar.",
+      "Bir onay adımını not olarak değil, bir durma noktası olarak yaz. 'Yöneticiyle kontrol et' yazan bir satır hızlı günlerde atlanır; bir durma noktası atlanamaz.",
+      "Her referans dosyasını anlattığı politikaya göre tarihle. Politikasından uzun yaşayan bir referans, eski kuralı tam bir güvenle öğretir."
+    ],
+    "task": "Bir belediyede altı kişilik bir ruhsat ekibi, haftalık bir bekleyen iş özeti hazırlıyor. Bir elektronik tabloda bir kontrol listesi ve bir meslektaşın yazdığı uzun bir prompt kullanıyorlar; sonuçlar kimin çalıştırdığına göre değişiyor. Rutini ekibin paylaşabileceği bir skill'e çevir.",
+    "strong": "Prosedürü, her biri tek bir eylem ve tek bir çıktısı olan numaralı adımlar olarak yazarım: bekleyen iş dökümünü oku, başvuruları aşamaya göre say, kabul edilen sınırdan eski olanları işaretle ve özet tabloyu yaz. Dökümün tarihi bu haftaya ait değilse skill durur ve nedenini söyler. Kontrol listesi skill klasörüne taşınır; kurallar ise politika tarihi en üstte olan bir referans dosyasına döner. Paylaşmadan önce üç geçmiş haftada çalıştırırım; birinde eksik bir sütun olsun ve orada durduğunu kontrol ederim. Bir sahibi ve bir değişiklik günlüğü var; ekip kullanmadan önce iki meslektaş sıfırdan çalıştırır.",
+    "trap": "Meslektaşın uzun prompt'unu, test olmadan bir skill olarak ortak klasöre kopyalamak ve ekibin artık bir standardı olduğunu raporlamak."
+  },
+  "senior": {
+    "bar": "Hangi skill'lerin ortak standart olacağına, her birinin sahibinin kim olduğuna, hangilerinin ortak kayıtlara yazabileceğine ve eski bir kopyanın ne zaman emekliye ayrılacağına karar verirsin.",
+    "know": [
+      "Birkaç ekip bir skill'i çalıştırdığı anda o skill bir standart olur. Adlandırılmış bir sahip, bir sürüm ve ona bağlı ekiplerin listesini ver; böylece bir değişiklik yürürlüğe girmeden önce duyurulur.",
+      "Hangi skill'lerin ortak kayıtlara yazabileceğine, hangilerinin yalnızca taslak üretebileceğine karar ver. Yazma yetkisi, skill'i yazan kişiye değil kaydın sahibine ait bir karardır.",
+      "Her çalıştırmada insan düzeltmelerini izle ve her düzeltmenin hangi adımda olduğunu not et. Düzeltmeler tek bir adımda toplanıyorsa, tüm skill'i değil o adımı yeniden yazmak gerekir.",
+      "Skill'leri bir takvime göre emekliye ayır. Altı aydır kimsenin çalıştırmadığı bir skill, hâlâ tetikleyicisiyle eşleşir ve değişmiş kurallarla çalışabilir.",
+      "Ortak kütüphaneye bir skill'i kimin yayımlayabileceğini kararlaştır. Ortak bir klasörde gözden geçirilmemiş bir skill, sonraki her çalıştırmanın izleyeceği bir talimata dönüşür."
+    ],
+    "task": "12 sahası olan bir hastane grubu, idari rutinler için ortak bir skill kütüphanesi istiyor: nöbet özetleri, yatak kapasitesi raporları ve malzeme siparişleri. Her saha kendi kopyasını uyarlamış. Kütüphanenin sahibini, hangi skill'lerin ortak kayıtlarda işlem yapabileceğini ve eski kopyaların nasıl emekliye ayrılacağını belirle.",
+    "strong": "Her skill için bir sahip, genellikle o rutinin idari sorumlusu, ve kütüphanenin standartları için bir sahip atardım. Yalnızca rapor taslağı yazan bir skill geniş biçimde paylaşılabilir. Nöbet çizelgesine ya da malzeme sistemine yazan bir skill, o sistemin sahibinden onay ister ve paylaşılan bir servis hesabıyla değil, o sistemin kendi yetkileriyle çalışır. Sahalar yerel değişiklikleri yalnızca nedeniyle kaydedilmiş varyantlar olarak tutabilir. Her çalıştırmadaki insan düzeltmelerini adıma göre ve her çeyrek hâlâ eski kopyada olan saha sayısını ölçerim. Her eski kopya sabit bir tarihte emekliye ayrılır; istisna isteyen saha bunu yazılı olarak gerekçelendirir.",
+    "trap": "Her saha kendi kopyasını tutsun, çünkü yerel personel servislerini en iyi kendileri bilir; kütüphanede on iki sürüm olduğunda ise kütüphaneyi başarı saymak."
+  },
+  "questions": [
+    {
+      "q": "Bir hemşirelik ofisi asistanı, skill'in servis telefon listesini tutup tutamayacağını soruyor. Ne söylersin?",
+      "level": "junior",
+      "listening": "Önce kişisel veriyi korursun ve kopyalamak yerine onaylı kaynağa işaret edersin.",
+      "answer": "Skill klasörünün içinde hayır derim. Skill, birçok kişinin ve aracın açabildiği ortak bir dosya kümesidir; bir telefon listesi içine kopyalanırsa, net bir sahibi olmadan kişisel veri yayılır. Skill, güncel listenin nerede tutulduğunu ve kimin bakımını yaptığını söyleyebilir; asistan da çalıştırılma anında listeyi onaylı kaynaktan, çalıştıran kişinin erişim haklarıyla okuyabilir. Ayrıca prosedürün bir telefon numarasına ihtiyaç duyup duymadığını sorardım, çünkü çoğu adım bir kişi değil bir rol gerektirir. Skill paylaşılmadan önce klasörünün yalnızca talimat ve şablon içerdiğini, ad ya da iletişim bilgisi içermediğini kontrol ederim.",
+      "followups": [
+        "Liste skill'de gerekiyorsa ve taşınamıyorsa ne yaparsın?",
+        "Klasörü kişisel veri için nasıl kontrol edersin?"
+      ],
+      "redflags": [
+        "Kolay olduğu için listeyi skill'e kopyalar.",
+        "Ekibin sürücüsündeki bir klasörün özel olduğunu varsayar."
+      ]
+    },
+    {
+      "q": "Bir skill bir yıl boyunca iyi çalıştı, ama içinde kodlanmış kurallar değişti. Hangi skill'lerin etkilendiğini nasıl bulursun?",
+      "level": "senior",
+      "listening": "Her skill'i dayandığı belgelere kadar izlerim; böylece kural değişikliği bir sonraki çalıştırmadan önce bulunur.",
+      "answer": "Bir envanterle başlarım: her skill, sahibi ve adımlarının ve referans dosyalarının dayandığı belgeler, tarihleriyle birlikte. Bir kural değiştiğinde, o belgenin sahibi envanteri kontrol eder ve ona atıf yapan skill'leri listeler. Her biri için güncellemeden önce ve sonra sabit bir test vakası çalıştırırım ve sonucu geçen yılın çıktısına değil, yeni kurala karşı karşılaştırırım. Başarısız olan skill'ler bir sonraki planlı çalıştırmadan önce güncellenir ya da emekliye ayrılır. Bedeli, envanteri güncel tutmanın emek istemesidir; bu yüzden onu küçük tutar ve kimsenin açmadığı bir elektronik tabloya değil kütüphaneye eklerim.",
+      "followups": [
+        "Bir skill değiştiğinde kime haber verilmeli?",
+        "Bir kural değişir ama skill'in sahibi yoksa ne olur?"
+      ],
+      "redflags": [
+        "Kullanıcıların yanlış çıktıyı bildirmesini bekler.",
+        "Hangi skill'in hangi belgelere bağlı olduğuna dair bir kaydı yoktur."
+      ]
+    }
+  ]
+}

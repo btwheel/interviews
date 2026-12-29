@@ -1,0 +1,239 @@
+{
+  "id": "research-and-sources",
+  "summary": "AI ile yeni bir alanı hızla öğrenmek, iddialarını birincil kaynaklara karşı kontrol etmek ve bir uzman gibi konuşmadan önce ne kadar derine ineceğini bilmek.",
+  "signal": "Önce kavramları öğrenirsin, bir iddiayı tekrar etmeden önce birincil kaynağa gidersin ve doğrulamadığın şeyi açıkça söylersin.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Bir modelin verdiği atıf, kaynağı açıp onu destekleyen cümleyi bulana kadar bir tahmindir.",
+      "Birincil kaynak, kanun, standart, makale, başvuru ya da satıcı dokümantasyonu gibi özgün metindir; ikincil bir kaynak onu sadeleştirebilir ya da yanlış aktarabilir.",
+      "Üçgenleme, bir iddiayı iki bağımsız kaynakla doğrulamaktır; aynı duyuruyu kopyalayan iki makaleyle değil.",
+      "Yaklaşık on iki terimli bir alan anahtar kelime haritası, açıklama istemeden önce neyi arayacağını söyler.",
+      "Tarihler önemlidir, çünkü bir değişiklikten önce yazılmış bir rehber artık geçerli olmayan özellikleri ve kuralları anlatabilir."
+    ],
+    "explain": [
+      "Derinliği seçmek: sana sorulacak soruyu yanıtlamak için yeterli, alanın bir ansiklopedisi olmayacak kadar.",
+      "Bir araştırma makalesinin AI özetinin bulgusunu neden tersine çevirebileceği ve özetin, sonuçlar ile özet bölümünü nasıl kontrol edebileceğin.",
+      "Bir iş ilanındaki her gereksinimi, sahip olmadığın deneyimi yazmadan gerçek bir örneğe nasıl eşleştirirsin?",
+      "Hızlı bir genel bakış ile doğrulanmış bir iddia arasındaki ödün ve her birinin ne zaman uygun olduğu."
+    ],
+    "lookup": [
+      "Hızlı değişen bir alandaki araçların güncel sürüm numaraları ve yayın tarihleri.",
+      "Ücretli makalelerin içeriği; tahmin etmek yerine okunmadı diye not etmelisin.",
+      "Bir standardın tam referans listesi; bunu yayıncı kontrol eder.",
+      "Bir dergi ya da yayıncının düzeltilmiş ya da geri çekilmiş olduğu ikincil kaynaklar."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Alan olarak prompt mühendisliği",
+      "why": "Terimlerin ve tekniklerin yapılandırılmış bir haritası; bir anahtar kelime haritasının nasıl kurulacağına dair çalışılmış bir örnek.",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "source": "GitHub"
+    },
+    {
+      "topic": "Prompt mühendisliği yol haritası",
+      "why": "Bir alanın becerilere nasıl ayrılabileceğini gösterir; böylece ihtiyacın olan derinliği seçebilirsin.",
+      "url": "https://roadmap.sh/prompt-engineering",
+      "source": "roadmap.sh"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "primary source",
+      "meaning": "Bir iddianın dayandığı özgün belge ya da veri; örneğin kanunun kendisi ya da özgün makale.",
+      "say": "Düzenleyicinin kendi metnini, bir blog özetine değil, alıntılarım; böylece tarih ve ifade güvenilir olur."
+    },
+    {
+      "term": "secondary source",
+      "meaning": "Birincil bir kaynağı açıklayan ya da özetleyen, eksik ya da yanlış olabilen bir belge.",
+      "say": "Makale ikincil bir kaynak, bu yüzden onu yalnızca kuralı anlamak için kullandım ve kuralın kendisini kontrol ettim."
+    },
+    {
+      "term": "triangulation",
+      "meaning": "Birbirini sadece kopyalamayan iki bağımsız kaynakla bir iddiayı doğrulamak.",
+      "say": "Son tarihi düzenleyicinin metninde ve ikinci bağımsız bir rehberde doğruladım, sonra kullandım."
+    },
+    {
+      "term": "citation check",
+      "meaning": "Atıf yapılan bir kaynağı açıp iddiayı destekleyen cümleyi bulmak.",
+      "say": "Taslaktaki her atıf bir atıf kontrolünden geçti ve ikisi hiç var olmadı."
+    },
+    {
+      "term": "keyword map",
+      "meaning": "Bir alanın kullandığı terimlerin, her biri düz bir tanımla yer aldığı kısa bir liste.",
+      "say": "Hiçbir şey okumadan önce on iki terimli bir anahtar kelime haritası kurdum; böylece kaynaklar ilk okumada anlam kazandı."
+    },
+    {
+      "term": "glossary",
+      "meaning": "Bir alanın terimlerinin, genellikle yetkili bir kurumdan gelen tanımlarıyla birlikte listesi.",
+      "say": "Tanımı resmi sözlükte kontrol ettim, çünkü blog terimi gevşek kullanmıştı."
+    },
+    {
+      "term": "retraction",
+      "meaning": "Genellikle yanlış olduğu için yayımlanmış bir makalenin resmen geri çekilmesi.",
+      "say": "Alıntıladığım makale geri çekilmişti, bu yüzden okuma listesinden çıkardım."
+    },
+    {
+      "term": "grounding",
+      "meaning": "Bir cevabı, sağlanmış ya da geri getirilmiş bir kaynağa bağlamak; böylece kontrol edilebilir.",
+      "say": "Her iddianın açabileceğim bir pasaja işaret etmesi için grounding istedim."
+    },
+    {
+      "term": "evidence gap",
+      "meaning": "İhtiyacın olan, henüz hiçbir güvenilir kaynağın desteklemediği bir iddia.",
+      "say": "Kanıt boşluğu etki büyüklüğüdür, bu yüzden o cümleyi brief'te doğrulanmamış olarak işaretledim."
+    },
+    {
+      "term": "depth",
+      "meaning": "Bir konuyu ne kadar anlaman gerektiği, onunla ne yapacağına göre belirlenir.",
+      "say": "Benim derinliğim ekibe bir brifing; bu yüzden içtihat değil kuralları ve kaynakları bilmem gerekiyor."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir pazarlama ekibi, AB'deki ziyaretçilere hizmet veren bir web sitesi için çerez onayı konusunda sana danışmanlık yapmanı istedi. İki haftan var, arka planın azdır ve cuma günü temelleri sunacaksın.",
+    "context": [
+      "Rolün ve desteklemen gereken karar, örneğin hangi onay aracının kullanılacağı",
+      "Kapsamdaki ülkeler ve kanallar; örneğin uygulamalar değil web siteleri",
+      "Zaten güvendiğin kaynaklar; örneğin düzenleyicinin kendi sitesi",
+      "Derinliğin: cuma günü neyi açıklaman gerektiği ve neyi hukuk ekibine bırakacağın",
+      "Üzerinde çalıştığın tarih, çünkü kurallar değişir"
+    ],
+    "weak": "Bana AB çerez onayı hukukunu açıkla.",
+    "strong": "Cuma günü pazarlama ekibime brifing verebilmem için AB çerez onayı hakkında yeterince bilgi edinmeme yardım et. Hukukçu değilim; kararları hukuk ekibi verir.\n\nAdım 1: bilmem gereken 12 terimlik bir anahtar kelime haritası, her biri tek cümlelik bir açıklamayla. Emin olmadığın terimleri işaretle.\nAdım 2: her terim için okumam gereken birincil kaynak: tam kanun, yönerge ya da düzenleyici sayfası ve tarihi. Bir URL'den emin değilsen bağlantı yerine NEEDS CHECK yaz.\nAdım 3: bu alanda pazarlamacıların sık sık yanlış anladığı üç iddia, her biri onu düzelten kaynakla birlikte.\n\nKapsam: AB ziyaretçilerine hizmet veren web siteleri. Uygulama yok.\nKaynağını gösteremediğin bir ceza tutarı ya da yüzde belirtme. Tam olarak adlandıramadığın bir kaynağı gösterme.\n\nÇıktı: adımlarla eşleşen üç numaralı bölüm, ardından Doğrulanmamış başlıklı, kaynaklayamadığın her şeyin listesi.",
+    "why": [
+      "Anahtar kelime haritası önce gelir; böylece kaynaklar okunmadan önce kelime dağarcığı yerine oturur.",
+      "NEEDS CHECK, modelin bir bağlantıyı uydurmak yerine bilmediğini kabul etmesine izin verir.",
+      "Rakamlarla ilgili kural, bu tür cevaplardaki en yaygın uydurma rakamı engeller.",
+      "Doğrulanmamış listesi, modelin belirsizliğini senin için bir kontrol listesine çevirir."
+    ],
+    "checks": [
+      "Ne kadar sürede neyi açıklayabilmen gerektiğini söyledin mi?",
+      "Kapsamı adlandırdın mı: ülkeler, web siteleri, uygulamalar ve kanallar?",
+      "Birincil kaynakları tarihleriyle birlikte istedin mi?",
+      "Kaynağı olmayan rakamları yasakladın mı?",
+      "Modelden doğrulayamadığı şeylerin bir listesini istedin mi?",
+      "Hukuki kararı kimin verdiğini söyledin mi?"
+    ],
+    "verify": [
+      "Modelin adlandırdığı her birincil kaynağı aç ve ondan bahsettiği cümleyi bul.",
+      "Ulaştığın sayfanın bir blogdaki kopya değil, düzenleyicinin kendi sayfası olduğunu kontrol et.",
+      "Her iddiayı tekrar etmeden önce ikinci bir bağımsız kaynakla karşılaştır.",
+      "Her kaynağın tarihini bugünün tarihiyle kontrol et.",
+      "Doğrulanmamış listesini hukuk ekibine gönder."
+    ],
+    "human": [
+      "Şirketin ne yapması gerektiği. Hukuki yorum bir özete değil, avukatlara aittir.",
+      "Cuma günü ne kadar sunacağın; neyin kitlene gerekli olduğunu sen belirlersin.",
+      "İki kaynak çeliştiğinde hangi iddiayı bırakacağın."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir AB yönetmeliğinin resmi metni",
+      "how": "Yönetmeliği AB hukuk veri tabanında ara ve bir özetini değil, maddenin kendisini oku.",
+      "url": "https://eur-lex.europa.eu/",
+      "source": "EUR-Lex"
+    },
+    {
+      "need": "Yapay zekâ terimlerinin tanımları",
+      "how": "Bir brifingde kullanmadan önce her terimi satıcının sözlüğünde kontrol et.",
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+      "source": "Anthropic docs"
+    },
+    {
+      "need": "Yeni bir alandaki becerilerin haritası",
+      "how": "Yol haritasını oku, sonra kendi derinliğin için ihtiyacın olan dalları seç.",
+      "url": "https://roadmap.sh/prompt-engineering",
+      "source": "roadmap.sh"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Gelecek hafta tanıdık olmayan bir düzenlemeyi ekibine anlatmak zorundasın. İlk adımın ne?",
+      "level": "junior",
+      "listening": "Bir görüş oluşturmadan önce kavramları ve kaynak listesini kurarsın.",
+      "answer": "Kavramlarla başlarım. Bir asistandan bir uygulayıcının kullandığı yaklaşık on iki terimi, her birinin düz bir tanımıyla, isterim ve emin olmadığı terimleri işaretlerim. Sonra düzenlemenin resmi metnini bulur, bir özet yerine ekibimin işi için önemli maddeleri okurum. Tekrar etmeyi planladığım her iddia için madde numarasını ve tarihi yazarım ve onu doğrulayan bağımsız ikinci bir kaynak ararım. Doğrulayamadığım her şeyi ayrı bir listede tutarım. Bedeli zamandır. Okuma bir özetten daha uzun sürer, ama ekip söylediklerime güvenebilir.",
+      "followups": [
+        "Ekibin için hangi maddelerin önemli olduğuna nasıl karar verirsin?",
+        "Resmi metin okunması zorsa ne yaparsın?"
+      ],
+      "redflags": [
+        "Bir özetle başlar ve metni hiç açmaz.",
+        "Kaynağı ya da tarihi olmadan bir iddia sunar."
+      ]
+    },
+    {
+      "q": "Bir asistanın verdiği bir araştırma makalesi özeti, çalışmanın başlığın tersi bir bulgu bulduğunu söylüyor. Bunu nasıl kontrol edersin?",
+      "level": "mid",
+      "listening": "Özete güvenmeden özet ve sonuçlara gidersin.",
+      "answer": "Makaleyi açar, özeti ve sonuçlar bölümünü kendim okurum. Asistan özetleri çoğu zaman bir bulguyu sıkıştırır ve 'anlamlı değil' ya da 'yalnızca bir alt grupta' gibi nitelemeleri düşürerek nitelikli bir sonucu tersine çevirebilir. Bu yüzden özetin cümlelerini sonuçların tam ifadesiyle karşılaştırırım. Makale geri çekilmişse ya da sonradan bir düzeltme almışsa bunu da kontrol ederim. Aynı soruyu ele alan ikinci bir çalışma da ararım, çünkü tek bir makale nadiren bir alanı çözer. Bedeli, bunun özetten daha uzun sürmesidir; ama bir brifingdeki tersine çevrilmiş bir bulgu düzeltilmesi çok daha zor bir hatadır.",
+      "followups": [
+        "Bir makalenin geri çekilip çekilmediğini nasıl kontrol edersin?",
+        "İki iyi çalışma birbiriyle çelişirse ne yaparsın?"
+      ],
+      "redflags": [
+        "Makaleyi açmadan özeti tekrar eder.",
+        "Yayımlandığı için bir bulgunun güvenilir olduğunu varsayar."
+      ]
+    },
+    {
+      "q": "İş için yeni bir alanı öğrenirken ne kadar derine ineceğine nasıl karar verirsin?",
+      "level": "mid",
+      "listening": "Derinliği merakın değil, desteklemen gereken karar belirler.",
+      "answer": "Bilgiyle ne yapacağımı belirterek başlarım: bir ekibe brifing vermek, bir öneride bulunmak ya da kendim bir karar vermek. Bu, derinliği belirler. Bir brifing için temel terimlere, ana kurallara, bunların dayandığı kaynaklara ve açık sorulara ihtiyacım var. Hukuki ya da mali risk taşıyan bir karar için bir uzmana doğru soruları sorabilecek kadar bilgi gerekir ve sonucu o uzmana bırakırım. Ayrıca bir durma noktası koyarım, örneğin sabit sayıda birincil kaynak. Bunu koymazsam okuma sonsuza kadar uzar. Bedeli, yüzeysel bir brifingin bir istisnayı kaçırabilmesidir; bu yüzden neyi kapsamadığımı listeler ve bunu söylerim.",
+      "followups": [
+        "Planladığından daha derine inmeni ne sağlardı?",
+        "Ekibe neyi kapsamadığını nasıl söylersin?"
+      ],
+      "redflags": [
+        "Kendini emin hissedene kadar durmadan okur, bir durma noktası koymaz.",
+        "Genel bir bakışı uzman bilgisi gibi sunar."
+      ]
+    },
+    {
+      "q": "Bir iş ilanı, yalnızca kısaca kullandığın bir araçta deneyim istiyor. Kendini yanlış tanıtmadan hazırlanmak için AI'ı nasıl kullanırsın?",
+      "level": "senior",
+      "listening": "Öğrenmeyi iddia etmekten ayırırsın ve itibarını korursun.",
+      "answer": "Asistanı gereksinimi içerdiği becerilere ayırmak ve bir mülakatçının o araç hakkında soracağı soruları listelemek için kullanırım. Sonra bu soruları dürüstçe, aracı küçük gerçek bir görevde kullanarak pratik ederim ve neyi yapıp neyi yapamadığımı not ederim. Bir başvuruda bu deneyimi doğru tarif ederim, örneğin 'bir raporlama görevinde iki hafta kullandım', üretimde kullandığımı iddia etmeden. Asistana olmayan bir deneyim yazdırmam, çünkü mülakatçı iddiayı yoklayacaktır. Bedeli, dürüst bir ifadenin kâğıt üzerinde daha küçük görünmesidir; ama ilk takip sorusunu geçer.",
+      "followups": [
+        "Yalnızca okuduğun bir projeyi nasıl anlatırsın?",
+        "Mülakatçı sahip olmadığın ayrıntıları isterse ne yaparsın?"
+      ],
+      "redflags": [
+        "Asistanın olmayan bir deneyimi yazmasına izin verir.",
+        "Mülakatın tek bir soruda ortaya çıkaracağı bir derinlik iddia eder."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/",
+      "source": "EU Publications Office",
+      "why": "AB hukukunun resmi veri tabanı; özet yerine metnin okunacağı yer."
+    },
+    {
+      "kind": "docs",
+      "title": "Prompt engineering roadmap",
+      "url": "https://roadmap.sh/prompt-engineering",
+      "source": "roadmap.sh",
+      "why": "Alanın becerilerinin bir haritası; ne kadar derine ineceğini seçmek için yararlı."
+    },
+    {
+      "kind": "repo",
+      "title": "Prompt Engineering Guide",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "source": "GitHub",
+      "why": "Hızlı değişen bir alan için açık, alıntılanmış bir rehber; kontrol edilebilmesi için kaynakları listelenmiş."
+    },
+    {
+      "kind": "docs",
+      "title": "Glossary",
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+      "source": "Anthropic docs",
+      "why": "Modelleri çalıştıran satıcının kullandığı, yapay zekâ işlerinde kullanılan terimlerin tanımları."
+    }
+  ]
+}

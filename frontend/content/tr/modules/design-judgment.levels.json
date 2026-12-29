@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir ekranın kolaylaştırması gereken tek eylemi adlandırabilir, her durumu bu eylem için kontrol edebilir ve soruna neden olan öğeyi gösterebilirsin.",
+    "know": [
+      "Açık bir `type` olmayan bir `<button>`, bir form içinde submit tipindedir. Formdaki yabancı bir buton tıklandığında formu gönderir, bu yüzden submit olmayan her butona `type=\"button\"` ver.",
+      "WCAG 2.2 kriteri 2.5.8, bir hedef için 24 x 24 CSS piksellik bir minimum koyar; Apple'ın Human Interface Guidelines'ı ise dokunma hedefi için 44 x 44 nokta önerir.",
+      "Normal gövde metni için WCAG AA'da 4.5:1 kontrast gerekir. 3:1 olan gri bir ipucu yalnızca büyük metin için geçer, bu yüzden gövde metni olarak başarısız olur.",
+      "Çoğul kuralları dile göre değişir. `1 item` ve `0 items` bir platform ya da ICU çoğul kuralı ister, çünkü basit bir üçlü ifade ikiden fazla biçimi olan dillerde yanlıştır.",
+      "`05/06` olarak yazılan bir tarih bir yerelde 6 Mayıs, başka bir yerelde 5 Haziran anlamına gelir; bu yüzden bir form biçimini etikette ya da placeholder'da göstermelidir."
+    ],
+    "task": "Bir liste fatura durumunu renkli bir noktayla gösterir: ödendi için yeşil, beklemede için kehribar, vadesi geçmiş için kırmızı. Bir inceleyen, bunun kırmızı ile yeşili ayıramayan insanlar için işe yarayıp yaramadığını soruyor.",
+    "strong": "Yalnızca renk yetmez, bu yüzden nokta ikinci bir işaret taşımalı: yanında Ödendi, Beklemede ya da Vadesi geçmiş gibi bir metin etiketi ve her biri için farklı bir şekil ya da ikon. Sonra etiketin metnini arka planına karşı 4.5:1 kontrastla kontrol ederim, çünkü etiket gövde metnidir. Ayrıca tasarım aracında kırmızı-yeşil renk körlüğünü simüle eder ve üç durumun etiketle hâlâ ayrıldığını doğrularım. Durum satırın metninde de duyurulur, yalnızca renkle değil, böylece ekran okuyucu \"Vadesi geçmiş\" der. Etiket zaten varsa ve şekiller farklıysa yorumu reddederim ve tam öğeyi gösteririm.",
+    "trap": "Noktaları tutup yalnızca üzerine gelindiğinde görünen bir ipucu eklemek; klavye ve dokunmatik kullanıcılar bunu hiç görmez."
+  },
+  "mid": {
+    "bar": "Bir ekranı durumlarına ve eylemlerine göre incelersin ve her sorunu, bir tasarımcının tek bir şeyi değiştirip kontrol edebileceği şekilde adlandırırsın.",
+    "know": [
+      "Nielsen'in yanıt süresi sınırları: 0,1 saniye, anlık hissettirir; 1 saniye, akışı korur; 10 saniye, dikkati tutar. Yaklaşık bir saniyeden sonra bir döner gösterge ya da iskelet, işin çalıştığını kullanıcıya söyler.",
+      "Bir iskelet, her satırın son yüksekliğiyle eşleşmelidir. İskelet ile yüklenen içerik arasındaki uyumsuzluk sayfayı oynatır ve CLS'yi artırır; bu hem performans hem erişilebilirlik maliyetidir.",
+      "Yıkıcı bir onay, nesneyi ve sonucunu adlandırmalı. Varsayılan odak güvenli eylemde olmalı, böylece Enter yanlışlıkla silmez.",
+      "Boş bir durum, alanın neden boş olduğunu açıklamalı ve tek bir sonraki eylem sunmalı. Filtrelenmiş ve satırı olmayan bir tablo, Veri yok yerine Filtreleri temizle'ye ihtiyaç duyar.",
+      "Kullanıcı geri gittiğinde girdisini kaybeden çok adımlı bir form, o adımda kullanıcıları kaybeder. Her adımın değerlerini form gönderilene ya da kullanıcı bilerek çıkana kadar tut."
+    ],
+    "task": "Bir ödeme yöntemi ekranında eşit ağırlıkta üç buton var: kırmızı Kaldır, Varsayılan yap ve Düzenle. Bir ürün yöneticisi aynı stilde dördüncü bir buton, Yeni ekle istiyor.",
+    "strong": "Dördüncü butonu eşit ağırlıkta eklemem. Dört eşit buton, kullanıcının eylemden önce her etiketi okumasını zorlar; Kaldır da diğerlerinin yanında ayrım olmadan durduğu için yanlış bir tıklama bir kartı siler. İncelemem sorunu ağırlık ve sıra olarak adlandırır. Yeni ekle, çoğu kullanıcının geldiği tek eylem olduğu için birincil stili ve net bir yeri alır. Varsayılan yap ve Düzenle, her kartta bir satır eylemi ya da menü olur. Kaldır, kartı adlandıran bir onayın arkasına taşınır. Aynı incelemede boş durumu, bir kartı ve beş kartı kontrol ederim.",
+    "trap": "Her eylem teknik olarak mevcut olduğu için, kullanıcının önce hangi eyleme ihtiyaç duyduğuna bakmadan dördüncü butonu onaylamak."
+  },
+  "senior": {
+    "bar": "Bir tasarımı veriyle, maliyetle ve platform kurallarıyla tartarsın; ekibin hangi kararı hangi sayıyla vermesi gerektiğini söylersin.",
+    "know": [
+      "Bir A/B testinin, başlamadan önce ayarlanmış bir birincil metriği, tespit etmeye değer minimum etkisi ve örneklem büyüklüğü olmalı. Bunlar olmadan ekip gürültüyü kazanç sanar ve grafik iyi göründüğü için testi durdurur.",
+      "Bir kartın her tek seferlik varyantı, ekranın her durumunda test edilecek bir durum ekler. Onaylamadan önce varyantları say, çünkü maliyet her durumla çarpılır.",
+      "Sistem geri hareketi ya da standart bir sayfa gibi bir platform kuralı, diğer her uygulamadan gelen kas hafızasını taşır. Aynı eylem için özel bir kalıp, kullanıcının bir denemede hissedebileceği bir gerekçe ister.",
+      "API'nin göndermediği veriyi gerektiren bir tasarım değişikliği bir backend değişikliğidir. Bunu ekranlar inşa edildikten sonra değil, incelemede alan adı, sahibi ve ihtiyaç duyduğu sürümle birlikte gündeme getir.",
+      "Ürün kapsamını değiştiren bir tasarım eleştirisi bir ürün kararıdır. Bu kararı veren bir mühendis maliyeti ekler; örneğin tek bir geçiş için 40 KB'lık bir animasyon kütüphanesi, karar vericiye kullanabileceği bir sayı verir."
+    ],
+    "task": "Bir B2B analitik panelinde on iki widget var. Ürün yöneticisi, 1280 x 800 bir ekranda hepsinin katlamanın üstünde olmasını ve yeni bir Hızlı eylemler satırını istiyor. İki widget yalnızca ücretli planlar için veri döndürüyor.",
+    "strong": "İşe kullanıcının bu ekrandaki ilk kararından ve bu kararı ne sıklıkta verdiğinden başlarım. Katlamanın üstünde üç widget savunurum; bunlar o kararı yönlendirenler. Diğerlerini net bir etiketle altta sekmelere taşırım. Hızlı eylemler satırı ana grafikle yarışır, bu yüzden başlığın üstüne değil, yanına gider. İki ücretli widget için API'de bir plan kontrolü gerekir; ücretsiz kullanıcı, planın neyi eklediğini söyleyen kilitli bir durum görür. İncelemeden önce tutulan her widget için boş, yükleniyor ve hata durumlarını yazarım. Üç widget'lı sürümü on iki widget'lı sürümle, birkaç kullanıcıyla aynı görevde karşılaştırır ve ilk kararlarına kadar geçen süreyi ölçerdim.",
+    "trap": "On iki widget'ı bir ızgaraya dizip yerleşimi duyarlı saymak; bu da kullanıcıya hiçbir ilk eylem bırakmaz."
+  },
+  "questions": [
+    {
+      "q": "Bir durum rozeti, ödendi, beklemede ve vadesi geçmiş durumlarını yalnızca renkle gösteriyor. Bunda ne yanlış ve tasarımcıdan neyi değiştirmesini istersin?",
+      "level": "junior",
+      "listening": "Aday, yalnızca renk farklarını ayıramayan kullanıcılar için yalnızca rengin yetmediğini bilir ve test edilebilir ikinci bir işaret önerir.",
+      "answer": "Anlamı yalnızca renk taşıdığında, renk körlüğü olan bir kullanıcı ya da ekran okuyucu kullanıcısı durumları ayıramaz. Bir rozetin, içeriğin parçası olan ikinci bir işarete ihtiyacı var: Ödendi, Beklemede ya da Vadesi geçmiş gibi bir kelime ve ideal olarak her biri için ayrı bir şekil ya da ikon. Kelime ayrıca ekran okuyucuya duyurulacak bir ad verir. Tasarımcıdan metin etiketini, etiketin arka planına karşı gövde metni boyutunda 4.5:1 kontrast kontrolünü ve tasarım dosyasında kırmızı-yeşil renk körlüğü simülasyonunu isterim. Sonucu tarayıcıda aynı simülasyonla kontrol ederim, çünkü bir tasarım dosyası, işlenmiş sayfanın gösterdiği bir sorunu gizleyebilir.",
+      "followups": [
+        "Üç durumdan hangisi etiketi olmadan ayırt edilmesi en zor olanıdır?",
+        "Ekran inşa edilmeden renk seçimini nasıl kontrol edersin?"
+      ],
+      "redflags": [
+        "Renklerin herkes için yeterince net olduğunu söyler",
+        "Tek etiket olarak bir ipucu ekler"
+      ]
+    },
+    {
+      "q": "Yeni bir gösterge paneli düzeninin kullanıcılara yardımcı olup olmadığını, yayınlamadan önce nasıl test edersin?",
+      "level": "mid",
+      "listening": "Aday bir görevi, bir ölçüyü ve bir örneklemi adlandırır ve bir kullanılabilirlik testini üretim testinden ayırır.",
+      "answer": "Önce bir görevi adlandırırım, örneğin tek bir müşterinin vadesi geçmiş faturalarını bulmak. Sonra bir ölçü seçerim: tamamlama süresi, hatalar ve kişinin doğru sayıyı bulup bulmadığı. Eski ve yeni düzende birkaç kişiyle yapılan küçük bir göreve dayalı test, büyük sorunları hızla gösterir ve nerede tereddüt ettiklerini izlerim. Tüm kitle hakkında bir karar için, üretimde başlamadan önce birincil metriği belirlediğim, örneğin o görevin tamamlanmasını ve ilgilendiğim etkiyi görebilecek büyüklükte bir örneklemi olan bir deney yürütürüm. Görüşe dayanarak karar vermem ve bir gün daha iyi göründü diye deneyi erken durdurmam.",
+      "followups": [
+        "Kullanılabilirlik testi ile deney çelişirse ne yaparsın?",
+        "Hangi metriği birincil olarak reddederdin ve neden?"
+      ],
+      "redflags": [
+        "Ekibe düzen için oy verdirir",
+        "İlk sayılar iyi göründüğü için testi durdurur"
+      ]
+    }
+  ]
+}

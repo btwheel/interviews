@@ -1,0 +1,227 @@
+{
+  "quiz": [
+    {
+      "id": "grpc-streaming-q1",
+      "q": "A team removes field 4 old_flag from a message. Then it adds a new field retry_count and gives it number 4. What is the risk?",
+      "options": [
+        "None; field numbers are reassigned freely as long as the names differ",
+        "Old clients that still send old_flag as field 4 are decoded into retry_count with the wrong meaning",
+        "The compiler rejects the new field, because numbers cannot be reused in the same file",
+        "Only JSON clients are affected; binary protobuf clients are unaffected"
+      ],
+      "answer": 1,
+      "explain": "On the wire, the field number is the identity. So reusing 4 mixes two meanings. The fix is to reserve 4 and the name old_flag when the field is removed. The compiler does not reject reuse in every case. The binary wire format is the one that breaks.",
+      "concept": "Protobuf schema and evolution"
+    },
+    {
+      "id": "grpc-streaming-q2",
+      "q": "Which call type fits a chat session where the app and the server both send many messages on one open connection?",
+      "options": [
+        "Unary, one request and one response",
+        "Server streaming, many responses to one request",
+        "Client streaming, many requests and one response",
+        "Bidirectional streaming, many messages in each direction on one stream"
+      ],
+      "answer": 3,
+      "explain": "Bidirectional streaming is the only call type where both sides send many messages on one RPC. Unary and server streaming each allow only one request. Client streaming allows many requests but only one response. So the server cannot push updates on the same call.",
+      "concept": "Streaming modes"
+    },
+    {
+      "id": "grpc-streaming-q3",
+      "q": "A healthy bidirectional chat stream was opened with a 60-second deadline. What happens at 60 seconds?",
+      "options": [
+        "The call ends with DEADLINE_EXCEEDED even though the stream is healthy; long-lived streams need a later deadline or none, and liveness is handled by heartbeats",
+        "Nothing; deadlines apply only to unary calls",
+        "The server retries the stream silently and the client never notices",
+        "The client receives UNAVAILABLE and the stream stays open"
+      ],
+      "answer": 0,
+      "explain": "A deadline is a fixed time limit on the whole call. So a bidi stream ends when it passes, even if nothing is wrong. Deadlines apply to streams too. For liveness on a long-lived stream, use a heartbeat with a timeout. The other options describe behavior that gRPC does not have.",
+      "concept": "Deadlines and status codes"
+    },
+    {
+      "id": "grpc-streaming-q4",
+      "q": "Several long-lived gRPC clients each keep one HTTP/2 connection to a Layer 4 load balancer. What is the common effect?",
+      "options": [
+        "Each stream is balanced separately across the pods",
+        "Load is spread evenly, because every RPC is routed by the balancer",
+        "All streams on one connection stay on the backend chosen when the connection opened, so a few clients can pin load to one pod",
+        "The balancer converts the streams to HTTP/1.1 and the load becomes unbalanced"
+      ],
+      "answer": 2,
+      "explain": "Layer 4 balancing picks a backend for each TCP connection. HTTP/2 sends all streams on that connection to the same backend. A Layer 7 proxy or client-side balancing is needed to spread streams. The balancer does not change the protocol version.",
+      "concept": "HTTP/2 and load balancing"
+    },
+    {
+      "id": "grpc-streaming-q5",
+      "q": "A load balancer closes an idle gRPC stream after 60 seconds, even though HTTP/2 keepalive is configured and the peer is healthy. Which fix solves this?",
+      "options": [
+        "Increase the server thread pool so that the stream stays busy",
+        "Send an application-level Ping message in the stream every 5 seconds and answer with a Pong",
+        "Disable TLS so the balancer can inspect the traffic",
+        "Replace the stream with one unary call per message"
+      ],
+      "answer": 1,
+      "explain": "This balancer ignores HTTP/2 keepalive PING frames. So the client sends a Ping every five seconds, and the server answers with a Pong. Data on the stream keeps the balancer's idle timer from firing. A missing Pong shows a dead peer. The other options do not fix the idle timer.",
+      "concept": "Keepalive and heartbeats"
+    },
+    {
+      "id": "grpc-streaming-q6",
+      "q": "A phone reconnects after 40 seconds offline. What must the client send, and what must the server do?",
+      "options": [
+        "Nothing; the server remembers the client's position in its memory",
+        "The client sends the full history request, and the server returns every message since install",
+        "The client opens an empty stream and waits for live messages only",
+        "The client sends its last stored cursor; the server returns messages after it, and the client drops duplicates by message id"
+      ],
+      "answer": 3,
+      "explain": "The cursor holds the position, so any pod can serve the reconnect. Messages at the boundary can arrive twice, so the client removes duplicates by id. Server memory is not durable. A full-history request does not scale. An empty stream loses the 40 seconds of messages.",
+      "concept": "Reconnect with resume cursor"
+    },
+    {
+      "id": "grpc-streaming-q7",
+      "q": "The server sends updates to a slow mobile client by appending each update to an unbounded in-memory array before writing. What is the main risk?",
+      "options": [
+        "Memory grows without limit when the client is slow, because the array hides the flow control signal from the writer",
+        "The updates arrive out of order on the client",
+        "The client receives every update twice",
+        "The HTTP/2 window grows automatically to hold the backlog"
+      ],
+      "answer": 0,
+      "explain": "The queue absorbs the gap between writer and reader. So the writer never sees the slow reader, and it never slows down. Backpressure exists to prevent exactly this. Order and duplicates are not the problem here. The window does not grow to match a queue.",
+      "concept": "Backpressure and flow control"
+    },
+    {
+      "id": "grpc-streaming-q8",
+      "q": "A product needs a durable record of all order events, and new services must be able to replay them later. Which option fits best?",
+      "options": [
+        "A unary gRPC method that returns the latest order status",
+        "A REST endpoint with pagination over the order table",
+        "A Kafka topic with retention, read by each service through its own consumer group",
+        "A server-streaming RPC that closes after the first delivery"
+      ],
+      "answer": 2,
+      "explain": "Kafka keeps an ordered log that can be replayed, for as long as retention lasts. Each consumer group keeps its own offset, which is its reading position. A unary call and a closed stream keep no history. REST pagination can list history, but it gives no event stream. New services need a log, not a snapshot.",
+      "concept": "gRPC vs REST vs Kafka"
+    }
+  ],
+  "interview": [
+    {
+      "id": "grpc-streaming-i1",
+      "level": "warm-up",
+      "q": "What are the four gRPC call types, and which one fits a live chat?",
+      "keyPoints": [
+        "Unary: one request, one response",
+        "Server streaming: one request, many responses",
+        "Client streaming: many requests, one response",
+        "Bidirectional streaming: many messages each way on one RPC",
+        "A live chat fits bidirectional streaming, because both sides push messages on one session"
+      ],
+      "strongAnswer": "gRPC has four call types. Unary is one request and one response, like a normal API call. Server streaming sends one request and gets a stream of responses. That suits a feed or a progress bar. Client streaming sends a stream of requests and gets one response. That suits a batch upload. Bidirectional streaming opens one RPC where both sides send many messages in any order. A live chat needs that last one. The app sends user messages and pings. The server pushes agent replies, AI responses and read receipts on the same session. A unary call per message would work. But it loses the server's ability to push. It also adds connection and header overhead for every message.",
+      "followUps": [
+        "What would you use for file upload progress with one final result?",
+        "Why not WebSockets for the same chat?"
+      ],
+      "mistakes": [
+        "Saying gRPC streaming is the same as WebSockets with a different name",
+        "Picking server streaming for a chat where the client also sends many messages"
+      ]
+    },
+    {
+      "id": "grpc-streaming-i2",
+      "level": "core",
+      "q": "How do you evolve a protobuf schema without breaking existing clients?",
+      "keyPoints": [
+        "Field numbers are the identity on the wire; never change or reuse them",
+        "Adding a new field with a new number is safe for old readers",
+        "When a field is removed, reserve its number and name",
+        "Avoid google.protobuf.Any; use oneof with named types",
+        "Check changes with a breaking-change tool in CI, such as buf"
+      ],
+      "strongAnswer": "The rule is that field numbers are the identity. Old clients read the number, not the name. So changing or reusing a number makes them read data with the wrong meaning. Adding a field with a new number is safe. Old readers ignore numbers they do not know. New readers see the default value for a missing field. Removing a field is the risky case. I delete it, then reserve both its number and its name, so nobody can reuse them. I would also avoid Any, because it hides the type from the schema. I would use oneof with named message types instead, so the schema describes every case. In CI, I would run a breaking-change check, such as buf breaking, against the last released schema. That catches reuse and type changes before they ship.",
+      "followUps": [
+        "What changes if the server and the client are deployed at different times?",
+        "How would you version a message that changes meaning, not just shape?"
+      ],
+      "mistakes": [
+        "Renumbering fields to tidy the schema",
+        "Saying the field name is the wire identity"
+      ]
+    },
+    {
+      "id": "grpc-streaming-i3",
+      "level": "core",
+      "q": "Why can an infrastructure component close a healthy gRPC stream, and how do you fix it?",
+      "keyPoints": [
+        "Load balancers and proxies apply idle timeouts based on what they can observe",
+        "HTTP/2 PING frames may be ignored by some intermediaries, so keepalive is not a reliable fix",
+        "An application-level heartbeat sends data in the stream and gets a reply",
+        "The client needs its own timeout: no Pong within a window means reconnect",
+        "The heartbeat interval must be shorter than the idle timeout"
+      ],
+      "strongAnswer": "Middle boxes such as load balancers close connections they think are idle. The stream can be healthy and still be closed. The balancer does not count HTTP/2 keepalive as activity. Some load balancers ignore gRPC keepalive PING frames. The fix I would use is an application-level heartbeat. The client sends a Ping message in the stream every few seconds. The server answers with a Pong. Both sides see traffic. The interval must be shorter than the balancer's idle timeout. The client also needs its own timeout, because a missing Pong is the only sign that the peer or the path is dead. When the timeout fires, the client closes the stream and reconnects with backoff and jitter.",
+      "followUps": [
+        "How would you choose the heartbeat interval if you do not know the balancer timeout?",
+        "What happens to the server if many clients heartbeat every five seconds?"
+      ],
+      "mistakes": [
+        "Relying on gRPC keepalive settings without testing them through the real balancer",
+        "Sending heartbeats with no timeout on the receiving side"
+      ]
+    },
+    {
+      "id": "grpc-streaming-i4",
+      "level": "core",
+      "q": "Walk through reconnecting a chat stream without losing or duplicating messages.",
+      "keyPoints": [
+        "The server stamps each message with a monotonic cursor per conversation",
+        "The client stores the last applied cursor durably as messages arrive",
+        "On reconnect the client sends the cursor and the server replays messages after it",
+        "Duplicates can occur at the boundary, so the client deduplicates by message id",
+        "Exponential backoff with full jitter prevents a reconnect storm"
+      ],
+      "strongAnswer": "I would make the cursor the source of truth. The server gives each message a cursor that goes up for each conversation. It can come from a database sequence or a time-ordered id. The client writes the last applied cursor to durable storage as messages arrive. When the stream drops, the client waits with exponential backoff and full jitter. Then it reconnects and sends the stored cursor. The server replays messages after that cursor from its stored history. Then it switches to live messages. Because the cursor carries the state, any pod can serve the reconnect. That is what lets deployments restart pods without losing messages. Delivery at the boundary is at least once, so the client removes duplicates by message id. The backoff settings and the cursor format are design choices. I would state them and explain why.",
+      "followUps": [
+        "What if the cursor is ahead of what the server has stored?",
+        "How long do you keep the message history that reconnects replay from?"
+      ],
+      "mistakes": [
+        "Keeping the resume position only in server memory",
+        "Using a timestamp as the cursor when clocks can go backwards"
+      ]
+    },
+    {
+      "id": "grpc-streaming-i5",
+      "level": "deep",
+      "q": "A server fans out updates to thousands of clients, and a few slow mobile clients make the server run out of memory. Design the fix.",
+      "keyPoints": [
+        "The cause is an unbounded buffer per slow stream, which hides the flow control signal",
+        "Respect backpressure: stop writing while the stream is not ready, and resume on drain or on-ready",
+        "Bound each client's queue, and choose a policy when it is full: drop the oldest, coalesce, or disconnect",
+        "Fan-out should not block other clients; isolate each stream's send path",
+        "Monitor queue depth and disconnect counts per client class, not only server memory"
+      ],
+      "strongAnswer": "The root cause is that each slow stream has an unbounded buffer behind it. The server keeps writing. The buffer grows, and the memory fills up. The protocol already sends a flow-control signal. But the application ignores it. The fix starts with backpressure. Each stream should write only while it is ready. It resumes on drain in Node, or on the ready handler in Java gRPC. Next, each client gets a bounded queue, and a rule for when it is full. For status updates, I would coalesce. That means keeping only the latest value for each key. For chat messages, I would not drop them silently. I would disconnect the client and let the cursor resume it later. That keeps server state small. Fan-out must not let one slow client delay the others, so each stream gets its own send path. Last, I would monitor queue depth and disconnects for each client group. A memory alarm comes too late to show which clients are slow.",
+      "followUps": [
+        "How do you choose between dropping, coalescing and disconnecting?",
+        "How would you test this without a real slow mobile network?"
+      ],
+      "mistakes": [
+        "Adding more memory instead of bounding the queue",
+        "Writing to all clients from one loop that waits for the slowest one"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Build and break a bidi chat stream (lab-grpc)",
+    "steps": [
+      "Write chat.proto with a bidirectional Chat RPC, a oneof for client frames and server frames, and reserved statements for one removed field. Run buf lint or protoc to confirm it compiles.",
+      "Write a small Node server that answers Ping with Pong, stores messages in memory with a monotonic cursor, and replays messages after after_cursor on Resume.",
+      "Run the ChatStream client from the lesson against the server. Confirm messages print and a Pong arrives every 5 seconds.",
+      "Stop the server for 20 seconds, then start it again. Confirm the client reconnects, sends Resume, and prints the messages sent during the outage, with no duplicates.",
+      "Make the server stop answering Ping while keeping the socket open. Confirm the client cancels after about 15 seconds and reconnects.",
+      "Remove the reserved lines, reuse the removed field number for a new field, and explain in one sentence why an old client breaks."
+    ],
+    "evidence": "Paste the chat.proto with the reserved lines, the replay output from the outage test with the duplicate check, the reconnect timing from the silent-drop test, and the one-sentence explanation. Lab id: lab-grpc."
+  }
+}

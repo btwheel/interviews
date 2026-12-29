@@ -1,0 +1,235 @@
+{
+  "quiz": [
+    {
+      "id": "orientation-q1",
+      "q": "A pipeline must meet 99 percent availability over a rolling 90-day window. How much downtime does that budget allow?",
+      "options": [
+        "0.9 hours",
+        "21.6 hours",
+        "2.16 hours",
+        "216 hours"
+      ],
+      "answer": 1,
+      "explain": "One percent of 2160 hours is 21.6 hours. 2.16 hours is the budget for 99.9 percent. 216 hours is the budget for 90 percent. Both are wrong for a 99 percent target.",
+      "concept": "error budget arithmetic"
+    },
+    {
+      "id": "orientation-q2",
+      "q": "A service saves an order and its outbox row. Debezium restarts and sends the same outbox event again. What must the consumer do?",
+      "options": [
+        "Nothing, because the outbox guarantees exactly-once delivery",
+        "Turn wal_level down to minimal so the event is not sent again",
+        "Read the WAL directly to check which events are missing",
+        "Remove duplicates using the idempotency key so the duplicate has no visible effect"
+      ],
+      "answer": 3,
+      "explain": "The connector gives at-least-once delivery. So duplicates after a restart are normal. The consumer uses the idempotency key to make processing safe. Expecting exactly-once from the outbox overstates the pattern.",
+      "concept": "outbox delivery guarantee"
+    },
+    {
+      "id": "orientation-q3",
+      "q": "Which artifact best supports the result 'no recurring incidents of the same type'?",
+      "options": [
+        "A postmortem action item tracked to closure plus a dashboard per failure class that shows whether the class recurs",
+        "More CPU on the Kafka brokers so incidents are less likely",
+        "Moving the outbox table into a separate database schema",
+        "Switching the Debezium connector to a different Kafka Connect cluster"
+      ],
+      "answer": 0,
+      "explain": "The result is measured per incident class over time. So you need a learning loop (postmortem action items) and a measure that shows recurrence. The other options change infrastructure but do not measure recurrence.",
+      "concept": "results to capabilities"
+    },
+    {
+      "id": "orientation-q4",
+      "q": "An analyst needs a 90-day revenue total over all trades. Where should the query run, and why not on the PostgreSQL primary?",
+      "options": [
+        "On the primary, because indexes make large scans cheap",
+        "On the Kafka topic, because a stream is always faster to aggregate",
+        "On the analytical warehouse, so large scans do not slow the transactional primary",
+        "On a Kubernetes pod, because it scales automatically"
+      ],
+      "answer": 2,
+      "explain": "Analytical scans read many rows. They compete with writes on the primary. The warehouse is built for scans, so the analyst's query does not slow order processing. Indexes do not make a full total cheap. A Kafka topic is not a query engine.",
+      "concept": "transactional analytical streaming trade-offs"
+    },
+    {
+      "id": "orientation-q5",
+      "q": "Which data platform flow uses a stream-to-stream topology with a window store and a wall-clock punctuator?",
+      "options": [
+        "The knowledge base refresh",
+        "The stream deduplication and join",
+        "The LLM gateway request routing",
+        "The outbox insert with the Debezium EventRouter"
+      ],
+      "answer": 1,
+      "explain": "A dedup window store and a wall-clock punctuator belong to a Kafka Streams topology. The knowledge base refresh is a batch DAG. The gateway routes requests. The outbox flow is database CDC with no stream topology.",
+      "concept": "common data platform flows"
+    },
+    {
+      "id": "orientation-q6",
+      "q": "A job post says the team wants Kafka experience. What can you state as confirmed?",
+      "options": [
+        "The team asks for Kafka experience; how they run Kafka is still your guess",
+        "The team runs Kafka in production with exactly-once processing",
+        "The team uses Debezium for change data capture",
+        "The team runs its own Kafka brokers on Kubernetes"
+      ],
+      "answer": 0,
+      "explain": "A job post tells you what the team wants. It does not tell you what the team has built. Debezium, the processing guarantee and the hosting model are guesses until a named source or the team confirms them.",
+      "concept": "confirmed or guessed"
+    },
+    {
+      "id": "orientation-q7",
+      "q": "LLM gateway pods show 40 percent CPU, yet the request queue keeps growing. Why is a CPU-based autoscaler the wrong choice?",
+      "options": [
+        "Kubernetes does not expose CPU metrics for pods",
+        "KEDA cannot read Prometheus metrics",
+        "The PodDisruptionBudget forbids scaling above three pods",
+        "CPU does not track the queue of active requests for this workload"
+      ],
+      "answer": 3,
+      "explain": "A gateway mostly waits on model providers. CPU stays low while the queue grows, so a trigger based on active requests fits better. The other options are false or unrelated. CPU metrics exist. KEDA reads Prometheus. A PodDisruptionBudget limits disruptions, not scaling.",
+      "concept": "kubernetes operational scope"
+    },
+    {
+      "id": "orientation-q8",
+      "q": "Which artifact best shows the AI platform layer from the skill map?",
+      "options": [
+        "A Dockerfile for a frontend app",
+        "A native iOS screen built in SwiftUI",
+        "A read-only query tool with an audit log that enforces role permissions",
+        "A Kafka producer that writes without a transaction"
+      ],
+      "answer": 2,
+      "explain": "The AI platform layer means tool access is enforced outside the prompt. It uses read-only, role-scoped connections and an audit trail for every query. The other options are real engineering work, but they belong to other layers or to no layer of this role.",
+      "concept": "technical competency map"
+    }
+  ],
+  "interview": [
+    {
+      "id": "orientation-i1",
+      "level": "warm-up",
+      "q": "Why this role, given that your experience is in product engineering rather than data platform?",
+      "keyPoints": [
+        "Names one concrete reason tied to a problem or a result in the job post you apply to",
+        "States the honest gap: no production Kafka, CDC, warehouse or Kubernetes experience",
+        "Shows transferable depth: production debugging, reliability work, release discipline",
+        "Names what they would build or learn first to close the gap",
+        "Keeps the answer under two minutes"
+      ],
+      "strongAnswer": "I want this role because the work is about moving data correctly and staying up. That is the part of software I care about most. I have not run Kafka, CDC or a warehouse in production, and I will not pretend I have. I bring [fill in years] years of product engineering at [fill in company]. In that work, a bad release shows up within minutes. That taught me to measure before I change anything, and to write postmortems that lead to a fix. From your job post, [fill in one line] is the part I find most interesting. I would start by building a small outbox consumer with an idempotent write. Then I would add a Prometheus alert on consumer lag. That is the gap I would close first.",
+      "followUps": [
+        "Which part of the platform would you study first, and why?",
+        "What would you need to see in the first 90 days to know you were succeeding?"
+      ],
+      "mistakes": [
+        "Claiming production Kafka experience the candidate does not have",
+        "Answering with a generic passion statement and no reference to the team's work",
+        "Listing every technology in the job post without saying which one matters most"
+      ]
+    },
+    {
+      "id": "orientation-i2",
+      "level": "core",
+      "q": "The platform must stay above 99 percent uptime over a rolling 90 days. How would you define the service level indicators for an outbox-to-Kafka pipeline?",
+      "keyPoints": [
+        "Freshness: age of the newest event in the consumer's target",
+        "Consumer lag per partition or per consumer group",
+        "Error or dead-letter rate per processed record",
+        "Completeness measured against the source over a bounded window",
+        "Alerts on symptoms that a user or analyst would feel",
+        "Error budget arithmetic: 99 percent over 90 days allows 21.6 hours"
+      ],
+      "strongAnswer": "I would define the SLIs from the user's point of view, not from the infrastructure. For this pipeline, freshness comes first. That means the age of the newest event in the target table, measured per source. Consumer lag is the early warning. A growing lag shows up before freshness breaks. The error rate is failed records divided by processed records, for each consumer. Completeness is different. A pipeline can be up and still drop data. So I would compare counts between the outbox table and the target over a fixed window. For the 99 percent target, the budget over 90 days is 21.6 hours. I would track how much of it I use each week. I would alert on freshness and lag, not on CPU. Those are what a user feels.",
+      "followUps": [
+        "How would you measure completeness without scanning the whole outbox table?",
+        "What alert threshold would you set for lag, and how would you choose it?"
+      ],
+      "mistakes": [
+        "Defining uptime as the pod being up",
+        "Picking CPU or memory as the main alert",
+        "Forgetting completeness, so a pipeline that silently drops events looks healthy"
+      ]
+    },
+    {
+      "id": "orientation-i3",
+      "level": "core",
+      "q": "Explain how the outbox pattern moves a business change to Kafka, and what can go wrong between the database commit and the publish.",
+      "keyPoints": [
+        "Business row and outbox row are written in one database transaction",
+        "The outbox row is the event, published by a relay after commit",
+        "CDC reads the WAL through a publication, so the application does not publish directly",
+        "Failure between commit and publish is covered because the outbox row still exists",
+        "Duplicates after a relay restart are expected, so consumers must be idempotent",
+        "Name the failure mode of a dual write: commit succeeds, publish fails, and the event is lost"
+      ],
+      "strongAnswer": "The service writes the business row and an outbox row in the same transaction. So both exist, or neither does. A relay then publishes the outbox row. A common relay is Debezium. It reads the WAL through a publication that only includes inserts on the outbox table. An EventRouter sends each row to a topic named after its aggregate type. This beats a dual write. The database commit and the Kafka publish are not one atomic step. If the service published first and then crashed before the commit, consumers would see an order that never existed. If it committed first and then crashed before publishing, the event would be lost. With the outbox, the row survives the crash. The relay sends it later. The guarantee is at-least-once. So the consumer must remove duplicates with the idempotency key.",
+      "followUps": [
+        "What happens to the outbox table over time, and how do you clean it up?",
+        "Why is an insert-only publication a sensible choice here?"
+      ],
+      "mistakes": [
+        "Saying the outbox makes delivery exactly-once",
+        "Describing the service publishing to Kafka directly after the commit",
+        "Forgetting that the outbox table grows and needs a retention plan"
+      ]
+    },
+    {
+      "id": "orientation-i4",
+      "level": "core",
+      "q": "The team handles pipeline incidents by hand and wants operational load cut by a quarter within a year. How would you approach that?",
+      "keyPoints": [
+        "Measure the baseline first: hours of toil per week, incidents per class",
+        "Target the most frequent incident classes for automation",
+        "Standardize the pipeline template so each new pipeline inherits the same alerts and runbooks",
+        "Offer self-service provisioning for topics and connectors with guardrails",
+        "Track the percentage reduction against the baseline each sprint",
+        "Use postmortem action items to remove a class of incident, not to patch one instance"
+      ],
+      "strongAnswer": "I would start by measuring. A reduction target needs a baseline. I would count the hours spent on manual pipeline work for two weeks. Then I would group the incidents by class. The top three classes are usually the best candidates for automation. Examples are a connector that needs a restart, a consumer that falls behind after a deploy, and a backfill that someone runs by hand. Standardization comes next. If every pipeline inherits the same template, with the same alerts, dashboards and runbook links, the on-call engineer does not rebuild context each time. Self-service removes requests from the queue. For example, a team can create its own topic with safe partition and retention defaults. I would report the reduction against the baseline every sprint. That way the target is visible, not just claimed.",
+      "followUps": [
+        "How would you prove that automation reduced load rather than moved it to another person?",
+        "Which incident class would you automate first, and what would make you stop?"
+      ],
+      "mistakes": [
+        "Proposing a new tool before measuring the current load",
+        "Automating a rare incident and ignoring the frequent manual work",
+        "Setting the target without a baseline, so nobody can tell whether it was met"
+      ]
+    },
+    {
+      "id": "orientation-i5",
+      "level": "deep",
+      "q": "A colleague says the outbox pattern guarantees exactly-once delivery. Is that accurate? Explain the real guarantee and how a consumer should behave.",
+      "keyPoints": [
+        "The claim is not accurate: the outbox pattern has no mechanism for exactly-once delivery",
+        "Debezium plus Kafka gives at-least-once delivery, so duplicates can occur after restarts",
+        "Exactly-once processing is possible only inside Kafka with transactions, not across the database boundary",
+        "The consumer makes processing idempotent using the idempotency key in the header",
+        "A dedup store or a unique constraint on the key is the mechanism that makes the duplicate harmless",
+        "Say the correction politely and explain the boundary"
+      ],
+      "strongAnswer": "I would push back on that sentence, politely. The outbox pattern has no mechanism for exactly-once delivery. The real guarantee is at-least-once. Debezium reads the WAL and publishes events. After a restart, it can resend events it already published. So the consumer has to be idempotent. The relay can put an idempotency key in a Kafka header. The consumer can store the keys it has processed and skip repeats. It can do this with a unique constraint in PostgreSQL, or with a dedup store. Exactly-once processing is possible inside Kafka. It uses transactions across a consume-transform-produce loop. But that does not reach across the database commit. The correct statement is this. The outbox avoids the dual-write problem. The consumer removes the duplicate effect. That makes processing effectively once. For money, that is the property that matters.",
+      "followUps": [
+        "How would you implement the unique-constraint version of the dedup for an orders table?",
+        "How long would you keep processed idempotency keys, and what happens if a duplicate arrives after the window?"
+      ],
+      "mistakes": [
+        "Accepting the exactly-once claim without checking it",
+        "Saying exactly-once is a Kafka setting that makes the whole pipeline exactly-once",
+        "Describing deduplication without saying where the processed keys are stored"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Write the five-line why-this-role note",
+    "steps": [
+      "Copy the result and skill lines from the job post you apply to, one per line, without paraphrasing",
+      "Beside each line, write the signal, the skill and one small artifact, using the Engineering context table",
+      "Research the company and make two lists: confirmed facts with sources and dates, and your guesses",
+      "Write the five-line note: what the role asks, what you have built that transfers, the gap and your 14-day plan to close it, the data platform problem you most want to study and why, one question for the team",
+      "Read the note aloud, time it, and cut it to two minutes"
+    ],
+    "evidence": "Paste the five-line note and your two lists. Every company claim in the note must be confirmed by a source or marked as a guess."
+  }
+}

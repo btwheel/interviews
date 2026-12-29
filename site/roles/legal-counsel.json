@@ -1,0 +1,355 @@
+{
+  "id": "legal-counsel",
+  "title": "Legal Counsel",
+  "also": [
+    "Commercial Counsel",
+    "Corporate Lawyer",
+    "General Counsel"
+  ],
+  "line": "Gets deals signed without leaving a risk the company cannot carry, and says which risk it accepts.",
+  "real": "They are not hiring someone who can recite the law. They want a person who can get a deal signed without leaving a risk the company cannot carry, and who can name in one sentence the risk the business is taking on. The job is to make yes safe, not to make every answer no.",
+  "levels": {
+    "junior": "Reviews standard contracts against the company's playbook, flags clauses outside it, and drafts the first fallback wording. Learns the approved positions and the approval limits before negotiating anything.",
+    "mid": "Owns the contracts for one area, such as vendors or customers. Negotiates within the playbook, decides which points need escalation, and keeps a record of what was agreed and why.",
+    "senior": "Sets the risk appetite for the company's contracts. Decides which exceptions the business may take, advises the board on legal exposure, and says no when the risk is larger than the deal."
+  },
+  "rounds": [
+    {
+      "name": "Contract review test",
+      "tests": "How you find the clause that matters in a long contract, and whether you can state its risk in plain words.",
+      "prepare": "Review a two-page vendor contract. Mark the three clauses that matter most and say each risk in one sentence."
+    },
+    {
+      "name": "Negotiation role play",
+      "tests": "How you hold a position under pressure, and whether you offer a fallback that keeps the deal alive.",
+      "prepare": "Practise a liability cap negotiation with a vendor who says no twice. Offer one fallback, then stop talking."
+    },
+    {
+      "name": "Privacy and data question",
+      "tests": "How you handle personal data, transfers and sub-processors, and what you need before you can approve.",
+      "prepare": "Know the difference between a controller and a processor, and what a data processing agreement must contain."
+    },
+    {
+      "name": "Dispute and escalation discussion",
+      "tests": "How you decide when to escalate, and what you do when a business owner wants to sign anyway.",
+      "prepare": "Bring one case where a deal was signed against your advice. What you wrote down, and what happened afterwards."
+    },
+    {
+      "name": "General counsel round",
+      "tests": "Whether you can set the company's risk line, and when you accept a risk without changing the contract.",
+      "prepare": "Know the company's largest exposures, and one exception you would accept, with the reason it is safe."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Liability cap",
+      "how": "The most one party must pay the other in total, usually fees paid over a set period, or a fixed sum.",
+      "trap": "A cap of three months of fees looks like protection, but it stays small when fees are low and breach costs are high."
+    },
+    {
+      "name": "Uptime allowance",
+      "how": "Share of the month the service may be down, multiplied by the hours in that month.",
+      "trap": "Ninety-nine percent sounds strong, but it allows about seven hours of downtime in a 30-day month."
+    },
+    {
+      "name": "Notice deadline",
+      "how": "The last day to give notice, counted back from the end date of the current term.",
+      "trap": "Counting notice from the day you read the contract, rather than from the end date, misses the deadline."
+    },
+    {
+      "name": "Sub-processor count",
+      "how": "Number of companies that receive personal data for the vendor, listed with the country of each.",
+      "trap": "A list with company names but no countries hides transfers outside the European Economic Area."
+    }
+  ],
+  "words": [
+    {
+      "term": "Controller",
+      "meaning": "The party that decides why and how personal data is used."
+    },
+    {
+      "term": "Processor",
+      "meaning": "The party that handles personal data on the controller's documented instructions."
+    },
+    {
+      "term": "Sub-processor",
+      "meaning": "A company that a processor gives part of the data work to, only with the controller's approval."
+    },
+    {
+      "term": "Indemnity",
+      "meaning": "A promise to pay another party's loss, usually when a third party makes a claim."
+    },
+    {
+      "term": "Liability cap",
+      "meaning": "A limit on the total amount one party must pay the other under the contract."
+    },
+    {
+      "term": "Force majeure",
+      "meaning": "A clause that excuses a party from its duties when an event beyond its control prevents them."
+    },
+    {
+      "term": "Fallback position",
+      "meaning": "The next acceptable term you offer when the first request is refused."
+    },
+    {
+      "term": "Governing law",
+      "meaning": "The law of one country that decides how the contract is read and enforced."
+    },
+    {
+      "term": "Auto-renewal",
+      "meaning": "A clause that extends the contract unless one party gives notice before a set date."
+    },
+    {
+      "term": "Intellectual property",
+      "meaning": "Legal rights in creations of the mind, such as software code, designs and names used in trade."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "What is the difference between a controller and a processor?",
+      "listening": "Who decides why the data is used, and who only acts on those instructions. The contract must say which is which.",
+      "answer": "The controller decides why personal data is used and how. The processor handles the data on the controller's documented instructions. A company that runs our payroll is usually a processor, because we decide who is paid and why. The difference matters for the contract. Under GDPR Article 28, a processor contract must say, among other things, that the processor acts only on documented instructions, and that it deletes or returns the data at the end. If the vendor decides for itself how to use our customers' data, for example to train its own product, it may have become a controller for that use. Then the processor contract is not enough, and we need a legal basis that covers the new use. In practice I compare the vendor's own privacy terms with our contract. If they conflict, the contract should win, and the vendor should confirm that in writing.",
+      "followups": [
+        "A vendor says it uses customer data to improve its own products. What do you check?",
+        "Who is liable when a processor breaks the rules?"
+      ],
+      "redflag": "Treats the two roles as the same, or assumes a vendor is a processor because it says so."
+    },
+    {
+      "level": "junior",
+      "q": "A vendor sends you its standard terms. What do you check first?",
+      "listening": "Which clauses fall outside the playbook, starting with liability, data and renewal.",
+      "answer": "I start with the clauses that cost the most money if they go wrong, not with the first page. For a vendor that will hold our data, that means the liability cap, the data processing terms, the indemnity and the term. I compare each one with our playbook, which lists the positions we accept without asking anyone and the positions that need approval. Anything outside the playbook gets a short note with three things: what the clause says, what could happen to us, and the fallback I would accept. I check the dates too. A renewal clause that extends for three years unless we give notice ninety days before the end is a common way to get locked in, so the notice date goes into the calendar the day we sign. I also read the definitions, because a word defined broadly can change every clause that uses it. I send the note to the business owner first, so we agree our position before we negotiate.",
+      "followups": [
+        "The vendor refuses to change anything. What do you do next?",
+        "Which definition do you read first, and why?"
+      ],
+      "redflag": "Reads from page one to the end and marks every clause with the same level of concern."
+    },
+    {
+      "level": "junior",
+      "q": "What makes an indemnity risky, in plain words?",
+      "listening": "Who pays for what, and whether the promise covers the other party's own mistakes.",
+      "answer": "An indemnity is a promise to pay another party's loss, usually when a third party makes a claim. The risk depends on what it covers. A narrow indemnity covers claims caused by our own content, such as a copyright claim because we uploaded a file we had no right to use. A broad indemnity says we pay for any claim connected with the service. Then we pay even when the vendor was at fault, for example when its software leaked the data. I look for three things: whether the promise is limited to a cause we control, whether the vendor gives the same promise to us, and whether the amount is capped. Without a cap, an indemnity can cost more than the whole contract is worth. A common fix is to make the indemnity mutual and limit it to intellectual property claims, which each side can check. I write the limit into the contract itself, not into a side email, because only the contract counts in a dispute.",
+      "followups": [
+        "The vendor says its indemnity is standard. How do you answer?",
+        "How would you limit an indemnity for data breaches?"
+      ],
+      "redflag": "Explains an indemnity as a kind of insurance, without saying who pays for what."
+    },
+    {
+      "level": "mid",
+      "q": "How do you negotiate a liability cap?",
+      "listening": "Starts from the realistic loss, offers one fallback at a time, and knows when to stop.",
+      "answer": "I start with the loss we could really suffer, not with the fee. If the vendor holds customer data, the realistic loss is notices to customers, support, legal claims and some lost business. I estimate it roughly from the number of records and the cost per record, so I can show the gap to the cap. Then I ask for a cap that matches the data risk, often a separate cap for data breaches that is higher than the general cap. Vendors often refuse a high general cap but accept a separate one, because they can insure it. If they refuse that too, I look at what else reduces our exposure: shorter data retention, less data sent, or a right to end the contract without penalty after a breach. I write the fallback before the call, and I offer one at a time, so the other side sees movement. Accepting a lower cap is the business owner's decision, so I put the numbers in front of them.",
+      "followups": [
+        "The vendor says the cap is industry standard. What do you ask for?",
+        "The owner wants to accept the cap to save a week. What do you write?"
+      ],
+      "redflag": "Accepts the vendor's cap because it is standard, without estimating what a breach would cost."
+    },
+    {
+      "level": "mid",
+      "q": "A business owner wants to sign a contract you have flagged. What do you do?",
+      "listening": "Names the risk in one sentence, offers the choices, and records who accepted the risk.",
+      "answer": "First I make sure the owner understands the risk in one sentence, without legal words. For example: if a breach happens, the vendor pays up to the cap, and the rest is ours. Then I give them the options and what each one costs in time and in risk. We can negotiate the points that matter, or we can sign with a documented exception that the owner accepts. I do not block a deal because a clause is imperfect. But I will not let a risk pass without a name next to it. I write a short note: the clause, the risk, the decision and who made it. The owner signs the note as the person who accepts the risk. If the owner wants to sign anyway and the risk is beyond their authority, I escalate in writing to the person who holds that authority, before signature. That protects the owner too, because the choice is on record.",
+      "followups": [
+        "The owner says the lawyer is just being cautious. What do you answer?",
+        "The deal is large and the risk is large. Who decides?"
+      ],
+      "redflag": "Blocks the signature without explaining the risk, or lets the deal through because the owner is in a hurry."
+    },
+    {
+      "level": "mid",
+      "q": "What do you need before you can approve a data processing agreement with a new vendor?",
+      "listening": "The sub-processor list with countries, the transfer basis, the security measures and the deletion terms.",
+      "answer": "I need the data processing agreement with every annex filled in. The most common gap is the sub-processor list, the other companies that will touch the data. If that list says to follow, I cannot approve, because I do not know who will receive our customers' data, or where. For each sub-processor I need the name, the country and what it does with the data. If data leaves the European Economic Area, I need the transfer basis, such as standard contractual clauses, and a short assessment of the law in that country. I also check the security measures in writing, the time the vendor has to report a breach to us, and what happens to the data at the end of the contract. The contract must say that the processor deletes or returns the data, and I want a date for that, because it decides when our own obligations end. Until these are in hand, the contract is not ready to sign.",
+      "followups": [
+        "The vendor says its sub-processors change every quarter. What do you ask for?",
+        "The vendor is based in a country without an adequacy decision. What now?"
+      ],
+      "redflag": "Approves the agreement because the main text reads well, without checking the annexes."
+    },
+    {
+      "level": "senior",
+      "q": "How do you set the company's risk appetite for contracts?",
+      "listening": "Money at risk, reversibility, and what the business can carry, agreed with the board in advance.",
+      "answer": "I start by asking the board what the company can afford to lose in one event, and how often it can accept a loss of that size. Then I build the playbook around it: which positions anyone may accept, which need a manager, and which need the board. Each rule should state its reason, so that a business owner can tell when a case is different. I look at reversibility too. A clause that can be undone in a month is a smaller risk than one that binds us for three years. The hard cases are the ones where the damage is large and rare, such as a data breach. The playbook should not forbid those deals. It should require a named owner, a cap and insurance that matches. I review the playbook each year against the cases that went wrong, because a rule nobody has tested is only an opinion. I report exceptions to the board with their total exposure, not just their count.",
+      "followups": [
+        "A large deal needs a position the playbook forbids. What do you propose?",
+        "How would you measure whether the playbook works?"
+      ],
+      "redflag": "Sets the same position for every contract, regardless of value, data or reversibility."
+    },
+    {
+      "level": "senior",
+      "q": "How do you handle a dispute where a customer says the contract does not cover what they want?",
+      "listening": "Reads the contract and the record of what was sold, separates the claim from the pressure behind it, and does not concede without evidence.",
+      "answer": "I start with the contract, read as a whole, and then the record of what was actually sold: the order form, the emails and the sales deck. A claim that is not in the contract may still be in the record, and a court may read the record too. I separate the claim from the pressure behind it. Often the customer's real aim is to avoid paying, and the legal argument is a tool. I then write back with a short, factual position: what the contract says, what we delivered and what we offer. I avoid conceding anything I have not checked, because a concession in writing becomes a precedent. If a commercial settlement is cheaper than the dispute, I may recommend it, but the business owner decides, and I record the reason. I also check whether the same wording sits in other contracts, because the answer for one customer is the answer for all of them.",
+      "followups": [
+        "The customer threatens to publish a complaint. What do you do?",
+        "When would you bring in outside counsel?"
+      ],
+      "redflag": "Concedes a point to end the dispute without checking what the contract and the record say."
+    },
+    {
+      "level": "senior",
+      "q": "When do you say yes to a risk the playbook does not allow?",
+      "listening": "Rare, documented, and only with an owner who has both the authority and the money to carry the risk.",
+      "answer": "I say yes rarely, and only when three things are true. The risk is known and written down, with its size and its likely cause. The person who takes it has the authority and the money to carry the loss, not only the wish to close the deal. And there is a way out: a termination right, a cap on what we pay, or a review date when the exception ends. I give the same answer whether or not the sales team is pushing. If the exception is granted, I record it in the register with an expiry date, so that it does not become standing practice by accident. A good yes is a decision someone can defend a year later. A quiet yes that nobody remembers causes most of the problems I see later on. My job is to make the yes safe for the business, which is different from making it easy for the deal.",
+      "followups": [
+        "The sales director says this exception is needed for every deal. What do you say?",
+        "How do you close an exception that has been running for two years?"
+      ],
+      "redflag": "Grants exceptions without a record, an owner or an expiry date, and calls that flexibility."
+    }
+  ],
+  "case": {
+    "title": "Signed by Friday, checked by Monday",
+    "minutes": 35,
+    "brief": "Your company is about to sign a three-year contract with a help desk software vendor, which will hold your customers' personal data. The business owner wants it signed on Friday without changes. You have the vendor's draft and its data processing annex, which still says to follow. Eight clauses need a view.",
+    "table": {
+      "head": [
+        "Clause",
+        "What it says",
+        "Risk to us",
+        "Fallback"
+      ],
+      "rows": [
+        [
+          "Liability cap",
+          "Total liability of three months of fees",
+          "Cap is 7,500 €, a data leak costs far more",
+          "Separate data breach cap of 100,000 €"
+        ],
+        [
+          "Data processing",
+          "Sub-processors in Annex 2, marked to follow",
+          "We cannot see who receives the data",
+          "List with countries before signature"
+        ],
+        [
+          "Indemnity",
+          "We cover all claims connected with our content",
+          "Also covers the vendor's own faults",
+          "Limit to claims caused by our content"
+        ],
+        [
+          "Force majeure",
+          "Cyber attacks excuse performance, undefined",
+          "Vendor may skip its security duties",
+          "Attacks never excuse security obligations"
+        ],
+        [
+          "Service levels",
+          "99.5 percent uptime, credit of 5 percent",
+          "Allows about 3.6 hours down a month",
+          "99.9 percent, with a higher credit"
+        ],
+        [
+          "Auto-renewal",
+          "Renews for three years unless notice 90 days before end",
+          "A missed date locks us in",
+          "One year, 30 days notice, calendar reminder"
+        ],
+        [
+          "Governing law",
+          "Law of a non-EU country, courts there",
+          "Costly to enforce from here",
+          "Our law, or neutral arbitration"
+        ],
+        [
+          "Termination",
+          "Vendor may leave on 30 days notice, we may not",
+          "Service can stop with little warning",
+          "Mutual 90 days notice and data export right"
+        ]
+      ]
+    },
+    "ask": "Which three clauses do you negotiate before Friday, and what do you tell the owner who wants no changes?",
+    "points": [
+      "Notices that the sub-processor list is missing, and says the contract cannot be signed without it, since the company cannot approve unseen recipients.",
+      "Works out that three months of a 2,500 euro fee is a 7,500 euro cap, and that a leak of 40,000 customer records would cost far more.",
+      "Calculates 99.5 percent uptime as about 3.6 hours of downtime a month, against about 43 minutes at 99.9 percent.",
+      "Finds that an undefined cyber attack could excuse the vendor from its security duties, and asks that attacks never do.",
+      "Ranks the eight clauses by money at risk and by how hard they are to change, not by how alarming they read.",
+      "Ends with three clauses, the fallback for each, the calendar date for the renewal notice, and a note of what the owner accepts."
+    ],
+    "model": "I would not sign on Friday as drafted, and I would not stop the deal either. I would ask for three changes and record the rest as a risk the owner accepts. First, the data processing annex. The sub-processor list says to follow, so I cannot approve a list of the companies that will receive our customers' data, or the countries they are in. I ask for it before signature, with the transfer basis for any country outside the EEA. Second, the liability cap. Fees are 2,500 euros a month, so three months is 7,500 euros. If 40,000 customer records leaked, notices, support and claims would cost far more. I ask for a separate cap of 100,000 euros for data breaches. Third, force majeure. A cyber attack is not defined, so the vendor could say an attack excused it from its security duties. I ask that attacks never excuse security obligations. Uptime of 99.5 percent allows about 3.6 hours of downtime a month, against about 43 minutes at 99.9 percent. Auto-renewal goes in the calendar on the day we sign, with its 90-day notice date. I tell the owner which three points matter, why, and what we accept on paper. If the vendor refuses the annex, my advice is not to sign, because under Article 28 a sub-processor needs our authorisation.",
+    "trap": "Many lawyers mark every clause red, so the owner stops reading. The mistake is to trade the one clause that matters for ten that do not."
+  },
+  "proof": [
+    "A contract review you wrote for a real deal, with names removed: the clauses you flagged, the fallbacks you offered and the final wording that was agreed.",
+    "A short risk note for a business owner, with the decision recorded and the name of the person who accepted the risk.",
+    "A playbook rule you proposed or changed, with the case that prompted it and what happened afterwards."
+  ],
+  "ai": {
+    "helps": "AI is quick at reading a long contract, listing the clauses that differ from your playbook, and drafting a first fallback sentence. It saves hours on the reading, so you can spend your time on the negotiation and the decision.",
+    "breaks": "It cites laws that do not apply in your country, treats an unusual term as market practice, and misses a clause that a definition elsewhere changes. It cannot know what the sales team promised on a call, or what the owner will accept.",
+    "prompt": "You are an experienced commercial lawyer who reviews vendor contracts for risk.\n\nContext: our company is [what we do] in [country]. We are buying [service] from a vendor. The contract runs for [term] with fees of [amount] per [period]. The vendor will handle [type of data, number of records].\n\nOur playbook says: [the positions we accept without approval, in short].\n\nDo this in order:\n1. List every clause that falls outside the playbook. Quote the clause number and its wording for each.\n2. For each one, state the risk to us in one sentence, with a rough amount where the contract gives the numbers.\n3. Propose one fallback wording for each of the three clauses that carry the most money at risk.\n4. Name any missing document we need before signing.\n\nIf a number or a document is missing, ask me. Do not cite a law without its article number, and do not invent market practice.",
+    "check": [
+      "Check every number against the contract text yourself, including the fee, the cap and the uptime, and confirm the arithmetic.",
+      "Open each cited law or article and confirm that it applies in our country, because the answer may differ across borders.",
+      "Ask whether a definition elsewhere in the contract changes the meaning of the clause the AI flagged."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Which clause did you fight for in your last deal, and what did you give up for it?",
+      "why": "The trade shows whether the person knows which risks matter and which are noise."
+    },
+    {
+      "q": "Who decides a risk the playbook does not cover, and where is that decision written down?",
+      "why": "A good lawyer can name the decision holder and the record, not only the rule."
+    },
+    {
+      "q": "What did you agree to that you would not agree to today?",
+      "why": "Looking back at a concession shows judgement, and whether the person learned from it."
+    }
+  ],
+  "plan": [
+    "Day 1: read the terms and the privacy policy of one app you use every day. Mark three clauses that would matter if you were the business.",
+    "Day 2: review the two-page vendor contract on this page. Name the three clauses that matter most and the money at risk in each.",
+    "Day 3: write the fallback wording for those three clauses in plain language, and read it aloud to someone who is not a lawyer.",
+    "Day 4: write two stories from your own work: one risk you flagged that mattered, and one deal you let through with a documented exception.",
+    "Day 5: explain the liability cap and the data processing annex aloud in 90 seconds to a sales manager, record it, and remove every legal word they would not need."
+  ],
+  "own": {
+    "line": "Gets your deals signed without leaving a risk you cannot carry, and says which risk you accept.",
+    "take": [
+      { "skill": "Clause check against your standard", "use": "Keep one page of your own standard terms, with the liability cap, the payment days and the data clause, and check every new client draft against it." },
+      { "skill": "Liability cap in plain words", "use": "Limit what you owe a client to the fees they paid in the last twelve months, and write that number in the contract, not in a side email." },
+      { "skill": "Written sign-off for each risk", "use": "When you accept a risk your own rule list does not allow, write one sentence saying what it is and who signed it, and keep the note with the contract." }
+    ],
+    "gap": "This job works inside a company's contract templates, its insurance and a senior sign-off. It does not teach you to find clients, to write a fair price, or to handle a lawsuit alone.",
+    "business": ["niche-software", "online-shop"],
+    "first": "Write the one clause you check most often in your own contracts, such as refunds or late payment, and draft your standard wording for it in one page."
+  },
+  "sources": [
+    {
+      "title": "Article 28 GDPR, Processor",
+      "url": "https://gdpr-info.eu/art-28-gdpr/",
+      "evidence": "processes the personal data only on documented instructions from the controller",
+      "why": "Lists what a processor contract must say, including instructions, deletion and audits."
+    },
+    {
+      "title": "Indemnity, Wex, Cornell Legal Information Institute",
+      "url": "https://www.law.cornell.edu/wex/indemnity",
+      "evidence": "one party commits to compensate another party for any prospective loss or damage",
+      "why": "Defines the promise in one sentence, so you can see how wide an uncapped one is."
+    },
+    {
+      "title": "UNIDROIT Principles 2016, Article 7.1.7, Force majeure, Trans-Lex",
+      "url": "https://www.trans-lex.org/400120/_/force-majeure/",
+      "evidence": "the non-performance was due to an impediment beyond its control",
+      "why": "Sets the test a party must meet, including that it could not have avoided the event, which matters for cyber attacks."
+    },
+    {
+      "title": "What is Intellectual Property?, WIPO",
+      "url": "https://www.wipo.int/about-ip/en/",
+      "evidence": "Intellectual property (IP) refers to creations of the mind",
+      "why": "Gives the definition used when a clause assigns or licenses IP rights."
+    }
+  ]
+}

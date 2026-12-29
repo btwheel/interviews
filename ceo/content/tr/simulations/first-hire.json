@@ -1,0 +1,117 @@
+{
+  "id": "first-hire",
+  "kind": "review",
+  "title": "Tuzakları olan bir işe alım planı",
+  "level": "junior",
+  "minutes": 15,
+  "from": "Nadia, dükkân sahibi",
+  "modules": [
+    "team",
+    "trust-and-communication"
+  ],
+  "brief": "İlk çalışanımı işe alıyorum. İlan ve mülakat için planım burada. Bana neyin bana ya da onlara zarar verebileceğini söyle.",
+  "files": [
+    {
+      "path": "hiring-plan.md",
+      "lang": "markdown",
+      "code": [
+        "Advert: We need a rockstar who can do everything and is available any time.",
+        "Interview: ask if they plan to have children soon.",
+        "Interview: chat freely, then pick the one you like best.",
+        "Task: one unpaid week of normal work before deciding.",
+        "Offer: pay details after the first month."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Yayınlamadan önce değiştireceğin her satıra yorum yap.",
+      "issues": [
+        {
+          "file": "hiring-plan.md",
+          "at": "a rockstar who can do everything",
+          "severity": "major",
+          "title": "Sonuç yok ve saatler belirsiz",
+          "why": "Adaylar işin ne olduğunu anlayamaz ve \"her zaman\" ifadesi çalışma süresi kurallarını bozabilir.",
+          "fix": "Üç sonuç ve gerçek saatleri yaz."
+        },
+        {
+          "file": "hiring-plan.md",
+          "at": "plan to have children",
+          "severity": "blocker",
+          "title": "Sormaman gereken bir soru",
+          "why": "Bu özel bir konudur ve yasa dışı ayrımcılık olabilir.",
+          "fix": "Yalnızca işi ve belirtilen saatler için uygunluğu sor."
+        },
+        {
+          "file": "hiring-plan.md",
+          "at": "pick the one you like best",
+          "severity": "major",
+          "title": "Ortak bir standart yok",
+          "why": "Sevilebilirlik, işin gerektirdiği becerilerin yerini alıyor.",
+          "fix": "Aynı soruları sor ve her cevabı puanla."
+        },
+        {
+          "file": "hiring-plan.md",
+          "at": "unpaid week",
+          "severity": "blocker",
+          "title": "Ücretsiz çalışma",
+          "why": "Normal iş genellikle ödenmelidir ve ücret kanunlarını ihlal edebilir.",
+          "fix": "Kısa ücretli bir görev ya da yasanın izin verdiği ücretli bir deneme süresi sun."
+        },
+        {
+          "file": "hiring-plan.md",
+          "at": "after the first month",
+          "severity": "blocker",
+          "title": "Geç ödenen kararlaştırılmış ücret",
+          "why": "İnsanların başlamadan önce ücret ve koşullara ihtiyacı var.",
+          "fix": "Önce ücreti, saatleri ve koşulları yazılı olarak kararlaştır."
+        }
+      ],
+      "clean": []
+    },
+    {
+      "type": "choose",
+      "say": "Sevdiğin bir aday, ilanda neden ücret yazmadığını soruyor. Ne dersin?",
+      "options": [
+        {
+          "text": "Ücretin ilk ay nasıl geçtiğine bağlı olduğunu söyle ve açık bırak.",
+          "verdict": "bad",
+          "why": "Bu, bütün gücü sende tutar ve iyi adayları kaybettirir."
+        },
+        {
+          "text": "Şimdi gerçek aralığı, nasıl belirlendiğini ve ne zaman gözden geçirileceğini ver.",
+          "verdict": "best",
+          "why": "Dürüst; ikinizin de zamanından tasarruf ettirir ve nasıl çalıştığını gösterir."
+        },
+        {
+          "text": "Bugün kazandıkları rakamı söylerlerse, ne kazanıyorlarsa onu ödeyeceğini söyle.",
+          "verdict": "ok",
+          "why": "Bir durumda adil olabilir ama ücreti geçmişe bağlar, işe değil."
+        },
+        {
+          "text": "Önce bir rakam söylemelerini iste, sonra bundan biraz daha az teklif et.",
+          "verdict": "bad",
+          "why": "İlişkiyi bir oyunla başlatır."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Bu dükkân asistanı için ilk üç ayın üç sonucunu yaz.",
+      "points": [
+        "Her sonuç gözlemlenebilir",
+        "Müşteri ya da satış içerir",
+        "Yardım almadan yapılan rutin bir görevi içerir",
+        "Bir tarih belirtir",
+        "Nasıl kontrol edeceğini söyler"
+      ],
+      "model": "Dördüncü haftada dükkânı kontrol listesini kullanarak tek başına açıp kapatır. Sekizinci haftada iade ve kasayı yardım almadan yönetir, açıklanamayan nakit farkı olmadan. On ikinci haftada raflar, en çok satan on ürünümüz hiç eksik olmayacak şekilde doludur. Listeyi her cuma birlikte kontrol ederiz."
+    }
+  ],
+  "debrief": {
+    "strong": "Yasa dışı ve ücretsiz uygulamaları kaldırır, sonuçları belirler ve başlamadan önce koşulları kararlaştırır.",
+    "weak": "İfadeyi düzeltir, ama adaletsiz süreci olduğu gibi bırakır."
+  }
+}

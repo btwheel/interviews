@@ -1,0 +1,88 @@
+{
+  "quiz": [
+    { "id": "small-company-data-q1", "q": "A small shop wants reports for its owner. Which first step is the best?", "options": ["Set up a warehouse and a streaming pipeline", "Agree the three numbers the owner reads each week, with their definitions", "Buy a cluster so the reports never slow down", "Start a Kafka topic for every order"], "answer": 1, "explain": "The first step is to agree what the owner needs to decide and how each number is defined. The tool follows from that. A warehouse, streaming or a cluster adds cost and things to run before anyone has a need they can measure.", "concept": "start from the decision" },
+    { "id": "small-company-data-q2", "q": "Which sign justifies moving beyond a single PostgreSQL database?", "options": ["The team wants to learn Kafka", "A competitor says they use a warehouse", "A measured report time has grown so much that people stopped asking for it", "The owner likes modern tools"], "answer": 2, "explain": "A bigger setup is justified by a measured problem. A slow report that people have stopped using is a measurable sign. Interest in a tool, a competitor's choice and taste are not evidence of a need.", "concept": "measured signs" },
+    { "id": "small-company-data-q3", "q": "A CSV file sits on a laptop. Which command reads it on the client side and sends it to the server?", "options": ["COPY with a path on the laptop, which always works", "\\copy in psql, which reads the file on the client", "COPY, which reads the file from the laptop by default", "An upsert with a file name"], "answer": 1, "explain": "The COPY documentation says a file named in COPY is read by the server, so it must be on or accessible to the database server. The psql \\copy command reads the file on the client and sends it over the connection.", "concept": "server file vs client file" },
+    { "id": "small-company-data-q4", "q": "Why is an upsert from a staging table safe to run again after a failed night?", "options": ["It is faster than any other insert in every case", "It removes the need for a primary key", "The same key updates the same row, so a repeat does not add a second copy", "It deletes old rows automatically"], "answer": 2, "explain": "With a stable key and ON CONFLICT DO UPDATE, a repeated run updates the rows it already has. Without that, a retry can add duplicate orders and inflate every total.", "concept": "idempotent load" },
+    { "id": "small-company-data-q5", "q": "A query joins orders to customers on the customer name. It shows more orders than the shop has. What is the most likely cause?", "options": ["PostgreSQL does not support joins on text", "Two customers share a name, so one order matches two rows", "The currency column is wrong", "The report used a window function"], "answer": 1, "explain": "A join on a text field that is not unique can match one order to several customers. The query raises no error, so the total is silently wrong. Join on stable ids, and check the row count after each join.", "concept": "wrong join that looks right" },
+    { "id": "small-company-data-q6", "q": "Under GDPR Article 33, within what period must a controller notify the supervisory authority of a personal data breach, unless the breach is unlikely to risk people's rights?", "options": ["24 hours", "72 hours", "30 days", "There is no deadline"], "answer": 1, "explain": "Article 33(1) says the notification must be made not later than 72 hours after the controller becomes aware of the breach, unless the breach is unlikely to result in a risk to the rights and freedoms of natural persons. Decide who is told before any breach happens.", "concept": "72-hour breach rule" }
+  ],
+  "interview": [
+    {
+      "id": "small-company-data-i1",
+      "level": "warm-up",
+      "q": "A small company asks you for a data platform. What do you build first?",
+      "keyPoints": [
+        "Starts from the decision the owner must make, not from a tool",
+        "Names the three numbers and their definitions with the owner",
+        "Chooses one PostgreSQL database with stable ids and constraints",
+        "Says which measured sign would justify a warehouse or streaming later"
+      ],
+      "strongAnswer": "I would first agree the three numbers the owner reads each week, and write down how each one is defined. Then I would build one PostgreSQL database with a customers table and an orders table. Both use the stable ids from the shop, and the constraints reject bad rows on write. I would not add a warehouse or streaming yet, because a nightly load meets the need. If a report later takes so long that people stop asking for it, and I have measured that, I would look at a bigger setup and explain the cost of running it.",
+      "followUps": [
+        "What would make you change that first choice?",
+        "How would you explain the choice to the owner in one sentence?"
+      ],
+      "mistakes": [
+        "Naming Kafka or a warehouse in the first sentence",
+        "Describing the tools without the three numbers the owner reads",
+        "Saying the choice is final, with no measured sign that would change it"
+      ]
+    },
+    {
+      "id": "small-company-data-i2",
+      "level": "core",
+      "q": "How do you know that the numbers in a new report are right before the owner uses them?",
+      "keyPoints": [
+        "Reconciles a closed month with the bookkeeper's count and totals per currency",
+        "Shows the difference first, then the order ids that explain it",
+        "Checks the row count before and after each join",
+        "Keeps every unexplained difference as an open item"
+      ],
+      "strongAnswer": "I reconcile a closed month first. I compare the count of orders and the sum of amounts per currency with the bookkeeper's totals. If they differ, I say so first and list the order ids that explain the difference, such as a refund booked later or a test order. I also check the row count before and after each join, because a join that fans out repeats amounts without an error. Any difference I cannot explain stays on the list as an open item.",
+      "followUps": [
+        "What if the bookkeeper's numbers are wrong?",
+        "Which check would you run first after a change to a join?"
+      ],
+      "mistakes": [
+        "Showing a clean first report with no reconciliation",
+        "Treating the bookkeeper's totals as final without asking how they were made",
+        "Hiding a small difference because it looks harmless"
+      ]
+    },
+    {
+      "id": "small-company-data-i3",
+      "level": "deep",
+      "q": "An assistant tool wrote a query that looks right and joins two tables. How do you decide whether to trust it?",
+      "keyPoints": [
+        "Treats the generated query as a draft",
+        "Checks the join keys are stable ids, not text fields",
+        "Compares row counts and totals with a known source",
+        "Knows the fan-out risk when a table has several rows per order"
+      ],
+      "strongAnswer": "I treat the query as a draft and check it against a known source before I trust it. I first check the join keys. If the join uses a text field such as a name, two customers with the same name can match one order twice. I compare the row count before and after each join, and I compare the totals with a reconciled month. If a table has several rows per order, such as payments, I expect the amount to repeat, so I aggregate that table first or join on a one-row summary. A query that passes the reconciliation is trusted. A query that only looks right is not.",
+      "followUps": [
+        "How would you write the query so the fan-out cannot happen?",
+        "Where would you use the assistant tool and where would you not?"
+      ],
+      "mistakes": [
+        "Trusting a query because it runs without an error",
+        "Checking only the total, not the row count",
+        "Letting the tool choose a currency conversion without an approved rate"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Build a small setup with one load and one reconciled report",
+    "steps": [
+      "Write the three numbers with a real or practice owner, including each definition and the currency rule.",
+      "Create the customers and orders tables with the constraints from the lesson in a test database.",
+      "Load a practice export with \\copy, run the upsert twice, and confirm the row count does not change after the second run.",
+      "Run the weekly report for four complete weeks and write the result in a table.",
+      "Reconcile one closed month against a small set of totals you define, and write every difference with its reason.",
+      "Make a dump with pg_dump, restore it into a test database and compare the row counts.",
+      "Create a reader role, check that a report query works with it, and check that a write fails."
+    ],
+    "evidence": "Paste the schema, the row count before and after the second upsert, the report output, the reconciliation table with each difference and its reason, and the counts from the restore test."
+  }
+}

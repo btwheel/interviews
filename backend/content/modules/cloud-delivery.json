@@ -1,0 +1,256 @@
+{
+  "id": "cloud-delivery",
+  "summary": "Containers, Kubernetes probes and resource limits, pipelines, canary and blue-green releases, feature flags and rollback.",
+  "signal": "You separate build, deploy and release, and you know which Kubernetes setting restarts a container and which one only removes it from traffic.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Liveness restarts a container; readiness removes the Pod from Service endpoints; the startup probe holds the other two until the app has started.",
+      "The scheduler reserves capacity by requests, not limits.",
+      "A container that exceeds its memory limit is killed (OOMKilled); one that exceeds its CPU limit is throttled.",
+      "Deploy the same image digest to every environment; rebuilding per environment breaks the evidence from testing.",
+      "Twelve-factor apps read configuration from the environment and keep secrets out of the image.",
+      "A canary compares error rate and latency between the new and old version before traffic increases."
+    ],
+    "explain": [
+      "Why a liveness probe that checks a dependency can cause a restart storm.",
+      "Blue-green against canary: what each one proves, and what each one costs.",
+      "How a feature flag separates deploy from release, and what flag debt costs over time.",
+      "Why a rollback depends on the database schema, and how expand and contract makes it possible."
+    ],
+    "lookup": [
+      "The exact fields of each probe type in a Pod spec.",
+      "The autoscaling settings of your cluster and their defaults.",
+      "The syntax of your CI provider's pipeline file, including environments and approvals.",
+      "The values your ingress controller accepts for traffic splitting."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Configure liveness, readiness and startup probes",
+      "why": "The official rules for each probe, and the mistakes that appear most often in real manifests.",
+      "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+      "source": "Kubernetes"
+    },
+    {
+      "topic": "Resource management for containers",
+      "why": "Explains how requests and limits decide scheduling, throttling and eviction.",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "source": "Kubernetes"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "container image",
+      "meaning": "A packaged filesystem and start command, built once and run anywhere the runtime can run it.",
+      "say": "We build the image once in CI and promote the same image to staging and production."
+    },
+    {
+      "term": "digest",
+      "meaning": "A content hash that identifies one exact image, unlike a tag that can move.",
+      "say": "We deploy by digest, so the image running in production is exactly the one we tested."
+    },
+    {
+      "term": "Pod",
+      "meaning": "The smallest deployable unit in Kubernetes, with one or more containers that share a network.",
+      "say": "Each Pod runs one API container, and the Deployment keeps the right number of them running."
+    },
+    {
+      "term": "liveness probe",
+      "meaning": "A check that decides whether a container should be restarted.",
+      "say": "Our liveness probe only checks the process, so a slow database does not cause restarts."
+    },
+    {
+      "term": "readiness probe",
+      "meaning": "A check that decides whether a Pod receives traffic.",
+      "say": "A failed readiness check takes the Pod out of rotation, and it returns when the database is back."
+    },
+    {
+      "term": "requests and limits",
+      "meaning": "Requests are the capacity the scheduler reserves; limits are the ceiling the container may use.",
+      "say": "We set the memory request from the load test, so the scheduler does not overcommit the node."
+    },
+    {
+      "term": "OOMKilled",
+      "meaning": "The status of a container killed for exceeding its memory limit.",
+      "say": "The restarts were OOMKilled, so the cache was growing past the memory limit at peak."
+    },
+    {
+      "term": "canary release",
+      "meaning": "Sending a small share of traffic to a new version and comparing it with the old one before a full rollout.",
+      "say": "The canary gets 5 percent of traffic for fifteen minutes, and we promote only if its error rate stays under the threshold."
+    },
+    {
+      "term": "blue-green deployment",
+      "meaning": "Running two full environments and switching traffic from one to the other.",
+      "say": "For this schema change we use blue-green, because the old and new versions cannot share traffic."
+    },
+    {
+      "term": "feature flag",
+      "meaning": "A runtime switch that turns a code path on or off without a deploy.",
+      "say": "The new checkout sits behind a flag, so we can release it to ten percent of users on Monday."
+    },
+    {
+      "term": "infrastructure as code",
+      "meaning": "Describing infrastructure in versioned files that are reviewed and applied the same way each time.",
+      "say": "Our environments are defined in Terraform, so staging and production stay in step."
+    },
+    {
+      "term": "rollback",
+      "meaning": "Returning the service to the previous known-good version.",
+      "say": "The rollback works because the previous version still reads the new schema."
+    }
+  ],
+  "ai": {
+    "scenario": "A team moves its orders service from virtual machines to Kubernetes, and wants a canary rollout for every release. You will ask an assistant for the deployment manifest and the rollout steps.",
+    "context": [
+      "Typical and peak memory and CPU of the service, from a load test",
+      "The start-up time and the health endpoints the app exposes",
+      "The dependencies the service needs, such as the database and the queue",
+      "The rollout tool and the metric it compares",
+      "The migration plan for any schema change that ships with the release"
+    ],
+    "weak": "Write a Kubernetes deployment for our orders service with canary releases.",
+    "strong": "Act as a reviewer of my delivery setup. Write only what I ask for, and flag what is missing.\n\nService: orders, a Go HTTP API. Start-up takes about 20 s when the cache is cold. Endpoints: /healthz (process only) and /ready (database and queue reachable).\nLoad test, last month: 300 MB memory at p95 traffic, 1.2 GB at peak. CPU about 0.3 cores at p95.\nRelease: a canary of 5 percent for 15 minutes, then 50 percent, then 100 percent. Promote only if the new version's 5xx rate is at most 0.5 percent and its p95 latency is within 10 percent of the old one.\nSchema: the release adds a nullable column. Nothing is dropped.\n\nOutput:\n1. The Deployment, with the image by digest, requests and limits taken from the numbers above, and the three probes wired to the endpoints.\n2. The canary steps as a list the pipeline can check.\n3. The rollback step for a bad canary.\n4. Anything you need from me before this can ship, as a question list.\n\nDo not invent a number I did not give.",
+    "why": [
+      "The load test numbers let the model set requests and limits from evidence, not guesses.",
+      "Naming each endpoint tells the model which probe checks which condition.",
+      "The explicit promotion rule makes the canary measurable.",
+      "Asking for questions and forbidding invented numbers keeps the output checkable."
+    ],
+    "checks": [
+      "Did you give the resource numbers and where they came from?",
+      "Did you name each probe with its endpoint and its job?",
+      "Did you give the canary steps with a metric, a threshold and a window?",
+      "Did you state the schema change and whether old code can run against it?",
+      "Did you ask for the rollback path?",
+      "Did you say what the model should do with a missing number?"
+    ],
+    "verify": [
+      "Run the manifest through a dry run and a policy check that rejects latest tags and containers without limits.",
+      "Stop the queue in staging and confirm the readiness probe fails while the Pod is not restarted.",
+      "Watch the canary's error and latency panels for the full fifteen minutes, not only the first one.",
+      "Trigger a rollback in staging and time how long the old version takes to serve all traffic.",
+      "Confirm the old version still runs against the new schema before the canary starts."
+    ],
+    "human": [
+      "The 5xx threshold, which the product owner should agree to.",
+      "Whether fifteen minutes is long enough to see the order flow, which depends on the business cycle.",
+      "Who may approve a rollback at night."
+    ]
+  },
+  "find": [
+    {
+      "need": "What each probe does and when it runs",
+      "how": "Read the probe page and check that each probe in your manifest does the job its name says.",
+      "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+      "source": "Kubernetes"
+    },
+    {
+      "need": "How requests and limits affect scheduling",
+      "how": "Read the resource management page and note what happens when a node has no spare requested capacity.",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "source": "Kubernetes"
+    },
+    {
+      "need": "What belongs in configuration and what does not",
+      "how": "Read the config factor and check that no secret is baked into the image.",
+      "url": "https://12factor.net/config",
+      "source": "12factor.net"
+    },
+    {
+      "need": "How Terraform plans and state work",
+      "how": "Read the language overview, and run a plan before any apply.",
+      "url": "https://developer.hashicorp.com/terraform/language",
+      "source": "HashiCorp"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What does a readiness probe do that a liveness probe does not?",
+      "level": "mid",
+      "listening": "You know that the two probes have different consequences, and you choose the check to match.",
+      "answer": "A failed liveness probe makes the kubelet restart the container, so it should check only whether the process is stuck. A failed readiness probe does something gentler: the Pod is removed from the Service's endpoints, so it stops receiving traffic, but it keeps running. That is the right response when the Pod is healthy and a dependency is unavailable. So readiness can check the database or the queue, and liveness should not. If a liveness check depended on the database, a database outage would restart every Pod at once, and the restarts would add start-up load to a system that is already struggling. The trade-off is that a readiness check which is too strict can take every Pod out of rotation during a short blip, so I set thresholds that tolerate brief failures.",
+      "followups": [
+        "What should the startup probe protect?",
+        "How do you set the failure threshold for readiness?"
+      ],
+      "redflags": [
+        "Uses the same endpoint for both probes without thinking",
+        "Thinks a failed readiness probe restarts the container"
+      ]
+    },
+    {
+      "q": "How do you roll out a risky change that touches the database?",
+      "level": "senior",
+      "listening": "You separate the schema change from the code change, and you keep the rollback possible.",
+      "answer": "I split the change into phases. First, expand: add the new column or table, nullable or with a default, so the old code still works. Next, deploy code that writes to both the old and new shape, behind a flag if needed. Then backfill the data in small batches, and check it. Only after the new code has run for a while, and the rollback path has been tested, do I switch reads to the new shape. The old structure is removed last, in a separate release, which is contract. Throughout, the canary compares errors and latency between the versions. The trade-off is time and extra code, because two releases do the job of one. That cost buys a rollback that works at every step.",
+      "followups": [
+        "How do you backfill a table with 500 million rows?",
+        "How would you test that the old code still works?"
+      ],
+      "redflags": [
+        "Ships the migration and the code in one step",
+        "Plans a rollback that drops data"
+      ]
+    },
+    {
+      "q": "What happens when a container exceeds its memory limit?",
+      "level": "mid",
+      "listening": "You know the difference between memory and CPU limits, and what each one does to the user.",
+      "answer": "The kernel kills the process inside the container, and the platform reports OOMKilled. The container then restarts, so users see dropped requests and, if the leak is steady, a restart loop. CPU behaves differently: the container is throttled, so it gets less CPU time and responds more slowly, but it keeps running. That is why I set the memory limit with headroom above the measured peak, and I bound the caches that grow with traffic. Many teams leave the CPU limit off, because throttling hides load behind latency, though that is a judgement and depends on the platform. The trade-off is that a generous memory limit allows a leak to grow longer before anything shows.",
+      "followups": [
+        "How would you find the leak?",
+        "Why does throttling look like latency in your dashboard?"
+      ],
+      "redflags": [
+        "Says memory is throttled like CPU",
+        "Sets limits without any measurement"
+      ]
+    },
+    {
+      "q": "A release went out and the error rate rose. Walk me through the rollback.",
+      "level": "senior",
+      "listening": "You act on user impact first and check the data before you decide that rollback is safe.",
+      "answer": "First I check whether the rise is caused by the release, using the canary or the version label on the metrics. If it is, I stop the rollout and shift traffic back to the old version, because that is the fastest reduction in harm. Rolling back the code is only safe if the old version still works with the current database schema. So I check the migrations in the release: an additive change is safe, while a dropped column or a changed meaning is not. If the rollback is unsafe, I disable the feature with its flag instead. Afterwards I keep the bad version's logs and traces, and I write down the timeline before changing anything else. The trade-off is that a flag buys speed, but it leaves the code in place, so the cleanup still has to happen.",
+      "followups": [
+        "What if the rollback itself fails?",
+        "How do you decide between a rollback and a flag?"
+      ],
+      "redflags": [
+        "Investigates the bug before stopping the release",
+        "Rolls back without checking the schema"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Kubernetes: Pods",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+      "source": "Kubernetes",
+      "why": "The basic unit, and the lifecycle that probes and restarts act on."
+    },
+    {
+      "kind": "docs",
+      "title": "Kubernetes: Deployments",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "source": "Kubernetes",
+      "why": "Rolling updates, rollback and the revision history."
+    },
+    {
+      "kind": "docs",
+      "title": "The Twelve-Factor App",
+      "url": "https://12factor.net/",
+      "source": "12factor.net",
+      "why": "Twelve short rules on configuration, build and run that most delivery advice still builds on."
+    },
+    {
+      "kind": "docs",
+      "title": "Terraform documentation",
+      "url": "https://developer.hashicorp.com/terraform/docs",
+      "source": "HashiCorp",
+      "why": "State, plans and modules, the parts that decide whether infrastructure changes are safe."
+    }
+  ]
+}

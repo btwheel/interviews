@@ -1,0 +1,249 @@
+{
+  "id": "security",
+  "summary": "Sink'e göre XSS, CSP, CSRF ve SameSite, token saklama ödünleri, tarayıcıda PKCE'li OAuth ve tedarik zinciri riski.",
+  "signal": "Kontrolü söylemeden önce saldırıyı ve sink'i adlandırırsın. localStorage'taki bir token'ın neyi açığa çıkardığını bilirsin ve hangi ödünü kabul ettiğini söylersin.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Siteler arası betik çalıştırma (XSS) sink'e bağlıdır: metin, özellik, betik ve URL bağlamları farklı kaçış (escaping) ister.",
+      "Bir origin'de çalışabilen bir betik, o origin'in localStorage'da tuttuğu her şeyi okuyabilir.",
+      "frame-ancestors içeren bir Content-Security-Policy, sayfanı hangi sitelerin çerçeveleyebileceğini belirler. Bu amaç için X-Frame-Options'ın yerini alır.",
+      "Chrome, SameSite özelliği olmayan bir çerezi Lax gibi ele alır. Bu da çoğu siteler arası POST isteğini engeller.",
+      "Tarayıcı OAuth istemcileri PKCE ile yetkilendirme kodu akışını kullanır. OAuth güvenlik en iyi uygulaması ise implicit grant'i kullanımdan kaldırır."
+    ],
+    "explain": [
+      "Bir özellik kullanıcıdan HTML istiyorsa varsayılan kaçış neden yetmez, bir sanitizer ne yapmalı?",
+      "JavaScript'in okuyabildiği bir token ile JavaScript'in okuyamadığı bir çerez arasındaki ödün.",
+      "unsafe-inline içermeyen bir CSP eski kodda neden zor benimsenir, nonce'lar ve hash'ler bunu nasıl çözer?",
+      "Bir bağımlılık güncellemesi kurulum sırasında nasıl kod çalıştırabilir ve bunu hangi kontroller sınırlar?"
+    ],
+    "lookup": [
+      "CSP kaynak ifadelerinin tam sözdizimi ve miras kuralları.",
+      "SameSite davranışlarının tarayıcılara göre tam listesi.",
+      "Bir dosya için alt kaynak bütünlüğü (SRI) hash'inin nasıl hesaplanacağı.",
+      "Bir sanitizer'ın test paketinin kullandığı payload listesi."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Content Security Policy",
+      "why": "CSP, bir frontend ekibinin sahip olduğu en güçlü kontroldür. Mülakatçılar, sayfayı bozmadan bunu nasıl devreye alacağını sorar.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
+      "source": "MDN"
+    },
+    {
+      "topic": "OAuth 2.0 güvenlik güncel en iyi uygulaması",
+      "why": "Bir tarayıcı uygulamasının hangi akışlardan kaçınması gerektiğini ve nedenini tanımlar. Adayların çoğu PKCE'yi yalnızca adıyla bilir.",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9700",
+      "source": "IETF"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "XSS",
+      "meaning": "Siteler arası betik çalıştırma: saldırganın sağladığı veri, kurbanın origin'inde betik olarak çalışır.",
+      "say": "Hata yansıyan XSS'ti, çünkü arama terimi kaçışlanmadan sayfaya girdi."
+    },
+    {
+      "term": "CSP",
+      "meaning": "Content Security Policy: tarayıcının hangi betik, stil ve çerçeveleri yükleyip kabul edeceğini sınırlayan bir yanıt başlığı.",
+      "say": "CSP'yi önce yalnızca rapor modunda yayına alıyoruz. Zorlama, sayfayı bozmadan önce ihlalleri görmüş oluyoruz."
+    },
+    {
+      "term": "nonce",
+      "meaning": "Her yanıt için yeni üretilen, bir betiği CSP tarafından güvenilir sayan rastgele bir değer.",
+      "say": "Sunucu her satır içi betiğe bir nonce ekler, böylece politika unsafe-inline'ı kaldırabilir."
+    },
+    {
+      "term": "CSRF",
+      "meaning": "Siteler arası istek sahteciliği (CSRF): bir site, kurbanın tarayıcısının başka bir siteye durum değiştiren bir istek göndermesini sağlar.",
+      "say": "Çerez SameSite Lax'tir. Bu, transferi yapacak olan siteler arası form gönderimini engeller."
+    },
+    {
+      "term": "SameSite",
+      "meaning": "Çerezin siteler arası isteklerde gönderilip gönderilmeyeceğini belirleyen bir çerez özelliği.",
+      "say": "Oturum çerezinde SameSite'ı Strict yaparım, çünkü uygulamanın bu çerezi siteler arası bir bağlantıda hiç ihtiyacı olmaz."
+    },
+    {
+      "term": "PKCE",
+      "meaning": "Proof Key for Code Exchange: yetkilendirme kodunu, onu isteyen istemciye bağlar.",
+      "say": "Tek sayfalık uygulama PKCE kullanır, çünkü bir istemci sırrını (client secret) güvenle saklayamaz."
+    },
+    {
+      "term": "clickjacking",
+      "meaning": "Kullanıcıyı, seçmediği bir çerçevenin içine gizlenmiş bir sayfaya tıklattırmak.",
+      "say": "frame-ancestors none, ödeme sayfasında clickjacking'i durdurur, çünkü başka hiçbir site bu sayfayı çerçeveleyemez."
+    },
+    {
+      "term": "subresource integrity",
+      "meaning": "Tarayıcının dosyayı çalıştırmadan önce hash'ini kontrol etmesini sağlayan bir özellik.",
+      "say": "CDN betiği bir integrity hash'i taşır, bu yüzden değiştirilmiş bir dosya yüklenmez."
+    },
+    {
+      "term": "supply chain attack",
+      "meaning": "Kodunuz yerine bir bağımlılık, bir build aracı ya da bir paket bakımcısının hesabı üzerinden giren saldırı.",
+      "say": "Lock dosyasını commit ederiz ve npm ci ile kurarız. Bu, değişen bir bağımlılığın neleri çekebileceğini sınırlar."
+    },
+    {
+      "term": "postMessage",
+      "meaning": "Pencereler ya da çerçeveler arasında mesaj gönderen bir tarayıcı API'si. Alıcı, mesajı origin'e göre doğrulamalıdır.",
+      "say": "Dinleyici, mesaja göre hareket etmeden önce event.origin'i kontrol eder."
+    },
+    {
+      "term": "DOM sink",
+      "meaning": "Girdisini markup, kod ya da URL olarak yorumlayan bir DOM API'si. Örneğin innerHTML ya da bir betiğin src'si.",
+      "say": "DOM sink'ine ulaşan her değer kontrol edilir, çünkü girdinin ne anlama geldiğine sink karar verir."
+    }
+  ],
+  "ai": {
+    "scenario": "Tek sayfalık bir uygulama kullanıcı yorumlarını gösterir ve kullanıcıları üçüncü taraf bir kimlik sağlayıcıyla giriş yaptırır. Sürüm için token saklama ve bir CSP önermen gerekir.",
+    "context": [
+      "Framework'ü ve sayfanın kullanıcı içeriğini nerede gösterdiğini",
+      "Kullanılan kimlik doğrulama akışını ve API'nin origin'ini",
+      "Sayfanın bugün yüklediği üçüncü taraf betikleri",
+      "Mevcut yanıt başlıkları ve bir CSP'nin olup olmadığı"
+    ],
+    "weak": "Giriş kısmımı güvenli yap.",
+    "strong": "Bir web güvenlik denetçisi gibi davran. Bir saldırganın yorum alanına tek bir betik enjekte edebildiğini varsay.\n\nHedef: yorum sayfası ve giriş için token saklama ve bir CSP öner.\nBağlam: app.example.test üzerinde React tek sayfalık uygulama. API api.example.test üzerinde, aynı site. Yorumlar düz metin. Giriş OpenID Connect yetkilendirme kodu akışını kullanıyor. Mevcut kod access token'ı localStorage'da saklıyor. Sayfa, üçüncü taraf bir sunucudan analitik betiği yüklüyor.\n\nGörevler:\n1. Mevcut tasarımda enjekte edilmiş bir betiğin neleri okuyabileceğini açıkla. Depolama satırını alıntıla.\n2. Bir çerez seçeneği ve bir bellek içi (in-memory) seçenek içeren token tasarımı öner. Her birinin ödününü yaz.\n3. Sayfa için unsafe-inline kullanmayan bir Content-Security-Policy yaz ve analitik etiketinin ihtiyaç duyacağı betikleri listele.\n\nÇıktı: önce bulgular tablosu, sonra header değeri, sonra kod değişikliği.\nKısıtlar: yeni bağımlılık yok, giriş kimlik sağlayıcıda kalsın, API sözleşmesinde değişiklik yok.\nBağlamda olmayan bir bilgi varsa tahmin etmek yerine UNKNOWN yaz.",
+    "why": [
+      "Saldırganın konumunu belirtmek, modelin bir betiğin neye erişebileceği üzerinde akıl yürütmesini sağlar.",
+      "Depolama satırını alıntılamak, cevabı gerçek koda bağlı tutar.",
+      "İki token seçeneği istemek, tek bir cevap yerine ödünü görünür kılar.",
+      "unsafe-inline yasağı ve UNKNOWN çıkışı, modelin politikayı zayıflatmasını ya da tahmin yürütmesini engeller."
+    ],
+    "checks": [
+      "Saldırganın zaten neler yapabildiğini söyledin mi?",
+      "Sayfanın ve API'nin origin'lerini verdin mi?",
+      "İncelenmesini istediğin mevcut depolamayı ya da kodu adlandırdın mı?",
+      "Kontrolü zayıflatacak kısayolları yasakladın mı?",
+      "Yalnızca cevabı değil, her ödünü de istedin mi?",
+      "Modelin UNKNOWN diye cevap vermesine izin verdin mi?"
+    ],
+    "verify": [
+      "Staging'deki bir yoruma test payload'ı enjekte et ve CSP'nin bunu tarayıcı konsolunda engellediğini doğrula.",
+      "Yanıt başlıklarını devtools ya da curl ile oku ve politika metninin incelediğin metin olduğunu doğrula.",
+      "Yalnızca rapor politikasını staging'de bir gün çalıştır ve her ihlali oku.",
+      "Depolama panelinde token'ı kontrol et ve çerez bayraklarını doğrula: HttpOnly, Secure ve SameSite."
+    ],
+    "human": [
+      "Riske ve destek yüküne bakarak işin hangi token tasarımını kabul edeceği.",
+      "Üçüncü taraf analitik etiketinin ihtiyaç duyduğu politika istisnasına değip değmeyeceği.",
+      "Politikadaki bir değişikliği kimin onayladığı ve ne kadar hızlı geri alınabileceği."
+    ]
+  },
+  "find": [
+    {
+      "need": "Tarayıcı OAuth istemcisi için güncel kurallar",
+      "how": "İstemciyi yazmadan önce güncel en iyi uygulama belgesini oku ve akış tablosunu kontrol et.",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9700",
+      "source": "IETF"
+    },
+    {
+      "need": "Bir CSP'nin direktifleri ve sözdizimi",
+      "how": "Her direktifin referans sayfasını oku, sonra politikayı yalnızca rapor modunda test et.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
+      "source": "MDN"
+    },
+    {
+      "need": "Web uygulamaları için başlıca risk kategorileri",
+      "how": "Güncel listeyi oku ve her kategoriyi uygulamandaki bir kontrolle eşleştir.",
+      "url": "https://owasp.org/Top10/",
+      "source": "OWASP"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir denetçi localStorage'da bir token buluyor. Risk nedir ve neyi değiştirirsin?",
+      "level": "mid",
+      "listening": "Token'ı hangi saldırının okuduğunu söylersin ve çerez seçeneğinin bedava olmadığını bilirsin.",
+      "answer": "Origin'de çalışan her betik localStorage'ı okuyabilir. Yani tek bir XSS hatası token'ı kopyalayıp süresi dolana kadar başka bir makinede kullanabilir. Düzeltme mimariye bağlı. API uygulamayla aynı siteyi paylaşıyorsa oturumu Secure ve SameSite ayarlı bir HttpOnly çereze taşırım ve durum değiştiren istekleri CSRF'e karşı korurum. API ayrıysa access token'ı bellekte tutar, yenilemeyi kimlik domain'indeki bir çerezle yaparım. İkisinin de maliyeti var. Çerez için CSRF önlemi gerekir, bellekteki token ise sayfa yenilenince kaybolur. Hiçbirinin XSS'i durdurduğunu iddia etmem. İkisi de yalnızca bir XSS hatasının ele geçirebileceği şeyi sınırlar.",
+      "followups": [
+        "SameSite Lax neye karşı korur?",
+        "Sayfa yenilendikten sonra bellekteki bir token'ı nasıl yenilersin?"
+      ],
+      "redflags": [
+        "localStorage'ın çerez olmadığı için güvenli olduğunu söyler",
+        "Token'ı bir değişkene taşır ve bunu düzeltme sayar"
+      ]
+    },
+    {
+      "q": "Büyük ve mevcut bir siteye, bozmadan bir Content-Security-Policy nasıl eklersin?",
+      "level": "senior",
+      "listening": "Yayılımı, betik envanterini ve istisnaları planlarsın.",
+      "answer": "Envanterle başlarım. Her satır içi betik, her üçüncü taraf etiketi ve her eval tarzı çağrı bekleyen bir ihlaldir, bu yüzden önce onları bulurum. Sonra politikayı bir rapor uç noktasıyla yalnızca rapor modunda yayına alır ve bir tam sürüm döngüsü boyunca ihlalleri okurum. Satır içi kod için sunucunun her yanıt için ürettiği nonce'ları eklerim. Üçüncü taraflar için ya izin verilen bir origin'den yüklerim ya da kaldırırım. Politikayı yalnızca kritik sayfaların raporları temiz olduğunda zorlarım. Ödün zamandır. Denenmemiş bir zorlayıcı politika ödeme adımını bozar. Bu yüzden yayılım sırası, başlığın kendisinden daha önemlidir.",
+      "followups": [
+        "Nonce'lar önbellekleme ile nasıl etkileşir?",
+        "İstisnalar listesinin sahibi kim?"
+      ],
+      "redflags": [
+        "Raporu sessiz tutmak için unsafe-inline ekler",
+        "Önce zorlar, sonra düzeltir"
+      ]
+    },
+    {
+      "q": "Ekibin kullanıcıdan gelen Markdown'ı göstermek istiyor. Neyi kontrol edersin?",
+      "level": "mid",
+      "listening": "Sink'i ve sanitizer'ı adlandırır, bir payload ile test edersin.",
+      "answer": "Markdown HTML'e dönüşür, bu yüzden bir DOM sink'idir. Ham HTML'i geçirmeyen bir parser ile render ederim ve çıktıyı DOM'a ulaşmadan önce etiket ve özelliklerden oluşan bir izin listesiyle sanitize ederim. Bağlantılar bir şema kontrolü ister, bu yüzden javascript: ve data: URL'leri reddedilir. Görseller, bir politika kararı olmadan rastgele host'lardan yüklenmemeli. Sonra hattı, birim testlerinde ve tarayıcıda, bilinen kısa bir payload kümesiyle test ederim. Ödün şu: sıkı bir izin listesi, kullanıcıların beklediği bazı biçimlendirmeleri kaldırır. Bu yalnızca bir güvenlik kararı değil, bir ürün kararıdır.",
+      "followups": [
+        "Neden izin listesi, engel listesinden daha iyidir?",
+        "Sanitizer'ı nerede çalıştırırsın, sunucuda mı tarayıcıda mı?"
+      ],
+      "redflags": [
+        "Parser'ın varsayılan olarak güvenli olduğuna güvenir",
+        "script etiketlerini temizlemek için düzenli ifade kullanır"
+      ]
+    },
+    {
+      "q": "XSS ile CSRF arasındaki fark nedir ve savunmalar neden farklı?",
+      "level": "junior",
+      "listening": "Kodu kimin çalıştırdığını, isteği kimin yaptığını ayırırsın.",
+      "answer": "XSS'te saldırganın betiği benim sitemin içinde çalışır, bu yüzden sayfayı, depolamayı ve DOM'u okuyabilir. Savunma, veriyi betikten uzak tutmaktır: çıktıyı kaçışlarım, güvensiz sink'lerden kaçınırım ve bir politikayla hangi betiklerin çalışabileceğini sınırlarım. CSRF'te saldırgan sayfamı okuyamaz. Saldırgan yalnızca kurbanın tarayıcısının bir istek göndermesini sağlar, tarayıcı da çerezleri ekler. Savunma, tarayıcının siteler arası isteklere çerez eklemesini SameSite ile durdurmak ve isteğe, saldırganın taklit edemeyeceği bir değer, örneğin bir token koymaktır. İki savunma farklıdır, çünkü biri düşman kodu, diğeri düşman istekleri durdurur. Güçlü bir CSP CSRF'e karşı yardımcı olmaz, SameSite de XSS'e karşı yardımcı olmaz.",
+      "followups": [
+        "Bir SameSite çerez, kardeş bir alt alan adından gelen isteği korur mu?",
+        "CSRF token'ı neden XSS'e karşı yardımcı olmaz?"
+      ],
+      "redflags": [
+        "İkisini aynı hata sayar",
+        "Yalnızca bir CSP'nin CSRF'i önlediğini söyler"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "OWASP Top 10",
+      "url": "https://owasp.org/Top10/",
+      "source": "OWASP",
+      "why": "Mülakatçıların ve denetçilerin ortak dil olarak kullandığı risk kategorileri."
+    },
+    {
+      "kind": "docs",
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Bağlama göre kaçış kuralları, dikkat gerektiren sink'lerle birlikte."
+    },
+    {
+      "kind": "docs",
+      "title": "Content Security Policy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
+      "source": "MDN",
+      "why": "Her direktifin referansı ve yalnızca rapor modundaki davranışı."
+    },
+    {
+      "kind": "article",
+      "title": "OAuth 2.0 Security Best Current Practice",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9700",
+      "source": "IETF",
+      "why": "Protokolün sahibi çalışma grubunun yazdığı, tarayıcı ve yerel istemciler için kurallar."
+    },
+    {
+      "kind": "docs",
+      "title": "Clickjacking Defense Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Çerçeve kontrolleri ve sınırları, tek sayfada."
+    }
+  ]
+}

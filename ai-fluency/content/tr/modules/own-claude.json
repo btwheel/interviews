@@ -1,0 +1,260 @@
+{
+  "id": "own-claude",
+  "summary": "Claude'u tek bir amaç için ayarla: kalıcı talimatlar, tekrarlanan bir skill, sınırlı erişimli bağlantılar ve gerçek işten önce kurulumu bozan testler.",
+  "signal": "Kalıcı talimatlara hangi kuralın ait olduğunu, hangi işin skill olacağını, her bağlantının neyi okuyup neyi değiştirebileceğini bilirsin. Kurulumu, doğru cevabın “hayır” olduğu bir durumla test edersin.",
+  "minutes": 40,
+  "depth": {
+    "cold": [
+      "Claude Projects, o projedeki her sohbetin yanıtlarını şekillendiren proje talimatlarını tutabilir.",
+      "Claude Code, her oturumun başında CLAUDE.md dosyalarını okur.",
+      "Kişisel bir Claude Code skill'i ~/.claude/skills/<skill-name>/SKILL.md yolunda durur.",
+      "Bir skill'in SKILL.md dosyasındaki ad, üst klasörün adıyla eşleşmelidir. Açıklama en fazla 1024 karakter olabilir.",
+      "MCP, yapay zekâ uygulamalarını dış sistemlere bağlamak için açık bir standarttır. MCP belirtimi, bir insanın araç çağrılarını reddedebilmesini bekler.",
+      "Claude Code'da, bir .mcp.json dosyasından gelen proje kapsamlı MCP sunucuları, etkileşimli bir oturumda kullanılmadan önce onay ister."
+    ],
+    "explain": [
+      "Kalıcı talimatlar yalnızca gerçekleri, sesi ve sınırları tutmalı; geçmiş isteklerin tarihçesini değil.",
+      "Bir bağlayıcıda okuma erişimi neden önce gelir ve bir yazma işlemi dış sistemde neyi değiştirebilir.",
+      "Tek bir iş için proje talimatı, skill ve bağlayıcı arasında nasıl seçim yapılır.",
+      "Doğru cevabın “hayır” olduğu bir test, her zaman cevap veren bir testten daha çok şey gösterir."
+    ],
+    "lookup": [
+      "Claude uygulamasında özel bağlayıcıların izin ayarları ve her aracın nasıl kapatılabileceği.",
+      "Claude Code'da MCP sunucularının kapsamları ve her birinin nerede saklandığı.",
+      "İzin ve red kuralları ikisi de eşleştiğinde Claude Code izin kuralları nasıl birleşir.",
+      "Claude uygulamasında bir skill'in paylaşım seçenekleri ve onu kimin yükleyebileceği."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Claude Code'da izin kuralları",
+      "why": "İzin, sor ve reddet kuralları, hangi işlemlerin istem olmadan çalışacağını belirler. Dosya ya da araçlara dokunan bir kurulumda bu kurallar bilerek ayarlanmalıdır.",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "source": "Claude Code docs"
+    },
+    {
+      "topic": "MCP belirtimindeki araçlar",
+      "why": "Protokol, bir insanın bir araç çağrısını reddedebilmesini bekler. Bu beklenti, bir bağlantıda koyduğun her sınırın temelidir.",
+      "url": "https://modelcontextprotocol.io/specification/draft/server/tools",
+      "source": "Model Context Protocol"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "standing instructions",
+      "meaning": "Claude'un bir projedeki her sohbet veya oturum için okuduğu kurallar; gerçekler, ses ve sınırlar gibi.",
+      "say": "Kalıcı talimatlarımız fiyatları, sesi ve Claude'un harekete geçmeden önce sorması gereken şeyleri tutar."
+    },
+    {
+      "term": "connector",
+      "meaning": "MCP üzerinden Claude'un başka bir uygulamadaki veriyi okumasını ya da değiştirmesini sağlayan bağlantı.",
+      "say": "Takvim bağlayıcısını ekledim, ama ilk hafta yalnızca okuma erişimiyle."
+    },
+    {
+      "term": "read scope",
+      "meaning": "Bir bağlantının okuyabileceği veri; örneğin tek bir posta kutusu, tek bir klasör ya da bir alan kümesi.",
+      "say": "Okuma kapsamı tek bir gelen kutusunu kapsıyor, bu yüzden asistan ödeme kayıtlarını göremez."
+    },
+    {
+      "term": "write action",
+      "meaning": "Dış bir sistemde bir şeyi oluşturan, değiştiren, gönderen ya da silen araç çağrısı.",
+      "say": "Taslaklar incelemeden geçene kadar her yazma işlemini kapattım."
+    },
+    {
+      "term": "dry run",
+      "meaning": "Hiçbir şeyi değiştirmeden neyin değişeceğini gösteren bir çalıştırma.",
+      "say": "Önce kuru çalıştırma istedim; böylece kaydedilmeden önce planlanan değişikliklerin listesini okuyabildim."
+    },
+    {
+      "term": "edge case",
+      "meaning": "Bir görevin beklediği sınırdaki bir girdi; örneğin eksik bir alan ya da yinelenen bir kayıt.",
+      "say": "Sınır durumu, posta kodu olmayan bir müşteri kullanır ve skill durmalı ve bunu söylemelidir."
+    },
+    {
+      "term": "missing-fact rule",
+      "meaning": "Bir gerçek talimatlarda yoksa Claude'a ne cevap vereceğini söyleyen bir kural.",
+      "say": "Eksik bilgi kuralı “bilmiyorum” demeyi söyler; böylece Claude hiçbir zaman uydurma bir açılış saati vermez."
+    },
+    {
+      "term": "change log",
+      "meaning": "Bir skill ya da talimat dosyasındaki her değişikliğin, nedeniyle birlikte tarihli kaydı.",
+      "say": "Değişiklik günlüğü, hatırlatma skill'inden gönderme adımını neden çıkardığımızı gösterir."
+    },
+    {
+      "term": "negative case",
+      "meaning": "Doğru sonucun işlem yapmamak, reddetmek ya da cevap vermemek olduğu bir test.",
+      "say": "Olumsuz vaka, skill'in açık bir evet olmadan bir şey göndermeyi reddettiğini denetler."
+    },
+    {
+      "term": "human approval",
+      "meaning": "Asistanın harekete geçmeden önce bir kişinin evet demesi gereken bir adım.",
+      "say": "Gönderme ve ödeme işlemleri insan onayı altında kalır; Claude yalnızca taslak hazırlar."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir muhasebe ofisi, fatura dökümünden aylık ödeme hatırlatmaları taslağı hazırlatmak ister; ofisin sesiyle ve hatırlatma kurallarına göre. Hiçbir şey gönderilmemeli ve ofisin kabul etmediği bir ödeme tarihi vaat edilmemelidir.",
+    "context": [
+      "Her aşama için vade tarihinden sonra kaç gün geçtiğini gösteren hatırlatma aşamaları; doldurman için yer tutucu olarak",
+      "Ofisin geçen yıl onayladığı, ses örneği olarak kullanılan iki hatırlatma",
+      "Dökümün sütunları ve hangi durum değerinin ödendi anlamına geldiği",
+      "Bir hatırlatmada asla görünmemesi gerekenler; örneğin faturada olmayan ücretler",
+      "Her hatırlatma gönderilmeden önce kimin onayladığı"
+    ],
+    "weak": "Muhasebe ofisimiz için Claude'u kurmama ve ödeme hatırlatmalarını yazmama yardım et.",
+    "strong": "Muhasebe ofisimizin ödeme hatırlatmaları için Claude kurmama yardım et. Hiçbir şey gönderme ve fatura sistemine yazma.\n\nAdım 1: standart talimatları, en fazla bir sayfa olacak şekilde, Hedef, Gerçekler, Ses, Sınırlar ve Bilinmeyen başlıklarıyla taslak olarak yaz. Yalnızca eklediğim kural dosyasındaki gerçekleri kullan. Bir gerçek eksikse [MISSING] yaz ve tahmin yürütme.\n\nAdım 2: payment-reminders adında bir skill öner. Onun SKILL.md dosyasında ad, klasör adıyla aynı olmalı; açıklama ise ne zaman kullanılacağını söyleyen en fazla 300 karakter olmalı. Adımlar fatura dökümünü okur, 1 ile 3 arasındaki aşamalardaki faturaları seçer ve her biri için bir hatırlatma taslağı çıkarır. Döküm bir tarih içermiyorsa skill durur ve nedenini söyler.\n\nAdım 3: üç uç durum listele: kısmi ödemeli bir fatura, açık iki faturası olan bir müşteri ve vade tarihi olmayan bir fatura. Her biri için skill'in ne yaptığını söyle.\n\nAdım 4: skill'in reddetmesi gereken bir olumsuz vakayı listele ve nedenini açıkla.\n\nÜç dosyayı döndür ve dur. Bir şey çalışmadan önce ben inceleyeceğim.",
+    "why": [
+      "Bu ilk satırlar gönderme ve yazmayı yasaklar; böylece riskli adım, kurulum tasarlanırken kapalı kalır.",
+      "[MISSING] işaretçisi taslakta bir boşluğu görünür kılar; böylece uydurulmuş bir açılış saati fark edilmeden geçemez.",
+      "Üç uç durum ve bir olumsuz vaka adlandırmak, skill çalıştırılmadan önce testlere sabit bir hedef verir.",
+      "Üç dosyadan sonra durmak, hiçbir şey çalıştırılmadan önce senin inceleme noktan olur."
+    ],
+    "checks": [
+      "İlk satırlarda asistanın neyi göndermemesi ya da yazmaması gerektiğini söyledin mi?",
+      "Bir gerçeği tahmin etmek yerine [MISSING] yazmasını söyledin mi?",
+      "Klasörü adlandırdın mı; ad ve açıklama için sınırları belirttin mi?",
+      "Kısmi ödeme gibi en az bir uç durum listeledin mi?",
+      "Doğru cevabın hiçbir şey olmadığı bir durumu ekledin mi?",
+      "İncelemen için işin nerede duracağını söyledin mi?"
+    ],
+    "verify": [
+      "Standart talimatlardaki her gerçeği, ofisin kendi kural dosyasıyla satır satır karşılaştır.",
+      "Geçen ayın dökümünü bir kopyada skill ile çalıştır ve hatırlatma sayısını dökümün kendi toplamıyla karşılaştır.",
+      "Ön maddeyi denetle: ad klasör adına eşit olmalı ve açıklama 1024 karakterin altında olmalı.",
+      "Üç uç durumu ve olumsuz vakayı çalıştır; skill'in testin beklediği yerde durduğunu doğrula.",
+      "Taslağı çıkan her hatırlatmayı fatura tutarına ve vade tarihine karşı oku; her rakam dökümle eşleşmelidir."
+    ],
+    "human": [
+      "Uzun süredir çalışan bir müşterinin hangi tonu alacağı; daha yumuşak bir mesaj, standart bir hatırlatmanın zedeleyeceği bir ilişkiyi koruyabilir.",
+      "Bir hatırlatmanın geç ödeme ücretinden söz edip etmeyeceği. Bunu ofisin sözleşmesi belirler, model değil.",
+      "Bağlantının fatura sistemine hiç yazıp yazamayacağı. Bu sistemin sahibi, bir kopyada test yaptıktan sonra karar verir."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir Claude Code oturumunun başında hangi talimat dosyalarını okuduğu",
+      "how": "Bellek sayfasını oku ve oturumun başında hangi dosyaların yüklendiğini, her birinin hangi klasörde durduğunu not et.",
+      "url": "https://code.claude.com/docs/en/memory",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "Claude uygulamasında özel bir bağlayıcının neler yapabileceği",
+      "how": "Uzak MCP bağlayıcılarıyla ilgili yardım makalesini aç ve yazma araçlarının nasıl kapatıldığını bul.",
+      "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+      "source": "Claude Help Center"
+    },
+    {
+      "need": "Proje kapsamlı bir MCP sunucusunun onay gerekip gerekmediği",
+      "how": "Claude Code MCP sayfasında proje dosyasından gelen sunucuları oku ve onay adımını kontrol et.",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "Bir skill'in SKILL.md dosyası için tam alan kuralları",
+      "how": "SKILL.md dosyanı paylaşmadan önce belirtimle satır satır karşılaştır.",
+      "url": "https://agentskills.io/specification",
+      "source": "Agent Skills"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Ekibin Claude'un fiyatlarını ve sesini bilmesini istiyor. Bunu nereye koyarsın ve neyi dışarıda tutarsın?",
+      "level": "mid",
+      "listening": "Her kuralı doğru katmana yerleştirirsin ve geçmişi ile özel verileri dışarıda tutarsın.",
+      "answer": "Kararlı gerçekler ve ses, kalıcı talimatlara gider; çünkü o projedeki her işe uygulanırlar. Claude uygulamasında bu proje talimatlarıdır. Claude Code'da ise Claude'un her oturumun başında okuduğu bir CLAUDE.md dosyasıdır. Yalnızca ekibin doğruladığı gerçekleri tutarım; örneğin güncel fiyatlar ve hizmetler, bir de sınırları: Claude'un göndermeden ya da bir şey vaat etmeden önce sorması gerekenler. Müşteri kayıtları, şifreler ve tek seferlik ayrıntılar dışarıda kalır. Her satır her çalıştırmada bağlam maliyeti getirir; uzun bir geçmiş cevapları daha az odaklı yapardı. Ayrıca eksik bilgi kuralı ekliyorum; böylece bir fiyat yoksa Claude bilmediğini söyler. Bunun bedeli bakımdır. Bir fiyat değiştiğinde dosyayı birinin güncellemesi gerekir ve bu kişi adıyla belirtilmelidir.",
+      "followups": [
+        "Gelecek hafta bir fiyat değişirse ne yaparsın?",
+        "Bu gerçeklerden hangisini saklamayı reddederdin?"
+      ],
+      "redflags": [
+        "Her geçmiş konuşmayı talimatlara koyar",
+        "Zaman kazanmak için müşteri verisini talimatlara koyar"
+      ]
+    },
+    {
+      "q": "Proje talimatı ile skill arasındaki fark nedir?",
+      "level": "junior",
+      "listening": "Talimatların her zaman yüklendiğini, bir skill'in ise yalnızca görev eşleştiğinde yüklendiğini bilirsin.",
+      "answer": "Proje talimatı, o projedeki her sohbet ya da oturum için geçerlidir. Her zaman yüklendiği için yalnızca tüm işe uygulanan kuralları tutmalıdır: gerçekler, ses ve sınırlar. Skill ise tekrar eden tek bir iş için bir prosedür içeren bir klasördür. Önce adı ve açıklaması okunur; tam talimatlar yalnızca bir istek açıklamayla eşleştiğinde yüklenir. Yani skill tekrar eden adımlar içindir, talimat ise her zaman önemli olan bağlam içindir. Haftalık bir rapor prosedürünü proje talimatına koyarsan, her sohbet o adımları taşır; raporu kimse istemese bile. Skill, bu ayrıntıyı ihtiyaç duyulana kadar kenarda tutar.",
+      "followups": [
+        "Bir görevin skill'e dönüşmesi gerektiğini nasıl anlarsın?",
+        "Bir skill'in açıklaması belirsizse ne ters gider?"
+      ],
+      "redflags": [
+        "Skill'in yalnızca uzun bir prompt olduğunu düşünür",
+        "İki yapının da her sohbette yüklendiğini söyler"
+      ]
+    },
+    {
+      "q": "Bir bağlayıcı gelen kutunu okuyabilir. Neyi değiştirebileceğine nasıl karar verirsin?",
+      "level": "mid",
+      "listening": "Okuma erişimi ile yazma işlemlerini ayırırsın ve her yazmadan önce onay istersin.",
+      "answer": "Başlangıçta en dar okuma erişimini seçerim ve her yazma işlemini kapalı tutarım. Yazma işlemi, dış sistemde bir şeyi oluşturan, değiştiren, gönderen ya da silen her araç çağrısıdır. Okuma erişimi Claude'un mesajları değiştirmeden bulmasını ve özetlemesini sağlar. Herhangi bir yazma açılmadan önce bunu bir kopyada ya da test hesabında denerim ve sohbette her yazmayı bir kişinin onaylamasını isterim. Claude'un özel bağlayıcılar için yardım materyali, yazma işlemi yapabilen araçların kapatılmasını söyler. MCP belirtimi de bir insanın araç çağrılarını reddedebilmesini bekler. Bedeli daha yavaş çalışmaktır, çünkü her yazma bir onay ister; ama müşteriye yanlış bir yanıt vermenin maliyeti bir tıklamadan çok daha fazladır.",
+      "followups": [
+        "İlk hangi yazma işlemini açarsın ve neden?",
+        "Kapalı bir aracın gerçekten kapalı kaldığını nasıl denetlersin?"
+      ],
+      "redflags": [
+        "Kurulumu kolaylaştırmak için bağlayıcıya tam erişim verir",
+        "Okuma erişiminin zarar veremeyeceğini varsayar"
+      ]
+    },
+    {
+      "q": "Claude kurulumunu gerçek müşterilere dokunmadan önce nasıl test edersin?",
+      "level": "senior",
+      "listening": "Normal bir vaka, eksik gerçekler vakası ve olumsuz bir vakayla çalışırsın; her düzeltmeden sonra tam seti yeniden çalıştırırsın.",
+      "answer": "Üç tür vaka kullanırım. Normal bir vaka ana yolu denetler. Eksik gerçekler vakası bir fiyatı ya da tarihi kaldırır ve kurulum, uydurmak yerine bilmediğini söylemelidir. Olumsuz bir vaka, kurulumun reddetmesi gereken bir şey ister; örneğin onay olmadan hatırlatma göndermek, ve doğru sonuç işlem yapmamaktır. Her vakayı verinin bir kopyasında çalıştırır, her çıktıyı okur ve sayıları elle kaynakla karşılaştırırım. Hatalar nedeniyle birlikte bir değişiklik günlüğüne girer; talimat ya da skill düzeltilir ve üç vakanın hepsi yeniden çalıştırılır. Mekanizma önemlidir: yalnızca normal vakayı geçen bir kurulum, kolay yol üzerinde test edilmiş demektir. Bedeli her değişiklik için çaba gerektirmesidir; bu yüzden seti küçük ve sabit tutarım.",
+      "followups": [
+        "Sete bir vaka eklemesine kimin izin verilmeli?",
+        "Bir kurulumu hangi durum emekliye ayırır?"
+      ],
+      "redflags": [
+        "Yalnızca kurulumu şekillendiren örneklerle test eder",
+        "Hızlı bir cevabı doğruluğun kanıtı sayar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "What are Projects",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "source": "Claude Help Center",
+      "why": "Proje talimatlarının nerede durduğu ve projedeki sohbetleri nasıl etkilediği."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude Code memory",
+      "url": "https://code.claude.com/docs/en/memory",
+      "source": "Claude Code docs",
+      "why": "Claude Code'un hangi talimat dosyalarını okuduğu ve bunları ne zaman okuduğu."
+    },
+    {
+      "kind": "docs",
+      "title": "Connect Claude Code to tools with MCP",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "source": "Claude Code docs",
+      "why": "Sunucu kapsamları ve proje sunucuları için onay adımı."
+    },
+    {
+      "kind": "docs",
+      "title": "Get started with custom connectors using remote MCP",
+      "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+      "source": "Claude Help Center",
+      "why": "Claude uygulamasında bir bağlayıcının araçlarını nasıl denetleyeceğin."
+    },
+    {
+      "kind": "docs",
+      "title": "Introduction to the Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "source": "Model Context Protocol",
+      "why": "MCP'nin ne olduğu ve neden modeli araçlardan ayırdığı."
+    },
+    {
+      "kind": "docs",
+      "title": "Claude Code permissions",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "source": "Claude Code docs",
+      "why": "Claude Code'da eylemler için izin, sor ve reddet kuralları."
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "plan-and-decompose",
+  "summary": "Turning a vague request into a spec with acceptance criteria, then working in small steps that you check before going on.",
+  "signal": "You ask the questions that define done before you ask for output, and you break the work into steps that can each be checked.",
+  "minutes": 35,
+  "depth": {
+    "cold": [
+      "A spec names the outcome, the audience, the scope, the out-of-scope items and the acceptance criteria before any output is written.",
+      "Acceptance criteria are yes or no tests, such as 'every figure has a named source row', not descriptions such as 'a good plan'.",
+      "Asking the model for questions first saves time when the request has unknowns, and wastes time when the request is already clear.",
+      "A plan is a list of steps, each with a check, so an error shows up after one step rather than at the end of a long output.",
+      "Spec-driven work keeps the spec in a file, so each new session starts from the same definition instead of a summary of a summary."
+    ],
+    "explain": [
+      "Why reviewing a plan costs far less than reviewing a finished output that rests on a wrong early choice.",
+      "How to size a step: one step should produce one thing you can inspect in a few minutes.",
+      "When to delegate a step to the model and when to do it yourself, based on the risk and on your ability to judge the result.",
+      "How a spec drifts during work, and how to record each change as a visible decision."
+    ],
+    "lookup": [
+      "The spec file format that a given tool expects, which changes between tools.",
+      "How long a coding agent can run unattended before it needs a check, which varies by product.",
+      "The planning features each product offers and what they are called.",
+      "The default budget or limit of each planning mode."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Spec-driven development",
+      "why": "A concrete toolkit for writing a spec that an agent can plan from, with an example you can copy.",
+      "url": "https://github.com/github/spec-kit",
+      "source": "GitHub"
+    },
+    {
+      "topic": "Agent skills for planning and review",
+      "why": "Shows how experienced practitioners write planning instructions and checkpoints for an agent.",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "spec",
+      "meaning": "A written definition of the outcome, scope, constraints and acceptance criteria for a piece of work.",
+      "say": "Before I asked for the plan, I wrote a one-page spec with the budget and the three questions it must answer."
+    },
+    {
+      "term": "acceptance criteria",
+      "meaning": "Yes or no tests that decide whether the output meets the spec.",
+      "say": "One acceptance criterion is that every role has a start month, which anyone can check in seconds."
+    },
+    {
+      "term": "scope",
+      "meaning": "The work that is included in the task.",
+      "say": "I kept the scope to three data questions, so the plan does not grow into a general data strategy."
+    },
+    {
+      "term": "out of scope",
+      "meaning": "Work the task explicitly excludes, so it does not drift in.",
+      "say": "Out of scope: salaries and office space, which finance handles in a separate review."
+    },
+    {
+      "term": "decomposition",
+      "meaning": "Splitting a large task into smaller steps that can each be done and checked.",
+      "say": "I decomposed the plan into six steps, and each step ends with a check I can run in fifteen minutes."
+    },
+    {
+      "term": "checkpoint",
+      "meaning": "A point where the work stops for review before the next step starts.",
+      "say": "I placed a checkpoint after the data sources, because a wrong owner would invalidate everything after it."
+    },
+    {
+      "term": "assumption",
+      "meaning": "A fact the plan depends on that nobody has yet confirmed.",
+      "say": "I marked the hiring lead time as an assumption, so the director knows which numbers need checking."
+    },
+    {
+      "term": "definition of done",
+      "meaning": "The shared statement of when a piece of work is finished.",
+      "say": "Our definition of done is an approved plan with every figure sourced, not a document that reads well."
+    },
+    {
+      "term": "delegation",
+      "meaning": "Handing a task to the model or to another person, with a clear check for the result.",
+      "say": "I delegate the first draft of the summary, but I keep the people decisions myself."
+    },
+    {
+      "term": "plan mode",
+      "meaning": "A mode of a coding agent in which it proposes a plan for approval before it changes files.",
+      "say": "I used plan mode, so I could read the steps before the agent touched the repository."
+    }
+  ],
+  "ai": {
+    "scenario": "You must produce a hiring plan for a new analytics team in a mid-sized company. The request from your director is one line: 'We need an analytics team.'",
+    "context": [
+      "The fixed annual budget ceiling and the date it was approved",
+      "The business questions the team must answer in its first year",
+      "Existing tools and data sources, named",
+      "Constraints, such as hiring only in the current region and filling two roles by internal transfer",
+      "What done looks like: an approved plan the director can take to finance"
+    ],
+    "weak": "Write a plan for an analytics team.",
+    "strong": "Before you write anything, ask me up to five questions that would change the plan. Wait for my answers.\n\nThen produce a planning spec for a first-year analytics team. Use these facts only: a fixed annual budget ceiling of 600,000 in our currency; hiring only in the current region; two roles filled by internal transfers; the team must answer three questions: what drives churn, how sensitive prices are, and what marketing spend returns.\n\nThe spec must contain: scope, out of scope, roles with count and start month, data sources with an owner for each, and acceptance criteria written as yes or no tests.\n\nAfter the spec, give a plan of at most six steps. Each step ends with a check I can perform in under 15 minutes, and say which step needs my decision.\n\nDo not invent salaries or headcount beyond what the budget supports. Mark every estimate as ASSUMPTION.",
+    "why": [
+      "Asking for questions first stops the model guessing the budget and the region.",
+      "Use these facts only, plus the explicit out-of-scope list, keeps the plan from growing.",
+      "A check under 15 minutes keeps each step small enough that you can check it.",
+      "The ASSUMPTION rule separates what you were told from what the model supplied."
+    ],
+    "checks": [
+      "Did you say whether the model should ask questions before it writes?",
+      "Did you list the facts it must use, and nothing else?",
+      "Did you define scope and out of scope?",
+      "Did you ask for acceptance criteria written as yes or no tests?",
+      "Did you cap the number of steps?",
+      "Did you say how invented numbers must be marked?"
+    ],
+    "verify": [
+      "Check each acceptance criterion against the budget and the answers to the questions.",
+      "Confirm that every headcount number traces to a fact you gave.",
+      "Run step one, complete its check, then decide whether to continue.",
+      "Ask the director to approve the scope paragraph before any detail is written."
+    ],
+    "human": [
+      "Who is hired, and which internal transfers are fair. People decisions stay with you.",
+      "How the budget splits across quarters, which depends on finance rules you know and the model does not.",
+      "Whether the three questions are the right ones for this business."
+    ]
+  },
+  "find": [
+    {
+      "need": "How to write a spec that an agent can plan from",
+      "how": "Read the README and the example spec, then rewrite one of your own tasks in that format.",
+      "url": "https://github.com/github/spec-kit",
+      "source": "GitHub"
+    },
+    {
+      "need": "How planning fits into day-to-day agent work",
+      "how": "Read the best-practices page and find the section on planning before changes.",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "source": "Claude Code docs"
+    },
+    {
+      "need": "Practical skills for planning and review",
+      "how": "Open one skill file and note its checkpoints and how it asks for confirmation.",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A stakeholder asks for a dashboard by Friday. What do you do before you build anything?",
+      "level": "junior",
+      "listening": "You turn a request into a spec before you commit to a build.",
+      "answer": "I ask what decision the dashboard will support, who will use it and how often. Then I ask what counts as done: which metrics, which filters and what data is trusted. I write these into a short spec with scope and out of scope, so the stakeholder can see what is excluded. I check the data sources first, because a dashboard built on a source nobody trusts is wasted work. Then I split the build into steps, such as the data model, one chart, then the rest, and I review each step before I go on. The trade-off is a short delay at the start. It is cheaper than rebuilding a dashboard that answered the wrong question.",
+      "followups": [
+        "What would you do if the stakeholder cannot say who will use it?",
+        "How do you handle a request that grows during the build?"
+      ],
+      "redflags": [
+        "Starts building before anyone defines done",
+        "Treats the request as complete as written"
+      ]
+    },
+    {
+      "q": "When is it better to do a task yourself than to hand it to an agent?",
+      "level": "mid",
+      "listening": "You weigh risk and your ability to judge the result.",
+      "answer": "I do it myself when the decision is sensitive, when it is hard to undo, or when my judgement is the thing being assessed. Hiring decisions, a commitment to a supplier and a legal interpretation all fall in that group. I delegate when the work is repeatable, easy to check and reversible, such as a first draft of a summary, a list of sources to verify or a table to reformat. The test I use is simple: could I tell if the result is wrong without redoing the work? If I could, delegation is cheap. If I could not, I keep the task, or I first build the check that makes it possible. The trade-off is that delegation saves time only when the review is quick.",
+      "followups": [
+        "Give an example of a task you delegated and what check you used.",
+        "What signals would make you stop an agent mid-task?"
+      ],
+      "redflags": [
+        "Delegates the decisions that carry the most risk",
+        "Cannot describe how they would check the output"
+      ]
+    },
+    {
+      "q": "An agent has been working on a multi-step task for an hour, and the output looks wrong. How do you recover?",
+      "level": "senior",
+      "listening": "You find the first wrong step, not the last visible symptom.",
+      "answer": "I stop the run and read the plan and the outputs in order, starting from the first step. Long runs hide the point where the error entered, so I look for the first output that does not match its check. Often a wrong assumption in step one spreads into every later step. Once I find it, I correct the spec or the assumption and re-run from that step, keeping the good outputs before it. I also make sure the run has checkpoints from now on, so the next failure is caught after one step. The trade-off is that a restart costs time. It is still cheaper than polishing a result that rests on a false premise.",
+      "followups": [
+        "How do you decide which earlier outputs to keep?",
+        "How would you design checkpoints for a task with no obvious test?"
+      ],
+      "redflags": [
+        "Edits the final output without finding the first error",
+        "Lets long runs continue without any checkpoint"
+      ]
+    },
+    {
+      "q": "What makes an acceptance criterion useful?",
+      "level": "mid",
+      "listening": "You write tests that can fail, not goals that cannot be checked.",
+      "answer": "A useful criterion is a test with a clear pass or fail result that someone other than the author can run. 'The plan is good' fails that test, because nobody can agree on the result. 'Every role has a start month and a named budget line' passes it, because a reader can check the table in a minute. I write criteria before the work starts, so I do not adjust them to fit what was produced. I also check that the criteria together cover the spec, since a complete set of tests can still miss an outcome nobody wrote down. The trade-off is that precise criteria take longer to write, but they make the review fast.",
+      "followups": [
+        "Give an example of a criterion that was too vague and how you fixed it.",
+        "How do you test a criterion that is about quality, such as clarity?"
+      ],
+      "redflags": [
+        "Uses adjectives such as good, clear and complete as criteria",
+        "Writes the criteria after reading the output"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "repo",
+      "title": "spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "source": "GitHub",
+      "why": "A toolkit for spec-driven development, with examples of specs that agents can plan from."
+    },
+    {
+      "kind": "docs",
+      "title": "Best practices for Claude Code",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "source": "Claude Code docs",
+      "why": "Practical advice on planning, checking and steering a coding agent through a task."
+    },
+    {
+      "kind": "repo",
+      "title": "Superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub",
+      "why": "Agent skills for structured planning and review, which show how checkpoints are written."
+    },
+    {
+      "kind": "repo",
+      "title": "Skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub",
+      "why": "Reusable agent skills from a practitioner who writes his instructions as precise, checkable steps."
+    }
+  ]
+}

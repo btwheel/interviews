@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Modele bir görev için neyin gösterileceğini sen seçersin, ait olmayanı dışarıda bırakırsın ve cevaptaki her rakamın nereden geldiğini söyleyebilirsin.",
+    "know": [
+      "Uzun bir kaynağı yapıştırdıktan sonra sorunu yaz ve cevabın hangi bölümden gelmesi gerektiğini belirt. Kırk sayfanın üstüne gömülü bir soruyu model daha kolay kaçırır.",
+      "Tarihi ve sürüm numarası olan bir kaynak, bir rakamın hangi taslaktan geldiğini söylemeni sağlar. Tarihsiz ekler, iki kişinin farklı rakam aktarmasına çoğu zaman yol açar.",
+      "Aynı sohbette bırakılan eski taslaklar son sürümle yarışmayı sürdürür. Cevabı istemeden önce bunları sil ya da 'geçersiz' diye etiketle.",
+      "Hücrelerinde satır sonu olan bir tablo düz metin olarak yapıştırılınca sütun hizası bozulur. CSV olarak dışa aktar, ilk ve son satırları kontrol et, sonra yapıştır.",
+      "Hangi rakamların yalnızca yapıştırdığın metinden gelmesi gerektiğini söyle. Bu kural yoksa boşluk hafızadan doldurulur ve kaynaklı bir rakam gibi görünür."
+    ],
+    "task": "Sen bir dağıtım sorumlususun. Yöneticin geçen hafta 60 teslimatın zaman aralığını kaçırmasının nedenlerinin özetini istiyor. Elinde taşıma sisteminin dökümü, bir not sayfası ve iki e-posta var. Asistana ne yapıştıracağına ve cevapta neyi kontrol edeceğine karar ver.",
+    "strong": "Dökümü geçen haftaya ve kaçırılan zaman aralıklarına göre süzüp başlık satırıyla CSV olarak yapıştırırım, böylece her sütun adını korur. Özet için gerekmeyen sürücü adlarını ve müşteri adreslerini silerim. Modele dökümün güncel dosya olduğunu, not sayfasının ise yetkisi olmayan bir taslak olduğunu söylerim. Her neden kategorisi için sayısını ve arkasındaki teslimat kimliklerini isterim. Göndermeden önce üç sayıyı dökümle kendim karşılaştırır, cevaptaki her teslimat kimliğinin dosyada olduğunu doğrularım.",
+    "trap": "Tüm dökümü, notları ve iki e-postayı yapıştırıp, liste ikna edici göründüğü için modelin nedenlerini gerçek sebep diye bildirmek."
+  },
+  "mid": {
+    "bar": "Planlamacıların ortak kullandığı bir bağlam rutini kurarsın: sabit kaynaklar, neyin girdiğine dair bir kural ve daha önce verilmiş kararları koruyan bir devir teslim notu.",
+    "know": [
+      "Her paylaşılan kaynağa adlandırılmış bir sorumlu, bir tarih ve 'güncel' ya da 'geçersiz' gibi bir durum ver. Böylece geçersiz bir dosya fark edilmeden bir planlamacıya ulaşamaz.",
+      "Her tekrarlanan soru için sabit bir kaynak listesi kullan. Aynı türden cevaplar aynı malzemeden kurulur ve hafta hafta karşılaştırılabilir.",
+      "Her seferinde şekli değişen bir bağlam, kimsenin karşılaştıramayacağı cevaplar üretir. Kaynakları ve sıralarını aynı tut, yalnızca soruyu değiştir.",
+      "Onaylanan her cevabın kaynaklarını kaydet. Cevap sonradan yanlış çıkarsa kayıt, hatanın bağlamdan mı yoksa modelden mi geldiğini gösterir.",
+      "Bir depo süreçlerini değiştirdiğinde ortak kaynak setini gözden geçir. Eski süreci anlatan bir kaynak, onu kullanan her planlamacıyı fark ettirmeden yanıltır."
+    ],
+    "task": "Bölgesel bir dağıtım şirketinde beş kişilik bir planlama ekibine liderlik ediyorsun. Her hafta geç sevkiyatla ilgili aynı on soruyu yanıtlıyorlar; farklı dosyalar ve farklı yapıştırma alışkanlıkları kullanıyorlar. Ekibin paylaşabileceği bir bağlam rutini kur ve işe yaradığını nasıl kontrol edeceğini anlat.",
+    "strong": "On soruyu ve her biri için gereken kaynakları tanımlarım: güncel döküm, taşıyıcı koşulları ve depo takvimi. Her kaynağın bir sorumlusu, tarihi ve durumu olur; rutin yalnızca 'güncel' işaretli dosyaları kullanır. Her planlamacı aynı dosyaları aynı sırayla, tek satırlık bir soruyla yapıştırır. Cevap, kullandığı kaynak dosyaları ve saydığı teslimat kimliklerini listelemek zorundadır. Onaylanan her cevabın ve kaynaklarının kaydını tutarım. Her ay aynı soruya verilen iki cevabı karşılaştırırım. Farklılık varsa kaynak listesi yanlıştır; planlamacıyı değil listeyi düzeltirim.",
+    "trap": "Ekibe bir klasör dolusu dosya ve 'ilgili olanı yapıştır' kuralını verip altı kişinin neden altı farklı cevap aldığını merak etmek."
+  },
+  "senior": {
+    "bar": "Operasyonun asistanlarına kaynakları nasıl besleyeceğine karar verirsin: hangi kaynağın hangi soru için geçerli olduğunu, talimatları kimin tuttuğunu ve doğru tutmanın maliyetini.",
+    "know": [
+      "Kalıcı bir talimat dosyası üretim kuralıdır. Kod gibi bir takvime göre gözden geçir ve kimin değiştirdiğini kaydet; tek bir yanlış satır sonraki her oturumu etkiler.",
+      "Bir ekip için işleyen bağlam, o ekibin varsayımlarını başka bir ekibe taşıyabilir. Ekip ya da ürün başına bir talimat dosyası tut ve her görevde hangisinin geçerli olduğunu belirt.",
+      "Bağlam maliyetini ölç: istek başına token, saklanan bağlamı yeniden kullanan isteklerin oranı ve ne sıklıkla devir teslim gerektiği. Doğruluğa bir katkısı olmadan harcamayı artıran her kalıbı kaldır.",
+      "Her soru türü için yetkili kaynağı sırala ve sıralamayı talimatlara yaz. İki kaynak çeliştiğinde kural hangisinin geçerli olduğunu söyler; kimsenin tahmin etmesi gerekmez.",
+      "Bir devir teslim notunun kesinleşmiş bir kararı ne sıklıkla düşürdüğünü say. Her çalıştırmada bir noktayı kaybeden devir teslim, aynı tartışmayı geri getirir ve kazandırdığından fazlasına mal olur."
+    ],
+    "task": "Dört deposu olan bir lojistik şirketi, planlamacılarının ve müşteri hizmetlerinin aynı sevkiyat sorularında asistanı kullanmasını istiyor. Her deponun kendi talimat dosyası ve kaynakları var; cevaplar birbirini tutmuyor. Ortak kurulumu ve bunun işe yaradığını nasıl göstereceğini belirle.",
+    "strong": "Tüm depolar için ortak kuralları içeren tek bir talimat dosyası tutardım, her depo için de kaynaklarını içeren yerel bir dosya. Her dosyanın bir sorumlusu ve gözden geçirme tarihi olur; her değişiklik nedeniyle birlikte kaydedilir. Her soru türü için kaynaklara sıra veririm; depo verisi ile merkezi sistem çeliştiğinde kural hangisinin geçerli olduğunu söyler. Üç şeyi ölçerim: aynı on test sorusuna depoların ne sıklıkla farklı cevap verdiği, istek başına token ve kaç devir teslimin bir kararı kaybettiği. Bir ay sonra farklılık azalmazsa sorun yerel kaynaklardır; personeli değil kaynakları düzeltirim.",
+    "trap": "Bir deponun talimat dosyasını dördüne kopyalayıp tutarlılığı raporlamak; oysa dört depo hâlâ farklı veri kullanıyor ve kuralların kimseye ait değil."
+  },
+  "questions": [
+    {
+      "q": "Cevaptaki bir rakamın yapıştırdığın dosyadan mı yoksa modelin genel bilgisinden mi geldiğini nasıl anlarsın?",
+      "level": "junior",
+      "listening": "Adayın her rakamı kaynağına bağlayan kanıt istemesi ve sayıya körü körüne güvenmemesi.",
+      "answer": "Modelden her rakamın yerini istemesi; hangi satır, hücre ya da paragrafta bulduğunu. Sonra kaynağı açıp konumda rakamın gerçekten olduğunu kontrol ederim. Konumu olmayan rakam, ne kadar makul görünürse görünsün, doğrulanmamış sayılır. Modele baştan, rakamların yalnızca yapıştırılan metinden gelmesi gerektiğini ve eksik rakamın eksik diye yazılmasını söylerim. Bu kural önemlidir, çünkü model boşluğu hafızasından doldurursa sonuç kaynaklı bir rakam gibi görünür. Kontrol birkaç dakika sürer ve kaynakta hiç olmayan bir rakamı aktarmamı önler.",
+      "followups": [
+        "Kaynakta rakam hiç yoksa ne yaparsın?",
+        "Uzun bir tabloyu hızlıca nasıl kontrol edersin?"
+      ],
+      "redflags": [
+        "Kulağa mantıklı geldiği için bir rakamı kabul eder.",
+        "Modelin boşluğu hafızasından doldurabileceğini bilmez."
+      ]
+    },
+    {
+      "q": "Bir meslektaşın 40 sekmeli bir çalışma kitabını sohbete yapıştırıp özet istiyor. İlk ne yaparsın?",
+      "level": "junior",
+      "listening": "Aday isteği yapmadan önce materyali daraltır ve hangi sekmelerin yanıltabileceğini bilir.",
+      "answer": "Yapıştırmayı durdurup hangi sekmelerin soruyu yanıtladığına karar veririm. Çoğu çalışma kitabında taslaklar, test sekmeleri ve aynı tablonun eski sürümleri bulunur; her biri özeti yanıltabilir. Yalnızca soruya gereken sekmeleri tutar ve mesajda adlarını yazarım ki model nereye bakacağını bilsin. Gizli sekmeleri de kontrol ederim, çünkü gözden kaçmaları kolaydır ve bir rakamın eski sürümünü tutabilirler. İki sekme aynı ölçüyü farklı sayılarla gösteriyorsa, özet istemeden önce modele hangisinin güncel olduğunu söylerim. Sonra özetin rakamlarını sohbetteki kopyaya değil, bu sekmelere göre kontrol ederim.",
+      "followups": [
+        "Gizli sekmeleri hızlıca nasıl bulursun?",
+        "İki sekme çelişiyor ve hangisinin doğru olduğunu bilmiyorsan ne yaparsın?"
+      ],
+      "redflags": [
+        "Daha fazla materyal daha güvenli görünür diye her sekmeyi yapıştırır.",
+        "Hangi sekmenin güncel olduğunu bilmeden özetler."
+      ]
+    }
+  ]
+}

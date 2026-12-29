@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir görevin gerçekte hangi veriye ihtiyaç duyduğunu kontrol edersin, bir araç görmeden önce tanımlayıcıları kaldırırsın ve kaynağını adlandıramadığın hiçbir çıktıyı serbest bırakmazsın.",
+    "know": [
+      "Bir kayıt dosyası çoğu zaman mektuplarda, e-postalarda ve notlarda başkalarının bilgilerini içerir. Bir araca hiçbir şey vermeden önce her belgeyi üçüncü kişi adları ve numaralar için kontrol et.",
+      "Adları çıkarmak kimliği ortadan kaldırmaz. Küçük bir kasabadaki nadir bir iş unvanı ve bir sokak adı, tek bir kişiye işaret edebilir; bu yüzden her alanı tek tek değil, alanların birleşimini kontrol et.",
+      "Bir belgeye sahip olmak, onu başka yere gönderme hakkı vermez. Yapıştırmadan önce malzemenin kime ait olduğunu ve şartlarının bu kullanıma izin verip vermediğini kontrol et.",
+      "Bir toplantı özeti, kimsenin almadığı bir kararı yazabilir. Özeti dağıtmadan önce her kararı toplantı tutanağıyla karşılaştır.",
+      "AI'ın yazdığı metni kendi dosyasında ya da bölümünde, öyle etiketlenmiş olarak tut. Sonraki bir okuyucu, hangi sözcükleri bir kişinin yazdığını ve hangilerini bir aracın ürettiğini ayırt edebilmeli."
+    ],
+    "task": "Bir belediye kayıt biriminde çalışıyorsun. Bir sakin dosyasının bir kopyasını istiyor; dosyada diğer sakinlerin ve memurların mektupları var. Dosya sorumlusu için bir özet taslağı hazırlamak üzere onaylı çalışma alanı asistanını kullanabilirsin. Asistan hiçbir şeyi görmeden önce ne yaparsın?",
+    "strong": "Politikayı kontrol eder, bu tür dosya için onaylı çalışma alanının izinli olduğunu doğrularım. Sonra hiçbir şey yapıştırılmadan önce diğer sakinlerin adlarını ve iletişim bilgilerini, memurların doğrudan numaralarını çıkarırım. Bir kişiyi bir olgular kombinasyonundan, örneğin bir sokak ve bir iş unvanından tanımlayabilecek her ayrıntıyı da çıkarırım. Asistana belgelerin veri olduğunu söylerim ve yalnızca dosyanın sakinin kendi davası hakkında ne söylediğinin bir özetini isterim. Özet dosya sorumlusuna gitmeden önce, arkada kalmış her adı ve belgelerde olmayan her olguyu kontrol ederim.",
+    "trap": "Zamandan kazanmak için tüm dosyayı asistana yapıştırmak, sonra adları özetten çıkarmak."
+  },
+  "mid": {
+    "bar": "Bir AI iş akışının hangi veri sınıflarını ve hangi eylemleri kullanabileceğine karar verirsin; iş akışındaki her aracın dokunduğu veri için neden izinli olduğunu söyleyebilirsin.",
+    "know": [
+      "Her iş akışına genel, dahili, kişisel ya da kısıtlı gibi bir veri sınıfı ver. Sınıf hangi araçları kullanabileceğini belirler; böylece kimse bir aracın adından tahmin yürütmek zorunda kalmaz.",
+      "Maskelemeni bir örnek üzerinde test et. Maskelenmiş metnin imzalarda, altbilgilerde ve alıntılanan yanıtlarda gizli kalanlar da dahil olmak üzere, ad, numara ya da adres içermediğini doğrula.",
+      "Girdileri olduğu kadar çıktıları da sınırla. Paylaşılan bir klasöre yazan bir iş akışı, sonuçları herkes okumadan önce gözden geçirildiği bir yere yazmalıdır.",
+      "Her iş akışını kimin onayladığını, hangi veri sınıfını işlediğini ve bir gözden geçirme tarihini kaydet. Gözden geçirme tarihi olmayan bir onay, kimse karar vermeden kalıcı hâle gelme eğilimindedir.",
+      "Bir araç veri koşullarını değiştirdiğinde, onu kullanan her iş akışını gözden geçir. Koşul değişikliği yalnızca satıcının bülteni için değil, risk kaydın için bir olaydır."
+    ],
+    "task": "Bir kamu kurumunun İK ekibi, personelin maaş ve izin sorularına yanıt taslağı yazan bir AI iş akışı istiyor. Sorgular kişisel ayrıntılar içeriyor ve İK politika metni bütün personelle paylaşılıyor. İş akışı için veri kurallarını ve onayları tasarla.",
+    "strong": "Sorguları kişisel, politika metnini dahili sınıflandırırım. Taslak aracı politika metni için izinli; sorgular için yalnızca onaylı çalışma alanında. İş akışı politikayı güncel kaynağından okur, böylece eski bir kopya kullanılamaz ve yalnızca dayandığı maddeyi alıntılayan bir yanıt taslağı döndürebilir. Taslak başlamadan önce kişisel ayrıntılar çıkarılır. Yanıt gönderilmeden önce bir kişi her rakamı bordro kaydıyla karşılaştırır. İK direktörü iş akışını bir gözden geçirme tarihiyle onaylar; kayıt her sorgunun veri sınıfını ve onaylayanı kaydeder, ama sorgu metnini kaydetmez.",
+    "trap": "İş akışının cevapların eksiksiz olması için tüm personel gelen kutusunu okumasına izin vermek ve onaylı aracı bunun yeterli koruması saymak."
+  },
+  "senior": {
+    "bar": "Bir kurumun AI araçlarına hangi veriyi verebileceğine, bu araçların neyi geri döndürebileceğine, her kullanım durumunu kimin onayladığına ve bir tedarikçi koşullarını değiştirdiğinde ne olacağına karar verirsin.",
+    "know": [
+      "Bir aracın neyi alabileceği kadar neyi geri döndürebileceğini de kontrol et. Tüm bir kaydı alıntılayan bir yanıt, talep edenin görmeye yetkisi olmayan verileri açığa çıkarabilir.",
+      "Neyin, hangi araca ve kim tarafından gönderildiğinin bir kaydını tut. Kaydın kendisi hassas veriyi taşıdığı için kaydı kimin okuyabileceğini sınırla.",
+      "Her tedarikçiden alt işleyenlerinin listesini ve verileri işledikleri yerleri iste; cevabı dosyada tut. Hiçbir alt işleyeni adlandırmayan bir sözleşme, bu soruyu henüz yanıtlamamıştır.",
+      "Veri ihlali planında, bir AI aracının işlediği veri açığa çıktığında ilk aranacak kişiyi adlandır. Bir ad olmadan ilk saatler, aracın kime ait olduğunu bulmakla geçer.",
+      "Her kullanım durumu için veri kategorilerini, amacını ve onaylayanını listeleyen bir kayıt tut. Kaydın kapsamadığı bir araç, satıcısı ne derse desin kişisel veri için onaylı değildir."
+    ],
+    "task": "Bölge belediyesi, vaka görevlilerinin mektup taslaklamak için bir AI asistanını dosyalara erişimle kullanmasını istiyor. Bazı dosyalar sosyal hizmet ve konut kayıtları içeriyor. Veri koruma lideri, aracın hangi verileri alabileceğine, neyi geri döndürebileceğine ve her kullanımı kimin onaylayacağına karar istiyor.",
+    "strong": "Kullanım durumlarının bir kaydıyla başlardım. Her kayıt veri kategorilerini, amacı ve onaylı hesabın belediyenin veri koşullarını karşılayıp karşılamadığını adlandırır. Sosyal hizmet kayıtları gibi hassas kategoriler, belirli bir kullanım durumunun tamamlanmış bir etki değerlendirmesi ve adlandırılmış bir onaylayanı olmadıkça dışarıda kalır. Araç yalnızca taslak döndürür, asla kayıt kopyası döndürmez. Her mektup, belediyeden çıkmadan önce vaka uzmanı tarafından okunur ve imzalanır. Her çeyrek kaç taslakta gerekmeyen veri olduğunu ve kaç istisna verildiğini ölçerim. Örnekte sızıntı görülürse, nedeni düzelene kadar o kullanım durumu askıya alınır.",
+    "trap": "Vaka uzmanları eğitildiği için aracı her vaka dosyasında serbest bırakmak ve eğitimi kontrol saymak."
+  },
+  "questions": [
+    {
+      "q": "Bir raporun AI'ın taslakladığı bir bölümünün neden etikete ihtiyacı var ve etiket ne söylemeli?",
+      "level": "junior",
+      "listening": "Etiketi bir formalite değil, okuyucuya karşı bir hesap verebilirlik olarak görürsün.",
+      "answer": "Etiket, okuyucuya hangi sözcükleri bir kişinin yazdığını ve hangilerini bir aracın ürettiğini söyler; böylece kendi muhakemesini nereye uygulayacağını bilir. Etiket olmazsa okuyucu, bir meslektaş kontrol etmiş gibi bir makinenin cümlesine güvenebilir. Müşteriye ya da kamuya dönük materyal için birçok politika açıklamayı şart koşar; bu yüzden etiket uyulması gereken bir kural da olabilir. Onu açık biçimde yazardım, örneğin 'AI aracıyla taslaklandı, yazar tarafından kontrol edildi', ve hangi bölümleri kapsadığını söylerdim. İddiaları ben kontrol ettiysem bunu söylerim, çünkü okuyucu metnin arkasında kimin durduğunu bilmek ister. Etiket zayıf bir cümleyi kabul edilebilir yapmaz. Sadece kökeni görünür kılar.",
+      "followups": [
+        "Taslağın büyük bölümünü bir kişi yeniden yazdıysa etiket ne söylemeli?",
+        "Paylaşılan bir belgede etiketi nereye koyardın?"
+      ],
+      "redflags": [
+        "Belgeyi daha temiz göstermek için etiketi kaldırır.",
+        "Etiketin kontrol edilmemiş bir iddiayı mazur gösterdiğini düşünür."
+      ]
+    },
+    {
+      "q": "Bir tedarikçi, prompt'larını modelini geliştirmek için saklamasına izin verirsen daha ucuz bir AI hizmeti sunuyor. Ne karar verirsin?",
+      "level": "senior",
+      "listening": "Fiyata göre değil, prompt'ların neyi içerdiğine ve sözleşmenin neye izin verdiğine göre karar verirsin.",
+      "answer": "Varsayılan olarak kabul etmem. Önce prompt'ların ne içerdiğini kontrol ederim. Müşteri ya da personel verisi içeriyorsa tedarikçinin bunları yeniden kullanması bir ifşa kararıdır ve veri koruma lideri onaylamalıdır. Prompt'lar genel nitelikteyse risk daha küçüktür, ama yine de bilgi birikimimiz ile ilgili bir karardır. Sözleşmeyi, tedarikçinin veriyle ne yapabileceği, ne kadar sakladığı ve devre dışı kalma seçeneğinin şartlara yazılıp yazılmadığı açısından okurum. Bedeli maliyettir. Daha düşük bir fiyat, sonradan gelecek bir ihlali karşılamayabilir; bu yüzden toplam riski tasarruf ile karşılaştırırım. Tedarikçi yazılı ve uygulanabilir bir sınır veremezse daha pahalı seçeneği seçerim.",
+      "followups": [
+        "Tedarikçiye yazılı olarak ne sorardın?",
+        "Kurumunda kararı kimin imzalaması gerekir?"
+      ],
+      "redflags": [
+        "Tasarruf büyük diye kabul eder.",
+        "Veri kullanımına dair sözlü bir güvenceyi kabul eder."
+      ]
+    }
+  ]
+}

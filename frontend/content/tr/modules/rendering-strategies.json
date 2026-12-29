@@ -1,0 +1,237 @@
+{
+  "id": "rendering-strategies",
+  "summary": "CSR, SSR, statik üretim, incremental regeneration, streaming, Server Component'ler, hydration uyuşmazlıkları, island'lar ve route başına nasıl seçileceği.",
+  "signal": "Rendering modunu route başına, içeriğin ne sıklıkla değiştiğine ve kimin gördüğüne göre seçersin. Her seçimin tazelik ödününü ve hydration maliyetini adlandırırsın.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Client-side rendering boş bir shell gönderir; içerik ancak JavaScript çalışıp verisini çektikten sonra görünür.",
+      "Statik üretim HTML'i build sırasında üretir; bu yüzden sayfa, son build'i ya da revalidation'ı kadar tazedir.",
+      "Streaming sayfayı parça parça gönderir; bir Suspense sınırı, yavaş bir bölümün diğerlerinden sonra gelmesini sağlar.",
+      "Server Component'ler sunucuda çalışır; kodları ve veri erişimleri tarayıcıya ulaşmaz.",
+      "Hydration uyuşmazlığı, sunucu ile ilk istemci render'ı aynı props için farklı çıktı ürettiğinde olur."
+    ],
+    "explain": [
+      "Sunucu render'ının ilk HTML'i neden o sayfadaki en yavaş isteğe bağımlı hale getirdiği.",
+      "Incremental regeneration'ın tazelik ile build maliyeti arasında ne zaman doğru ödün olduğu.",
+      "Kişisel yanıtlar sunucuda render edilse bile neden paylaşılan bir cache'te durmamalı.",
+      "Server ve client component'ler arasındaki sınırı nereye çizeceğin ve bu sınırdan neyin geçtiği."
+    ],
+    "lookup": [
+      "Her framework sürümünün tam cache ve revalidation seçenekleri.",
+      "Her React sürümündeki güncel hydration hata mesajları ve bunlardan kurtulma davranışı.",
+      "Hosting platformlarının listesi ve her birinin desteklediği cache özellikleri.",
+      "Bir island framework'ü için bundle boyutu araçları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Web'de rendering",
+      "why": "Makale, her modu aynı sayfa üzerinde karşılaştırır; mülakatçıların istediği karşılaştırma budur.",
+      "url": "https://web.dev/articles/rendering-on-the-web",
+      "source": "web.dev"
+    },
+    {
+      "topic": "Server Component'ler ve client sınırları",
+      "why": "Sınır, tarayıcıya neyin gönderileceğini belirler. Framework'ün kendi açıklamasını okumak tasarım sorusunu somutlaştırır.",
+      "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+      "source": "Next.js"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "CSR",
+      "meaning": "Client-side rendering: shell geldikten sonra tarayıcı sayfayı JavaScript ile oluşturur.",
+      "say": "Dashboard CSR'dir; çünkü giriş arkasında durur ve içindeki hiçbir şeyin indexlenmesi gerekmez."
+    },
+    {
+      "term": "SSR",
+      "meaning": "Server-side rendering: sunucu her istek için HTML'i üretir.",
+      "say": "Ürün sayfası SSR kullanır; fiyat ilk HTML'in içindedir, sonradan bir script ile eklenmez."
+    },
+    {
+      "term": "SSG",
+      "meaning": "Static site generation: HTML build sırasında üretilir ve dosya olarak sunulur.",
+      "say": "Landing sayfaları SSG'dir; bu yüzden CDN'den gelir ve hiçbir zaman veritabanını beklemez."
+    },
+    {
+      "term": "ISR",
+      "meaning": "Incremental static regeneration: statik bir sayfayı belli bir süre ya da açık bir olaydan sonra yeniden üretir.",
+      "say": "Katalog sayfaları ISR kullanır; bu yüzden fiyat değişikliği bir sonraki revalidation'dan sonra görünür."
+    },
+    {
+      "term": "streaming",
+      "meaning": "HTML'i parça parça göndermek; böylece sayfanın geri kalanı yavaş bir parçadan sonra gelebilir.",
+      "say": "Yorumları bir Suspense sınırının içine alırım; böylece ürün detayları yorumlar yüklenmeden önce görünür."
+    },
+    {
+      "term": "Server Component",
+      "meaning": "Yalnızca sunucuda render edilen ve tarayıcıya kendi kodunu göndermeyen bir component.",
+      "say": "Sipariş geçmişi bir Server Component'tir; bu yüzden veri erişimi asla istemciye gitmez."
+    },
+    {
+      "term": "hydration",
+      "meaning": "Sunucunun zaten render ettiği HTML'e event handler'ları ve state'i bağlamak.",
+      "say": "Sayfa erken görünür; ama hydration, handler'lar bağlanana kadar düğmeleri etkisiz tutar."
+    },
+    {
+      "term": "hydration mismatch",
+      "meaning": "Sunucu HTML'i ile ilk istemci render'ı arasındaki fark; React bunu bildirir ve yeniden render ederek kurtulur.",
+      "say": "Hydration uyuşmazlığına bir zaman damgası neden oldu; artık onu bir kez hesaplayıp prop olarak geçiyorum."
+    },
+    {
+      "term": "islands",
+      "meaning": "Ayrı ayrı hydrate olan küçük etkileşimli component'lerle statik HTML.",
+      "say": "Makalenin çoğu statiktir; bu yüzden island yaklaşımı arama kutusunu tek script olarak tutar."
+    },
+    {
+      "term": "revalidation",
+      "meaning": "Cache'lenmiş içeriği belirli bir süre sonra ya da bir kaynak değişiklik bildirdiğinde yenilemek.",
+      "say": "Fiyat değiştiğinde o ürün sayfası için revalidation tetiklerim; böylece eski pencere erken kapanır."
+    }
+  ],
+  "ai": {
+    "scenario": "Ürün kataloğu olan bir pazarlama sitesi tamamen client-rendered bir uygulama olarak yapılmış. Sayfaları telefonlarda içeriği geç gösteriyor, arama motorları yalnızca boş shell'i indeksliyor ve gösterilen fiyat zaman zaman veritabanının gerisinde kalıyor.",
+    "context": [
+      "Route listesi ve hangilerinin kişisel veri gösterdiği",
+      "İçeriğin ne sıklıkla değiştiği ve kimin düzenlediği",
+      "Mevcut framework ve sürümü, hosting kurulumu",
+      "Orta segment bir telefonda ilk içerik için sahip olduğun performans sayıları"
+    ],
+    "weak": "Kataloğum yavaş ve Google indekslemiyor. Ne kullanmalıyım?",
+    "strong": "Route başına rendering modu planlayan bir mühendis gibi davran. Her route'u kendi başına karara bağla ve her seçimi içeriğin değişim hızı ve kitlesiyle gerekçelendir.\n\nBağlam: Katalogda üç route türü var: herkese açık bir kategori sayfası, bir ürün sayfası ve sipariş geçmişi olan bir hesap sayfası. Fiyatlar günde birkaç kez değişiyor. Hesap sayfası kişiseldir. Mevcut build her route için client-rendered; orta segment telefonlarda ilk içerik geç geliyor. Route listesi ve framework sürümü aşağıda.\n\nGörevler:\n1. Her route türü için rendering modunu adlandır ve hangi içeriğin ziyaretçiye bağlı olduğunu belirt.\n2. Ürün sayfası için, bir fiyat değişikliğinin ziyaretçiye nasıl ulaştığını ve ziyaretçinin fiyatı ne kadar eski görebileceğini söyle.\n3. Hesap sayfası için kişisel verinin nerede cache'lenebileceğini ve nerede cache'lenemeyeceğini söyle.\n4. Trafik ya da maliyet gibi bu bilgiyle karara bağlanamayan şeyleri listele.\n\nKısıtlar: Mevcut framework içinde kal ve yeni bir hosting platformu önerme.\nÇıktı: Route, mod, gerekçe ve tazelik sütunlu bir tablo; ardından her görev için kısa notlar.",
+    "why": [
+      "Ziyaretçiye bağımlılığı istemek, her route'un kendi gerçeklerine göre karar vermesini zorlar.",
+      "Fiyat değişikliğinin ziyaretçiye nasıl ulaştığını sormak, tazelik ödününü açık hale getirir.",
+      "Kişisel route için cache sorusu, paylaşılan bir cache üzerinden sızıntıya karşı korur.",
+      "Neyin karara bağlanamayacağını sormak, modelin trafik ya da maliyet rakamları uydurmasını engeller."
+    ],
+    "checks": [
+      "Route'ları listeledin mi ve hangilerinin kişisel veri gösterdiğini söyledin mi?",
+      "İçeriğin ne sıklıkla değiştiğini belirttin mi?",
+      "Framework'ü ve sürümünü verdin mi?",
+      "Her route için bir tazelik açıklaması istedin mi?",
+      "Kişisel verinin nerede cache'lenmemesi gerektiğini sordun mu?",
+      "Verilen bilgiden neyin karara bağlanamayacağını sordun mu?"
+    ],
+    "verify": [
+      "Her route'u session cookie'li ve cookie'siz getir; kişisel içeriğin yalnızca özel yanıtta göründüğünü doğrula.",
+      "CDN'deki her route'un cache header'larını kontrol et; kişisel route'un paylaşılan bir cache'te saklanmadığını doğrula.",
+      "Kaynakta bir fiyatı değiştir ve herkese açık sayfanın bunu göstermesinin ne kadar sürdüğünü ölç.",
+      "Değişiklikten önce ve sonra, kısıtlanmış orta segment bir profilde ilk içeriği kaydet."
+    ],
+    "human": [
+      "Bir müşteriyi yanıltmadan önce fiyatın ne kadar eski olabileceği; bu bir iş ve hukuk sorusudur.",
+      "Pazarlama ekibinin her katalog değişikliği için bir rebuild'i kabul edip edemeyeceği.",
+      "Sunucu render'ının hosting maliyetinin beklenen trafik için kabul edilebilir olup olmadığı."
+    ]
+  },
+  "find": [
+    {
+      "need": "Her rendering modunun neye mal olduğu ve ne verdiği",
+      "how": "Rendering makalesini oku, sonra kendi sitendeki her route'u değişim hızına ve kitlesine uyan modla işaretle.",
+      "url": "https://web.dev/articles/rendering-on-the-web",
+      "source": "web.dev"
+    },
+    {
+      "need": "Bir Server Component'in yalnızca istemciye özgü bir API'yi nerede kullanabileceği",
+      "how": "Framework'ün server ve client component sayfasını oku; bir hook eklemeden önce her component'in import'larını kontrol et.",
+      "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+      "source": "Next.js"
+    },
+    {
+      "need": "Hydration uyuşmazlığına ne neden olur ve nasıl düzeltilir",
+      "how": "Hydration için React referansını oku, sonra bir geliştirme build'inde bir zaman damgasıyla uyuşmazlığı yeniden üret.",
+      "url": "https://react.dev/reference/react-dom/client/hydrateRoot",
+      "source": "React"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Haftada bir değişen herkese açık bir makale için hangi rendering modunu seçersin?",
+      "level": "junior",
+      "listening": "Modu değişim hızına ve kitleye göre eşleştirirsin.",
+      "answer": "Statik üretim kullanırdım ve makale değiştiğinde sayfayı revalidate ederdim. İçerik herkes için aynıdır; bu yüzden istek başına hesaplanacak kişisel bir şey yoktur. CDN'deki statik bir dosya hızlı sunulur, istek anında veritabanına bağlı değildir ve arama motorları tarafından tamamen görülebilir. Ödün şu: Bir düzenleme ancak bir rebuild ya da revalidation'dan sonra yansır. Haftalık bir değişiklik için bu gecikme kabul edilebilir. Editörlerin bir düzenlemenin saniyeler içinde görünmesi gerekseydi, siteyi yeniden build etmek yerine istek üzerine revalidation'a bakardım.",
+      "followups": [
+        "Revalidation'ı ne tetikler?",
+        "Bir yorum bölümü seçimi nasıl değiştirir?"
+      ],
+      "redflags": [
+        "Herkese açık bir makale için client-side rendering seçer",
+        "Hiç değişmeyen içerik için server rendering kullanır"
+      ]
+    },
+    {
+      "q": "Hydration uyuşmazlığı nedir ve neden olur?",
+      "level": "mid",
+      "listening": "Sunucu ile ilk istemci render'ının eşleşmesi gerektiğini bilirsin.",
+      "answer": "Hydration uyuşmazlığı, sunucunun gönderdiği HTML'in, aynı props ile istemcinin ilk kez render ettiğinden farklı olması demektir. React bunu bildirir ve istemcide yeniden render ederek kurtulur; bu da o bölüm için sunucu HTML'inin faydasını boşa çıkarır. Tipik nedenler, mevcut zaman ya da rastgele bir id gibi render'lar arasında değişen değerler ve ilk render sırasında window ya da localStorage'a bağlı dallanmalardır. Bunu, bu tür değerleri bir kez hesaplayıp aşağı geçirerek ya da onları yalnızca mount'tan sonra bir effect'te render ederek düzeltirim. Ödün şu: İlk boyama, o bölüm için boş bir placeholder gösterebilir.",
+      "followups": [
+        "Rastgele bir id neden uyuşmazlığa yol açar?",
+        "Bir placeholder, layout kararlılığına ne maliyet getirir?"
+      ],
+      "redflags": [
+        "Bunu yok sayılabilecek bir uyarı olarak görür",
+        "Farkı ağa bağlar"
+      ]
+    },
+    {
+      "q": "Bir ürün sayfası, herhangi bir HTML göndermeden önce yorumları için iki saniye bekliyor. Bunu nasıl düzeltirsin ve düzeltmenin maliyeti ne?",
+      "level": "senior",
+      "listening": "Streaming'in beklemeyi tüm sayfadan tek bir bölüme taşıdığını bilirsin.",
+      "answer": "Tüm sayfa bekler; çünkü sunucu ilk byte'ı göndermeden önce her şeyi render eder. Yorumları bir Suspense sınırına alır, sayfanın geri kalanını önce stream ederdim; yorumlar için bir fallback ile. Ürün detayları ve fiyat hemen görünür, yorumlar verisi geldiğinde dolar. Bedeli, tasarlanıp test edilmesi gereken bir yükleme durumu ve yorumlar göründüğünde layout kayması riskidir; bunu alanı önceden ayırarak engellerim. Ayrıca yorumların gerçekten sunucuda olması gerekip gerekmediğini, yoksa sayfa etkileşimli olduktan sonra yüklenip yüklenemeyeceğini de sorarım.",
+      "followups": [
+        "Yorumlar için alanı nasıl ayırırsın?",
+        "Yorumları bunun yerine istemcide çekmek ne zaman daha iyidir?"
+      ],
+      "redflags": [
+        "Beklemeden kaçınmak için tüm sayfayı client rendering'e taşır",
+        "Yükleme durumundan hiç bahsetmez"
+      ]
+    },
+    {
+      "q": "Kişisel yanıtlar sunucuda render edilse bile neden paylaşılan bir cache'te saklanmamalı?",
+      "level": "senior",
+      "listening": "Render'ın nerede olduğunu, yanıtın nerede saklanabileceğinden ayırırsın.",
+      "answer": "Render'ın yeri ile cache'in yeri farklı sorulardır. Bir sayfa her ziyaretçi için sunucuda render edilip yine de CDN gibi paylaşılan bir cache tarafından saklanabilir. Yanıt tek bir kişinin verisini içeriyorsa ve cache yalnızca URL'e göre anahtarlanıyorsa, o URL'i isteyen bir sonraki ziyaretçi ilk kişinin sayfasını alır. Bu bir veri sızıntısıdır. Çözüm, kişisel yanıtları private olarak işaretlemek ya da no-store göndermek ve gerektiği yerde cache key'ine oturumu eklemektir. Ödün, kişisel sayfalar için daha fazla origin yükü; bu doğru bedeldir. Kuralı, sayfayı iki oturumla isteyip cache durumunu karşılaştırarak doğrularım.",
+      "followups": [
+        "Hangi header bir yanıtı özel olarak işaretler?",
+        "Bunu bir sürümden önce staging'de nasıl test edersin?"
+      ],
+      "redflags": [
+        "Server rendering'in cache'in sızdırmayacağı anlamına geldiğini varsayar",
+        "İçeriğe bakmadan hız için her route'u cache'ler"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Rendering on the Web",
+      "url": "https://web.dev/articles/rendering-on-the-web",
+      "source": "web.dev",
+      "why": "Modları aynı örnek üzerinde karşılaştırır; böylece ödünler kolay görülür."
+    },
+    {
+      "kind": "docs",
+      "title": "Server and Client Components",
+      "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+      "source": "Next.js",
+      "why": "Server ve client sınırının nerede durduğunu ve her tarafın neyi kullanabileceğini gösterir."
+    },
+    {
+      "kind": "docs",
+      "title": "hydrateRoot",
+      "url": "https://react.dev/reference/react-dom/client/hydrateRoot",
+      "source": "React",
+      "why": "Hydration referansı; işaretleme eşleşmediğinde ne olduğu dahil."
+    },
+    {
+      "kind": "docs",
+      "title": "HTTP caching",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+      "source": "MDN",
+      "why": "CDN'in ve tarayıcının birlikte uyduğu header kuralları; kişisel sayfaların özel kalması için gerekli."
+    }
+  ]
+}

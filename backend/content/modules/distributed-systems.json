@@ -1,0 +1,242 @@
+{
+  "id": "distributed-systems",
+  "summary": "Partial failure, CAP stated correctly, consistency models, replication lag, partitioning, consensus, sagas and fencing tokens.",
+  "signal": "You start from what the caller cannot know after a timeout. You name the consistency each read needs, and you protect locks and leaders with fencing, not with hope.",
+  "minutes": 60,
+  "depth": {
+    "cold": [
+      "A timed-out request may have failed, succeeded, or still be running; the caller cannot tell which from the timeout alone.",
+      "CAP applies during a network partition: the system must trade availability against consistency for the affected operations.",
+      "Linearizability means each operation appears to take effect at one instant between its start and its end.",
+      "A majority of nodes tolerates a minority of failures: three nodes survive one failure, five survive two.",
+      "A fencing token that increases with each lock grant lets storage reject a write from a holder whose lease has expired."
+    ],
+    "explain": [
+      "Why an idempotency key or a status query must precede any retry of a non-idempotent call.",
+      "How replication lag produces stale reads, and how read-your-writes routing removes the symptom for one user.",
+      "Why hash mod N resharding moves most keys, and how consistent hashing limits the movement.",
+      "Why a saga has no global rollback, and what its compensating steps must guarantee."
+    ],
+    "lookup": [
+      "The exact consistency guarantees of your database's replication modes and their settings.",
+      "The number of nodes and the quorum rules of your consensus system's version.",
+      "The default lease durations of your lock service.",
+      "The current definitions of consistency models in the Jepsen analyses."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "How to do distributed locking",
+      "why": "It explains why a lease alone is not a lock, and how a fencing token closes the gap.",
+      "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "source": "Martin Kleppmann"
+    },
+    {
+      "topic": "Consistency models",
+      "why": "Gives the exact definitions to use, so the interview answer names a model, not a feeling.",
+      "url": "https://jepsen.io/consistency",
+      "source": "Jepsen"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "partial failure",
+      "meaning": "A situation where some parts of a system fail while others keep working, so the caller cannot know the state.",
+      "say": "A timeout is a partial failure, so the retry must carry an idempotency key."
+    },
+    {
+      "term": "linearizability",
+      "meaning": "A strong consistency model where each operation appears to happen at one instant between its start and end.",
+      "say": "The balance read must be linearizable, or a user could spend money that is already gone."
+    },
+    {
+      "term": "eventual consistency",
+      "meaning": "A guarantee that replicas converge once writes stop, without a bound on how stale a read can be.",
+      "say": "The follower counts are eventually consistent, which is fine for a display of likes."
+    },
+    {
+      "term": "replication lag",
+      "meaning": "The delay between a write on the leader and its appearance on a follower.",
+      "say": "Reads after a save go to the leader for a short window, because of replication lag."
+    },
+    {
+      "term": "quorum",
+      "meaning": "The minimum number of replicas that must agree for a read or write to count.",
+      "say": "With three replicas and two-of-three writes, every read quorum overlaps the latest write."
+    },
+    {
+      "term": "consensus",
+      "meaning": "An agreement protocol, such as Raft or Paxos, by which a majority commits one ordered log.",
+      "say": "Leader election runs through consensus, so two nodes cannot both claim leadership."
+    },
+    {
+      "term": "split brain",
+      "meaning": "A failure where two parts of a cluster each believe they are the active leader and accept writes.",
+      "say": "A majority rule prevents split brain, because the minority side stops accepting writes."
+    },
+    {
+      "term": "fencing token",
+      "meaning": "A monotonic number issued with a lock, which the protected resource uses to reject stale holders.",
+      "say": "The storage rejects any write with a token lower than the last one it accepted."
+    },
+    {
+      "term": "saga",
+      "meaning": "A sequence of local transactions, each with a compensating action, that replaces a global transaction.",
+      "say": "The order saga reserves stock, charges the card, and compensates the reservation if shipping fails."
+    },
+    {
+      "term": "two-phase commit",
+      "meaning": "A protocol where a coordinator asks participants to prepare and then commits or aborts them together.",
+      "say": "Two-phase commit blocks if the coordinator fails after prepare, so we avoid it across services."
+    },
+    {
+      "term": "consistent hashing",
+      "meaning": "A way to assign keys to nodes so that adding or removing a node moves only a fraction of the keys.",
+      "say": "Consistent hashing means adding a node moves about one share of the keys, not most of them."
+    }
+  ],
+  "ai": {
+    "scenario": "A background job must run once per invoice, across three worker instances. The team proposes a lock in Redis with a 30-second lease. You want the assistant to review the design for correctness.",
+    "context": [
+      "The job, its side effects, and whether a repeat is harmful",
+      "The lock service, its lease duration and how it grants a lock",
+      "The storage the job writes to, and whether it can check a token",
+      "The longest pause a worker can have, such as a garbage collection or a slow call"
+    ],
+    "weak": "Is a Redis lock with a 30 second lease good for running a job once?",
+    "strong": "Act as a reviewer of a distributed locking design. Judge correctness, not speed.\n\nJob: charge-invoice, one run per invoice, three worker instances. Side effect: a card charge that must not repeat.\nLock: Redis SET key token NX PX 30000, released with a compare-and-delete. The charge is written to PostgreSQL.\nThe longest observed worker pause is 12 seconds during a garbage collection; a slow call can add 20 seconds.\n\nTasks:\n1. Describe the sequence in which two workers both run the charge. Quote the lines that allow it.\n2. Say whether the lock alone can prevent a duplicate charge, and why, using the pause figures.\n3. Propose a fix that works without trusting clocks. Name the token, where it is issued, and where it is checked.\n4. Name the database constraint or conditional write that makes the charge itself idempotent, and the key it uses.\n5. State which part of the design still depends on an assumption, and name it.\n\nConstraints: no new service, keep the Redis lock for speed only if it stays.\nIf a claim depends on Redis failover behaviour that I have not shown, say so and name the setting to check.",
+    "why": [
+      "Quoting the lock and the pause figures forces the model to test the design against real numbers.",
+      "Asking for a fix without clocks rejects the common answer that is wrong under pauses.",
+      "Requiring a database-level idempotency key puts the final guard where a duplicate can be refused.",
+      "Asking for the remaining assumption keeps the answer honest about what is still unproven."
+    ],
+    "checks": [
+      "Did you quote the lock command and its lease duration?",
+      "Did you give the observed pause and the slow call figures?",
+      "Did you ask whether the lock alone is sufficient?",
+      "Did you ask for a fix that does not rely on clocks?",
+      "Did you ask for the final guard in the storage layer?",
+      "Did you ask for the remaining assumption?"
+    ],
+    "verify": [
+      "Write a test that pauses the lock holder past its lease and confirms the second run is refused by the database.",
+      "Check that the charge table has a unique constraint on the invoice id and the attempt key, and that a duplicate insert fails.",
+      "Review the Redis documentation for your version on failover and the consequences for a lock.",
+      "Run the three-worker job against a fault injector that pauses one worker, and count the charges per invoice."
+    ],
+    "human": [
+      "Whether a rare duplicate charge is ever acceptable, which is a business and legal decision.",
+      "Which Redis failover behaviour the operations team accepts.",
+      "Whether to move the job to a single scheduled runner instead of a distributed lock."
+    ]
+  },
+  "find": [
+    {
+      "need": "What a lock lease does and does not guarantee",
+      "how": "Read the analysis of distributed locking and follow its example of a paused client.",
+      "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "source": "Martin Kleppmann"
+    },
+    {
+      "need": "The meaning of a consistency model in a named system",
+      "how": "Read the consistency glossary, then the analysis of the system you are asked about.",
+      "url": "https://jepsen.io/consistency",
+      "source": "Jepsen"
+    },
+    {
+      "need": "How a replicated database handles failover",
+      "how": "Read the replication and failover section of the database's own documentation for your version.",
+      "url": "https://www.postgresql.org/docs/current/high-availability.html",
+      "source": "PostgreSQL docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "A user saves a profile change and reloads the page. Sometimes the old value appears. What is happening, and how do you fix it?",
+      "level": "mid",
+      "listening": "You name replication lag and you fix the user's experience without making every read strong.",
+      "answer": "The write went to the leader, but the read went to a follower that has not yet applied it. That is replication lag, a normal property of asynchronous replication. Making every read go to the leader would remove the symptom, but it costs load and latency everywhere. A better fix is read-your-writes routing: after a user writes, their reads go to the leader for a short window, or until the follower reports that it has applied the write. Other users can keep reading from followers. The trade-off is that the routing must track state per user, and a window that is too short still shows the old value.",
+      "followups": [
+        "How do you know a follower has applied the write?",
+        "What if the window expires while the user is still on the page?"
+      ],
+      "redflags": [
+        "Says the database is broken",
+        "Sends every read to the leader with no limit"
+      ]
+    },
+    {
+      "q": "Why can a lock with an expiry still allow two workers to run the same job?",
+      "level": "senior",
+      "listening": "You know a paused holder can wake up after its lease has moved to someone else.",
+      "answer": "A lease expires after a fixed time, but the holder does not know that. A garbage collection pause, a slow network or a stalled process can keep the holder silent past the expiry. Another worker then takes the lock and does the work. When the first worker wakes, it still believes it holds the lock and writes. The lock service cannot stop that write. The fix is a fencing token: each grant carries a higher number, and the storage rejects a write with a lower token than one it has already accepted. The trade-off is that the storage must support the check, so a plain key-value write is not enough.",
+      "followups": [
+        "Does a Redis lock with a compare-and-delete release solve this?",
+        "Who issues the token, and how does it stay monotonic?"
+      ],
+      "redflags": [
+        "Says a longer lease fixes it",
+        "Relies on the holder checking its own lease before writing"
+      ]
+    },
+    {
+      "q": "Why can two-phase commit be a poor choice across microservices?",
+      "level": "mid",
+      "listening": "You name the blocking failure, not only the slowness.",
+      "answer": "Two-phase commit requires every participant to hold its locks after it votes to prepare, until the coordinator decides. If the coordinator fails at that point, the participants cannot decide alone, so they stay blocked and keep their locks. Across independent services, that means a failure in one team's coordinator can hold resources in several other systems. The protocol is also chatty and couples each service to the others' availability. For a business process across services, I would use a saga, where each step commits locally, and a failed step runs compensating actions. The trade-off is that the system is eventually consistent and compensations must be designed carefully.",
+      "followups": [
+        "What does a saga give up compared with a global transaction?",
+        "When is two-phase commit still reasonable?"
+      ],
+      "redflags": [
+        "Recommends it across services by default",
+        "Forgets the blocked participants"
+      ]
+    },
+    {
+      "q": "How do you explain CAP to a product manager who asks whether the system is CP or AP?",
+      "level": "senior",
+      "listening": "You restate the question in terms of operations and partitions, and avoid a slogan.",
+      "answer": "I would say CAP does not label a whole system once and for all. It describes what happens during a network partition: for an operation that must be consistent, the system may refuse it, and for one that must be available, the system may return a value that could be stale. So the honest question is which operations need which guarantee. A balance check might refuse during a partition, because a wrong answer costs money. A product view count might serve a stale value, because nobody is harmed. Outside a partition, the system can offer strong reads and writes, at a latency cost. The trade-off is that each operation needs its own decision and its own test.",
+      "followups": [
+        "How would you test the behaviour during a partition?",
+        "Where does latency fit in this picture?"
+      ],
+      "redflags": [
+        "Answers with a single label for the whole system",
+        "Says CAP means choose any two forever"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "How to do distributed locking",
+      "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "source": "Martin Kleppmann",
+      "why": "The clearest explanation of leases, fencing tokens and why timing assumptions matter."
+    },
+    {
+      "kind": "docs",
+      "title": "Consistency models",
+      "url": "https://jepsen.io/consistency",
+      "source": "Jepsen",
+      "why": "Precise, short definitions of the models interviewers name, with links to the analyses."
+    },
+    {
+      "kind": "docs",
+      "title": "High Availability, Load Balancing, and Replication",
+      "url": "https://www.postgresql.org/docs/current/high-availability.html",
+      "source": "PostgreSQL docs",
+      "why": "Shows how a real replicated database trades lag, durability and failover."
+    },
+    {
+      "kind": "book",
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann",
+      "why": "The chapters on replication, partitioning and consensus cover this module in depth."
+    }
+  ]
+}

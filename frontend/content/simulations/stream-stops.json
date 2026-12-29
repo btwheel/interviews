@@ -1,0 +1,104 @@
+{
+  "id": "stream-stops", "kind": "debug", "title": "The answer that breaks into odd characters", "level": "senior", "minutes": 25,
+  "from": "Lena, senior engineer", "modules": ["llm-interfaces", "browser-network"],
+  "brief": "Users see only the last words of an answer, some letters come out as odd characters, and the Stop button does nothing. The hook below reads the stream. Find the causes, then write the parser the stream needs.",
+  "files": [
+    {
+      "path": "useAnswer.ts", "lang": "ts",
+      "code": [
+        "import { useState } from 'react'",
+        "",
+        "export function useAnswer() {",
+        "  const [text, setText] = useState('')",
+        "  const [busy, setBusy] = useState(false)",
+        "",
+        "  async function ask(question: string) {",
+        "    setText('')",
+        "    setBusy(true)",
+        "    const response = await fetch('/api/answer', {",
+        "      method: 'POST',",
+        "      headers: { 'content-type': 'application/json' },",
+        "      body: JSON.stringify({ question }),",
+        "    })",
+        "    const reader = response.body!.getReader()",
+        "    for (;;) {",
+        "      const { done, value } = await reader.read()",
+        "      if (done) break",
+        "      const piece = new TextDecoder().decode(value)",
+        "      const delta = JSON.parse(piece.replace(/^data: /, '')).delta",
+        "      setText(text + delta)",
+        "    }",
+        "    setBusy(false)",
+        "  }",
+        "",
+        "  function stop() {",
+        "    setBusy(false)",
+        "  }",
+        "",
+        "  return { text, busy, ask, stop }",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "choose", "say": "Before the fix: which evidence would confirm that a split character is the cause of the odd text?",
+      "options": [
+        { "text": "Compare the broken answers with the model version that wrote them", "verdict": "bad", "why": "The model version does not change how the bytes arrive in the browser. The comparison cannot show the cause." },
+        { "text": "Log the raw bytes of one broken answer and look for a chunk that ends inside a character", "verdict": "best", "why": "If one chunk ends with the first bytes of a character and the next starts with the rest, the cause is proved." },
+        { "text": "Look at the server logs for errors on the answer endpoint", "verdict": "bad", "why": "The server sends valid text, and the damage happens in the browser. Server errors cannot show it." },
+        { "text": "Replay a slow connection in the browser and see whether the broken words appear", "verdict": "ok", "why": "It reproduces the symptom, which helps. It does not show which bytes were split, so it is weaker than the raw log." }
+      ]
+    },
+    {
+      "type": "find", "say": "Now the hook. Mark each line you would block or question, and say what the user sees when it runs.",
+      "issues": [
+        { "file": "useAnswer.ts", "at": "const piece = new TextDecoder().decode(value)", "severity": "major", "title": "A character split across two reads breaks", "why": "A read can end in the middle of a multi-byte character, such as an accented letter or an emoji. A new decoder for each read cannot join the two halves, so the user sees replacement characters.", "fix": "Create one `TextDecoder` before the loop and call `decode(value, { stream: true })` on every read." },
+        { "file": "useAnswer.ts", "at": "const delta = JSON.parse(", "severity": "blocker", "title": "One read is treated as one whole event", "why": "The server sends `data:` events, and a read can hold half of one or two of them. `JSON.parse` then throws, the loop stops reading, and `busy` stays on.", "fix": "Keep the text in a buffer and handle an event only when a blank line ends it. The next read continues the rest." },
+        { "file": "useAnswer.ts", "at": "setText(text + delta)", "severity": "major", "title": "Each update writes an old copy of the text", "why": "`text` is read from the render where `ask` was created, when the answer was still empty. Every update writes that old value plus the new piece, so the box shows only the last piece.", "fix": "Use the functional form: `setText((current) => current + delta)`." },
+        { "file": "useAnswer.ts", "at": "function stop() {", "severity": "blocker", "title": "Stop changes a flag that nothing reads", "why": "`stop` sets `busy` to false, and the loop never checks it. The request keeps running, the model can keep generating, and you may pay for text that nobody reads.", "fix": "Create an `AbortController` in `ask`, pass its signal to `fetch`, and call `abort()` from `stop`." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Write the parser that receives the text in order. Emit the text of each event once its blank line arrives, and keep the rest.", "file": "sse.ts", "exports": ["createParser"],
+      "starter": [
+        "export function createParser(onEvent: (text: string) => void) {",
+        "  return function push(chunk: string) {",
+        "    if (chunk.startsWith('data: ')) onEvent(chunk.slice(6).replace(/\\n\\n$/, ''))",
+        "  }",
+        "}"
+      ],
+      "solution": [
+        "export function createParser(onEvent: (text: string) => void) {",
+        "  let buffer = ''",
+        "  return function push(chunk: string) {",
+        "    buffer += chunk",
+        "    let end = buffer.indexOf('\\n\\n')",
+        "    while (end !== -1) {",
+        "      const event = buffer.slice(0, end)",
+        "      buffer = buffer.slice(end + 2)",
+        "      if (event.startsWith('data: ')) onEvent(event.slice(6))",
+        "      end = buffer.indexOf('\\n\\n')",
+        "    }",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        { "name": "An event split over two reads is joined", "code": "const out = []; const push = createParser((t) => out.push(t)); push('data: hel'); push('lo\\n\\n'); eq(out, ['hello'])" },
+        { "name": "Two events in one read are both emitted", "code": "const out = []; const push = createParser((t) => out.push(t)); push('data: a\\n\\ndata: b\\n\\n'); eq(out, ['a', 'b'])" },
+        { "name": "A blank line split over two reads still ends the event", "code": "const out = []; const push = createParser((t) => out.push(t)); push('data: a\\n'); eq(out, []); push('\\ndata: b\\n\\n'); eq(out, ['a', 'b'])" }
+      ],
+      "hints": ["Keep the text that has not ended yet, and join it to the next read.", "Look for the blank line in the whole buffer, not only in the new chunk."],
+      "note": "A read from the network is not a message. Only the blank line tells you that an event is complete, and it can arrive in any read."
+    },
+    {
+      "type": "answer", "say": "The stream fails halfway through an answer. What should the user see, and what do you tell the team?",
+      "points": ["Keeps the part already shown and says it stopped early", "Offers a clear retry that keeps the question", "Says that nothing shows as finished when it is not", "Says what changed in the hook and what is still open", "Names the one thing the team must still check"],
+      "model": "The user keeps the text that arrived, with a clear note that the answer stopped early, and a Try again button that keeps the question. Nothing should look finished when it is not. For the team: the hook now decodes with one decoder and handles only whole events, and Stop really aborts the request. The open point is whether the server bills the part it generated after a cut, so we check that with the provider before we promise anything to customers."
+    }
+  ],
+  "debrief": {
+    "strong": "Proves the split character with raw bytes before changing code, then fixes the decoder, the event boundary, the closure and the abort in that order.",
+    "weak": "Calls the decoder a bug without evidence, fixes only the visible symptom, or leaves Stop as a UI flag."
+  }
+}

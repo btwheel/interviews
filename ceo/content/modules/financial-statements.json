@@ -1,0 +1,125 @@
+{
+  "id": "financial-statements",
+  "summary": "Read profit, the balance sheet and cash together, and explain why profit is not cash.",
+  "signal": "The interviewer listens for whether you can connect the three statements and notice a cash problem inside a profitable year.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "The income statement covers a period. The balance sheet shows one day. The cash flow statement covers a period.",
+      "Assets equal liabilities plus equity, every time.",
+      "Under accrual accounting revenue is recorded when you deliver, not when you are paid.",
+      "Cash flow has three parts: operating, investing and financing.",
+      "Gross profit is revenue minus the cost of delivering what you sold."
+    ],
+    "explain": [
+      "Why a growing company can have profit and no cash.",
+      "How prepayments, unpaid invoices and stock change cash and profit differently.",
+      "What a falling gross margin with rising revenue can mean.",
+      "Why buying equipment does not reduce profit at once."
+    ],
+    "lookup": [
+      "The accounting standard your company must follow.",
+      "Depreciation periods allowed for tax.",
+      "The exact rules for recognising revenue in long contracts.",
+      "Tax rates and filing dates."
+    ]
+  },
+  "deepen": [
+    { "topic": "When revenue may be recorded", "why": "Early revenue is the most common way a report looks better than the business.", "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/", "source": "IFRS Foundation" },
+    { "topic": "The cash flow statement", "why": "It is the fastest check on whether profit turns into money.", "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/", "source": "IFRS Foundation" }
+  ],
+  "keywords": [
+    { "term": "income statement", "meaning": "Revenue, costs and profit over a period.", "say": "The income statement shows we made a profit, but not that we have the money." },
+    { "term": "balance sheet", "meaning": "What the company owns and owes on one date.", "say": "On the balance sheet, receivables grew faster than sales." },
+    { "term": "cash flow statement", "meaning": "Cash in and out, split into operating, investing and financing.", "say": "The cash flow statement shows operations used cash this year." },
+    { "term": "revenue recognition", "meaning": "The rule for when a sale counts as revenue.", "say": "Under revenue recognition, we count a yearly prepayment month by month." },
+    { "term": "gross margin", "meaning": "Gross profit as a share of revenue.", "say": "Gross margin fell from 40 to 34 percent, so delivery got more expensive." },
+    { "term": "operating profit", "meaning": "Profit after running costs, before interest and tax.", "say": "Operating profit is positive, but interest takes most of it." },
+    { "term": "accounts receivable", "meaning": "Money customers still owe you.", "say": "Accounts receivable is two months of sales, which is too much for us." },
+    { "term": "working capital", "meaning": "Current assets minus current debts, the money tied up in daily business.", "say": "Faster growth needs more working capital, so it can cost cash." },
+    { "term": "depreciation", "meaning": "Spreading the cost of an asset over the years you use it.", "say": "Depreciation lowers profit without any cash leaving this year." },
+    { "term": "equity", "meaning": "What would be left for owners after all debts.", "say": "Losses reduce equity, which lenders watch." },
+    { "term": "accrual", "meaning": "Recording income and costs when they happen, not when money moves.", "say": "We keep accrual accounts, so profit and bank balance differ." }
+  ],
+  "ai": {
+    "scenario": "Your accountant sends last year's three statements and you must explain the cash fall to your team.",
+    "context": [
+      "The three statements for this year and last year",
+      "What kind of business it is and how customers pay",
+      "Any one-off events in the year",
+      "What decision you need to take"
+    ],
+    "weak": "Analyse our financial statements.",
+    "strong": "Here are the income statement, balance sheet and cash flow statement for [this year] and [last year]: [paste]. We are a [print shop]; customers pay on [30 day] terms. I need to explain why cash fell although we made profit.\n\nFirst check that assets equal liabilities plus equity in both years and that the cash flow explains the change in cash. Report any mismatch before anything else.\nThen list the five largest movements, each with the line it comes from and a calculation I can repeat. Say what you cannot tell from these statements. Write at a level a new manager understands. Do not give tax or legal advice. I will check two calculations by hand.",
+    "why": [
+      "\"Check that the statements balance\" catches a wrong paste before analysis.",
+      "\"A calculation I can repeat\" keeps every number checkable.",
+      "\"Say what you cannot tell\" stops invented explanations.",
+      "\"Two calculations by hand\" gives you a real test."
+    ],
+    "checks": [
+      "Did you give both years?",
+      "Did you ask it to check that the sheet balances?",
+      "Did you say how customers pay?",
+      "Did you ask for the source line of each figure?",
+      "Did you ask what cannot be known?",
+      "Did you keep names and bank details out?"
+    ],
+    "verify": [
+      "Check assets against liabilities plus equity yourself.",
+      "Check that the cash change matches both balance sheets.",
+      "Recalculate the two largest movements.",
+      "Ask your accountant to confirm one unclear line."
+    ],
+    "human": [
+      "What the company will change about payment terms.",
+      "Which figures go outside the company.",
+      "Whether a result is acceptable for the owners."
+    ]
+  },
+  "find": [
+    { "need": "Where statements and risks sit in a public report", "how": "Read the sections of a 10-K.", "url": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k", "source": "Investor.gov" },
+    { "need": "Cash flow categories", "how": "Read the standard's summary.", "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/", "source": "IFRS Foundation" },
+    { "need": "Bookkeeping basics for a small business", "how": "Use a government guide, then an accountant.", "url": "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances", "source": "US Small Business Administration" }
+  ],
+  "questions": [
+    {
+      "q": "How can a company make a profit and run out of cash?",
+      "level": "junior",
+      "listening": "You name the timing effects and give an example.",
+      "answer": "Profit counts sales when we deliver, and cash counts money when it arrives. If customers pay after 60 days, I pay staff and suppliers before I receive the money. Stock does the same: I pay for paper or parts now and sell later. Buying equipment takes cash at once, while the cost reaches profit over several years. Loan repayments also take cash and are not an expense. So a shop can show 50,000 profit and still have less cash than in January. That is why I look at cash from operations and unpaid invoices every week, not only at profit.",
+      "followups": ["What would you change first to fix it?", "Which report would show it?"],
+      "redflags": ["Says profit and cash are the same", "Cannot give one cause"]
+    },
+    {
+      "q": "What do you look at first in a set of statements?",
+      "level": "mid",
+      "listening": "You have an order and reasons, and you compare years.",
+      "answer": "I compare this year with last year. First, cash from operations against profit, because a large gap needs an explanation. Second, receivables and stock against revenue, to see if money is getting stuck. Third, gross margin, because a fall can mean prices dropped or delivery costs rose. Fourth, debt due within a year against the cash we hold. Then I read the notes for one-off items. The trade-off is depth against time: these checks take an hour and find most problems, but they do not replace an audit. If something looks odd, I ask for the detail behind the line before I make a claim.",
+      "followups": ["What would a fall in gross margin tell you?", "What do the notes add?"],
+      "redflags": ["Looks only at revenue growth", "Draws conclusions from one year"]
+    },
+    {
+      "q": "A customer pays for a year in advance. How do you treat it?",
+      "level": "mid",
+      "listening": "You know the difference between cash received and revenue earned.",
+      "answer": "The money is in the bank, so cash goes up now. But we have not earned it yet, so it is not revenue. On the balance sheet it sits as a debt to the customer, often called deferred revenue, and each month we move one twelfth into revenue as we deliver. This matters because a month full of prepayments can look very profitable and very safe when in fact we still owe the work and the cost of doing it. I would plan cash on the real receipts and plan profit on the earned part. If refunds are possible, I keep a reserve for them, because the debt is real.",
+      "followups": ["What happens if they cancel after three months?", "How does it affect your runway?"],
+      "redflags": ["Counts it all as revenue on day one", "Treats prepayments as free money"]
+    },
+    {
+      "q": "Revenue grew 30 percent and operating profit fell. What do you check?",
+      "level": "senior",
+      "listening": "You split the change into price, mix, delivery cost and running cost.",
+      "answer": "I break the change into parts. Did gross margin fall, and if so, is it price cuts, a shift to low margin products, or delivery cost that rose with volume? Then running costs: new hires ahead of revenue, marketing, or one-off items. I compare each with plan and with the prior year, per month, to see whether it is a step or a slope. I also check that revenue is recognised correctly, because early recognition makes growth look better than it is. The trade-off is that growth can be worth a short profit fall if each new customer pays back. So I check the payback by customer group before I decide to slow down.",
+      "followups": ["How would you present this to the board?", "When is falling profit acceptable?"],
+      "redflags": ["Blames the market without data", "Ignores gross margin"]
+    }
+  ],
+  "resources": [
+    { "kind": "docs", "title": "How to Read a 10-K", "url": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k", "source": "Investor.gov", "why": "Shows where a public company explains its results and risks." },
+    { "kind": "docs", "title": "IAS 7 Statement of Cash Flows", "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/", "source": "IFRS Foundation", "why": "The official split of cash into three activities." },
+    { "kind": "video", "title": "Understanding & Reading Financial Statements", "url": "https://www.youtube.com/watch?v=mnJDA3YXL9g", "source": "Corporate Finance Institute", "why": "A short walk through the three statements." },
+    { "kind": "docs", "title": "Manage your finances", "url": "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances", "source": "US Small Business Administration", "why": "Practical basics for a small owner, including cash and accrual methods." }
+  ]
+}

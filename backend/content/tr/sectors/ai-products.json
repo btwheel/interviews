@@ -1,0 +1,331 @@
+{
+  "id": "ai-products",
+  "title": "AI ürünleri",
+  "summary": "Model çağrıları, retrieval, değerlendirme ve kiracı başına maliyet. Model yavaş ve ücretli bir bağımlılık. Ürünün güvenli ve uygun fiyatlı olup olmadığını kota, erişim kontrolü ve hata yönetimi belirler.",
+  "different": [
+    {
+      "what": "Her model çağrısı yavaş ve ücretli",
+      "code": "Bir çağrı saniyeler sürebilir ve gerçek para tutar. Çağrıdan önce bir timeout, istek başına bir token bütçesi ve kiracı başına bir kota koy. Göndermeden önce girdi token'larını say ve gerçek kullanımı yanıttan kaydet, çünkü tahmin ile fatura farklı olabilir."
+    },
+    {
+      "what": "Retrieval sıralamadan önce filtreler",
+      "code": "İzin filtresi, en iyi sonuçlar alınmadan önce arama sorgusunun içinde çalışır. Çağıranın okuyamayacağı bir belge hiçbir zaman prompt'a girmemeli, çünkü model onu cevabında çağırana tekrarlayabilir."
+    },
+    {
+      "what": "Prompt'lar kod gibidir ve sürümlenmesi gerekir",
+      "code": "Her prompt şablonunun bir sürümü var ve her kaydedilen çıktı bu sürümü saklar. Prompt değişikliği yayından önce değerlendirme setini çalıştırır, geri alma ise kod değişikliği olmadan bilinen bir sürümü geri getirir."
+    },
+    {
+      "what": "Model bir eylem isteyebilir",
+      "code": "Bir tool çağrısı bir istektir. Sunucu argümanları bir şemaya göre doğrular, çağıranın iznini kontrol eder ve kararı kaydeder. Retrieval'dan gelen metin tek başına hiçbir zaman bir tool'u tetiklemez."
+    },
+    {
+      "what": "Sağlayıcılar kendi yollarıyla hata verir",
+      "code": "Rate limit'ler, aşırı yük yanıtları, kesilmiş çıktı ve değişen model sürümleri olur. Yalnızca sağlayıcının yeniden denemesi güvenli diye işaretlediği hataları yeniden dene, yedek modele yalnızca onaylı bir listeden geç ve gerçekte hangi modelin yanıt verdiğini kaydet."
+    },
+    {
+      "what": "Maliyet, müşteri başına bir sayıdır",
+      "code": "Fatura prompt'a, getirilen bağlama ve çıktının uzunluğuna bağlıdır. Token'ları kiracı, özellik ve model bazında izle, bütçeyi gelecek ay okunan bir rapor yerine gateway'de uygula."
+    }
+  ],
+  "rules": [
+    {
+      "name": "Artificial Intelligence Act, Regulation (EU) 2024/1689, Article 50",
+      "region": "Avrupa Birliği",
+      "changes": "2 Ağustos 2026'dan itibaren bir chatbot, bağlamdan açık değilse insanlara bir AI ile konuştuklarını söylemeli. Gerçek insanları, nesneleri ya da yerleri taklit eden ses, görsel ya da video bir açıklama gerektirir. Üretilen içeriğin ayrıca makine tarafından okunabilir bir işareti olmalı. Piyasada zaten bulunan sistemler için bu tarih 2 Aralık 2026. Regulation (EU) 2026/1744, Temmuz 2026'da Act'i değiştirdi, bu yüzden konsolide metni oku. Backend, her üretilen çıktıyla birlikte açıklama bayrağını ve işaretleme meta verisini saklar.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "source": "EUR-Lex"
+    },
+    {
+      "name": "General Data Protection Regulation, Regulation (EU) 2016/679, Article 22",
+      "region": "Avrupa Birliği",
+      "changes": "Yasal ya da benzer ölçüde önemli sonuçları olan, yalnızca otomatik işlemeye dayanan bir karara tabi olmama hakkı kişinin var. Bir istisna uygulanmadıkça bu geçerli. Bir başvuruyu ya da talebi puanlayan bir model, bir insan inceleme yolu gerektirir. Backend, bu tür her kararın girdisini ve çıktısını amacının gerektirdiği süre boyunca saklar.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "source": "EUR-Lex"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "model gateway",
+      "meaning": "Sağlayıcı anahtarlarını tutan, bütçeleri uygulayan ve her çağrıyı bir modele yönlendiren servis.",
+      "say": "Model gateway'i sağlayıcı anahtarlarını tutar, böylece hiçbir istemci onları görmez."
+    },
+    {
+      "term": "token budget",
+      "meaning": "Bir istek ya da bir dönemin kullanabileceği en fazla girdi ve çıktı token sayısı.",
+      "say": "Token bütçesi çağrıdan önce kontrol edilir ve limiti aşacaksa istek reddedilir."
+    },
+    {
+      "term": "usage record",
+      "meaning": "Her model çağrısı için kiracı, özellik, model, prompt sürümü ve token sayılarıyla yazılan bir satır.",
+      "say": "Her kullanım kaydı prompt sürümünü taşır, böylece bir maliyet değişikliği bir şablon değişikliğine kadar izlenebilir."
+    },
+    {
+      "term": "tenant quota",
+      "meaning": "Bir müşterinin bir dönemdeki kullanımına, sözleşmesine göre konan limit.",
+      "say": "Kiracı kotası ayda bir sıfırlanır ve tükenmiş bir kota, sıfırlanma zamanıyla birlikte sabit bir hata döndürür."
+    },
+    {
+      "term": "retrieval filter",
+      "meaning": "Çağıranın okuyamayacağı belgeleri dışarıda tutan arama sorgusuna bir koşul.",
+      "say": "Retrieval filtresi index sorgusunun içinde çalışır, böylece okunamayan hiçbir parça sıralamaya girmez."
+    },
+    {
+      "term": "embedding index",
+      "meaning": "Belge parçaları için vektörlerin saklandığı, benzerlikle aranan bir depo.",
+      "say": "Embedding index'i her satırda kiracı id'sini tutar, böylece filtre aynı sorguda çalışabilir."
+    },
+    {
+      "term": "evaluation set",
+      "meaning": "Bir prompt ya da modelin iki sürümünü karşılaştırmak için kullanılan, beklenen özelliklere sahip sabit bir girdi kümesi.",
+      "say": "Her prompt değişikliği değerlendirme setinde çalışır ve atıf doğruluğundaki bir düşüş sürümü engeller."
+    },
+    {
+      "term": "prompt version",
+      "meaning": "Kaydedilmiş bir prompt şablonunun kimliği, ürettiği her çıktıyla birlikte saklanır.",
+      "say": "Prompt sürümü her çıktıyla birlikte saklanır, böylece kötü bir cevap tek bir şablona işaret eder."
+    },
+    {
+      "term": "tool schema",
+      "meaning": "Bir tool'un argümanlarının resmi tanımı. Bir istek çalışmadan önce buna uymalıdır.",
+      "say": "Tool şeması, tool çağrılmadan önce bilinmeyen bir alanı taşıyan bir argümanı reddeder."
+    },
+    {
+      "term": "prompt injection",
+      "meaning": "Getirilen ya da kullanıcı içeriğinin içinde, modelin talimatlarını ya da tool kullanımını değiştirmeye çalışan metin.",
+      "say": "Prompt injection, getirilen metnin tek başına hiçbir zaman bir tool'u tetiklememesinin nedenidir."
+    },
+    {
+      "term": "fallback model",
+      "meaning": "İlk model başarısız olduğunda cevap veren, ürünün onayladığı bir listeden seçilmiş ikinci bir model.",
+      "say": "Yedek model onaylı listededir ve değerlendirme puanı kesintiden önce ölçülmüştür."
+    },
+    {
+      "term": "structured output",
+      "meaning": "Model çıktısı bir şemaya bağlanır, böylece sunucu tahmin etmeden parse edebilir.",
+      "say": "Yapılandırılmış çıktı, sunucunun bozuk bir cevabı göstermek yerine reddedip yeniden denemesini sağlar."
+    }
+  ],
+  "modules": [
+    {
+      "id": "llm-backends",
+      "twist": "Gateway sağlayıcı anahtarlarını tutar, bütçeleri uygular ve çağrıları modellere yönlendirir. Her çağrı modeli, prompt sürümünü ve token sayılarını kaydeder. Yarıda kesilen bir akış kesintiye uğramış olarak saklanır ve yalnızca gerçekten alınan token'lar sayılır."
+    },
+    {
+      "id": "security",
+      "twist": "Getirilen metin ve kullanıcı metni güvenilmez kabul edilir. Bir tool çağrısı şemasına ve çağıranın izinlerine göre doğrulanır. Getirilen metin hiçbir zaman bir tool'u tetiklemez ve modelin yazdığı bir bağlantı, yabancı birinin yazdığı gibi ele alınır."
+    },
+    {
+      "id": "data-modeling",
+      "twist": "Her çağrı için kiracı, özellik, model ve prompt sürümüyle bir kullanım satırı yazılır. Prompt ve çıktı metni yalnızca ürünün belirttiği saklama süresi boyunca tutulur, varsayılan olarak yalnızca hash'ler ve sürümler saklanır."
+    },
+    {
+      "id": "api-design",
+      "twist": "Bir üretim endpoint'i her parçada bir id ile olay akıtır, böylece bağlantı koptuğunda istemci kaldığı yerden devam eder. Bütçe reddi, sıfırlanma zamanıyla birlikte sabit bir kod döndürür ve her yanıt bir istek id'si taşır."
+    },
+    {
+      "id": "caching",
+      "twist": "Önbelleğe alınmış bir cevap yalnızca aynı kiracı, aynı prompt sürümü ve aynı girdilerle yeniden kullanılabilir. Cevapları kiracılar arasında paylaşan bir cache, geç ortaya çıkan bir veri sızıntısıdır."
+    },
+    {
+      "id": "reliability",
+      "twist": "Her çağrının bir timeout'u ve bir token bütçesi vardır. Sağlayıcının hata oranı yükselince bir circuit breaker açılır ve trafik onaylı yedek modele geçer. Yeniden denemeler jitter'lı backoff kullanır ve kiracının bütçesinde durur."
+    },
+    {
+      "id": "testing",
+      "twist": "Her prompt ve retrieval değişikliği değerlendirme setini yeniden oynatır. Atıf doğruluğundaki bir düşüş, ret oranındaki bir artış ya da maliyetteki bir artış yayını engeller. Bir tool çağırmaya dair talimat taşıyan bir belgeyi de ekle."
+    },
+    {
+      "id": "observability-incidents",
+      "twist": "Kiracı ve özellik başına token harcamasını, 95. yüzdelikte ilk token'a kadar geçen süreyi ve doğrulanmamış atıf içeren cevapların oranını izle. Yalnızca ay sonu toplamına değil, harcamanın hızına alarm kur."
+    }
+  ],
+  "scenarios": [
+    {
+      "level": "junior",
+      "prompt": "Destek talepleri özetleyen bir özellik, bir talep çok uzun olduğunda hata veriyor. Nedenini açıkla ve backend'in ne yapması gerektiğini söyle.",
+      "strong": "Prompt ve talep birlikte modelin girdi sınırını aşıyor, bu yüzden sağlayıcı isteği reddediyor ve backend bunu ele alınmamış bir hata olarak iletiyor. Düzeltme, çağrıdan önce token'ları saymak ve bunları bu özellik için belirlenmiş bir bütçeyle karşılaştırmak. Talep çok uzunsa backend, ürünün sahip olduğu bir kuralla kesiyor, örneğin en yeni mesajları öncelikli tutarak, ve kullanıcıya talebin bir kısmının dışarıda bırakıldığını söylüyor. Sunucu hatası yerine kodlu, açık bir hata döndürmeli ve token sayısını istek id'siyle birlikte loglamalı. Bir talebi sınırın bir token üstünde, bir token altında ve çok sayıda kısa mesajdan oluşan bir talep ile test ederim. Yeniden deneme aynı aşırı büyük isteği tekrar göndermemeli.",
+      "followups": [
+        "Göndermeden önce token'ları nasıl sayarsın ve bir tahminin riski nedir?",
+        "Talebin hangi kısmını keserdin ve bunu kim belirler?"
+      ]
+    },
+    {
+      "level": "mid",
+      "prompt": "Retrieval endpoint'in bazen başka bir müşterinin belgelerinden gerçekler veriyor. Nedenini bul ve düzeltmeyi tasarla.",
+      "strong": "Muhtemel neden, arama en iyi sonuçları aldıktan sonra çalışan bir filtre, ya da her kiracının parçalarını tutan ama kiracı kontrolünü sonradan uygulama kodunda ekleyen bir index. Filtre en iyi sonuçlar alındıktan sonra çalışırsa, çağıranın ilgili her parçasını düşürebilir ve listede diğer kiracıların metnini bırakabilir. Kiracıyla anahtarlanmamış bir cache de aynı sızıntıya neden olabilir. Düzeltme, kiracı ve izin filtresini index sorgusunun içinde uygulamak, ön filtre ya da kiracı başına bölüm olarak, ve her cache'i kiracı ve izin kümesiyle anahtarlamak. Aynı konuyu kapsayan belgeleri olan iki kiracıyla doğrularım ve bir kiracı için dönen parça id'lerinin diğerininkini hiç içermediğini kontrol ederim. Ön filtre geri çağırmayı düşürebilir, bu yüzden değerlendirme setinde öncesi ve sonrası için recall'u ölçerim.",
+      "followups": [
+        "Sıralamadan sonra çalışan bir filtre neden güvensizdir?",
+        "Bir ön filtrenin recall maliyetini nasıl ölçersin?"
+      ]
+    },
+    {
+      "level": "senior",
+      "prompt": "Asistanı iki yüz kurumsal kiracı kullanıyor. Bir çeyrekte maliyetler dört katına çıktı ve bir kiracı tüm token'ların yüzde 40'ını kullanıyor. Gateway limitlerini tasarla ve ürün için neyin değişeceğini söyle.",
+      "strong": "Büyük kiracıyla başlarım, çünkü tek başına bir limit sorunu yalnızca taşır. Isteklerine bakarım: uzun prompt'lar, çok yüksek bir retrieval derinliği ya da bir döngüde modeli çağıran otomatik bir iş. Önce nedeni düzeltmek gerekir. Sonra gateway, kiracı başına ve özellik başına günlük bir token bütçesi uygular, bir eşikte uyarı verir ve limitte, sözleşmenin belirlediğine göre ya durur ya da daha ucuz bir modele geçer. Bu seçimi ürün sahibi yapar ve müşteri bunu kullanım sayfasında görür. Daha kısa bağlam, bir kiracı içinde aynı çağrıların yeniden kullanılması ve sınıflandırma için daha küçük bir model, olağan seçenekler. Her biri değerlendirme setinden geçmeli, çünkü kalitede başarısız olan daha ucuz bir cevap bir gerilemedir. Cevap başına maliyeti ve kalite puanını birlikte raporlarım, böylece biri tek başına düşmez.",
+      "followups": [
+        "Bütçeyi ve limitteki aksiyonu kim belirler?",
+        "Bir kiracıya planının üstündeki kullanım için nasıl fatura kesersin?"
+      ]
+    }
+  ],
+  "design": {
+    "prompt": "Bir belge ürününün içindeki bir AI yazma asistanının backend'ini tasarla: akışlı üretim, belgeleri düzenleyen tool aksiyonları, kullanıcının kendi dosyaları üzerinde retrieval, kullanım ölçümü ve geri bildirim.",
+    "requirements": [
+      "İsteklerin yüzde 95'inde ilk token belirli bir süre içinde istemciye ulaşır",
+      "Bir kullanıcının belge metni, başka bir kullanıcının prompt'una, cache'ine ya da logına hiç ulaşmaz",
+      "Hiçbir tool, sunucuda kaydedilmiş bir onay olmadan bir belgeyi değiştirmez",
+      "Her üretim, faturalama için modeli, prompt sürümünü ve token sayılarını kaydeder",
+      "Bir sağlayıcı kesintisinde yalnızca onaylı listedeki modellere geçilir ve yanıt hangi modelin cevapladığını söyler"
+    ],
+    "decisions": [
+      "Sağlayıcı anahtarlarını tutan, bütçeleri uygulayan ve çağrıları yönlendiren bir gateway servisi; istemciler hiçbir zaman doğrudan bir sağlayıcıyı çağırmaz",
+      "Kullanıcının izin filtresi index sorgusunun içinde çalışan retrieval ve kiracı id'sini taşıyan parça satırları",
+      "Sürümlenmiş bir depoda prompt şablonları, her kullanım kaydına yazılan şablon sürümüyle birlikte",
+      "Tool çağrıları bir JSON şemasına göre doğrulanır ve öneri olarak gönderilir; belge servisi onları yalnızca argümanların hash'ini taşıyan bir onay kaydı varsa çalıştırır",
+      "Her istek için yazılan ve faturalama için günlük, uyarılar için saatlik toplanan bir kullanım defteri"
+    ],
+    "failures": [
+      "Cevabın yarısı akışa girdikten sonra sağlayıcı timeout'a uğrar: gateway akışı kapatır, kısmi çıktıyı kesintiye uğramış olarak saklar ve yalnızca aldığı token'ları sayar",
+      "Bir belge başka bir dosyayı değiştirme talimatı taşıyor: getirilen metin bir tool çağrısı üretemez ve öneri kaynak belgeyi gösterir",
+      "Kullanım defterine yazma başarısız oluyor: cevap yine döner, kullanım bir yeniden deneme kuyruğuna gider ve kuyruk yaşlanınca bir alarm çalar",
+      "Bir yedek model farklı cevap veriyor: yanıt modeli adlandırır ve eksik olan modeller için tool'lar kapatılır"
+    ],
+    "tradeoffs": [
+      "Bir gateway bir atlama ekler, ama bütçeleri ve anahtarları uygulamak için tek bir yer sağlar",
+      "Index'in içindeki bir izin filtresi kuralı tek bir yerde tutar, ama index iyi ön filtreleyemezse recall'u düşürebilir",
+      "Tam prompt'ları saklamak hata ayıklamaya yardım eder, ama bir gizlilik yükümlülüğü ekler, bu yüzden varsayılan olarak hash'ler ve sürümler saklanır"
+    ]
+  },
+  "ai": {
+    "allowed": [
+      "Her prompt değişikliğinden sonra değerlendirme setini yeniden oynatan bir gerileme planı yazmak",
+      "Sıralamadan sonra çalışan filtreler için retrieval kodunu incelemek",
+      "Tool argümanları için bir şema taslağı ve negatif testlerini yazmak"
+    ],
+    "never": [
+      "Müşteri belgeleri, kişisel veriler ya da özel mesajların metni",
+      "Sağlayıcı anahtarları, imzalama sırları ya da gateway token'ları",
+      "Gerçek bir müşteriden alıntı içeren değerlendirme cevapları ya da prompt'lar"
+    ],
+    "prompt": "Bir AI asistanı backend'inin retrieval ve üretim yolunu incelersin. Bağlam: FastAPI ile yazılmış bir Python servisi ve pgvector'lu PostgreSQL. Her parça satırı tenant_id, document_id, acl_group_id ve bir embedding tutar. Çağıranın grupları doğrulanmış oturumdan gelir. Servis en iyi 20 parçayı getirir, sürümlenmiş bir şablondan bir prompt oluşturur, modeli bir gateway üzerinden çağırır ve bir kullanım satırı yazar. Aşağıdaki bütün adlar ve değerler uydurmadır.\n\n[retrieval sorgusunu, prompt oluşturucuyu ve kullanım yazıcısını buraya yapıştır]\n\nOkunmasına izin olmayan bir parçanın prompt'a, cevaba, bir cache'e ya da bir loga ulaştığı her yolu bul. İzin filtresinin en iyi 20 sınırından önce mi yoksa sonra mı sorgunun içinde çalıştığını kontrol et. Her cache anahtarının kiracıyı ve grup kümesini içerip içermediğine bak. Kullanım satırının model çağrısından önce mi sonra mı yazıldığını ve bu yazma başarısız olunca ne olacağını kontrol et. Her bulgu için satırı, onu tetikleyen isteği ve en küçük düzeltmeyi ver. Yeni bir mimari önerme. Kod sana gereken bir şeyi göstermiyorsa neyi görmen gerektiğini söyle.",
+    "verify": [
+      "B kiracısından bir kullanıcı olarak, A kiracısının belgeleriyle eşleşen bir konu sor ve A'nın hiçbir parçasının görünmediğini kontrol et",
+      "Değerlendirme setini filtre sorguya taşınmadan önce ve sonra çalıştır, recall'u karşılaştır",
+      "Kullanım yazmasını başarısız kıl ve cevabın yine döndüğünü ve yeniden deneme kuyruğunun büyüdüğünü kontrol et",
+      "Bir tool çağırma talimatı taşıyan bir belge gönder ve hiçbir tool çağrısının önerilmediğini kontrol et"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Tarayıcı neden hiçbir zaman doğrudan model sağlayıcısını çağırmamalı?",
+      "level": "junior",
+      "listening": "Aday anahtarların, bütçelerin, filtrelerin ve loglamanın hepsinin sunucu tarafında tek bir noktaya ihtiyaç duyduğunu görür.",
+      "answer": "Tarayıcı sağlayıcıyı çağırırsa, sağlayıcı anahtarı tarayıcıda olmalı ve herkes onu okuyup hesabı harcayabilir. Bütçeler ve kotalar da kaybolur, çünkü kaç çağrı yapacağına istemci karar verir. Gateway, anahtarları tutan, kiracıyı ve bütçeyi kontrol eden, retrieval kurallarını uygulayan, onaylı modeli seçen ve kullanım kaydını yazan tek yerdir. Bir isteği para harcamadan önce de reddedebilir. Tarayıcı kullanıcının isteğini bizim API'ye gönderir ve gerisine API karar verir. Böylece sağlayıcının şartları ve veri işleme biçimimiz tek bir incelenmiş yerde kalır.",
+      "followups": [
+        "Gateway bir çağrıdan önce başka neleri yapmalı?",
+        "İstemci bütçenin tükendiğini nasıl öğrenir?"
+      ],
+      "redflags": [
+        "Ön yüzde sağlayıcı anahtarını tutar",
+        "Kendi çağrılarını sınırlamayı istemciye bırakır"
+      ]
+    },
+    {
+      "q": "Bir kullanım kaydı neleri içermeli ve cevap gönderildikten sonra neden önemlidir?",
+      "level": "junior",
+      "listening": "Aday, hem bir faturanın hem de bir incident'in ihtiyaç duyduğu alanları sayar ve kaydın cevabın başarılı olmasına bağlı olmaması gerektiğini bilir.",
+      "answer": "Bir kullanım kaydı kiracıyı, özelliği, cevabı veren modeli, prompt sürümünü, girdi ve çıktı token sayılarını, zamanı ve istek id'sini tutar. Kiracı ve token sayıları faturayı oluşturur. Model ve prompt sürümü, bir ekibin bir maliyet ya da kalite değişikliğini nedenine kadar izlemesini sağlar. İstek id'si kaydı, içeriği kopyalamadan loglara bağlar. Kayıt cevap gönderildikten sonra önemlidir, çünkü fatura ve kota ona bağlıdır. Bu yüzden güvenilir biçimde yazılmalı ve yazma başarısız olunca cevap yine döner, kullanım bir yeniden deneme kuyruğuna gider ve kuyruk yaşlanırsa bir alarm çalar. Eksik bir kayıt, müşterinin ilk fark edeceği bir faturalama hatasıdır.",
+      "followups": [
+        "Sağlayıcı bir token sayısı döndürmezse ne yaparsın?",
+        "Bir kullanım kaydında prompt sürümü, prompt metninden neden daha kullanışlıdır?"
+      ],
+      "redflags": [
+        "Yalnızca toplam maliyeti saklar",
+        "Kullanım yazması başarısız olunca cevabı bir plan olmadan başarısız kılar"
+      ]
+    },
+    {
+      "q": "Bir prompt değişikliğini yayına güvenli nasıl alırsın?",
+      "level": "mid",
+      "listening": "Aday sürümlenmiş bir şablon, sabit bir değerlendirme seti ve bir yayın kuralı kullanır.",
+      "answer": "Prompt, modelin okuduğu bir koddur, bu yüzden bir sürümü ve bir incelemesi olur. Bir değişiklik yayınlanmadan önce değerlendirme setinde çalışır. Bu set, beklenen özelliklere sahip sabit girdiler içerir: doğru bir atıf, uygun olduğunda bir ret ve parser'ın kabul ettiği bir format. Yeni sürümü mevcut sürümle aynı girdiler üzerinde karşılaştırırım, hatırladığım birkaç örnek üzerinde değil. Yayın kuralı, atıf doğruluğunu düşüren ya da belirlenen sınırın üstünde ret ya da maliyet artıran bir değişikliği engeller. Sürüm her çıktıyla birlikte saklanır, bu yüzden bir geri alma tek bir işaretçinin değişmesidir. Ayrıca her gerçek hatayı değerlendirme setine eklerim, böylece aynı hata fark edilmeden geri dönmez. Bu yaklaşımın sınırı, setin ancak kendi vakaları kadar iyi olmasıdır.",
+      "followups": [
+        "Ona güvenmeden önce değerlendirme seti ne kadar büyük olmalı?",
+        "Hangi beklenen özelliklerin geçer sayılacağını kim belirler?"
+      ],
+      "redflags": [
+        "Prompt'u üretim sunucusunda düzenler",
+        "Bir değişikliği elle iki soruyu deneyerek yargılar"
+      ]
+    },
+    {
+      "q": "Bir model, kullanıcının görmediği argümanlarla bir e-posta göndermeyi öneriyor. Backend bunu nasıl durdurur?",
+      "level": "mid",
+      "listening": "Aday bir tool çağrısını bir öneri olarak görür, sunucuda doğrular ve onayı tam argümanlara bağlar.",
+      "answer": "Bir tool çağrısı modelden gelen bir öneridir, bu yüzden backend onu modelin sözüne güvenerek çalıştırmaz. Sunucu argümanları tool şemasına göre doğrular ve bilinmeyen alanları reddeder. Ardından tam argümanların, alıcının ve metnin hash'ini taşıyan bir onay kaydı oluşturur. İstemci bu içeriği gösterir ve kullanıcı onaylar. Çalıştırma hash'i yeniden kontrol eder, bu yüzden değişen bir argüman, modelin bir yeniden denemede ürettiği bile olsa, onayla eşleşmez ve yeni bir onay gerekir. Getirilen metin hiç öneri oluşturamaz. Gönderim geri alınamaz olduğu için onay adımı sıkıdır ve sonuç loglanır. Tek bir argümanı değiştiren bir yeniden denemeyi ve bir belgenin içinden gönderim öneren bir modeli test ederim.",
+      "followups": [
+        "Gönderim kabul edildikten sonra timeout'a uğrarsa ne olur?",
+        "Bir tool'un onay kurallarını kim değiştirebilir?"
+      ],
+      "redflags": [
+        "Model istediğinde tool'u çalıştırır",
+        "Yalnızca tool adına bakarak onaylar"
+      ]
+    },
+    {
+      "q": "Bir kesinti için yedek modeli nasıl seçersin ve onu kim onaylar?",
+      "level": "senior",
+      "listening": "Aday bir ürün seçimini bir altyapı seçiminden ayırır ve kapı olarak değerlendirme setini kullanır.",
+      "answer": "Yedek model bir ürün kararıdır, çünkü farklı bir model farklı cevaplar verir, farklı reddeder ve farklı maliyet çıkarır. Ürün sahibi her özellik için kısa bir yedek model listesini onaylar. Mühendislik her birini kesintiden önce değerlendirme setinde ölçer ve yalnızca kalite çıtasını geçen bir model listeye girer. Kesinti sırasında gateway, bu listedeki ilk sağlıklı modele geçer ve yanıt cevabı veren modeli adlandırır. Yedeğin desteklemediği özellikler, örneğin tool çağrıları ya da uzun bağlam, belirtilen bir nedenle kapatılır. Yedek ayrıca her kiracının kotasına uyar, böylece bir failover dakikalar içinde bir müşterinin bütün bütçesini harcayamaz. Yedeği her ay bir staging kiracısında prova ederim, çünkü hiç çalışmamış bir yedek ikinci bir kesintidir.",
+      "followups": [
+        "Değişim sırasında bekleyen bir tool onayına ne olur?",
+        "Yedek listesi ne sıklıkla yeniden ölçülmeli?"
+      ],
+      "redflags": [
+        "Kullanıcıya haber vermeden modelleri değiştirir",
+        "Kimsenin test etmediği bir yedeğe sahiptir"
+      ]
+    },
+    {
+      "q": "Bir müşteri belgelerinin hiçbir modeli eğitmediğine ve başka bir müşteriye ulaşmadığına dair kanıt istiyor. Backend neyi kaydeder ve neyi kanıtlayamaz?",
+      "level": "senior",
+      "listening": "Aday, bizim loglarımızın kanıtladığını bir sağlayıcının politikasının vaat ettiğinden ayırır ve verilebilecek kanıtı adlandırır.",
+      "answer": "Backend yaptığını kanıtlayabilir. Her retrieval parça id'lerini ve kiracılarını kaydeder, kullanım kaydı kiracıyı adlandırır ve erişim logu hangi isteğin hangi belgeyi okuduğunu gösterir. İki kiracıyı yeniden oynatan bir test çalıştırması, hiçbir parçanın sınırı geçmediğini gösterir ve bu testin raporunu verebilirim. Backend, bir model sağlayıcısının veriyle kendi sistemlerinin içinde ne yaptığını kanıtlayamaz. Bu, sağlayıcının sözleşmesine ve veri şartlarına bağlıdır. Bu yüzden cevap, hesabın kullandığı şartları ve ayarı adlandırmalı ve müşteri bunları okumalı. Bunu açıkça söylerim. Dürüst paket, erişim kaydı, izolasyon testi, sağlayıcı şartları ve her birinin neyi kapsamadığının listesidir.",
+      "followups": [
+        "Diğer kiracıları açığa çıkarmadan izolasyon testini müşteriye nasıl gösterirsin?",
+        "Müşteri sağlayıcıdan silme istiyorsa neyi değiştirirsin?"
+      ],
+      "redflags": [
+        "Hiçbir sağlayıcının hiçbir veriyi tutmadığını vaat eder",
+        "Bir sağlayıcının ne yaptığının kanıtı olarak loglar sunar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "OWASP Top 10 for Large Language Model Applications",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "source": "OWASP",
+      "why": "Prompt injection ve güvensiz çıktı işleme dahil, model uygulamalarının başlıca riskleri."
+    },
+    {
+      "title": "JSON Schema",
+      "url": "https://json-schema.org/",
+      "source": "JSON Schema",
+      "why": "Sunucunun bir çağrıyı çalışmadan önce reddedebilmesi için tool argümanlarının nasıl tanımlanacağı."
+    },
+    {
+      "title": "pgvector",
+      "url": "https://github.com/pgvector/pgvector",
+      "source": "pgvector project",
+      "why": "PostgreSQL'de vektör araması; filtrelerin index'le nasıl birleştiği dahil."
+    },
+    {
+      "title": "HTTP Semantics (RFC 9110)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF RFC 9110",
+      "why": "Bir gateway'in bütçe ve sağlayıcı hataları için döndürmesi gereken durum kodları ve yeniden deneme kuralları."
+    }
+  ]
+}

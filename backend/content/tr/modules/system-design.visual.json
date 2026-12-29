@@ -1,0 +1,111 @@
+{
+  "oneLine": "Gereksinimi netleştir, yükü tahmin et, sonra arızalanabilecek bir ya da iki parçaya derinlemesine gir.",
+  "know": [
+    "Mülakatçı tek bir belirsiz cümle verir; cevap, bundan nasıl akıl yürüttüğünü gösterir.",
+    "Tahminler varsayımdır; bunları sesli söyle ve sayılar değiştiğinde yeniden gözden geçir.",
+    "301 tarayıcılar tarafından cache'lenir; bu yüzden sonraki bir değişiklik onlara hiç ulaşmayabilir."
+  ],
+  "learn": [
+    "Çizmeden önce ölçek, okuma-yazma oranı ve süre sonu hakkında sor.",
+    "Belirttiğin sayılardan yola çıkarak aritmetiği sesli yap.",
+    "Her bileşene bir gereksinime bağlı bir neden ver.",
+    "Her derin dalışı, kabul ettiğin hata ve ödünle bitir."
+  ],
+  "why": {
+    "problem": "Bir aday, bir URL kısaltıcı için aynı anda bir kuyruk, bir cache ve ikinci bir veritabanı çiziyor. Okuma oranı hiç belirtilmedi ve hiçbir gereksinim bu parçaları gerektirmiyor.",
+    "fix": "Aday ölçeği ve okuma oranını sorar, aritmetiği sesli yapar, tek bir arama yolu çizer, sonra cache'i okuma oranıyla açıklar.",
+    "useWhen": [
+      "45 dakikalık bir tasarım turuna hazırlanmak",
+      "Store seçmeden önce yükü tahmin etmek",
+      "Bir yönlendirme durumu ya da bir cache politikası seçmek",
+      "Hiçbir gereksinimle eşleşmeyen parçalar için bir tasarımı incelemek"
+    ]
+  },
+  "flow": {
+    "title": "Kırk beş dakika, sırayla",
+    "steps": [
+      {
+        "label": "Gereksinimler",
+        "note": "Ölçeği, okuma oranını, süre sonunu ve kapsam dışında kalanları sor",
+        "icon": "search"
+      },
+      {
+        "label": "Tahmin",
+        "note": "Sayıları saniyedeki yazma ve okuma sayısına, yıllık depolamaya çevir",
+        "icon": "chart"
+      },
+      {
+        "label": "API ve veri",
+        "note": "Çağrıları tanımla ve store'u erişim desenine göre seç",
+        "icon": "db"
+      },
+      {
+        "label": "Basit tasarım",
+        "note": "İstemciden cache üzerinden store'a tek bir yol çiz",
+        "icon": "branch"
+      },
+      {
+        "label": "Derin dalış",
+        "note": "Hot key ya da ID kaynağına derinlemesine gir ve maliyetini söyle",
+        "icon": "alert"
+      }
+    ]
+  },
+  "remember": "Gereksinimlerin ve aritmetiğin bileşenleri seçmesine izin ver; zamanın çoğunu arızalanabilecek parçalara harca.",
+  "cheat": [
+    {
+      "q": "Bir URL kısaltıcıyı nasıl tasarlarsın?",
+      "a": "Ölçek ve okuma oranıyla başlarım. Ayda 100 milyon yeni link, saniyede yaklaşık 40 yazma eder; 100'e 1 okuma oranı ise saniyede yaklaşık 4.000 okuma demektir. Create bir satır yazar, redirect ise önce cache'i okur."
+    },
+    {
+      "q": "Kısa linkler için neden 301 yerine 302 seçersin?",
+      "a": "301, tarayıcıların yönlendirmeyi uzun süre cache'lemesine izin verir; bu yüzden yeni bir hedef ya da süre sonu gibi sonraki bir değişiklik bazı kullanıcılara hiç ulaşmayabilir. 302 her tıklamayı servisimden geçirir; böylece değişiklikler ve analytics çalışmaya devam eder. Seçimi, linklerin hiç değişip değişmediğine göre yaparım."
+    },
+    {
+      "q": "Tek bir ID sayacının darboğaz olmasını nasıl önlersin?",
+      "a": "Her uygulama sunucusu küçük bir ID servisinden bir ID bloğu alır, sonra blokundan tekrar sormadan kod üretir. Bir sayaç servisi durursa yalnızca yeni blokları durdurur, her create'i değil. Yeniden başlayan bir sunucu, blokunun kullanılmayan kısmını kaybeder."
+    },
+    {
+      "q": "Hot bir linkle ne yaparsın?",
+      "a": "Bu anahtarı cache node'ları arasında replike ederim ya da kısa TTL ile CDN'den sunarım; böylece tek bir node'un bütün trafiğini taşıması gerekmez. Kısa bir TTL'in izin verdiği kısa bayatlamayı kabul ederim ve ne kadar olduğunu belirtirim."
+    },
+    {
+      "q": "İlk olarak neyi izlerdin?",
+      "a": "p99 yönlendirme gecikmesini, hata oranını ve cache isabet oranını; çünkü önce kullanıcının acısını, sonra nedenini gösterirler. Bir deploy'dan sonra düşen isabet oranı soğuk bir cache'e işaret eder; sağlıklı bir isabet oranıyla yükselen p99 ise uygulama yoluna işaret eder."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Beginner System Design Interview: Design Bitly w/ a Ex-Meta Staff Engineer",
+      "url": "https://www.youtube.com/watch?v=iUU4O1sWtJA",
+      "source": "Hello Interview",
+      "why": "Bu modülün kullandığı aynı link kısaltıcı üzerinden tam bir başlangıç seviyesi mülakat.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann",
+      "why": "Çoğu tasarım cevabının arkasında yatan, partitioning, replication ve aralarındaki ödünler üzerine kitap.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Handling Overload",
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "source": "Google SRE book",
+      "why": "Bir servis aşırı yüklendiğinde yükü nasıl azaltır ve hangi istekleri önce reddeder.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF RFC 9110",
+      "why": "301 ile 302 arasında seçim yapmayı belirleyen yönlendirme durumu kuralları ve cache davranışı.",
+      "level": "start"
+    }
+  ]
+}

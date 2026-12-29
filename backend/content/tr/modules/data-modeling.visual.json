@@ -1,0 +1,103 @@
+{
+  "oneLine": "Önemli kuralları veritabanına zorunlu kıldır ve her şema değişikliğini eski ve yeni kodun hayatta kalabileceği adımlarla yayınla.",
+  "know": [
+    "Bir constraint, uygulamayı atlayan script'ler dahil her yazıcı için geçerlidir.",
+    "Önce gerçekleri modelle, sonra modeli sorgulara karşı kontrol et.",
+    "Canlı bir migration, eski ve yeni kod her ikisi de trafik sunarken çalışır."
+  ],
+  "learn": [
+    "Her zaman geçerli olması gereken her kural için bir UNIQUE ya da CHECK constraint ekle.",
+    "Bir store seçmeden önce en önemli erişim desenlerini yaz.",
+    "Bir kolonu zorunlu kılmadan önce expand, backfill ve validate yap.",
+    "Eski kolonu, geri alma penceresi kapandıktan sonra düşür."
+  ],
+  "why": {
+    "problem": "Bir migration, tek adımda bir NOT NULL kolonu ekler. Önceki sürümün instance'ları hâlâ çalışıyor, satırları o kolon olmadan ekliyor ve deploy yarıda başarısız oluyor.",
+    "fix": "Ekip kolonu nullable olarak ekler, onu yazan kodu deploy eder, eski satırları partilerle backfill eder, sonra kuralı NOT VALID olarak ekleyip doğrular. Her adım geri alınabilir.",
+    "useWhen": [
+      "Yeni bir özellik için tablo tasarlamak",
+      "Canlı bir üretim tablosundaki kolonu değiştirmek",
+      "PostgreSQL ile doküman store'u arasında seçim yapmak",
+      "Çalışmadan önce bir migration'ı gözden geçirmek"
+    ]
+  },
+  "flow": {
+    "title": "Canlı bir kolonu değiştirmek",
+    "steps": [
+      {
+        "label": "Expand",
+        "note": "Yeni kolonu nullable olarak ekle ve ikisini de yazan kodu deploy et",
+        "icon": "db"
+      },
+      {
+        "label": "Backfill",
+        "note": "Eski satırları küçük partiler halinde doldur, aralarda bekleyerek",
+        "icon": "clock"
+      },
+      {
+        "label": "Okumaları değiştir",
+        "note": "Yeni kolonu bir flag arkasında oku ve bir süre sonuçları karşılaştır",
+        "icon": "branch"
+      },
+      {
+        "label": "Zorunlu kıl",
+        "note": "Kuralı NOT VALID olarak ekle, sonra eski satırlara karşı doğrula",
+        "icon": "lock"
+      },
+      {
+        "label": "Contract",
+        "note": "Eski kolona yazmayı durdur ve geri alma penceresinden sonra düşür",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Invariant'ları veritabanında tut; şemayı, eski ve yeni kodun ikisinin de hayatta kalabileceği adımlarla değiştir.",
+  "cheat": [
+    {
+      "q": "Uygulama zaten kontrol ederken neden veritabanına bir UNIQUE constraint koyulur?",
+      "a": "Uygulama kontrolleri yarışabilir. Satır olmadığını gören iki istek de ekleme yapabilir, çünkü kontrol ve ekleme ayrı adımlardır. Bir UNIQUE constraint ise ekleme anında veritabanı tarafından zorunlu kılınır; ikinci ekleme başarısız olur. Script'ler için de geçerlidir."
+    },
+    {
+      "q": "Yoğun bir tabloya NOT NULL bir kolonu nasıl eklersin?",
+      "a": "Kolonu önce nullable olarak eklerim; böylece eski kod hâlâ ekleme yapabilir. Yazan kodu deploy ederim, sonra eski satırları küçük partiler halinde backfill ederim. Ardından NOT VALID olarak işaretlenmiş bir CHECK ekleyip doğrularım; böylece kural tek bir uzun yazma bloğu olmadan zorunlu kılınır."
+    },
+    {
+      "q": "Ne zaman PostgreSQL yerine bir doküman store'unu seçersin?",
+      "a": "Uygulama her zaman bir aggregate'i tamamen okuduğunda ve erişim deseni istek başına tek doküman olarak kaldığında. Sorular aggregate'ler arasında join yapmaya başlarsa PostgreSQL'i seçerim. Çoğu ekip constraint'lerin ve transaction'ların ne kadar tasarruf sağladığını hafife alır; bu yüzden oradan başlarım."
+    },
+    {
+      "q": "Bir store seçmeden önce ne sorarsın?",
+      "a": "Önce en önemli erişim desenlerini ve gecikme hedeflerini isterim. Her desen için tek bir arama mı yoksa varlıklar arasında bir join mi olduğunu kontrol ederim. Şema, bir API'nin döndürdüğü JSON'un şeklinden değil, bu sorgulardan çıkar."
+    },
+    {
+      "q": "Bir kolonu tek bir migration'da yeniden adlandırmak neden risklidir?",
+      "a": "Yeniden adlandırma, eski kod çalıştığı anda onu bozar; çünkü eski kod hâlâ eski adı okur. Yeni kolonu ekleyerek expand yaparım, okumaları değiştiririm ve ancak ondan sonra eskisini düşürürüm. Her adımda iki sürüm de çalışır; böylece yayın da geri alma da mümkün kalır."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Zero-downtime migrations | Postgres.FM 048 | #PostgreSQL #Postgres podcast",
+      "url": "https://www.youtube.com/watch?v=mr_J5v398Qo",
+      "source": "PostgresTV",
+      "why": "Kesintisiz migration'lar hakkında bir PostgreSQL podcast bölümü.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Parallel Change",
+      "url": "https://martinfowler.com/bliki/ParallelChange.html",
+      "source": "Martin Fowler",
+      "why": "Expand ve contract deseni, adı ve adımları en bilinen yazarlarından biri tarafından sıralı olarak açıklanmış.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Constraints",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "source": "PostgreSQL docs",
+      "why": "Foreign key, unique ve check constraint'leri ve NOT VALID için resmi referans; her birinin tam davranışıyla.",
+      "level": "deeper"
+    }
+  ]
+}

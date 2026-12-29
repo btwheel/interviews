@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Prompt yazmadan önce görevi kendi cümlenle yeniden anlatır, görünür bir zaman planı tutar ve bitirirken neyi kontrol ettiğini ve neyi kontrol etmediğini söylersin.",
+    "know": [
+      "Başlamadan önce görevin her parçasının yanına bir süre yaz. Görünür bir plan, geride olduğunu açıkça söylemeni sağlar; sessizce geride kalmaktan çok daha iyidir.",
+      "Kuralları, bitti tanımını ve varsayabileceğin gerçekleri içeren tek bir listeyi görünür tut. Yarı yolda o listeyi kontrol etmek, ilk beş dakikada gözden kaçan sapmaları yakalar.",
+      "'Henüz emin değilim' demek mülakatçı için yararlı bir bilgidir. Ne bildiğini, neyi varsaydığını ve bir sonraki adımda neyi kontrol edeceğini söyle.",
+      "Çıktıyı geldikçe oku ve gördüğünü sesli anlat. Araç yazarken sessiz kalmak, sorgulaman gereken tek satırı gizler.",
+      "Kabul ettiğin her sürümü kısa bir etiketle kaydet. Geri dönmen gerektiğinde, yaptığın değişikliği ve nedenini gösterebilirsin."
+    ],
+    "task": "Canlı bir turda junior bir analistsin. Mülakatçı sana 25 projenin bütçe, başlangıç tarihi ve durumunu içeren bir liste veriyor ve 40 dakika içinde hangi projelerin riskte olduğunu ve nedenini soruyor. AI kullanılabilir. Her adımı sesli anlatmalısın. Nasıl başlayıp nasıl bitirirsin?",
+    "strong": "Soruyu yeniden ifade ederim, hangi durumun riskli sayıldığını ve bütçe rakamlarının kesin olup olmadığını sorarım. Zaman planını sayfaya yazarım: on dakika okuma ve sıralama, on beş dakika projeleri işaretleme, beş dakika açıklama, kalan süre kontrol için. Prompt'ları küçük adımlarla yazarım: önce durum listesi, sonra işaretleme kuralı, sonra nedenler; her birinden sonra çıktıyı dosyayla karşılaştırmak için durup okurum. Bitirirken neyi kontrol ettiğimi, doğrulayamadığım iki işareti ve daha fazla zamanım olsaydı neyi kontrol edeceğimi söylerim.",
+    "trap": "Aracı hemen açıp tek bir prompt'la riskli proje listesini istemek ve cevabı bitmiş gibi sesli okumak."
+  },
+  "mid": {
+    "bar": "Mülakatçının takip edip her adımı puanlayabildiği, zamanlanmış bir görevi AI ile yaparsın; her kesinti yapıldığında da zaman planı ve kesintiler açıkça söylenir.",
+    "know": [
+      "Başlamadan önce mülakatçıya kontrol noktalarını söyle. Nerede duracağını bilen bir mülakatçı, tahmin etmeden muhakemeni izleyebilir ve puanlayabilir.",
+      "Her bölüme bir zaman kutusu koy ve her kontrol noktasında saate bak. Kutusunun üçte birinden fazla süren bir bölüm çoğu zaman daha fazla süreye değil, bir kesintiye ihtiyaç duyar.",
+      "Gönderdiğin prompt'ları görünür bir not kağıdında tut. Yöneliminin kanıtı onlardır ve bitirişi yazmayı çok kolaylaştırır.",
+      "Bir şey çalıştırmadan önce çıktının ilk satırlarını oku. Kulağa makul gelen bir başlangıç, yanlış bir ilk varsayımla başlıyorsa sonraki her satırı bozar.",
+      "Hangi parçanın çekirdek olduğuna erken karar ver ve onun kontrollerini koru. Önce diğer parçaları kes; böylece bir kesinti, değerlendirilen şeyi hiç kaldırmaz."
+    ],
+    "task": "Bir mimarlık firmasında kıdemli analistsin. Bir jüri, bir brief'ten yola çıkarak bir okul için alan programını değerlendirmen için sana 60 dakika veriyor; bir AI aracı kullanıyorsun. Muhakemeni göstermelisin ve jüri prompt'larını görebilir. Saati planla ve zaman azalırsa neyi keseceğini söyle.",
+    "strong": "Zaman planını kağıda yazarım: on dakika brief'i yeniden ifade etmek ve kuralları teyit etmek, yirmi dakika programı kurmak, on beş dakika alanları oda oda brief'e karşı kontrol etmek, kalanı kapanış için. Jüriye kontrol noktalarını söylerim. Prompt'ları küçük adımlarla yazarım: önce oda tipleri, sonra alanlar, sonra toplamlar. Her adımdan sonra çıktıyı brief'e karşı kontrol eder, neyi kabul ettiğimi ya da değiştirdiğimi sesli anlatırım. İkinci kontrol noktasında yüzde yirmi geride kalırsam toplamları keserim, oda kontrolünü değil; bunu da sesli söylerim. Kapanışta neyi doğruladığımı, neyi kontrol etmediğimi ve toplamı değiştirebilecek tek riski anlatırım.",
+    "trap": "Tüm programı tek bir prompt'la üretip, jüri beklerken okumak ve kimsenin kontrol etmediği bir toplamla bitirmek."
+  },
+  "senior": {
+    "bar": "AI destekli turlar için bir işe alım jürisi genelinde kuralları ve puanlamayı belirlersin; böylece her aday aynı araçlarla, aynı kontrollerle ve aynı ölçütle karşılaşır.",
+    "know": [
+      "İlk adaydan önce araç listesini sabitle. Bir aday bir aracı kullanabilirken diğeri kullanamazsa, jüri muhakemeyi değil erişimi karşılaştırır.",
+      "Puanlama rubriğini, yönü de yazan bir satırla yaz: hangi prompt'lar seçildi ve neden; bir de çıktıyı kontrol etme satırı. Bu satırlar olmazsa jüri bitmiş cevabı puanlar ve süreci kaçırır.",
+      "Jüri başlamadan önce iki kayıtlı alıştırma turu üzerinden değerlendiricileri kalibre et. Aynı kayıt üzerindeki anlaşmazlık, rubriğin mi yoksa değerlendiricilerin mi üzerinde çalışması gerektiğini gösterir.",
+      "Bir araca erişimi olmayan adaylara adil bir alternatif sun ve bu yolu kendi rubriğiyle puanla. Aksi halde tur, kimin bir aboneliği olduğunu ölçer.",
+      "Prompt'ların jüriye görünüp görünmeyeceğine karar ver. Görünür prompt'lar puanlamayı daha adil yapar ve daha fazlasını ortaya çıkarır; gizli bir prompt ise adayın zayıf yönünü güçlü bir cevabın arkasına saklamasına izin verir."
+    ],
+    "task": "Şirketin tüm mühendislik ve analist rolleri için canlı AI destekli turlar yapıyor; altı mülakatçı ve çeyrek başına yaklaşık 80 aday var. Bazı mülakatçılar bitmiş işi, bazıları süreci puanlıyor ve adaylar kuralların jüriye göre değiştiğinden şikâyet ediyor. Tur başlamadan önce jürinin neyi sabitleyeceğine karar ver.",
+    "strong": "Bir sonraki turdan önce dört şeyi düzeltirdim. Araç listesi her aday için aynı olur ve işe alım uzmanı bunu her adaya yazılı olarak teyit eder. Rubriğin çerçeveleme, yön, kontrol ve nihai sonuç için ayrı satırları olur; her düzey için yazılı bir örnek bulunur. Her jüri iki kayıtlı alıştırma turu üzerinden kalibre olur ve puanlarının ne kadar uyuştuğunu ölçerim. Prompt'lar jüriye görünür olur; araç kullanmayan adaylar, kendi rubriğiyle tanımlı bir alternatif yol alır. İlk çeyrekten sonra jüriler arası puan dağılımını öncekiyle karşılaştırırım ve dağılım daralmadıysa rubriği değiştiririm.",
+    "trap": "Her jüriye kendi kurallarını seçtirip, herkesin tanıdık bir puan kartı kullandığı için turun tutarlı olduğunu raporlamak."
+  },
+  "questions": [
+    {
+      "q": "Canlı bir turun son iki dakikasında ne olmalı?",
+      "level": "junior",
+      "listening": "Kanıt ve sınırlarla kapatırsın; cevabın doğru olduğu iddiasıyla değil.",
+      "answer": "Doğruladığımı ve nasıl doğruladığımı söylerim. Örneğin toplamları yeniden saydım ya da üç satırı kaynak tabloyla karşılaştırdım. Sonra neyi kontrol etmediğimi söylerim, çünkü mülakatçının sonucun sınırlarını bilmesi gerekir. Sonucu değiştirebilecek tek riski adlandırır, daha fazla zamanım olsaydı ne yapacağımı söylerim. Çözümün eksiksiz olduğunu, kontrol etmediysem söylemem. Düz bir kapanış mütevazı gelebilir, ama mütevazı ve doğru bir kapanış, ilk takip sorusunda çöken kendinden emin bir kapanıştan daha inandırıcıdır.",
+      "followups": [
+        "Hiçbir kontrol yapamadan zamanın biterse ne dersin?",
+        "Doğrulanmamış bir sonucu zayıf görünmeden nasıl ifade edersin?"
+      ],
+      "redflags": [
+        "Kontrol yapmadan işin bittiğini iddia eder.",
+        "Zaman bittiğinde eksik olanı belirtmeden konuşmayı keser."
+      ]
+    },
+    {
+      "q": "Şirketin tüm işe alım jürisi için canlı turlar yapıyor. Her turdan önce jürinin neye karar vermesi gerekir ve bunu kim belirler?",
+      "level": "senior",
+      "listening": "Adayları karşılaştırılabilir kılan kuralları sabitlersin ve her kararın sahibini adlandırırsın.",
+      "answer": "Jüri araç listesini, puanlama rubriğini, prompt'ların görünür olup olmayacağını ve araca erişimi olmayan adayın durumunu belirlemeli. Bu dört seçim, iki adayın hiç karşılaştırılabilir olup olmadığını belirler. Her birinin bir sahibi var: işe alım sorumlusu rubriği ve araç listesini belirler, işe alım uzmanı kuralları adaylara teyit eder, kıdemli bir mühendis ya da analist kayıtlı kalibrasyonu tasarlar. Hiçbir aday davet edilmeden önce jürinin kuralları yazılı olarak kabul etmesini isterim. Bedeli, katı kuralların farklı çalışan iyi bir adayı kaçırabilmesidir. Bunu kabul ederim, çünkü jüriden jüriye değişen bir kural her adaya haksızlık eder ve puanları sonradan karşılaştırılamaz hale getirir.",
+      "followups": [
+        "Rubriğin ilk çeyrekten sonra işe yarayıp yaramadığını nasıl ölçersin?",
+        "Tur başladıktan sonra bir kuralı kim değiştirebilir?"
+      ],
+      "redflags": [
+        "Her jüriye kendi kurallarını belirlemesini bırakır.",
+        "Rubrik için bir sorumlu adlandırmaz."
+      ]
+    }
+  ]
+}

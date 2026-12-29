@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Her değeri ömrünün ait olduğu yere koyarsın: URL'e, cache'e ya da bileşene. Ayrıca URL'den ve ağdan gerçekte ne geldiğini parse edersin.",
+    "know": [
+      "URL bir metin verir; `?page=2`, dönüştürene kadar `'2'`dir. `Number()` onu sayıya çevirir, `Number.isInteger` ise kontrol eder.",
+      "`URLSearchParams.set`, bir key'in tüm değerlerini değiştirir; `append` ise bir tane daha ekler. Bu yüzden çoklu seçimli bir filtre için `append` ve `getAll` gerekir.",
+      "`fetch` yalnızca ağ hatasında reddeder. 404 ya da 500 yanıtı çözümlenir; bu yüzden kod gövdeyi okumadan önce `response.ok` değerini kontrol etmelidir.",
+      "`JSON.stringify`, bir `Date`'i ISO metni olarak yazar; `JSON.parse` ise metni döndürür. Değeri sınırda tekrar bir tarihe çevir.",
+      "Bir `GET` isteği sunucu verisini değiştirmemelidir; bu yüzden bir cache onu güvenle tekrarlayabilir. Bir `POST` yanıtı varsayılan olarak cache'lenmez."
+    ],
+    "task": "Bir ürün listesi kategori filtresini `useState` içinde tutuyor. Sayfayı yenileyen kullanıcılar filtreyi kaybeder ve sayfadan kopyalanan link tam listeyi açar. Ürün ekibi ikisinin de düzelmesini istiyor.",
+    "strong": "Filtre paylaşılan bir görünüm state'idir; bu yüzden URL'de yaşamalı. Kategoriyi router'ın arama parametrelerinden okurum ve replace ile geri yazarım; böylece geri tuşu ve yenileme filtreyi korur. Değer metin olduğu için bilinen kategorilerle karşılaştırır, tanınmayan her değerde tüm ürünlere dönerim. Sonra `useState`'i kaldırır ve listeyi kategoriye göre anahtarlarım; her kategorinin kendi cache kaydı olur. Üç durumu test ederim: yenilemede filtre kalır, kopyalanan link aynı listeyi açar ve `?category=xyz` hata yerine tam listeyi gösterir.",
+    "trap": "Filtreyi global bir store'a taşımak; bu yalnızca tek bir tarayıcıda yenilemeden sonra kalır ve kopyalanan link tam listeyi gösterir."
+  },
+  "mid": {
+    "bar": "Bir özellik için cache'i, optimistic update'i ve sayfalama kuralını seçersin; her adım başarısız olduğunda kullanıcının ne göreceğini bilirsin.",
+    "know": [
+      "TanStack Query'nin `placeholderData: keepPreviousData` ayarı, sonraki key yüklenirken önceki sayfayı ekranda tutar; böylece sayfalayıcı, sayfalar arasında boşalıp titremez.",
+      "TanStack Query v5'te `staleTime`, verinin ne kadar süre taze sayılacağını; `gcTime` ise kullanılmayan bir sorgunun ne kadar süre bellekte kalacağını belirler. İkisi ayrı ayarlardır. `cacheTime`, `gcTime` olarak yeniden adlandırıldı.",
+      "`queryClient.setQueryData(key, updater)` cache'i hemen değiştirir. Önceki değeri döndüren bir `onMutate`, `onError`'un rollback için ihtiyaç duyduğu bilgiyi verir.",
+      "Postgres'te keyset sorgusu, `WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20`, benzersiz `id`'yi bağ kırıcı olarak ister; yoksa eşit zaman damgalı satırlar sayfa sınırında atlanır.",
+      "`(created_at DESC, id DESC)` üzerindeki bir index, o keyset sorgusunun bir sayfayı doğrudan index'ten okumasını sağlar; böylece yirminci sayfanın maliyeti birinci sayfanınkine yakın kalır."
+    ],
+    "task": "Üst bilgi 4 okunmamış bildirim gösteriyor; bildirim menüsü ise bir tanesi okundu işaretlendikten sonra 3 okunmamış öğe listeliyor. İkisi de ayrı sorgulardan ve farklı cache key'lerinden geliyor. Okundu işaretleme yalnızca menünün key'ini invalidate ediyor.",
+    "strong": "Cache kayıtlarından bir kümeyi gerçeğin kaynağı yaparım. Okunmamış liste tek bir sorgudur; sayı da ondan türetilir ya da aynı mutation'ın güncellediği kendi key'ine sahip olur. `onMutate` içinde yeni değeri `setQueryData` ile iki key'e de yazarım ve rollback için önceki değerleri tutarım. Başarıda iki key'i de invalidate ederim; böylece son sayıyı sunucu belirler. Üst bilgi ve menü aynı kayıtları okur, bu yüzden birbirleriyle çelişemezler. Bir öğeyi okundu işaretleyerek test ederim: iki sayı aynı render'da değişmelidir. Sonra bir hata zorlarım ve ikisinin 4 ve 3'e geri döndüğünü kontrol ederim.",
+    "trap": "Yalnızca menünün key'ini invalidate etmek; böylece üst bilgi bir sonraki yeniden çekmeye kadar 4'ü göstermeye devam eder."
+  },
+  "senior": {
+    "bar": "Hangi yazmaların yeniden denenebileceğine, cache key'lerinin değişim altında nasıl doğru kalacağına ve eski ya da yinelenen bir yanıtın kullanıcıya ne maliyet getirdiğine karar verirsin.",
+    "know": [
+      "Yanıt kaybolduktan sonra yeniden denenen bir mutation iki kez çalışabilir. Sunucu ilk sonucu `Idempotency-Key` header'ı gibi bir idempotency key altında saklamalı ve tekrar gelirse aynısını döndürmelidir.",
+      "Bir cache key, yanıtı değiştiren her girdiyi içermelidir; örneğin locale, tenant ve filtreler. Yoksa farklı yetkilere sahip iki kullanıcı aynı cache kaydını paylaşır.",
+      "Her açık sekmenin kendi bellek içi cache'i vardır; bu yüzden bir sekmedeki invalidation, uygulama bir `BroadcastChannel` mesajı göndermedikçe ya da diğer sekmelerin dinlediği bir storage'a yazmadıkça öbürlerine ulaşmaz.",
+      "`staleTime: Infinity`, sunucu verisini kendiliğinden hiç yenilenmeyen bir kopyaya çevirir. Bu yalnızca istemcinin kontrol ettiği bir sürüm taşıyan veri için uygundur.",
+      "`structuredClone`, `Date`, `Map` ve `Set` değerlerini kopyalar; ama bir fonksiyonda `DataCloneError` fırlatır. Bu yüzden callback tutan bir store'un optimistic snapshot'ı yalnızca veriyi kopyalamalıdır."
+    ],
+    "task": "Sonsuz bir ürün akışı, offset API ile sayfa başına 20 öğe yükler. Bir flash sale sırasında kullanıcılar üçüncü sayfayı okurken üstte 300 öğe eklenir ve tükenen öğeler kaldırılır. Kullanıcı bir ürünü iki kez görür, başka bir ürünü de kaçırır. API bu sprintte cursor'a geçemez.",
+    "strong": "Bu sprintte offset API'yi tutarım ve yinelenenleri istemcide temizlerim. Akış, ürün id'siyle anahtarlanmış bir map olarak saklanır; iki kez gelen öğe tek bir kayıt olur. Kaçırılan öğeler yalnızca offset'lerden geri alınamaz; bu yüzden sunucu yeni öğe bildirdiğinde bir “Yeni öğeler” banner'ı gösteririm. Kullanıcı tek dokunuşla yükler ve liste kaydırma konumu altında değişmez. Sonra bir geçiş planlarım: `(published_at, id)` üzerinde bir keyset endpoint'i, bir flag arkasında; ilk sayfası eşleştiğinde akış ona geçer. Düzeltmeden önce ve sonra yinelenen ve boşluk sayısını ölçmek için her sayfanın id'lerini oturum bazında kaydederim.",
+    "trap": "Her sayfada feed'i tamamen yeniden yükleyerek ya da rastgele bir gecikme ekleyerek çözmek; offset sayfalamanın yarattığı yinelenenleri ve boşlukları gidermeden."
+  },
+  "questions": [
+    {
+      "q": "URL'den sayısal bir sayfa numarasını nasıl okursun ve numara yoksa ya da abc yazıyorsa ne olmalı?",
+      "level": "junior",
+      "listening": "Aday URL'nin metin verdiğini bilir, değeri dönüştürüp kontrol eder ve güvenli bir varsayılan seçer; hata sayfası göstermez.",
+      "answer": "URL bana bir metin verir; `?page=2` metin olan '2'dir, sayı değil. `URLSearchParams` ile okurum, `Number()` ile dönüştürürüm ve `Number.isInteger` ile en az bir olacak şekilde kontrol ederim. Parametre yoksa birinci sayfa olur. abc gibi bir değer NaN verir; kontrolü geçemez ve aynı varsayılan uygulanır. Hatalı bir sayı için hata sayfası göstermem; çünkü paylaşılan bir link elle değiştirilmiş olabilir ve kullanıcı yine de bir liste görmelidir. Sayı toplam geldikten sonra sayfayı son sayfaya sınırlarım; 12 sayfanın 900. sayfasına giden bir link son sayfayı gösterir. Eksik, sıfır, negatif, ondalıklı ve abc değerlerini test ederim.",
+      "followups": [
+        "Sayfa sıfır, birinci sayfaya mı dönüşmeli, yoksa hata mı göstermeli?",
+        "Sınırlanan sayfa istenen sayfadan farklıysa URL'ye ne olur?"
+      ],
+      "redflags": [
+        "'2' metnini dönüştürmeden sayı olarak kullanır",
+        "Her garip değer için bir hata sayfası gösterir"
+      ]
+    },
+    {
+      "q": "Uygulaman bir listeyi staleTime'ı on dakika olan bir ayarla cache'liyor; ama kullanıcı sekmeye döndüğünde silinmiş bir öğe hâlâ görünüyor. Önce neyi kontrol edersin?",
+      "level": "senior",
+      "listening": "Aday, sunucuyu suçlamadan önce tazelik ayarlarını ve yeniden çekme tetikleyicilerini kontrol eder; sonra veriye uyan bir invalidation yolu seçer.",
+      "answer": "Önce tazelik kuralını ve yeniden çekme tetikleyicilerini kontrol ederim; sunucuya dokunmam. staleTime on dakikaysa cache'lenmiş liste bu süre boyunca taze sayılır ve kütüphane varsayılan olarak yalnızca veri eskiyse pencere odağında yeniden çeker. Yani silinen öğe, pencere yeterince boşta kalana kadar görünür kalabilir. Sonra silme işleminin aynı sekmede liste key'ini invalidate edip etmediğine bakarım. Silmeyi başka bir sekme yaptıysa bu sekme bunu bilmez. Bu veri için ya staleTime'ı düşürürüm ya da bir silme olduğunda bir server push kanalı ya da BroadcastChannel üzerinden invalidation olayı gönderirim. Uzun staleTime'ı nadir değişen veri için tutarım; başka kullanıcıların değiştirdiği veri için asla.",
+      "followups": [
+        "Kısa bir staleTime ne zaman kendi başına bir maliyettir?",
+        "Bir sekmede yapılan bir silmenin diğerini yenilemesi gerektiğini nasıl test edersin?"
+      ],
+      "redflags": [
+        "Sorgu ayarlarını kontrol etmeden tarayıcı cache'ini suçlar",
+        "Çözüm olarak elle yenileme düğmesi önerir"
+      ]
+    }
+  ]
+}

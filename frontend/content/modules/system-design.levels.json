@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You can describe what a suggestion list needs from the server and from the keyboard, and you name each piece of the contract before you draw a box.",
+    "know": [
+      "Each option in a `role=\"listbox\"` needs `role=\"option\"` and a unique id, because `aria-activedescendant` on the input refers to that id.",
+      "`aria-autocomplete=\"list\"` tells assistive technology that suggestions appear as the user types. `aria-expanded` says whether the list is open.",
+      "The `input` event fires for every change, including paste and cut. A `keydown` listener misses pasted text, so a request keyed on `keydown` never runs for a paste.",
+      "The server must cap the `limit` parameter itself, because a client can send any number. An uncapped limit lets one request return the whole catalogue.",
+      "A suggestion response with an `id`, a `label` and a `group` for each item gives the UI what it needs to render, announce and select an option."
+    ],
+    "task": "A product search needs suggestions. The team has a backend developer, a designer and you, and nobody has written the response shape yet. The first draft of the component is already on the screen.",
+    "strong": "Before the component, I write the response contract. Each suggestion needs a stable id, which becomes the option id and the selected value, a label for display, and a group, such as brand or category, when results mix types. The request takes a query and a limit, and the server caps the limit itself. I also ask what the UI shows for zero results, since that state needs its own message. With the contract agreed, the component follows it: the input owns the query, the listbox renders the options, and onSelect passes the id to the parent. I test the contract with one empty, one normal and one long response.",
+    "trap": "Drawing the component tree first and letting the response shape follow the markup, so the API ends up with fields the UI does not need."
+  },
+  "mid": {
+    "bar": "You design the result ranking, the matching rules and the empty states of a suggestion feature, and you name the cost of each choice.",
+    "know": [
+      "`toLowerCase()` ignores the locale, but `'I'.toLocaleLowerCase('tr')` gives the dotless `'ı'`. Match queries with the user's locale, or Turkish users will not find words that start with I.",
+      "Normalising a query to Unicode NFC before it becomes a cache key stops `Café` typed in two ways from making two cache entries, because the composed and decomposed forms differ as strings.",
+      "The HTTP response `Cache-Control: max-age=60, private` lets one browser reuse suggestions for a repeated query, and `private` keeps a shared cache from holding a personalised list.",
+      "Ranking by prefix match alone puts `cat` before `category` only by accident. A written order, such as exact match, then prefix, then popularity, keeps the result stable when the data changes.",
+      "An empty result set gives a screen reader no change to announce. The no-results message needs its own live region, so the user hears that the search found nothing."
+    ],
+    "task": "The product team asks that a search for 'cafe' also finds products named 'Café', and that exact matches come before accented matches. The catalogue has 2 million products, and suggestions must stay at 8 items.",
+    "strong": "I normalise both sides with the same rule: Unicode NFC, then a locale-aware lowercase and a removal of combining marks for the accent-insensitive index. The index stores the folded form next to the display label, so the match runs on the folded text and the UI shows the original. The order is explicit: an exact match on the folded label first, then a prefix match, then an accented match, then popularity. The limit stays at 8, and the server returns the top 8 after ranking, not a page of candidates. I test 'cafe', 'Café', 'CAFÉ' and a Turkish query with dotless i, and I check that the first result is the exact name.",
+    "trap": "Stripping accents in the UI only, so a search from the server's API finds nothing, or filtering the top 8 after ranking, which drops the best matches."
+  },
+  "senior": {
+    "bar": "You give every millisecond of a suggestion a budget, name the component that owns each one, and decide what the user sees when the budget fails.",
+    "know": [
+      "Each suggestion request should be cancelled or ignored when a newer query starts, and it should be cancelled on unmount as well, so no late response writes into a closed component.",
+      "A request-level budget splits the total: the keystroke debounce, the network round trip, the server time and the render. A 200 ms first-result target leaves little room for a second round trip on a mobile network.",
+      "A per-endpoint cache at the CDN reduces server work for popular prefixes, but the cache key must include the locale and the tenant. Otherwise one language or one tenant's catalogue is served to another.",
+      "Virtualising a long list keeps the DOM small, but it complicates focus and screen reader counts. With a limit of 8 to 20 options, most lists need no virtualisation at all.",
+      "Composition events mark IME input. While `event.isComposing` is true, the request should wait, and the query should be sent after `compositionend`, so partial characters do not trigger searches."
+    ],
+    "task": "The search box for a catalogue of 2 million products shows a p95 suggestion latency of 1.2 seconds on mobile networks. Users type about four characters before they choose. Product wants the first visible suggestion within 200 ms.",
+    "strong": "I start with a budget, not a fix. The 200 ms target is the time from the first keystroke to visible suggestions, so the network round trip on a mobile connection must be near 120 ms for a single request, and that is only possible if the request is cached or served near the user. I move the top prefixes into a CDN-cached endpoint keyed by the normalised query and locale, and I serve the last result while the new one loads, so the UI never shows an empty list. The server reads from a prefix index with a cap of 8 options. I measure p95 by device class and by network type, and I would drop the cache if its hit rate stayed low.",
+    "trap": "Blaming the database and adding an index while the 1.2 seconds is spent on the mobile network and in a debounce that adds delay on every keystroke."
+  },
+  "questions": [
+    {
+      "q": "A suggestion request returns 500 for about 2% of queries after a deploy. What does the user see, and what do you change?",
+      "level": "senior",
+      "listening": "The candidate keeps the interface usable during a partial failure, and names the rollback and the alert, not only the code fix.",
+      "answer": "The user should not see a blank box or a raw error. For a failed query I keep the last good results visible, mark them as possibly stale, and show a short line that suggestions are unavailable, so the user can still type and submit the search. Then I check the scope: 2% of queries on one route points to a specific query shape, a missing index or a bad deploy. I compare the error rate with the deploy time, and if the rise starts with the deploy, I roll it back first and fix the query after. I add an alert on the error rate for this endpoint, and a test with the failing query shape so it cannot return. Finally I measure the rate of empty results to confirm the fallback helps.",
+      "followups": [
+        "How would you decide between rollback and a forward fix?",
+        "What error budget would you set for this endpoint?"
+      ],
+      "redflags": [
+        "Shows an empty list with no explanation",
+        "Fixes the query without checking whether the deploy caused it"
+      ]
+    },
+    {
+      "q": "While a user arrows through suggestions, where does keyboard focus stay, and how does a screen reader learn which option is active?",
+      "level": "junior",
+      "listening": "The candidate knows that focus stays in the input and that the active option is named by id, not by moving focus.",
+      "answer": "Focus stays in the input the whole time. Moving real focus to each option would close the keyboard flow, because the user would lose the text cursor and the list could redraw under them. Instead the input carries aria-activedescendant, which holds the id of the highlighted option. The screen reader reads the name of that option when the attribute changes, while the user keeps typing. Arrow keys change only the attribute, and Enter selects the option that the attribute names. I test this with the keyboard alone, and with a screen reader, to check that each arrow press announces one option name and the count.",
+      "followups": [
+        "What happens to aria-activedescendant when the list closes?",
+        "Why must each option have a stable id across re-renders?"
+      ],
+      "redflags": [
+        "Moves focus to each option as the user arrows",
+        "Says the screen reader reads the whole list on every key press"
+      ]
+    }
+  ]
+}

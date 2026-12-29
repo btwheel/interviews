@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Önce gereksinim sorularını sorarsın, kısa bir hesapla yükü boyutlandırırsın ve bir şey eklemeden önce istemciden depolamaya kadar tek ve basit bir yol çizersin.",
+    "know": [
+      "Hangi davranışın kapsamda, hangisinin dışında olduğunu sor, sonra bunu yeniden ifade et. Belirtilmemiş bir kapsam, turdaki en büyük işi çoğu zaman gizler.",
+      "Tepe yükü sesli söyleyebileceğin bir rakama yuvarla. Günde 86.400 saniye kullan, sonra iki ila üç arasında bir tepe çarpanı uygula ve iki adımı da mülakatçının görebileceği yere yaz.",
+      "Tek bir uygulama sunucusu ve bir veritabanı geçerli bir ilk taslaktır. Cache, kuyruk ya da ikinci bir bölge yalnızca tahminindeki bir sayı bunu zorunlu kıldığında ekle.",
+      "Seçeceğin store'u ve nedenini adlandır: erişim deseni, tutarlılık ihtiyacı ve beklenen boyut. Çıplak bir ürün adı neden değildir.",
+      "Her bölümü bir kontrolle bitir: taslak, yazdığın sayılara uyuyor mu? Eksik bir kontrol, bir tasarımın kendi gereksinimlerinden kaymasının yoludur."
+    ],
+    "task": "Mülakatçı senden bir mobil uygulama için bir not senkronizasyon özelliği tasarlamanı istiyor. Kullanıcıların 2 milyon hesabı var ve hafta içi 300.000'i aktif. Her aktif kullanıcı günde yaklaşık 40 düzenleme kaydediyor. İlk taslağını ilk on dakikada, sayılar ve kapsamla birlikte ortaya koy.",
+    "strong": "Önce hangi parçaların kapsamda olduğunu sorarım: telefon ile dizüstü bilgisayar arasında metin notlarının senkronizasyonu, çevrimdışı düzenlemelerle; ortak düzenleme yok. Tahminim 300.000 kullanıcı çarpı 40 düzenleme, yani günde 12 milyon yazma. Bu, ortalamada saniyede yaklaşık 140 yazma eder; üç katlık tepe çarpanı uygularsam saniyede yaklaşık 420 olur. Tek bir primary veritabanı basit satırlar için bu hızı kaldırır; bu yüzden ilk taslak bir API, bir ilişkisel veritabanı ve cihazlara bir push kanalından oluşur. Store'u, PostgreSQL'i, adlandırırım; çünkü her not sürüm numaralı bir satırdır ve taslağı saniyede 420 yazmaya karşı kontrol ederim. Yazma yolu bir kuyruk gerektirirse ancak o zaman bir kuyruk eklerim.",
+    "trap": "Kapsamı ve yükü söylemeden önce cache, kuyruk ve shard'lardan oluşan tam bir mimari çizmek."
+  },
+  "mid": {
+    "bar": "Tek bir özellik için veri yolunu ve hata yönetimini tasarlarsın ve her ödünü mülakatçının kontrol edebileceği bir sayıyla adlandırırsın.",
+    "know": [
+      "Senkronizasyon tasarımını yalnızca timestamp'le değil, kayıt başına bir sürüm ve bir çakışma kuralıyla yaz. Cihaz saatleri kayabilir; bu yüzden daha sonraki bir timestamp yanlış cihazdan gelmiş olabilir.",
+      "Çevrimdışı düzenlemeler, düzenleme başına bir idempotency key'li yerel bir kuyruk ister. Sunucu her anahtarı bir kez uygular; bu yüzden kuyruğu yeniden oynatan bir reconnect bir değişikliği iki kez uygulamaz.",
+      "Push bildirimleri bir ipucudur, teslim garantisi değildir. İstemci yine de gördüğü son sürümden çekmelidir; böylece kaybolan bir push senkronizasyonu geciktirir, veriyi kaybettirmez.",
+      "Kullanıcı başına bir partition key, bir kişinin düzenlemelerini sıralı tutar ve bir kullanıcının sorgusunu tek bir shard'da tutar. Birçok cihazı olan sıcak bir kullanıcı yine de o partition içinde sıralamaya ihtiyaç duyar.",
+      "Kendi yazdıklarını okuma: kaydettikten sonra aynı cihaz primary'den okur ya da sürümü kontrol eder; böylece ekran eski notu göstermez."
+    ],
+    "task": "Not tasarımını genişlet. Bir kullanıcı aynı notu çevrimdışı bir telefonda, çevrimiçi bir dizüstü bilgisayarda düzenliyor. İki değişiklik bir dakika içinde sunucuya ulaşıyor. 50 KB'a kadar bir not için, sunucunun sonucu nasıl belirlediğini ve kullanıcının ne gördüğünü anlat.",
+    "strong": "Her notun bir sürüm numarası var. İstemci düzenlemeye başladığı sürümü gönderir ve sunucu yazmayı yalnızca bu sürüm hâlâ güncelse kabul eder. Değilse sunucu düzenlemeyi nota bağlı bir çakışma kopyası olarak saklar; böylece hiçbir metin kaybolmaz. 50 KB'lık bir not için çakışma kopyası, orijinalle yaklaşık aynı depolama maliyetine sahiptir; bu maliyeti kabul ederim. Kullanıcı iki sürümü görür ve birini seçer ya da birleştirir. Telefon, sunucu her düzenlemeyi idempotency key'iyle onaylayana kadar çevrimdışı kuyruğunu tutar; böylece reconnect hiçbir değişikliği düşürmez ya da iki kez uygulamaz. Bunu, aynı notu iki istemcide düzenleyip hiçbir metnin kaybolmadığını doğrulayan bir testle kontrol ederim.",
+    "trap": "Zaman damgasına göre son yazan kazanır kuralını kullanmak; bu, diğer cihazda çevrimdışı yapılan düzenlemeyi sessizce silebilir."
+  },
+  "senior": {
+    "bar": "Bir turda tüm bir sistem için kapasiteyi ve hata modlarını planlarsın, önce hangi parçayı kuracağını adlandırırsın ve çalıştığını kanıtlamak için neyi ölçeceğini söylersin.",
+    "know": [
+      "Her gereksinimi bir hata bütçesine yerleştir: bir özellik ne kadar süre kullanılamayabilir ve veri ne kadar geride kalabilir. Bu iki sayı replication'ı ve paranı nereye harcayacağını belirler.",
+      "Birçok servisli bir tasarım, her kullanıcı eyleminde bir ağ atlamasını ekler. Kritik yoldaki atlamaları say; her biri gecikme ve bir hata noktası ekler.",
+      "Geçişi tasarımın parçası olarak planla. Eskisinin yerine geçen yeni bir store, çift yazma, bir backfill ve bir cutover tarihi ister; yoksa tasarım yayınlanamaz.",
+      "Maliyet bir tasarım gereksinimidir. Ana yolun milyon istek başına maliyetini adlandır ve kullanıcılar yüzde 10 büyüdüğünde faturanın nasıl değiştiğini göster.",
+      "Henüz neyi inşa etmeyeceğini söyle. Ertelenen bir özelliği ve onu geri getirecek tetikleyiciyi adlandırmak, kapsamın bilerek seçildiğini mülakatçıya gösterir."
+    ],
+    "task": "Not ürününün artık 40 milyon kullanıcısı var ve senkronizasyonun cihazların yüzde 95'ine 5 saniye içinde ulaşması gerekiyor. Mevcut tasarım, bölge başına tek bir primary; bugün bölgesel bir kesinti senkronizasyonu 6 saat kullanılamaz yapıyor. Sonraki sürümü öner: hata bütçesi, yolu, geçişi ve ana yolun maliyeti.",
+    "strong": "Önce hata bütçesini belirlerim: senkronizasyon ayda 15 dakika kullanılamayabilir ve 95. yüzdelikte bir senkronizasyon 5 saniye gecikebilir. Bu, bölgesel bir failover'ı 6 saat yerine dakikalar içinde mümkün kılar. Her kullanıcının ana bölgesini veriye taşırım; böylece bölgesel bir kesinti yalnızca o bölgenin kullanıcılarını etkiler ve yedek bölge replike edilmiş bir log ile devralır. Geçiş, iki hafta boyunca çift yazma, sonra kullanıcı bazında bir backfill ve sonra bölge bazında bir cutover olarak çalışır; her adımın bir geri alma yolu vardır. Ana yol bir yazma, bir okuma ve bir push'tur; yani üç atlama sayarım ve bunu milyon senkronizasyon başına fiyatlarım. Ortak düzenlemeyi, ürün bir nota iki kullanıcının erişmesini isteyene kadar erteliyorum.",
+    "trap": "Hata bütçesi olmadan daha fazla bölge ve cache eklemek; böylece kimse yeni tasarımın 15 dakikalık hedefi karşılayıp karşılamadığını söyleyemez."
+  },
+  "questions": [
+    {
+      "q": "Bir sistem tasarımı turuna nasıl başlarsın?",
+      "level": "junior",
+      "listening": "Aday, herhangi bir bileşeni adlandırmadan önce kapsamı ve sayıları belirler.",
+      "answer": "Problemi yeniden ifade ederek ve hangi davranışın kapsamda olduğunu sorarak başlarım. Fonksiyonel gereksinimleri ve gecikme ya da kalıcılık gibi kalite gereksinimlerini listelerim ve hangilerini dışarıda bırakacağımı söylerim. Sonra yükü kullanıcılardan ve eylemlerinden tahmin eder, sayıları mülakatçının görebileceği yere yazarım. Tahmin, tek bir veritabanının yetip yetmeyeceğine ya da bir cache'e ihtiyaç olup olmadığına karar verir. Bundan sonra istemciden depolamaya kadar ilk yolu çizerim. Taslağı sayılarla kontrol eder ve ilk nerede kırılacağını söylerim. Kutularla başlayan bir tur genellikle yanlış sistemi kurar; bu yüzden tasarıma zaman harcamadan önce mülakatçının kapsamı onaylamasını isterim.",
+      "followups": [
+        "Okuma yükü yazma yükünün on katıysa ilk taslağında neyi değiştirirsin?",
+        "Mülakatçı hiçbir sayı vermezse, önce hangi sayıyı isterdin?"
+      ],
+      "redflags": [
+        "Kapsamı sormadan bileşen çizmeye başlar",
+        "Arkasında hiçbir varsayım olmayan bir sayı verir"
+      ]
+    },
+    {
+      "q": "Aritmetik tahmin nedir ve ne için kullanılır?",
+      "level": "junior",
+      "listening": "Aday, bir tasarım seçmek için kaba sayılar kullanır ve varsayımlarını belirtir.",
+      "answer": "Belirtilmiş varsayımlardan yapılan, kafadan yapılabilecek kadar yuvarlanmış kısa bir hesaptır. Amacı, yükün ve depolamanın büyüklük mertebesini söylemektir; böylece tek bir sunucu ile bir filo ya da bir tablo ile shard'lanmış bir store arasında seçim yapabilirsin. Her varsayımı, örneğin kullanıcı başına günlük sayı ve kullanıcı başına eylem sayısını belirtir ve en yoğun saat için bir tepe çarpanı uygularım. Sonuç yalnızca varsayımları kadar iyidir; bu yüzden önce hangisini kontrol edeceğimi söylerim. Tahminde 2 kat hataya dayanabilen bir tasarım sağlamdır. Tahminin tam olmasını gerektiren bir tasarım kırılgandır.",
+      "followups": [
+        "Depolama tahminini nasıl kontrol edersin?",
+        "Bir alışveriş sitesi için hangi tepe çarpanını kullanırsın?"
+      ],
+      "redflags": [
+        "Bir tahmini ölçülmüş bir gerçek gibi sunar",
+        "Hesabı atlar ve doğrudan bir tasarıma geçer"
+      ]
+    }
+  ]
+}

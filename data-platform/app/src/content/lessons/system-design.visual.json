@@ -1,0 +1,77 @@
+{
+  "why": {
+    "problem": "A deposit is written to the service database, but the warehouse never gets it, or gets it twice. Reports then disagree with the real balance.",
+    "fix": "The service writes an outbox row in the same transaction as the deposit. A consumer applies each event only once, so every deposit is counted exactly once.",
+    "useWhen": [
+      "Copying orders or deposits from a service database to a warehouse",
+      "Counting notifications per user per hour without double counting",
+      "Planning a data pipeline in a 45-minute design interview"
+    ]
+  },
+  "picture": {
+    "title": "How a change travels from the service to the warehouse",
+    "steps": [
+      {
+        "label": "Service writes outbox",
+        "note": "Order and outbox row are saved in one transaction",
+        "icon": "db"
+      },
+      {
+        "label": "Debezium reads the WAL",
+        "note": "Reads the database log through a replication slot",
+        "icon": "stream"
+      },
+      {
+        "label": "Kafka topic",
+        "note": "Events go to a topic, keyed by aggregate id",
+        "icon": "queue"
+      },
+      {
+        "label": "Consumer checks marker",
+        "note": "Skips an event it has already processed",
+        "icon": "check"
+      },
+      {
+        "label": "Warehouse MERGE",
+        "note": "Builds the curated table from the raw changes",
+        "icon": "chart"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A stamped receipt at a counter is like an idempotent consumer",
+    "text": "When the same payment slip comes twice, the clerk checks the receipt number and does not charge again. The analogy stops working here, because the clerk can see the slip, but a database can check only a key written in the same transaction as the effect.",
+    "icon": "check"
+  },
+  "cheat": [
+    {
+      "q": "What delivery guarantee does a CDC pipeline give?",
+      "a": "At-least-once. A restart can send events again, so the consumer must be idempotent."
+    },
+    {
+      "q": "Why not claim exactly-once across Kafka and PostgreSQL?",
+      "a": "No single transaction spans both systems. Kafka transactions do not cover a PostgreSQL write."
+    },
+    {
+      "q": "How do you estimate daily volume?",
+      "a": "Events per second times 86,400, times the average event size. Then multiply by the replication factor."
+    },
+    {
+      "q": "When do you choose streaming over batch?",
+      "a": "Only when the freshness target is seconds. Choose the slowest model that meets the target."
+    },
+    {
+      "q": "How do you backfill a table safely?",
+      "a": "Write the backfill into a shadow table, compare it with the live table, then switch the names."
+    },
+    {
+      "q": "How do you rename a field without breaking consumers?",
+      "a": "Use expand and contract. Add the new field, migrate consumers, stop writing the old one, then remove it."
+    },
+    {
+      "q": "What alert catches a stopped CDC connector?",
+      "a": "Replication slot lag and retained WAL on the primary, as well as freshness above the target."
+    }
+  ],
+  "remember": "Name the guarantee, make the consumer idempotent, and show the numbers before you draw the boxes."
+}

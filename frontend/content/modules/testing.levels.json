@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You pick the right query for each element, write a test that fails when the behaviour breaks, and keep the suite from silently running less than it should.",
+    "know": [
+      "`screen.getByRole('button', { name: 'Save' })` throws when nothing matches and when two elements match, so an ambiguous query fails loudly instead of picking the first element.",
+      "`queryBy...` returns null when nothing matches and is for asserting absence. `getBy...` throws, so `expect(screen.queryByText(msg)).not.toBeInTheDocument()` is the right absence check.",
+      "A `.only` left in a test file makes the runner skip every other test in the run, so CI can go green while most of the suite never ran.",
+      "`beforeEach` runs before every test in its block, so setup there is repeated. `beforeAll` runs once, so a test that changes shared data there affects every later test.",
+      "Vitest and Jest run test files in parallel workers by default, so two files that write to the same file or port can pass alone and fail together in CI."
+    ],
+    "task": "A checkout test clicks Pay and then expects the text 'Order placed'. Locally it passes. In CI it fails on the same line, and the log shows the button was found twice, once in a hidden dialog.",
+    "strong": "The query found two buttons, and the test clicked the first, which can be the hidden one. I scope the query to the open dialog, using `within(dialog)` or a role query with the dialog's name, so only the visible control matches. I check the element with `getByRole`, since hidden elements are excluded from role queries by default. Then I add an assertion that the dialog is open before the click. I run the test alone and in the full suite to confirm it passes in both, and I look for any `.only` left in the file.",
+    "trap": "Adding a fixed wait or an index such as `getAllByRole(...)[0]`, which hides the ambiguity and keeps the test clicking the wrong control."
+  },
+  "mid": {
+    "bar": "You plan the test levels for one feature, mock at the network boundary, and make each test prove a behaviour that a user could notice.",
+    "know": [
+      "Playwright's `page.clock` API controls the browser clock, so a test of a 30-minute session timeout can advance time without waiting for it.",
+      "`test.describe.configure({ mode: 'serial' })` runs the tests in a group in order and skips the rest after the first failure, so a dependent flow does not produce a cascade of unrelated errors.",
+      "Playwright's `trace: 'on-first-retry'` records a trace only when a test is retried, so a flaky test leaves a trace on CI without the cost of tracing every run.",
+      "Mock Service Worker's `http.get` matches the method and path, and `HttpResponse.json` builds the body. One handler file can serve the same mock to tests and to a local dev server.",
+      "Stryker reports a mutation score, which is the share of mutants that at least one test killed. The score shows whether tests fail when the logic changes, which line coverage does not show."
+    ],
+    "task": "A new discount-code field in checkout needs tests. Codes are 6 to 12 letters, case-insensitive. An expired code returns HTTP 410. A code can be used once per account, and the server rejects a second use with 409.",
+    "strong": "I split the risk by level. Normalising the code, trimming it and lowering its case, is pure logic, so a unit test covers it with the edge lengths 5, 6, 12 and 13. The field's error messages for 410 and 409 are component states, so a component test with a mocked network responds with each status and checks the visible text and the announced error. One end-to-end test covers the happy path from a real cart to the order page, because it crosses pages and the real backend. A contract test checks that the mock's 410 and 409 bodies match the server schema, so the mocks cannot drift.",
+    "trap": "Writing one end-to-end test for every rule, which takes minutes to run and still misses the error message that a screen reader must announce."
+  },
+  "senior": {
+    "bar": "You treat flakiness and suite speed as measurable properties, and you decide what a red result must block and who fixes it.",
+    "know": [
+      "`npx playwright test --repeat-each 20` runs one test twenty times, so you see whether it fails under load before it merges. A new test that fails once in twenty is a flake, not a pass.",
+      "Pact contract tests let the consumer write its expectations and the provider verify them. A schema change that breaks a consumer fails the provider's build before it reaches production.",
+      "`--shard=1/4` splits one Playwright run across machines. Blob reports from each shard merge into one report, so wall-clock time falls without dropping the tests a shard runs.",
+      "A visual diff of a shared component should render each story at several container widths and in both colour schemes, because a clipped label at 320 px is invisible at the default width.",
+      "A quarantine list needs an owner and an expiry date. Without them, the quarantined tests become a second suite that nobody runs or watches."
+    ],
+    "task": "The end-to-end suite has 640 tests and takes 52 minutes in CI. About one run in five fails with timeouts on the payment step. The payment provider's sandbox allows 10 requests per second per account, and the suite uses one account for all workers.",
+    "strong": "I start with the cause, not the clock. Timeouts on the payment step, with one account shared by all workers, point to the provider's rate limit, so the first change is one sandbox account per shard. Then the payment provider's responses are mocked at the network boundary for the tests that only need a result, and a contract test checks the mock against the provider's schema every night. The real payment flow stays as one end-to-end test. I shard the suite across four machines with blob reports, and I run each new test with `--repeat-each` before merge. I report the flake rate and the run time per week, and I would reverse the mock choice if the contract test misses a real change.",
+    "trap": "Adding retries to every test, which hides the rate limit, doubles run time, and leaves the real cause in place."
+  },
+  "questions": [
+    {
+      "q": "What does await user.click do that fireEvent.click does not?",
+      "level": "junior",
+      "listening": "The candidate knows that user-event simulates the sequence a person produces, not a single event.",
+      "answer": "`fireEvent.click` dispatches one click event on the element and nothing else. A real click is a sequence: the pointer moves onto the element, presses, focus moves to the element, and then the click fires. `user.click` from user-event runs that sequence, so focus changes and handlers that depend on focus or pointer events run as they would for a person. It also awaits between steps, which lets the component update. That is why I use user-event for interactions and reserve fireEvent for rare events. A test that uses fireEvent on an input can pass while focus and keyboard behaviour stay broken.",
+      "followups": [
+        "What does user.type do with a field that already has text?",
+        "When would you still choose fireEvent?"
+      ],
+      "redflags": [
+        "Says the two are the same and uses fireEvent everywhere",
+        "Cannot name a behaviour that a single event misses"
+      ]
+    },
+    {
+      "q": "How do you decide whether to delete a flaky test or keep it?",
+      "level": "senior",
+      "listening": "The candidate measures the flake, finds its cause, and sets an owner and an exit date rather than deleting or ignoring it.",
+      "answer": "I first measure it. I run the test with repeat-each under the same load as CI, and I record how often it fails and what the failure is. A test that fails on the same assertion is a real defect or a test bug, so I fix the cause. A timeout or a race points to waiting on the wrong thing, which I fix with a visible condition instead of a sleep. If the cause is outside my team, such as a third-party sandbox, I quarantine the test with a tag, an owner and a date of about two weeks. I delete a test only when it covers a behaviour that another test already covers, and I write that down. Deleting a flaky test without a reason removes a signal, and it tells the team that red builds can be ignored.",
+      "followups": [
+        "How do you tell a race from a real intermittent bug in the product?",
+        "What would you put in the quarantine tag?"
+      ],
+      "redflags": [
+        "Deletes flaky tests to get a green build",
+        "Retries the test until it passes and calls that fixed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "oneLine": "Build an image once, promote its digest unchanged, shift traffic in steps, and keep a fast way back.",
+  "know": [
+    "Putting code on machines and sending users to it are separate decisions.",
+    "The scheduler packs Pods by their requests, so a guessed number misleads it.",
+    "A failed liveness probe restarts a container, but a failed readiness probe only removes it from traffic."
+  ],
+  "learn": [
+    "Promote the same image digest through every environment.",
+    "Check the rollback path before the rollout starts.",
+    "Give every feature flag an owner and a removal date.",
+    "Set requests from a load test, not from a guess."
+  ],
+  "why": {
+    "problem": "A liveness probe calls the database. The database slows down, every Pod fails the probe, and the platform restarts them all at once, so checkout is down for the whole incident.",
+    "fix": "Liveness checks only that the process still answers. Readiness checks the dependencies, so a slow Pod stops receiving traffic, and no healthy Pod is restarted.",
+    "useWhen": [
+      "Writing or reviewing a Kubernetes manifest",
+      "Planning a canary or blue-green release",
+      "Adding a feature flag to a risky change",
+      "Deciding how to roll back a schema change"
+    ]
+  },
+  "flow": {
+    "title": "One release, in order",
+    "steps": [
+      {
+        "label": "Build once",
+        "note": "The image is built once and identified by its digest",
+        "icon": "app"
+      },
+      {
+        "label": "Test and scan",
+        "note": "The same digest passes the tests and a vulnerability scan",
+        "icon": "check"
+      },
+      {
+        "label": "Canary 5 percent",
+        "note": "A small share of real traffic reaches the new version",
+        "icon": "branch"
+      },
+      {
+        "label": "Compare",
+        "note": "Error rate and latency are checked against the old version",
+        "icon": "chart"
+      },
+      {
+        "label": "Widen or roll back",
+        "note": "Traffic grows only if the metrics hold, otherwise it returns to the old version",
+        "icon": "alert"
+      }
+    ]
+  },
+  "remember": "Deploy one immutable image, release it in steps, and keep the rollback path tested against the schema.",
+  "cheat": [
+    {
+      "q": "What is the difference between a liveness and a readiness probe?",
+      "a": "Liveness decides whether a container must be restarted, so it should check only that the process is stuck. Readiness decides whether the Pod receives traffic, so it can check a dependency. A failed readiness probe removes the Pod without restarting it. Mixing the two causes restart storms."
+    },
+    {
+      "q": "How do you set requests and limits?",
+      "a": "I start from usage measured under a realistic load test. Requests reserve capacity for the scheduler, so I set them near typical use. The memory limit must sit above peak, because exceeding it kills the container. A CPU limit throttles instead, which shows up as latency."
+    },
+    {
+      "q": "How does a canary differ from blue-green?",
+      "a": "A canary sends a small share of real traffic to the new version and compares its error rate and latency with the old one before it grows. Blue-green runs two full copies and switches all traffic at once. The canary gives evidence from users, and blue-green costs double capacity."
+    },
+    {
+      "q": "How do you keep a rollback possible after a schema change?",
+      "a": "I use expand and contract. First I add the new column and write to both, so the old image still works. Then I move the reads. Only after the rollback window closes do I drop the old column."
+    },
+    {
+      "q": "Why should a feature flag have an expiry date?",
+      "a": "A flag that stays on for months leaves its off path untested, so the path rots, and switching the flag off breaks something. I give every flag an owner and a removal date. Deploy and release stay separate until the old path is deleted."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Day 18/40 - Kubernetes Health Probes Explained | Liveness vs Readiness Probes",
+      "url": "https://www.youtube.com/watch?v=x2e6pIBLKzw",
+      "source": "Tech Tutorials with Piyush",
+      "why": "A longer walk through health probes, focused on liveness against readiness.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Configure Liveness, Readiness and Startup Probes",
+      "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+      "source": "Kubernetes",
+      "why": "The official rule for each probe type. Check each probe in your manifest against the job its name says.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Resource Management for Containers",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "source": "Kubernetes",
+      "why": "How requests and limits decide scheduling, throttling and eviction on a node.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Config",
+      "url": "https://12factor.net/config",
+      "source": "12factor.net",
+      "why": "The twelve-factor rule for settings in the environment and secrets kept out of the image.",
+      "level": "start"
+    }
+  ]
+}

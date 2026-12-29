@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You trace each figure you will repeat to its source row, recompute it yourself, and write down what you checked and what you could not check.",
+    "know": [
+      "A figure copied from a table can change its meaning when a column header wraps onto two lines. Check the header of every column you use before you read its values.",
+      "Units change silently. A figure in thousands sitting next to one in millions looks consistent until you add them together.",
+      "The most common silent error in a summary is the wrong date: the signing date where the effective date belongs. Check which date each sentence refers to.",
+      "A total that matches the sum of its rows is weak evidence when both came from the same wrong source. Trace the rows to the original, not to the total.",
+      "A figure you checked is unchecked again once someone edits it in the draft. The final check must read the final text, not an earlier copy."
+    ],
+    "task": "You are a marketing analyst. An AI-drafted campaign report says the spring campaign raised sign-ups by 34 percent and cut the cost per sign-up by 18 percent. The report goes to the head of marketing tomorrow. What do you check, and how do you record it?",
+    "strong": "I trace the 34 percent to its table: which period, which sign-up definition and what base. Then I recompute it from the raw counts instead of trusting the rounded figure. The cost per sign-up needs the same spend and the same period, so I recompute that too, and I check the currency. Where the report says the campaign caused the rise, I look for a control group. Without one, I change the wording to associated with. I write a short verification note: each figure, its table and cell, the date of the data, and what I recomputed. The note goes with the report.",
+    "trap": "Checking that the two numbers look plausible, then sending the report with the causal claim still in place."
+  },
+  "mid": {
+    "bar": "You design the checking step for a team's AI output: each output type has a risk tier, a named person checks each tier, and someone else can repeat the record.",
+    "know": [
+      "Assign each output type to a risk tier before anyone checks it. The tier sets how deep the review goes, so the team looks for the same kinds of error the same way every time.",
+      "Require a second person only for the top tier. A second check on every item costs more than the rare error it catches in low-stakes work.",
+      "Build the checklist from last quarter's real errors. A generic checklist gets ticked without thought, while one built from actual mistakes names the places to look.",
+      "Track the errors that reach readers after release, by type. When one type gets through twice, move its tier up.",
+      "Keep the verification record attached to the output, not in a separate inbox. A record kept elsewhere is lost when the document is reused."
+    ],
+    "task": "You lead a team of four who write monthly performance reports for a consumer brand. The reports are drafted with an AI tool. Last quarter, two wrong figures reached the client. Design the checking step so it catches the errors that matter without slowing the team beyond what the risk justifies.",
+    "strong": "I start with the two errors and the list of every figure the reports contain. I group the figures into three tiers: money and targets, user counts and rates, and narrative claims. Tier one gets a full trace to the source by a second person. Tier two gets a recalculation by the author and a sample check by a colleague. Tier three gets a read against the source for each claim. The checklist comes from the two errors: a period mismatch and a currency change. Each report carries a record of which figures were traced, by whom and against which data date. I track errors found after release by type, and if one type reaches a client again, its tier goes up.",
+    "trap": "Asking every reviewer to re-read the whole report, which takes a day, and then finding the same errors again next quarter."
+  },
+  "senior": {
+    "bar": "You set the error budget for each kind of AI output, decide who may release an output that failed a check, and measure whether the checking itself still works.",
+    "know": [
+      "Set the error budget in advance for each output type: the share of wrong items you accept before the process changes. Without a budget, every error becomes a debate about how bad it is.",
+      "Measure the reviewers as well as the output. If two reviewers agree on fewer items than the team expects, the check is measuring the reviewers, not the work.",
+      "Name who may release an output that failed a check, and require a written reason. An override without a name is not a release decision, and nobody can later account for it.",
+      "Check the checker. Plant known errors in a sample of real work at a fixed rate and see whether reviewers catch them. A review that never finds a planted error has stopped looking.",
+      "Set verification cost against the cost of the error in each tier. A check that costs more than the error it prevents is a decision to accept that error, and it should be made on purpose."
+    ],
+    "task": "A consumer bank wants AI-drafted letters about interest rate changes, about 3,000 a month. Compliance requires that no letter states a wrong rate. The operations director says a full manual check would need 40 staff. Decide the verification design, the error budget and who is accountable for release.",
+    "strong": "I would not design for zero errors in the wording, because sampling never delivers it. I would make the rate a hard stop instead. Each letter takes its rate from the rate table by code, so the model never writes the figure, and a code check confirms the rate matches the table before release. The wording is sampled: a fixed share each week, read by staff, with a small agreed error budget for wording and none for rates. The head of product authorises release and signs any override with a reason. I measure the rate mismatches caught by the code check, reviewer agreement on the sample, and staff hours. A single wrong rate in the sample pauses the run until its cause is found.",
+    "trap": "Asking the model to double-check its own rates, then reporting the letters as verified because the second pass agreed with the first."
+  },
+  "questions": [
+    {
+      "q": "You found a wrong figure in one row of an AI-built table. What do you do with the rest of the table?",
+      "level": "junior",
+      "listening": "You treat one error as evidence about the process, not as a single typo.",
+      "answer": "I do not assume the other rows are fine, and I do not fix only the one I found. I first ask why that row went wrong. It may be a wrong column, a unit mismatch or a rule the model applied to every row. Once I know the cause, I check every row that shares it, not only a random few. If the cause is unclear, I widen the sample and check the rows in the same batch in full. Then I correct the table and record the error and its cause. The trade-off is time, but a single wrong row is often the visible sign of a systematic fault, and fixing the cell alone leaves the fault in place.",
+      "followups": [
+        "How would you decide the new sample size?",
+        "What would you record in the note for the cause?"
+      ],
+      "redflags": [
+        "Fixes the one cell and sends the table",
+        "Assumes the other rows must be right because most of them are"
+      ]
+    },
+    {
+      "q": "A team proposes to replace the second human reviewer with a second run of the same model to save staff time. What do you decide?",
+      "level": "senior",
+      "listening": "You refuse the false saving for high-risk work and find a check that is truly independent.",
+      "answer": "I would refuse it for the top tier, because a second run of the same model shares the first run's blind spots, so it confirms the error rather than catching it. For lower-risk items I would look for a check that is independent in method: a code comparison against the source table, a rule that flags any figure outside a range, or a different reviewer type. I would test any replacement on a planted-error sample, and accept it only if it catches the errors the human reviewer caught. The trade-off is that independent checks cost more to build than a second run. That cost is one-off, while a wrong figure reaching customers costs every time.",
+      "followups": [
+        "How would you plant errors in a sample without the reviewers knowing?",
+        "What would make you accept a second model for a lower tier?"
+      ],
+      "redflags": [
+        "Treats two model runs as two independent checks",
+        "Cuts review cost without measuring what the cut misses"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "id": "system-design",
+  "summary": "Sırayla bir frontend tasarım turu: gereksinimler, veri sözleşmesi, component sınırları, durum, performans, erişilebilirlik ve hata; bir otomatik tamamlama üzerinden adım adım.",
+  "signal": "Çizmeden önce gereksinimleri sorarsın. Veri sözleşmesini adlandırır, durumun nerede ve neden yaşadığını söylersin ve özellik listelemek yerine tek bir yarışa ya da hataya derinlemesine inersin.",
+  "minutes": 55,
+  "depth": {
+    "cold": [
+      "Yeni bir sorgu başladığında her sorgu isteği iptal edilmeli ya da yok sayılmalıdır; yoksa eski bir yanıt mevcut listenin yerini alabilir.",
+      "role combobox olan bir input, odağı alanda tutar ve aktif seçeneği aria-activedescendant ile taşır.",
+      "Sınırlı bir cache, boyut sınırına ulaştığında en az kullanılan girdiyi çıkarır.",
+      "Giriş yöntemi (IME) composition ara metin gönderir, bu yüzden öneri istekleri composition bitene kadar beklemelidir.",
+      "Debounce, yazma belirli bir süre durana kadar istekleri geciktirir; bu da tazelik karşılığında daha az istek demektir."
+    ],
+    "explain": [
+      "Veri sözleşmesi neden component ağacından önce gelir ve eksik bir alan arayüzü nasıl etkiler.",
+      "İki kardeş component aynı seçime ihtiyaç duyduğunda durum nerede durmalı.",
+      "Öneriler için sunucu tarafı sıralama ile istemci cache'i arasında nasıl seçim yapılır.",
+      "Mülakatçı tasarımın ortasında bir gereksinimi değiştirdiğinde ne söylenir."
+    ],
+    "lookup": [
+      "Combobox desenindeki, kontrolün her varyantı için tam klavye modeli.",
+      "Belirli bir cache kütüphanesinin yapılandırma seçenekleri.",
+      "Composition'ın başlangıcını ve bitişini bildiren tarayıcı olayları.",
+      "Belirli bir virtualisation kütüphanesinin varsayılan sınırları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Combobox deseni",
+      "why": "Otomatik tamamlama, klavye ve ekran okuyucu tasarımının olağan sınavıdır. Desen, bilmen gereken rolleri, durumları ve tuşları adlandırır.",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+      "source": "W3C"
+    },
+    {
+      "topic": "Asenkron arayüzde yarış koşulları",
+      "why": "Eski yanıtlar bu turdaki en yaygın hatadır. Düzeltmeyi adlandırmadan önce somut bir örneği oku.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "requirements",
+      "meaning": "Ürünün kimin için, ne yapması ve hangi sınırlar içinde çalışması gerektiğinin netleştirilmiş listesi.",
+      "say": "Hiçbir şey çizmeden önce aramayı kimin kullandığını, hangi cihazlarda kullandığını ve sonuçların ne kadar taze olması gerektiğini sorarım."
+    },
+    {
+      "term": "data contract",
+      "meaning": "Bir API'nin istemciye döndürdüğü verinin üzerinde anlaşılan biçimi, tipleri ve anlamı.",
+      "say": "Veri sözleşmesini önce yazarım, böylece component ağacı sunucunun gerçekten gönderdiği alanları izler."
+    },
+    {
+      "term": "component boundary",
+      "meaning": "Bağımsız değişebilen bir sorumluluğun etrafına çizilen component sınırı.",
+      "say": "Listbox kendi başına bir sınırdır, çünkü klavye modeli input'tan ayrı değişir."
+    },
+    {
+      "term": "state ownership",
+      "meaning": "Bir durum parçasını hangi component'in tuttuğuna karar vermek ve gerektiğinde aşağı ya da yukarı iletmek.",
+      "say": "Üst component seçili değere sahip olur, böylece input ve özet aynı kaynaktan okur."
+    },
+    {
+      "term": "race condition",
+      "meaning": "Sonucun hangi asenkron işlemin önce bittiğine bağlı olduğu bir hata.",
+      "say": "Yarış koşulu eski önerileri gösterdi, bu yüzden her istek artık sorgusunun hâlâ güncel olduğunu kontrol eder."
+    },
+    {
+      "term": "debounce",
+      "meaning": "Bir fonksiyon çağrısını, son çağrıdan bu yana sessiz bir süre geçene kadar geciktirmek.",
+      "say": "Sorguyu kısa bir gecikmeyle debounce ederim, böylece bir kelimeyi yazmak birden çok değil tek istek gönderir."
+    },
+    {
+      "term": "LRU cache",
+      "meaning": "Dolduğunda en az kullanılan girdiyi atan bir cache.",
+      "say": "Öneri cache'i sabit boyutlu bir LRU'dur, böylece uzun oturumlarda bellek sınırlı kalır."
+    },
+    {
+      "term": "composition events",
+      "meaning": "Bir giriş yöntemiyle girilen metnin başlangıcını ve bitişini işaretleyen tarayıcı olayları.",
+      "say": "Otomatik tamamlama compositionend'i bekler, böylece yarım yazılmış karakterleri göndermez."
+    },
+    {
+      "term": "aria-activedescendant",
+      "meaning": "Odak alanda kalırken yardımcı teknolojiyi o an aktif olan seçeneğe yönlendiren bir öznitelik.",
+      "say": "Ok tuşları aria-activedescendant'ı taşır, böylece ekran okuyucu her seçeneği değiştikçe duyurur."
+    },
+    {
+      "term": "graceful degradation",
+      "meaning": "Bir parça başarısız olduğunda kullanılabilir deneyimi korumak; örneğin ağ kapalıyken önbelleğe alınmış sonuçları göstermek.",
+      "say": "Öneri endpoint'i başarısız olduğunda alan son sonuçları tutar ve kısa bir mesaj gösterir."
+    }
+  ],
+  "ai": {
+    "scenario": "Mobil ve masaüstünde kullanılan, önerileri olan bir ürün arama kutusu için frontend tasarlamalısın. Mülakatçı tasarımı sırayla isteyecek ve parçalarını taslak olarak çizmesi için bir AI asistanın var.",
+    "context": [
+      "Ürünün gereksinimleri: cihazlar, gecikme hedefleri ve arama kapsamı",
+      "Önerilerin API yanıtı; alanları ve sınırlarıyla",
+      "Ekibin kullandığı component kütüphanesi ve erişilebilirlik kuralları",
+      "Zaten bildiğin hata durumları; örneğin çevrimdışı kullanım"
+    ],
+    "weak": "Benim için bir arama otomatik tamamlamasını tasarla.",
+    "strong": "Bir sistem tasarımı mülakatında kıdemli bir frontend mühendisi gibi davran. Tasarlamadan önce sor.\n\nHedef: mobil ve masaüstünde önerileri olan bir ürün arama kutusu.\nBağlam: GET /api/suggest?q=&limit=8, 90. yüzdelikte yaklaşık 150 ms içinde [{ id, label, group }] döndürür. Kullanıcılar birkaç dil için giriş yöntemleriyle yazar. React ve ekibin combobox component'ini kullanıyoruz. Ekran okuyucu kullanıcıları sonuç sayısını duymalı.\n\nGörevler:\n1. Tasarımı değiştiren üç soru sor ve cevaplarımı bekle.\n2. Cevaplarımdan sonra veri sözleşmesini, component ağacını ve her durum parçasının nerede yaşadığını yaz; her sınır için tek cümle.\n3. Bu tasarımda en olası iki yarışı ya da hatayı adlandır ve her biri için düzeltmeyi kodla ver.\n\nÇıktı: önce numaralı soru listesi. Sonra tasarım şu sırayla: veri, component'ler, durum, klavye, hata.\nKısıtlar: yeni kütüphane yok, sunucu sıralamasında değişiklik yok, composition girişini bozan bir tasarım yok.\nBir bilgi eksikse ASSUMPTION yaz, bunu belirt ve devam et.",
+    "why": [
+      "Önce üç soru istemek, modelin gereksinimler bilinmeden çizim yapmasını durdurur.",
+      "Belirtilen gecikme ve giriş yöntemleri, modelin gerçek kısıtlar üzerinde akıl yürütmesini sağlar.",
+      "Yarış ya da hata isteği, bir ipucu listesi değil, somut bir hata ve düzeltmesini zorlar.",
+      "ASSUMPTION kuralı, modelin sessizce bilgi uydurmadan devam etmesini sağlar."
+    ],
+    "checks": [
+      "Cihazı ve giriş durumunu verdin mi?",
+      "API biçimini ve gecikmesini verdin mi?",
+      "Ekibin component'lerini ve kurallarını adlandırdın mı?",
+      "Tasarımdan önce soru istedin mi?",
+      "Düzeltmesiyle birlikte tek bir somut hata istedin mi?",
+      "Modelin varsayımları nasıl işaretlemesi gerektiğini söyledin mi?"
+    ],
+    "verify": [
+      "Cevaptaki veri sözleşmesini gerçek API yanıtıyla karşılaştır ve her alan adını kontrol et.",
+      "Prototipte hızlı ve yavaş yaz ve listenin hiçbir zaman eski bir sorgunun sonuçlarını göstermediğini doğrula.",
+      "Girişi composition tabanlı bir klavyeyle test et ve composition ortasında hiçbir isteğin gönderilmediğini kontrol et.",
+      "Klavye ve ekran okuyucu akışını combobox desenine göre kontrol et."
+    ],
+    "human": [
+      "Modelin yaptığı varsayımlardan hangileri bu ürün için doğru?",
+      "Tazelik ile yük arasındaki ödün; bu, ürüne ve sunucu bütçesine bağlıdır.",
+      "Mülakatçı, zamanında destekleyemeyeceğin bir değişiklik istediğinde ne söylersin?"
+    ]
+  },
+  "find": [
+    {
+      "need": "Otomatik tamamlamanın klavye modeli",
+      "how": "Combobox desenini oku ve kurduğun varyant için listelediği tuşları kopyala.",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+      "source": "W3C"
+    },
+    {
+      "need": "Bekleyen bir istek nasıl iptal edilir",
+      "how": "AbortController rehberini oku ve iptal edilen bir isteğin durumu güncellemediğini test et.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    },
+    {
+      "need": "Composition sırasında tarayıcının gönderdikleri",
+      "how": "Composition olay referansını oku ve bir giriş yöntemiyle bir test sayfasında olayları logla.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionstart_event",
+      "source": "MDN"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir ürün araması için otomatik tamamlama tasarla. Nereden başlarsın?",
+      "level": "mid",
+      "listening": "Çizmeden önce sorarsın ve kutulardan önce veriyi adlandırırsın.",
+      "answer": "Sorularla başlarım. Kim yazar, hangi cihazlarda, hangi giriş yöntemleriyle ve sonuçlar ne kadar taze olmalı? Sonra veri sözleşmesi: istek, sınır ve her önerinin gösterim ve seçim için ihtiyaç duyduğu alanlar. Seçim bir etiket değil, bir id olmalı. Sonra component'ler: bir input, seçenekleri olan bir listbox ve seçili değere sahip üst component. Input yazılan metne, üst component seçilen id'ye sahip olur. Klavye kullanımında combobox desenini izlerim: odak alanda, aktif seçenek için aria-activedescendant. Ana hata eski yanıttır, bu yüzden daha yeni bir sorgu başladığında her istek iptal edilir. Kısa bir debounce ve sınırlı bir cache eklerim. Ödün şu: debounce sonuçları biraz geciktirir; daha az istek için bunu kabul ederim.",
+      "followups": [
+        "Seçim neden etiket değil de id?",
+        "Arama çevrimdışı çalışması gerekirse ne değişir?"
+      ],
+      "redflags": [
+        "Hiçbir soru sormadan kutular çizer",
+        "Etiketi seçili değer olarak saklar"
+      ]
+    },
+    {
+      "q": "Mülakatçı, sırası karışık gelen sonuçları nasıl ele aldığını soruyor. Ne dersin?",
+      "level": "senior",
+      "listening": "Yarışı, nedenini ve düzeltmeyi kodda adlandırırsın.",
+      "answer": "Farklı sorguların istekleri herhangi bir sırayla bitebilir. Eski bir sorgunun yanıtı en son gelirse, mevcut metnin listesinin üzerine yazar. Bu yüzden her sorgu kendi AbortController'ını alır ve yeni bir sorgu başladığında önceki istek iptal edilir. İkinci bir koruma olarak yanıt işleyicisi, gönderildiği sorguyu mevcut input ile karşılaştırır ve farklıysa sonucu atar. İptal bant genişliği tasarrufu sağlar, ama karşılaştırma, iptal çok geç gelse bile durumu korur. Ödün, veri katmanında biraz fazla kod demektir. Bunu ağ kısıtlaması açıkken hızlı yazarak test eder ve son listenin son sorguyla eşleştiğini doğrulardım.",
+      "followups": [
+        "Sunucu abort sinyalini yok sayarsa ne olur?",
+        "Bu mantığı daha büyük bir uygulamada nereye koyarsın?"
+      ],
+      "redflags": [
+        "Son isteğin her zaman en son bittiğini söyler",
+        "Kullanıcının yavaş yazmasına güvenir"
+      ]
+    },
+    {
+      "q": "Bir özellik tasarlarken veri sözleşmesini arayüzden neden ayırırsın?",
+      "level": "junior",
+      "listening": "API'yi sonradan düşünülmüş bir şey değil, arayüzün dayanması gereken bir bağımlılık olarak görürsün.",
+      "answer": "Arayüz sunucunun gönderdiğine göre kurulur, bu yüzden veri biçimi ekranın kaç duruma ihtiyacı olduğunu belirler. Öneri yanıtında kararlı bir id yoksa her seçim, değişebilen ya da tekrarlanabilen bir etikete bağlanır. Bir sınır yoksa arayüz kısa bir liste vaat edemez. Sözleşmeyi önce yazmak, etrafında bir component kurmadan önce eksik alanları, yavaş alanları ve belirsiz anlamları görmemi sağlar. Ayrıca ekibe gerçek yanıtla eşleşen bir mock ile test edecekleri bir şekil verir. Ödün, ilk pikselden önce harcanan zamandır; bu zaman, backend ekibi bir alanı değiştirip arayüz yalnızca tek bir yerde bozulduğunda kendini öder.",
+      "followups": [
+        "Backend bir id ekleyemiyorsa ne yaparsın?",
+        "Sözleşmeyi nasıl test edersin?"
+      ],
+      "redflags": [
+        "Ekrandan başlar, veriyi sonra uyarlar",
+        "Bir alan eksik olduğunda ne olacağını düşünmez"
+      ]
+    },
+    {
+      "q": "Bir öneri listesini klavye ve ekran okuyucu kullanıcısı için nasıl kullanılabilir yaparsın?",
+      "level": "mid",
+      "listening": "Deseni ve odağın nerede kalması gerektiğini bilirsin.",
+      "answer": "Odak her zaman metin alanında kalır. Ok tuşları sanal bir imleci taşır ve alanın aria-activedescendant'ı aktif seçeneği adlandırır, böylece ekran okuyucu odağı taşımadan her seçeneği duyurur. Enter aktif seçeneği seçer, Escape listeyi kapatır ve yazılan metni tutar, Tab ilerler. Liste role listbox'tır ve her seçeneğin kararlı bir id'si vardır. Sonuç sayısı, sonuçlar değişmeden önce var olan bir live region ile duyurulur. Ana akışta yalnızca klavyeyle ve bir ekran okuyucuyla test ederdim, çünkü görsel kontrol duyuruları gösteremez. Ödün, kodun id'leri ve durumu dikkatle yönetmesi gerektiğidir, ama desen iyi belgelenmiştir.",
+      "followups": [
+        "Gerçek odağı neden her seçeneğe taşımıyoruz?",
+        "Boş bir sonucu nasıl ele alırsın?"
+      ],
+      "redflags": [
+        "Gerçek odağı her seçeneğe taşır ve yazılan metni kaybeder",
+        "Her seçeneğe role button ekler"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "Combobox pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+      "source": "W3C",
+      "why": "Otomatik tamamlama için klavye ve odak modeli, varyantların açıklamasıyla."
+    },
+    {
+      "kind": "docs",
+      "title": "AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN",
+      "why": "Yarış düzeltmesinin bağlı olduğu istekleri ve diğer asenkron işleri iptal etme."
+    },
+    {
+      "kind": "article",
+      "title": "Ten usability heuristics",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "source": "Nielsen Norman Group",
+      "why": "Bir turda bir arayüz kararını savunurken adlandırılacak kısa ilkeler listesi."
+    },
+    {
+      "kind": "docs",
+      "title": "Cross-Origin Resource Sharing",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+      "source": "MDN",
+      "why": "Öneri endpoint'inin sayfadan çağrılıp çağrılamayacağını belirleyen kurallar."
+    },
+    {
+      "kind": "docs",
+      "title": "Synchronizing with Effects",
+      "url": "https://react.dev/learn/synchronizing-with-effects",
+      "source": "React",
+      "why": "İstek iptalinin ihtiyaç duyduğu, effect'lerin kendilerini nasıl temizlediği."
+    }
+  ]
+}

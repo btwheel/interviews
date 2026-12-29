@@ -1,0 +1,87 @@
+{
+  "why": {
+    "problem": "Without safe steps, a new settlement column can lock the orders table during market hours. Or new code reads a column that does not exist yet, and every settlement fails.",
+    "fix": "Small safe steps, one build and tests on real PostgreSQL. Old and new code both work at each step, so a bad release can be rolled back.",
+    "useWhen": [
+      "Shipping a schema change to a live orders table",
+      "Promoting a service from staging to production",
+      "Checking pipeline data before a dashboard reads it",
+      "Rolling back a bad release without losing data"
+    ]
+  },
+  "picture": {
+    "title": "How a commit reaches production",
+    "steps": [
+      {
+        "label": "Commit to pull request",
+        "note": "Lint, typecheck and unit tests run on every pull request.",
+        "icon": "code"
+      },
+      {
+        "label": "Integration tests",
+        "note": "Run SQL, queues and HTTP on real PostgreSQL in Docker.",
+        "icon": "db"
+      },
+      {
+        "label": "Build image once",
+        "note": "Push one image and record its digest. Never rebuild it.",
+        "icon": "cloud"
+      },
+      {
+        "label": "Staging through Git",
+        "note": "A Git commit sets the digest. ArgoCD syncs staging.",
+        "icon": "gear"
+      },
+      {
+        "label": "Data and SLI checks",
+        "note": "Data tests count violations. Any violation fails the step.",
+        "icon": "chart"
+      },
+      {
+        "label": "Promote to production",
+        "note": "A reviewed Git commit pins the digest that passed staging.",
+        "icon": "lock"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A release is like renovating a bridge",
+    "text": "You renovate a bridge while traffic keeps moving. Build the new lane next to the old one, move the cars across, and close the old lane only when it is empty. The picture breaks because a database column cannot be closed while readers still query it.",
+    "icon": "gear"
+  },
+  "cheat": [
+    {
+      "q": "Why build the Docker image only once?",
+      "a": "Build once, push it, and promote its digest. Production then runs the exact code that passed staging. Use the digest, not the tag, because a tag can move."
+    },
+    {
+      "q": "Why use Testcontainers instead of mocks?",
+      "a": "Testcontainers runs real PostgreSQL in Docker for one test. Mocks miss query plans, CHECK constraints, NOT NULL rules and SQL dialect differences."
+    },
+    {
+      "q": "How do you add a required column safely?",
+      "a": "Use three releases. Expand adds a nullable column. Migrate backfills in batches. Contract makes the column NOT NULL. Old and new code work at each step."
+    },
+    {
+      "q": "Why CREATE INDEX CONCURRENTLY?",
+      "a": "It builds the index without blocking writes. It cannot run inside a transaction block, so the migration tool must run it outside one."
+    },
+    {
+      "q": "What is a data test?",
+      "a": "An SQL query that counts rule violations, such as null keys or duplicate IDs. The count must be zero, or the pipeline fails and names the check."
+    },
+    {
+      "q": "What is a contract test?",
+      "a": "It compares the columns, types and nullability of a published table with a committed file. A breaking change shows in a pull request before a dashboard breaks."
+    },
+    {
+      "q": "What is GitOps promotion?",
+      "a": "A reviewed Git commit that sets the image digest in the production values file. ArgoCD makes the cluster match Git. No script runs kubectl against production."
+    },
+    {
+      "q": "How do you roll back a bad release?",
+      "a": "Run git revert on the promotion commit, push it, and let ArgoCD sync. A contract migration can block this, so delay it until the rollback window has passed."
+    }
+  ],
+  "remember": "Build once, promote the digest through Git, and delay the contract step until the rollback window has passed."
+}

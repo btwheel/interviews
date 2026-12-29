@@ -1,0 +1,912 @@
+{
+  "slug": "frontend",
+  "title": "Frontend Engineer",
+  "role": "Web arayüzleri: tarayıcıdan tasarım turuna",
+  "tagline": "Dayanıklı arayüzler yap, onlarla birlikte çalışması için AI'a yön ver.",
+  "intro": "Kod artık ucuza üretiliyor. İşverenler, problemi doğru çerçeveleyen, doğru kelimeleri bilen, seçenekler arasında karar veren ve üretilen cevap yanlış olduğunda bunu fark eden kişiye para öder. Bu yol, o kararların arkasındaki frontend bilgisini ve bu alanda AI'dan gerçek iş çıkarmanın yolunu öğretir.",
+  "accent": {
+    "light": "oklch(50% 0.17 250)",
+    "dark": "oklch(76% 0.12 245)"
+  },
+  "phases": [
+    {
+      "n": 1,
+      "title": "Platform",
+      "note": "Tarayıcının ve dilin ne yaptığı. Sonraki her cevap buna dayanır."
+    },
+    {
+      "n": 2,
+      "title": "Arayüz geliştirmek",
+      "note": "React, state, render, stil ve erişilebilirlik: günlük iş."
+    },
+    {
+      "n": 3,
+      "title": "Dayanıklı hale getirmek",
+      "note": "Hız, güvenlik ve testler: üretilen kodun ilk nerede bozulduğu."
+    },
+    {
+      "n": 4,
+      "title": "Yön ve muhakeme",
+      "note": "Tasarım turları, AI özellikleri ve zevk: kod ucuzken seni işe alma sebebi."
+    }
+  ],
+  "modules": [
+    {
+      "id": "role-and-loop",
+      "title": "Rol ve mülakat döngüsü",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "browser-network",
+      "title": "Tarayıcı ve ağ",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "javascript-runtime",
+      "title": "Çalışma zamanında JavaScript",
+      "phase": 1,
+      "prereqs": []
+    },
+    {
+      "id": "typescript",
+      "title": "Hataları yakalayan TypeScript",
+      "phase": 1,
+      "prereqs": [
+        "javascript-runtime"
+      ]
+    },
+    {
+      "id": "react-model",
+      "title": "React nasıl düşünür",
+      "phase": 2,
+      "prereqs": [
+        "javascript-runtime"
+      ]
+    },
+    {
+      "id": "state-data",
+      "title": "State ve sunucu verisi",
+      "phase": 2,
+      "prereqs": [
+        "react-model"
+      ]
+    },
+    {
+      "id": "rendering-strategies",
+      "title": "Render stratejileri",
+      "phase": 2,
+      "prereqs": [
+        "browser-network",
+        "react-model"
+      ]
+    },
+    {
+      "id": "css-design-systems",
+      "title": "CSS ve tasarım sistemleri",
+      "phase": 2,
+      "prereqs": [
+        "browser-network"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "title": "Erişilebilirlik",
+      "phase": 2,
+      "prereqs": [
+        "css-design-systems"
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Web performansı",
+      "phase": 3,
+      "prereqs": [
+        "browser-network",
+        "react-model"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Frontend güvenliği",
+      "phase": 3,
+      "prereqs": [
+        "browser-network"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Test ve kalite",
+      "phase": 3,
+      "prereqs": [
+        "react-model"
+      ]
+    },
+    {
+      "id": "forms-and-checkout",
+      "title": "Formlar ve ödeme",
+      "phase": 3,
+      "prereqs": [
+        "security",
+        "testing"
+      ]
+    },
+    {
+      "id": "llm-interfaces",
+      "title": "AI özellikleri için arayüzler",
+      "phase": 4,
+      "prereqs": [
+        "state-data",
+        "security"
+      ]
+    },
+    {
+      "id": "system-design",
+      "title": "Frontend sistem tasarımı",
+      "phase": 4,
+      "prereqs": [
+        "state-data",
+        "rendering-strategies",
+        "performance"
+      ]
+    },
+    {
+      "id": "design-judgment",
+      "title": "Tasarım muhakemesi",
+      "phase": 4,
+      "prereqs": [
+        "css-design-systems",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "own-business",
+      "title": "Kendi işine taşı",
+      "phase": 4,
+      "prereqs": [
+        "system-design",
+        "design-judgment"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "name": "İK ve işe alım yöneticisiyle görüşme",
+      "tests": "Eski işlerinin kapsamı, bunları ne kadar açık anlattığın ve ürünle ilgili soru sorup sormadığın.",
+      "prepare": "Her biri bir problem, senin kararın, bir sayı ve neyi değiştireceğin içeren iki hikâye. Biri AI'la ilgili olmalı ve çıktısını nasıl kontrol ettiğini anlatmalı.",
+      "ai": "Kendi notlarına dayanarak seni bir model ile mülakat et ve belirsiz iddiaları işaret ettir. Hikâyeyi modele yazdırma: takip soruları ödünç alınmış kelimeleri ortaya çıkarır.",
+      "modules": [
+        "role-and-loop"
+      ]
+    },
+    {
+      "name": "JavaScript ve kodlama",
+      "tests": "Closure'lar, olay döngüsü, asenkron akış kontrolü ve temiz küçük fonksiyonlar. Çoğu zaman debounce ya da promise havuzu gibi yardımcı fonksiyonlar olarak gelir.",
+      "prepare": "Yaygın yardımcı fonksiyonları, her satırını açıklayabilene kadar yardım almadan yaz, sonra daha zor varyantlarını iste.",
+      "ai": "Recruiter'a AI'a izin verilip verilmediğini sor. Veriliyorsa daha büyük bir görev ve kendi yazmadığın kod hakkında sorular bekle.",
+      "modules": [
+        "javascript-runtime",
+        "typescript"
+      ]
+    },
+    {
+      "name": "Bir bileşen ya da küçük bir uygulama yap",
+      "tests": "State'in nereye konduğu, asenkron durumlar, klavye desteği ve 45 dakika sonra kodun nasıl okunduğu.",
+      "prepare": "Autocomplete, veri tablosu, modal ve dosya yükleme üzerinde çalış. Her biri için ilk satırdan önce yükleniyor, boş, hata, yavaş ve klavye davranışlarını listele.",
+      "ai": "Önce planı ve uç durumları sesli söyle, sonra küçük adımlarla üret ve her adımı gözden geçir.",
+      "modules": [
+        "react-model",
+        "state-data",
+        "accessibility",
+        "testing"
+      ]
+    },
+    {
+      "name": "Frontend sistem tasarımı",
+      "tests": "Gereksinimler, bileşen ve veri modeli, API sözleşmesi, render seçimi, performans, hata ve yayına alma.",
+      "prepare": "Üç tasarımı baştan sona çalıştır: bir akış (feed), ortak düzenlenen bir editör, akış halinde AI cevapları olan bir sohbet.",
+      "ai": "Bir modeli, yarı yolda bir gereksinimi değiştiren kuşkucu bir mülakatçı gibi kullan.",
+      "modules": [
+        "system-design",
+        "rendering-strategies",
+        "performance",
+        "llm-interfaces"
+      ]
+    },
+    {
+      "name": "Kod incelemesi ya da hata ayıklama",
+      "tests": "Tanıdık olmayan kodu okumak, bir hipotez kurmak ve problemleri etkisine göre sıralamak.",
+      "prepare": "Üretilmiş pull request'leri incele: yarış durumunu, eksik temizliği, etiketsiz kontrolü ve güvensiz HTML'i bul.",
+      "ai": "Bu aşama, daha çok kod üretildikçe büyüyor. Yalnızca üretmeyi değil, çıktıyı yargılamayı da çalış.",
+      "modules": [
+        "testing",
+        "security",
+        "performance"
+      ]
+    },
+    {
+      "name": "Ürün ve davranışsal",
+      "tests": "Sahiplenme, anlaşmazlık, tasarımla çalışma ve neyi yapmamayı seçmek.",
+      "prepare": "İyileştirdiğin bir arayüzü ve her değişikliğin sebebini kullanıcının dilinde anlat.",
+      "ai": "AI'a nerede güvendiğini, nerede güvenmediğini ve ekibin işinin nasıl kontrol edildiğini bilip bilmediğini anlat.",
+      "modules": [
+        "design-judgment",
+        "role-and-loop"
+      ]
+    }
+  ],
+  "market": {
+    "collected": "2026-12-28",
+    "ads": 68,
+    "companies": 29,
+    "names": [
+      "affirm",
+      "algolia",
+      "anthropic",
+      "attio",
+      "brex",
+      "cloudflare",
+      "coinbase",
+      "databricks",
+      "datadog",
+      "faire",
+      "harvey",
+      "hellofresh",
+      "langchain",
+      "lovable",
+      "lyft",
+      "notion",
+      "okta",
+      "openai",
+      "perplexity",
+      "ramp",
+      "reddit",
+      "robinhood",
+      "roblox",
+      "samsara",
+      "sierra",
+      "stripe",
+      "sumup",
+      "synthesia",
+      "verkada"
+    ],
+    "note": "Şirketlerin kariyer sayfalarındaki (Greenhouse ve Ashby) açık iş ilanlarından, 2026-12-28 tarihinde toplandı. Bir satır, metni konuyu geçen ilanları sayar; yani işverenlerin neyden söz ettiğini gösterir, katı bir gereksinimi değil. Örneklem, İngilizce ilan yayınlayan tanınmış teknoloji şirketlerine ağırlık verir.",
+    "rows": [
+      {
+        "k": "Sahiplenme",
+        "ads": 59,
+        "pct": 87,
+        "companies": 29,
+        "means": "Belirsiz bir istekten, yayınlanmış ve ölçülmüş bir sonuca kadar bir problemi sen götürürsün.",
+        "modules": [
+          "role-and-loop"
+        ]
+      },
+      {
+        "k": "React",
+        "ads": 53,
+        "pct": 78,
+        "companies": 24,
+        "means": "Bir bileşenin ne zaman ve neden render edileceğini tahmin edebilirsin; yalnızca hook yazmak değil.",
+        "modules": [
+          "react-model",
+          "state-data"
+        ]
+      },
+      {
+        "k": "TypeScript",
+        "ads": 45,
+        "pct": 66,
+        "companies": 22,
+        "means": "Tipler alanı modeller, böylece imkânsız durumlar derlenmez.",
+        "modules": [
+          "typescript"
+        ]
+      },
+      {
+        "k": "Performans",
+        "ads": 43,
+        "pct": 63,
+        "companies": 23,
+        "means": "Önce gerçek kullanıcıları ölçersin, sonra en büyük sebebi düzeltirsin.",
+        "modules": [
+          "performance"
+        ]
+      },
+      {
+        "k": "Ekipler arası iş",
+        "ads": 37,
+        "pct": 54,
+        "companies": 23,
+        "means": "Ödünleşimleri tasarım, ürün ve backend insanlarıyla çözersin.",
+        "modules": [
+          "design-judgment",
+          "role-and-loop"
+        ]
+      },
+      {
+        "k": "Sistem tasarımı / mimari",
+        "ads": 35,
+        "pct": 51,
+        "companies": 16,
+        "means": "Sınırları, veri akışını ve render'ı seçersin ve maliyetini savunursun.",
+        "modules": [
+          "system-design"
+        ]
+      },
+      {
+        "k": "LLM ürün özellikleri",
+        "ads": 34,
+        "pct": 50,
+        "companies": 17,
+        "means": "Bir modelin etrafında akış, belirsizlik, onay ve hata durumları kurarsın.",
+        "modules": [
+          "llm-interfaces"
+        ]
+      },
+      {
+        "k": "Test",
+        "ads": 32,
+        "pct": 47,
+        "companies": 17,
+        "means": "Testler kullanıcının ne yaptığını anlatır ve refactor'a dayanır.",
+        "modules": [
+          "testing"
+        ]
+      },
+      {
+        "k": "JavaScript",
+        "ads": 27,
+        "pct": 40,
+        "companies": 13,
+        "means": "Framework'ün altındaki çalışma zamanını bilirsin.",
+        "modules": [
+          "javascript-runtime"
+        ]
+      },
+      {
+        "k": "Güvenlik",
+        "ads": 26,
+        "pct": 38,
+        "companies": 12,
+        "means": "Tarayıcının neyi koruduğunu, neyi korumadığını bilirsin.",
+        "modules": [
+          "security"
+        ]
+      },
+      {
+        "k": "Erişilebilirlik",
+        "ads": 25,
+        "pct": 37,
+        "companies": 17,
+        "means": "Klavye ve ekran okuyucu kullanımı baştan çalışır.",
+        "modules": [
+          "accessibility"
+        ]
+      },
+      {
+        "k": "Tasarım sistemleri",
+        "ads": 22,
+        "pct": 32,
+        "companies": 17,
+        "means": "Diğer ekiplerin sana sormadan kullanabileceği bileşenler yaparsın.",
+        "modules": [
+          "css-design-systems"
+        ]
+      },
+      {
+        "k": "Günlük işte AI araçları",
+        "ads": 21,
+        "pct": 31,
+        "companies": 15,
+        "means": "Agent'lara yön verir, çıktılarını incelersin ve sonuçtan sorumlu olursun.",
+        "modules": [
+          "role-and-loop",
+          "testing"
+        ]
+      },
+      {
+        "k": "CSS",
+        "ads": 20,
+        "pct": 29,
+        "companies": 15,
+        "means": "Doğru layout modelini seçersin ve specificity kavgalarından kaçınırsın.",
+        "modules": [
+          "css-design-systems"
+        ]
+      },
+      {
+        "k": "Gözlemlenebilirlik",
+        "ads": 20,
+        "pct": 29,
+        "companies": 12,
+        "means": "Hataları ve yavaş sayfaları kullanıcılar bildirmeden, gerçek kullanıcılardan görürsün.",
+        "modules": [
+          "performance",
+          "testing"
+        ]
+      },
+      {
+        "k": "Mentorluk",
+        "ads": 20,
+        "pct": 29,
+        "companies": 12,
+        "means": "Review ve açık yazımla başkalarının işini yükseltirsin.",
+        "modules": [
+          "role-and-loop"
+        ]
+      },
+      {
+        "k": "WebSocket / gerçek zamanlı",
+        "ads": 19,
+        "pct": 28,
+        "companies": 6,
+        "means": "Sıralamayı, yeniden bağlanmayı ve çakışan güncellemeleri yönetirsin.",
+        "modules": [
+          "browser-network",
+          "state-data"
+        ]
+      },
+      {
+        "k": "HTML",
+        "ads": 11,
+        "pct": 16,
+        "companies": 8,
+        "means": "Önce yerel elementleri kullanırsın, çünkü davranışı bedavaya gelir.",
+        "modules": [
+          "accessibility"
+        ]
+      },
+      {
+        "k": "A/B deneyleri",
+        "ads": 11,
+        "pct": 16,
+        "companies": 6,
+        "means": "Bir flag arkasında yayın yapabilir ve sonucu dürüstçe okursun.",
+        "modules": [
+          "design-judgment"
+        ]
+      },
+      {
+        "k": "Next.js",
+        "ads": 9,
+        "pct": 13,
+        "companies": 7,
+        "means": "Her kodun nerede çalıştığını ve neyin cache'lendiğini bilirsin.",
+        "modules": [
+          "rendering-strategies"
+        ]
+      },
+      {
+        "k": "State yönetimi",
+        "ads": 7,
+        "pct": 10,
+        "companies": 6,
+        "means": "Sunucu verisini, URL state'ini ve yerel state'i ayırırsın.",
+        "modules": [
+          "state-data"
+        ]
+      },
+      {
+        "k": "GraphQL",
+        "ads": 6,
+        "pct": 9,
+        "companies": 3,
+        "means": "İstemciler için neyi çözdüğünü ve neye mal olduğunu bilirsin.",
+        "modules": [
+          "state-data",
+          "browser-network"
+        ]
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Fluency in using AI-assisted and agentic development tools as part of day-to-day software engineering, including critically reviewing, validating, and improving generated code",
+        "role": "Frontend Engineer, UI Platform",
+        "company": "Stripe",
+        "url": "https://stripe.com/jobs/search?gh_jid=8226890"
+      },
+      {
+        "text": "You use AI tools daily in your own work and have ideas about where they should go next.",
+        "role": "Design Engineer",
+        "company": "Faire",
+        "url": "https://boards.greenhouse.io/faire/jobs/8970110002?gh_jid=8970110002"
+      }
+    ]
+  },
+  "method": [
+    {
+      "step": "Çerçevele",
+      "you": "Kullanıcıyı, hedefi, değişmemesi gerekeni ve işe yaradığını nasıl anlayacağını yaz.",
+      "ai": "Gözden kaçan soruları sorar ve bilinmeyenleri listeler.",
+      "evidence": "Kabul kriterleri olan kısa bir brief."
+    },
+    {
+      "step": "Topla",
+      "you": "Önemli dosyaları, token'ları, API tiplerini ve ekran görüntülerini seç.",
+      "ai": "Mevcut desenleri çıkarır ve kopyalanacak en yakın bileşeni adlandırır.",
+      "evidence": "Hafızadan özet değil, dosya yolları."
+    },
+    {
+      "step": "Karar ver",
+      "you": "State'in yerini, render'ı ve bileşen sınırlarını seç.",
+      "ai": "Maliyetleriyle iki ya da üç seçenek sunar.",
+      "evidence": "Diğerlerinin neden elendiğine dair tek cümle."
+    },
+    {
+      "step": "Küçük yap",
+      "you": "İşi dakikalar içinde incelenebilecek dilimlere böl.",
+      "ai": "Bir dilimi yazar, tipleri ve lint'i çalıştırır, durur.",
+      "evidence": "Satır satır açıklayabildiğin bir diff."
+    },
+    {
+      "step": "Kır",
+      "you": "Klavyeyi, yavaş ağı, uzun metni, boş listeyi ve hatayı dene.",
+      "ai": "Tarayıcıyı yönetir ve gördüğünü bildirir.",
+      "evidence": "Ekran görüntüleri, bir trace, artık geçen başarısız bir test."
+    },
+    {
+      "step": "Sakla",
+      "you": "Ekibin bir daha elle yapmaması gerekenleri belirle.",
+      "ai": "Kuralı, lint kontrolünü ya da skill'i taslak olarak hazırlar.",
+      "evidence": "AGENTS.md, bir skill ya da CI'da bir değişiklik."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "design-to-component",
+      "title": "Bir tasarımı, mevcut kod tabanına uyan bir bileşene çevir",
+      "when": "Bir mock'un ve mevcut bir tasarım sisteminin var, ama üretilen kod sürekli yeni stiller uyduruyor.",
+      "youDecide": "Hangi parçaların yeni olduğu, hangi state'lerin var olduğu ve tasarımın sisteme uyması için değişip değişmeyeceği.",
+      "steps": [
+        {
+          "title": "Bir komşuya işaret et",
+          "detail": "En benzer bileşeni yoluyla adlandır. Gerçek bir desen kopyalamak, herhangi bir stil tarifinden daha iyidir."
+        },
+        {
+          "title": "Kodtan önce state'leri listele",
+          "detail": "Default, hover, focus, loading, empty, error, uzun metin, sağdan sola. Bir mock genellikle bunlardan yalnızca birini gösterir."
+        },
+        {
+          "title": "Bir token haritası iste",
+          "detail": "Her renk, boşluk ve font boyutu mevcut bir token'a eşlenir ya da eksik diye bildirilir."
+        },
+        {
+          "title": "Kur, sonra bak",
+          "detail": "Her state'i tarayıcıda render et ve mock ile iki genişlikte karşılaştır."
+        }
+      ],
+      "prompt": "Ekteki mock'tan <SettingsRow> bileşenini kur.\n\nBağlam\n- En yakın mevcut bileşen: [src/components/ListRow.tsx]. Yapısını ve adlandırmasını izle.\n- Token'lar: [src/styles/tokens.css]. Primitive'ler: [src/ui].\n- Kullanıldığı yerler: [ayarlar sayfası, dialog].\n\nKod yazmadan önce şunları yanıtla:\n1. Mock'taki her renk, boşluk, radius ve font boyutunu bir token'a eşleyen tablo. Eşleşmeyenleri MISSING diye işaretle. Token uydurma.\n2. State listesi; mock'ta görünmeyenler dahil.\n3. Bileşenin API'sini değiştirecek sorular.\n\nSonra cevabımı bekle.\n\nKısıtlar\n- Önce yerel elementler. Satırın tamamı yalnızca tek bir eyleme sahipse tek kontrol olur.\n- Yeni bağımlılık yok. Inline stil yok.\n- 320 px genişlikte ve metin %200 büyükken çalışsın.\n\nBitti demek: tip kontrolü ve lint geçer, her state bir önizleme sayfasında render edilir ve her biri için 375 px ve 1280 px ekran görüntüsü gösterilir.",
+      "proof": [
+        "Diff'te token dosyası dışında ham renk ya da piksel değeri yok",
+        "Tab her eyleme bir kez gelir ve görünür bir focus halkası olur",
+        "Uzun metin ve boş değer satırı bozmaz"
+      ],
+      "traps": [
+        "Model mock'a uyar ama focus, loading ve hata durumlarını atlar.",
+        "Tıklanabilir bir div, button ya da link'in yerine geçer.",
+        "Yeni bir token, eski bir tokenla neredeyse aynı değerle çıkar."
+      ],
+      "skill": "frontend-design"
+    },
+    {
+      "id": "debug-with-evidence",
+      "title": "Tahminle değil, kanıtla hata ayıkla",
+      "when": "Bir UI hatası bazen görünür ve asistan, tutmayan makul görünen düzeltmeler önermeye devam eder.",
+      "youDecide": "Hangi hipotezin önce test edilmeye değer olduğunu ve sebebin ne zaman kanıtlandığını.",
+      "steps": [
+        {
+          "title": "Yeniden üret",
+          "detail": "Tam adımları, beklenen sonucu, gerçek sonucu ve ne sıklıkla olduğunu yaz."
+        },
+        {
+          "title": "Düzeltme değil, hipotez iste",
+          "detail": "Üç sebep; her biri onu yanlış çıkarabilecek bir tahminle."
+        },
+        {
+          "title": "En ucuz testi çalıştır",
+          "detail": "Bir log, bir breakpoint ya da gecikmeli bir yanıt genellikle iki sebebi ayırır."
+        },
+        {
+          "title": "Sebebi düzelt ve kilitle",
+          "detail": "Hatayı tanımlayan bir başarısız test, sonra en küçük değişiklik."
+        }
+      ],
+      "prompt": "Bir bug'ın sebebini bulmama yardım et. Henüz düzeltme önerme.\n\nBelirti: [arama sonuçları bazen önceki sorguyu gösteriyor].\nAdımlar: [\"rea\" yaz, sonra hızla \"react\" yaz, yavaş bağlantıda].\nBeklenen: [son sorgunun sonuçları].\nNe sıklıkla: [3G kısıtlamasında yaklaşık 5 kerede 1].\nİlgili kod: [useSearch.ts, SearchBox.tsx].\n\nBana üç olası sebep ver, en olası olan başta. Her biri için:\n- mekanizma, iki cümleyle,\n- bu şüpheyi uyandıran satır,\n- bir tahmin: \"bu sebepse, X yapıldığında Y görülür\",\n- bu tahmini test etmenin en ucuz yolu.\n\nKoddan neyi anlayamadığını söyle. Sonuçları gönderdikten sonra, doğrulanmış sebep için başarısız bir test yaz, ancak ondan sonra en küçük düzeltmeyi yaz.",
+      "proof": [
+        "Test, düzeltmeden önce başarısız olur ve sonra geçer",
+        "Hatanın neden aralıklı olduğunu söyleyebilirsin",
+        "Aynı desen kodun geri kalanında da aranmış"
+      ],
+      "traps": [
+        "Bir timeout ya da fazla bir state bayrağı yarış durumunu gizler.",
+        "Asistan yolda fark ettiği başka bir hatayı düzeltir.",
+        "Kulağa doğru geldiği için ilk hipotezi kabul edersin."
+      ],
+      "skill": "systematic-debugging"
+    },
+    {
+      "id": "review-generated-ui",
+      "title": "Üretilmiş UI kodunu kıdemli biri gibi incele",
+      "when": "Bir agent büyük bir diff açtı ve ilk bakışta iyi görünüyor.",
+      "youDecide": "Neyin merge'ü engellediği, neyin takip işi olduğu ve neyin yalnızca zevk meselesi olduğu.",
+      "steps": [
+        {
+          "title": "Önce niyeti oku",
+          "detail": "Herhangi bir satırı okumadan önce diff'i kabul kriterleriyle karşılaştır."
+        },
+        {
+          "title": "Yeni bir incelemeci kullan",
+          "detail": "Yeni bir oturum, kodu üreten muhakemeyi görmemiştir, bu yüzden hiçbir şeyi savunmaz."
+        },
+        {
+          "title": "Görüş değil, hata iste",
+          "detail": "Her bulgunun bir girdisi ve yol açtığı yanlış sonuç olmalı."
+        },
+        {
+          "title": "İddiaları kontrol et",
+          "detail": "İlk iki bulguyu kendin yeniden üret. İncelemeciler de problem uydurur."
+        }
+      ],
+      "prompt": "Bu diff'i, yazmamış kıdemli bir frontend mühendisi gibi incele.\n\nNiyet: [biletteki bir paragraf].\nDiff: [git diff main...HEAD].\nBu repo'nun kuralları: [AGENTS.md].\n\nŞunlara bu sırayla bak:\n1. Niyetle uyuşmayan davranış.\n2. Yarış durumları, eski closure'lar, eksik temizlik, türetilmesi gereken ya da event handler olması gereken effect'ler.\n3. Eksik loading, boş, hata ve yavaş state'ler.\n4. Klavye, focus ve etiketleme sorunları.\n5. Güvensiz HTML, güvensiz URL'ler, istemci kodunda gizli bilgiler.\n6. Her yeni bağımlılığın bundle maliyeti.\n\nHer bulgu için şunu ver: dosya ve satır, bulguyu tetikleyen tam kullanıcı eylemi ya da girdi, neyin ters gittiği ve en küçük düzeltme. Her birini engelleyici ya da takip işi diye etiketle. Stil tercihlerini dışarıda bırak. Bir kategoride bulgu yoksa bunu açıkça söyle. Listeyi doldurma.",
+      "proof": [
+        "Her engelleyici bulgunun bir yeniden üretimi var",
+        "Her değişen dosyayı, ona bakmadan açıklayabilirsin",
+        "Alakasız düzenlemeler diff'ten çıkarılmış"
+      ],
+      "traps": [
+        "Kodu yazan oturumun içinde inceleme yapmak.",
+        "Yirmi küçük yorum, tek gerçek problemi gizler.",
+        "Kodun zaten yaptığını yalnızca doğrulayan yeşil testler."
+      ],
+      "skill": "code-review-and-quality"
+    },
+    {
+      "id": "accessibility-pass",
+      "title": "Gerçek problemleri bulan bir erişilebilirlik taraması yap",
+      "when": "Otomatik denetleyici temiz, ama kimse sayfayı fareye hiç ihtiyaç duymadan kullanmadı.",
+      "youDecide": "Amaçlanan okuma sırası, neyin duyurulacağı ve neyin yayınlanabilir kabul edileceği.",
+      "steps": [
+        {
+          "title": "Otomatik tarama",
+          "detail": "Eksik etiketleri ve kontrastı yakalar. Anlamı ya da sırayı değerlendiremez."
+        },
+        {
+          "title": "Klavye yolu",
+          "detail": "Ana görevin tuş sırasını yaz, sonra onu takip et."
+        },
+        {
+          "title": "Ekran okuyucu",
+          "detail": "Aynı görevi dinle. Her adımda neyi duyduğunu not et."
+        },
+        {
+          "title": "Yerel elementlerle düzelt",
+          "detail": "Her ARIA özniteliğinin, HTML'in neden yetmediğine dair bir sebebi olmalı."
+        }
+      ],
+      "prompt": "[Ödeme sayfası http://localhost:3000/checkout] için WCAG 2.2 AA'ya göre erişilebilirlik denetimi yap. Tarayıcı aracını kullan, yalnızca kaynak koda bakarak yargılama.\n\n1. Otomatik bir tarama çalıştır ve sonuçlarını listele.\n2. Satın almayı yalnızca klavyeyle tamamla. Bir tablo yaz: basılan tuş, focus alan element, ekran okuyucunun ne duyurması gerektiği, varsa sorun.\n3. Bir doğrulama hatası tetikle. Focus nereye gidiyor ve hata nasıl duyuruluyor, bildir.\n4. %400 yakınlaştırmada ve azaltılmış hareketle kontrol et.\n\nHer sorun için başarı kriterini, neyi engellediğini ve ARIA yerine yerel bir elementi tercih eden bir düzeltmeyi ver. \"Görevi engelliyor\" ile \"zorlaştırıyor\" olanı ayır. Gerçek bir ekran okuyucu ve bir insan gerektiren kısımları söyle.",
+      "proof": [
+        "Ana görev yalnızca klavyeyle çalışıyor",
+        "VoiceOver ya da NVDA ile dinledin",
+        "Hata mesajları alanlarına bağlı ve duyuruluyor"
+      ],
+      "traps": [
+        "Vaat ettikleri klavye davranışı olmayan ARIA rolleri.",
+        "Eylemi değil, ikonun adını tekrar eden etiketler.",
+        "Temiz bir tarama \"erişilebilir\" diye raporlanmış."
+      ],
+      "skill": "accessibility-engineering"
+    },
+    {
+      "id": "performance-fix",
+      "title": "Yavaş bir sayfayı bul ve düzelt",
+      "when": "Gerçek kullanıcılar yavaş bir sayfa görüyor, genel tavsiyeler denenecek yirmi şey sayıyor.",
+      "youDecide": "İşin için hangi metrik önemli ve bunun için neyi kaybetmeyi kabul ediyorsun.",
+      "steps": [
+        {
+          "title": "Saha verisiyle başla",
+          "detail": "Metriği, sayfa tipini ve kullanıcıların zorlandığı cihazı seç."
+        },
+        {
+          "title": "Süreyi parçala",
+          "detail": "Metriği parçalara ayır ve en büyük parçayı bul."
+        },
+        {
+          "title": "Tek bir şeyi değiştir",
+          "detail": "Aynı ayarlarla, birkaç koşuda önce ve sonra trace'ler."
+        },
+        {
+          "title": "Koru",
+          "detail": "CI'da bir bütçe, sorunun geri dönmesini durdurur."
+        }
+      ],
+      "prompt": "[ürün sayfasında] LCP neden yavaş bul ve tek bir değişiklik öner.\n\nKanıt\n- Saha verisi, mobil, 75. yüzdelik: [LCP 4,1 sn, TTFB 0,7 sn].\n- Trace: [trace.json]. Sayfa: [URL]. Framework ve barındırma: [ayrıntılar].\n\nBunu sırayla yap:\n1. LCP elementinin adını yaz ve trace'in onu nerede gösterdiğini alıntıla.\n2. LCP'yi ilk bayta kadar süre, yükleme gecikmesi, yükleme süresi ve render gecikmesi olarak, trace'ten sayılarla ayır.\n3. En büyük parçayı ve sebebini söyle. Kanıttan alıntı yap. Trace bunu kanıtlamıyorsa, bundan sonra neyi kaydetmek gerektiğini söyle.\n4. Bu parça için tek bir değişiklik öner; beklenen kazancı ve riskini belirt.\n\nGenel performans ipuçları listeleme. Bu sayfanın kritik yolu dışında hiçbir şeye dokunma. Sonucu nasıl ölçeceğimizi tanımla: aynı cihaz profili, beş koşu, önce ve sonra medyan.",
+      "proof": [
+        "Aynı ayarlarla önce ve sonra trace'ler",
+        "Yayından sonra yalnızca laboratuvar skoru değil, saha metriği de hareket ediyor",
+        "Kazanç kaybedildiğinde bütçe build'i başarısız yapıyor"
+      ],
+      "traps": [
+        "LCP görselini lazy-load etmek.",
+        "Bir profil olmadan her bileşeni memoize etmek.",
+        "Kullanıcıların hiç hissetmediği bir laboratuvar skorunu kutlamak."
+      ],
+      "skill": "core-web-vitals"
+    },
+    {
+      "id": "ai-feature-ui",
+      "title": "AI özelliği için arayüz tasarla",
+      "when": "Ürüne bir sohbet, özet ya da agent ekliyorsun ve demo yalnızca mutlu yolu gösteriyor.",
+      "youDecide": "Modelin tek başına neyi yapabileceğini, neyin onay gerektirdiğini ve kullanıcının yanlış bir cevaptan nasıl kurtulacağını.",
+      "steps": [
+        {
+          "title": "State'leri yaz",
+          "detail": "Bekleme, akış, durdurma, yarıda hata, reddetme, yanlış cevap, kotanın dolması."
+        },
+        {
+          "title": "Dayanağı göster",
+          "detail": "Kaynaklar, kullanılan girdiler ve düzenleme yolu, bir güven yüzdesinden daha önemli."
+        },
+        {
+          "title": "Eylemleri kapıla",
+          "detail": "Okumak serbest. Göndermek, ödemek ve silmek için net bir önizleme ve evet gerekir."
+        },
+        {
+          "title": "Çıktıyı güvenilmez kabul et",
+          "detail": "Render edilen Markdown'ı temizle ve geri dönen hiçbir şeyi çalıştırma."
+        }
+      ],
+      "prompt": "[destek biletlerine yanıt taslağı yazan bir asistan] için arayüzü planla. Kullanıcılar: [günde 60 bilet bakan destek ekibi]. Stack: [React, SSE üzerinden akış endpoint'i].\n\nŞunları döndür:\n1. Bir state tablosu: state, kullanıcının gördüğü, yapabildiği ve kaydedilen şey. Durdurma, yarıda ağ kopması, reddetme, boş bağlam ve yanlış bir taslağı dahil et.\n2. Sunucu ile istemci arasındaki olay sözleşmesi: olay adları, payload'lar, sıra ve istemcinin nasıl devam edeceği ya da vazgeçeceği.\n3. Asistanın yapabileceği her eylem için onay kuralı ve tam önizleme metni.\n4. Erişilebilirlik: metin akarken ekran okuyucu neyi duyurur ve odak nerede kalır.\n5. Hangi taslakların düzenlendiğini ya da reddedildiğini öğrenmek için neyi kaydetmeli.\n\nModel çıktısını ve bilet metnini güvenilmez kabul et. Bu plandaki en riskli iki varsayımı ve her birini test etmenin en ucuz yolunu adlandır. Henüz kod yok.",
+      "proof": [
+        "Yanıt ortasında ağı kestin ve arayüz toparlandı",
+        "Render edilen çıktı bir script çalıştıramaz ya da izleme görseli yükleyemez",
+        "Kullanıcı, özelliğin yaptığı her şeyi geri alabilir ya da düzenleyebilir"
+      ],
+      "traps": [
+        "İlk token ya da gerçek bir adım yerine on saniye dönen spinner.",
+        "Her token'ı ekran okuyucuya duyurmak.",
+        "Neyin gönderileceğini hiç göstermeyen bir onay dialog'u."
+      ],
+      "skill": "frontend-ui-engineering"
+    }
+  ],
+  "skills": [
+    {
+      "name": "frontend-design",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "use": "Üretilen arayüzleri varsayılan görünümden uzaklaştırır."
+    },
+    {
+      "name": "webapp-testing",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+      "use": "Bir agent'ın yerel uygulamanı bir tarayıcıda açıp kontrol etmesini sağlar."
+    },
+    {
+      "name": "react-best-practices",
+      "repo": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "use": "Bir agent'ın review'da uygulayabileceği React ve Next.js performans kuralları."
+    },
+    {
+      "name": "core-web-vitals",
+      "repo": "addyosmani/web-quality-skills",
+      "url": "https://github.com/addyosmani/web-quality-skills",
+      "use": "LCP, INP ve CLS için teşhis sırası."
+    },
+    {
+      "name": "frontend-ui-engineering",
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "use": "UI işi için bileşen yapısı, state'ler ve review kontrol listeleri."
+    },
+    {
+      "name": "code-review-and-quality",
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "use": "Review sırası: doğruluk, okunabilirlik, mimari, güvenlik, hız."
+    },
+    {
+      "name": "accessibility-engineering",
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "use": "Bir agent için klavye, focus ve ekran okuyucu kontrolleri."
+    },
+    {
+      "name": "systematic-debugging",
+      "repo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "use": "Düzeltmeden önce bir sebep bulmayı zorlar. Planlama ve doğrulama skill'leri de içerir."
+    },
+    {
+      "name": "impeccable",
+      "repo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "use": "Arayüz tasarımını eleştirmek ve iyileştirmek için kelime dağarcığı ve komutlar."
+    }
+  ],
+  "repos": [
+    {
+      "name": "bulletproof-react",
+      "repo": "alan2207/bulletproof-react",
+      "url": "https://github.com/alan2207/bulletproof-react",
+      "use": "Üretim seviyesindeki bir React uygulamasının yapısını anlatan okunabilir bir referans."
+    },
+    {
+      "name": "front-end-interview-handbook",
+      "repo": "yangshun/front-end-interview-handbook",
+      "url": "https://github.com/yangshun/front-end-interview-handbook",
+      "use": "Klasik frontend turları için soru listeleri ve cevaplar."
+    },
+    {
+      "name": "javascript-testing-best-practices",
+      "repo": "goldbergyoni/javascript-testing-best-practices",
+      "url": "https://github.com/goldbergyoni/javascript-testing-best-practices",
+      "use": "Ne test edileceği ve neden, iyi ve kötü örneklerle."
+    },
+    {
+      "name": "playwright-mcp",
+      "repo": "microsoft/playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "use": "Bir agent'a erişilebilirlik ağacı üzerinden gerçek bir tarayıcı verir."
+    },
+    {
+      "name": "chrome-devtools-mcp",
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "use": "Bir agent'a trace'ler, ağ verisi ve konsol çıktısı verir."
+    },
+    {
+      "name": "context7",
+      "repo": "upstash/context7",
+      "url": "https://github.com/upstash/context7",
+      "use": "Güncel kütüphane dokümantasyonunu bağlama getirir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Yes, you can use AI in our interviews",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews",
+      "source": "Canva Engineering",
+      "used": "AI destekli bir teknik mülakatın neye baktığı."
+    },
+    {
+      "title": "Meta AI-enabled coding interview",
+      "url": "https://www.hellointerview.com/blog/meta-ai-enabled-coding",
+      "source": "Hello Interview",
+      "used": "Turun formatı ve aday raporları."
+    },
+    {
+      "title": "Frontend roadmap",
+      "url": "https://roadmap.sh/frontend",
+      "source": "roadmap.sh",
+      "used": "Konu listemizi bir topluluk yol haritasıyla karşılaştırdık."
+    },
+    {
+      "title": "Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "source": "web.dev",
+      "used": "Metrik adları ve eşikler."
+    },
+    {
+      "title": "React documentation",
+      "url": "https://react.dev/learn",
+      "source": "React",
+      "used": "Render, state ve effect rehberliği."
+    },
+    {
+      "title": "ARIA Authoring Practices Guide",
+      "url": "https://www.w3.org/WAI/ARIA/apg/",
+      "source": "W3C",
+      "used": "Yaygın widget'ların klavye davranışı."
+    },
+    {
+      "title": "Agent Skills",
+      "url": "https://agentskills.io",
+      "source": "agentskills.io",
+      "used": "Bu yoldaki skill'lerin formatı."
+    }
+  ]
+}

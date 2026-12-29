@@ -1,0 +1,227 @@
+{
+  "quiz": [
+    {
+      "id": "llm-gateway-q1",
+      "q": "Three teams call model providers with their own keys. Finance cannot see spend by team. What does a gateway change most directly?",
+      "options": [
+        "It lowers provider prices with bulk discounts",
+        "It shows every provider key to all teams so they can check each other",
+        "It removes the need for budgets, because the gateway estimates spend",
+        "It gives each team a virtual key and records spend per key. The provider keys stay inside the gateway"
+      ],
+      "answer": 3,
+      "explain": "The gateway is the one place every call passes through. So it can record spend for the key that made the call. It also keeps the real provider keys out of application code. It does not change provider prices. It does not show keys to anyone. It still needs budgets to enforce limits.",
+      "concept": "Why a gateway"
+    },
+    {
+      "id": "llm-gateway-q2",
+      "q": "A key has 10 dollars left in its budget. A call with a small estimate is allowed. Then the provider's real usage costs 14 dollars. What is the right understanding?",
+      "options": [
+        "One call can go over the budget, so set extra room and alert before the limit",
+        "Budgets are only advice and never stop any call",
+        "The provider refunds the extra cost automatically",
+        "The extra cost cannot happen when the key has a model allow-list"
+      ],
+      "answer": 0,
+      "explain": "The gateway checks the budget with an estimate before the call. It checks again with the real usage after the call. So a large response can go past the limit. The fix is to keep extra room and alert before the hard limit. A model allow-list limits which models run. It does not limit how much each one costs. Providers do not refund the extra cost for the gateway.",
+      "concept": "Virtual keys and budgets"
+    },
+    {
+      "id": "llm-gateway-q3",
+      "q": "A shared provider key returns 429 because one team sends too many requests each minute. What should the gateway do?",
+      "options": [
+        "Retry each request ten times at once to beat the rate window",
+        "Return a 500 so clients treat it as an outage",
+        "Return 429 with a clear message so clients wait. Also set a stricter limit per key, so one team cannot use the shared limit",
+        "Remove the gateway limit, because the provider has its own limit anyway"
+      ],
+      "answer": 2,
+      "explain": "A 429 tells the client to wait. That is the true signal. A limit per key inside the gateway stops one team from using capacity that other teams share. Instant retries make the rate limit worse. A 500 hides the real cause. Removing the gateway limit leaves the shared limit with no protection.",
+      "concept": "Rate limits and quotas"
+    },
+    {
+      "id": "llm-gateway-q4",
+      "q": "The main provider returns 400 invalid request for a payload. What should the gateway do?",
+      "options": [
+        "Retry with backoff up to five times, in case the provider was briefly confused",
+        "Return the error at once. Retrying or falling back repeats a request the provider rejected",
+        "Send the same payload to the next model and return whichever answers",
+        "Wait the full client timeout before it returns the error"
+      ],
+      "answer": 1,
+      "explain": "A 400 means the request itself is wrong. The same payload fails again on retry. Sending it to another model spends money on a request that was never valid. Returning the error at once lets the caller fix the input. Waiting the full timeout only adds delay.",
+      "concept": "Retries and fallbacks"
+    },
+    {
+      "id": "llm-gateway-q5",
+      "q": "A non-streamed response takes 90 seconds to create. It goes through a load balancer with a 60-second idle timeout. What happens?",
+      "options": [
+        "The connection is cut after 60 seconds of silence, even though the provider is still working, because no bytes were sent",
+        "Nothing happens, because HTTP connections stay open with no limit",
+        "The gateway retries at 60 seconds with no extra cost",
+        "The gateway returns partial JSON, so the client sees a shorter answer"
+      ],
+      "answer": 0,
+      "explain": "An idle timeout counts time with no bytes on the connection. A non-streamed response sends nothing until it is done. So the load balancer closes the connection while the provider is still working. Streaming sends tokens as they arrive, which keeps the connection active. A retry at 60 seconds would start a second paid generation.",
+      "concept": "Streaming and timeouts"
+    },
+    {
+      "id": "llm-gateway-q6",
+      "q": "CPU on the gateway pods stays near 20 percent. p95 latency doubles under load. Why does a CPU-based autoscaler not react?",
+      "options": [
+        "CPU is always a reliable signal for an LLM gateway, so the autoscaler must be set wrong",
+        "The autoscaler cannot scale above three pods by design",
+        "Latency comes from the network, so adding pods never helps",
+        "The proxy queues requests inside, while CPU stays low, so CPU never crosses the scaling threshold"
+      ],
+      "answer": 3,
+      "explain": "The gateway spends most of its time waiting on providers and on its own queue. So CPU and memory stay flat while requests pile up. A request-rate or concurrency signal sees the queue. CPU does not. In a load test, latency rises in steps while CPU and memory barely change.",
+      "concept": "Autoscaling on request rate"
+    },
+    {
+      "id": "llm-gateway-q7",
+      "q": "The dashboard shows normal provider latency but high end-to-end latency at p95. Where should the investigation start?",
+      "options": [
+        "The provider is slow, so the team should change providers",
+        "The dashboard is broken, because the two numbers cannot disagree",
+        "The delay is inside the gateway, such as queueing, the database or connection limits, not at the provider",
+        "Traffic must have dropped, which lowers the average latency"
+      ],
+      "answer": 2,
+      "explain": "End-to-end latency includes everything the gateway does. Provider latency measures only the call to the provider. When the two numbers differ, the extra time sits inside the gateway. Blaming the provider without this split is a guess. The two numbers can differ for good reasons.",
+      "concept": "Token and cost observability"
+    },
+    {
+      "id": "llm-gateway-q8",
+      "q": "Why does a load test use a fake provider with a fixed delay instead of a real model?",
+      "options": [
+        "Fake providers are cheaper and give better answers for the test",
+        "So the measured queueing and latency come from the gateway, not from a real provider's changing latency and rate limits",
+        "To avoid testing the ingress, which is out of scope",
+        "To hide the cost of the test from finance"
+      ],
+      "answer": 1,
+      "explain": "A fixed delay keeps the provider behaviour the same on every run. So any change in latency or queueing comes from the gateway's setup or version. A real provider adds changing latency, rate limits and cost. These blur the result. The ingress is in scope for the test. Hiding costs is not a valid goal.",
+      "concept": "Load testing with a fake provider"
+    }
+  ],
+  "interview": [
+    {
+      "id": "llm-gateway-i1",
+      "level": "warm-up",
+      "q": "What does an LLM gateway do, and why would a company run one?",
+      "keyPoints": [
+        "One entry point for every model call, with provider keys kept inside the gateway",
+        "Virtual keys per team or service, with budgets, limits and spend tracking by owner",
+        "Routing, retries and fallbacks, so applications do not change when a provider changes",
+        "Central records of tokens, cost and latency"
+      ],
+      "strongAnswer": "An LLM gateway is one service between our applications and the model providers. Each application calls the gateway with its own virtual key. The real provider keys stay inside the gateway. The gateway sets budgets and rate limits. It records tokens, cost and latency for each key. It routes each request to a model. It retries or falls back when a provider fails. A company runs one because without it, every team holds its own keys. Nobody can say which team spends what. Switching a provider means changing every service. A common choice is LiteLLM on Kubernetes, with separate environments for testing, development, staging and production.",
+      "followUps": [
+        "What does the gateway cost you in latency and reliability?",
+        "How would you move a service from a direct provider call to the gateway?"
+      ],
+      "mistakes": [
+        "Describing the gateway as only a proxy with no budgets or spend tracking",
+        "Claiming it lowers provider prices, which it does not do by itself"
+      ]
+    },
+    {
+      "id": "llm-gateway-i2",
+      "level": "core",
+      "q": "Why would you scale an LLM gateway on request rate instead of CPU?",
+      "keyPoints": [
+        "The gateway waits on providers and queues requests, so CPU stays low under load",
+        "The queue shows up as latency steps while CPU and memory stay flat",
+        "A request-rate or concurrency signal from Prometheus sees the load that CPU does not",
+        "Use min and max replicas, a cooldown to avoid flapping, and a pod disruption budget",
+        "Scaling reduces the per-pod concurrency limit but does not remove it"
+      ],
+      "strongAnswer": "CPU is the wrong signal here. The gateway spends most of its time waiting on upstream providers. Requests it cannot serve wait in an internal queue. Under load, CPU and memory stay low while latency rises in steps. So a CPU-based autoscaler never reacts. I would scale on request throughput or active requests per pod, read from Prometheus, using KEDA. I would set a minimum replica count for capacity and a maximum for cost. I would set a cooldown, so short dips do not remove pods that the next spike needs. A pod disruption budget keeps enough pods during node maintenance. Scaling reduces the queue per pod. But it does not remove the per-pod concurrency limit. So I would measure that limit on the version we run.",
+      "followUps": [
+        "What is the difference between a rate per minute and concurrent active requests?",
+        "How would you find the queueing point for your own version?"
+      ],
+      "mistakes": [
+        "Assuming high CPU means the gateway is busy, when it may only be waiting",
+        "Treating someone else's queueing number as universal without measuring it on your own version"
+      ]
+    },
+    {
+      "id": "llm-gateway-i3",
+      "level": "core",
+      "q": "How do you design retries for LLM calls that cost money?",
+      "keyPoints": [
+        "Retry only 429, 5xx responses and timeouts. Never retry 400, 401, 403 or a budget error",
+        "Use exponential backoff with full jitter and a capped number of attempts",
+        "Set each timeout shorter than the outer timeout that wraps it",
+        "A timed-out attempt may still finish and bill, so count it as spend",
+        "Fallbacks change the route, and their output must still be tested with the same questions"
+      ],
+      "strongAnswer": "I would retry only failures that can succeed on a second try. These are rate limits with 429, server errors with 5xx, and timeouts. A 400 or an authorisation error fails the same way again. A budget error changes nothing, so I would not retry it. I would use exponential backoff with full jitter. Jitter spreads out retries from many clients. I would cap the number of attempts, because each one can cost money. Each attempt gets its own timeout. That timeout is shorter than the timeout of the layer above. So the client gives up before the gateway or the load balancer cuts the connection. A timed-out attempt may still finish on the provider side, so I would count it as possible spend. A fallback to another model changes the route. So I would run the same golden questions on it before I trust it.",
+      "followUps": [
+        "How would you handle a 429 that carries a retry-after header?",
+        "When would you refuse to retry at all?"
+      ],
+      "mistakes": [
+        "Retrying every error, including invalid requests and budget errors",
+        "Setting the client timeout longer than the load balancer's idle timeout"
+      ]
+    },
+    {
+      "id": "llm-gateway-i4",
+      "level": "core",
+      "q": "How do you attribute AI spend to teams in a way the numbers can be trusted?",
+      "keyPoints": [
+        "One virtual key per team or service, with a label that matches the owner",
+        "Spend is recorded from the provider's usage fields and a versioned price table",
+        "Reports break spend down by model, team and key",
+        "A key shared between projects makes the report wrong without any error",
+        "Alerts for new keys, budget changes and models that have no price"
+      ],
+      "strongAnswer": "Attribution works only if every call uses the right key. So I would issue one virtual key per team or service, with a clear label. I would rotate keys and alert on changes. The gateway records tokens from the provider's usage fields. It multiplies them by a price table. I would keep that table versioned. A stale price gives wrong numbers, and no error shows it. Reports break spend down by model, team and key. So a surprise shows up in one row. The main risk is key discipline. A key shared by two projects makes the report wrong, with no error message. The same is true for a key used for a quick test. I would alert when a model has no price. I would also review keys that have no owner.",
+      "followUps": [
+        "How would you detect that a key is being shared?",
+        "What do you do with spend from keys that nobody owns?"
+      ],
+      "mistakes": [
+        "Trusting spend reports without checking the price table version",
+        "Allowing shared keys for convenience and treating the report as exact"
+      ]
+    },
+    {
+      "id": "llm-gateway-i5",
+      "level": "deep",
+      "q": "Design a load test that finds the saturation point of an LLM gateway before a launch.",
+      "keyPoints": [
+        "Use a fake provider with a fixed delay so queueing comes from the gateway",
+        "Use unique payloads so caches do not hide the real work",
+        "Ramp the user count in steps and record p50, p95, failures and active requests per pod",
+        "Run the test in an isolated environment with its own node group and logging",
+        "Read the knee in the latency curve as the saturation point, and set scaling thresholds from it",
+        "Repeat on the exact version and configuration that will run in production"
+      ],
+      "strongAnswer": "I would put a fake provider with a fixed delay behind the gateway. Then any latency change comes from the gateway itself. The payloads would be unique, because cached answers hide the real work. The test raises the number of concurrent users in steps. At each step it records p50 and p95 latency, the failure count and the active requests per pod. The latency curve stays flat up to a point, then rises in steps. That knee is the saturation point for this version and configuration. I would run the test in an isolated environment, with its own node group and logging, so production is not affected. I would set the scaling threshold below the knee. I would repeat the test on the exact version we will ship. I would rerun it after any upgrade, because the knee moves between versions.",
+      "followUps": [
+        "What would you change if the fake delay were shorter than the real provider's?",
+        "How would you confirm the knee is caused by queueing and not by the database?"
+      ],
+      "mistakes": [
+        "Load testing against a real provider, so the result reflects provider limits",
+        "Reporting only the average latency, which hides the queueing knee"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Find the queueing knee of a local gateway",
+    "steps": [
+      "Start the fake provider from the lesson on port 9021 with a delay of 2000 ms",
+      "Start LiteLLM locally with a model alias that points its api_base at the fake provider. Pin the image tag your team uses",
+      "Create a virtual key with a budget and a request limit. Confirm one successful call. Then use up the budget and record the error code",
+      "Run the gateway client from the lesson ten times in parallel. Record the total time and the result of each call",
+      "Set the fake delay to 40000 ms and the client timeout to 30000 ms. Run one call. Record the attempts and the final error",
+      "Run the Locust command from the lesson with 50, 100 and 200 users, for three minutes each. Record p50, p95 and the failure count for each run"
+    ],
+    "evidence": "Paste the two error codes from step 3. Paste the ten results and the total time from step 4. Paste the retry log and final error from step 5. Paste the Locust summary table for the three runs. Mark the user count where latency first rises in steps"
+  }
+}

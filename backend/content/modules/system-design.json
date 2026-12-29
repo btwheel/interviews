@@ -1,0 +1,251 @@
+{
+  "id": "system-design",
+  "summary": "A system design round step by step: requirements, estimates, API and data, deep dives and failures, with a URL shortener worked through.",
+  "signal": "You clarify the requirements and the numbers before you draw boxes, and you name the failure and the trade-off of each choice.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Start with requirements and estimates before any component; the numbers decide the design.",
+      "Seven base62 characters give about 3.5 trillion codes.",
+      "A 301 redirect can be cached by browsers for a long time, while a 302 keeps each click reaching your service.",
+      "A retried create needs an idempotency key, or one URL ends up with two codes.",
+      "Cache-aside reads need stampede protection, because an empty cache sends every miss to the store at once.",
+      "A strong answer names the failure of each component and the trade-off it accepts."
+    ],
+    "explain": [
+      "Why a heavy read ratio points to a cache and a CDN, and what each one costs to run.",
+      "How you would hand out code IDs without a single counter becoming the bottleneck.",
+      "Why a key-value store is a reasonable first choice for one lookup by key.",
+      "How you decide how long to spend on each deep dive, and when to stop."
+    ],
+    "lookup": [
+      "The memory cost per entry in the cache engine you would choose.",
+      "The node size and request rate limits of your cloud provider's managed cache and store.",
+      "The default health check settings of your load balancer.",
+      "The exact conditions for each redirect status in the HTTP specification."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Partitioning and replication",
+      "why": "Most design answers rest on these two ideas, and the book explains their trade-offs in depth.",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann, Designing Data-Intensive Applications"
+    },
+    {
+      "topic": "Consistent hashing",
+      "why": "Explains how keys move when nodes join or leave, which matters for any sharded cache or store.",
+      "url": "https://en.wikipedia.org/wiki/Consistent_hashing",
+      "source": "Wikipedia"
+    },
+    {
+      "topic": "Cache stampede",
+      "why": "Explains request coalescing and early expiry, the fixes for the failure in the cache section.",
+      "url": "https://en.wikipedia.org/wiki/Cache_stampede",
+      "source": "Wikipedia"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "functional requirement",
+      "meaning": "Something the system must do, stated as a behaviour.",
+      "say": "The functional requirements are creating a short link and redirecting from it, and I will leave analytics out."
+    },
+    {
+      "term": "non-functional requirement",
+      "meaning": "A quality the system must have, such as latency, availability or durability.",
+      "say": "The non-functional requirements are low redirect latency and no loss of links once they are created."
+    },
+    {
+      "term": "back-of-envelope estimate",
+      "meaning": "A rough calculation from stated assumptions, used to size the design.",
+      "say": "My back-of-envelope estimate is about 4,000 redirects a second, so a single cache node will not be enough."
+    },
+    {
+      "term": "base62",
+      "meaning": "An encoding that uses digits and both letter cases, giving short and URL-safe codes.",
+      "say": "Seven base62 characters are enough for trillions of codes, so the code length is not the constraint."
+    },
+    {
+      "term": "redirect status",
+      "meaning": "The HTTP code that tells the client to go to another URL, such as 301 or 302.",
+      "say": "I would use a 302, because the owner may edit the target and we want analytics on each click."
+    },
+    {
+      "term": "cache-aside",
+      "meaning": "A pattern where the application reads the cache first, and on a miss reads the store and fills the cache.",
+      "say": "We use cache-aside for redirects, so a miss loads the link from the store and keeps it for later reads."
+    },
+    {
+      "term": "hot key",
+      "meaning": "A key that receives far more traffic than others and can overload one node.",
+      "say": "A viral link is a hot key, so we spread its reads across several cache replicas."
+    },
+    {
+      "term": "cache stampede",
+      "meaning": "Many requests missing the same cache entry at once and all hitting the store.",
+      "say": "After a restart the cache is empty, so I would coalesce misses to prevent a stampede on the store."
+    },
+    {
+      "term": "idempotency key",
+      "meaning": "A client-supplied key that makes a repeated request return the first result instead of doing the work again.",
+      "say": "The client sends an idempotency key with each create, so a retry after a timeout does not make a second link."
+    },
+    {
+      "term": "consistent hashing",
+      "meaning": "A way to assign keys to nodes so that adding or removing a node moves only a few keys.",
+      "say": "Consistent hashing lets us add cache nodes without remapping most of the keys."
+    },
+    {
+      "term": "deep dive",
+      "meaning": "A focused discussion of one hard part of the design, including its failures and trade-offs.",
+      "say": "I would like to go deep on the hot key, because that is where the design is most likely to fail."
+    }
+  ],
+  "ai": {
+    "scenario": "You have a few days to prepare a design answer for a notification service that sends email and push messages to 20 million users. You will use an assistant to challenge your answer before the interview.",
+    "context": [
+      "The questions you would ask in the interview, with your assumed answers marked",
+      "Your traffic assumptions: sends per day, the peak pattern, and the channel mix",
+      "Your draft API and data model",
+      "The failures you already know the design must cover",
+      "The depth you want, and the two parts you plan to go deep on"
+    ],
+    "weak": "Design a notification service for 20 million users. Give me the architecture.",
+    "strong": "Act as an interviewer who challenges my design. Ask questions first, and do not draw the whole system.\n\nProblem: a notification service that sends email and push messages on behalf of other internal services.\nMy assumptions, to be challenged: 20 million users, 2 million sends per day, peaks at 10 times the average for 15 minutes, email and push only. Delivery target: 95 percent of messages within 60 s of the request.\nDraft: POST /notifications with an idempotency key, one queue per channel, workers that call the email and push providers, and a table of notifications with a status.\nKnown failures to cover: a provider outage, a duplicate request from a retrying caller, and a user who unsubscribes between queueing and sending.\n\nOutput:\n1. Three questions that would change the design most, and why.\n2. For each assumption, what changes if it is ten times larger.\n3. The two failures I did not list that matter most, and the fix for each.\n4. The part I should go deep on in ten minutes, and the trade-off I should state.\n\nDo not invent provider limits or prices. Ask me for them.",
+    "why": [
+      "Asking for questions first matches the order of a real interview, so the model tests the reasoning, not only the diagram.",
+      "The ten-times test makes each assumption's effect visible, which is the judgement being assessed.",
+      "Naming the three known failures lets the model look for the ones I missed.",
+      "Forbidding invented limits keeps the output honest about what is still unknown."
+    ],
+    "checks": [
+      "Did you mark each assumption as an assumption?",
+      "Did you ask for questions before a design?",
+      "Did you give the failures you already know?",
+      "Did you ask what changes at ten times the load?",
+      "Did you forbid invented limits and prices?",
+      "Did you choose the part to go deep on?"
+    ],
+    "verify": [
+      "Recompute the estimate yourself: 2 million sends a day is about 23 a second on average, and a peak of ten times that is about 230 a second.",
+      "Check that every component in the answer has a stated purpose and a failure mode.",
+      "Find each number in your notes as either a source or a labelled assumption.",
+      "Ask a colleague to play the interviewer for ten minutes, and time each step.",
+      "Read the design answer aloud and time it: the design part should fit in about ten minutes."
+    ],
+    "human": [
+      "The delivery target you would promise, which is a product decision.",
+      "Which channels may be used for which kinds of message, a question for legal and compliance.",
+      "How much duplicate delivery is acceptable, given that many queues deliver at least once."
+    ]
+  },
+  "find": [
+    {
+      "need": "How consistent hashing spreads keys across nodes",
+      "how": "Read the article, then draw a ring with three nodes and move one of them on paper.",
+      "url": "https://en.wikipedia.org/wiki/Consistent_hashing",
+      "source": "Wikipedia"
+    },
+    {
+      "need": "Which redirect status to return, and how caches treat it",
+      "how": "Read the redirection section and compare the caching rules for 301 and 302.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF RFC 9110"
+    },
+    {
+      "need": "How a service sheds load when it is overloaded",
+      "how": "Read the chapter on overload and note which requests it rejects first and why.",
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "source": "Google SRE book"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Walk me through how you would design a URL shortener.",
+      "level": "mid",
+      "listening": "You clarify requirements, estimate, then build a simple path before you add detail.",
+      "answer": "I start with three questions: the scale, the read to write ratio, and whether links expire or change. Assume 100 million new links a month and a 100 to 1 read ratio, and the arithmetic gives about 40 writes and 4,000 reads a second on average, with more at peak. The API is a create endpoint that returns a short code, and a redirect endpoint. Storage is a key-value store keyed by the code, because each request is a single lookup. Reads go through a cache with cache-aside, behind a CDN for the hottest links. Codes come from a counter in base62, allocated in blocks to each server so the counter is not a bottleneck. Then I go deep on one part, usually the hot key. The trade-off I state is the redirect status: a 302 keeps analytics possible, and a 301 reduces load.",
+      "followups": [
+        "How do you handle a link that goes viral?",
+        "What changes if links must expire?"
+      ],
+      "redflags": [
+        "Starts drawing services before the requirements",
+        "Uses a 301 without asking about edits"
+      ]
+    },
+    {
+      "q": "How do you make the link creation API safe to retry?",
+      "level": "senior",
+      "listening": "You know that a retry after a timeout can create a second result, and you prevent it.",
+      "answer": "A client that times out cannot tell whether the create happened, so it will retry. Without protection, the retry creates a second code for the same URL. The fix is an idempotency key that the client sends with each create. The server stores the key with the result, in the same transaction as the write. A repeated request with the same key returns the stored result, and a request with the same key but a different body is rejected as a conflict. The key expires after a retention period that matches the client's retry window. The trade-off is a small table of keys to store and expire. That is cheap compared with duplicate links that the owner then has to clean up.",
+      "followups": [
+        "Where do you store the key, and why in the same transaction?",
+        "What if two requests with the same key arrive at once?"
+      ],
+      "redflags": [
+        "Says retries are safe because the code is random",
+        "Does not store the result"
+      ]
+    },
+    {
+      "q": "How do you estimate the storage a service needs?",
+      "level": "mid",
+      "listening": "You state each assumption and multiply it out in front of the interviewer.",
+      "answer": "I write each assumption as a number with a unit: links per month, bytes per record, and how many years to keep them. Then I multiply them out. For example, 100 million links a month is 1.2 billion a year. At about 500 bytes per record, that is about 600 GB a year, before indexes and replication. I multiply again by the replication factor, and add headroom for growth. I say which numbers are guesses, and which ones would change the design if they were wrong, such as record size or retention. The trade-off of a rough estimate is that it can be off by a factor of two, which is fine as long as the decision it supports does not change within that range.",
+      "followups": [
+        "Which assumption would change your choice of database?",
+        "How would you size the cache?"
+      ],
+      "redflags": [
+        "Gives a number without the arithmetic",
+        "Treats an assumption as a measured fact"
+      ]
+    },
+    {
+      "q": "Your design works for 10 million users. What breaks at 1 billion, and what would you change first?",
+      "level": "senior",
+      "listening": "You find the first bottleneck from the numbers, and you change the smallest thing that moves it.",
+      "answer": "At a hundred times the scale, the first things to break are the ones that were shared: a single counter for codes, a single cache node for hot keys, and the write path to one primary store. I would check each against the new numbers. The ID counter becomes a block allocator, if it is not one already. Hot keys get replicated across cache nodes, and the store is partitioned by code, using consistent hashing so that adding nodes moves few keys. Replication lag and failover then become the main risks, so I would define the recovery targets before I scale. I would change the smallest thing that moves the bottleneck, and measure again. The trade-off is operational complexity: partitioned systems are harder to run, so I would not partition before the numbers require it.",
+      "followups": [
+        "How do you move the data when you add a partition?",
+        "How do you know the bottleneck is the one you think?"
+      ],
+      "redflags": [
+        "Redesigns everything at once",
+        "Ignores operations and the cost of partitioning"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "book",
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "source": "Martin Kleppmann",
+      "why": "The standard reference for replication, partitioning and the consistency trade-offs behind most designs."
+    },
+    {
+      "kind": "article",
+      "title": "Handling Overload",
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "source": "Google SRE book",
+      "why": "How to shed and throttle load so that one failure does not spread."
+    },
+    {
+      "kind": "article",
+      "title": "Consistent hashing",
+      "url": "https://en.wikipedia.org/wiki/Consistent_hashing",
+      "source": "Wikipedia",
+      "why": "Explains how keys move when nodes join or leave."
+    },
+    {
+      "kind": "docs",
+      "title": "RFC 9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "source": "IETF",
+      "why": "Defines the redirect statuses, the methods and their caching rules."
+    }
+  ]
+}

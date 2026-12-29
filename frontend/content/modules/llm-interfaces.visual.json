@@ -1,0 +1,101 @@
+{
+  "oneLine": "A streamed answer is untrusted text, so the UI must show progress, allow a stop and gate every action.",
+  "know": [
+    "The answer arrives over one response as a stream of small parts.",
+    "EventSource only sends GET, so a chat POST needs fetch and a reader.",
+    "Aborting the reader stops local output, not the server's generation.",
+    "Model output is untrusted and must be sanitised before it renders."
+  ],
+  "learn": [
+    "Keep one explicit state for each stream: streaming, complete, cut off or failed.",
+    "Show a visible cancel control from the first token onward.",
+    "Retry only errors that a retry can fix, never a write without a key.",
+    "Require approval before the assistant changes any data.",
+    "Give each action an idempotency key that the server checks."
+  ],
+  "why": {
+    "problem": "A chat assistant shows a spinner for twenty seconds, then a half-finished table. The user cannot stop it, and a retry creates a second order.",
+    "fix": "The UI shows text from the first token and a Stop button. A retry carries an idempotency key, so the server creates one order and returns the first result.",
+    "useWhen": [
+      "Building a chat panel that streams text",
+      "Adding a tool call that writes data",
+      "Rendering model output inside a page",
+      "Reviewing error and retry handling for an assistant"
+    ]
+  },
+  "flow": {
+    "title": "One streamed answer",
+    "steps": [
+      {
+        "label": "Send request",
+        "note": "A POST goes out with an AbortController signal attached",
+        "icon": "app"
+      },
+      {
+        "label": "Read chunks",
+        "note": "A reader decodes each piece and appends it to the message",
+        "icon": "queue"
+      },
+      {
+        "label": "Track state",
+        "note": "The message moves through streaming, tool pending, complete or cut off",
+        "icon": "branch"
+      },
+      {
+        "label": "Sanitise",
+        "note": "Output is cleaned before it is rendered as rich text",
+        "icon": "lock"
+      },
+      {
+        "label": "Approve action",
+        "note": "A write runs only after the user approves it on the server",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Treat model output as untrusted text, show every state of the stream, and approve any action before it changes data.",
+  "cheat": [
+    {
+      "q": "Why not use EventSource for a chat that posts a prompt?",
+      "a": "EventSource only makes GET requests, and it cannot send a JSON body. A chat that posts its messages needs fetch with a POST body and a readable stream on the response. I read it with a reader. Cancel uses an AbortController on the same fetch."
+    },
+    {
+      "q": "What does Stop do, and what does it not do?",
+      "a": "Stop aborts the local reader, so the UI stops updating and shows the partial answer as cut off. It does not prove the server has stopped generating, so the backend must cancel the upstream call too. A stop during a write may still have succeeded, so check the server."
+    },
+    {
+      "q": "How do you keep a retry from repeating an action?",
+      "a": "I give each tool action an idempotency key that the client sends with the request, and the server stores the result under that key. A retry after a dropped connection returns the first result. Retries are limited to errors that a retry can fix."
+    },
+    {
+      "q": "Why should model output never go straight into innerHTML?",
+      "a": "The output can contain markup, such as an image with an onerror handler, and innerHTML would run it. I sanitise the output first, or render it as text with a Markdown renderer that escapes raw HTML. I also treat any link as untrusted."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Bringing React Components to AI",
+      "url": "https://www.youtube.com/watch?v=br2d_ha7alw",
+      "source": "Vercel",
+      "why": "Vercel on sending React components, not only text, from a model response to the interface.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Streaming Messages",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "source": "Claude Platform docs",
+      "why": "How a streamed response arrives as events, so the UI can handle each part. Read it before you build the reader.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Using readable streams",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams",
+      "source": "MDN Web Docs",
+      "why": "How to read a response body chunk by chunk with a reader. Useful for the stream loop.",
+      "level": "deeper"
+    }
+  ]
+}

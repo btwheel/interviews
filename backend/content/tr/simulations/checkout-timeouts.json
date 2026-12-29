@@ -1,0 +1,319 @@
+{
+  "id": "checkout-timeouts",
+  "kind": "incident",
+  "title": "Öğlen ödemeler zaman aşımına uğruyor",
+  "level": "senior",
+  "minutes": 25,
+  "from": "Marek, incident lideri",
+  "modules": [
+    "observability-incidents",
+    "indexes-transactions",
+    "reliability"
+  ],
+  "brief": "12:07. Ödemelerin beşte biri zaman aşımıyla başarısız oluyor. Son sürüm 11:52'de çıktı. Veritabanı CPU'su sakin görünüyor. Elinde metrikler, loglar ve değişen dosya var. Ne olduğunu, sonra önce neyi yapacağımızı anlat.",
+  "files": [
+    {
+      "path": "checkout.ts",
+      "lang": "ts",
+      "before": [
+        "export async function checkout(cart: Cart, user: User) {",
+        "  const charge = await payments.charge(user, cart.total)",
+        "  return db.transaction(async (tx) => {",
+        "    const order = await tx.orders.insert({ userId: user.id, chargeId: charge.id })",
+        "    await tx.stock.decrement(cart.lines)",
+        "    return order",
+        "  })",
+        "}"
+      ],
+      "code": [
+        "export async function checkout(cart: Cart, user: User) {",
+        "  return db.transaction(async (tx) => {",
+        "    await tx.stock.decrement(cart.lines)",
+        "    const order = await tx.orders.insert({ userId: user.id, status: 'pending' })",
+        "    const charge = await payments.charge(user, cart.total)",
+        "    await tx.orders.update(order.id, { chargeId: charge.id, status: 'paid' })",
+        "    return order",
+        "  })",
+        "}"
+      ]
+    },
+    {
+      "path": "payments.ts",
+      "lang": "ts",
+      "code": [
+        "export const payments = {",
+        "  async charge(user: User, amount: number) {",
+        "    for (let attempt = 0; attempt < 5; attempt++) {",
+        "      const response = await fetch(PROVIDER_URL, {",
+        "        method: 'POST',",
+        "        body: JSON.stringify({ customer: user.paymentId, amount }),",
+        "      })",
+        "      if (response.ok) return response.json()",
+        "    }",
+        "    throw new Error('payment failed')",
+        "  },",
+        "}"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "name": "Checkout p99",
+      "unit": "ms",
+      "points": [
+        410,
+        420,
+        405,
+        430,
+        415,
+        900,
+        2600,
+        6100,
+        9800,
+        10000,
+        10000
+      ],
+      "mark": 4,
+      "note": "Kesikli çizgi 11:52'deki sürümü gösteriyor. İstekler 10 saniyede kesiliyor."
+    },
+    {
+      "name": "Payment provider p99",
+      "unit": "ms",
+      "points": [
+        310,
+        320,
+        300,
+        330,
+        340,
+        700,
+        1500,
+        2300,
+        2400,
+        2350,
+        2400
+      ],
+      "mark": 4,
+      "note": "Sağlayıcı her zamankinden yavaş. Durum sayfası yeşil."
+    },
+    {
+      "name": "Database connections in use",
+      "unit": "of 40",
+      "points": [
+        6,
+        7,
+        6,
+        8,
+        7,
+        19,
+        33,
+        40,
+        40,
+        40,
+        40
+      ],
+      "mark": 4,
+      "note": "Havuzda 40 bağlantı var."
+    },
+    {
+      "name": "Database CPU",
+      "unit": "%",
+      "points": [
+        31,
+        33,
+        30,
+        32,
+        31,
+        28,
+        24,
+        19,
+        17,
+        16,
+        16
+      ],
+      "mark": 4,
+      "note": "Öğle için normalin altında."
+    }
+  ],
+  "logs": [
+    "12:06:51 WARN  pool   timeout acquiring connection after 5000 ms (in use 40, waiting 212)",
+    "12:06:51 ERROR http   POST /checkout 504 10002 ms",
+    "12:06:52 WARN  db     lock wait 4120 ms on stock sku=TEA-250 held by tx 88121 (idle in transaction)",
+    "12:06:53 INFO  pay    charge ok 2310 ms attempt=2",
+    "12:06:53 ERROR http   GET /products 500 pool timeout",
+    "12:06:54 WARN  db     lock wait 6870 ms on stock sku=TEA-250 held by tx 88121 (idle in transaction)"
+  ],
+  "steps": [
+    {
+      "type": "choose",
+      "say": "Kodu açmadan önce: bu dört grafik birlikte ne söylüyor?",
+      "options": [
+        {
+          "text": "Veritabanı aşırı yüklü, bir sonraki yoğunluktan önce daha büyük bir instance gerekiyor",
+          "verdict": "bad",
+          "why": "CPU düştü. Fazla işle boğuşan bir veritabanı tam tersini gösterir."
+        },
+        {
+          "text": "İstekler başka bir şeyi beklerken bağlantı tutuyor, bu yüzden havuz boşalıyor",
+          "verdict": "best",
+          "why": "Loglarda `idle in transaction` yazıyor, 40 bağlantının hepsi kullanımda ama CPU düşük. Bağlantılar meşgul değil, tutuluyor."
+        },
+        {
+          "text": "Ödeme sağlayıcısı çalışmıyor, iyileşene kadar her ödeme başarısız olur",
+          "verdict": "bad",
+          "why": "Sağlayıcı yaklaşık 2,4 saniyede yanıt veriyor. Bu yavaş, ama `/products`'ın da neden başarısız olduğunu açıklamıyor."
+        },
+        {
+          "text": "Öğlen trafiği havuzun boyutlandırıldığı seviyenin üstünde, havuzun büyümesi gerekiyor",
+          "verdict": "ok",
+          "why": "Havuz darboğaz, yön doğru. Ama neden, her isteğin bağlantıyı ne kadar süre tuttuğu. Daha büyük bir havuz da daha çabuk dolar."
+        }
+      ]
+    },
+    {
+      "type": "find",
+      "say": "Şimdi koda bakalım. Neyin bunu tetiklediğini ve neyin durumu kötüleştirdiğini işaretle.",
+      "issues": [
+        {
+          "file": "checkout.ts",
+          "at": "const charge = await payments.charge",
+          "severity": "blocker",
+          "title": "Veritabanı transaction'ının içinde ağ çağrısı",
+          "why": "Sağlayıcı yanıt verirken transaction açık kalıyor. Artık her ödeme milisaniyeler değil saniyeler boyunca bir bağlantı tutuyor. Ödeme 2,4 saniye sürdüğünde saniyede 17 ödemede 40 bağlantı bir anda tükeniyor.",
+          "fix": "Stoğu ayırıp bekleyen bir sipariş oluştur, bunu tek ve kısa bir transaction'da yap, commit et. Ödemeyi dışarıda al, sonucu ikinci bir transaction'da kaydet."
+        },
+        {
+          "file": "checkout.ts",
+          "at": "await tx.stock.decrement(cart.lines)",
+          "severity": "major",
+          "title": "Sıcak bir satır, ödeme boyunca kilitli",
+          "why": "Popüler bir ürünün stok satırı önce kilitleniyor ve ödemeden sonra bırakılıyor. O ürünü almak isteyen herkes sırada bekliyor. Loglar bunu `TEA-250` için gösteriyor.",
+          "fix": "Kilidi kısa tut: rezervasyonu kendi transaction'ında, bir süre sonu ile yap ve ödeme başarısız olursa rezervasyonu bırak."
+        },
+        {
+          "file": "payments.ts",
+          "at": "for (let attempt = 0; attempt < 5; attempt++)",
+          "severity": "blocker",
+          "title": "Idempotency key olmadan yeniden deneme",
+          "why": "Başarılı ama geç yanıtlanan bir ödeme yeniden gönderiliyor. Müşteri iki kez ödeyebilir. Beş hızlı yeniden deneme de zaten yavaş olan sağlayıcıya daha fazla yük bindiriyor.",
+          "fix": "Her sipariş için bir idempotency key gönder, yalnızca tekrarı güvenli olan hatalarda yeniden dene ve jitter'lı backoff ekle."
+        },
+        {
+          "file": "payments.ts",
+          "at": "const response = await fetch(PROVIDER_URL, {",
+          "severity": "major",
+          "title": "Sağlayıcı çağrısında timeout yok",
+          "why": "Takılan tek bir çağrı, sunucu pes edene kadar transaction'ını tutar. Ne kadar bekleneceğine çağıran karar veriyor, sağlayıcı değil.",
+          "fix": "`signal: AbortSignal.timeout(3000)` geç ve süreyi tüm istek için bir bütçeden say."
+        }
+      ],
+      "clean": [
+        {
+          "file": "checkout.ts",
+          "at": "status: 'pending'",
+          "why": "Bekleyen durum iyi bir fikir. Ödemeyi transaction'ın dışına almanı sağlayan şey bu."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Saat 12:15 ve müşteriler bekliyor. İlk olarak ne yaparsın?",
+      "options": [
+        {
+          "text": "Havuzu 40'tan 200 bağlantıya çıkar ve timeout'ları izle",
+          "verdict": "bad",
+          "why": "Sıcak satırdaki kilit kalıyor ve 200 açık transaction veritabanını kendi sınırlarının üstüne itebilir. Bir kesintiyi daha büyük bir kesintiyle değiştirirsin."
+        },
+        {
+          "text": "Ödemeyi transaction'ın dışına al ve bu düzeltmeyi hemen yayına al",
+          "verdict": "ok",
+          "why": "Doğru düzeltme ama yanlış an. Baskı altındayken para akışını değiştiriyorsun, oysa bilinen iyi bir sürüm hâlâ var."
+        },
+        {
+          "text": "11:52 sürümünü geri al, sonra iki kez ödeyen ya da siparişi olmadan ödeme yapan müşteri olup olmadığına bak",
+          "verdict": "best",
+          "why": "Eski çağrı sırası ödeme sırasında hiçbir bağlantı tutmuyordu. Geri almak hızlı ve bilinen bir yol. Yeniden denemeler ve kesilen istekler zaten olduğu için paranın kontrol edilmesi gerekiyor."
+        },
+        {
+          "text": "Bağlantıları boşaltmak için servisi yeniden başlat ve sürümü tut",
+          "verdict": "bad",
+          "why": "Havuz birkaç dakika içinde yine boşalıp doluyor. Yeniden başlatma da devam eden ödemeleri kesiyor."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "Servis geri geldi. Olması gereken ödeme fonksiyonunu yaz: her denemede aynı key, yalnızca yardımcı olabileceği durumda yeniden deneme ve asla sonsuza kadar bekleme.",
+      "file": "charge.ts",
+      "exports": [
+        "charge"
+      ],
+      "starter": [
+        "type Reply = { status: number; id?: string }",
+        "type Send = (body: { amount: number; key: string }) => Promise<Reply>",
+        "",
+        "export async function charge(send: Send, orderId: string, amount: number, wait: (ms: number) => Promise<void>) {",
+        "  for (let attempt = 0; attempt < 5; attempt++) {",
+        "    const reply = await send({ amount, key: String(Math.random()) })",
+        "    if (reply.status === 200) return reply.id",
+        "  }",
+        "  throw new Error('payment failed')",
+        "}"
+      ],
+      "solution": [
+        "type Reply = { status: number; id?: string }",
+        "type Send = (body: { amount: number; key: string }) => Promise<Reply>",
+        "",
+        "const retryable = (status: number) => status === 429 || status >= 500",
+        "",
+        "export async function charge(send: Send, orderId: string, amount: number, wait: (ms: number) => Promise<void>) {",
+        "  for (let attempt = 0; attempt < 3; attempt++) {",
+        "    if (attempt) await wait(200 * 2 ** attempt * (0.5 + Math.random() / 2))",
+        "    const reply = await send({ amount, key: orderId })",
+        "    if (reply.status === 200) return reply.id",
+        "    if (!retryable(reply.status)) throw new Error(`payment refused: ${reply.status}`)",
+        "  }",
+        "  throw new Error('payment unknown, reconcile before you try again')",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "Her deneme aynı key'i gönderir",
+          "code": "const keys = []; await charge(async (b) => { keys.push(b.key); return { status: keys.length < 3 ? 503 : 200, id: 'c1' } }, 'order-7', 900, async () => {}); eq(new Set(keys).size, 1)"
+        },
+        {
+          "name": "Reddedilen bir kart yeniden denenmez",
+          "code": "let calls = 0; try { await charge(async () => { calls++; return { status: 402 } }, 'o', 1, async () => {}) } catch {} eq(calls, 1)"
+        },
+        {
+          "name": "Denemeler arasında bekler",
+          "code": "const waits = []; let n = 0; await charge(async () => ({ status: ++n < 3 ? 500 : 200, id: 'c' }), 'o', 1, async (ms) => { waits.push(ms) }); eq(waits.length, 2); ok(waits.every((ms) => ms > 0))"
+        },
+        {
+          "name": "Birkaç denemeden sonra pes eder",
+          "code": "let calls = 0; let failed = false; try { await charge(async () => { calls++; return { status: 503 } }, 'o', 1, async () => {}) } catch { failed = true } ok(failed, 'expected an error'); ok(calls <= 4, `sent ${calls} requests`)"
+        }
+      ],
+      "hints": [
+        "Bir siparişin her denemesinde aynı kalan, başka bir sipariş için ise farklı olan değer hangisi?",
+        "429 dışındaki 4xx yanıtları ikinci denemede de değişmez."
+      ],
+      "note": "Son başarısız denemeden sonra durum başarısız değil, bilinmiyor: sağlayıcı kartı çekmiş olabilir. Mesajın mutabakat istemesinin nedeni bu. Gerçek istemcide `send` ayrıca bir timeout de taşır."
+    },
+    {
+      "type": "answer",
+      "say": "Şirket kanalı için güncellemeyi yaz. Destek ekibi ve yönetim kurulu bunu okuyacak.",
+      "points": [
+        "Etki, müşteri açısından, bir zaman aralığıyla",
+        "Mevcut durum: servis geri geldi mi, gelmedi mi",
+        "Suçlamadan tek cümlede neden",
+        "Hâlâ bilinmeyen ne var, en çok da çift çekimler",
+        "Sonraki güncelleme saati ya da sahibi belli bir sonraki adım"
+      ],
+      "model": "11:52 ile 12:19 arasında ödemelerin yaklaşık beşte biri başarısız oldu ve bazı ürün sayfaları yüklenmedi. Bugünkü sürümü geri aldıktan sonra servis normale döndü. Sürüm, ödeme sağlayıcısını beklerken veritabanı bağlantılarını açık tutuyordu ve yavaş sağlayıcı bunların hepsini tüketti. Herhangi bir müşterinin iki kez çekilip çekilmediğini ya da siparişi olmayan bir ödemesi olup olmadığını kontrol ediyoruz. Destek ekibi bu listeyi ilk alacak. Bir sonraki güncelleme 13:00'te."
+    }
+  ],
+  "debrief": {
+    "strong": "Düşük CPU ile dolu havuzu bekleme olarak okur, servisi bilinen en küçük adımla geri getirir ve bilinmeyen durumdaki ödemeleri incident'ın parçası sayar.",
+    "weak": "Veritabanını ölçekler, müşteriler beklerken canlı ortamda hata ayıklar ya da paraya bakmadan incident'i kapatır."
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "id": "forms-and-checkout",
+  "summary": "İnsanların tamamladığı formlar: görünür etiketler, doğru autocomplete değerleri, hataların doğru anda çıkması, güvenli tek gönderim ve sunucunun onayladığı bir ödeme.",
+  "signal": "Yazan kişiyi düşünerek tasarlarsın. Etiketleri ve autocomplete değerlerini adlandırır, doğrulamanın ne zaman çalışacağını seçer, tekrarlanan bir gönderimi zararsız kılar ve siparişi başarı sayfasından değil, webhook'tan onaylarsın.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Placeholder bir etiket değildir. Kişi yazınca kaybolur; bu yüzden WCAG 3.3.2'nin istediği gibi her alanın bağlı, görünür bir metni olmalıdır.",
+      "autocomplete özniteliği name, email, tel, one-time-code ve cc-number gibi sabit değerler alır; bunlar tarayıcının alanı doğru doldurmasını sağlar.",
+      "required özniteliği, alan boşken formun gönderilmesini durdurur ve gönderimde tarayıcı bir hata mesajı gösterir.",
+      "checkValidity, bir öğenin geçerlilik sorunu varsa false döndürür; reportValidity ise geçersiz alanları kişiye bildirir.",
+      "Biri ödeme yaptığında Stripe bir checkout.session.completed olayı üretir ve sunucun siparişi bu olaydan yerine getirebilir.",
+      "Bir idempotency key, istemcinin bağlantı hatasından sonra bir isteği ikinci bir nesne oluşturmadan ya da güncellemeyi tekrarlamadan yinelemesine izin verir."
+    ],
+    "explain": [
+      "Doğrulamanın ne zaman çalışması gerektiği ve ilk tuş vuruşunda gösterilen bir hatanın, hâlâ yazmakta olan kişiyi neden cezalandırdığı.",
+      "Barındırılan bir ödeme sayfası kart verisini kodunun dışında nasıl tutar ve bunun karşılığında hangi tasarım kontrolünden vazgeçersin.",
+      "Tek bir gönderimi nasıl güvenli yaparsın: gönderim sürerken kontrolü devre dışı bırak, bir idempotency key gönder ve sunucunun kaydedilmiş sonucu döndürmesine izin ver.",
+      "İnsanların nerede durduğunu nasıl ölçersin ve formu değiştirmeden önce hangi adımları saymalısın."
+    ],
+    "lookup": [
+      "Her alan türü için autocomplete değerlerinin tam listesi; örneğin posta adresi ya da tek kullanımlık kod.",
+      "Her mobil klavyenin gösterdiği giriş türleri ve tarayıcının her biri için denetimi nasıl değiştirdiği.",
+      "Stripe bir idempotency key'i ilk kullanımından sonra ne kadar tutar ve yeniden kullanılan bir key farklı olduğunda ne olur.",
+      "Tarayıcının web depolamasında her kaynak için depolama sınırı."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Form doğrulama",
+      "why": "Tarayıcının senin için hangi kontrolleri yaptığını ve script'e nerede ihtiyaç olduğunu gösterir. Bir doğrulama fonksiyonu yazmadan önce oku.",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "source": "MDN"
+    },
+    {
+      "topic": "Webhook ile yerine getirme",
+      "why": "Siparişin neden sunucu tarafından onaylanması gerektiğini ve işleyicinin neden birden fazla çalıştırılmaya karşı güvenli olması gerektiğini açıklar.",
+      "url": "https://docs.stripe.com/checkout/fulfillment",
+      "source": "Stripe"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "form label",
+      "meaning": "Bir alanın adını söyleyen ve işaretlemede o alana bağlı olan görünür metin.",
+      "say": "Her alanın bağlı, görünür bir etiketi vardır; böylece ekran okuyucu kullanan kişi ve fare kullanan kişi aynı soruyu okur."
+    },
+    {
+      "term": "autocomplete attribute",
+      "meaning": "Tarayıcıya bir alanın hangi tür değeri beklediğini söyleyen, sabit değerlerle çalışan bir HTML özniteliği.",
+      "say": "Bu alanlarda autocomplete değerini email ve one-time-code olarak ayarlarım, böylece tarayıcı onları doğru doldurur."
+    },
+    {
+      "term": "constraint validation",
+      "meaning": "required ve pattern gibi, form gönderilmeden önce çalışan tarayıcının yerleşik kontrolleri.",
+      "say": "Önce constraint validation kullanırım ve script'i yalnızca tarayıcının ifade edemediği kurallar için eklerim."
+    },
+    {
+      "term": "validation timing",
+      "meaning": "Bir kontrolün çalıştığı an; örneğin her girdide, alan odağını kaybettiğinde ya da gönderimde.",
+      "say": "Kişi alandan ayrıldıktan sonra alan hatası gösteririm; ilk tuş vuruşunda değil."
+    },
+    {
+      "term": "error identification",
+      "meaning": "Kişiye hangi alanın yanlış olduğunu, metin olarak ve nasıl düzelteceğini söylemek.",
+      "say": "Mesaj, posta kodu alanını adlandırır ve beklediği biçimi belirtir."
+    },
+    {
+      "term": "idempotency key",
+      "meaning": "İstemcinin gönderdiği, tekrarlanan bir isteğin iki kez yerine getirilmemesini sağlayan benzersiz bir key.",
+      "say": "İstemci bir idempotency key gönderir; böylece bağlantı koptuktan sonra yapılan tekrar deneme kartı yeniden çekmez."
+    },
+    {
+      "term": "webhook",
+      "meaning": "Bir olay gerçekleştiğinde bir servisin sunucuna gönderdiği mesaj.",
+      "say": "Webhook ödemeyi onaylar; müşteri başarı sayfasına hiç ulaşmasa bile."
+    },
+    {
+      "term": "fulfillment",
+      "meaning": "Müşterinin ödediği şeyi ona veren iş; örneğin bir hizmete erişim ya da bir gönderi.",
+      "say": "Yerine getirme webhook işleyicisinde yapılır ve iki kez çalışması güvenli olmalıdır."
+    },
+    {
+      "term": "hosted payment page",
+      "meaning": "Sağlayıcının barındırdığı, müşterinin kart bilgilerini girdiği bir ödeme sayfası.",
+      "say": "Müşteriyi barındırılan bir ödeme sayfasına gönderirim; kart numarası hiçbir zaman kodumla temas etmez."
+    },
+    {
+      "term": "web storage",
+      "meaning": "Küçük değerler için tarayıcı depolaması; kaynak başına tutulur ve ya tek bir sekme oturumu için ya da temizlenene kadar saklanır.",
+      "say": "Taslağı sessionStorage'da tutarım; böylece aynı sekmede yenilenen sayfa, yazılanları silmez."
+    },
+    {
+      "term": "drop-off rate",
+      "meaning": "Bir adıma başlayıp bitirmeden ayrılan insanların oranı.",
+      "say": "Terk oranını her alanda ölçerim; böylece hangi sorunun insanları durdurduğunu bilirim."
+    }
+  ],
+  "ai": {
+    "scenario": "Küçük bir çevrimiçi dükkânın checkout'u telefonlarda çalışmalı, bir hatadan sonra yazılanları korumalı ve her ödeme için tek bir sipariş oluşturmalıdır. Formu ve ödeme akışını taslak olarak hazırlaması için bir yapay zekâ asistanın var.",
+    "context": [
+      "Dükkânın ihtiyaç duyduğu alanlar ve bunların hangilerinin isteğe bağlı olduğu",
+      "Seçtiğin ödeme sayfası ve oturumun nerede oluşturulduğu",
+      "İnsanların kullandığı cihazlar ve birçoğunun telefonla ödeme yapıp yapmadığı",
+      "Ekibinin zaten kullandığı hata metinleri ve izlediğin erişilebilirlik kuralları"
+    ],
+    "weak": "Bana ödemeli bir checkout formu yap.",
+    "strong": "Küçük bir çevrimiçi dükkânın checkout formunu inceleyen kıdemli bir frontend mühendisi gibi davran.\n\nHedef: ad, e-posta, teslimat adresi ve kart ödemesi olan bir checkout; çoğunlukla telefonlarda kullanılacak.\nBağlam: Stripe Checkout'u tam barındırılan bir sayfa olarak kullanıyoruz. Sunucumuz Checkout Session'ı oluşturur. Sipariş yalnızca checkout.session.completed webhook'u geldiğinde oluşturulur. Doğrulama hatası alan bir alışveriş yapan, yazdığı adresi korumalıdır. WCAG 2.2 AA'yı izliyoruz.\n\nGörevler:\n1. Adres alanları için HTML yaz. Her alana görünür bir etiket, uygun bir giriş türü ve bir autocomplete değeri ver.\n2. Doğrulamayı yaz: hangi kontroller tarayıcıda çalışır, her hata ne zaman görünür ve mesaj ne der.\n3. Gönder işleyicisini yaz; ikinci dokunuş ya da bağlantı koptuktan sonraki bir tekrar deneme ikinci bir Checkout Session oluşturamasın.\n4. Bu tasarımda en olası üç hatayı adlandır ve her biri için düzeltmeyi ver.\n\nÇıktı: önce HTML, sonra script, sonra hata listesi. Yalnızca kesin olarak var olduğundan emin olduğun tarayıcı ve Stripe özelliklerini kullan. Bildiğin olmayan her gerçek için ASSUMPTION yaz.\nKısıtlar: kodumuzda kart alanı yok, depolamada kart verisi yok, yeni bir kütüphane yok.",
+    "why": [
+      "Barındırılan sayfayı ve webhook'u adlandırmak, modelin dükkânın ihtiyaç duymadığı kart alanları tasarlamasını engeller.",
+      "Sabit bir sırayla dört görev, her biri kontrol edebileceğin bir çıktıyla; cevabın bir denemeye dönüşmesini engeller.",
+      "İkinci dokunuş ya da tekrar deneme ifadesi, modeli yalnızca düzene değil, tekrarlanan gönderime de düşündürür.",
+      "ASSUMPTION kuralı, eksik gerçekleri görünür kılar; modelin uydurulmuş bir parametre adı yazmasına izin vermez."
+    ],
+    "checks": [
+      "Ödeme sayfanı adlandırdın mı ve oturumun nerede oluşturulduğunu söyledin mi?",
+      "Alanları listeledin mi ve hangilerinin isteğe bağlı olduğunu söyledin mi?",
+      "Her hatanın ne zaman görüneceğini sordun mu, yalnızca ne dediğini değil?",
+      "Kart verisinin kodunun ve depolamanın dışında kaldığını belirttin mi?",
+      "Tekrarlanan bir dokunuşu ve bağlantı koptuktan sonraki tekrar denemeyi sordun mu?",
+      "Modelden bilinmeyen gerçekleri ASSUMPTION olarak işaretlemesini istedin mi?"
+    ],
+    "verify": [
+      "Stripe yerine getirme kılavuzunu aç ve koddaki her olay adının orada olduğunu doğrula.",
+      "Formu bir ekran okuyucuyla çalıştır ve her hatanın alanını metin olarak adlandırdığını kontrol et.",
+      "Ödeme düğmesine yavaş bir bağlantıda hızlıca iki kez dokun, sonra Stripe test modunda Checkout Session sayısını say.",
+      "Kodda ve depolama çağrılarında kart numarası alanlarını ara ve hiçbirinin depolamaya yazılmadığını doğrula.",
+      "Her autocomplete değerini, o alan için MDN'deki belirteç listesiyle karşılaştır."
+    ],
+    "human": [
+      "Dükkânın gerçekten hangi alanlara ihtiyacı var; çünkü her ek alan tamamlanmayı düşürür.",
+      "Her hatanın metni; çünkü müşterinin dilini ve tonunu yalnızca sen bilirsin.",
+      "Barındırılan sayfa mı gömülü form mu; bu ihtiyaç duyduğun markaya ve verebileceğin bakım süresine bağlıdır."
+    ]
+  },
+  "find": [
+    {
+      "need": "Bir alan için hangi autocomplete değeri uygun",
+      "how": "Özniteliğin başvuru sayfasındaki değer listesini oku ve alanın anlamına uyan değeri seç.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete",
+      "source": "MDN"
+    },
+    {
+      "need": "Bir doğrulama hatası nasıl gösterilir",
+      "how": "Form doğrulama kılavuzunu oku ve script eklemeden önce her kuralı tarayıcının kendi mesajıyla test et.",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "source": "MDN"
+    },
+    {
+      "need": "Hangi olaylar bir ödemeyi onaylar",
+      "how": "Yerine getirme kılavuzunu oku ve webhook'u Stripe test modunda Stripe CLI ile yerel olarak test et.",
+      "url": "https://docs.stripe.com/checkout/fulfillment",
+      "source": "Stripe"
+    },
+    {
+      "need": "Tekrarlanan bir isteği nasıl önlersin",
+      "how": "İdempotency kılavuzunu oku, her sipariş denemesiyle bir key gönder ve Stripe'ın onu ne kadar tuttuğunu kontrol et.",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "source": "Stripe"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir checkout alanının neden yalnızca placeholder değil, görünür bir etiketi olmalı?",
+      "level": "junior",
+      "listening": "Placeholder'ın kaybolduğunu ve etiketin girdiye bağlanması gerektiğini bilirsin.",
+      "answer": "Placeholder, kişi yazmaya başlar başlamaz kaybolur ve çoğu zaman okunamayacak kadar açık renklidir. Alanın tek adı olamaz. Alanın yanında duran görünür bir etiket herkese ne gireceğini söyler ve işaretleme onu girdiye bağlar; böylece ekran okuyucu aynı soruyu duyurur. WCAG 3.3.2, içerik kullanıcı girdisi gerektirdiğinde etiketlerin ya da talimatların sağlandığını söyler. Sonra doğru giriş türünü ve email ya da tel gibi bir autocomplete değerini eklerim; böylece telefon klavyesi ve tarayıcı yardımcı olabilir. Bedeli, küçük ekranda biraz daha fazla dikey alan; bunu kabul ederim, çünkü bir alanın ne istediğini anlayamayan kişi formdan ayrılır.",
+      "followups": [
+        "Bir parola kuralı gibi bir alanın ipucuna ihtiyacı olduğunda ne yaparsın?",
+        "Sayfanın dili değiştiğinde etiket de değişir mi?"
+      ],
+      "redflags": [
+        "Placeholder'ı tek etiket olarak kullanmak",
+        "Autocomplete özniteliğinin yalnızca formu hızlandırdığını düşünmek"
+      ]
+    },
+    {
+      "q": "Bir müşteri Öde'ye iki kez basar ve kart iki kez çekilir. Ne değiştirirsin?",
+      "level": "mid",
+      "listening": "Düğmedeki çift tıklamayı ve istekteki tekrar denemeyi birlikte durdurursun.",
+      "answer": "İlk düzeltme düğmededir. Gönderim başlayınca devre dışı kalır, bu yüzden ikinci dokunuş bir şey yapmaz. Ama devre dışı bir düğme, bağlantı koptuktan sonra isteğin tarayıcı ya da kod tarafından yeniden gönderilmesini durduramaz. Bu yüzden her sipariş denemesi bir idempotency key taşır. Stripe, aynı key ile yapılan bir tekrar denemenin ilk isteğin kaydedilmiş yanıtını döndürdüğünü ve key'lerin en az 24 saat yaşında olduklarında silindiğini söyler. Sunucu ayrıca parametreleri karşılaştırır ve yeniden kullanılan bir key farklı parametreler taşıyorsa hata verir. Bunu yavaş bir bağlantıda hızlıca iki kez dokunarak test ederdim, sonra Stripe test panelindeki oturumları sayardım. Bedeli, sunucunun key'i siparişle birlikte saklamasıdır.",
+      "followups": [
+        "Aynı key farklı bir tutarla gönderilirse ne olur?",
+        "Kişi hâlâ sayfadayken istemci key'i nerede tutmalı?"
+      ],
+      "redflags": [
+        "Devre dışı bir düğmenin tüm yinelenen tahsilatları önlediğini söylemek",
+        "Her tekrar deneme için yeni bir key oluşturmak"
+      ]
+    },
+    {
+      "q": "Müşteri ödemeden sonra bağlantıyı kaybetse bile bir siparişin bir kez oluşmasını nasıl sağlarsın?",
+      "level": "senior",
+      "listening": "Tetikleyici olarak webhook'u adlandırır ve işleyiciyi birden fazla çalıştırılacak şekilde tasarlarsın.",
+      "answer": "Başarı sayfası gerçeğin kaynağı olamaz. Müşteri ödeme yapıp sayfa yüklenmeden bağlantıyı kaybedebilir; bu yüzden sipariş bir webhook'tan gelmelidir. Stripe, biri ödeme yaptığında bir checkout.session.completed olayı oluşturur ve sunucu bunu işler. Bu işleyici birden fazla çalıştırılmaya karşı güvenli olmalıdır, çünkü Stripe bir yerine getirme çağrısının birkaç kez, hatta aynı anda gerçekleşebileceğini söyler. Bu yüzden oturumu alır, payment_status değerini kontrol eder ve oturum kimliğine göre bir yerine getirme kaydını tek bir işlemde yazar. İkinci bir çağrı kaydı bulur ve hiçbir şey yapmaz. Başarı sayfası aynı işlevi daha hızlı bir yol olarak çağırabilir, ama siparişi tek başına hiçbir zaman tetiklemez. Bedeli, güvence altına alınıp izlenecek bir uç nokta daha olmasıdır.",
+      "followups": [
+        "Webhook, müşteri başarı sayfasına ulaşmadan önce gelirse ne olur?",
+        "Gecikmeli bir ödeme yöntemi işleyiciyi nasıl değiştirir?"
+      ],
+      "redflags": [
+        "Siparişi yalnızca başarı sayfasında yerine getirmek",
+        "İki kez gelen olayları yok saymak"
+      ]
+    },
+    {
+      "q": "Kart bilgileri nerede girilmeli ve bu seçimin bedeli ne?",
+      "level": "mid",
+      "listening": "Güvenliği ve bakımı tasarım kontrolüne karşı tartarsın; hangi dükkân için hangisini seçtiğini söylersin.",
+      "answer": "Çoğu küçük dükkân için müşteriyi sağlayıcının barındırdığı bir ödeme sayfasına gönderirim. Stripe Checkout, müşterinin ödeme bilgilerini Stripe'ın barındırdığı bir sayfada ya da gömülü bir formda girmesine izin verir; Checkout Sessions API oturumu benim sunucumdan oluşturur. Kodum kart numarasını hiç işlemez, bu da kart verisiyle ilgili işimi küçük tutar. Bedeli tasarım kontrolüdür. Stripe'ın kendi karşılaştırması, tam sayfanın gömülü formdan daha az özelleştirme seçeneği sunduğunu ve Elements ile kurmanın en fazla sürekli bakım gerektirdiğini gösterir. Hızlı ve güvenli bir başlangıç için tam barındırılan sayfayı, markanın sayfada görünmesi gerektiğinde ise gömülü formu seçerim. Kart alanlarını kendim kurmam.",
+      "followups": [
+        "Cevabın bir abonelik için değişir mi?",
+        "Kendi sayfanda hâlâ neyi kontrol edersin?"
+      ],
+      "redflags": [
+        "Kart numarasını uygulamanın veritabanında saklamak",
+        "Barındırılan bir sayfanın hiçbir kontrole ihtiyacı olmadığını söylemek"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "autocomplete attribute",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete",
+      "source": "MDN",
+      "why": "Tarayıcının anladığı sabit değerler ve her birinin anlamı."
+    },
+    {
+      "kind": "docs",
+      "title": "Form validation",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "source": "MDN",
+      "why": "Tarayıcının bir formu ne zaman kontrol ettiği ve hataların kişiye nasıl bildirileceği."
+    },
+    {
+      "kind": "docs",
+      "title": "Sign-in form best practices",
+      "url": "https://web.dev/articles/sign-in-form-best-practices",
+      "source": "web.dev",
+      "why": "Autocomplete değerleri, şifre görünürlüğü ve mobil klavyeler hakkında somut öneriler."
+    },
+    {
+      "kind": "docs",
+      "title": "Error Identification",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+      "source": "W3C WAI",
+      "why": "WCAG 2.2 kuralı: hatalar metin olarak belirlenir, böylece herkes bulabilir."
+    },
+    {
+      "kind": "docs",
+      "title": "Fulfill orders",
+      "url": "https://docs.stripe.com/checkout/fulfillment",
+      "source": "Stripe",
+      "why": "Yerine getirme için webhook'ların neden gerekli olduğu ve işleyicinin yerel olarak nasıl test edileceği."
+    }
+  ]
+}

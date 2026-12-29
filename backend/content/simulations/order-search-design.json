@@ -1,0 +1,74 @@
+{
+  "id": "order-search-design", "kind": "design", "title": "Support search over 40 million orders", "level": "mid", "minutes": 25,
+  "from": "Ozan, engineering manager", "modules": ["system-design", "data-modeling", "caching"],
+  "brief": "Support staff search 40 million orders by name, email or order number. Name searches take nine seconds and staff want faster. An assistant proposed a rebuild. Read the facts and the proposal, then decide what we do first.",
+  "files": [
+    {
+      "path": "facts.txt", "lang": "txt",
+      "code": [
+        "Orders: 40,000,000 rows in one PostgreSQL 16 table, about 18 GB.",
+        "Writes: about 4 new orders per second on average, about 20 per second at the lunch peak.",
+        "Searches: about 60 support staff. About 200 searches a minute at peak.",
+        "Name search: ILIKE '%term%' on customers.full_name. No index for it today. Takes 9 seconds.",
+        "Email search: exact match on customers.email, indexed. Takes under 20 ms.",
+        "Order number search: exact match on the primary key. Takes under 5 ms.",
+        "Freshness: a new order must be searchable within one minute.",
+        "Hosting: one PostgreSQL primary and one read replica. Replica lag is usually under one second.",
+        "Team: three backend engineers. No search engineer.",
+        "Personal data: names, emails and addresses. Deletion requests must be carried out within 30 days."
+      ]
+    },
+    {
+      "path": "proposal.md", "lang": "md",
+      "code": [
+        "# Order search: proposal",
+        "",
+        "1. Move all order data to a managed search cluster, and index every field.",
+        "2. Split search into its own microservice with its own API.",
+        "3. The app writes each order to PostgreSQL and to the search cluster in the same request (dual writes).",
+        "4. Look up order numbers through the cluster too, so that all search uses one path.",
+        "5. Keep PostgreSQL as the source of truth for reports only.",
+        "6. Rebuild the cluster index every night from the database.",
+        "7. Orders stay in the cluster for the life of the index."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read the proposal against the facts. Name the three or four points that would hurt us most.",
+      "issues": [
+        { "file": "proposal.md", "at": "3. The app writes each order to PostgreSQL", "severity": "blocker", "title": "Two writes will drift apart", "why": "If the cluster write fails after PostgreSQL succeeded, search misses the order. If the order reaches the cluster only, support sees an order the database does not have. Nothing retries the failed half, and the nightly rebuild only hides the gap for a day.", "fix": "Write once to PostgreSQL, then feed the search copy from the database through an outbox table, with retries." },
+        { "file": "proposal.md", "at": "4. Look up order numbers through the cluster", "severity": "major", "title": "Exact number lookups do not need a cluster", "why": "An order number is a primary key, and the facts show PostgreSQL answers it in under 5 ms. Moving that lookup adds a network hop and a second copy that can be wrong.", "fix": "Keep order number and email lookups in PostgreSQL, where they already work." },
+        { "file": "proposal.md", "at": "2. Split search into its own microservice", "severity": "major", "title": "Three people would run a new system", "why": "A service, an API, a cluster and a sync pipeline are four things to run. The nine-second problem is a missing index: name search with a leading % needs a trigram index (pg_trgm, GIN) on the name column. That is one migration, and it is the first thing to measure.", "fix": "Add the trigram index, measure name search again, and only then decide whether a second system is needed." },
+        { "file": "proposal.md", "at": "7. Orders stay in the cluster for the life of the index.", "severity": "major", "title": "No way to delete personal data", "why": "The facts say deletion must be carried out within 30 days. This plan copies names and emails into a second store and has no step that removes them. A deleted customer would still be found by search.", "fix": "Put a deletion step in the design for every copy, and test that a deleted customer disappears from search within the 30 days." }
+      ]
+    },
+    {
+      "type": "choose", "say": "Name search takes nine seconds today. What is the first change?",
+      "options": [
+        { "text": "Buy a bigger search cluster and send every query to it", "verdict": "bad", "why": "The cluster is a new system to run, and it does not fix the scan that causes the nine seconds in PostgreSQL." },
+        { "text": "Add a trigram index on the customer name, then measure name search again", "verdict": "best", "why": "The search with a leading % cannot use a normal index. A trigram index can, and it is one migration on the existing database." },
+        { "text": "Cache the most common name searches for 30 seconds", "verdict": "ok", "why": "Staff repeat searches, so it helps. But the first search of each name still scans, and 30 seconds stays inside the one-minute freshness need." },
+        { "text": "Split the orders table by year, so each search reads fewer rows", "verdict": "bad", "why": "Staff search across all years. Partitioning by year makes every name search touch every partition." }
+      ]
+    },
+    {
+      "type": "choose", "say": "Staff need a new order to be searchable within one minute. Which setup do you pick?",
+      "options": [
+        { "text": "Export to a search index every night, since support rarely needs fresh data", "verdict": "bad", "why": "The facts say one minute. A nightly copy breaks the stated need on day one." },
+        { "text": "Feed a search engine from the outbox every minute, once name search is still too slow", "verdict": "ok", "why": "A right design for later, if the index is not enough. It is a second system, so it waits until it is needed." },
+        { "text": "Keep one store and search the read replica, whose lag is usually under a second", "verdict": "best", "why": "Lag of about a second is well inside the one-minute need, and the replica already exists. No copy to keep in step." },
+        { "text": "Write each order to the search engine inside the checkout transaction", "verdict": "bad", "why": "That is the dual write again. A failed search write would fail the order, or leave the two stores apart." }
+      ]
+    },
+    {
+      "type": "answer", "say": "The support lead asks for the plan. Give it in three stages, and say what would trigger each next stage.",
+      "points": ["Stage one now: trigram index on the name, then measure again", "Stage two only if searches load the primary at peak", "Stage three only if it is still slow, or staff need typo tolerance", "Order number and email lookups stay where they are", "A deletion step in every stage"],
+      "model": "Stage one is this week. We add a trigram index on the customer name, then measure name search again with the same queries. If searches then load the primary at peak, stage two sends them to the read replica. Its lag is usually under a second, well inside our one-minute need. We would build a separate search engine only if the 95th percentile stays over one second, or if staff need typo tolerance. That engine would be fed from the database through an outbox. Order numbers and emails stay in PostgreSQL. Every stage has a step that deletes a customer's data within 30 days."
+    }
+  ],
+  "debrief": {
+    "strong": "Checks the proposal against the numbers, finds the cheap index before the new system, and names what would trigger each next stage instead of building all three now.",
+    "weak": "Plans a search cluster because it is the fashionable answer, never asks what the nine seconds are, and forgets that deleted customers still appear in search."
+  }
+}

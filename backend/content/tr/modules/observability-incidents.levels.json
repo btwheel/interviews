@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Her sinyalin neye cevap verdiğini açıklayabilir, bir yüzdelik değeri ve bir sayacı doğru okuyabilir ve bir müşterinin raporundan tek bir isteğin yolunu bulabilirsin.",
+    "know": [
+      "Bir özetin çeyrek değerleri birden fazla instance üzerinden birleştirilemez; ama histogram bucket sayıları toplanabilir ve bir yüzdelik değere çevrilebilir. Filo genelindeki gecikme için histogramlar bu yüzden kullanılır.",
+      "Bir sayaç yalnızca artar ve süreç yeniden başladığında sıfırlanır; bu yüzden rate() ile okunur, çünkü rate() sıfırlanmayı algılar. Bir sayacın ham değerinin faydalı bir anlamı yoktur.",
+      "Gauge, bir kuyruk uzunluğu ya da kullanılan bellek gibi artıp azalabilen bir değerdir. Örneklenir ve kısa bir örnekleme aralığı bir tepeyi kaçırabilir.",
+      "Bir span'ın parent ID'si onu çağıranına bağlar. Eksik bir parent, tek bir isteği birbiriyle ilgisiz iki trace gibi gösterir; bu yüzden her sınırda context propagation'ı kontrol et.",
+      "Eksik bir kayıt için 404 bir istemci sonucudur, 500 ise bir sunucu arızasıdır. Herhangi bir grafik çizmeden önce SLI'nizde hangi durum sınıflarının hata sayılacağına karar ver."
+    ],
+    "task": "Bir müşteri, sipariş numarası vererek 14:05 UTC'de checkout'un başarısız olduğunu bildiriyor. Loglar bir araçta, metrikler başka bir araçta. Başarısız isteği nasıl bulduğunu, her adımda hangi sinyali okuduğunu ve sonuca varmadan önce neyi kontrol ettiğini göster.",
+    "strong": "Sipariş numarasını 14:00 ile 14:10 arasında, iki ucu da UTC olan bir pencerede loglarda ararım. Eşleşen satır bir trace ID taşır; o trace'i açar, başarısız ya da uzun süren span'ı bulurum. Bu bana servisi ve çağrıyı söyler. Sonra o rota ve dakikanın metrik paneline bakarım; hatanın tek seferlik mi yoksa bir tepenin parçası mı olduğunu görmek için. Sonuca varmadan önce trace'in eksiksiz olduğunu, eksik parent span olmadığını ve zaman diliminin müşterinin bildirdiğiyle eşleştiğini kontrol ederim. Trace ID'yi, servisi ve hatayı yazarım ki bir sonraki kişi hızlıca bulsun.",
+    "trap": "Bir dashboard ortalamasından sonuç çıkarmak ya da müşterinin yerel saatini dönüştürmeden UTC gibi okumak."
+  },
+  "mid": {
+    "bar": "Bir SLI tanımlarsın, saymayı bildiğin label'ları seçersin ve kaynak gürültüsü yerine kullanıcıya görünen burn'a göre nöbetçiyi uyaran alarmlar yazarsın.",
+    "know": [
+      "Bir saat boyunca sürdürülen 14,4 burn rate, 30 günlük hata bütçesinin yüzde 2'sini kullanır. Hızlı bir burn nöbetçiyi uyandırabilir; yavaş bir sızıntı yalnızca bir bilet gerektirir.",
+      "Exemplar'lar bir histogram örneğine bir trace ID iliştirir; böylece gecikme panelindeki bir tepe, doğrudan tracing backend'indeki tek bir yavaş trace'e bağlanır.",
+      "W3C traceparent header'ındaki sampled bayrağı her sıçramaya gider; böylece her servis aynı trace'i tutar ya da atar ve zincir boyunca örnekleme tutarlı kalır.",
+      "Kardinalite çarpar. 10 rota, 5 metot, 6 durum sınıfı ve 4 bölge, histogram bucket'larından önce her metrik için 1.200 series eder; bu yüzden bir label eklemeden önce sayın.",
+      "Sentetik probe'lar servisin dışından çalışır; bu yüzden DNS'i, TLS'i ve load balancer'ı görürler; iç metriklerin asla ölçmediği şeyleri."
+    ],
+    "task": "Bir ödeme servisinin üç ödeme yöntemi, iki bölgesi ve dört sonucu var: onaylandı, reddedildi, sağlayıcı hatası ve doğrulama hatası. Onun SLI'sini, izin verdiğin label'ları ve kullanıcı zararında nöbetçiyi uyandıran alarmı tanımla.",
+    "strong": "SLI, geçerli ödeme denemelerinin 3 saniye içinde onaylandı ya da reddedildi olarak biten payıdır. Reddetme doğru davranıştır, bu yüzden iyi sayılır. Sağlayıcı hataları ve zaman aşımları başarısızlık sayılır. Doğrulama hataları paydadan çıkar, çünkü istemci hatalarıdır. Label'lar yöntem, bölge ve sonuçtur. Üç yöntem çarpı iki bölge çarpı dört sonuç 24 label kümesi eder, bunun üstüne histogram bucket'ları gelir; sipariş ya da müşteri label'ı eklemem. Alarm, hata payı üzerinde minimum istek sayısıyla bir hızlı burn kuralıdır; böylece sessiz bir saat kimseyi uyandırmaz. Yavaş burn için ayrı bir bilet kuralı var ve her alarm, yöntemi ve bölgesi için dashboard'a bağlanır.",
+    "trap": "Hata ayıklamak için sipariş ID'sini label olarak eklemek ya da her tek sağlayıcı hatasında nöbetçiyi uyandırmak."
+  },
+  "senior": {
+    "bar": "Alarmları bütçe aritmetiğinden tasarlarsın, önce kullanıcı etkisi için açık bir incident'i yönetirsin ve postmortem'leri koşulları adlandırarak, insanları değil yazarsın.",
+    "know": [
+      "Oran alarmı minimum bir istek sayısına ihtiyaç duyar. Saatte 20 istekte yüzde 1 hata gürültüdür; bu yüzden ifade paydaya bir taban eklemelidir.",
+      "Kuyruk yaşı, en eski mesajın kuyruğa alınmasından bu yana geçen süre, işçiler değişken hızda çalıştığında kuyruk derinliğinden daha iyi doygunluk gösterir; çünkü derinlik sabit görünürken en eski öğe bekleyebilir.",
+      "Tail sampling span'ları trace'in kararına kadar tutar; bu yüzden collector belleği trace boyutu çarpı karar penceresiyle büyür. Pencereyi tutmak istediğin en yavaş trace'lerden boyutlandır.",
+      "Host'lar arasındaki saat kayması, bir child span'ın parent'ından önce başlamasına yol açabilir. Bu bir trace hatası gibi görünür ve düzeltme genellikle bir kod değişikliği değil bir NTP kontrolüdür.",
+      "Bir incident'ten önce freeze kurallarını belirle. Hangi hata bütçesi durumunun lansmanları durdurduğuna karar ver; böylece karar çağrı sırasındaki baskıdan değil yazılı bir kuraldan gelir."
+    ],
+    "task": "Checkout'un SLO'su, 30 gün boyunca isteklerin yüzde 99,9'unun 1 saniyenin altında olmasıdır. Bir deploy'dan sonra 25 dakika hızlı burn yapıyor, ama tetiklenen alarm tek bir düğümdeki CPU'ydu. Alarmın burn'u yansıtması için alarmı yeniden tasarla ve hızlı burn alarmının nöbetçi mühendise ne gösterdiğini söyle.",
+    "strong": "Alarm bir kaynağı değil bütçeyi izlemelidir. SRE Workbook'taki çok pencereli çiftleri kullanırım. Beş dakikalık pencereyle kontrol edilen, bir saat boyunca 14,4 hızlı burn nöbetçiyi uyandırır. Otuz dakikalık pencereyle kontrol edilen, altı saat boyunca 6 yavaş burn da uyandırır. Üç gün boyunca 1 burn bir bilet açar. CPU alarmı, olası nedene bağlı bir dashboard paneline dönüşür. Hızlı burn alarmı burn oranını, kalan bütçeyi, burn yapan rota ve bölgeyi, son bir saatteki deploy'u ve yavaş bir isteğin trace'ine bir bağlantıyı gösterir. Nöbetçinin ilk sorusu rollback yapılıp yapılmayacağıdır, çünkü bu genellikle en hızlı hafifletmedir.",
+    "trap": "Her alarmdan sonra bütçe aritmetiği olmadan eşikleri hisle ayarlamak; böylece alarmlar sessizliğe doğru kayar."
+  },
+  "questions": [
+    {
+      "q": "Bir sayaç ile bir gauge arasındaki fark nedir ve her birini ne zaman kullanırsın?",
+      "level": "junior",
+      "listening": "Aday, metrik tipini ölçülen şeyle eşleştirir ve sıfırlanma kuralını bilir.",
+      "answer": "Bir sayaç yalnızca artan olayları sayar, örneğin sunulan istekleri ya da hataları; yalnızca süreç yeniden başladığında sıfırlanır. Onun oranını bir pencere boyunca okursun, ham değerini değil. Bir gauge, açık bağlantılar, kullanılan bellek ya da bir kuyruğun uzunluğu gibi artıp azalan güncel bir seviyedir. Bir an için bir değer olarak okursun ve kısa bir örnekleme aralığı bir tepeyi kaçırabilir. Kaç şey olduğunu bilmek istediğimde sayaç, bir şeyin ne kadar dolu olduğunu bilmek istediğimde gauge kullanırım. Yaygın hata, bir sayacı seviye gibi çizmektir; bu anlamsız bir yükselen çizgi gösterir.",
+      "followups": [
+        "Bir kuyrukta bekleyen iş sayısı için hangi tipi kullanırdın?",
+        "rate() bir süreç yeniden başlamasını neden kaldırır?"
+      ],
+      "redflags": [
+        "Ham bir sayacı güncel değer gibi çizer",
+        "Sunulan toplam istek sayısı için gauge kullanır"
+      ]
+    },
+    {
+      "q": "800 ms'lik bir p99 gecikmesi sana neyi söyler, neyi söylemez?",
+      "level": "junior",
+      "listening": "Aday yüzdelik değerleri doğru okur ve sınırlarını bilir.",
+      "answer": "Ölçülen pencerede her yüz istekten birinin 800 ms ya da daha uzun sürdüğünü söyler. Kaç kullanıcının etkilendiğini söylemez, çünkü bir kullanıcı çok istek gönderebilir ve yavaş olanlar tek bir rotadan ya da tek bir bölgeden gelebilir. Nedeni söylemez. Hiç tamamlanmayan istekler hakkında da bir şey söylemez; bir gecikme histogramı bunları dışarıda bırakabilir. Penceredeki istek sayısını kontrol eder, yüzdelik değeri rota ve bölgeye göre ayırır ve yanındaki hata oranını okurum. Örnek boyutu olmayan tek bir p99 güvendiğim bir sayı değildir.",
+      "followups": [
+        "Çok fazla series yaratmadan p99'u rotaya göre nasıl ayırırsın?",
+        "Zaman aşımına uğrayan bir istek bir gecikme histogramından neden eksik olabilir?"
+      ],
+      "redflags": [
+        "p99'un tipik kullanıcı deneyimi olduğunu söyler",
+        "Hiç bitmeyen istekleri yok sayar"
+      ]
+    }
+  ]
+}

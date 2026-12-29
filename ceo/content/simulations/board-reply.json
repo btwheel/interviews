@@ -1,0 +1,139 @@
+{
+  "id": "board-reply",
+  "kind": "review",
+  "title": "The reply to a worried director",
+  "level": "senior",
+  "minutes": 15,
+  "from": "Jonas, chief of staff",
+  "modules": [
+    "board-and-owners",
+    "trust-and-communication",
+    "financial-statements"
+  ],
+  "brief": "A director asks why revenue missed and whether we are safe. I drafted a reply for you to send. Check it against the actual figures first.",
+  "files": [
+    {
+      "path": "draft-reply.md",
+      "lang": "markdown",
+      "code": [
+        "Thank you for your question.",
+        "",
+        "Revenue for the quarter was slightly below plan, about 5% short.",
+        "The gap is mainly due to the market, which slowed for everyone.",
+        "We have a comfortable runway of 12 months, so there is no concern.",
+        "We expect to recover fully next quarter.",
+        "Happy to discuss at the next board meeting in two months."
+      ]
+    },
+    {
+      "path": "actuals.txt",
+      "lang": "text",
+      "code": [
+        "Quarter revenue plan        300,000",
+        "Quarter revenue actual      255,000",
+        "Lost renewal (one customer)  30,000",
+        "Two deals slipped to next quarter, not signed  15,000",
+        "Cash in bank                540,000",
+        "Monthly burn                 90,000",
+        "No market data was collected."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Read the draft as the director would. Comment on each line you would not sign.",
+      "issues": [
+        {
+          "file": "draft-reply.md",
+          "at": "about 5% short",
+          "severity": "blocker",
+          "title": "The size of the miss is wrong",
+          "why": "255,000 against 300,000 is 45,000 short, which is 15%, not 5%.",
+          "fix": "State the amount and 15%."
+        },
+        {
+          "file": "draft-reply.md",
+          "at": "mainly due to the market",
+          "severity": "blocker",
+          "title": "A cause nobody measured",
+          "why": "No market data exists. The known causes are one lost renewal of 30,000 and 15,000 of slipped deals.",
+          "fix": "Name those two causes."
+        },
+        {
+          "file": "draft-reply.md",
+          "at": "runway of 12 months",
+          "severity": "blocker",
+          "title": "The runway is double the truth",
+          "why": "540,000 divided by 90,000 is 6 months.",
+          "fix": "Say six months and what you will do."
+        },
+        {
+          "file": "draft-reply.md",
+          "at": "recover fully next quarter",
+          "severity": "major",
+          "title": "A promise without support",
+          "why": "The deals have not been signed, so recovery is not known.",
+          "fix": "Say what has to happen and when you will report."
+        },
+        {
+          "file": "draft-reply.md",
+          "at": "in two months",
+          "severity": "major",
+          "title": "Too late for a six month runway",
+          "why": "A worried director should not wait two months for a company with six months of cash.",
+          "fix": "Offer a call this week."
+        }
+      ],
+      "clean": [
+        {
+          "file": "draft-reply.md",
+          "at": "Thank you for your question",
+          "why": "A short, warm opening is fine."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Before you send anything, what is your first move?",
+      "options": [
+        {
+          "text": "Edit the draft, send it today and add the other directors to it.",
+          "verdict": "ok",
+          "why": "Fast and factual if fixed, but a hard number for the whole board is better opened by a call with the chair."
+        },
+        {
+          "text": "Call the chair and the director today with the true figures and your plan, then put it in writing to all.",
+          "verdict": "best",
+          "why": "It is early, direct and fair: everyone gets the same facts, and the director can ask."
+        },
+        {
+          "text": "Ask Jonas to soften the tone and send the draft as it is, since the numbers are close enough.",
+          "verdict": "bad",
+          "why": "The numbers are not close. Sending them could mislead the board and end its trust."
+        },
+        {
+          "text": "Wait for the two slipped deals to close, then reply with a happier update to the director.",
+          "verdict": "bad",
+          "why": "It hides known facts while cash runs down."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Write the reply you would send. Keep it under 130 words.",
+      "points": [
+        "Gives 255,000 against 300,000 and the 15% gap",
+        "Names the lost renewal and slipped deals",
+        "States six months of runway",
+        "Says what is uncertain",
+        "Offers a call this week and the decisions needed"
+      ],
+      "model": "Revenue was 255,000 against a plan of 300,000, 15% short. One customer did not renew, 30,000, and two deals worth 15,000 slipped and are not signed. With 540,000 in the bank and 90,000 monthly burn we have six months of runway. I do not count the slipped deals. I want your advice on two options: cut burn now, or cut less and start raising this month. Can we speak this week? I will write to the whole board with the same figures."
+    }
+  ],
+  "debrief": {
+    "strong": "Recomputes every number, removes unproven causes and promises, and moves faster than the meeting calendar.",
+    "weak": "Improves the tone of the draft and leaves the wrong figures in it."
+  }
+}

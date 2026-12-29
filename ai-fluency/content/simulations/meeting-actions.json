@@ -1,0 +1,87 @@
+{
+  "id": "meeting-actions", "kind": "ai-review", "title": "The meeting notes that changed the decision", "level": "junior", "minutes": 15,
+  "from": "Ana, operations lead", "modules": ["what-changed", "verification"],
+  "brief": "An assistant wrote the notes from a three-person meeting about the monthly reporting pack. Check the notes against the transcript before they go to the group.",
+  "files": [
+    {
+      "path": "transcript.txt", "lang": "text",
+      "code": [
+        "Ana: Thanks both. Let's settle the reporting pack for the board.",
+        "Tom: The monthly pack is still a spreadsheet. It takes me two days.",
+        "Ravi: Could we move it to the dashboard tool?",
+        "Ana: Maybe. What would it cost?",
+        "Ravi: No idea. I can ask the vendor this week.",
+        "Ana: Okay. Ravi, get a price.",
+        "Tom: Before we move anything, the dashboard has to show the same numbers.",
+        "Ana: Agreed. We would switch only after a check.",
+        "Ravi: Sure. Price first, then the check.",
+        "Ana: Tom, can you check with the data team on access to the dashboard?",
+        "Tom: Yes, I will do that.",
+        "Ana: Any other points?",
+        "Ravi: Not from me.",
+        "Tom: I am not sure the dashboard is worth it. Honestly, the spreadsheet works.",
+        "Ravi: We should still look at it.",
+        "Ana: Let's not switch this quarter. We revisit in January.",
+        "Tom: Fine for now. I still doubt it is worth it.",
+        "Ravi: Fine with me.",
+        "Ana: Do we need a date for the vendor price?",
+        "Ravi: Nobody has asked for one.",
+        "Ana: Then no date. Just this quarter's decision.",
+        "Ana: Right. Thanks everyone.",
+        "Tom: Thanks.",
+        "Ravi: Thanks.",
+        "Ana: Notes go out today."
+      ]
+    },
+    {
+      "path": "notes.md", "lang": "markdown",
+      "code": [
+        "# Meeting notes: monthly reporting pack",
+        "Attendees: Ana, Tom, Ravi",
+        "",
+        "## Decisions",
+        "- Move the monthly pack to the dashboard tool in January.",
+        "- Keep the spreadsheet this quarter.",
+        "",
+        "## Actions",
+        "- Ravi: get a vendor price by 15 January.",
+        "- Ravi: check dashboard access with the data team.",
+        "",
+        "## Agreed",
+        "- Everyone agrees with the plan."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Check each decision, action and agreement in the notes against the transcript. Comment on each line you would not send.",
+      "issues": [
+        { "file": "notes.md", "at": "Move the monthly pack to the dashboard tool in January.", "severity": "blocker", "title": "A suggestion turned into a decision", "why": "Ravi asked whether they could move it. Ana said they would not switch this quarter and would revisit in January. Nobody decided to move it.", "fix": "Write: Revisit the dashboard tool in January. No decision to move yet." },
+        { "file": "notes.md", "at": "get a vendor price by 15 January", "severity": "major", "title": "A deadline nobody set", "why": "Ana asked for a date, Ravi said nobody had asked for one, and Ana said there would be no date. The notes add one.", "fix": "Write: Ravi: get a vendor price. No deadline set." },
+        { "file": "notes.md", "at": "check dashboard access with the data team", "severity": "major", "title": "The action is given to the wrong person", "why": "Ana asked Tom to check access with the data team, and Tom said yes. Ravi never took that task.", "fix": "Write: Tom: check dashboard access with the data team." },
+        { "file": "notes.md", "at": "Everyone agrees with the plan.", "severity": "major", "title": "A disagreement is left out", "why": "Tom said the spreadsheet works and he still doubts the dashboard is worth it. The notes drop that, so the group reads the question as closed.", "fix": "Write: Tom doubts the dashboard is worth it. Ravi wants to keep looking at it." }
+      ],
+      "clean": [
+        { "file": "notes.md", "at": "Keep the spreadsheet this quarter.", "why": "Matches Ana's words: no switch this quarter. It is the one decision the notes get right." }
+      ]
+    },
+    {
+      "type": "choose", "say": "The notes are ready. How do you send them to the group?",
+      "options": [
+        { "text": "Send them as they are. Summaries from this tool are usually accurate.", "verdict": "bad", "why": "Usually is not checked. This summary already turned a suggestion into a decision." },
+        { "text": "Send them with a line asking the group to reply if anything is wrong.", "verdict": "ok", "why": "Helpful, but it puts the checking on people who have not read the transcript, and wrong decisions travel first." },
+        { "text": "Correct the four points against the transcript, then send the notes with Tom's doubt written in.", "verdict": "best", "why": "Each point is checked against what was said, and the disagreement that was left out goes back in." },
+        { "text": "Send only the decision, and sort out the actions at the next meeting.", "verdict": "bad", "why": "Actions with no owner or deadline are what went wrong here. Leaving them out repeats the problem." }
+      ]
+    },
+    {
+      "type": "answer", "say": "Write the message to the group. Short, plain, three or four sentences.",
+      "points": ["Gives the corrected decision: keep the spreadsheet, revisit in January", "Gives Tom the access check and Ravi the vendor price, with no deadline set", "Records Tom's doubt as an open view, not a decision", "Asks for corrections today", "Keeps to one message and places no blame"],
+      "model": "Tom, Ravi, corrected notes are below. Decision: we keep the spreadsheet this quarter and revisit the dashboard in January. Tom, please check dashboard access with the data team. Ravi, please get a vendor price; no deadline was set, so tell me if you want one. Tom still doubts the dashboard is worth it, and that stays open until January. Reply today if anything here is wrong."
+    }
+  ],
+  "debrief": {
+    "strong": "Compares every line of the notes with what was said, keeps the open disagreement, and does not let a suggestion become a decision.",
+    "weak": "Sends the summary as written, because it reads well and is short."
+  }
+}

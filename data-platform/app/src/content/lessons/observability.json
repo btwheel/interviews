@@ -1,0 +1,233 @@
+{
+  "quiz": [
+    {
+      "id": "observability-q1",
+      "q": "A batch job must show when it last loaded data successfully. Prometheus must alert on old data. Which metric type fits best?",
+      "options": [
+        "A counter incremented on each load",
+        "A histogram with ten buckets",
+        "A gauge set to the Unix timestamp of the last success",
+        "A summary of total rows"
+      ],
+      "answer": 2,
+      "explain": "A gauge holds a value that you can set directly. A timestamp of the last success is exactly that kind of value. A counter only goes up, so the freshness query would need extra work to find the last success time. A histogram is for spread of values, such as latency. A summary of total rows is the wrong data for this question.",
+      "concept": "counter versus gauge"
+    },
+    {
+      "id": "observability-q2",
+      "q": "Someone reads http_requests_total directly in a dashboard and sees 48213. What does that number mean?",
+      "options": [
+        "Total requests since the process started, which needs rate or increase to be useful",
+        "Requests per second over the last five minutes",
+        "Requests in the last hour after a reset",
+        "The number of distinct users"
+      ],
+      "answer": 0,
+      "explain": "A counter only goes up until the process restarts. So its raw value is a running total. rate and increase turn it into a per-second or windowed number, and they correct for restarts. The other options describe a windowed value. A raw counter does not give that.",
+      "concept": "promql rate"
+    },
+    {
+      "id": "observability-q3",
+      "q": "Which PromQL gives the p95 latency of an API across all of its pods?",
+      "options": [
+        "avg by (service) (histogram_quantile(0.95, http_request_duration_seconds_bucket))",
+        "quantile(0.95, http_request_duration_seconds)",
+        "max(rate(http_request_duration_seconds_sum[5m]))",
+        "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))"
+      ],
+      "answer": 3,
+      "explain": "The correct form adds up the bucket rates by le across all pods. Then it applies histogram_quantile once. Averaging the p95 of each pod does not give the p95 of the whole service. quantile does not work on histogram series. The _sum series gives an average, not a percentile.",
+      "concept": "histogram quantile"
+    },
+    {
+      "id": "observability-q4",
+      "q": "A 99.9% availability SLO applies over a rolling 30-day window. How much downtime does the error budget allow?",
+      "options": [
+        "8.64 hours",
+        "43.2 minutes",
+        "4.32 minutes",
+        "1 hour"
+      ],
+      "answer": 1,
+      "explain": "The budget is 0.1 percent of 30 days. That is 0.001 times 720 hours, which is 0.72 hours, or 43.2 minutes. 8.64 hours is 1 percent of 30 days, which is a different SLO. 4.32 minutes is off by a factor of ten. One hour is a rounded figure that does not match the math.",
+      "concept": "error budget math"
+    },
+    {
+      "id": "observability-q5",
+      "q": "A fast burn-rate alert uses a burn rate of 14.4 on a 30-day 99.9% SLO. What fraction of the budget does one hour at that rate use?",
+      "options": [
+        "0.1 percent",
+        "14.4 percent",
+        "2 percent",
+        "50 percent"
+      ],
+      "answer": 2,
+      "explain": "Burn rate 14.4 uses 14.4 hours of budget for each hour of real time. The 30-day window is 720 hours. So one hour uses 14.4 of 720, which is 2 percent. The 0.1 percent figure is the whole budget, not the amount used.",
+      "concept": "burn-rate alerts"
+    },
+    {
+      "id": "observability-q6",
+      "q": "Consumer lag for a trades topic keeps growing, and the consumer's processing rate is zero. What is the most likely cause?",
+      "options": [
+        "A stuck consumer, such as a deadlock or a failing partition assignment",
+        "Normal traffic growth that needs more partitions",
+        "A gap in Prometheus scrapes",
+        "Too many histogram buckets"
+      ],
+      "answer": 0,
+      "explain": "Lag grows when producers write faster than the group reads. Zero processing with growing lag means the consumer reads nothing. This points to a stuck process, or to a partition that no consumer owns. Traffic growth would still show processing above zero. Scrape gaps change the graph but not the lag itself. Bucket count does not affect consumption.",
+      "concept": "kafka consumer lag"
+    },
+    {
+      "id": "observability-q7",
+      "q": "A daily report uses yesterday's data because the batch did not run, but every API call returns 200. Which SLI detects this?",
+      "options": [
+        "Availability of the HTTP API, which is already green",
+        "Error ratio of the report service",
+        "Freshness of the pipeline's last successful load",
+        "Consumer lag on the trades topic"
+      ],
+      "answer": 2,
+      "explain": "Availability and error ratio only check whether requests succeed. Here they do succeed. The data is old, which is a freshness problem. You measure it from the timestamp of the last successful load. Consumer lag belongs to a different stage. It does not show a batch that never ran.",
+      "concept": "data freshness sli"
+    },
+    {
+      "id": "observability-q8",
+      "q": "Which postmortem action item is most likely to prevent the same stale-report incident from happening again?",
+      "options": [
+        "Ask the on-call engineer to be more careful next time",
+        "Write a longer incident document with more screenshots",
+        "Add a replay test that fails if the freshness alert does not fire, with an owner and a due date",
+        "Remove the freshness alert because it was noisy"
+      ],
+      "answer": 2,
+      "explain": "A fix that stops a repeat changes the system, and you can check it. It also has an owner and a date. Asking for more care changes nothing in the system. A longer document does not change the system either. Removing an alert removes the check that would catch the next failure.",
+      "concept": "blameless postmortems"
+    }
+  ],
+  "interview": [
+    {
+      "id": "observability-i1",
+      "level": "warm-up",
+      "q": "What are metrics, logs and traces, and when do you use each one?",
+      "keyPoints": [
+        "Metrics are numbers over time. They are cheap to store and combine, and used for alerts and dashboards",
+        "Logs are single events with context, used for detail after an alert",
+        "Traces show one request across services, used to find which hop is slow",
+        "Alerts should come from metrics tied to user impact, not from logs",
+        "IDs with many possible values belong in logs or traces, not in metric labels"
+      ],
+      "strongAnswer": "Metrics are numbers over time, such as request counts, error counts and latency histograms. They are cheap to store and easy to combine. So I use them for dashboards and alerts. Logs are single events with context, like one failed payment and its error. I read them after an alert, to understand what happened. Traces follow one request through several services, with timing for each step. I use them when a request is slow. Then I find which service adds the time. My rule is that alerts come from metrics tied to user impact. I keep IDs with many values out of metric labels, because each value creates a new series.",
+      "followUps": [
+        "Why not alert on error logs directly?",
+        "How do you correlate a metric spike with a trace?"
+      ],
+      "mistakes": [
+        "Listing the three types without saying when to use each",
+        "Saying logs are the best source for alerts",
+        "Putting user IDs in metric labels without knowing the cost"
+      ]
+    },
+    {
+      "id": "observability-i2",
+      "level": "core",
+      "q": "Write PromQL for the p95 latency and the error ratio of an API. What are the pitfalls?",
+      "keyPoints": [
+        "p95 uses histogram_quantile over the rate of the bucket counters, summed by le",
+        "Error ratio divides the rate of 5xx requests by the rate of all requests",
+        "Averaging per-pod percentiles gives a wrong service-level number",
+        "Raw counters must go through rate or increase with a window longer than the scrape interval",
+        "Bucket boundaries must cover the latency target, or the quantile is capped"
+      ],
+      "strongAnswer": "For p95, I take the rate of the histogram buckets over a five-minute window. I sum them by le across all pods. Then I call histogram_quantile with 0.95. For the error ratio, I divide the rate of 5xx responses by the rate of all responses. I use the same window. Both need rate, because the counters only go up. The pitfalls give numbers that look right but are wrong. Averaging each pod's p95 is not the service p95, so I sum the buckets first. Buckets that stop below the latency target cap the estimate at the top bucket. A window shorter than the scrape interval returns nothing or noise. I also check that the denominator is the total, not a fixed number. Then a traffic drop does not look like an improvement.",
+      "followUps": [
+        "How would you alert on p95 without flapping?",
+        "What changes if the service has very low traffic?"
+      ],
+      "mistakes": [
+        "Using avg instead of histogram_quantile",
+        "Querying a counter without rate",
+        "Dividing errors by a constant"
+      ]
+    },
+    {
+      "id": "observability-i3",
+      "level": "core",
+      "q": "What is an error budget, and how would you use it to decide whether to ship a risky change?",
+      "keyPoints": [
+        "The error budget is one minus the SLO over the window, expressed as time or as failed requests",
+        "Burn rate compares how fast the budget is spent with the steady rate that would exhaust it at the window end",
+        "A healthy budget allows shipping. A nearly spent budget means the team focuses on reliability first",
+        "Explain the budget in time, for example 21.6 hours for 99 percent over 90 days",
+        "The decision is a team agreement written in the SLO policy, not a single engineer's judgement"
+      ],
+      "strongAnswer": "The error budget is the failure the SLO allows. For 99.9 percent over 30 days, it is about 43 minutes of downtime, or 0.1 percent of requests. I use it as a shared decision tool. If the budget is healthy, the team can ship a risky change. It can absorb a rollback. If the budget is nearly spent, the team pauses features and works on reliability. One more incident would break the target. I measure the spend as a burn rate. It shows how fast the budget is going. A burn rate above one means the budget ends before the window does. For a target like 99 percent over 90 days, I state the budget in hours, which is 21.6 hours. Then everyone can see how much one outage costs.",
+      "followUps": [
+        "How do you handle a budget that is spent by a planned maintenance window?",
+        "Who decides the SLO, and how is it reviewed?"
+      ],
+      "mistakes": [
+        "Describing the budget without a number",
+        "Using the budget as a blame tool",
+        "Shipping risky changes with no check on the current budget"
+      ]
+    },
+    {
+      "id": "observability-i4",
+      "level": "core",
+      "q": "How would you monitor a Kafka consumer group that falls behind, and what would you alert on?",
+      "keyPoints": [
+        "Consumer lag per group and topic is the primary signal, from an exporter or the admin API",
+        "Pair lag with processing rate to tell slow from stuck",
+        "Alert on sustained lag growth or lag above a threshold tied to a freshness SLO, not on any lag",
+        "Check partition assignment and rebalance frequency as causes",
+        "Measure end-to-end freshness, because lag does not show whether the sink was written correctly"
+      ],
+      "strongAnswer": "I start with consumer lag per group and topic, from a Kafka exporter. It is the clearest sign of a consumer that is behind. I pair it with processing rate. Lag that grows while throughput is zero means a stuck consumer. This often comes from a rebalance loop, or from a partition with no owner. Lag that grows with steady throughput means the consumer is too slow for the input rate. For alerts, I avoid paging on any lag. Normal bursts create lag. I alert when lag stays above a threshold for several minutes. I also alert when the time to clear it is longer than the freshness target. Lag does not prove the sink is correct. So I add a freshness check at the warehouse, because that is what users see.",
+      "followUps": [
+        "How do you estimate how long a lagging consumer needs to catch up?",
+        "What causes frequent rebalances, and how do you reduce them?"
+      ],
+      "mistakes": [
+        "Alerting on any lag",
+        "Reporting that the consumer is healthy because the process is up",
+        "Not checking the sink after the consumer"
+      ]
+    },
+    {
+      "id": "observability-i5",
+      "level": "deep",
+      "q": "A report silently published stale numbers for two days. Walk through detection, response and the postmortem actions that prevent a repeat.",
+      "keyPoints": [
+        "Detection should come from a freshness SLI on the pipeline's last successful load, not from user complaints",
+        "Response first stops further publication or marks the report as stale, then fixes the batch and backfills",
+        "Backfill must be idempotent so the rerun does not double count",
+        "The postmortem records the timeline, the SLI impact and the contributing gap in alerting",
+        "Actions have owners and tests, such as a replay test that fails when the freshness alert does not fire"
+      ],
+      "strongAnswer": "I start by asking why nothing paged. The usual answer is that availability was green. The report service returned 200, so the gap is in the set of SLIs. For detection, I add a freshness gauge for the batch. It alerts when the last successful load is older than the expected cadence. In response, I first mark the report as stale, so users stop trusting it. Then I find why the batch failed, fix it, and backfill. The backfill must be idempotent. I use a MERGE keyed by the business key, so a rerun does not double count. In the postmortem, I record the timeline, the number of days served with stale data, and the budget impact. Each action has an owner and a test. The main action is a replay test. It fails if the freshness alert does not fire for a simulated missed run.",
+      "followUps": [
+        "How would you decide how far back to backfill?",
+        "How do you prevent the same gap in the next pipeline you build?"
+      ],
+      "mistakes": [
+        "Blaming the engineer who was on call",
+        "Fixing the batch without marking the stale output",
+        "Writing a backfill that appends rows and double counts"
+      ]
+    }
+  ],
+  "task": {
+    "title": "Instrument a consumer and write its SLO",
+    "steps": [
+      "Create a Node project with prom-client and express, add the metrics module from the lesson, and mount /metrics",
+      "Call handleEvent for 200 simulated orders.created events, with about 10 percent failing",
+      "Run curl against /metrics and confirm events_processed_total has topic and outcome labels",
+      "Run Prometheus locally with a scrape job for the service, then evaluate the error ratio and p95 PromQL",
+      "Add a freshness gauge for a simulated daily load, stop the loop for 90 minutes, and evaluate the freshness expression",
+      "Write a 99.9 percent 30-day SLO, compute its budget in minutes, and write the burn-rate rule from the lesson",
+      "Write a five-line blameless postmortem for one simulated failure, with the SLO impact calculated"
+    ],
+    "evidence": "Paste the curl output, the error ratio value, the p95 value, the freshness expression result, the budget arithmetic and the postmortem text."
+  }
+}

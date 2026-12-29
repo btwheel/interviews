@@ -1,0 +1,242 @@
+{
+  "id": "caching",
+  "summary": "Cache-aside, yazmada silme, TTL'ler, stampede kontrolü, hot key'ler, HTTP ve CDN cache'lemesi ve hiç cache kullanmamanın gerektiği durumlar.",
+  "signal": "Her anahtarın ne kadar bayat olabileceğini belirtirsin, onu geçersiz kılan yazma yolunu adlandırırsın ve biri sormadan stampede'i önlersin.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Cache-aside önce cache'e bakar, miss olursa kaynağı okur, yazmada da anahtarı siler.",
+      "İki işlem iç içe geçtiğinde yazmadan sonra değeri set etmek cache'te eski bir değer bırakabilir; silmek bundan kaçınır.",
+      "TTL, bayat bir değerin ne kadar yaşayabileceğini sınırlar ama yazmada hiçbir şeyi geçersiz kılmaz.",
+      "Stampede, sıcak bir anahtarın süresi dolduğunda çok sayıda okuyucunun aynı anda miss yapmasıyla oluşur.",
+      "Cache-Control private ya da no-store, kullanıcıya özel yanıtları paylaşılan cache'lerden uzak tutar; Vary ise yanıtı değiştiren istek başlıklarını adlandırır."
+    ],
+    "explain": [
+      "Yazmada set yerine neden silmenin daha güvenli olduğu; bunu çizebileceğin bir iç içe geçme üzerinden anlat.",
+      "İstek birleştirmenin tek süreç içinde ve birden çok instance arasında nasıl çalıştığı ve neden bir kilide ihtiyaç duyduğu.",
+      "Hot key'in neden büyük bir keyspace'ten farklı bir çözüm istediği.",
+      "Bayat bir değerin ne zaman kabul edilebilir olduğu ve bu sınırın nasıl yazıya döküleceği."
+    ],
+    "lookup": [
+      "Cache sunucundaki eviction politikalarının adları ve varsayılanları.",
+      "Cache client'ındaki koşullu set ve süre sonu seçeneklerinin tam sözdizimi.",
+      "Paylaşılan ve özel cache'ler için Cache-Control direktifleri.",
+      "CDN'in purge işlemini ve cache key'lerini nasıl ele aldığı."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "HTTP caching",
+      "why": "Web cache'lemesinin büyük kısmı HTTP caching'dir. Doğrulama kuralları, ETag'in neden bant genişliği kazandırdığını ama bir gidiş-dönüşü kazandırmadığını açıklar.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "source": "MDN"
+    },
+    {
+      "topic": "Cache stampede",
+      "why": "Hata modunu ve olağan önleme kalıplarını adlandırır; tasarım mülakatının beklediği kelime dağarcığı budur.",
+      "url": "https://en.wikipedia.org/wiki/Cache_stampede",
+      "source": "Wikipedia"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "cache-aside",
+      "meaning": "Miss olduğunda değeri cache'e yükleyen ve tüm cache yazmalarını uygulamanın kendisinin yönettiği bir kalıp.",
+      "say": "Cache-aside kullanıyoruz, dolayısıyla bir değerin ne zaman saklanıp kaldırılacağına ürün servisi karar verir."
+    },
+    {
+      "term": "write-through",
+      "meaning": "Her yazmanın hem kaynağı hem cache'i güncelleyip ondan sonra döndüğü bir kalıp.",
+      "say": "Stok sayısında write-through kullanıyoruz; bir siparişten sonra okuyucu eski miktarı asla görmez."
+    },
+    {
+      "term": "TTL",
+      "meaning": "Time to live: cache'lenmiş bir değerin süresi dolmadan önce ne kadar süre sunulabileceği.",
+      "say": "TTL beş dakika. Bu, ürün ekibinin kabul ettiği en uzun bayatlık."
+    },
+    {
+      "term": "invalidation",
+      "meaning": "Kaynağı değiştiğinde cache'lenmiş bir değeri kaldırmak ya da yenisiyle değiştirmek.",
+      "say": "Geçersiz kılma yazma yolunda olur, dolayısıyla aynı istekte cache anahtarı gider."
+    },
+    {
+      "term": "cache stampede",
+      "meaning": "Aynı anda süresi dolmuş tek bir anahtarda çok sayıda eş zamanlı miss; hepsi kaynağı aynı anda yükler.",
+      "say": "Bir stampede veritabanına her beş dakikada bir vuruyordu; bu yüzden yüklemeleri birleştirdik ve TTL'lere jitter ekledik."
+    },
+    {
+      "term": "request coalescing",
+      "meaning": "Aynı anahtarı bekleyen tüm çağrıcıların tek bir devam eden yüklemeden yanıt almasını sağlamak.",
+      "say": "Birleştirme, iki yüz eş zamanlı miss'i tek bir veritabanı sorgusuna indirdi."
+    },
+    {
+      "term": "hot key",
+      "meaning": "Okuma ya da yazma oranında orantısız pay alan tek bir anahtar.",
+      "say": "Tek bir hot key shard'ını doyurdu; bu yüzden onu küçük bir süreç içi cache'ten sunuyoruz."
+    },
+    {
+      "term": "eviction policy",
+      "meaning": "Bellek dolduğunda cache'in girdileri kaldırmak için uyguladığı kural, örneğin en az yakın zamanda kullanılan.",
+      "say": "Redis'i yalnızca TTL'si olan anahtarlarla sınırlı bir LRU politikasıyla çalıştırıyoruz."
+    },
+    {
+      "term": "ETag",
+      "meaning": "İstemcinin kendi kopyasının hâlâ güncel olup olmadığını sormasını sağlayan bir HTTP doğrulayıcısı.",
+      "say": "İstemci If-None-Match gönderir; değişmemiş bir kaynak gövdesiz 304 döner."
+    },
+    {
+      "term": "Vary header",
+      "meaning": "Cache'lenmiş yanıtın bağlı olduğu istek başlıklarını listeleyen bir HTTP başlığı.",
+      "say": "Paylaşılan bir cache hiçbir zaman bir kullanıcının yanıtını başkasına vermesin diye Vary'yi Authorization'a koyuyoruz."
+    },
+    {
+      "term": "CDN",
+      "meaning": "Kullanıcıya yakın yerlerde duran ve statik ya da herkese açık yanıtları edge'den sunan cache ağı.",
+      "say": "Herkese açık ürün görselleri CDN'den gelir; bir görsel değiştiğinde yolu üzerinden purge ederiz."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir ürün detay endpoint'i saniyede 2.000 kez okunuyor. Fiyatlar günde birkaç kez değişiyor. Asistanın, belirttiğin bir bayatlık sınırıyla bir cache yaklaşımı tasarlamasını istiyorsun.",
+    "context": [
+      "Endpoint, yanıt boyutu ve okuma-yazma oranı",
+      "Fiyatı ya da stok değerini değiştiren her yazma yolu",
+      "Her alanın saniye cinsinden ne kadar bayat olabileceği",
+      "Cache sunucusu, eviction politikası ve bellek limiti"
+    ],
+    "weak": "Ürün endpoint'ime cache ekle.",
+    "strong": "Bir cache tasarımının gözden geçiricisi gibi davran. Bir tasarım öner ve yanlış bir değer döndürebileceği yerleri listele.\n\nEndpoint: GET /v1/products/{id}, saniyede 2.000 kez okunuyor, çoğu yaklaşık 300 hot ürün için. Fiyatlar günde birkaç kez üç yazma yolundan değişiyor: admin API, import job'ı ve promotions servisi.\nAlanlar ve izin verilen bayatlık: fiyat en fazla 60 saniye, açıklama en fazla 10 dakika, stok tükendiğinde asla müsait gibi gösterilmemeli.\nCache: Redis 7, maxmemory-policy allkeys-lru.\n\nGörevler:\n1. Her alan grubu için bir kalıp seç ve izin verdiği bayatlığı belirt.\n2. Üç yazma yolunun her biri için geçersiz kılma adımını ve nerede çalıştığını söyle.\n3. Hot ürünler için stampede riskini ve önerdiğin önlemi anlat.\n4. Okuma ile yazmanın bayat bir değer bırakabileceği iç içe geçmeleri listele ve tasarımın her birini nasıl ele aldığını yaz.\n5. Hangi alanın cache'lenmemesi gerektiğini ve nedenini söyle.\n\nKısıtlar: yeni servis yok, yanıt şeklinde değişiklik yok. Cevap 500 kelimenin altında olsun.\nBir yazma yolunu bilmiyorsan, onu açık soru olarak listele.",
+    "why": [
+      "Alan başına bayatlık sormak, 'cache ekle' isteğini bir doğruluk kararına çevirir.",
+      "Her yazma yolunu listelemek, tasarımın yalnızca admin API'yi değil her yazıcıyı kapsamasını sağlar.",
+      "İç içe geçmeleri sormak, yalnızca TTL'in çözmediği klasik yarışı hedefler.",
+      "Hiç cache'lenmemesi gereken bir alanı adlandırmak, modelin atlayamayacağı bir kural verir."
+    ],
+    "checks": [
+      "Okuma oranını ve hot kümeyi belirttin mi?",
+      "Cache'lenmiş veriyi değiştiren her yazma yolunu listeledin mi?",
+      "Alan başına izin verilen bayatlığı saniye cinsinden verdin mi?",
+      "Stampede riskini ve önlemini sordun mu?",
+      "Okuma ve yazmanın iç içe geçmelerini sordun mu?",
+      "Asla bayat kalmaması gereken bir alan adlandırdın mı?"
+    ],
+    "verify": [
+      "Okuma miss'ini bir yazmayla iç içe geçiren ve son cache değerinin veritabanıyla eşleştiğini doğrulayan bir test yaz.",
+      "Değişiklikten önce ve sonra cache hit oranını ve veritabanı sorgu hızını ölç.",
+      "Bir yük testinde sıcak bir anahtarın süresini sona erdir ve veritabanının yüzlerce değil tek sorgu gördüğünü kontrol et.",
+      "Stok sıfırken tükenme durumunu açıkça sına; yanıtın asla müsait olmadığını doğrula."
+    ],
+    "human": [
+      "Her alanın alabileceği bayatlık bir ürün kararıdır.",
+      "Promotions servisinin cache geçersiz kılmayı çağırıp çağıramayacağı; bu, sahibine bağlıdır.",
+      "Stokta bir cache hatasının birkaç saniye kabul edilebilir olup olmadığı; bunu işletme karar vermeli."
+    ]
+  },
+  "find": [
+    {
+      "need": "HTTP cache'lerinin bir yanıtı ne zaman yeniden kullanacaklarına nasıl karar verdiği",
+      "how": "HTTP caching rehberini oku, sonra bir yanıtı başlıklar üzerinden takip et.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "source": "MDN"
+    },
+    {
+      "need": "Bir Redis sunucusunun sunduğu eviction politikaları",
+      "how": "Sürümün için Redis dokümanındaki eviction bölümünü oku.",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "source": "Redis docs"
+    },
+    {
+      "need": "Redis'te süre sonlu koşullu set ne anlama gelir",
+      "how": "SET komutu ve seçenekleri için referans sayfasını oku.",
+      "url": "https://redis.io/docs/latest/commands/set/",
+      "source": "Redis docs"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Yeni değeri set etmek yerine neden yazmada cache anahtarını siliyorsun?",
+      "level": "mid",
+      "listening": "Yalnızca bir kuralı değil, bir iç içe geçmeyi de anlatabilirsin.",
+      "answer": "Yazıcı yeni değeri set ederse iki işlem kötü biçimde iç içe geçebilir. Okuyucu cache'te miss yapar ve eski satırı yükler. Yazıcı yeni satırı commit eder ve yeni değeri set eder. Sonra okuyucu eski değerini set eder ve yenisinin üzerine yazar. Cache artık TTL dolana kadar bayat bir değer tutar. Silme bunu önler, çünkü okuyucunun sakladığı değer ne olursa olsun bir sonraki okuyucu miss yapıp commit edilmiş satırı yükler. Ödün, her yazmadan sonra bir ekstra miss; bu da dakikalarca süren yanlış bir değerle karşılaştırınca ucuzdur.",
+      "followups": [
+        "Silme her yarışı çözer mi?",
+        "Burada kısa bir TTL'in rolü nedir?"
+      ],
+      "redflags": [
+        "Yarışın olamayacağını söyler",
+        "Her yazmadan sonra düşünmeden değeri set eder"
+      ]
+    },
+    {
+      "q": "Sıcak bir anahtarın süresi dolar ve veritabanı yükü fırlar. Bunu nasıl önlersin?",
+      "level": "senior",
+      "listening": "Artışı bir eşzamanlılık problemi olarak ele alır ve maliyetiyle birlikte bir mekanizma seçer.",
+      "answer": "Stampede, birçok istek aynı anda miss yaptığında oluşur. Önce TTL'e jitter eklerdim, böylece birlikte yüklenen anahtarlar birlikte sona ermez. Sonra yüklemeleri birleştirirdim: bir çağrıcı değeri çeker, diğerleri onu bekler. Tek süreç içinde bunu bir single-flight yardımcısı yapar. Instance'lar arasında ise paylaşılan cache'te kısa bir kilit kullanırım; kilit süre sonlu koşullu set ile alınır, böylece çöken bir sahip sonsuza kadar engellemez. En sıcak anahtarlar için, biri yenilerken bayat değeri sunabilirim. Ödün şu: bekleyenler gecikme yaşar ve kilidin bir zaman aşımı ile bir yedek yolu olmalıdır.",
+      "followups": [
+        "Kilit sahibi çökerse ne olur?",
+        "Bayat bir değeri bilerek ne zaman sunarsın?"
+      ],
+      "redflags": [
+        "Yalnızca veritabanı boyutunu büyütmeyi önerir",
+        "Süresi olmayan kilitler kullanır"
+      ]
+    },
+    {
+      "q": "Bir yanıtı ne zaman cache'lememelisin?",
+      "level": "mid",
+      "listening": "Gecikmeden değil, doğruluk gereksinimlerinden başlarsın.",
+      "answer": "Her zaman güncel olması gereken ve bayat bir pencereye tahammülü olmayan veriyi cache'lemem; mesela müşterinin harcamak üzere olduğu bakiye gibi. Cache özel değilse ve kullanıcıya göre anahtarlanmıyorsa, tek kullanıcıya özel yanıtları da cache'lemem. Yazma yoğun anahtarlar kötü adaylardır, çünkü her yazma kopyayı geçersiz kılar ve cache okuma kazandırmadan iş ekler. Zaten ucuz olan bir sorgu, bir index ve küçük bir sonuçla, çok az kazanır. Son olarak anahtar alanı sınırsızsa ve isabet oranı düşük kalacaksa, cache çoğunlukla kimsenin bir daha okumayacağı veriyi tutar. Ödün şu: cache olmadan kaynak tüm okuma yükünü taşımak zorunda kalır.",
+      "followups": [
+        "Bir cache'in değip değmediğini nasıl ölçersin?",
+        "Kişiselleştirilmiş bir sayfayı herkese açık cache'lemenin riski nedir?"
+      ],
+      "redflags": [
+        "Hız için her şeyi cache'ler",
+        "Hit oranını yok sayar"
+      ]
+    },
+    {
+      "q": "HTTP caching başlıkları, paylaşılan bir CDN'in arkasında kullanıcı verisini nasıl korur?",
+      "level": "senior",
+      "listening": "Paylaşılan bir cache'in, aksi söylenmedikçe aynı yanıtı birçok kullanıcıya sunduğunu bilirsin.",
+      "answer": "Paylaşılan bir cache yanıtları URL'e ve Vary'de adı geçen başlıklara göre anahtarlar. Yanıt kullanıcıya bağlıysa private ya da no-store işaretlerim, böylece paylaşılan cache onu tutmaz. Yanıt herkese açıksa ama Accept-Language gibi bir başlığa göre değişiyorsa, o başlığı Vary'ye koyarım; cache her dil için ayrı bir kopya tutar. Kimlik doğrulamalı bir endpoint için de Authorization başlığının ya anahtarın parçası olmasını ya da yanıtın hiç saklanmamasını sağlarım. Bu kuralları, iki kullanıcıyı aynı cache'ten geçirip her birinin kendi gövdesini aldığını doğrulayan bir testle kontrol ederim. Ödün şu: private yanıtlar paylaşılmaz, dolayısıyla her kullanıcının istekleri origin'e gider.",
+      "followups": [
+        "ETag, max-age'in üstüne ne ekler?",
+        "Bir görsel değiştiğinde CDN'i nasıl purge edersin?"
+      ],
+      "redflags": [
+        "Kimlik doğrulamalı bir sayfayı herkese açık işaretler",
+        "Vary'den hiç söz etmez"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "HTTP caching",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "source": "MDN",
+      "why": "Cache-Control, doğrulayıcılar ve Vary için örneklerle açık bir rehber."
+    },
+    {
+      "kind": "docs",
+      "title": "Key eviction",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "source": "Redis docs",
+      "why": "Bir Redis sunucusunun kullanabileceği tam eviction politikaları ve her birinin ne zaman uygulandığı."
+    },
+    {
+      "kind": "article",
+      "title": "Cache stampede",
+      "url": "https://en.wikipedia.org/wiki/Cache_stampede",
+      "source": "Wikipedia",
+      "why": "Bu hatayı tanımlar ve olağan önleme kalıplarını tek yerde listeler."
+    },
+    {
+      "kind": "docs",
+      "title": "SET command",
+      "url": "https://redis.io/docs/latest/commands/set/",
+      "source": "Redis docs",
+      "why": "Kilit kalıplarında kullanılan koşullu set ve süre seçenekleri için referans."
+    }
+  ]
+}

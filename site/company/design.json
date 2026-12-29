@@ -1,0 +1,93 @@
+{
+  "id": "design",
+  "sources": [
+    { "title": "Why You Only Need to Test with 5 Users, Nielsen Norman Group", "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/", "evidence": "The best results come from testing no more than 5 users" },
+    { "title": "Usability 101, Nielsen Norman Group", "url": "https://www.nngroup.com/articles/usability-101-introduction-to-usability/", "evidence": "Usability is not a property of the design alone" }
+  ],
+  "links": [
+    { "to": "product", "en": "Product says which task matters most. Design makes that task easy to finish.", "tr": "Ürün en önemli görevin hangisi olduğunu söyler. Tasarım o görevi kolay bitirilir hale getirir." },
+    { "to": "engineering", "en": "Engineering builds the components. Design decides their states, including errors and empty screens.", "tr": "Mühendislik bileşenleri kurar. Tasarım ise hata ve boş ekran gibi durumlarını belirler." },
+    { "to": "support", "en": "Support hears the confusion first. Their tickets show which screen to test next.", "tr": "Destek kafa karışıklığını ilk duyan ekiptir. Destek talepleri bir sonraki test edilecek ekranı gösterir." },
+    { "to": "marketing", "en": "Marketing promises a result. Design has to deliver it on the first screen the user sees.", "tr": "Pazarlama bir sonuç vaat eder. Tasarım, bunu kullanıcının gördüğü ilk ekranda sunmak zorundadır." }
+  ],
+  "en": {
+    "name": "Design",
+    "question": "Can real people finish the task, and do they know what to do next?",
+    "blind": "Other teams judge a screen by how it looks. Design checks whether a person with a goal can find the next step, understand it and finish, including people who see, hear or move differently.",
+    "own": [
+      "Judge design by the task a user finishes, not by how the screen looks in a meeting. Test the task itself.",
+      "A small test with five users finds many of the main problems. Several small rounds, with fixes in between, find more than one big study.",
+      "Accessibility is part of the design from the start. Contrast, clear labels and keyboard use help every user, not only people with disabilities.",
+      "Hierarchy tells the user what matters first. If everything looks important, nothing does."
+    ],
+    "words": [
+      { "term": "Usability", "meaning": "How easily specific users reach a goal with the product in a given setting. A usability claim always names the users and the task." },
+      { "term": "Heuristic evaluation", "meaning": "An expert review of a screen against known usability rules. It is quick and cheap, but it does not replace tests with real users." },
+      { "term": "Visual hierarchy", "meaning": "The order in which the eye reads a screen, set by size, weight, colour and space. The main action should be the most visible one." },
+      { "term": "Accessibility", "meaning": "Making a product usable by people with different abilities, for example through contrast, clear labels and keyboard access." },
+      { "term": "Task analysis", "meaning": "Breaking a goal into the steps a user takes to reach it, including the decisions and the points where they wait." },
+      { "term": "Think-aloud test", "meaning": "A test where the user says what they think while doing a task. It shows confusion as it happens, not afterwards." },
+      { "term": "Affordance", "meaning": "A visible clue about what an element does, such as a button that looks pressable. Actions the user cannot see need a clear first hint." },
+      { "term": "Information architecture", "meaning": "How content is grouped and named, so users find things without searching. Menu labels are part of it." },
+      { "term": "Empty state", "meaning": "What the screen shows before there is any data. It often decides whether a new user knows the first step." },
+      { "term": "Cognitive load", "meaning": "The mental effort a screen asks for. Fewer choices on each step usually lower it." }
+    ],
+    "start": [
+      "Pick the three most important tasks in your product. Write the steps a new user needs for each one, on a single page.",
+      "Find five people who match your users and are not friends or family. Give each one a task, and watch without helping.",
+      "Write down the three problems you saw most often. Fix only those, then test again with five new people."
+    ],
+    "talk": [
+      { "ask": "Which task did you test, with how many users, and where did they get stuck?", "listen": "A named task, a number of users and specific failures, not a general sense that it went well." },
+      { "ask": "How do you check accessibility before a release?", "listen": "Named checks such as contrast, keyboard use, screen reader labels and large text sizes, and who runs them." },
+      { "ask": "What did you change after the last test, and did the success rate on that task improve?", "listen": "Before and after numbers on the same task, and a clear note of what was changed." }
+    ],
+    "prompt": "You are a senior UX designer who has run usability tests for small products. My product: [what it does, for whom]. The main task a user must finish: [describe the goal and the steps]. The screens for this task: [list or describe them, or add the links]. People I can test with and how I found them: [number, profile]. Problems I already know about: [list].\n1. Write the steps a new user takes for the main task, and mark each point where they may stop.\n2. Review the screens for hierarchy, labels, empty states and accessibility. Name the problem, the screen and the rule it breaks.\n3. Write a test script with five tasks, the question to ask after each one, and what counts as success.\n4. Give me three measures of success, and the number of failures that should make me change a screen.\nFor every rule or guideline you use, name its source. If I have not described my users well enough, ask me before you guess.",
+    "check": [
+      "Check each guideline the AI names against its source page. A rule that is not on that page was made up.",
+      "Ask the AI what evidence would change its mind. An answer that no proof could change is an opinion.",
+      "Test one changed screen with real users before you trust the advice. A review alone can miss what people actually do."
+    ],
+    "call": "When the product is for children, for patients or for older people in care, or when a public contract requires formal accessibility conformance. An accessibility specialist should audit it."
+  },
+  "tr": {
+    "name": "Tasarım",
+    "question": "Gerçek insanlar görevi bitirebiliyor mu ve sıradaki adımı biliyorlar mı?",
+    "blind": "Diğer ekipler bir ekranı nasıl göründüğüne bakarak yargılar. Tasarım ise hedefi olan bir kişinin sonraki adımı bulup anlayıp bitirip bitiremeyeceğine bakar. Bu, farklı görebilen, duyabilen ya da hareket edebilen insanlar için de geçerlidir.",
+    "own": [
+      "Tasarımı bir toplantıda ekranın nasıl göründüğüne göre değil, kullanıcının bitirdiği göreve göre değerlendir. Görevin kendisini test et.",
+      "Beş kullanıcıyla yapılan küçük bir test ana sorunların çoğunu bulur. Aralarda düzeltmeler yapılan birkaç küçük tur, tek bir büyük çalışmadan daha fazlasını bulur.",
+      "Erişilebilirlik baştan tasarımın parçasıdır. Kontrast, net etiketler ve klavye kullanımı yalnızca engelli kullanıcılara değil, herkese yardım eder.",
+      "Hiyerarşi kullanıcıya önce neyin önemli olduğunu söyler. Her şey önemli görünüyorsa hiçbir şey önemli görünmez."
+    ],
+    "words": [
+      { "term": "Usability (kullanılabilirlik)", "meaning": "Belirli kullanıcıların belirli bir ortamda bir ürünle hedefine ne kadar kolay ulaştığı. Bu iddia her zaman kullanıcıyı ve görevi adlandırır." },
+      { "term": "Heuristic evaluation (sezgisel değerlendirme)", "meaning": "Bir ekranı bilinen kullanılabilirlik kurallarına göre uzman incelemesi. Hızlı ve ucuzdur, ama gerçek kullanıcılarla testin yerini tutmaz." },
+      { "term": "Visual hierarchy (görsel hiyerarşi)", "meaning": "Gözün bir ekranı hangi sırayla okuduğu; boyut, kalınlık, renk ve boşlukla belirlenir. Ana eylem en görünür olan olmalı." },
+      { "term": "Accessibility (erişilebilirlik)", "meaning": "Ürünü farklı yeteneklere sahip insanlar için kullanılabilir yapmak. Örneğin kontrast, net etiketler ve klavye erişimi ile." },
+      { "term": "Task analysis (görev analizi)", "meaning": "Bir hedefi, kullanıcının ona ulaşmak için attığı adımlara bölmek. Kararları ve beklediği noktaları da içerir." },
+      { "term": "Think-aloud test (sesli düşünme testi)", "meaning": "Kullanıcının bir görevi yaparken ne düşündüğünü söylediği test. Kafa karışıklığını sonradan değil, olurken gösterir." },
+      { "term": "Affordance (affordans)", "meaning": "Bir öğenin ne işe yaradığına dair görünür ipucu; örneğin basılabilir görünen bir düğme. Kullanıcının göremediği eylemlerin net bir ilk ipucu gerekir." },
+      { "term": "Information architecture (bilgi mimarisi)", "meaning": "İçeriğin nasıl gruplandığı ve adlandırıldığı; kullanıcı aramadan bulabilsin diye. Menü etiketleri de bunun parçasıdır." },
+      { "term": "Empty state (boş durum)", "meaning": "Henüz veri yokken ekranın gösterdiği şey. Yeni bir kullanıcının ilk adımı bilip bilmediğini çoğu zaman bu belirler." },
+      { "term": "Cognitive load (bilişsel yük)", "meaning": "Bir ekranın kullanıcıdan istediği zihinsel çaba. Her adımdaki seçenek sayısını azaltmak genelde bunu düşürür." }
+    ],
+    "start": [
+      "Ürünündeki en önemli üç görevi seç. Her biri için yeni bir kullanıcının izlemesi gereken adımları tek sayfada yaz.",
+      "Kullanıcına uyan, arkadaş ya da aile olmayan beş kişi bul. Her birine bir görev ver ve yardım etmeden izle.",
+      "En sık gördüğün üç sorunu yaz. Yalnızca onları düzelt, sonra beş yeni kişiyle tekrar test et."
+    ],
+    "talk": [
+      { "ask": "Hangi görevi, kaç kullanıcıyla test ettin ve nerede takıldılar?", "listen": "Adı belli bir görev, kullanıcı sayısı ve belirli başarısızlıklar. 'İyi gitti' genel hissi değil." },
+      { "ask": "Bir yayından önce erişilebilirliği nasıl kontrol ediyorsun?", "listen": "Kontrast, klavye kullanımı, ekran okuyucu etiketleri ve büyük yazı boyutu gibi adlandırılmış kontroller ve bunları kimin yaptığı." },
+      { "ask": "Son testten sonra neyi değiştirdin ve o görevdeki başarı oranı arttı mı?", "listen": "Aynı görevde değişiklik öncesi ve sonrası sayılar; neyin değiştiğine dair açık bir not." }
+    ],
+    "prompt": "Küçük ürünler için kullanılabilirlik testleri yönetmiş kıdemli bir UX tasarımcısısın. Ürünüm: [ne yaptığı, kimin için]. Kullanıcının tamamlaması gereken ana görev: [hedefi ve adımları anlat]. Bu görevin ekranları: [liste ya da açıklama, ya da bağlantılar]. Test edebileceğim kişiler ve onları nasıl bulduğum: [sayı, profil]. Zaten bildiğim sorunlar: [liste].\n1. Ana görev için yeni bir kullanıcının attığı adımları yaz ve kullanıcının durabileceği her noktayı işaretle.\n2. Ekranları hiyerarşi, etiketler, boş durumlar ve erişilebilirlik açısından incele. Her sorunu, ekranı ve bozulan kuralı adlandır.\n3. Beş görevlik bir test senaryosu yaz; her görevden sonra sorulacak soruyu ve başarının ne sayılacağını belirt.\n4. Başarı için üç ölçü ver ve bir ekranı değiştirmem gereken hata sayısını söyle.\nKullandığın her kuralın ya da yönergenin kaynağını göster. Kullanıcılarımı yeterince anlatmadıysam tahmin yürütmeden önce bana sor.",
+    "check": [
+      "Yapay zekânın adını verdiği her yönergeyi kaynak sayfasında kontrol et. O sayfada olmayan bir kural uydurulmuştur.",
+      "Yapay zekâya hangi kanıtın fikrini değiştireceğini sor. Hiçbir kanıtın değiştiremeyeceği bir cevap bir görüştür.",
+      "Tavsiyeye güvenmeden önce değiştirilmiş bir ekranı gerçek kullanıcılarla test et. Yalnızca inceleme, insanların gerçekte ne yaptığını kaçırabilir."
+    ],
+    "call": "Ürün çocuklar, hastalar ya da bakım altındaki yaşlılar için tasarlanıyorsa ya da bir kamu ihalesi resmi erişilebilirlik uyumu istiyorsa. Bir erişilebilirlik uzmanı denetlemeli."
+  }
+}

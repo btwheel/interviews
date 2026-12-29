@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Parası ve kimliği doğru tutan kolon tiplerini ve constraint'leri seçebilirsin; kötü veriyi uygulama değil veritabanının reddetmesi gerektiğini ayırt edersin.",
+    "know": [
+      "SQL'de NULL hiçbir şeye eşit değildir, bu yüzden WHERE discount = NULL hiçbir satırla eşleşmez. Eksik bir değeri IS NULL ile, iki null'un eşit sayılması gerektiğinde ise IS NOT DISTINCT FROM ile kontrol et.",
+      "PostgreSQL varsayılan olarak bir UNIQUE kolonda birden çok NULL'a izin verir, çünkü her NULL farklı sayılır. PostgreSQL 15'te eklenen NULLS NOT DISTINCT bunu değiştirir.",
+      "numeric(12,2) tam ondalık basamakları saklarken double precision ikili yaklaşımlar saklar; bu yüzden float olarak saklanan para toplamları sağlayıcının toplamından bir kuruş farklı olabilir.",
+      "timestamptz bir anı saklar ve onu oturumun saat dilimine göre gösterir; timestamp without time zone ise hiçbir bölgesi olmayan duvar saati değeri saklar.",
+      "Bir CHECK constraint yalnızca kendi satırını okuyabilir; bu yüzden iki tabloyu karşılaştıran bir kural bir foreign key, bir trigger ya da bir constraint trigger gerektirir."
+    ],
+    "task": "Bir orders tablosu total'ı double precision kolonunda saklıyor. Finans raporu, bazı günler ödeme sağlayıcısından bir kuruş farklı çıkıyor. Kolon tipini seç, üretimi dondurmadan migrate et ve toplamların eşleştiğini göster.",
+    "strong": "Tutarı, 12,50 EUR için 1250 gibi minör birimlerde bir bigint olarak ve ayrı bir para birimi kolonuyla saklıyorum; böylece veritabanında ondalık yuvarlama olmaz. Migration, expand ve contract'ı izler. total_minor'ı ekliyorum, primary key'e göre partilerle backfill ediyorum ve yazma yolunu iki kolonu da dolduracak şekilde değiştiriyorum. İki kolonun günlük toplamlarını sağlayıcının raporuyla karşılaştırıyorum ve okumaları yalnızca her gün eşleştiğinde değiştiriyorum. Sonra float kolonuna yazmayı durduruyorum ve geri alma penceresinden sonra onu düşürüyorum. Kanıt, bilinen bir yuvarlama durumu olan ve sağlayıcının rakamlarına karşı kontrol edilen bir gündür.",
+    "trap": "Canlı tabloda kolon tipini tek bir ALTER ile değiştirmek ve toplamları sağlayıcıyla karşılaştırmadan raporun düzeldiğini söylemek."
+  },
+  "mid": {
+    "bar": "Hangi kuralların veritabanının zorunlu kılması gerektiğine karar verirsin, her kuralı ifade eden constraint tipini kullanırsın ve eşzamanlı yazmalar altında denormalize bir kopyayı doğru tutarsın.",
+    "know": [
+      "(tenant_id, id) referans veren (tenant_id, account_id) gibi bileşik bir foreign key, bir sorgu tenant filtresini unutsa bile kiracılar arası bir bağlantıyı imkânsız kılar.",
+      "EXCLUDE USING gist ile kurulan bir exclusion constraint, çakışan aralıkları yasaklayabilir; örneğin bir oda için iki rezervasyon. Bir unique index çakışmayı ifade edemez.",
+      "Ertelenebilir bir constraint commit'te kontrol edilir; bu yüzden bir transaction geçici bir yer tutucu değer olmadan iki unique değeri değiştirebilir.",
+      "UNIQUE (email) WHERE deleted_at IS NULL gibi kısmi bir unique index, yumuşak silinmiş satırlar denetim için kalırken canlı satırlar arasında adresleri benzersiz tutar.",
+      "Saklanan bir üretilmiş kolon, PostgreSQL tarafından her yazımda yeniden hesaplanır; bu yüzden kaynağının yanında tutulan türetilmiş bir değer ondan sapamaz."
+    ],
+    "task": "Bir rezervasyon servisi oda rezervasyonlarını başlangıç ve bitiş zamanlarıyla timestamptz olarak saklıyor. Ekip, çift rezervasyonu önlemek için (room_id, start_time) üzerinde bir unique index istiyor. Bunun neden yetersiz olduğunu açıkla ve her eşzamanlılık düzeyinde her yazıcı için çakışmayı önleyen constraint'i tasarla.",
+    "strong": "Başlangıç zamanı üzerindeki bir unique index, tam aynı anda başlayan iki rezervasyonu durdurur. 10:00-12:00 ve 11:00-11:30 arasındaki rezervasyonlar aynı başlangıcı paylaşmaz; ikisi de geçer. Dönemi bir tstzrange olarak saklar ve EXCLUDE USING gist (room_id WITH =, during WITH &&) eklerim. btree_gist eklentisi, tamsayı room_id üzerindeki eşitliğin aynı GiST index içinde durmasını sağlar. Veritabanı, eşzamanlılık altında her yazıcıdan gelen çakışan her ekleme ya da güncellemeyi reddeder. Aralıklar varsayılan olarak yarı açıktır; yani 12:00'de biten bir rezervasyon, 12:00'de başlayanı engellemez ve bunu şemada belirtirim.",
+    "trap": "Aynı anda gelen iki isteğin ikisinin de geçebileceği, INSERT'ten önce bir SELECT ile çakışma kontrolü yapmak."
+  },
+  "senior": {
+    "bar": "Uzun süre kilitlenemeyen tablolarda canlı bir şemayı değiştirirsin, çok kiracılı bir iş yükü için constraint'leri seçersin ve çalıştırmadan önce migration risklerini adlandırırsın.",
+    "know": [
+      "Bir mantıksal replikasyon slot'u, tüketici onaylayana kadar WAL'ı tutar; bu yüzden boşta ya da takılı bir tüketici primary'nin diskini doldurabilir. Slot gecikmesini bir disk uyarısı olarak izle.",
+      "Alt satır eklemeleri üst satır üzerinde bir FOR KEY SHARE kilidi paylaşır. Bir tenant satırı gibi o üst satır üzerindeki bir SELECT FOR UPDATE hepsini bloklar; FOR NO KEY UPDATE ise bloklamaz.",
+      "UUIDv7 önce zaman damgasını koyar, bu yüzden insert'ler bir B-tree'nin sağ kenarında kümelenir. Rastgele bir UUIDv4 primary key ise insert'leri index boyunca dağıtır ve daha fazla sayfa bölünmesine yol açar.",
+      "Bir bölümlenmiş tablo, primary key dahil her unique constraint'in partition key'i içermesini ister; bu yüzden genel bir benzersizlik kuralı farklı bir tasarım gerektirir.",
+      "Row-level security politikaları, FORCE ROW LEVEL SECURITY ayarlanmadıkça tablo sahibine uygulanmaz; bu yüzden sahip olarak bağlanan bir uygulama tenant izolasyonunu sessizce atlar."
+    ],
+    "task": "events tablosunda 900 milyon satır var, saniyede 4.000 insert alıyor ve dört tablo tarafından foreign key ile referans veriliyor. Onu kesinti olmadan aylara göre bölümlemen gerekiyor. Tasarımı, migration adımlarını ve feda edeceğin ya da yeniden kuracağın constraint'i anlat.",
+    "strong": "Bölümlenmiş bir tablonun primary key'inin partition key'i içermesi gerekir; bu yüzden events(id) artık child tabloların referans verdiği anahtar olamaz. Bu dört tabloyu, event_id'yi event_created_at ile birlikte saklayacak ve bileşik anahtara referans verecek şekilde değiştirirdim. Diğer seçenek, bu foreign key'leri düşürüp zamanlanmış bir işte kontrol etmektir; bunu bilinçli bir kayıp olarak adlandırırdım. Bölümlenmiş tabloyu oluşturur, yeni yazmaları uygulama ya da bir trigger üzerinden ona yönlendirir, eski ayları partilerle backfill eder ve tamamlanmış her aralığı bir bölüm olarak eklerim. Geçiş, kısa bir kilit altında bir yeniden adlandırmadır; uzun transaction'ların arkasında DDL'in kuyruğa girmemesi için lock_timeout ayarlanır. Geri alma penceresi kapanana kadar eski tabloyu tutarım.",
+    "trap": "Migration'dan kaçmak için bir doküman store'u önermek ya da foreign key'lerin ne olacağına karar vermeden bölümlemek."
+  },
+  "questions": [
+    {
+      "q": "Bir WHERE discount = NULL ifadesi neden hiç satır döndürmez ve bunun yerine ne yazarsın?",
+      "level": "junior",
+      "listening": "Aday, SQL'in üç değerli mantığını bilir ve işe yarayan testi yazar.",
+      "answer": "SQL'de NULL bilinmeyen anlamına gelir ve bilinmeyenle yapılan bir karşılaştırma doğru değil, bilinmeyen sonucunu verir. Yani discount = NULL asla doğru olmaz ve filtre, discount'un NULL olduğu satırlar dahil her satırı eler. Doğru test discount IS NULL'dır. Her ikisi de null olabiliyor ve eşit sayılmalılarsa, örneğin bir değişiklik tespiti sorgusunda, IS NOT DISTINCT FROM kullanırım. Şemayı da kontrol ederim. Bir kolonun hiçbir zaman null olmaması gerekiyorsa NOT NULL bunu söyler ve sorguların verinin içeremeyeceği bir durumu ele almasına gerek kalmaz. Hata raporlarda yaygındır; satırları sessizce düşürür ve hiçbir hata bunu göstermez.",
+      "followups": [
+        "Bir filtrenin sessizce düşürdüğü satırları nasıl bulursun?",
+        "Mevcut bir kolona ne zaman NOT NULL eklersin?"
+      ],
+      "redflags": [
+        "Yazar = NULL ve boş sonucu fark etmez",
+        "NULL'u sıfır sayar"
+      ]
+    },
+    {
+      "q": "Yapay (surrogate) anahtar nedir ve neye mal olur?",
+      "level": "junior",
+      "listening": "Aday, kimliği değişebilecek doğal veriden ayırır.",
+      "answer": "Yapay anahtar, veritabanının ürettiği bir tanımlayıcıdır; örneğin bir bigint identity ya da UUID. İş anlamı yoktur. İş verisi değiştiğinde, örneğin bir müşteri e-postasını ya da bir ürün SKU biçimini değiştirdiğinde aynı kalır. Foreign key'ler böylece hiç hareket etmeyen bir değeri gösterir. Bedeli bir kolon daha, bir index daha ve doğal anahtarı okumak için bir join'dir. Bir UUID bigint'ten büyüktür ve rastgele bir UUID insert'leri index boyunca dağıtır. Doğal bir anahtar yine de bir UNIQUE constraint gerektirir, çünkü yapay anahtar iki satırın aynı e-postayı paylaşmasını engellemez.",
+      "followups": [
+        "Rastgele bir UUID primary key, index'e yazmaları neden yavaşlatır?",
+        "Doğal bir anahtarı ne zaman primary key olarak tutarsın?"
+      ],
+      "redflags": [
+        "Yapay bir anahtarın benzersizliği gereksiz kıldığını söyler",
+        "Bir foreign key'in hedefi olarak e-posta gibi değişebilen bir değeri kullanır"
+      ]
+    }
+  ]
+}

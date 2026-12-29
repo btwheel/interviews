@@ -1,0 +1,178 @@
+{
+  "id": "dashboard-rendering",
+  "kind": "design",
+  "title": "Arama tarafından bulunamayan ürün sayfaları",
+  "level": "senior",
+  "minutes": 25,
+  "from": "Tobias, baş mühendis",
+  "modules": [
+    "rendering-strategies",
+    "system-design",
+    "performance"
+  ],
+  "brief": "Herkese açık ürün sayfalarımız ve özel satıcı panelimiz aynı tarayıcı uygulaması. Arama trafiği %23 düştü ve telefonlarda sayfalar yavaş. Bir ekip arkadaşı her sayfanın sunucuda render edilmesini öneriyor. Öneriyi gerçeklere göre incele, sonra uygulamanın her parçası için bir strateji seç.",
+  "files": [
+    {
+      "path": "current.txt",
+      "lang": "text",
+      "code": [
+        "Product: Tidewell, a storefront tool for small sellers (fictional).",
+        "Today every page renders in the browser. One app, one bundle.",
+        "",
+        "Routes",
+        "/                     public landing page, 1 page",
+        "/category/:name       public category pages, 40 categories",
+        "/products/:slug       public product pages, 4,200 products",
+        "/dashboard/*          private seller dashboard, login required, 6 screens",
+        "/orders/:id           private order detail, login required",
+        "",
+        "Traffic, last 30 days",
+        "Public pages: 91% of visits. 78% of those come from search. 62% on phones.",
+        "Dashboard: 9% of visits. 96% on desktop.",
+        "",
+        "Bundle and speed",
+        "First load JavaScript: 680 KB gzipped, of which 410 KB is dashboard code.",
+        "Product page on a mid-range phone over 4G: 5.8 s until the product name is visible (lab test).",
+        "Search impressions fell 23% in six weeks. Product pages return an empty HTML shell.",
+        "",
+        "Data freshness",
+        "Price and stock on product pages must match checkout. Sellers change prices up to 50 times a day.",
+        "Product descriptions change a few times a month.",
+        "Dashboard numbers must be at most 10 seconds old.",
+        "A seller must never see another seller's orders or numbers.",
+        "",
+        "Team and platform",
+        "5 frontend engineers, 1 platform engineer.",
+        "Hosting: a CDN in front of an origin server with PostgreSQL. Edge functions are available.",
+        "Measurement: lab tests only (Lighthouse). No field data yet."
+      ]
+    },
+    {
+      "path": "proposal.md",
+      "lang": "md",
+      "code": [
+        "# Proposal: server-render every page",
+        "",
+        "Render every route on the server at the edge, then cache each page for one hour on the CDN.",
+        "That fixes search and makes phones fast.",
+        "",
+        "## Plan",
+        "1. Turn on server rendering for all routes, including /dashboard/* and /orders/:id, on the same edge cache.",
+        "2. Cache each rendered page for one hour. Purge a page when its product changes.",
+        "3. Keep the current client bundle, and hydrate the page as before.",
+        "4. Ship on Friday. Check search impressions next week.",
+        "",
+        "## Not in scope",
+        "Measurement, performance budgets and a rollback plan."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Öneriyi gerçeklere göre oku. Engelleyeceğin ya da sorgulayacağın her sorunu işaretle ve bunun bir satıcıya ya da alıcıya ne yaptığını yaz.",
+      "issues": [
+        {
+          "file": "proposal.md",
+          "at": "including /dashboard/* and /orders/:id",
+          "severity": "blocker",
+          "title": "Özel sayfalar paylaşılan önbellekten geçer",
+          "why": "Uç noktada render edilip önbelleğe alınan bir sayfa, aynı adresi isteyen bir sonraki ziyaretçiye sunulur. Önbellek anahtarı oturumu içermiyorsa bir satıcı başka bir satıcının panelini ya da siparişlerini görebilir.",
+          "fix": "`/dashboard/*` ve `/orders/:id` yollarını paylaşılan hiçbir önbelleğe koyma. Her kullanıcı için ayrı render et ya da oturum açıldıktan sonra yalnızca istemcide tut."
+        },
+        {
+          "file": "proposal.md",
+          "at": "Purge a page when its product changes.",
+          "severity": "major",
+          "title": "Fiyat ve stok bir saat boyunca eski kalır",
+          "why": "Fiyat ve stok ödeme adımıyla eşleşmek zorunda. Plan yalnızca ürün değişikliklerinde temizleme yapıyor, fiyat ya da stok değişikliklerinde yapmıyor; bu yüzden bir alıcı bir saate kadar eski stoku görebilir. Satıcılar günde 50 kez fiyat değiştirebiliyor.",
+          "fix": "Sabit içeriği önbellekte tut; fiyatı ve stoku kısa önbellekli küçük bir API'den taze olarak yükle."
+        },
+        {
+          "file": "proposal.md",
+          "at": "Keep the current client bundle, and hydrate the page as before.",
+          "severity": "major",
+          "title": "Ağır paket yine telefonlara iniyor",
+          "why": "Sunucu render'ı metni daha erken gösterir, ama 680 KB'lık paket yine telefonda iner ve çalışır; bunun 410 KB'ı satıcı paneli kodudur. Sayfa hazır görünür, ama hidrasyon bitene kadar yanıt vermez.",
+          "fix": "Satıcı paneli kodunu herkese açık paketten ayır; böylece ürün sayfaları yalnızca ihtiyaç duyduklarını yükler."
+        },
+        {
+          "file": "proposal.md",
+          "at": "Measurement, performance budgets and a rollback plan.",
+          "severity": "major",
+          "title": "Işe yaradığını ya da geri alındığını görmenin yolu yok",
+          "why": "Saha verisi yok, yalnızca laboratuvar testleri var ve geri alma planı yok. Arama gösterimleri bir eğilimi göstermek için haftalar alır; bu yüzden bir haftalık veri Cuma sürümünü değerlendiremez.",
+          "fix": "Önce ürün sayfalarında LCP ve INP için saha verisi ekle, bir bütçe belirle ve mevcut derlemeyi yayınlanmaya hazır tut."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Ürün ve kategori sayfaları için stratejiyi seç. Hangisi gerçeklere uyuyor?",
+      "options": [
+        {
+          "text": "Sabit içeriği önceden render et; fiyatı ve stoku kısa önbellekli küçük bir API'den taze yükle",
+          "verdict": "best",
+          "why": "Arama ve telefonlar gerçek içeriği hemen alır. Fiyat ve stok taze kalır; önbellek yalnızca verinin değiştiği yerde kısa olur."
+        },
+        {
+          "text": "Her ürün sayfasını istek başına sunucuda render et, 30 saniyelik uç önbelleğiyle",
+          "verdict": "ok",
+          "why": "Fiyat ve stoku yeterince taze tutar ve gerçek HTML verir. 4.200 ürün için ana sunucuya çok daha fazla istek gönderir."
+        },
+        {
+          "text": "Tek sayfalık uygulamayı koru; yalnızca arama botlarına önceden render edilmiş bir kopya sun",
+          "verdict": "bad",
+          "why": "Botlar HTML alır, ama insanlar yine tüm paketi bekler. İki render de birbirinden ayrışabilir."
+        },
+        {
+          "text": "Her ürün sayfasını bir gün önbellekte tut, çünkü açıklamalar nadiren değişir",
+          "verdict": "bad",
+          "why": "Açıklamalar nadiren değişir, ama fiyat ve stok değişir. Alıcılar ödeme sırasında dünkü stoku görürdü."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "Şimdi satıcı paneli. Gizlilik ve tazelik ihtiyaçlarına hangi strateji uyuyor?",
+      "options": [
+        {
+          "text": "Paylaşılan önbellekle uç noktada render et; satıcılar sayılarını hızlıca görsün",
+          "verdict": "bad",
+          "why": "Paylaşılan bir önbellek bir satıcının sayılarını bir başkasına gösterebilir. Bu, hız önemli olmadan önce kuralı bozar."
+        },
+        {
+          "text": "Her panel ekranını kullanıcı bazında sunucuda render et, paylaşılan önbellek olmadan ve sayıları akışla yükle",
+          "verdict": "ok",
+          "why": "Veriyi özel ve taze tutar. Her ziyarette ana sunucuda iş yapar; altı kişilik bir ekibin bunu iyi yönetmesi gerekir."
+        },
+        {
+          "text": "Satıcı panelini girişin arkasında istemcide tut, kodunu herkese açık paketten çıkar ve canlı sayıları getir",
+          "verdict": "best",
+          "why": "Satıcılar canlı sayılar görür, herkese açık paket küçülür ve hiçbir paylaşılan önbellek özel veriyi tutmaz."
+        },
+        {
+          "text": "Paneli bu ay ayrı bir uygulamaya, kendi derleme hattıyla taşı",
+          "verdict": "bad",
+          "why": "İkinci bir derleme ve yayın hattı altı kişilik ekibe iş ekler; satıcılar bu ay bundan hiçbir şey kazanmaz."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Ekip lideriniz neden her şeyi sunucuda render etmiyoruz diye soruyor. Planı savun ve planı değiştirecek sayıyı adlandır.",
+      "points": [
+        "Ürün sayfalarını ve paneli ayrı durumlar olarak ele alır",
+        "Özel sayfalar için önbellek kuralını adlandırır",
+        "Yüzdelik 75 değerinde saha LCP ve INP kullanır",
+        "Planı değiştirmenize neden olacak bir eşik belirler",
+        "Neyin ölçüldüğünü ve nasıl geri alınacağını söyler"
+      ],
+      "model": "Ürün ve kategori sayfaları sabit içeriğini hazır HTML olarak gönderir; fiyatı ve stoku kısa önbellekli küçük bir API'den taze yükler. Satıcı paneli girişin arkasında kalır, kendi koduyla ve paylaşılan önbellek olmadan, çünkü satıcı verisi asla paylaşılmamalı. Hiçbir şeyi değiştirmeden önce ürün sayfalarında LCP ve INP'yi yüzdelik 75 değeriyle saha verisinde ölçeriz. İyi demek LCP'nin 2,5 saniyenin altında ve INP'nin 200 milisaniyenin altında olması demek. Değişiklikten dört hafta sonra LCP hâlâ 2,5 saniyenin üzerindeyse plan yanlıştır, bunu açıkça söylerim ve eski derlemeyi hazır tutarız."
+    }
+  ],
+  "debrief": {
+    "strong": "Herkese açık sayfaları özel paneldan ayırır, hız kazancından önce paylaşılan önbellek sızıntısını bulur ve planı bir saha metriği ve bir eşikle savunur.",
+    "weak": "Sunucu render'ını tek cevap olarak kabul eder, fiyat ve stok tazeliğini kaçırır ya da uygulamanın iki parçası için tek bir strateji seçer."
+  }
+}

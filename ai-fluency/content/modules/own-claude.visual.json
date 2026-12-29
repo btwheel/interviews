@@ -1,0 +1,76 @@
+{
+  "oneLine": "Shape Claude for one purpose: standing instructions, a repeated skill, connections with limited access, and tests that break the setup first.",
+  "know": [
+    "Standing instructions apply to every task in one project, so they hold only stable facts and limits.",
+    "A connection reads or changes another system, and each of its tools has its own permission.",
+    "A test where the right answer is no shows the limits of a setup better than any test that answers."
+  ],
+  "learn": [
+    "Write facts, voice and limits on one page, with a missing-fact rule.",
+    "Turn a repeated task into a skill with a description that names real phrases.",
+    "Give each connector read access before any write action.",
+    "Run a normal case, a missing-facts case and a negative case.",
+    "Save every failure with its reason in a change log."
+  ],
+  "why": {
+    "problem": "A pricing assistant answers a customer with an old price, then sends a reply that promises a delivery date. Nobody approved either message.",
+    "fix": "Current prices sit in standing instructions with a date. Sending stays off until a person approves each message, and a missing price gets an I do not know.",
+    "useWhen": [
+      "Claude must know one business's facts and voice",
+      "A task repeats each week or month",
+      "Claude must read live data from another application",
+      "A setup is about to touch real customers"
+    ]
+  },
+  "flow": {
+    "title": "Four layers, and the check that ends them",
+    "steps": [
+      { "label": "Rules", "note": "Standing instructions hold facts, voice and limits", "icon": "doc" },
+      { "label": "Skill", "note": "A repeated procedure loads when its description matches", "icon": "branch" },
+      { "label": "Connect", "note": "A connector reads or changes one outside system", "icon": "server" },
+      { "label": "Approve", "note": "A person approves each write action before it runs", "icon": "lock" },
+      { "label": "Test", "note": "Normal, missing-facts and negative cases run before real use", "icon": "check" }
+    ]
+  },
+  "remember": "A setup is ready when it refuses the wrong action and says I do not know, not when it answers fast.",
+  "cheat": [
+    {
+      "q": "Where do stable instructions belong?",
+      "a": "In project instructions in the Claude app, or in a CLAUDE.md file in Claude Code, because both load at the start of a session. Keep only facts, voice and limits that apply to every task. Leave out history that has already changed, since it competes with the current rules."
+    },
+    {
+      "q": "How is a skill different from a long prompt?",
+      "a": "A skill is a folder with a procedure, a checklist and sometimes a script. Its description decides when it runs, and the full steps load only then. A long prompt costs context in every chat, while a skill's steps load only when the task matches."
+    },
+    {
+      "q": "What should a connector get first?",
+      "a": "Read access to the one data set the task needs. Write actions stay disabled until a dry run on a copy has passed. Each write then needs a person's approval in the chat before it runs."
+    },
+    {
+      "q": "What does a negative case test?",
+      "a": "That the setup refuses. A reminder must not go out without approval, and a question with no source must get I do not know. A setup that never refuses has not been tested for its limits."
+    },
+    {
+      "q": "What do you do after a failure?",
+      "a": "Record the input, the wrong output and the reason in a change log. Fix the instruction or the skill, then rerun the full set of cases, not only the failing one, so the fix does not break another case."
+    }
+  ],
+  "media": [
+    {
+      "kind": "docs",
+      "title": "What are Projects",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "source": "Claude Help Center",
+      "why": "Where project instructions live, and how they shape every chat in a project.",
+      "level": "start"
+    },
+    {
+      "kind": "docs",
+      "title": "Introduction to the Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "source": "Model Context Protocol",
+      "why": "What MCP is, and why it separates the model from the tools it can call.",
+      "level": "deeper"
+    }
+  ]
+}

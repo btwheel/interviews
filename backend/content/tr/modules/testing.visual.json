@@ -1,0 +1,111 @@
+{
+  "oneLine": "Her riski, onu yakalayacak en ucuz testle test et; çünkü production bozulurken bir mock geçebilir.",
+  "know": [
+    "Yalnızca çağrıldığı kontrol edilen bir mock, veritabanı hakkında hiçbir şey kanıtlamaz.",
+    "Unique index veritabanı tarafından zorlanır; bu yüzden onu yalnızca gerçek bir veritabanı test edebilir.",
+    "Flaky bir test, aynı kodda hem geçer hem kalır."
+  ],
+  "learn": [
+    "SQL'i ve constraint'leri, migration'lar uygulanmış gerçek bir motora karşı çalıştır.",
+    "Her teste kendi verisini ver; paylaşılan state olmasın.",
+    "Bir contract'ın her tarafını kendi build'inde kontrol et.",
+    "Flaky bir testi sahibi ve tarihiyle karantinaya al; asla yeşile dönene kadar yeniden çalıştırma."
+  ],
+  "why": {
+    "problem": "Bir unit testi repository'yi mock'lar ve geçer. Production, bir migration'ın yeniden adlandırdığı bir kolonda sorgu çalıştırır ve checkout ilk gerçek siparişte başarısız olur.",
+    "fix": "Bir integration testi aynı motor ve sürümde, migration'lar uygulanmış olarak çalışır; böylece yeniden adlandırılan kolon deploy'dan önce CI'da başarısız olur.",
+    "useWhen": [
+      "Yeni bir özellik için test türü seçmek",
+      "SQL, constraint ya da transaction'ları test etmek",
+      "Birbirini çağıran servisleri iki ekip deploy ediyor",
+      "Bir asistanın yazdığı testleri incelemek"
+    ]
+  },
+  "flow": {
+    "title": "Tek bir değişikliği katman katman test etmek",
+    "steps": [
+      {
+        "label": "Unit",
+        "note": "Saf mantık milisaniyeler içinde, her kayıtta çalışır",
+        "icon": "code"
+      },
+      {
+        "label": "Integration",
+        "note": "Kod, bir konteynerde gerçek bir veritabanına karşı, her commit'te çalışır",
+        "icon": "db"
+      },
+      {
+        "label": "Contract",
+        "note": "Consumer ve provider, anlaşılan alanları kendi build'lerinde ayrı ayrı kontrol eder",
+        "icon": "branch"
+      },
+      {
+        "label": "Load",
+        "note": "Gecikme ve hata oranı, release'ten önce staging'de trafik altında kontrol edilir",
+        "icon": "chart"
+      },
+      {
+        "label": "Review",
+        "note": "Her test, başarısız olabileceği şey için kontrol edilir; beklenen değerler gereksinimden gelir",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Beklenen değeri gereksinimden yaz, riskin yaşadığı yerde gerçek bağımlılığı test et ve bir hatayı asla yeşile dönene kadar yeniden deneme.",
+  "cheat": [
+    {
+      "q": "Testlerde neden veritabanını mock'lamıyoruz?",
+      "a": "Bir mock, ona söylediğim şeyi döndürür; bu yüzden unique index'in bir kopyayı reddettiğini ya da bir sorgunun gerçek şemada çalıştığını gösteremez. Integration testleri, migration'lar uygulanmış, aynı motor ve sürümde, bir konteynerde çalışır."
+    },
+    {
+      "q": "Consumer odaklı bir contract nedir ve neyi yakalar?",
+      "a": "Consumer, bağımlı olduğu request'leri ve alanları yazar; provider bunları kendi build'inde doğrular. İki ekipten hiçbiri diğerinin çalışmasına ihtiyaç duymaz. Deploy öncesinde kaldırılmış bir alanı yakalar; provider'ın kendi testleri bunu kaçırırdı, çünkü içlerinde consumer'ın okuduğu alanı kullanan hiçbir şey yoktur."
+    },
+    {
+      "q": "Bir test flaky. Ne yaparsın?",
+      "a": "Önce sebebi bulurum: paylaşılan state, gerçek saat, seed'siz rastgele değerler, test sırası ya da ağ. Bu hafta düzeltemezsem sahibi ve tarihiyle karantinaya alırım. Otomatik retry asla eklemem, çünkü hatayı gizler."
+    },
+    {
+      "q": "Bir reviewer suite'in yeşil ama güvenilmez olduğunu söylüyor. Ne kontrol ederdin?",
+      "a": "Bir mutation aracı çalıştırırdım: bir operatörü, örneğin > yerine >=, değiştirir ve hiçbir testin başarısız olmadığı her mutant, testlerin gerçekte kontrol etmediği bir satırı gösterir. Ayrıca zayıf assertion'ları ve koddan kopyalanmış beklenen değerleri de kontrol ederim."
+    },
+    {
+      "q": "Suite büyürken onu nasıl hızlı tutarsın?",
+      "a": "Kontrollerin çoğunu unit testi olarak tutarım, integration testlerini kendi verileriyle paralel çalıştırırım ve yalnızca sahip olmadığım dış servisleri taklit ederek gerçek ağdan kaçınırım. En yavaş testleri izlerim ve başka bir testin zaten yaptığını tekrar eden testleri kaldırır ya da birleştiririm."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Mastering Testcontainers for better integration tests by Oleg Selajev",
+      "url": "https://www.youtube.com/watch?v=m6JBOrsg5q4",
+      "source": "Jfokus",
+      "why": "Konteynerlerde gerçek bağımlılıklarla integration testleri üzerine bir konferans konuşması.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "The Practical Test Pyramid",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "source": "Martin Fowler",
+      "why": "Unit, integration ve uçtan uca testleri nasıl dengelersin ve her katmanın tutmak için ne kadar maliyeti olduğu.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Testcontainers",
+      "url": "https://testcontainers.com/",
+      "source": "Testcontainers",
+      "why": "Her test çalışması için konteynerde gerçek bir veritabanı ya da broker başlatır; böylece SQL ve constraint'ler gerçekten test edilir.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Pact documentation",
+      "url": "https://docs.pact.io/",
+      "source": "Pact",
+      "why": "Consumer odaklı contract akışı: consumer testini yazmaktan provider'ı build'inde doğrulamaya kadar.",
+      "level": "deeper"
+    }
+  ]
+}

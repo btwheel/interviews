@@ -1,0 +1,351 @@
+{
+  "id": "customer-success-manager",
+  "title": "Customer Success Manager",
+  "also": [
+    "Müşteri Başarısı Lideri",
+    "Müşteri Başarısı Direktörü",
+    "Yenileme Yöneticisi"
+  ],
+  "line": "Ödeyen müşterilerin ürünü kullanmaya devam etmesini sağlar, böylece yenilerler, büyürler ve sessizce ayrılmazlar.",
+  "real": "Zaten var olan geliri yönetirler. Yeni bir sözleşme bir satıştır, ama yenileme, neden satın aldığını unutmuş olabilecek bir alıcının verdiği karardır. İşin özü, değeri o alıcının gözünde görünür tutmak, yenileme tarihinden önce kayan bir hesabı fark etmek ve kötü haber olsa bile bunu erken söylemektir.",
+  "levels": {
+    "junior": "Onboarding'i yürütür ve her yeni hesap için kararlaştırılan planı izler. Notları güncel tutar, incelemeleri planlar ve müşteri parasını verdiği bir özelliği kullanmayı bıraktığında yöneticisine haber verir.",
+    "mid": "Hesap portföyünden ve yenileme tarihlerinden sorumludur. Hesap planını kurar, kullanımı ekip bazında takip eder ve yenileme görüşmesini yalnızca ürünü kullanan kişilerle değil, bütçenin sahibiyle yürütür.",
+    "senior": "Bir segmentin ya da tüm müşteri tabanının elde tutmasından sorumludur. Sağlık modelini kurar, hangi hesapların kıdemli zaman alacağına karar verir ve brüt gelir elde tutma ile net gelir elde tutmayı finansa ve yönetim kuruluna açıklar."
+  },
+  "rounds": [
+    {
+      "name": "İK görüşmesi",
+      "tests": "Ayrılmak isteyen bir müşteriyi tutup tutmadığın ve ne yaptığını, yaptığın sırayla anlatıp anlatamadığın.",
+      "prepare": "Kurtardığın ya da kaybettiğin bir yenileme: gördüğün erken sinyal, sonra ne yaptığın ve değişen sayı."
+    },
+    {
+      "name": "Hesap vakası",
+      "tests": "Hesapları risk ve gelire göre nasıl sıraladığın ve haftanın nereye gideceğine nasıl karar verdiğin.",
+      "prepare": "Altı hesapla çalış. Her birinin geliri, yenileme tarihi, koltuk kullanımı, son teması ve champion'ı olsun. Cevabı okumadan önce sırala."
+    },
+    {
+      "name": "Yenileme rol oyunu",
+      "tests": "Ürünü neredeyse hiç kullanmayan bir alıcıyla satışçı gibi görünmeden nasıl konuştuğun.",
+      "prepare": "Düşük kullanımı olan ve yeni bir bütçe sahibi bulunan bir müşteri için açılış hazırla. İlk cümleyi sesli üç kez söyle."
+    },
+    {
+      "name": "Ürün görüşmesi",
+      "tests": "Müşteri kanıtını ürüne nasıl taşıdığın ve bir düzeltmeyi, yanına bir sayı koyarak nasıl istediğin.",
+      "prepare": "Tekrar tekrar gelen bir hata: ticket sayısı ve riskteki gelirle birlikte. Bir ürün yöneticisine gönderebileceğin tek paragraf yaz."
+    },
+    {
+      "name": "Yönetici görüşmesi",
+      "tests": "Müşteri sağlığını gelir elde tutmayla bağlayıp bağlayamadığın ve yönetim kurulunun hangi sayıyı izlediğini bilip bilmediğin.",
+      "prepare": "Şirketin brüt ve net gelir elde tutmasını bil ya da iste. En sık ayrılan hesap türünü adlandır."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Brüt gelir elde tutma",
+      "how": "Bir yılın başındaki tekrarlayan gelirden daralma ve kayıp çıkarılır, sonra başlangıç gelirine bölünür. Genişleme sayılmaz.",
+      "trap": "Yüzde 100'ün üstündeki bir sonuç, genişlemenin yanlışlıkla eklendiği anlamına gelir. Yani hata raporda vardır, müşterilerde değil."
+    },
+    {
+      "name": "Net gelir elde tutma",
+      "how": "Aynı müşteri grubu için başlangıç tekrarlayan gelirine genişleme eklenir, daralma ve kayıp çıkarılır, sonra başlangıç gelirine bölünür.",
+      "trap": "Sağlıklı bir net rakam sızan bir tabanı gizleyebilir. Birkaç büyük genişleme, kaybedilen çok sayıda küçük hesabı örter."
+    },
+    {
+      "name": "Yenileme maruziyeti",
+      "how": "Bilinen riski olan hesapların geliri, önümüzdeki doksan günde yenilenecek tüm gelire bölünür.",
+      "trap": "Yalnızca zaten kırmızı işaretli hesapları saymak, skoru hâlâ yeşil görünen büyük hesapları kaçırır."
+    },
+    {
+      "name": "Sağlık skoru (health score)",
+      "how": "Kullanım, temas, destek ve duyguyu tek bir renge çeviren bir kural. Bunu biz seçtik, geleceğin bir ölçüsü değil.",
+      "trap": "Champion ayrıldıktan sonra bile kullanım skoru yeşilde tutar, çünkü koltuklar ekip için hâlâ çalışıyor."
+    }
+  ],
+  "words": [
+    {
+      "term": "Adoption (kullanım yaygınlığı)",
+      "meaning": "Müşterilerin satın aldığı ürünün ne kadarını gerçekten kullandığı. Bu ekip ve özellik bazında ölçülür, bir kez giriş yapmak yeterli sayılmaz."
+    },
+    {
+      "term": "Champion (müşteri içindeki savunucu)",
+      "meaning": "Müşterinin içinde ürünün işe yaramasını isteyen ve bütçeyi ya da ekibi harekete geçirebilen kişi."
+    },
+    {
+      "term": "Economic buyer (ekonomik alıcı)",
+      "meaning": "Yenilemeyi imzalayan ve bütçenin sahibi olan kişi. Çoğu zaman ürünü kullanan kişi değildir."
+    },
+    {
+      "term": "Churn (müşteri kaybı)",
+      "meaning": "Bir dönemde kaybedilen müşteriler ya da gelir, başlangıçtaki grubun payı olarak gösterilir."
+    },
+    {
+      "term": "Contraction (daralma)",
+      "meaning": "Müşteri ödemeye devam eder ama daha az koltuk ya da daha düşük bir paket alır. Bu da tekrarlayan geliri düşürür."
+    },
+    {
+      "term": "Expansion (genişleme)",
+      "meaning": "Müşteri daha çok koltuk, daha yüksek bir paket ya da ek bir özellik alır. Aynı müşteriden gelen tekrarlayan geliri artırır."
+    },
+    {
+      "term": "QBR (üç aylık iş incelemesi)",
+      "meaning": "Sunulan değeri, hedefleri ve hesap için sonraki adımları gösteren üç aylık toplantı."
+    },
+    {
+      "term": "Renewal date (yenileme tarihi)",
+      "meaning": "Sözleşmenin bittiği ya da yenilendiği gün. İhbar süresi, gerçek karar tarihini daha erkene çekebilir."
+    },
+    {
+      "term": "Health score (sağlık skoru)",
+      "meaning": "Kullanım, temas ve destek verisini karıştırıp bir hesabın ayrılma ihtimalini gösteren kurala dayalı bir sayı."
+    },
+    {
+      "term": "Save play (kurtarma adımları)",
+      "meaning": "Riskteki bir hesabı tutmak için atılan adımlar: bir düzeltme, yeni bir temas, indirim ya da daha küçük bir sözleşme."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "Bir müşteri imzaladıktan sonraki ilk otuz günde ne yaparsın?",
+      "listening": "Alıcıyla kararlaştırılmış bir plan, değeri gösteren bir ara hedef ve kullanım üzerine erken bir kontrol.",
+      "answer": "Ürün turu ile değil, müşterinin satış sırasında yazdığı hedefle başlarım. Champion'a doksan günde başarının neye benzeyeceğini sorarım ve cevabı hesap planına, onların kendi sözleriyle yazarım. Sonra değeri kanıtlayacak tek bir ara hedef üzerinde anlaşırım. Örneğin ürünle gönderilen ilk on fatura ya da her gün kullanan ilk ekip. İlk hafta açılış toplantısını yaparım, ürünü kimin kullanacağını teyit ederim ve entegrasyonun çalıştığını kontrol ederim. İkinci hafta kullanıma bakarım. Yalnızca bir kişi giriş yapıyorsa aylık incelemeyi beklemem. Champion'a ulaşır ve başka kimlerin kullanması gerektiğini, neden kullanmadıklarını sorarım. İlk ay, müşterinin vaat ettiğimiz değeri hiç görüp görmeyeceğini belirler. Bu yüzden planı müşterinin gerçekten okuyacağı kadar kısa tutarım.",
+      "followups": [
+        "Champion hedefin değiştiğini söylüyor. Ne yaparsın?",
+        "Müşteri hiçbir ara hedef üzerinde anlaşmazsa ne olur?"
+      ],
+      "redflag": "Bir eğitim videosu ve özellik listesiyle başlamak, müşterinin ürünü neden satın aldığını hiç sormamak."
+    },
+    {
+      "level": "junior",
+      "q": "Bir müşterinin kullanımı geçen ay yüzde 40 düştü. Onu aramadan önce neyi kontrol edersin?",
+      "listening": "İnsanlara değil veriye önce bakıyor, bir neden bulmadan bir sorun varsaymıyor.",
+      "answer": "Önce düşüşün gerçek olup olmadığına bakarım. Aynı haftaları geçen yılla karşılaştırırım ve kullanıma ekip bazında bakarım, çünkü düşüş bir tatilden, adı değişmiş bir özellikten ya da bozulmuş bir entegrasyondan kaynaklanabilir. Veri temizse kimin durduğuna bakarım. Bir ekip durduysa işi değişmiş olabilir ya da yöneticisi ayrılmış olabilir. Herkes durduysa bir entegrasyonun bozulup bozulmadığını kontrol ederim ve o döneme ait ticket'ları destekten isterim. Sonra champion'ı, dürüst cevap almayı sağlayacak bir soruyla ararım: Bu ay sizin tarafınızda ne değişti? İndirimle ya da yeni bir özellikle başlamam. Bir özelliğe artık ihtiyaçları olmadığı ortaya çıkarsa bu değerlidir. Bunu yenilemeden önce hesap planına yazarım, böylece bir sonraki görüşme gerçekle başlar.",
+      "followups": [
+        "Champion meşgul ve cevap vermiyor. Sonraki adımın ne?",
+        "Geçici bir düşüşle ayrılmak üzere olan bir müşteriyi nasıl ayırt edersin?"
+      ],
+      "redflag": "Düşüşün nedenini bilmeden indirim önermek ya da veriye bakmadan her düşüşü müşteri kaybı uyarısı saymak."
+    },
+    {
+      "level": "junior",
+      "q": "Bir ürün sorunundan sonra müşteriye, nedeni henüz bilinmezken nasıl bir güncelleme yazarsın?",
+      "listening": "Neyin bilindiğini ve neyin bilinmediğini söylüyor, bir sonraki güncelleme için bir zaman koyuyor ve bir düzeltme vaat etmiyor.",
+      "answer": "Bildiğimizi sade bir dille yazarım: neyin çalışmadığını, kimi etkilediğini ve ne zamandır sürdüğünü. Henüz bilmediğimizi de söylerim ve nedeni yazılı olarak tahmin etmem. Sonra bir sonraki güncellemenin saatini veririm ve bu sözü, haber olmasa bile tutarım. Sessizlik müşterileri ikinci bir ticket açmaya ve yöneticisini kopyalamaya iter, bu yüzden değişiklik olmayan bir güncelleme bile yardımcı olur. Mühendislik öyle söylemedikçe 'bu bugün düzelecek' gibi vaatlerden kaçınırım. Mesajı destek ekibiyle kontrol ederim, herkes aynı hikâyeyi anlatsın diye. Ayrıca önce hesap sahibine haber veririm, çünkü müşteri mesajımız gelmeden onu arayabilir. Düzeltmeden sonra nedeni, değişikliği ve bunun tekrarını önlemek için ne yapacağımızı yazan kısa bir not gönderirim ve düzeltmenin işe yarayıp yaramadığını sorarım.",
+      "followups": [
+        "Müşteri nedeni yazılı olarak istiyor. Ne gönderirsin?",
+        "Mesaj gönderilmeden önce kim onaylar?"
+      ],
+      "redflag": "Gerçek içermeyen uzun bir özür yazmak ya da mühendislik üzerinde anlaşılmamış bir tarih vermek."
+    },
+    {
+      "level": "mid",
+      "q": "Kırk hesabın ve dört gün varsa, haftanın nereye gideceğine nasıl karar verirsin?",
+      "listening": "Gelir riskine ve karara kalan süreye göre sıralıyor, müşterinin ne kadar yüksek sesle konuştuğuna göre değil.",
+      "answer": "Yenileme takvimiyle başlarım. Önümüzdeki doksan günde yenilenen her hesap önce gelir, çünkü orada hâlâ karar verilebilir. Sonra bu hesapları ticket sayısına göre değil, riskteki gelire göre sıralarım. Küçük bir sözleşmesi ve sabit bir paketi olan gürültülü bir hesap belki tek bir e-postayla çözülür. Büyük bir yenilemesi ve yeni bir bütçe sahibi olan sessiz bir hesap ise tam bir gün isteyebilir. Kullanılan koltukları alınan koltuklarla, son gerçek temasını ve champion'ın hâlâ şirkette olup olmadığını karşılaştırırım. İlk üç hesaba haftalık net bir plan veririm ve her alıcıdan tek bir ihtiyacım yazılı olur. Kalanlara standart bir temas ve ilk haftada bir kontrol yapılır. Listeyi her pazartesi gözden geçiririm, çünkü yenileme tarihleri kayar. Bulduğum ürün hataları ticket sayısıyla destek ekibine gider, böylece haftamı almazlar.",
+      "followups": [
+        "Büyük bir hesap perşembe günü bir üst yönetici toplantısı istiyor. Ne yaparsın?",
+        "Riskte olmayan bir hesaba hayır demeyi nasıl becerirsin?"
+      ],
+      "redflag": "Haftayı en çok şikâyet eden hesaba harcamak ve yenileme tarihlerine hiç bakmamak."
+    },
+    {
+      "level": "mid",
+      "q": "Bir müşterinin champion'ı şirketten ayrıldı. İlk iki hafta içinde ne yaparsın?",
+      "listening": "Yeni karar vericiyi hızla bulur, yenileme nedenini yeniden kurar ve aynı anda kullanımı kontrol eder.",
+      "answer": "Ayrılan bir champion'ı bir resmiyet değil, bir sinyal olarak görürüm. İlk iki günde hesap kişilerinden, fatura iletişim kişisinden ve müşterinin herkese açık haberlerinden onun yerine kimin geldiğini öğrenirim. Kalan kullanıcılara artık kararı kimin verdiğini sorarım. Sonra yeni bütçe sahibiyle kısa bir toplantı isterim ve bunu bir ürün turuna harcamam. Şirketin bu yıl neyi hedeflediğini ve ürünümüzün nerede durduğunu sorarım. Eski champion'ın gördüğü değeri, müşterinin kendi hesabındaki sayılarla getiririm. Champion ayrıldıktan sonra da kullanım yüksek kalabilir, çünkü ekip çalışmaya devam eder. Bu yüzden yüksek kullanım hesabın güvende olduğu anlamına gelmez. Yenileme tarihine de bakarım, çünkü yeni sahip sözleşmeyi gözden geçirmek isteyebilir. Değişikliği sağlık modeline kaydederim, böylece hesap zayıf bir temele dayanarak yeşil görünmez.",
+      "followups": [
+        "Yeni sahip ürünün öncelik olmadığını söylüyor. Ne dersin?",
+        "O toplantıya hangi sayıları götürürsün?"
+      ],
+      "redflag": "Eski champion'a e-posta atmaya devam etmek ve girişler iyi olduğu için hesabı sağlıklı saymak."
+    },
+    {
+      "level": "mid",
+      "q": "Bir müşteri yenilemede koltuklarını yarıya indirmek istiyor, oysa koltuklarının yaklaşık yüzde 60'ını kullanıyor. Kabul eder misin?",
+      "listening": "Kaybedilen geliri, tüm hesabı kaybetme riskiyle tartıyor ve ortalamayı değil müşterinin gerçek ihtiyacını kullanıyor.",
+      "answer": "Koltukları kimin kullandığına ve diğerlerinin neden boş olduğuna bakarım. Koltukların yüzde 60'ı her gün kullanılıyorsa yarıya indirmek ekibin büyümesi için yer bırakmaz ve müşteri daha küçük boyuttan memnun olmayabilir. Boş koltuklar artık işi bırakmış bir ekibe aitse, o koltukları çıkarır ve çekirdeği korurum. Amacım, fiyat düşse bile hesabı tutmaktır, çünkü kaybedilen bir hesap gelecekteki bütün gelirini kaybettirir. Her daralmayı reddederek oranı korumam. Daralma brüt elde tutmayı düşürür ama kayıp daha fazla zarar verir. Geri dönüş yolu olan bir plan öneririm: daha küçük boyut için koltuk başına sabit bir fiyat, altı ay sonra bir inceleme ve koltuk eklemek için net bir kural. Kesintinin nedenini hesap kaydına yazarım. Böylece finans değişikliği anlar ve hesap sahibi neyin kararlaştırıldığını görür.",
+      "followups": [
+        "Hedefi koyan satış liderine bu kesintiyi nasıl anlatırsın?",
+        "Müşteri aynı anda indirim de isterse ne olur?"
+      ],
+      "redflag": "Oranı korumak için her kesintiyi reddetmek ya da boş koltukların hangileri olduğunu sormadan bir kesintiyi kabul etmek."
+    },
+    {
+      "level": "senior",
+      "q": "Müşteri tabanının daha sağlıklı olup olmadığını yönetim kuruluna nasıl anlatırsın?",
+      "listening": "Brüt ve net elde tutmayı birlikte kullanıyor ve sayıların tabanın hangi kısmını gizlediğini söylüyor.",
+      "answer": "Brüt gelir elde tutmayı ve net gelir elde tutmayı her çeyrek, aynı başlangıç müşteri grubu için birlikte gösteririm. Net elde tutma iyi görünebilir, çünkü birkaç büyük hesaptan gelen genişleme, çok sayıda küçük hesaptaki kayıpları örter. Brüt elde tutma ise genişleme saymadan, başlangıç gelirinin ne kadarını koruduğumuzu gösterir. Bu yüzden tabanın ne kadar kırılgan olduğunu kurula söyler. İki sayıyı da segmente göre ayırırım, çünkü sağlıklı bir ortalama her yıl kaybeden bir segmenti gizleyebilir. Ayrıca yenileme maruziyetini gösteririm: bilinen riski olan hesaplardan gelecek çeyrekte ne kadar gelir yenileniyor. Sonra en zayıf segmentte ne yaptığımı ve ne zaman neyi beklediğimi söylerim. Sağlık skorunu bir gerçek gibi sunmam. Bu, seçtiğimiz bir kuraldır ve kurul hangi kuralı kullandığımızı bilmelidir.",
+      "followups": [
+        "Hangi elde tutma seviyesinde alarm verirsin?",
+        "Yalnızca net rakamı isteyen bir yönetim kurulu üyesiyle nasıl başa çıkarsın?"
+      ],
+      "redflag": "Tek bir elde tutma sayısı göstermek ya da sağlık skorunu geleceği ölçüyormuş gibi sunmak."
+    },
+    {
+      "level": "senior",
+      "q": "Ekibin güvendiği bir müşteri sağlık modelini nasıl kurarsın?",
+      "listening": "Yenilemeyi tahmin eden sinyalleri seçiyor, bunları geçmiş kayıplar üzerinde test ediyor ve yazılı bir gerekçeyle insan müdahalesine yer bırakıyor.",
+      "answer": "Sinyallerin listesiyle değil, geçmiş kayıplarla başlarım. Son iki yılda ayrılan hesapları alır ve yenilemeden üç ay önce nasıl göründüklerine bakarım: kullanım, temaslar, ticket'lar, champion değişiklikleri. Ayrılan hesapları kalanlardan ayıran sinyaller modelin kendisi olur. Sonra kuralı, üzerine kurulmadığı bir dönemde test eder ve ayrılan hesapların kaçının yeterince erken işaretlendiğini ölçerim. Her şeyi işaretleyen bir model işe yaramaz. Kuralı, bir yöneticinin yüksek sesle okuyabileceği kadar basit tutarım. CSM'ler bir rengi değiştirebilir, ama yalnızca yazılı bir gerekçeyle. Değişiklikleri her çeyrek gözden geçiririm. Değişiklikler çoğunlukla doğruysa modelde bir sinyal eksiktir. Çoğunlukla yanlışsa insanlar tahmin yürütüyor demektir ve onları eğitmem gerekir.",
+      "followups": [
+        "Güvendiğin en erken sinyal hangisi?",
+        "Kuralı ne sıklıkla yeniden yazarsın?"
+      ],
+      "redflag": "Mantıklı gelen sinyalleri seçmek ve bunları gerçekten ayrılmış hesaplarla hiç karşılaştırmamak."
+    },
+    {
+      "level": "senior",
+      "q": "Hangi hesaplara kıdemli zaman ayrılacağına ve hangilerinin standart bir sürece gireceğine nasıl karar verirsin?",
+      "listening": "Saat başına riskteki gelirden yola çıkıyor ve bir hesabın iki grup arasında nasıl taşınacağına dair kuralı söylüyor.",
+      "answer": "Kuralı sayılardan çıkarırım. Kıdemli zaman sınırlıdır, bu yüzden gerçek riski olan en büyük hesapları öne alır, iş saati başına riskteki geliri karşılaştırırım. Sağlıklı büyük bir hesap, her toplantıda kıdemli bir kişi değil, bir kontrol görüşmesi ile standart bir süreç ister. Ayrıca güçlü genişleme sinyali veren küçük hesaplara da bakarım, çünkü biri onlara yardım ederse bunlar bir sonraki büyük hesaplar olur. Her çeyrek hesapları listede yukarı ya da aşağı taşır ve nedenini yazarım. Ekip kuralı görür ve itiraz edebilir. Bir müşteri kıdemli bir kişi isterse, toplantının neyi değiştireceğini sorarım. Cevap hiçbir şey ise toplantı net bir gündemle hesap sahibine gider. Kıdemli zaman bir kaynaktır ve onu kararın hâlâ açık olduğu yere harcarım.",
+      "followups": [
+        "Bir satış lideri büyük bir yeni anlaşma için kıdemli zaman isterse ne yaparsın?",
+        "Standart süreç, kimsenin okumadığı bir kontrol listesine nasıl dönüşmez?"
+      ],
+      "redflag": "Kararın hâlâ açık olup olmadığını sormadan kıdemli zamanı varsayılan olarak en gürültülü ya da en büyük hesaba vermek."
+    }
+  ],
+  "case": {
+    "title": "Altı hesap, bir hafta",
+    "minutes": 35,
+    "brief": "Şirketlere yıllık yazılım koltukları satan bir şirkete katılıyorsun. Altı hesabın sorumlusun ve bu hafta dört iş günün var. Geçen yıl başladığın müşteriler 1.000.000 euro tekrarlayan gelir değerindeydi. Genişleme 150.000 euro ekledi, daralma 40.000 euro ve kayıp 90.000 euro götürdü. Sağlık skorun çoğu hesabını yeşil gösteriyor. Tablo altı hesabını listeliyor.",
+    "table": {
+      "head": [
+        "Hesap",
+        "Gelir",
+        "Kullanılan koltuk",
+        "Yenileme",
+        "Sağlık",
+        "Champion, temas, ticket"
+      ],
+      "rows": [
+        [
+          "Hesap A",
+          "84.000 €",
+          "176 / 200",
+          "40 gün",
+          "Yeşil",
+          "Champion var, 5 gün önce temas, 1 ticket"
+        ],
+        [
+          "Hesap B",
+          "60.000 €",
+          "60 / 150",
+          "25 gün",
+          "Sarı",
+          "Champion var, 30 gün önce temas, 0 ticket"
+        ],
+        [
+          "Hesap C",
+          "120.000 €",
+          "290 / 300",
+          "70 gün",
+          "Yeşil",
+          "Champion mayıs ayında ayrıldı, 3 gün önce temas, 2 ticket"
+        ],
+        [
+          "Hesap D",
+          "36.000 €",
+          "20 / 80",
+          "110 gün",
+          "Kırmızı",
+          "Champion var, 60 gün önce temas, 14 ticket, 11'i tek bir hata yüzünden"
+        ],
+        [
+          "Hesap E",
+          "48.000 €",
+          "101 / 100",
+          "200 gün",
+          "Yeşil",
+          "Champion var, 10 gün önce temas, 1 ticket"
+        ],
+        [
+          "Hesap F",
+          "24.000 €",
+          "58 / 60",
+          "15 gün",
+          "Yeşil",
+          "Champion var, 20 gün önce temas, 0 ticket"
+        ]
+      ]
+    },
+    "ask": "Bu hafta hangi iki hesaba, hangi sırayla zaman ayıracaksın ve yeşil işaretli hesaba ilk ne diyeceksin?",
+    "points": [
+      "Hesapları önümüzdeki doksan günde riskteki gelire göre sıralar, ticket sayısına ya da yüksek sesle yapılan temaslara göre değil.",
+      "Önümüzdeki doksan günde yenilenecek 288.000 euro bulur ve bunun 180.000 eurosu gerçek riski olan hesaplarda, yani yüzde 62,5'i.",
+      "C hesabındaki yeşil skorun, ayrılan champion'dan değil, koltuk kullanımı ve yakın tarihli temastan geldiğini görür.",
+      "Net elde tutmayı yüzde 102, brüt elde tutmayı yüzde 87 olarak hesaplar. Yani yüzde 13'lük kayıp, genişleme eklenince net rakamda görünmez hâle gelir.",
+      "D hesabındaki on bir ticket'ın tek bir hataya ait olduğunu görüp destek ve mühendisliğe gönderir, böylece haftası yenilemelerde kalır.",
+      "C'yi birinci, B'yi ikinci sıraya koyar, yeni bütçe sahibine bir çağrıyla ve B için sayılı bir boyutlandırma teklifiyle bitirir."
+    ],
+    "model": "Haftamı C ve B'ye ayırırım. C, 120.000 euroyla en büyük yenileme, 70 gün içinde ve champion'ı mayısta ayrıldı. Yeşil olması, 300 koltuğun 290'ının kullanılması ve üç gün önceki bir temastan geliyor. Bu, ekibin hâlâ çalıştığını söyler, ama sözleşmeyi imzalayan kişinin değeri hâlâ gördüğünü söylemez. Onlara ilk yazacağım cümle şu olur: Ekibiniz 300 koltuğun 290'ını kullanıyor. Yenilemeye geçmeden önce bu yıl bizden neye ihtiyaç duyduğunuzu duymak isterim. B'ye bugün de telefon açarım, çünkü 25 gün sonra yenileniyor ve 150 koltuğun yalnızca 60'ı kullanılıyor. Koltuk başına 400 euroyla 80 koltuğa inmeyi teklif ederim, bu da 32.000 euro eder. Bu 28.000 euroluk bir daralma demek, ama kayıp 60.000 euronun tamamına mal olurdu. A, E ve F standart bir temas alır. D'nin 14 ticket'ı var ama 11'i tek bir hata, bu yüzden takvimime değil, ticket sayısıyla destek ve mühendisliğe gider. Rakamlar şöyle: 90 günde 288.000 euro yenileniyor ve bunun 180.000 eurosu, yani yüzde 62,5'i B ve C'de. Net elde tutma yüzde 102, brüt elde tutma yüzde 87. Her yıl başlangıç gelirinin yüzde 13'ünü kaybediyoruz ve genişleme bunu örtüyor.",
+    "trap": "Birçok aday haftasını D hesabına harcar, çünkü en çok ticket ve en düşük skor onda. Ama ticket'ların çoğu mühendisliğin düzeltmesi gereken tek bir hata, yenilemeler ise kimse masada değilken kapanır."
+  },
+  "proof": [
+    "Tek bir hesap için yenileme planı: risk sinyali, yeni temas, teklif ve sonuç, korunan ya da kaybedilen gelirle birlikte.",
+    "Kurduğun ya da ayarladığın bir sağlık modeli: kullandığın sinyaller, test ettiğin hesaplar ve modelin yanıldığı durumlar.",
+    "Beş slayta indirilmiş bir QBR sunumu: sağlanan değer sayılarla, açık risk ve müşterinin kabul ettiği hedefler."
+  ],
+  "ai": {
+    "helps": "AI, hesapları yenileme tarihine ve gelire göre sıralamakta, kullanım verisinden ilk QBR taslağını çıkarmakta ve uzun bir ticket yazışmasını kısa bir zaman çizelgesine çevirmekte iyidir. Bir görüşmeden önce saatlerce okumayı azaltır.",
+    "breaks": "Kullanımı değer sayar, girişleri yüksek diye bir hesabın güvende olduğunu söyler ve olmayan özellikleri vaat eden sıcak e-postalar yazar. Champion'ın geçen hafta ayrıldığını bilemez.",
+    "prompt": "Yenilemeden önce bir hesap planını inceleyen kıdemli bir müşteri başarısı lideri gibi davran.\n\nBağlam: [ürün] ürününü [müşteri türü] müşterilere yıllık sözleşmeyle, koltuk başına [fiyat] karşılığında satıyoruz. Bu hesap [koltuk sayısı] koltuk için [tutar] ödüyor ve bunların [sayı] tanesi aktif. Champion [rol ve hâlâ çalışıyor mu]. Son temas [tarih ve kanal]. Açık ticket'lar: [sayı ve konular]. Yenileme tarihi [tarih].\n\nBunu sırayla yap:\n1. Bu yenileme için en önemli üç gerçeği ve nedenlerini yaz.\n2. Bu verinin bize söyleyemediği şeyleri listele, örneğin bütçe sahibi değeri görüyor mu.\n3. Gelecek hafta için her biri bir sorumluyla iki ilk adım öner.\n4. Bütçe sahibine söylemem gereken ilk cümleyi yaz.\n\nBir sayı eksikse bana sor. Müşteri alıntısı ya da kıyas değeri uydurma.",
+    "check": [
+      "Koltuk kullanımını ve yenileme riskini elle yeniden hesapla, cevapla karşılaştır.",
+      "Bu gerçeklerden hangisi yanlış çıksa planın değişeceğini sor, sonra görüşmeden önce o gerçeği CRM'de kontrol et.",
+      "Bütçe sahibine söyleyeceğin ilk cümleyi sesli oku. Bir satış konuşmasına benziyorsa kendin yeniden yaz."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Yenilemeyi kim imzalıyor ve bu kişi ürünü hiç kullandı mı?",
+      "why": "Cevap, ekibin alıcıyı mı yoksa yalnızca her gün giriş yapan kullanıcıları mı tanıdığını gösterir."
+    },
+    {
+      "q": "Sağlık skoru nasıl hesaplanıyor ve en son kim değiştirdi?",
+      "why": "Kimsenin açıklayamadığı bir skor incelemede savunulur ama karar almak için hiç kullanılmaz."
+    },
+    {
+      "q": "Champion ayrıldıktan sonra bir hesaba ne oluyor?",
+      "why": "Süreç, şirketin bu riske bir planı olup olmadığını ya da bunu fark etmeyi insanlara bırakıp bırakmadığını gösterir."
+    }
+  ],
+  "plan": [
+    "1. gün: Bir gün boyunca ücretli bir yazılım ürününü yeni müşteri olarak kullan. Kendini yardım görmüş hissettiğin, takılı kaldığın ve neredeyse ödemeyi bırakacağın her anı yaz.",
+    "2. gün: Bu sayfadaki vakayı süre tutarak çöz. Sonra altı hesabı model cevaba bakmadan yeniden sırala.",
+    "3. gün: Kendi işinden iki hikâye yaz: tuttuğun bir hesap ve kaybettiğin bir hesap. Her birinde gördüğün sinyal ve onu gördüğün tarih olsun.",
+    "4. gün: Uydurma bir hesap için bir sayfalık yenileme planı yaz: risk, bütçe sahibi, teklif ve bir sonraki tarih.",
+    "5. gün: Üç soruyu her biri 90 saniye sürecek şekilde sesli cevapla, kendini kaydet ve bir müşterinin umursamayacağı her cümleyi çıkar."
+  ],
+  "own": {
+    "line": "Ödeme yapan müşterilerin ürünü kullanmasını sağlar, böylece yenilerler, büyürler ve sessizce ayrılmazlar.",
+    "take": [
+      { "skill": "İlk otuz gün planı", "use": "Kendi ürününün yeni bir müşterisinin ilk otuz günde ne yapması gerektiğini yaz, yedinci günde ilk adımı atıp atmadığını kontrol et." },
+      { "skill": "Kullanım düştüğünde önce bak", "use": "Müşterin kullanımı geçen aya göre çok düştüğünde, onu aramadan önce kayıtlara ve son üç mesaja bak." },
+      { "skill": "Yenilemeden doksan gün önce", "use": "Her yenilemeden doksan gün önce müşterinin neye para verdiğini, şimdi neyi kullandığını ve ayrılırsa neyi kaybedeceğini yaz." }
+    ],
+    "gap": "Bu iş zaten var olan bir ürün, bir destek ekibi ve sözleşmeyle belirlenen yenileme tarihleriyle çalışır. İlk satışı kazanmayı ya da fiyatı koymayı öğretmez.",
+    "business": ["niche-software", "local-websites"],
+    "first": "Kendi ürününü en son kullanan üç kişiye e-posta yaz ve tek bir soru sor: bu hafta ürünle ne yaptılar ve neler engel oldu?"
+  },
+  "sources": [
+    {
+      "title": "Customer Health Assessment and Management, GitLab Handbook",
+      "url": "https://handbook.gitlab.com/handbook/customer-success/csm/health-score-triage/",
+      "evidence": "The champion / sponsor left, changed responsibility, or became unresponsive.",
+      "why": "Gerçek bir ekibin bir hesabı kırmızı, sarı ya da yeşil nasıl derecelendirdiğini ve kaybedilen bir sponsorun neden adlandırılmış bir risk olduğunu gösterir."
+    },
+    {
+      "title": "Customer Health Scoring, GitLab Handbook",
+      "url": "https://handbook.gitlab.com/handbook/customer-success/customer-health-scoring/",
+      "evidence": "understanding the customer’s relative health of GitLab adoption and engagement",
+      "why": "Ağırlıkları olan herkese açık bir sağlık modeli. Kendi modelini tasarlamadan önce satır satır eleştirebilirsin."
+    },
+    {
+      "title": "SaaS Metrics 2.0, David Skok",
+      "url": "https://forentrepreneurs.com/saas-metrics-2/",
+      "evidence": "The big driver for this was lowering the MRR Churn rate from 3.5% to 1.5%",
+      "why": "Müşteri kaybındaki küçük bir değişikliğin müşteri değerini nasıl değiştirdiğini gösterir. Başarı ekibinin hareket ettirdiği sayı budur."
+    }
+  ]
+}

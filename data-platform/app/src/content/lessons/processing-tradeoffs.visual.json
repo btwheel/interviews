@@ -1,0 +1,86 @@
+{
+  "why": {
+    "problem": "If daily reports run on the main database, they compete with order writes. A long scan over all trades can slow down the trades users place.",
+    "fix": "Use the store that fits each question. A replica or a warehouse runs the reports. A stream gives seconds-fresh checks. Orders stay fast.",
+    "useWhen": [
+      "Choosing a store for a report, a fraud check or a balance read",
+      "Deciding if a pipeline needs streaming or a daily batch",
+      "Explaining trade-offs in a data platform design review"
+    ]
+  },
+  "picture": {
+    "title": "How trade data reaches the reports",
+    "steps": [
+      {
+        "label": "PostgreSQL trades",
+        "note": "Source of truth. Short writes that never wait for analytics.",
+        "icon": "db"
+      },
+      {
+        "label": "Debezium WAL reader",
+        "note": "Reads the database write log, not the trades table.",
+        "icon": "stream"
+      },
+      {
+        "label": "Kafka trade events",
+        "note": "Change events are sent to a topic.",
+        "icon": "queue"
+      },
+      {
+        "label": "Stream aggregator",
+        "note": "Keeps daily state per instrument and sends closed windows.",
+        "icon": "gear"
+      },
+      {
+        "label": "Warehouse daily mart",
+        "note": "Raw rows are loaded, then a curated daily mart is built.",
+        "icon": "file"
+      },
+      {
+        "label": "BI and reports",
+        "note": "History comes from the mart, today from the stream.",
+        "icon": "chart"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A row store is like one folder per customer",
+    "text": "A columnar store is like one drawer per field. A question about one field opens only that drawer, so you read less. The analogy breaks down because a column compresses well: its neighbouring values are similar, which a drawer of mixed papers is not.",
+    "icon": "file"
+  },
+  "cheat": [
+    {
+      "q": "Why is a sum over a billion rows fast in a warehouse but slow in PostgreSQL?",
+      "a": "A columnar store reads only the amount column, compressed, in vectorized batches. A row store reads every column of every row, one tuple at a time."
+    },
+    {
+      "q": "How do you choose between OLTP, OLAP and streaming for a query?",
+      "a": "Start from the freshness and correctness needs. Then pick the cheapest system that meets them, and name the cost driver you accept."
+    },
+    {
+      "q": "Is your streaming pipeline exactly-once?",
+      "a": "Say at-least-once. Retries and rebalances cause duplicates. Make the consumer idempotent, so the effect is effectively-once."
+    },
+    {
+      "q": "When is streaming worth its cost?",
+      "a": "Only when the answer loses value within seconds. Micro-batch fits a few minutes, and a daily batch fits hours. Streaming needs always-on compute and state."
+    },
+    {
+      "q": "Why can you not add up distinct counts per instrument for a daily total?",
+      "a": "A user who trades two instruments is counted twice. Compute the daily total with its own distinct count over the day."
+    },
+    {
+      "q": "How do you define a daily metric for a local business?",
+      "a": "Define one business time zone, such as Europe/Istanbul, and use it in every version. A UTC day boundary moves late-night trades to the wrong day."
+    },
+    {
+      "q": "Lambda or Kappa?",
+      "a": "Lambda keeps two code paths, batch and speed. Kappa has one streaming path and replays an append-only log to reprocess history."
+    },
+    {
+      "q": "How do you re-run a warehouse load safely?",
+      "a": "Rebuild one day partition in one transaction, with a delete and an insert. A retry gives the same result. An append-only job duplicates rows."
+    }
+  ],
+  "remember": "Start from how fresh the answer must be, then pick the cheapest system that meets it."
+}

@@ -1,0 +1,101 @@
+{
+  "oneLine": "TypeScript yapıyı derleme zamanında kontrol eder ve çalışma zamanında tüm tipleri siler; bu yüzden dışarıdan gelen veriye hâlâ kontrol gerekir.",
+  "know": [
+    "Uyumluluk yapısaldır: bir değer, üyeleri uyduğunda tipe uyar; bildirilen adı eşleşse de eşleşmese de.",
+    "Daraltma, derleyicinin anladığı kontrollerle yapılır; mesela typeof ya da bir discriminant.",
+    "unknown kullanmadan önce daraltılmalıdır; any ise kontrolleri kapatır.",
+    "Tipler çalışma zamanında kaybolur; bu yüzden bir sunucu cevabının bir parse adımına ihtiyacı vardır."
+  ],
+  "learn": [
+    "Sonlu bir state kümesini discriminated union olarak modelle ve switch'i never ile bitir.",
+    "Veriyi ağ ya da depolama sınırında bir kez doğrula.",
+    "Bir as cast'i bir type guard ya da düzeltilmiş bir tip ile değiştir.",
+    "Yeni projelerde noUncheckedIndexedAccess'i aç.",
+    "Sonlu kümeler için düz string yerine literal union kullan."
+  ],
+  "why": {
+    "problem": "API tipi kullanıcının her zaman var olduğunu söylüyor, ama sunucu silinmiş bir kullanıcı için null gönderiyor. UI user.name'i okur ve production'da çöker.",
+    "fix": "Cevap sınırda bir schema kontrolünden geçer ve tip bu kontrolden gelir. Derleyici sonra null durumunu zorunlu kılar; böylece UI render etmeden önce onu ele alır.",
+    "useWhen": [
+      "Bir API'nin cevabını tiplemek",
+      "as ile bir cast'i gözden geçirmek",
+      "Bir component'te bir state machine modellemek",
+      "Strict derleyici flag'lerini açmak"
+    ]
+  },
+  "flow": {
+    "title": "Derleyicinin bildiği şey",
+    "steps": [
+      {
+        "label": "Bildir",
+        "note": "Bir tip, kodun beklediğini söyler, gelenin ne olduğunu değil",
+        "icon": "code"
+      },
+      {
+        "label": "Sınır kontrolü",
+        "note": "Bir schema ya da guard, gelen verinin tiple eşleştiğini kanıtlar",
+        "icon": "check"
+      },
+      {
+        "label": "Daralt",
+        "note": "Bir typeof, in ya da discriminant kontrolü, bloğun içindeki union'ı küçültür",
+        "icon": "branch"
+      },
+      {
+        "label": "Tümünü kapsa",
+        "note": "Bir durum eksikse never ataması derlenmez",
+        "icon": "alert"
+      },
+      {
+        "label": "Sil",
+        "note": "Tüm tipler kaldırılır, bu yüzden JavaScript hiçbir kontrol olmadan çalışır",
+        "icon": "app"
+      }
+    ]
+  },
+  "remember": "Tipler derleme zamanında kodun varsayımlarını kanıtlar, doğrulanmış bir sınır ise çalışma zamanında veriyi kanıtlar.",
+  "cheat": [
+    {
+      "q": "any ile unknown arasındaki fark nedir?",
+      "a": "İkisi de her değeri kabul eder. any, o değer ve ona dokunan her şey için kontrolü kapatır, bu yüzden hatalar sessizce yayılır. unknown'u kullanmadan önce daraltmak zorundasın; böylece derleyici neyin ne olduğunu kanıtlamanı ister. Bir sınırda unknown kullanır ve bir guard ile daraltırım."
+    },
+    {
+      "q": "Discriminated union ne zaman yardımcı olur ve never ne yapar?",
+      "a": "Discriminated union, bir değeri birkaç durumdan birinde modeller ve literal property'si üzerindeki bir switch onu daraltır. Default branch'te değeri never'a atamak, bir durum eksikse derlenmez. Yeni bir durum eklendiğinde, onu ele alması gereken her yer görünür."
+    },
+    {
+      "q": "Bir as tip assertion neden işleri daha kötü yapar?",
+      "a": "Bir as cast, derleyiciye bana güvenmesini söyler; bu yüzden uyuşmazlığı yakalayacak kontrol kaybolur. Hata daha sonra, sebebinden uzakta ortaya çıkar. Cast'i şekli kontrol eden bir guard ile değiştiririm ya da tipi düzeltirim."
+    },
+    {
+      "q": "Tip doğru olsa bile çalışma zamanı verisi neden doğrulanmalı?",
+      "a": "Bir tip derleme zamanı iddiasıdır ve program çalıştığında silinir. Ağ, dosya ya da form verisinin çalışma zamanında tipi yoktur; bu yüzden iddia yanlış olabilir. Bir schema ya da guard değeri sınırda bir kez kontrol eder ve kodun geri kalanı ona güvenir."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "TypeScript Exhaustive Switch: How discriminated unions make your job easier!",
+      "url": "https://www.youtube.com/watch?v=CG3_Y9T03J4",
+      "source": "Andrew Burgess",
+      "why": "Yukarıdaki akıştaki desen olan, discriminated union üzerinde kapsayıcı bir switch gösterir.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Narrowing",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "source": "TypeScript Handbook",
+      "why": "Derleyicinin union'ları typeof, in ve discriminant ile nasıl daralttığı. Bu modüldeki switch deseni için oku.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "TypeScript 4.9 release notes",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+      "source": "TypeScript",
+      "why": "satisfies'ı ekleyen sürüm, örnekleriyle. Operatörün tam davranışını görmek için oku.",
+      "level": "deeper"
+    }
+  ]
+}

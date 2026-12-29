@@ -1,0 +1,183 @@
+{
+  "id": "stream-stops",
+  "kind": "debug",
+  "title": "Yanıt garip karakterlere bölünen cevap",
+  "level": "senior",
+  "minutes": 25,
+  "from": "Lena, kıdemli mühendis",
+  "modules": [
+    "llm-interfaces",
+    "browser-network"
+  ],
+  "brief": "Kullanıcılar bir yanıtın yalnızca son kelimelerini görüyor, bazı harfler garip karakter olarak çıkıyor ve Durdur düğmesi hiçbir şey yapmıyor. Aşağıdaki hook akışı okuyor. Nedenleri bul, sonra akışın ihtiyaç duyduğu ayrıştırıcıyı yaz.",
+  "files": [
+    {
+      "path": "useAnswer.ts",
+      "lang": "ts",
+      "code": [
+        "import { useState } from 'react'",
+        "",
+        "export function useAnswer() {",
+        "  const [text, setText] = useState('')",
+        "  const [busy, setBusy] = useState(false)",
+        "",
+        "  async function ask(question: string) {",
+        "    setText('')",
+        "    setBusy(true)",
+        "    const response = await fetch('/api/answer', {",
+        "      method: 'POST',",
+        "      headers: { 'content-type': 'application/json' },",
+        "      body: JSON.stringify({ question }),",
+        "    })",
+        "    const reader = response.body!.getReader()",
+        "    for (;;) {",
+        "      const { done, value } = await reader.read()",
+        "      if (done) break",
+        "      const piece = new TextDecoder().decode(value)",
+        "      const delta = JSON.parse(piece.replace(/^data: /, '')).delta",
+        "      setText(text + delta)",
+        "    }",
+        "    setBusy(false)",
+        "  }",
+        "",
+        "  function stop() {",
+        "    setBusy(false)",
+        "  }",
+        "",
+        "  return { text, busy, ask, stop }",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "choose",
+      "say": "Düzeltmeden önce: bozuk metnin bir bölünmüş karakterden kaynaklandığını hangi kanıt doğrular?",
+      "options": [
+        {
+          "text": "Bozuk yanıtları, onları yazan model sürümüyle karşılaştır",
+          "verdict": "bad",
+          "why": "Model sürümü, baytların tarayıcıya nasıl ulaştığını değiştirmez. Karşılaştırma nedeni gösteremez."
+        },
+        {
+          "text": "Bir bozuk yanıtın ham baytlarını kaydet ve bir karakterin ortasında biten bir parça ara",
+          "verdict": "best",
+          "why": "Bir parça bir karakterin ilk baytlarıyla bitiyor ve sonraki parça geri kalanıyla başlıyorsa neden kanıtlanmış olur."
+        },
+        {
+          "text": "Yanıt uç noktasında sunucu loglarında hata ara",
+          "verdict": "bad",
+          "why": "Sunucu geçerli metin gönderiyor, hasar tarayıcıda oluşuyor. Sunucu hataları bunu gösteremez."
+        },
+        {
+          "text": "Tarayıcıda yavaş bir bağlantıyı tekrar oynat ve bozuk kelimelerin görünüp görünmediğine bak",
+          "verdict": "ok",
+          "why": "Semptomu yeniden üretir, bu iyi. Ama hangi baytların bölündüğünü göstermez, bu yüzden ham logdan daha zayıftır."
+        }
+      ]
+    },
+    {
+      "type": "find",
+      "say": "Şimdi hook. Engelleyeceğin ya da sorgulayacağın her satırı işaretle ve çalıştığında kullanıcının ne gördüğünü söyle.",
+      "issues": [
+        {
+          "file": "useAnswer.ts",
+          "at": "const piece = new TextDecoder().decode(value)",
+          "severity": "major",
+          "title": "İki okuma arasında bölünen karakter bozar",
+          "why": "Bir okuma, birden fazla baytlı bir karakterin ortasında bitebilir; aksan işaretli bir harf ya da emoji gibi. Her okuma için yeni bir decoder iki yarıyı birleştiremez, kullanıcı yerine geçen karakterler görür.",
+          "fix": "Döngüden önce bir `TextDecoder` oluştur ve her okumada `decode(value, { stream: true })` çağır."
+        },
+        {
+          "file": "useAnswer.ts",
+          "at": "const delta = JSON.parse(",
+          "severity": "blocker",
+          "title": "Bir okuma tam bir olay sayılıyor",
+          "why": "Sunucu `data:` olayları gönderir ve bir okuma bir olayın yarısını ya da iki olayı birden taşıyabilir. Bu durumda `JSON.parse` hata fırlatır, döngü okumayı durdurur ve `busy` açık kalır.",
+          "fix": "Metni bir tamponda tut ve bir olayı yalnızca boş bir satır onu bitirdiğinde işle. Sonraki okuma kalanı sürdürür."
+        },
+        {
+          "file": "useAnswer.ts",
+          "at": "setText(text + delta)",
+          "severity": "major",
+          "title": "Her güncelleme eski bir metin kopyası yazıyor",
+          "why": "`text`, `ask` oluşturulduğunda, yanıt hâlâ boşken yapılan render'dan okunur. Her güncelleme bu eski değeri artı yeni parçayı yazar; bu yüzden kutu yalnızca son parçayı gösterir.",
+          "fix": "Fonksiyonel biçimi kullan: `setText((current) => current + delta)`."
+        },
+        {
+          "file": "useAnswer.ts",
+          "at": "function stop() {",
+          "severity": "blocker",
+          "title": "Durdur, hiçbir şeyin okumadığı bir bayrağı değiştiriyor",
+          "why": "`stop`, `busy`'yi false yapar ama döngü bunu hiç kontrol etmez. İstek çalışmaya devam eder, model üretmeye devam edebilir ve kimsenin okumadığı metin için ödeme yapabilirsin.",
+          "fix": "`ask` içinde bir `AbortController` oluştur, sinyalini `fetch`'e ver ve `stop`'tan `abort()` çağır."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "say": "Metni sırayla alan ayrıştırıcıyı yaz. Her olayın metnini boş satırı geldiğinde bir kez yayınla ve kalanı tut.",
+      "file": "sse.ts",
+      "exports": [
+        "createParser"
+      ],
+      "starter": [
+        "export function createParser(onEvent: (text: string) => void) {",
+        "  return function push(chunk: string) {",
+        "    if (chunk.startsWith('data: ')) onEvent(chunk.slice(6).replace(/\\n\\n$/, ''))",
+        "  }",
+        "}"
+      ],
+      "solution": [
+        "export function createParser(onEvent: (text: string) => void) {",
+        "  let buffer = ''",
+        "  return function push(chunk: string) {",
+        "    buffer += chunk",
+        "    let end = buffer.indexOf('\\n\\n')",
+        "    while (end !== -1) {",
+        "      const event = buffer.slice(0, end)",
+        "      buffer = buffer.slice(end + 2)",
+        "      if (event.startsWith('data: ')) onEvent(event.slice(6))",
+        "      end = buffer.indexOf('\\n\\n')",
+        "    }",
+        "  }",
+        "}"
+      ],
+      "tests": [
+        {
+          "name": "İki okumaya bölünen bir olay birleştirilir",
+          "code": "const out = []; const push = createParser((t) => out.push(t)); push('data: hel'); push('lo\\n\\n'); eq(out, ['hello'])"
+        },
+        {
+          "name": "Tek okumadaki iki olay ikisi de yayınlanır",
+          "code": "const out = []; const push = createParser((t) => out.push(t)); push('data: a\\n\\ndata: b\\n\\n'); eq(out, ['a', 'b'])"
+        },
+        {
+          "name": "İki okumaya bölünen boş satır yine olayı bitirir",
+          "code": "const out = []; const push = createParser((t) => out.push(t)); push('data: a\\n'); eq(out, []); push('\\ndata: b\\n\\n'); eq(out, ['a', 'b'])"
+        }
+      ],
+      "hints": [
+        "Henüz bitmemiş metni tut ve bir sonraki okumayla birleştir.",
+        "Boş satırı yalnızca yeni parçada değil, tüm tamponda ara."
+      ],
+      "note": "Ağdan gelen bir okuma bir mesaj değildir. Bir olayın bittiğini yalnızca boş satır söyler ve bu herhangi bir okumada gelebilir."
+    },
+    {
+      "type": "answer",
+      "say": "Akış bir yanıtın ortasında başarısız oluyor. Kullanıcı ne görmeli ve ekibe ne söylersin?",
+      "points": [
+        "Gösterilmiş kısmı tutar ve yanıtın erken durduğunu söyler",
+        "Soruyu koruyan net bir yeniden dene seçeneği sunar",
+        "Bitmemiş olanın bitmiş gibi görünmediğini söyler",
+        "Hook'ta neyin değiştiğini ve neyin hâlâ açık olduğunu söyler",
+        "Ekibin hâlâ kontrol etmesi gereken tek şeyi adlandırır"
+      ],
+      "model": "Kullanıcı gelen metni tutar, yanıtın erken durduğuna dair net bir not görür ve soruyu koruyan bir Tekrar dene düğmesi vardır. Hiçbir şey bitmiş gibi görünmemeli. Ekip için: hook artık tek bir decoder ile çözümleme yapıyor ve yalnızca tam olayları işliyor; Durdur gerçekten isteği iptal ediyor. Açık nokta, kesintiden sonra sunucunun üretilen kısım için ücret alıp almadığı; bunu müşterilere bir şey söylemeden önce sağlayıcıyla kontrol edeceğiz."
+    }
+  ],
+  "debrief": {
+    "strong": "Kod değiştirmeden önce ham baytlarla bölünen karakteri kanıtlar, sonra decoder'ı, olay sınırını, kapanışı ve iptali bu sırayla düzeltir.",
+    "weak": "Decoder'ı kanıt olmadan hata olarak adlandırır, yalnızca görünen semptomu düzeltir ya da Durdur'u yalnızca bir arayüz bayrağı olarak bırakır."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "oneLine": "A cache trades freshness for speed, so decide how stale each key may be and which write removes it.",
+  "know": [
+    "A cached value is a copy, so it can be stale.",
+    "A TTL limits how long a wrong value lasts, but it does not remove it on write.",
+    "Many misses on one hot key hit the database together."
+  ],
+  "learn": [
+    "Delete the key on write instead of setting the new value.",
+    "Let one caller load a missing key while others wait for it.",
+    "Add jitter to TTLs so keys loaded together do not expire together.",
+    "Write down the staleness each key may have."
+  ],
+  "why": {
+    "problem": "A product price changes, but the page shows the old price for five minutes. A reader had loaded the old row before the write committed, and its slow set stored that value.",
+    "fix": "The writer commits, then deletes the key. The next read misses and loads the committed price. A short TTL caps any leftover window, and a load guard keeps the database calm.",
+    "useWhen": [
+      "Read-heavy product or catalogue pages",
+      "Expensive computed results shared by many users",
+      "Public responses served from a CDN edge",
+      "Deciding whether a balance may be cached at all"
+    ]
+  },
+  "flow": {
+    "title": "Cache-aside read and write",
+    "steps": [
+      {
+        "label": "Read the cache",
+        "note": "Look up the key before touching the database",
+        "icon": "cache"
+      },
+      {
+        "label": "Miss: load once",
+        "note": "One caller loads the row, and the others wait for its result",
+        "icon": "lock"
+      },
+      {
+        "label": "Store with a TTL",
+        "note": "Set the value with a jittered expiry, so keys do not expire together",
+        "icon": "clock"
+      },
+      {
+        "label": "Commit the write",
+        "note": "The source is updated and committed before the cache is touched",
+        "icon": "db"
+      },
+      {
+        "label": "Delete the key",
+        "note": "The next read misses and reloads the committed value",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Cache a value only after you know how stale it may be, and remove it on every write that changes it.",
+  "cheat": [
+    {
+      "q": "Why delete the key on write instead of setting the new value?",
+      "a": "Two writers that both set a key can leave the older value in place, so I delete instead. The next reader then loads the committed value. A slow reader can still store an old value after a write, so a short TTL bounds that window."
+    },
+    {
+      "q": "How do you stop a stampede when a hot key expires?",
+      "a": "I let one caller load the value while others wait for its result, using single-flight in one process and a short-lived lock in the shared cache across instances. I also jitter the TTL so keys loaded together do not expire together. The database then sees one query, not hundreds."
+    },
+    {
+      "q": "Can you cache a user's bank balance?",
+      "a": "Only with a stated bound, and usually not at all. A balance must never be stale for a write the user just made, so the correctness requirement comes first. If I cache it, I make the TTL tiny, invalidate on every transaction, and never mark the response public."
+    },
+    {
+      "q": "What do Cache-Control private and Vary do?",
+      "a": "private means a shared cache must not store the response, so only the user's own browser keeps it. no-store forbids any storage at all. Vary names the request headers that change the response, so a cache keeps a separate copy for each value of those headers."
+    },
+    {
+      "q": "Your database fails right after a deploy. What is the likely cause?",
+      "a": "The restart emptied the cache, so the whole working set missed at once and every request reached the database. I check the hit rate first. Then I warm the top keys before traffic arrives, cap concurrent misses, and keep a fallback for the early minutes."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Cache-Control Headers: Browser Caching Explained",
+      "url": "https://www.youtube.com/watch?v=Leack-toB4c",
+      "source": "DebugBear",
+      "why": "The Cache-Control header on its own, for the browser side of this module.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "HTTP caching",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "source": "MDN",
+      "why": "A clear guide to Cache-Control, validators and Vary, with examples of each header.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Key eviction",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "source": "Redis docs",
+      "why": "The eviction policies a Redis server can use, and when each one removes keys.",
+      "level": "deeper"
+    }
+  ]
+}

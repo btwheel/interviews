@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "Bir component'i props ve state'in fonksiyonu olarak okuyabilir, her liste öğesinin state'ini verisiyle tutabilir ve yayına girmeden önce bir render tuzağını fark edersin.",
+    "know": [
+      "JSX, fonksiyon çağrılarına derlenir; bu yüzden `<Badge label=\"New\" />`, `Badge`'e tek bir props nesnesi geçiren bir çağrıya dönüşür.",
+      "Bir `const`'a atanan fonksiyon o adı alır; bu yüzden `const Badge = () => ...` React DevTools'ta anonim bir component yerine `Badge` olarak görünür.",
+      "`{count && <Alert />}`, count sıfır olduğunda `0` metnini render eder; çünkü React sayıları render eder. `count > 0 &&` ya da bir ternary kullan.",
+      "Bir çocuk kendi props'unu değiştiremez. `onSelect` gibi bir callback prop'unu çağırır ve state'in sahibi olan parent neyin değişeceğine karar verir.",
+      "Stabil bir `key` olmadan React liste öğelerini konumlarıyla eşleştirir; bu yüzden en üste bir öğe eklemek, her öğenin state'ini bir alt satıra kaydırır."
+    ],
+    "task": "Bir todo listesi her satırı `key={index}` ile render eder ve her satırın kendi checkbox state'i vardır. Kullanıcı ikinci öğeyi işaretler, sonra birinci öğeyi siler. Onay işareti artık farklı bir todo'da görünür.",
+    "strong": "Önce key'i kontrol ederim. `key={index}` ile React her checkbox'ın state'ini todo ile değil konumuyla tutar. Silmeden sonra, konum 2'deki state artık oraya gelen todo'ya aittir. Key'i zaten veride olan todo id'siyle değiştiririm; böylece state öğeyi takip eder. Bir id yoksa, her render'da değil, öğe eklendiğinde bir kez üretirim; çünkü her render'da yeni bir id her satırı yeniden mount eder. Sonra adımları tekrarlarım: ikinci öğeyi işaretle, birinci öğeyi sil ve onay işaretinin orijinal todo'da kaldığını doğrula. Konsoldaki tekrarlanan key uyarısını da temizlerim.",
+    "trap": "Listeyi yeni bir component ile değiştirmek ya da checkbox state'ini parent'a taşımak; hangi state'in hangi öğeye ait olduğunu belirleyen key'i değiştirmeden."
+  },
+  "mid": {
+    "bar": "Sık değişen state ile seyrek değişen state'i ayırır, kullanıcı girdisini koruyan bir form deseni seçer ve bir memo ya da bir re-render'ın maliyetini gösterebilirsin.",
+    "know": [
+      "`useReducer`, güncelleme mantığını saf bir `(state, action) => newState` fonksiyonuna taşır; böylece her geçiş component render edilmeden test edilebilir.",
+      "React 19'da `ref`, function component'lerde sıradan bir prop'tur; bu yüzden yeni kodda `forwardRef` gerekmez ve bir ref callback'i bir cleanup fonksiyonu döndürebilir.",
+      "`useActionState(action, initialState)`, `[state, formAction, isPending]` döndürür ve action önceki state'i alır; böylece sunucu hatası ekstra state değişkeni olmadan forma ulaşır.",
+      "`useOptimistic(state, updateFn)`, iyimser değeri yalnızca action beklemedeyken gösterir. Action bittiğinde React gerçek state'i gösterir; böylece başarısız bir action görünümü kendiliğinden geri alır.",
+      "`React.memo`, her prop'u `Object.is` ile karşılaştırır; bu yüzden bir parent o prop'u memoize etmezse, prop olarak geçirilen satır içi bir nesne ya da arrow fonksiyon memo'yu bozar."
+    ],
+    "task": "Bir profil formu bir React 19 server action'a gönderiliyor. Sunucu, kullanıcı adı alındığı için 422 döndürüyor. Kullanıcı yazdığı diğer alanları korumalı ve mesaj kullanıcı adı alanının yanında durmalı.",
+    "strong": "Forma `useActionState` koyarım. Action, gönderilen değerleri ve sunucudan gelen alan hatasını döndürür; böylece state ikisini de taşır ve input'lar bu state'ten `defaultValue` alır, yani yazılan değerler cevaptan sonra kalır. Mesajı `aria-describedby` ile kullanıcı adına bağlarım ve input'ta `aria-invalid` ayarlarım. `isPending`, gönder düğmesini devre dışı bırakır; böylece ikinci bir tıklama formu yeniden gönderemez. Sunucu cevabını bir `useEffect`'e kopyalamam, çünkü action state onu zaten tutuyor. Testte, alınmış bir ad gönderir ve diğer alanların değerlerini koruduğunu ve mesajın bir kez göründüğünü kontrol ederim.",
+    "trap": "Her girdiyi `useState` içinde saklamak ve sunucu cevabını bir `useEffect` ile state'e kopyalamak; bu, fazladan bir render ekler ve bir kare boyunca bayat değerleri gösterir."
+  },
+  "senior": {
+    "bar": "Hangi state'in tutarlı kalması gerektiğini, render maliyetinin nerede durduğunu ve bir context, memo ya da transition'ın neyi değiştirdiğini, öncesi ve sonrası sayılarla gösterirsin.",
+    "know": [
+      "`useSyncExternalStore(subscribe, getSnapshot)`, her render'da `getSnapshot`'ı çağırır ve store değişmediği sürece aynı değeri döndürmelidir; çünkü her çağrıda yeni bir nesne React'i sonsuz şekilde yeniden render ettirir.",
+      "`use(promise)`, promise sonuçlanana kadar component'i askıya alır ve promise bir kez oluşturulup önbelleğe alınmalıdır; çünkü her render'da yeni bir promise sonsuza kadar askıda kalmaya yol açar.",
+      "`startTransition`, bir güncellemeyi acil olmayan olarak işaretler. Daha yeni bir acil güncelleme önce gelirse React o render'ı atabilir; bu yüzden transition içindeki iş tekrar edilmeye güvenli olmalıdır.",
+      "Bir hydration uyuşmazlığından sonra React 18 ve sonrası, en yakın Suspense boundary'sini istemcide yeniden render eder; yani tek bir uyuşmazlık o boundary'nin tüm sunucu HTML'ini atabilir.",
+      "Profiler'ın `onRender` callback'i, commit edilen her ağaç için `actualDuration` bildirir; böylece bir context değişikliği öncesi ve sonrası bir sayıyla karşılaştırılabilir."
+    ],
+    "task": "Bir checkout sayfası, adres alanındaki her tuş vuruşunda tüm sepet ağacını yeniden render ediyor. Tek bir `CartContext`, sepet öğelerini, adresi, kargo seçeneklerini ve setter'ları tutuyor. On dört component bunu okuyor ve Profiler tuş vuruşu başına 38 ms gösteriyor.",
+    "strong": "Önce adres state'ini adres formuna taşırım, çünkü onu yalnızca o form okur. Cart context'i yalnızca sepetin ihtiyacı olanı tutar ve onu bir state context'i ile bir actions context'ine bölerim; böylece yalnızca dispatch eden component'ler sepet öğeleri değiştiğinde yeniden render olmaz. Her provider değerini memoize ederim ve `dispatch`'i stabil olan `useReducer`'ı kullanırım; böylece actions context hiç değişmez. Sonra aynı tuş vuruşunu Profiler ile kaydeder ve sepet alt ağacı için `actualDuration` değerlerini karşılaştırırım. Değişikliği yalnızca sepet alt ağacı render olmayı bırakırsa ve tuş vuruşunun maliyeti düşerse tutarım. Bu kanıt olmadan on dört component'in hepsini `memo` ile sarmam.",
+    "trap": "Provider her render'da yeni bir değer nesnesi oluştururken her consumer'ı `memo` ve `useMemo` ile sarmak; maliyet kalır ve kod daha okunmaz hâle gelir."
+  },
+  "questions": [
+    {
+      "q": "Bir React component ne döndürür ve adını küçük harfle yazarsan ne olur?",
+      "level": "junior",
+      "listening": "Adayın bir component'in element döndüren bir fonksiyon olduğunu ve büyük harfin JSX'in bir component'i bir element'ten ayırma yolu olduğunu bilmesi.",
+      "answer": "Bir component, JSX gibi element döndüren ya da gösterecek bir şey olmadığında null döndüren bir fonksiyondur. React bu fonksiyonu bir props nesnesiyle çağırır ve geri dönen şeyi render eder. Büyük harf önemlidir, çünkü JSX karar vermek için ilk karaktere bakar. `<badge />` gibi küçük harfli bir etiket, `badge` adında yerleşik bir HTML elementi olarak ele alınır; tarayıcı bunu tanımaz ve React fonksiyonumu hiç çağırmaz. Çıktı, stilsiz ve mantıksız bilinmeyen bir element olur. Hiçbir şey render etmeyen bir component gördüğümde önce adını, sonra geçirilen props'u, sonra dönüş değerini kontrol ederim. Ayrıca konsola bakarım, çünkü React genelde bilinmeyen bir element için uyarı verir.",
+      "followups": [
+        "null döndürmek, boş bir fragment döndürmekten nasıl farklı davranır?",
+        "Beklenmeyen bir elementi hangi component'in render ettiğini nasıl bulursun?"
+      ],
+      "redflags": [
+        "Küçük harfli adların yalnızca bir stil tercihi olduğunu söyler",
+        "Bir component'in bir string döndürmesi gerektiğini düşünür"
+      ]
+    },
+    {
+      "q": "Bir takım arkadaşı bir store'u useSyncExternalStore ile sarıyor, ama getSnapshot her çağrıda yeni bir nesne döndürüyor. Ne olur ve bunu nasıl kontrol edersin?",
+      "level": "senior",
+      "listening": "Aday snapshot sözleşmesini bilir, semptomu adlandırabilir ve düzeltmeyi tekrarlanabilir bir şekilde kanıtlar.",
+      "answer": "React, render sırasında getSnapshot'ı çağırır ve sonucu önceki değerle karşılaştırır. Her seferinde yeni bir nesne bir değişiklik gibi görünür; bu yüzden React başka bir render ister ve yeni snapshot yine yeni görünür. Sonuç bir döngüdür ve React, getSnapshot sonucunun önbelleğe alınması gerektiğini bildirir. Bunu geliştirme modunda doğrularım, çünkü hata konsolda görünür; sonra store'u, veri gerçekten değişene kadar getSnapshot'ın aynı referansı döndürecek şekilde düzeltirim. Düzeltme, her güncellemede store'un değiştirdiği saklanan bir nesne olabilir. Değişiklik olmadan getSnapshot'ı iki kez çağıran ve iki sonucun aynı referans olduğunu kontrol eden bir test eklerim.",
+      "followups": [
+        "React referansları karşılaştıran başka nerelerde var ve bu props için ne anlama gelir?",
+        "Durumundan bir dizi türetmesi gereken bir store'u nasıl ele alırsın?"
+      ],
+      "redflags": [
+        "Döngünün memo ile çözülebilecek bir performans sorunu olduğunu söyler",
+        "Bu sözleşmede aynı referansın ne anlama geldiğini söyleyemez"
+      ]
+    }
+  ]
+}

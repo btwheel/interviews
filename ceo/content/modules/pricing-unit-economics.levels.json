@@ -1,0 +1,56 @@
+{
+  "junior": {
+    "bar": "You know what one sale leaves you after its costs, and how many sales cover your month.",
+    "know": [
+      "Write down every cost that comes with one more sale, including fees and your own time, before you set a price.",
+      "Count monthly fixed costs separately. Break-even is those costs divided by what each sale leaves.",
+      "A low price that fills your week with work you cannot charge for can end your business.",
+      "Ask a buyer what they pay today to solve the problem. That is a better anchor than your wish."
+    ],
+    "task": "A haircut costs you 6 euros in supplies and fees, you charge 25 euros, and monthly fixed costs are 1,900 euros. How many cuts cover the month?",
+    "strong": "Each cut leaves 19 euros. Fixed costs of 1,900 divided by 19 is 100 cuts a month, which is about 25 a week. I check whether I can really do that with opening hours and demand. My own pay should be part of the fixed costs, or the number is too low. If 25 a week is not realistic, I change price, costs or the offer.",
+    "trap": "Using 25 euros as income per cut and forgetting that 6 euros leaves with each one."
+  },
+  "mid": {
+    "bar": "You measure payback and churn by group, set price rules and run one price test at a time.",
+    "know": [
+      "Compare cohorts by start month, so that a change in churn is not hidden by new sign-ups.",
+      "Payback longer than your runway means growth itself will use up the cash.",
+      "Change one thing in a price test, such as the amount or the package, so that you know what worked.",
+      "Support cost per customer can turn a profitable large account into a losing one."
+    ],
+    "task": "Ads cost 6,000 a month and bring 15 customers at 40 contribution each. Churn is 8 percent a month. Judge the channel.",
+    "strong": "Acquisition cost is 400, payback is 10 months. Churn of 8 percent means a stay of about 12.5 months, so lifetime value is about 500, a ratio of only 1.25. The channel barely returns the money before people leave. I check churn for ad customers separately, then either fix the reason they leave or stop the channel and test another with a limit.",
+    "trap": "Seeing payback under a year and calling it fine, without noticing that many leave before then."
+  },
+  "senior": {
+    "bar": "You shape the price system across segments, tie pay plans to margin and decide which revenue to refuse.",
+    "know": [
+      "A price model changes behaviour of customers and sellers, so check what each one is rewarded for.",
+      "Usage pricing links revenue to customers' volume, which makes forecasts and lender talks harder.",
+      "A segment with high revenue and low contribution can starve the segments that carry the company.",
+      "Legal limits on price changes, contracts and consumer notice differ by country, so check before you announce."
+    ],
+    "task": "You plan to move from seat pricing to usage pricing because AI lets customers do the same work with fewer seats.",
+    "strong": "I model revenue and contribution per customer group under both models with real usage, including heavy users whose cost rises. I see who would pay much more or less, and cap the change for existing customers in year one. I change the sales pay plan so it does not push low use deals. I test with new customers first. I set a signal, such as renewal in the affected group, and say what we would reverse.",
+    "trap": "Switching everyone at once because competitors did, without seeing which customers pay more and leave."
+  },
+  "questions": [
+    {
+      "q": "What happens to profit if you lower your price by 10 percent?",
+      "level": "junior",
+      "listening": "You see that margin falls more than price.",
+      "answer": "It falls by more than 10 percent. If I sell at 50 and serving costs 10, I keep 40. At 45 I keep 35, which is 12.5 percent less on each sale. To earn the same total I need about 14 percent more customers. I would only do it if I believed that many more would buy and that I could serve them. In a small business the extra customers also mean extra work, so I count whether my week can take them. A lower price is easy to announce and hard to reverse, so I would try a package or a smaller offer before cutting the main price.",
+      "followups": ["How many customers do you need now?", "When is a lower price right?"],
+      "redflags": ["Says profit falls by 10 percent", "Lowers price to feel busy"]
+    },
+    {
+      "q": "Your finance lead reports a lifetime value to acquisition ratio of 5. Do you spend more?",
+      "level": "senior",
+      "listening": "You question the inputs and look at cash timing.",
+      "answer": "Not yet. I ask what churn it assumes and over how many months we measured it, whether value uses contribution or revenue, and whether acquisition cost includes salaries. Then I ask how long payback takes and whether cash can carry it. A high ratio from six months of churn data can be pure hope. I also expect cost per customer to rise as we spend more, because the easiest buyers come first. So I increase spend in steps with a limit, watch payback per step and stop when it passes our limit. The trade-off is that slow steps may let a rival move faster, and I accept that with cash at risk.",
+      "followups": ["Which input do you trust least?", "What is your stop rule?"],
+      "redflags": ["Doubles the budget on the ratio alone", "Does not ask how churn was measured"]
+    }
+  ]
+}

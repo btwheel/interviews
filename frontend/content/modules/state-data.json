@@ -1,0 +1,237 @@
+{
+  "id": "state-data",
+  "summary": "Local, URL, server and global state; server-state caching, optimistic updates with rollback, race conditions, pagination, forms and normalisation.",
+  "signal": "You name where each piece of state lives before you write code. You describe the failure path of a write and the order in which responses can arrive.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Server state is a cache of data the backend owns, and it needs keys, freshness and invalidation.",
+      "A stale-while-revalidate read returns the cached value at once and refetches in the background.",
+      "An optimistic update needs a snapshot of the old value, so the failure path can restore it.",
+      "Two requests can finish out of order, so a late response must be ignored when a newer request has started.",
+      "Cursor pagination stays stable when items are inserted, while offset pagination can repeat or skip rows."
+    ],
+    "explain": [
+      "Why a copy of server data in local state goes stale, and how to initialise a form once without copying it forever.",
+      "When an optimistic update is worth its rollback code, and when a pessimistic update is the safer choice.",
+      "How a normalised store keeps one entity in one place, and why references use ids.",
+      "How to ignore stale responses with an AbortController or by comparing the request key."
+    ],
+    "lookup": [
+      "The exact cache configuration options of a specific server-state library.",
+      "The default retry and refetch timing in each library.",
+      "The full API of a form library, including its field registration rules.",
+      "The database indexes needed for each cursor query."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Thinking about server state",
+      "why": "Most data bugs come from treating a remote copy as local state. A short article on the difference makes the cache model clear.",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/overview",
+      "source": "TanStack Query"
+    },
+    {
+      "topic": "Optimistic updates",
+      "why": "Optimistic updates look simple and fail in subtle ways. The rollback and reconciliation rules are the part interviewers test.",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+      "source": "TanStack Query"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "server state",
+      "meaning": "Data owned by the backend, which the client caches and can see go stale.",
+      "say": "The product list is server state, so I cache it by query and invalidate it after a write."
+    },
+    {
+      "term": "URL state",
+      "meaning": "State kept in the address, so a user can share, refresh or go back to it.",
+      "say": "The active filters live in the query string, so a shared link opens the same results."
+    },
+    {
+      "term": "stale-while-revalidate",
+      "meaning": "A cache policy that returns the stored value at once and refreshes it in the background.",
+      "say": "The list appears from cache immediately, and a background fetch updates it when the response arrives."
+    },
+    {
+      "term": "invalidation",
+      "meaning": "Marking cached data as out of date, so the next read fetches a fresh copy.",
+      "say": "After the save succeeds, I invalidate the product key, so the list refetches once."
+    },
+    {
+      "term": "optimistic update",
+      "meaning": "Showing the expected result before the server confirms it, with a rollback if it fails.",
+      "say": "The like button updates at once, and it reverts with a message if the request fails."
+    },
+    {
+      "term": "rollback",
+      "meaning": "Restoring the value that was in place before an optimistic change.",
+      "say": "On error I restore the snapshot I took before the change, so the list shows the saved state."
+    },
+    {
+      "term": "race condition",
+      "meaning": "A bug where the result depends on the order in which asynchronous operations finish.",
+      "say": "The search had a race condition, so an old response overwrote the newer query's results."
+    },
+    {
+      "term": "cursor pagination",
+      "meaning": "Loading the next page from a position marker, such as the id of the last item seen.",
+      "say": "I use a cursor, so new items at the top do not shift the second page."
+    },
+    {
+      "term": "normalisation",
+      "meaning": "Storing each entity once by id and referring to it by that id from lists and other entities.",
+      "say": "The product is stored once by id, so an edit in the detail view updates the list too."
+    },
+    {
+      "term": "controlled form",
+      "meaning": "A form whose input values are held in state and passed back to the inputs on every change.",
+      "say": "The form is controlled, so I can validate each field as the user types."
+    }
+  ],
+  "ai": {
+    "scenario": "A user can mark an order as shipped from a list. After the change, the list sometimes shows the old status, and when the request fails the item still looks shipped. You want a design that fixes both.",
+    "context": [
+      "The current handler that sends the change and how it updates the list",
+      "The query or cache key that the list reads from",
+      "The API endpoint and what the server returns on success and on failure",
+      "Whether the list uses pagination and how the cursor or page is stored"
+    ],
+    "weak": "Marking an order as shipped is buggy. Fix it.",
+    "strong": "Act as a senior engineer who reviews client data flows. Describe the flow before you write code.\n\nContext: a list shows orders from a paginated endpoint. A button marks one order as shipped by sending a PATCH request. The list is read from a cache keyed by the page. After a successful PATCH, the list sometimes still shows the old status. After a failed PATCH, the item still shows as shipped. The handler, the cache key and the endpoint response are pasted below.\n\nTasks:\n1. Name the state that is server state, and the state that is local. Quote the line that mixes them.\n2. Describe the order of events for a successful and a failed PATCH, and where the stale status comes from.\n3. Propose an update that is optimistic, keeps a snapshot, rolls back on failure and invalidates the page key on success. Show the code.\n4. Say how a slow earlier list response is kept from overwriting the newer one.\n\nConstraints: no new dependency and the existing endpoint stays unchanged.\nOutput: a short section for each task, and the code in one block.",
+    "why": [
+      "Asking for the server and local state split forces the model to name the design problem first.",
+      "Asking for the order of events makes the cause of the stale status visible.",
+      "Listing each part of the optimistic update, including the snapshot and rollback, prevents an update with no failure path.",
+      "The race question tests the case that most generated code ignores."
+    ],
+    "checks": [
+      "Did you say which state is server state and which is local?",
+      "Did you paste the handler, the cache key and the response?",
+      "Did you ask for the success and the failure path separately?",
+      "Did you ask for a snapshot and a rollback?",
+      "Did you ask how late responses are ignored?",
+      "Did you keep the endpoint unchanged?"
+    ],
+    "verify": [
+      "Make the PATCH fail on purpose with a mock, and confirm the item returns to its previous status.",
+      "Delay the list response in the network panel, change the page, and confirm the newer page remains on screen.",
+      "Check that the page key is invalidated once after a successful PATCH, not on every render.",
+      "Run the same flow on a slow connection and check that the status updates within one round trip."
+    ],
+    "human": [
+      "Which status change must wait for the server, such as a refund, which is a business decision.",
+      "What the user sees while a failed change is being corrected.",
+      "Whether the endpoint should return the updated item, which is a backend contract decision."
+    ]
+  },
+  "find": [
+    {
+      "need": "How a cache key and invalidation work in a server-state library",
+      "how": "Read the overview of the library, then trace one query and one mutation through its documentation.",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/overview",
+      "source": "TanStack Query"
+    },
+    {
+      "need": "What an optimistic update should show and when it should not",
+      "how": "Read the guide on optimistic updates, then list the actions in your app that should stay pessimistic.",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+      "source": "TanStack Query"
+    },
+    {
+      "need": "How to cancel a request that is no longer needed",
+      "how": "Read the AbortController page, and use its signal in a search that starts a new request on each change.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Where should a filter setting for a product list live?",
+      "level": "junior",
+      "listening": "You choose the state location by who needs it and whether it must be shared.",
+      "answer": "The filter should live in the URL. A user may want to share the link, refresh the page or use the back button, and all three work when the filter is in the query string. The list data itself is server state, cached by the filter values as part of its key. Keeping the filter in component state would lose it on refresh and make the list impossible to link to. The trade-off is that URL state is strings, so I parse and validate the values when I read them. I keep only values that the user should be able to share in the URL, and I leave purely visual details such as an open menu in local state.",
+      "followups": [
+        "How do you validate a filter value read from the URL?",
+        "Which state would you keep out of the URL?"
+      ],
+      "redflags": [
+        "Stores the filter in a global store for convenience",
+        "Cannot say why a refresh should keep the filter"
+      ]
+    },
+    {
+      "q": "How do you make a save feel instant without showing wrong data after a failure?",
+      "level": "mid",
+      "listening": "You design the failure path, not just the happy path.",
+      "answer": "I use an optimistic update. Before I send the request, I take a snapshot of the cached value, apply the change to the cache and render it. When the server answers successfully, I replace the entry with the server's version, which may differ in fields the client did not compute. When the request fails, I restore the snapshot and show an error that says the save did not happen. I also invalidate the list key after success, so the next read matches the server. The trade-off is rollback code and a short wrong state while the request is in flight. I use this only for frequent, low-risk actions, and I keep payments and irreversible changes pessimistic.",
+      "followups": [
+        "What do you do if two optimistic updates to the same item overlap?",
+        "Why invalidate after success when the answer already holds the new value?"
+      ],
+      "redflags": [
+        "Updates the UI and never restores it on failure",
+        "Uses optimistic updates for payments"
+      ]
+    },
+    {
+      "q": "Two search requests are in flight and the older one finishes last. How do you keep the newer result?",
+      "level": "senior",
+      "listening": "You design for out-of-order responses and do not assume they arrive in order.",
+      "answer": "I make the older response irrelevant before it arrives. The simplest way is to abort the previous request when a new query starts, so its promise rejects and its result is never written. A second safeguard is to store the query with each response and compare it with the current query before setting state. That protects against responses that cannot be aborted, such as a request already past the network. The trade-off is an extra abort path to handle and a slightly larger state object. The check must sit at the point where state is written, because a check in the request function does not see later changes. I test this by delaying the first request in the network panel and confirming that the second result stays on screen.",
+      "followups": [
+        "Why does aborting not always stop the server work?",
+        "Where would you put the query comparison in a component?"
+      ],
+      "redflags": [
+        "Relies on requests always finishing in order",
+        "Adds a longer debounce instead of handling the race"
+      ]
+    },
+    {
+      "q": "When is cursor pagination better than offset pagination?",
+      "level": "mid",
+      "listening": "You relate the choice to how the data changes while the user reads.",
+      "answer": "Cursor pagination is better when the list changes while people read it, because a cursor marks a position in the data rather than a row count. With offset, a new item inserted above the current page shifts every row down, so the next page repeats one row the user has already seen. Offset is simpler and lets users jump to page forty, which a cursor cannot do directly. I choose cursor for feeds and activity lists, and offset for small, stable tables where a page number is useful. The trade-off is that a cursor needs a stable sort key, and the backend must support it. I also de-duplicate by id on the client as a second safeguard.",
+      "followups": [
+        "What makes a good cursor key?",
+        "How would you show a total count with cursor pagination?"
+      ],
+      "redflags": [
+        "Says offset pagination is always wrong",
+        "Does not know that a cursor needs a stable order"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "TanStack Query overview",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/overview",
+      "source": "TanStack",
+      "why": "A clear model of server-state caching, keys and invalidation."
+    },
+    {
+      "kind": "docs",
+      "title": "Optimistic updates",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+      "source": "TanStack Query",
+      "why": "Shows the snapshot, rollback and invalidation steps for an optimistic change, with code."
+    },
+    {
+      "kind": "docs",
+      "title": "AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "source": "MDN",
+      "why": "The reference for cancelling requests that are no longer needed."
+    },
+    {
+      "kind": "docs",
+      "title": "URLSearchParams",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams",
+      "source": "MDN",
+      "why": "The standard API for reading and writing URL state safely."
+    }
+  ]
+}

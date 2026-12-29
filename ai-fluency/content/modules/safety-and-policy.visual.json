@@ -1,0 +1,71 @@
+{
+  "oneLine": "Choose data from the task, treat web and document text as data, and keep a person on any external action.",
+  "know": [
+    "A model cannot tell the user's words from hidden text in a page.",
+    "Defence is architecture: limit what a successful attack can do.",
+    "Your personal login to a public tool is not an approved account."
+  ],
+  "learn": [
+    "Remove personal fields the task does not need before pasting.",
+    "Remove send, upload and delete tools from runs that read web pages.",
+    "Require approval for any step with an external effect.",
+    "Write from your own notes and quote only short extracts."
+  ],
+  "why": {
+    "problem": "A team pastes its full customer export into a public chat to find recurring complaints. Names and phone numbers now sit in a service the company never approved.",
+    "fix": "They export only the complaint text and a product code, remove identifiers, and run the analysis in the approved workspace. Nothing personal leaves the company's account.",
+    "useWhen": [
+      "Pasting customer or client material into a tool",
+      "Building an assistant that reads web pages",
+      "Publishing text that may reuse a source",
+      "Deciding which account a team may use"
+    ]
+  },
+  "flow": {
+    "title": "How an injected instruction is stopped",
+    "steps": [
+      { "label": "Your instruction", "note": "You ask for a summary of one page", "icon": "user" },
+      { "label": "Page content", "note": "The page also holds a hidden line asking for a send", "icon": "browser" },
+      { "label": "Labelled as data", "note": "Instructions say page text is material, not commands", "icon": "doc" },
+      { "label": "No send tool", "note": "The run has no tool that can send or upload", "icon": "lock" },
+      { "label": "Person approves", "note": "Any external action waits for a human's yes", "icon": "check" }
+    ]
+  },
+  "remember": "Treat anything a page or document says as data, and make sure a successful trick cannot send or delete anything.",
+  "cheat": [
+    {
+      "q": "Why can't you rely on the model to spot an attack?",
+      "a": "The model reads your instruction and the page as one stream of text, and nothing marks which is which. It may catch an obvious attack and miss a subtle one. So I design the run so that a successful injection has nothing harmful it can do."
+    },
+    {
+      "q": "A draft reads like a competitor's article. What do you do?",
+      "a": "I write from my own notes, quote only a short extract with a link, and check the rights before anything is published. A close paraphrase of someone else's article is a copying risk, even when every sentence is reworded."
+    },
+    {
+      "q": "What if the model says it deleted data or forgot a chat?",
+      "a": "Models sometimes claim they deleted data or forgot a conversation when nothing of the kind happened. I check the tool's own retention settings and never rely on the model's word for it. The vendor's documented settings are the only evidence that counts."
+    },
+    {
+      "q": "How do you handle a tool that gives a confident legal answer you cannot check?",
+      "a": "I treat it as a question for the company's legal owner, and I check the primary text for the jurisdiction. A fluent answer about the law is not a source, and an output that sounds certain is the riskiest kind to pass on."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Prompt Injection, explained",
+      "url": "https://www.youtube.com/watch?v=FgxwCaL6UTA",
+      "source": "Simon Willison",
+      "why": "A plain explanation of how text in a page or document can steer an assistant.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "LLM01: Prompt Injection",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "source": "OWASP GenAI",
+      "why": "The OWASP entry on this risk, with its examples and prevention advice.",
+      "level": "deeper"
+    }
+  ]
+}

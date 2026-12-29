@@ -1,0 +1,84 @@
+{
+  "id": "food-craft",
+  "title": "Küçük gıda ya da el yapımı işi",
+  "line": "Bir gıda ya da el yapımı ürünü iyi yap, ofis işini mutfağın arkasında yapay zekâya bırak.",
+  "sell": "Ellerinle yaptığın bir şey: bir sos, kafeler için hamur işi, seramik, mum, mobilya tamiri. Alıcı bir komşu, bir kafe ya da pazar ziyaretçisi; yüz yüze tanıdığı bir insandan kalite istiyor. Fabrika malının tekdüzeliğini sen ortadan kaldırırsın ve içindekinin hesabını verirsin.",
+  "now": "Üretimin kendisi pek değişmedi. Etrafındaki ofis işi değişti: yapay zekâ senin kontrol etmen için etiket ve içindekiler listesi taslağı hazırlıyor. Alım fişlerinden reçeteyi maliyetlendiriyor, siparişlerden üretimi planlıyor ve bir kafeye mesajı yazıyor. Bu sana akşamlarını geri veriyor. Ama tatmaz, kokusunu almaz, bir çatlağı görmez ve alerjen konusunda hiçbir zaman son söz olmamalıdır.",
+  "fit": {
+    "good": [
+      "İnsanlar zaten senin ürettiğini almak istiyor ve bunu defalarca yaptın.",
+      "Temiz ve ayrı bir alan tutabilir, orada ne yaptığını yazabilirsin.",
+      "Yorgun bir günde bile aynı şeyi aynı standartta tekrarlamaktan hoşlanıyorsun."
+    ],
+    "bad": [
+      "Hobin rahatlatıcı kalsın istiyorsun; siparişler ve son tarihler bunu değiştirecek.",
+      "Ürünün, henüz karşılayamadığın lisanslı bir mutfak ya da test gerektiriyor."
+    ]
+  },
+  "money": {
+    "how": "Kazancın, satış fiyatından malzeme ya da ambalaj, tezgâh ya da komisyon ücretleri, fire, yakıt ve kendi saatlerin çıkınca kalan tutar. Fireyi dürüstçe say. Dükkânlara toptan satış birim başına daha az kazandırır ama satış zamanını azaltır.",
+    "first": "Bir kafeden ya da bir pazar gününden tek parti bir sipariş, ya da beş hane."
+  },
+  "test": {
+    "do": [
+      "Yaşadığın yerde hangi kayıt ve gıda kurallarının geçerli olduğunu, bir şey satmadan önce kontrol et.",
+      "Bir parti yap ve her malzemeyi, ağırlığı, süreyi ve sıcaklığı yaparken yaz.",
+      "Partiyi alım fişlerinden maliyetlendir; ambalaj, fire ve kendi saatlik ücretin için bir saati de ekle.",
+      "Partiyi bir kafe sahibine ya da pazara götür ve sor: bunu bu fiyata haftalık sipariş eder misin, neyin değişmesi gerekir?",
+      "Partiyi açık bir içindekiler ve alerjen listesiyle sat, gelen yorumları yaz."
+    ],
+    "pass": "Biri tekrar sipariş verir ya da emeğini karşılayan bir fiyattan sabit haftalık bir miktar ister.",
+    "stop": "Saatlerini karşılayan fiyat, insanların ödeyeceğinden yüksek çıkar ya da bunu tutarlı biçimde yapamazsın."
+  },
+  "steps": [
+    { "title": "İlk ücretli partiler", "do": "Önce seni tanıyan insanlara küçük partiler sat, sonra bir pazar günü tezgâh aç. Her partinin notunu tut.", "ai": "Notlarını bir reçete tablosuna çevirir ve etiket metnini taslak olarak hazırlar.", "you": "Her partiyi tadar ve etikettaki her alerjeni reçeteyle karşılaştırırsın." },
+    { "title": "Kayıt ol ve izlenebilir ol", "do": "İşi kaydettir, hijyen rutinini yaz ve her partiye bir numara ver.", "ai": "İşi anlatmana göre rutini ve parti kaydını taslak olarak hazırlar.", "you": "Kimse bakmazken rutine uyarsın ve bir partiyi malzemelerine kadar izleyebilirsin." },
+    { "title": "Reçeteyi ve maliyeti düzelt", "do": "Malzemeleri tart, çıkan miktarı kaydet ve tedarikçi fiyat artırınca yeniden fiyatlandır.", "ai": "Maliyet tablosunu günceller ve kârı hangi malzemenin değiştirdiğini gösterir.", "you": "Daha düşük kâr, daha yüksek fiyat ya da farklı bir tedarikçi arasında seçim yaparsın." },
+    { "title": "Düzenli bir alıcı bul", "do": "Bir kafeye ya da dükkâna, yazılı fiyat, miktar ve bildirim süresiyle haftalık teslimat teklif et.", "ai": "Teklifi ve yeniden sipariş hatırlatmasını taslak olarak hazırlar.", "you": "Alıcıyla görüşür ve teslimat gününü tutarsın." },
+    { "title": "Üretimi planla", "do": "Haftayı siparişlere ve stoka göre planla. İyi yapabileceğin en büyük miktarı belirle.", "ai": "Siparişlerden bir üretim ve alışveriş listesi çıkarır.", "you": "Liste ellerinin kaldırabileceğinden büyük olduğunda hayır dersin." },
+    { "title": "Daha büyük bir alana geç", "do": "Talep aylarca düzenli kalınca paylaşımlı bir mutfak ya da atölye kirala ve yardımcı al.", "ai": "Kira tekliflerini karşılaştırır ve bunları ödemek için gereken satışı hesaplar.", "you": "Yeni üreticiyi eğitir ve ilk partilerini tadarsın." }
+  ],
+  "trust": [
+    { "title": "İçindekilerin tamamını yaz", "how": "İçindekileri ve alerjenleri tezgâhta ve çevrimiçi, sade bir dille göster. Aynı ekipmanda fındık ya da süt işlenip işlenmediğini belirt." },
+    { "title": "İşi görmelerine izin ver", "how": "Bir kafe alıcısını mutfağa ya da tezgâha davet et ya da gerçek alanın ve gerçek partinin fotoğraflarını göster." },
+    { "title": "Kötü partinin sorumluluğunu al", "how": "O partiyi alan herkese ne olduğunu anlat, parayı iade et ve neyi değiştirdiğini yaz." }
+  ],
+  "numbers": [
+    { "name": "Birim maliyet", "how": "Tüm parti maliyetlerini, senin ücretini ve fireyi satılabilir birim sayısına böl.", "trap": "Kendi saatlerini hesaba katmazsan dolu bir sipariş defteri kârlı görünür." },
+    { "name": "Verim", "how": "Satılabilir birim sayısını, reçeteden planlanan birim sayısına böl.", "trap": "Reçetedeki verimi varsaymak; dökülen, yanan tepsileri ve kırılan parçaları gizler." },
+    { "name": "Haftalık kapasite", "how": "Gerçek boş saatlerinde standarda uyarak yapabileceğin birim sayısı.", "trap": "En iyi haftanı normal hafta sayarsan kaçırılan siparişler olur." }
+  ],
+  "words": [
+    { "term": "Allergen (alerjen)", "meaning": "Tehlikeli bir tepkiye yol açabilen ve belirtilmesi gereken içerik, örneğin fıstık ya da süt." },
+    { "term": "Batch (parti)", "meaning": "Kimliği belli ve izlenebilir tek bir üretim çalışması." },
+    { "term": "Shelf life (raf ömrü)", "meaning": "Belirtilen saklama koşullarında ürünün güvenli ve iyi kalacağı süre." },
+    { "term": "Cross-contamination (çapraz bulaşma)", "meaning": "Bir gıda ya da yüzeyden başka bir şeye kazara geçen izler." },
+    { "term": "Wholesale (toptan satış)", "meaning": "Bir dükkâna ya da kafeye, onların daha yüksek fiyatla yeniden satması için düşük birim fiyatla satış." },
+    { "term": "Consignment (komisyonla satış)", "meaning": "Bir dükkân ancak senin malın satıldığında ödeme yapar ve kalanı geri verir." },
+    { "term": "Yield (verim)", "meaning": "Tek bir partiden çıkan satılabilir birim sayısı." },
+    { "term": "Minimum order (asgari sipariş)", "meaning": "Bir teslimatın kendini ödemesi için kabul ettiğin en küçük miktar." }
+  ],
+  "risks": [
+    { "title": "Alerjen ya da hijyen hatası", "how": "Biri hastalanır ve işin biter. Erken işaret: hafızadan yazılmış bir etiket ya da atlanmış bir temizlik kaydı." },
+    { "title": "Maliyetin altında fiyat", "how": "Siparişler artar ama saat başına, işteki kazancından az kazanırsın. Erken işaret: bir birimin maliyetini bilmiyorsun." },
+    { "title": "Üretimden tükenmişlik", "how": "Her sipariş gecelerini yer. Erken işaret: daha çok hata yapıyor ve mesajlara geç dönüyorsun." },
+    { "title": "Tek alıcı satışların çoğunu alır", "how": "Kafenin sahibi değişir ve gelirin durur. Erken işaret: satışların yarısından fazlası tek bir müşteriye gidiyor." }
+  ],
+  "ai": {
+    "helps": "Reçete maliyet tablosunu güncel tutar, siparişleri alışveriş listesine çevirir, toptan teklif ve pazar paylaşımlarının taslağını hazırlar ve uzun kuralları sana sade bir dille okur. Böylece yetkiliye ne soracağını bilirsin.",
+    "breaks": "Test edilmemiş raf ömrü ve alerjen bilgilerini kesin bir tonla söyler. Başka ülkelerin kurallarını karıştırır. Tadı ya da dokuyu yargılayamaz ve üretilmiş ürün fotoğrafları senin yapmadığın bir şeyi gösterir.",
+    "prompt": "Titiz bir gıda işi danışmanı ve sert bir alıcı gibi davran. Ürünümü övme.\n\nÜrün: [ürün]. İçindekiler ve ağırlıklar: [liste]. Parti verimi: [adet]. İstediğim fiyat: [fiyat]. Nerede satıyorum: [ülke, kanal].\n\nÖnce eksik bilgileri sor. Sonra: 1. benim işçiliğimi [saatlik ücret] üzerinden, zamanım dahil, bir birim için hesapla; 2. yerel yetkiliyle doğrulamam gereken alerjen ve etiketleme sorularını listele; 3. bir kafenin neden hayır diyebileceğini adlandır; 4. bu hafta için küçük bir test öner. Hiçbir raf ömrünü ya da yasal kuralı kesin bilgi gibi yazma.",
+    "check": [
+      "Her etiketteki içerik listesini, tedarikçilerinin gerçek reçete ve ambalajıyla karşılaştır.",
+      "Kayıt ve alerjen kuralları için yerel yetkiliye ya da gıda müfettişine sor.",
+      "Bir partiyi tartıp say ve maliyet tablosuyla karşılaştır."
+    ]
+  },
+  "law": "Gıda işleri genellikle yerel bir yetkiliye kayıt olmak ve hijyen ile alerjen kurallarına uymak zorundadır; evden ya da çevrimiçi satışta da. ABD'de başlıca gıda alerjenlerinin etikette belirtilmesi gerekir. Oyuncak, kozmetik ve mum gibi el işlerinin kendi güvenlik kuralları vardır. Önce kendi ülkeni kontrol et. Çalışma materyalidir, hukuki tavsiye değildir.",
+  "jobs": ["operations-manager", "procurement-manager", "brand-manager"],
+  "sources": [
+    { "title": "GOV.UK: food business registration", "url": "https://www.gov.uk/food-business-registration", "why": "Evden ya da çevrimiçi gıda satanların da kayıt olması gereken işletme olduğunu gösterir.", "evidence": "You must register with your local authority to run a food business" },
+    { "title": "FDA: food allergies", "url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies", "why": "ABD etiketinde belirtilmesi gereken alerjenleri adlandırır.", "evidence": "The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame" },
+    { "title": "Food Standards Agency: allergen guidance", "url": "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses", "why": "Alıcılara alerjen bilgisi vermek için resmî yönerge.", "evidence": "providing allergen information and best practice for handling allergens" }
+  ]
+}

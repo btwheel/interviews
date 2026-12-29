@@ -1,0 +1,59 @@
+{
+  "junior": {
+    "bar": "You can explain what a cache hit saves, how a value goes stale, and why the cache must be treated as a copy that can be missing at any time.",
+    "know": [
+      "Hit ratio is hits divided by all reads. At a 90 percent hit ratio the source sees one read in ten, and a drop to 80 percent doubles that load.",
+      "A cache with a memory limit either evicts keys under its policy or refuses writes, so a missing key is normal and every read path must handle it.",
+      "A cache key must include every input that changes the value, such as tenant, locale and the version of the rule, or one user receives another user's value.",
+      "A cache is a copy. If you cannot rebuild a value from the source, the cache holds the only copy, and it needs backups and a different plan.",
+      "Serialising an object into a cache costs CPU and bytes on both sides, and a large value can take longer to fetch than the query it replaces."
+    ],
+    "task": "A product page reads the price from a cache with a 1-hour TTL. A shop manager says the page shows the old price for an hour after every change. The price lives in one table, and the whole page is also cached. Explain why this happens and propose a fix you can ship this week.",
+    "strong": "The TTL is the only thing that removes the value, so the old price survives until it expires, which explains the hour. I would delete the cache keys for the product in the same request, after the price transaction commits, so the next read loads the new value. The page fragment and the category listing that show the price need deleting too, so I list every key that contains the price and delete each one. I would also lower the TTL to 60 seconds as a backstop. After the change I check the hit ratio, because more deletes lower it.",
+    "trap": "Lowering the TTL and calling the problem solved, without deleting the cached copies on each price write."
+  },
+  "mid": {
+    "bar": "You choose the cache pattern for each route from its freshness need and traffic, set headers for browser, CDN and origin, and describe how a purge reaches every copy.",
+    "know": [
+      "stale-while-revalidate, defined in RFC 5861, lets a cache serve the old response while it fetches a new one, which removes most of the miss traffic for public content.",
+      "A conditional write, such as a compare-and-set or a version check in SQL, detects a value that changed after the read, so a slow reader cannot overwrite a newer value.",
+      "Negative caching keeps a not-found result for a short time, which stops a missing key from reaching the database on every request, and creating the row must purge that entry.",
+      "An ETag with If-None-Match returns 304 with no body. It saves bandwidth, but the origin still runs the request, so it does not reduce origin CPU.",
+      "Each header a CDN varies on multiplies the number of cached variants, so a Vary on a rarely used header quietly lowers the hit ratio."
+    ],
+    "task": "A public article page gets 4,000 requests per second and is edited about 20 times a day. Choose the cache headers for the browser, the CDN and the origin, and describe how an editor's change appears within 30 seconds on every edge location.",
+    "strong": "The page is the same for every reader, so it can sit on the CDN. I set the origin to send a short s-maxage for the CDN, a short max-age for the browser, and an ETag so unchanged pages return 304. For freshness, publishing calls the CDN purge for the article and its listing pages, and the purge is the primary path, not the TTL. I add stale-while-revalidate so a slow origin does not turn into a wave of misses. The browser max-age stays short, because I cannot purge a browser. I measure the time from publish to the first edge that serves the new content, and I check origin request rate after each edit.",
+    "trap": "Setting a one-day max-age on the article so the CDN is fast, then promising that edits appear at once."
+  },
+  "senior": {
+    "bar": "You protect a cache-backed service from its own failure modes: fills that reorder, metastable overload, the cost of a lock, and a cache outage that becomes a database outage.",
+    "know": [
+      "A cache fill that reads from a lagging replica can write old data after your invalidation, so a fill that follows a recent write must read the primary or carry a version.",
+      "A metastable failure starts when a cache flush pushes the database past capacity. Timeouts and retries keep it overloaded after the cache has warmed, so the exit is load shedding, not a bigger cache.",
+      "Little's law sizes a coalescing lock: 2,000 requests per second for one key at a 50 ms load keeps about 100 requests waiting at once, so the waiters need a bounded wait and a fallback.",
+      "A single scan of cold data can push the hot set out of an LRU cache. Redis allkeys-lfu keeps frequently used keys because it counts access frequency, not only recency.",
+      "The cache is also a dependency with a timeout. A cache call that waits 2 seconds before failing turns a cache outage into request latency, so its timeout must be short and its fallback budgeted."
+    ],
+    "task": "A catalog serves 30,000 reads per second through a regional cache with a 98 percent hit ratio, and a price change must reach every user within 5 seconds. Today the cache uses cache-aside with a 10-minute TTL, so some users see an old price for up to 10 minutes. Design the invalidation and fill path, and state the staleness bound you can guarantee.",
+    "strong": "At a 98 percent hit ratio, 600 reads per second still reach the database, so every fill path must be cheap and correct. I publish a price-changed event through the outbox after the commit, and each region deletes its keys when the event arrives. A fill that started before the delete could write the old price afterwards, so a fill for a recently changed key reads the primary, or it stores a version and rejects an older one. The bound is the measured delivery time of the event, not a promise, so I alert when an event is not applied in every region within 5 seconds. The 10-minute TTL stays as the backstop for a lost event.",
+    "trap": "Raising the TTL or adding a larger cache to fix database load, without checking the restart and retry behaviour that keeps the database overloaded."
+  },
+  "questions": [
+    {
+      "q": "What is a cache key, and what goes wrong when it is too small?",
+      "level": "junior",
+      "listening": "The candidate sees the key as a statement of everything the value depends on.",
+      "answer": "A cache key names one stored value. It should contain every input that changes that value: the record ID, the tenant, the language, the format version and any permission that shapes the response. If the key is too small, two different values share one entry. The reader then gets an answer built for someone else, which is worse than a slow answer, because nothing errors. I check each key by asking whether the value would change if an input changed. If it would, the input belongs in the key. A version prefix also lets the team change the format without a flush, because old keys simply stop being read.",
+      "followups": ["How do you include a permission in a key without making every entry unique per user?", "What happens to the old keys after a version bump?"],
+      "redflags": ["Uses only the record ID in a multi-tenant cache", "Treats a cache key as a display label"]
+    },
+    {
+      "q": "A cache has a 90 percent hit ratio, and the team says the database is safe because most reads are cached. What is the risk?",
+      "level": "junior",
+      "listening": "The candidate turns a ratio into a load and sees that a small drop is a large change.",
+      "answer": "At 90 percent hits, the database still receives one read in ten. If the ratio falls to 80 percent, it receives one read in five, which is double the load, even though the hit ratio moved by only ten points. The risk is in the change, not the level. A deploy that changes a key format, a restart that empties the cache, or a new route that is never cached can each move the ratio quickly. I graph the hit ratio next to database reads per second, and I alert on a fall in the ratio, not only on database CPU, because CPU rises after the damage has started.",
+      "followups": ["What would you check first if the ratio fell right after a deploy?", "Why is an alert on database CPU too late?"],
+      "redflags": ["Says a high hit ratio keeps the database safe at any load", "Ignores the cache restart case"]
+    }
+  ]
+}

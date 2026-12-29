@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You can turn a job post line into a claim, find one piece of evidence for it, and say honestly where you have none.",
+    "know": [
+      "`git log --author` and `git blame` show who changed each line and when, so you can confirm which parts of a shared project you wrote before you claim them.",
+      "A CV bullet with a number invites the question how it was measured. Write the measurement method in the same line, such as the tool and the time window, so the claim holds under questions.",
+      "A pull request description with the reason for the change is written at the time of the decision. It is a reliable source for the story you tell later, because it was not reconstructed from memory.",
+      "Frontend hiring rounds vary: a take-home, a live coding session and a system design round each test different evidence. Ask the recruiter which format the round uses before you prepare.",
+      "A portfolio project is easier to discuss when its README states the constraint that drove the design, because the interviewer can then ask about the trade-off you accepted."
+    ],
+    "task": "Your CV says you built a personal project with its own component library and tests. The post asks for ownership of a product area, and the interviewer asks what you owned in that project.",
+    "strong": "I own the decisions in that project, so I answer with them. I chose a component API that keeps styling in one token file, and I wrote the test strategy: component tests for states and one end-to-end test for the main flow. I can show the git history for those files, so the claim has evidence. I would also say what I did not own, such as the hosting setup, because a clear boundary is more credible than a broad claim. Then I name one thing I would change now, with the reason. That answer shows the ownership, the evidence and the judgement.",
+    "trap": "Saying we built it when the interviewer asks what you decided, then having no answer for the trade-offs."
+  },
+  "mid": {
+    "bar": "You write each claim with its baseline, its change and its period, and you admit a gap with a plan instead of a guess.",
+    "know": [
+      "A metric is credible when it has a baseline, a change and a period, such as: the value moved from one number to another over a stated number of weeks, measured the same way.",
+      "Ownership is checked by three questions: what did you decide, what did you build, and what did you stop. An answer that covers all three holds up under follow-up.",
+      "A take-home brief with a time limit is a signal. A submission that meets the limit and includes the requested tests shows the habit the brief asks for, and an overrun does not.",
+      "A recruiter's written answer about AI tools is a record of the rule for that round. If the rule changes later, the written answer is the evidence you can show.",
+      "A gap plan orders the work by the must-have lines that appear in the post. Nice-to-have lines come after, and only where they repeat across the posts you are targeting."
+    ],
+    "task": "A post lists 'owned a product from start to finish' and 'experience with accessibility'. Your only accessibility work is one bug fix from a QA ticket, and your ownership evidence covers one feature, not a product.",
+    "strong": "I state each gap in one plain sentence, and I do not stretch the claim. For ownership I describe the feature from the first spec to the release, with the decisions I made and the metric I moved, and I say that it was one feature of a larger product. For accessibility I name the fix and the criterion it met, then I add a small plan: a two-week audit of one flow using a keyboard and a screen reader, with the results written up. I would tell the interviewer the audit is planned, so the gap has a date and an owner, not a promise.",
+    "trap": "Turning the single bug fix into a claim about an accessibility program, which the first follow-up question will break."
+  },
+  "senior": {
+    "bar": "You tell a story where the constraint, the rejected option and your role are all clear, and you show how you close a gap for the role in weeks.",
+    "know": [
+      "A senior story names the constraint the team had, such as a release freeze or a legacy API, and the option you rejected. Interviewers test judgement in the option you did not take.",
+      "When a decision belonged to a team, state your role in one sentence: which part you wrote, which part you reviewed, and who made the final call.",
+      "Asking a hiring manager how the team enforces a performance budget or an accessibility gate reveals the working practice. That is more useful than a question about perks.",
+      "A 'what I would do differently' answer needs a changed practice with evidence, such as a lint rule added after a bug. A generic regret does not show learning.",
+      "A gap plan for a senior role has an order: close the must-have gap that appears in most posts first, then one nice-to-have that matches the team's stack."
+    ],
+    "task": "A senior frontend post asks for performance ownership, a design system and LLM product features. Your history has one design system migration and no LLM work. The interview is in four weeks.",
+    "strong": "I start with the evidence I have. The design system migration gives me a story with a constraint, a rejected option and a measured outcome, and I can tell it in ninety seconds. For performance I bring field data from that migration, with the decision I made about the shared bundle. For LLM features I do not claim experience. In four weeks I build a small streamed-answer prototype with a cancel control and a server-side limit, and I write down the decisions it forced. I tell the hiring manager what I built, what I did not do, and which part I would learn first on the job.",
+    "trap": "Describing the LLM work as experience because the team uses it, which fails at the first question about streaming and cancellation."
+  },
+  "questions": [
+    {
+      "q": "Your CV says you improved performance. What does the interviewer ask next, and how do you prepare?",
+      "level": "junior",
+      "listening": "The candidate expects the question about the metric and the method, and has the numbers and the steps ready.",
+      "answer": "The first question is usually what you measured, and how. I need the metric, such as the page's INP or load time at p75, the value before, the value after, and the period. Then the interviewer asks what I changed and why I chose that change over the others. I prepare by writing down the measurement tool, the test conditions and the one decision that moved the number. I also check the claim against my own notes or the repository history, because a number I cannot reproduce in a follow-up is worse than a smaller number I can explain. If I did not measure it, I change the claim to what I did.",
+      "followups": [
+        "What would you have done if the number had not moved?",
+        "Who else worked on that change, and what did you do?"
+      ],
+      "redflags": [
+        "Gives a number with no method",
+        "Claims the whole team's result as personal"
+      ]
+    },
+    {
+      "q": "How do you explain to a hiring manager that you lack a must-have requirement, without losing the interview?",
+      "level": "senior",
+      "listening": "The candidate states the gap plainly, shows the closest evidence, and offers a plan with a time frame.",
+      "answer": "I name the gap in one sentence, so the manager does not have to guess. Then I show the closest evidence, with its limits, and say what I would do in the first month to close the gap. A plan with a specific deliverable, such as a prototype with a cancel control and a server limit, is more credible than a promise to learn quickly. I also ask which part of the requirement matters most to the team, because the must-have may be a narrower skill than the post says. The interview goes on if I am honest about the boundary and specific about the plan, and I would rather lose a role I cannot do well than take one under false claims.",
+      "followups": [
+        "What would you ask the manager to learn how strict the requirement is?",
+        "How would you show progress before you start?"
+      ],
+      "redflags": [
+        "Claims experience to avoid the gap",
+        "Offers no plan and no time frame"
+      ]
+    }
+  ]
+}

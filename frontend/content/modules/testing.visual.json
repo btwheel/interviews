@@ -1,0 +1,101 @@
+{
+  "oneLine": "Choose each test's level from the user risk, query by role and name, and keep the suite honest enough to trust.",
+  "know": [
+    "A test claims a behaviour that a user would notice.",
+    "Role and name queries fail when a user cannot reach a control.",
+    "Mocks belong at the network boundary, so the real fetch code still runs.",
+    "A test written from the code it checks will confirm that code's bugs."
+  ],
+  "learn": [
+    "Pick the smallest level that can show the failure you fear.",
+    "Replace fixed sleeps with assertions that wait for visible results.",
+    "Give each test its own data and clean it up afterwards.",
+    "Write the expected behaviour from the requirement, then run it on the old code.",
+    "Fix or remove a flaky test in the same week."
+  ],
+  "why": {
+    "problem": "A test finds a button by its test id. A change removes the button's label, and the test still passes although a screen reader user cannot tell what the button does.",
+    "fix": "The test finds the button by role and name, so it fails when the name disappears. It also checks the visible result, such as the status message after the click.",
+    "useWhen": [
+      "Choosing a level for a new feature",
+      "Reviewing a test that uses data-testid",
+      "Fixing a flaky end-to-end test",
+      "Checking tests an assistant wrote"
+    ]
+  },
+  "flow": {
+    "title": "Choosing the level",
+    "steps": [
+      {
+        "label": "Name the risk",
+        "note": "What would hurt a user if this broke",
+        "icon": "alert"
+      },
+      {
+        "label": "Pick the level",
+        "note": "Unit for logic, component for states, browser for flows",
+        "icon": "branch"
+      },
+      {
+        "label": "Query like a user",
+        "note": "Roles and names first, so the test fails when a control is unreachable",
+        "icon": "search"
+      },
+      {
+        "label": "Mock the edge",
+        "note": "Mock the network so the component's real fetch code still runs",
+        "icon": "server"
+      },
+      {
+        "label": "Trust the red",
+        "note": "Fix or remove a flaky test quickly, so failures are believed",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Test the behaviour a user would notice, at the smallest level that can fail, and query the screen as a user does.",
+  "cheat": [
+    {
+      "q": "How do you decide between a unit, component and end-to-end test?",
+      "a": "I start from the risk: what would hurt a user if it broke. Pure logic such as price rounding gets a unit test. States, forms and keyboard behaviour get a component test with a real DOM. Flows that cross pages or depend on the real backend get a browser test."
+    },
+    {
+      "q": "How do you keep a test suite trustworthy?",
+      "a": "Each test sets its own data and cleans up. I replace fixed sleeps with assertions that wait for a visible result. A flaky test gets fixed or removed in the same week, so a red result is believed."
+    },
+    {
+      "q": "How do you test code an assistant wrote?",
+      "a": "I write the expected behaviour from the requirement before I read the generated code, then run the test against the old code to see it fail. Only after the test fails do I accept the implementation. I also check that it does not mock the component under test."
+    },
+    {
+      "q": "Why avoid data-testid as the default query?",
+      "a": "A test id proves that an element exists, not that a user can find or use it. A role and name query fails when a label disappears or a control is hidden. I use test ids only when no role or name describes the element."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Kent C. Dodds – Write tests. Not too many. Mostly integration.",
+      "url": "https://www.youtube.com/watch?v=Fha2bVoC8SE",
+      "source": "Paul Dowman's tech events and interviews",
+      "why": "The author of Testing Library on how many tests to write and at which level.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "About Queries",
+      "url": "https://testing-library.com/docs/queries/about/",
+      "source": "Testing Library",
+      "why": "Explains the query types and their priority, with roles and names first. Read it before you choose a query.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Best Practices",
+      "url": "https://playwright.dev/docs/best-practices",
+      "source": "Playwright",
+      "why": "Guidance on locators, waits and isolated tests for browser flows. Read it when a browser test is flaky.",
+      "level": "deeper"
+    }
+  ]
+}

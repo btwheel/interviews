@@ -1,0 +1,336 @@
+{
+  "id": "site-reliability-engineer",
+  "title": "Site Reliability Engineer",
+  "also": [
+    "Site reliability engineer",
+    "SRE",
+    "Reliability engineer"
+  ],
+  "line": "Keeps a service within its agreed reliability target, and turns every outage into a fix that stays fixed.",
+  "real": "They want someone who can calm a live incident, stop the damage first, and then make sure the same failure cannot come back quietly. They also want someone who can say no to a risky release with numbers.",
+  "levels": {
+    "junior": "Follows runbooks on call, acknowledges pages, and writes clear status updates. Adds alerts and dashboards for their own service, and asks before changing the production configuration of other teams.",
+    "mid": "Owns the SLOs and the alerts for a set of services. Runs incidents as commander, writes postmortems with real actions, and cuts toil from the on-call rota.",
+    "senior": "Owns reliability across many teams. Sets the error budget policy with product leaders, decides when a team freezes change, and makes sure each postmortem action has an owner and a date."
+  },
+  "rounds": [
+    {
+      "name": "Incident handling",
+      "tests": "How you lead the first 15 minutes of a live incident, what you ask first, and when you stop investigating.",
+      "prepare": "Run a tabletop exercise with a friend: a 6 percent error rate after a deploy. Write the first five messages you would send."
+    },
+    {
+      "name": "Postmortem review",
+      "tests": "How you find causes without blaming a person, and whether your action items would have prevented the incident.",
+      "prepare": "Read one public postmortem from a large service. Write the contributing causes, then the actions, and mark which action would have stopped it."
+    },
+    {
+      "name": "Reliability design",
+      "tests": "How you choose an SLO, what you alert on, and how you handle a dependency that fails.",
+      "prepare": "Write one SLO for a service you know, the query that measures it, and the alert that fires at a fast burn rate."
+    },
+    {
+      "name": "Working with product teams",
+      "tests": "How you use an error budget to say no to a feature, and how you say it without losing the team.",
+      "prepare": "Prepare one case where the budget was spent, what the product team asked for, and the trade you offered instead."
+    },
+    {
+      "name": "Executive round",
+      "tests": "Whether you can explain reliability as a business risk, with money, customers and trust in one sentence.",
+      "prepare": "Know what one hour of downtime costs your last product in lost orders, and say how you got that number and how wrong it might be."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Error budget burn",
+      "how": "Bad minutes so far, divided by the allowed bad minutes for the window. For 99.9 percent over 30 days, the window allows 43.2 minutes.",
+      "trap": "A budget that looks healthy on day one can be gone by day ten, so the burn rate matters more than the total."
+    },
+    {
+      "name": "Availability SLO",
+      "how": "Share of good requests or good minutes over the window. 99.9 percent allows 0.1 percent of requests to fail.",
+      "trap": "An SLO on the average of all endpoints hides a checkout that fails for one user in twenty."
+    },
+    {
+      "name": "Time to mitigate",
+      "how": "Minutes from the first alert to the service being back within its SLO, not to the root cause being known.",
+      "trap": "Teams that measure time to fix count the root cause, so a fast rollback looks slow and nobody rolls back."
+    },
+    {
+      "name": "Toil share",
+      "how": "Share of an engineer's week spent on manual, repeated, interrupt-driven work tied to running the service. Track it per team.",
+      "trap": "Toil that is logged as project work never shows up in the number, so the team blames its roadmap."
+    }
+  ],
+  "words": [
+    {
+      "term": "Error budget",
+      "meaning": "The allowed amount of unreliability, set by the SLO. Spend it on change, and stop change when it runs out."
+    },
+    {
+      "term": "SLI",
+      "meaning": "Service level indicator. A measured number, such as the share of successful requests, that the SLO is written on."
+    },
+    {
+      "term": "SLO",
+      "meaning": "Service level objective. The target for an SLI over a window, such as 99.9 percent over 30 days."
+    },
+    {
+      "term": "Burn rate",
+      "meaning": "How fast the error budget is being used, compared with the rate that would use it exactly by the end of the window."
+    },
+    {
+      "term": "Mitigation",
+      "meaning": "An action that stops the user impact now, such as a rollback or a traffic shift. It does not explain the cause."
+    },
+    {
+      "term": "Incident commander",
+      "meaning": "The one person who coordinates the response, makes the decisions and keeps the status updates going."
+    },
+    {
+      "term": "Postmortem",
+      "meaning": "A written review of an incident: timeline, impact, causes and actions. It is blameless, so it asks how, not who."
+    },
+    {
+      "term": "Toil",
+      "meaning": "Manual, repeated work tied to running a service that grows with its load. Automate it, or the team keeps paying."
+    },
+    {
+      "term": "Page",
+      "meaning": "An alert that wakes a person now. Every page should need a human action, or it should be a ticket."
+    },
+    {
+      "term": "Runbook",
+      "meaning": "Written steps for one known alert, with the first check and the action. It is tested before it is needed."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "An alert fires at night for a service you do not know well. What do you do in the first ten minutes?",
+      "listening": "Opens the runbook, checks user impact before the cause, and says what you will do next in writing.",
+      "answer": "I open the runbook for the alert, if there is one, and I read the first check, not the whole page. My first question is about users: is the error rate high, is the page slow, or is it one internal job that failed? The dashboard for the service answers that in a minute. If users are affected, I post a short status line in the incident channel with the time, the symptom and what I am checking next. If I do not know the service, I ask the owner team's on-call, and I do not start changing settings I do not understand. If the runbook says to restart something, I follow it exactly and watch the result for ten minutes before I call it done. If the runbook is wrong or missing, I write that down for the next person before I forget it.",
+      "followups": [
+        "The runbook step fails. What is your next move?",
+        "When do you wake the owner team up at night?"
+      ],
+      "redflag": "Starts changing configuration on a service it has never read about."
+    },
+    {
+      "level": "junior",
+      "q": "What is the difference between an alert and a page, and why does it matter?",
+      "listening": "A page needs a human now, a ticket can wait, and too many pages make people ignore them.",
+      "answer": "A page wakes a person now. A ticket is work for later, in office hours. If every small problem is a page, people learn to mute the phone, and the one real page at three in the morning gets ignored. So a page should be something that needs a human action in the next minutes, such as users losing a service they pay for. A slow disk that will fill in two days is a ticket. I look at last week's pages and ask how many needed an action. If the answer is a small number, we have a noise problem, and I fix the alert before adding new ones. I also check that each page has a runbook with a first step. A page without a clear first step is a worry, not an alarm.",
+      "followups": [
+        "How would you decide the threshold for a new alert?",
+        "What do you do with an alert that fires every night at the same time?"
+      ],
+      "redflag": "Says every alert should page, so nothing is missed."
+    },
+    {
+      "level": "junior",
+      "q": "What is a status update during an incident, and what should it contain?",
+      "listening": "Time, impact, what is being done, and when the next update comes, even with no news.",
+      "answer": "A status update tells people what they can do now, not what the team did. It has the time, the user impact in plain words, what we are doing, and when the next update will come. The last part matters most. If you say nothing for an hour, support opens a second ticket and the business asks the same question in every channel. So I post the next update time even when I have no news, and I keep to it. I avoid guesses about the cause in the public channel, because a guess repeated in a status page becomes a fact in the customer's mind. Before I close the incident, I write the last update with the time the service was back within its target, so the timeline in the postmortem matches what customers saw.",
+      "followups": [
+        "Who sends the update when you are busy fixing the problem?",
+        "The customer asks for a cause and you do not know it. What do you write?"
+      ],
+      "redflag": "Posts the cause as a guess and updates the status page only at the end."
+    },
+    {
+      "level": "mid",
+      "q": "How do you choose an SLO for a service, and what do you do when it is missed?",
+      "listening": "Starts from what users notice, measures it at the edge, and sets the response to a missed target in advance.",
+      "answer": "I start from what users notice, not from what the server reports. For a checkout, that is whether a payment completes within a few seconds, measured at the edge of the system, so a slow load balancer is counted. I pick a target the team can keep without heroics, and I check the last three months to see whether it is realistic. A target of 99.99 percent that we met only once is not a target, it is a wish. When a target is missed, the error budget policy says what happens: a freeze on risky change, a bigger share of work on reliability, or nothing, if the miss was small and the product is more valuable. That policy is agreed before the miss, with the product owner. Otherwise every miss becomes a negotiation. I review the SLO after each quarter, because a target that never gets close to being missed is probably measuring the wrong thing.",
+      "followups": [
+        "What if the team says the SLO is unfair?",
+        "How many SLIs does one service need?"
+      ],
+      "redflag": "Sets 99.99 percent because it sounds professional, without checking the history."
+    },
+    {
+      "level": "mid",
+      "q": "You are the incident commander and the team wants to dig into the root cause. What do you say?",
+      "listening": "Mitigation first, one person deciding, and a separate place for the investigation.",
+      "answer": "I say we stop the damage first. Root cause work is valuable, but users are still failing, and every minute costs budget. I ask the people who know the last change whether it can be rolled back or switched off, and I set a time to decide. If a rollback is cheap and safe, I take it, even before we understand the cause. I give the investigation to two people in a separate channel, so the main channel stays clear for the status and the decisions. I make sure one person decides, and I write each decision down with the time. When the service is back within its target, I announce it and say that the investigation continues. The cause is often a boring change in a config or a release, and the team wants it to be a clever bug. The clever bug is rarely the one that happens again.",
+      "followups": [
+        "What if the rollback is risky because of a database change?",
+        "The team wants to wait for logs that take an hour. What now?"
+      ],
+      "redflag": "Keeps the whole team in one channel debugging for an hour while users fail."
+    },
+    {
+      "level": "mid",
+      "q": "Tell me about an incident you ran or were part of. What did you change afterwards?",
+      "listening": "A real incident with minutes and impact, the process that failed, and an action with an owner and a date.",
+      "answer": "Build this answer from your own work, in this order. Start with the impact in numbers: how many users, how many minutes, which part of the service. Then the timeline, with the time of the first alert and the time the service was back, and what delayed the rollback, if one was delayed. Then the cause and the process problem. Often the cause is a change that passed review and an alert that nobody watched. Say what you did during the incident, and what you would do differently in the first five minutes. Finish with the actions: each one has an owner and a date, and at least one prevents the same class of failure, not only this one. Avoid an answer where the action is we will be more careful. Interviewers look for the one action that changes a system, not a promise.",
+      "followups": [
+        "Which action from that postmortem did you finish, and which did you drop?",
+        "How did you tell the customers what happened?"
+      ],
+      "redflag": "The action was be more careful, and nobody owned it."
+    },
+    {
+      "level": "senior",
+      "q": "How do you decide when a team must stop shipping changes because it has spent its error budget?",
+      "listening": "Agrees the rule before the miss, scopes the freeze, and keeps fixes for the cause moving.",
+      "answer": "The rule is agreed before anyone needs it. When the budget is spent, the team stops launching new features that change the service, and it spends the time on the causes of the misses. I allow changes that reduce risk, such as a fix for the failing path or a rollback plan, because a freeze that blocks the fix makes the problem worse. The freeze has a scope and an end: the team that spent the budget, and the time until the window recovers or the fix ships. I tell the product leader what the freeze costs in dates, not in principles, so the trade is clear. I also ask whether the budget was spent by one large event or by many small ones, because the answer changes the work. A single event means a specific fix. Many small events mean the design is wrong, and a freeze alone will not help.",
+      "followups": [
+        "The product leader overrules the freeze for a big customer. What do you do?",
+        "How do you handle a budget that is spent in the first week of the window?"
+      ],
+      "redflag": "Stops all change for the whole company for the rest of the month."
+    },
+    {
+      "level": "senior",
+      "q": "How do you reduce toil in an on-call team that has grown and is still doing manual work?",
+      "listening": "Measures toil, removes the most frequent cause first, and gives automation an owner and a test.",
+      "answer": "I measure first. I ask the on-call engineers to log each manual task for two weeks, with the time it took and the trigger. Then I sort by frequency and by time, and the top three usually cover most of the load. For each one I ask why it happens at all. If a disk fills up every week, the fix is a retention rule, not a faster cleanup script. Where automation is right, I write it with a dry run, an alert when it fails, and a limit on what it can change. Where it is not right yet, I write a runbook and make the step shorter. I do not automate a rare, risky step that nobody has done twice, because the automation would be tested only in the incident. I track toil share per team every month, and I celebrate the drop in pages, not the number of scripts written.",
+      "followups": [
+        "How do you keep an automation working when nobody runs it for a year?",
+        "Who owns the on-call rota when two teams share one service?"
+      ],
+      "redflag": "Writes a script for every manual step, and counts the scripts as progress."
+    },
+    {
+      "level": "senior",
+      "q": "How do you get product leaders to care about reliability before the next outage?",
+      "listening": "Turns reliability into money, customer trust and dated trade-offs that the leaders can compare.",
+      "answer": "I do not argue that reliability is important. Every leader agrees with that, and nothing changes. I bring a number they already track, such as orders per hour or sign-up completion, and I show what the last outage cost in that number. Then I show the error budget next to the roadmap: how much of the window is left, and what that means for the launch in March. I ask them to decide the trade, not to accept a principle. For example: we can launch the new flow in March, or we can fix the retry path first and launch in May. Both are valid. The leader owns the choice, and I make sure the cost of each option is written down. When they choose to spend the budget, I write that choice in the record too, so when the next outage comes, the decision is known and not a surprise.",
+      "followups": [
+        "A leader asks why you did not warn them earlier. What do you say?",
+        "How do you show the value of a reliability project that prevented nothing visible?"
+      ],
+      "redflag": "Says the product team does not understand reliability and needs a training course."
+    }
+  ],
+  "case": {
+    "title": "The 17 minute outage",
+    "minutes": 35,
+    "brief": "You are the on-call engineer for the payment service of an online travel company. The SLO is 99.9 percent availability over a 30 day window, which is about 43.2 minutes of full downtime. Earlier in this window, the service had a 9 minute full outage. The incident below happened on day 18 of 30. The times are in UTC, and the table is the timeline the incident channel recorded.",
+    "table": {
+      "head": [
+        "Time",
+        "Signal",
+        "Action"
+      ],
+      "rows": [
+        [
+          "14:02",
+          "Payment API errors at 60 percent. The SLO allows 0.1 percent.",
+          "Page sent. On-call acknowledges at 14:03."
+        ],
+        [
+          "14:06",
+          "Cache hit rate fell from 92 to 40 percent, just after the 13:55 deploy.",
+          "On-call reads the deploy diff and posts one status line."
+        ],
+        [
+          "14:09",
+          "Two engineers start to trace the cache key code for a root cause.",
+          "Incident commander asks them to pause and roll back first."
+        ],
+        [
+          "14:12",
+          "Rollback to the 13:40 release starts in the pipeline.",
+          "Rollback running. Next update at 14:20."
+        ],
+        [
+          "14:19",
+          "Error rate is back at 0.2 percent.",
+          "Incident marked mitigated. Investigation moves to a separate channel."
+        ],
+        [
+          "14:45",
+          "Root cause: the 13:55 change wrote the cache key in a new format, so almost every read missed.",
+          "Fix written and tested. Postmortem opened."
+        ]
+      ]
+    },
+    "ask": "What do you do first, and what do you tell the business about the error budget? Name the first action and the one number you would give.",
+    "points": [
+      "Says the first step is to stop the damage, here a rollback, before any root cause work.",
+      "Lines up the 13:55 deploy with the cache hit rate drop at 14:06, and rolls back on that evidence.",
+      "Weights the outage by errors: 17 minutes at 60 percent failures cost about 10.2 minutes of full downtime.",
+      "Adds the earlier 9 minutes: 19.2 of 43.2 minutes used, about 44 percent, with 24 left.",
+      "Compares the budget with the calendar: 44 percent used on day 18 of 30, so no full release freeze.",
+      "Writes the postmortem around the missing review and the missing alert, not the person who pushed."
+    ],
+    "model": "I would not look for the cause first. At 14:02 the payment API fails 60 percent of requests, and the SLO allows 0.1 percent. The first job is to stop the damage. The cache hit rate fell just after the 13:55 deploy, so I roll that release back now, and the cause goes to a separate channel. The rollback ended the incident at 14:19, after 17 minutes. Only 60 percent of requests failed, so it cost about 10.2 minutes of full downtime, not 17. The earlier outage cost 9 minutes. That makes 19.2 of 43.2 minutes, about 44 percent, on day 18 of 30. The number I give the business is 24 minutes left. I do not ask for a full freeze, because 60 percent of the window has passed and less than half of the budget is gone. But one more outage like this leaves under 14 minutes, so cache changes now go to a small share of traffic first. In the postmortem I ask why the change passed review and why no alert watched the cache hit rate, not who pushed it.",
+    "trap": "Good engineers want the root cause before they roll back, because a rollback feels like guessing. Here the rollback is cheap and reversible, and each minute before it costs budget."
+  },
+  "proof": [
+    "A postmortem you wrote or helped write, with the timeline, the impact in minutes, and the action items with owners and dates.",
+    "An SLO and its alert for one service, with the query that measures it and the burn rate that fires the page.",
+    "A runbook for one alert, tested by someone who did not write it, with the first check and the rollback step."
+  ],
+  "ai": {
+    "helps": "AI can group alerts by service, draft a status update from the timeline, and write the first version of a postmortem from the chat log. Its drafts are faster to check than to write.",
+    "breaks": "It names a cause from the last deploy without reading the diff, and it calls a rollback safe for a database change that cannot be undone. It does not know which customers are on the old path.",
+    "prompt": "You are an incident commander reviewing a live incident.\n\nContext: the service is [name], the SLO is [target] over [window]. The timeline so far, in UTC: [paste time, signal and action rows]. The last deploys: [list with times]. Budget used before this incident: [minutes].\n\nDo this in order:\n1. Name the first action that stops user impact, and say what it changes for users.\n2. Compute the minutes of budget used by this incident and the minutes left in the window.\n3. Name the signal that would tell us the mitigation worked, and the time to wait for it.\n4. List three causes that fit the timeline, and the check that separates them.\n5. Draft the status update for the business in three sentences.\n\nDo not guess a time. If a value is missing, ask me for it.",
+    "check": [
+      "Recompute the budget minutes yourself, from the start and end times in the timeline.",
+      "Check the time of each action against the log. A rollback time in the chat is not the time the rollback finished.",
+      "Ask whether the status update says what customers can do now, not only what the team did."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Tell me about the last outage you ran as commander. What did you do in the first five minutes?",
+      "why": "The answer shows whether they stop the damage first, or go straight to the cause and lose the minutes."
+    },
+    {
+      "q": "What is your SLO for the main user journey, and who agreed to it?",
+      "why": "A team with no SLO has no budget to spend, so every outage becomes an argument about priority."
+    },
+    {
+      "q": "How many pages did your on-call engineer get last week, and how many needed action?",
+      "why": "The gap between the two numbers is the noise. A team that does not measure it cannot fix it."
+    }
+  ],
+  "plan": [
+    "Day 1: Read the postmortem chapter and the error budget section of the SRE book. Write down the three things an error budget lets you decide.",
+    "Day 2: Solve the case on this page with a timer. Then recalculate the budget minutes from the timeline, without looking at the model.",
+    "Day 3: Write down one incident you were part of. Build its timeline with times, signals and actions, and mark the first action that stopped the impact.",
+    "Day 4: Explain an SLO and a burn rate to a product manager in two minutes, using one number from your own service or an example.",
+    "Day 5: Answer three questions aloud in 90 seconds each. Record them and cut every sentence that names no number, owner or decision."
+  ],
+  "own": {
+    "line": "Keeps a service inside its agreed reliability target, and turns each outage into a fix that stays fixed.",
+    "take": [
+      { "skill": "Error budget as a stop rule", "use": "Before you launch your own app update, count how many failed checkouts or crashes you accepted last month, and hold the release when that budget is spent." },
+      { "skill": "Alerts that wake someone", "use": "Set alerts for your product's few numbers that hurt customers, such as payment failures, and ignore the rest until you can act." },
+      { "skill": "Blameless incident notes", "use": "After each outage of your own site, write what happened, the timeline and one change that stops the repeat, then check that change works." }
+    ],
+    "gap": "This job works with people who already run the systems, and with budgets set by others. It does not teach you to find your first customer.",
+    "business": ["niche-software", "online-shop"],
+    "first": "Write down the uptime of your own project's website or app for last week, and set one alert for its checkout or sign-in page."
+  },
+  "sources": [
+    {
+      "title": "Managing Incidents, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/managing-incidents/",
+      "evidence": "Stop the bleeding, restore service, and preserve the evidence for root-causing.",
+      "why": "Gives the order of work in an incident: stop the damage first, then keep the evidence for the cause."
+    },
+    {
+      "title": "Embracing Risk, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/embracing-risk/",
+      "evidence": "The error budget provides a clear, objective metric",
+      "why": "Shows how two teams agree on an error budget from the SLO, and how it sets how much risk a service can take."
+    },
+    {
+      "title": "Postmortem Culture: Learning from Failure, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "evidence": "Blameless postmortems are a tenet of SRE culture.",
+      "why": "Explains why a postmortem asks which contributing causes allowed the incident, and not which person to blame."
+    },
+    {
+      "title": "Eliminating Toil, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/eliminating-toil/",
+      "evidence": "Toil is work you do over and over.",
+      "why": "Defines toil by its traits: manual, repetitive, automatable, and growing with the service."
+    }
+  ]
+}

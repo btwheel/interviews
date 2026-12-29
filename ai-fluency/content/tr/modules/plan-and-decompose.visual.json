@@ -1,0 +1,92 @@
+{
+  "oneLine": "Önce sonucu, kapsamı, sınırları ve evet ya da hayır diye test edilebilen ölçütleri yaz. Sonra işi, devam etmeden önce kontrol ettiğin adımlara böl.",
+  "know": [
+    "Muğlak bir istek, kendinden emin ama genel bir sonuç doğurur.",
+    "Bir spec, neyin kapsamda olduğunu, neyin olmadığını ve bitmenin nasıl test edileceğini söyler.",
+    "Her adım, incelenebilecek tek bir çıktı üretmeli."
+  ],
+  "learn": [
+    "Planı değiştirecek soruları, yapmaya başlamadan önce sor.",
+    "Kapsamı yazmadan önce kapsam dışı kalanları yaz.",
+    "Her kabul ölçütünü evet ya da hayır diye test edilebilen bir şeye çevir.",
+    "Model ikinci adımı çalıştırmadan önce ilk adımı incele.",
+    "İnsanlarla, paraya ve taahhütlerle ilgili kararları kendinde tut."
+  ],
+  "why": {
+    "problem": "Bir direktör cuma gününe kadar bir dashboard istiyor. Model bulabildiği her metrik için grafik üretiyor ve hangilerinin gerektiğini kimse söyleyemiyor.",
+    "fix": "Yapmadan önce ekip, dashboard'un yanıtlaması gereken üç soruyu, kapsam dışında kalanları ve her biri için bir testi yazar. Yalnızca o grafikler yapılır.",
+    "useWhen": [
+      "Muğlak bir brief'ten proje başlatırken",
+      "İşi birkaç oturuma bölerken",
+      "Bir agent'a neyi devredeceğine karar verirken",
+      "Sınırsız büyüyen bir planı gözden geçirirken"
+    ]
+  },
+  "flow": {
+    "title": "Brief'ten kontrol edilmiş adımlara",
+    "steps": [
+      {
+        "label": "Sorular",
+        "note": "Cevabı değiştirecek her şeyi listele ve bekle",
+        "icon": "user"
+      },
+      {
+        "label": "Spec",
+        "note": "Sonuç, kapsam, kapsam dışı ve evet ya da hayır testleri",
+        "icon": "doc"
+      },
+      {
+        "label": "Adımlar",
+        "note": "Küçük parçalar, her biri incelenecek tek bir çıktı üretir",
+        "icon": "branch"
+      },
+      {
+        "label": "Kontrol et",
+        "note": "Bir sonrakine geçmeden önce her adımın testini çalıştır",
+        "icon": "check"
+      },
+      {
+        "label": "Karar ver",
+        "note": "İnsanlar, para ve taahhütler bir kişide kalır",
+        "icon": "alert"
+      }
+    ]
+  },
+  "remember": "Evet ya da hayır testleriyle, adım adım kontrol edilen bir spec, asistanın planının brief'in dışına çıkmasını önler.",
+  "cheat": [
+    {
+      "q": "Kapsam dışı listesi neden kapsamdan önce yazılır?",
+      "a": "Sapmaların çoğu kimsenin dışarıda bırakmadığı şeylerden gelir. Dışlamalar boşsa model boşluğu kimsenin istemediği bölümlerle doldurur. Dışarıdakileri önce yazmak sınır hakkında bir karar vermeyi zorunlu kılar; bu da planın geri kalanını dürüst tutar."
+    },
+    {
+      "q": "Kontrol kısmı yalnızca planın iyi göründüğünü söyleyen bir adımı nasıl ele alırsın?",
+      "a": "Bunu kontrol olarak kabul etmem, çünkü hiçbir şey onu başarısız kılamaz. Yerine başarısız olabilecek bir test koyarım; örneğin her kaynağın adlandırılmış bir sorumlusu olması ya da her rolün bir başlangıç ayı olması gibi. Test başarısız olursa adım tamamlanmamıştır."
+    },
+    {
+      "q": "Model uydurduğu varsayımlarla ne yaparsın?",
+      "a": "Her varsayımı işaretlemesini ve kimin doğrulayabileceğini söylemesini isterim. Sonra işaretli varsayımları gereksinim değil, açık madde sayarım. Bunu gerçekleri bilen biri onaylayana kadar doğrulanmamış hiçbir şey bütçeye ve zaman çizelgesine girmez."
+    },
+    {
+      "q": "Uzun bir çalışmada agent'ın sapmasını nasıl önlersin?",
+      "a": "Bir sonraki adım başlamadan önce çıktıyı okuduğum kontrol noktaları koyarım ve her kontrol noktası sonucu spec ile karşılaştırır. Agent spec'i kendi başına değiştirdiyse, sonraki adımlar bu değişikliğe bağlanmadan orada görürüm."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Spec-Driven Development: AI Assisted Coding Explained",
+      "url": "https://www.youtube.com/watch?v=mViFYTwWvcM",
+      "source": "IBM Technology",
+      "why": "Yazılı bir spec, her aşamada kontrollerle AI destekli kodlamayı nasıl yönlendirir. Aynı disiplin herhangi bir plan için de işe yarar.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "source": "GitHub",
+      "why": "Spec odaklı geliştirme için bir araç seti. Agent'ların plan yapabileceği spec örnekleri içerir.",
+      "level": "deeper"
+    }
+  ]
+}

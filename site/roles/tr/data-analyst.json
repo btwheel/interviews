@@ -1,0 +1,344 @@
+{
+  "id": "data-analyst",
+  "title": "Data Analyst",
+  "also": [
+    "Business Analyst, Data",
+    "Ürün Analisti",
+    "Analytics Engineer"
+  ],
+  "line": "İş sorusunu, üzerine karar verebileceğin kadar iyi tanımlanmış bir sayıya çevirir.",
+  "real": "En uzun SQL'i yazan birini aramıyorlar. Sayının hangi kararı değiştireceğini soran, sayının neyi saydığını yazıya döken ve doğru görünen bir grafiğin başka bir soruya cevap verdiğini fark eden birini istiyorlar.",
+  "levels": {
+    "junior": "Başkasının tanımladığı sorular için temiz sorgular yazar. Satır sayılarını, join'leri ve filtreleri kontrol eder. Sonucu bir toplantıya götürmeden önce neyi gösterip neyi gösteremeyeceğini söyler.",
+    "mid": "Satış ya da ürün kullanımı gibi bir ekibin metriklerinden sorumludur. Tanımları sahipleriyle birlikte belirler, dashboard ile finans raporu arasındaki farkı yakalar ve metrik listesini kısa tutar.",
+    "senior": "Şirketin hangi sayıları raporlayacağına, hangilerini raporlamayı bırakacağına karar verir. Başkalarının ortak kullandığı metrik katmanını tasarlar ve bir sayı istenen kararı desteklemek için çok zayıfsa liderlere bunu söyler."
+  },
+  "rounds": [
+    {
+      "name": "SQL testi",
+      "tests": "Tabloları satırları çoğaltmadan nasıl birleştirdiğin ve bir sonucun doğru olduğunu nasıl kontrol ettiğin.",
+      "prepare": "Bir müşteri tablosu ile bir sipariş tablosu arasında join yap. Join'den önce ve sonra satırları say."
+    },
+    {
+      "name": "Metrik vakası",
+      "tests": "Bir metriği işletmeyle birlikte nasıl tanımladığın ve hesaplamadan önce hangi sınır durumlarını adlandırdığın.",
+      "prepare": "İşinden bir sayı seç ve tanımını beş satırla yaz. Neyi dışarıda bıraktığını da ekle."
+    },
+    {
+      "name": "Dashboard incelemesi",
+      "tests": "Bir grafiği eleştirel okuyup okuyamadığın: dönemi, filtreyi, ekseni ve eksik veriyi.",
+      "prepare": "Herkese açık bir dashboard seç ve o dashboard'un cevaplayamayacağı üç soru yaz."
+    },
+    {
+      "name": "Paydaş görüşmesi",
+      "tests": "Bir talebin arkasındaki soruyu nasıl bulduğun ve yanlış bir grafiği nazikçe nasıl reddettiğin.",
+      "prepare": "İlk talebi bir grafik olan, ama gerçek sorusu bir karar olan bir hikâye hazırla."
+    },
+    {
+      "name": "Veri ekibi başkanı görüşmesi",
+      "tests": "Bu çeyrekte neyi ölçeceğini seçip seçemediğin ve yetkili birinin hoşlanmadığı bir sayıyı nasıl yönettiğin.",
+      "prepare": "Raporlamayı bıraktığın bir metriği, onu kullanan kişilere ne gerekçeyle söylediğinle birlikte getir."
+    }
+  ],
+  "numbers": [
+    {
+      "name": "Dönüşüm oranı",
+      "how": "Aynı dönemde ve aynı filtrelerle, adımı tamamlayan kullanıcılar bu adımı başlatabilecek kullanıcılara bölünür.",
+      "trap": "Payda genişse, örneğin ödeme sayfası ziyaretçileri yerine tüm ziyaretçiler alınırsa, normal bir ay çöküş gibi görünür."
+    },
+    {
+      "name": "Haftalık aktif kullanıcı",
+      "how": "Yedi günlük bir pencerede en az bir uygun event'i olan ayrı kullanıcılar, her biri bir kez sayılır.",
+      "trap": "Uygulama her açılışta bir event gönderiyorsa, yalnızca uygulamayı açan kullanıcılar da sayılır. Gerçek kullanım düşerken sayı artar."
+    },
+    {
+      "name": "Net gelir tutma",
+      "how": "Geçen ay ödeyen müşterilerin bu ayki geliri, aynı müşterilerin geçen ay ödediği tutara bölünür.",
+      "trap": "Birkaç büyük yükseltme birçok iptali gizleyebilir. Oran sağlıklı görünür, oysa müşterilerin çoğu gider."
+    },
+    {
+      "name": "Medyan sipariş değeri",
+      "how": "Dönemdeki siparişlerin tam ortadaki değeri. Yarısı bu değerin üstünde, yarısı altında kalır.",
+      "trap": "Ortalama birkaç büyük siparişle oynar. Tek bir büyük kurumsal satış, satın alma davranışında bir trend gibi görünür."
+    }
+  ],
+  "words": [
+    {
+      "term": "Metric definition (metrik tanımı)",
+      "meaning": "Bir sayının kesin kuralı: neyin sayıldığı, neyin dışarıda bırakıldığı ve hangi dönem için."
+    },
+    {
+      "term": "Denominator (payda)",
+      "meaning": "Bir oranın çizginin altındaki sayısı. Paydadaki değişiklik, davranış değişmeden oranı oynatabilir."
+    },
+    {
+      "term": "Dimension (boyut)",
+      "meaning": "Veriyi bölerken kullandığın nitelik, örneğin cihaz, ülke ya da edinme kanalı."
+    },
+    {
+      "term": "Segment (segment)",
+      "meaning": "Bir boyutun aynı değerini paylaşan kullanıcı grubu. Örneğin Nisan ayındaki tüm mobil ziyaretçiler."
+    },
+    {
+      "term": "Simpson's paradox (Simpson paradoksu)",
+      "meaning": "Her grupta geçerli olan ama toplamda tersine dönen bir eğilim. Her grubun büyüklüğü değiştiği için olur."
+    },
+    {
+      "term": "Mix shift (karışım kayması)",
+      "meaning": "Her grubun payının değişmesi. Hiçbir grup değişmese bile genel ortalamayı oynatır."
+    },
+    {
+      "term": "Funnel (huni)",
+      "meaning": "Bir kullanıcının bir hedefe giderken izlediği sıralı adımlar ve her adımda kaybedilen kullanıcı sayısı."
+    },
+    {
+      "term": "Semantic layer (anlamsal katman)",
+      "meaning": "Bir metriğin bir kez tanımlanıp, ona ihtiyaç duyan her rapor ve araç tarafından yeniden kullanıldığı ortak yer."
+    },
+    {
+      "term": "Cohort (kohort)",
+      "meaning": "Aynı başlangıç tarihini paylaşan ve nasıl davrandıklarını görmek için zaman içinde izlenen kullanıcı grubu."
+    },
+    {
+      "term": "Data lineage (veri soyağacı)",
+      "meaning": "Bir sayının nereden geldiğinin kaydı: hangi tabloların ve dönüşümlerin o sayıyı ürettiği."
+    }
+  ],
+  "questions": [
+    {
+      "level": "junior",
+      "q": "İki ekibin aynı sayıyı almasını sağlamak için bir dönüşüm oranını nasıl tanımlarsın?",
+      "listening": "Pay, payda, zaman aralığı, tekrar kuralı ve filtreler yazılı olarak.",
+      "answer": "Hesaplamadan önce tanımı yazarım. Pay, ödemeyi tamamlayan kullanıcı sayısıdır. Payda, tüm ziyaretçiler değil, ödeme sayfasına ulaşan kullanıcı sayısıdır. Dönem takvim ayıdır ve şirketin saat dilimine göre alınır. Ödemeyi iki kez tamamlayan bir kullanıcı yalnızca bir kez sayılır. İç test hesaplarını ve sonradan iade edilen siparişleri dışarıda bırakırım. Sonra tanımı, sahibinin adıyla birlikte metrik listesine yazarım. İki ekip anlaşmazlık yaşıyorsa genelde farklı payda kullanıyorlardır. Bu yüzden sayı üzerinde tartışmadan önce hangi paydayı kastettiklerini sorarım. Tanım yazılınca anlaşmazlık bir olgu sorusuna dönüşür, bu da çözmeyi çok daha kolaylaştırır.",
+      "followups": [
+        "Diğer ekip paydayı tüm ziyaretçiler olarak sayıyor. Hangisi geçerli?",
+        "Bir müşteri bir hafta sonra siparişi iade ediyor. Oran değişir mi?"
+      ],
+      "redflag": "Formülü verir ama tekrar, saat dilimi ya da test hesapları için bir kural vermez."
+    },
+    {
+      "level": "junior",
+      "q": "Bir paydaş aktif kullanıcı sayısını istiyor. Ne diye geri soracaksın?",
+      "listening": "Hangi aksiyon için, hangi dönem için ve hangi event'in aktif sayıldığını sorar.",
+      "answer": "Sayıyla ne yapacaklarını sorarım. Destek personeli almaya karar verecekler ise uygulamayı açan kullanıcılara değil, yardım isteyen kullanıcılara ihtiyaçları var. Hangi event'in aktif sayıldığını sorarım. Uygulamayı açmak bir event, ama gerçekten aktif olan biri belki bir doküman oluşturmuştur. Dönemi de sorarım: bir gün mü, bir hafta mı, bir ay mı? Sayı buna göre değişir. Sonra iki sürüm veririm: geniş bir sürüm ve sıkı bir sürüm, aralarındaki farkla birlikte. Seçilen tanımı grafiğin yanına yazarım ki grafiği bir sonraki kişi aynı kuralla yapsın.",
+      "followups": [
+        "Aktif demek giriş yapmış demek, diyorlar. Ne cevap verirsin?",
+        "Sıkı sayı geniş sayının yarısı. Hangisini raporlarsın?"
+      ],
+      "redflag": "Veritabanından bir sayı çekip neden gerektiğini sormadan göndermek."
+    },
+    {
+      "level": "junior",
+      "q": "Bir haftada her müşteriyi bir kez sayarak tekil müşteri sayısını nasıl hesaplarsın?",
+      "listening": "Count ile count distinct arasındaki farkı bilir ve tablonun grain'ini kontrol eder.",
+      "answer": "Tablonun grain'ini, yani her satırın neyi temsil ettiğini kontrol ederek başlarım. Her sipariş için bir satır varsa, bir hafta içinde üç siparişi olan bir müşteri üç satır verir. Yani düz bir count yanlış olur. Sipariş tarihinin düştüğü haftaya göre gruplayıp müşteri kimliklerinin count distinct'ini alırım. Hafta sınırını kontrol ederim, çünkü pazar ve pazartesi farklı araçlarda farklı haftalara ait olabilir. Sonra bildiğim bir müşteride sorguyu denerim. O müşteri için sonuç birse mantık tutuyor demektir. En son toplamı, sipariş sayısını müşteri başına düşen ortalama sipariş sayısına bölerek kabaca karşılaştırırım. Böylece sayıların beklediğime yakın olduğunu görürüm.",
+      "followups": [
+        "Bir müşteri ay ortasında kimliğini değiştiriyor. Ne olur?",
+        "Burada bir müşteri tablosuna join yapmak neden riskli?"
+      ],
+      "redflag": "Tabloda zaten müşteri başına bir satır olup olmadığını kontrol etmeden her yerde count distinct kullanmak."
+    },
+    {
+      "level": "mid",
+      "q": "Dashboard'daki gelir, finans raporuyla uyuşmuyor. Nereden başlarsın?",
+      "listening": "Tanımlar ve tarihlerle başlar, sonra bir dilimi satır satır izler.",
+      "answer": "Tanımlardan başlarım. Finans faturaları düzenlendiği anda sayar, dashboard ise ödemeler geldiğinde sayar. Aynı ay için iki sayı bu yüzden farklı olabilir. Dönemi, para birimini ve iadeler ile vergilerin dahil olup olmadığını kontrol ederim. Sonra bir gün ve bir ürün seçip sayıyı finans tablosundan dashboard'a kadar izlerim. Her adım bir satır sayısı ve bir toplam verir. Değerlerin ilk ayrıştığı adım nedendir. Genelde geciken bir ödeme, bir denemeden doğan çift kayıt ya da iki kez çevrilmiş bir para birimi olur. Farkı bir mutabakat tablosu olarak yazarım ki iki ekip de iki sayı arasındaki köprüyü görsün.",
+      "followups": [
+        "Finans dashboard'un yanlış olduğunu söylüyor. Kimin haklı olduğunu nasıl gösterirsin?",
+        "Fark her ay aynı. Bu neye işaret eder?"
+      ],
+      "redflag": "Hangi tanımın doğru olduğunu bilmeden dashboard'u finansa uyacak şekilde değiştirmek."
+    },
+    {
+      "level": "mid",
+      "q": "Bir metrik yüzde 8 arttı, ama ekip buna inanmıyor. Neyi kontrol edersin?",
+      "listening": "İş hikâyesinden önce veriyi kontrol eder ve ölçümün kendisinde bir değişiklik arar.",
+      "answer": "Önce ölçümün değişip değişmediğine bakarım. Uygulamanın yeni bir sürümü bir event'i iki kez gönderebilir ya da bir sayfadan takip etiketi kaldırılmış olabilir. Event sayısını, aynı günlerin sunucu loglarındaki sayısıyla karşılaştırırım. Eşleşiyorsa karışıma bakarım. Bir kanal ya da ülke çok hızlı büyüdüyse, her grup yatay olsa bile genel sayı yükselebilir. Metriği en faydalı üç boyuta göre bölerim ve her satıra bakarım. Bunu yaptıktan sonra ürünün gerçekten iyileşip iyileşmediğini sorarım. Bir sebep bulamazsam şunu söylerim: Veride yüzde 8 gerçek, ama anlamı henüz bilinmiyor. Hakkında bir hikâye uydurmam.",
+      "followups": [
+        "Sunucu logları ile event'ler yüzde 3 farklı. Bu bir sorun mu?",
+        "Önce hangi boyutları seçersin ve neden?"
+      ],
+      "redflag": "Event'in doğru ateşlenip ateşlenmediğine bakmadan artışı yeni bir özelliğe bağlamak."
+    },
+    {
+      "level": "mid",
+      "q": "Yöneticinin toplantıda kullandığı, yalnızca bir kez bakıp geçilmeyen bir dashboard'u nasıl tasarlarsın?",
+      "listening": "Her grafik bir kararı yanıtlar. Sayfada açık tanımlar ve bir sahip olur.",
+      "answer": "Toplantının her hafta verdiği kararla başlarım. Dashboard'un üstünde net bir hedefle birlikte tek bir ana sayı olur ve geçen yılın aynı haftasıyla karşılaştırılır. Altında yalnızca o ana sayıdaki bir değişikliği açıklayan grafikler yer alır: huni adımları, en büyük segmentler ve en büyük düşüşler. Her grafiğin soruyu belirten bir başlığı, bir satırlık tanımı ve son güncelleme tarihi olur. Son iki ayda kimsenin kullanmadığı grafikleri kaldırırım. Her hafta kontrol edilen bir dashboard'un soruları cevaplayan bir sahibi olmalı, bu yüzden sayfaya kendi adımı ve ekibin adını koyarım. Test basittir: Yönetici bir bakışta ne yapacağını söyleyemiyorsa, o grafik yalnızca süstür.",
+      "followups": [
+        "Yönetici yirmi grafik istiyor. Ne yaparsın?",
+        "Bir grafiğin kullanılıp kullanılmadığını nasıl anlarsın?"
+      ],
+      "redflag": "Dashboard'u verilen kararlar yerine mevcut veriye göre tasarlamak."
+    },
+    {
+      "level": "senior",
+      "q": "Yönetim kuruluna hangi sayıyı gösterirsin, hangisini ekip için saklarsın?",
+      "listening": "Yönetim kurulunun sayıları az, sabit ve paraya bağlıdır. Ekip sayıları ayrıntılı olabilir ve sık değişebilir.",
+      "answer": "Yönetim kurulu, şirketin üzerinde anlaştığı kısa bir sayı listesi alır ve her birinin açıklayabilecek bir sahibi olur. Bu sayılar yavaş değişir, böylece trendde bir değişiklik bir anlam taşır. Ekip çok daha fazla sayı tutar: ayrıntılı, gürültülü ve sorunları bulmakta işe yarayan sayılar. Kuralım şu: Her yönetim kurulu sayısı bir ekip sayısına kadar izlenebilmeli. Böylece kimse yönetim kurulunun farklı bir şirketi gördüğünü söyleyemez. Ayrıca açıklaması zor, yönetim kuruluna gösterilmeyen bir ayrıntılı sayı tutarım. Yönetim kurulu sayılarını yanıltıcı kılan şeyi bu sayı gösterir ve bir trend yanlış okunmak üzereyken onu öne çıkarırım.",
+      "followups": [
+        "Yönetim kurulu, senin yanıltıcı bulduğun bir sayıyı istiyor. Ne yaparsın?",
+        "Yönetim kurulu listesini ne sıklıkla değiştirirsin?"
+      ],
+      "redflag": "Yönetim kuruluna mevcut her metriği gösterir, böylece onlar kendilerine uygun olanı seçer."
+    },
+    {
+      "level": "senior",
+      "q": "Aynı metrik için ortak bir tanım mı, yoksa her ekip için ayrı metrikler mi seçersin?",
+      "listening": "Karar ortaksa ortak tanım. İki ekip farklı şeylerle değerlendiriliyorsa ayrı metrikler.",
+      "answer": "Önce, sayının desteklediği kararı kimin verdiğine bakarım. İki ekip birlikte karar veriyorsa, örneğin satış ve pazarlama bir lead için, tek bir ortak tanıma ihtiyaçları vardır. Yoksa sayı üzerinde sonsuza kadar tartışırlar. Her ekip kendi işiyle değerlendiriliyorsa, her birinin kendi metriği olur. Ama iki metriğin toplamı ortak sayıyı vermeli, açık bir köprüyle. Ortak tanımı, her aracın okuduğu tek bir yerde tutarım, böylece değişiklik bir kez yapılır. Bunun bedeli, o yerin sahibinin darboğaza dönüşmesi ve bazı ekiplerin en sevdikleri tanım elenince kızmasıdır. Bu bedeli kabul ederim, çünkü alternatif her hafta bir saat süren bir toplantıdır: hangi sayının doğru olduğu üzerine.",
+      "followups": [
+        "İki ekip aynı tanımı kabul etmeyi reddediyor. Şimdi ne olacak?",
+        "Bir tanımın zamanla kaydığını nasıl anlarsın?"
+      ],
+      "redflag": "Her ekip için bir metrik yaratır ve sonucu tek doğru kaynak diye adlandırır."
+    },
+    {
+      "level": "senior",
+      "q": "Bir ürün ekibi retention raporları istiyor, ama ham veri yalnızca 90 gün tutuluyor. Cevabın ne olur?",
+      "listening": "Veriyle neyin ölçülebileceğini, depolamada neyin değişmesi gerektiğini ve neyin tahmin edilmemesi gerektiğini söyler.",
+      "answer": "Üç şey söylerim. Birincisi, tuttuğumuz veri son üç ayın kohortları için 30 günlük retention'a yeter, bu yüzden en acil soruya şimdi cevap verebilirim. İkincisi, 180 günlük retention için farklı bir depolama gerekir: kohort başına aktif kullanıcıların günlük bir snapshot'ı, daha uzun süre tutulan ve ham event'lerden çok daha küçük bir veri. Bu değişikliği maliyeti ve tarihiyle birlikte veri mühendisliği ekibine götürürüm. Üçüncüsü, daha eski retention'ı hafızamdan ya da kaba bir kuraldan tahmin etmem. Ürün ekibine hangi sayıların gerçek olduğunu ve hangi kararların snapshot gelene kadar beklemesi gerektiğini söylerim. En kötü sonuç, birkaç haftalık veriye dayanan ve kendinden emin görünen bir retention eğrisidir.",
+      "followups": [
+        "Hangi snapshot'ı tutarsın ve ne kadar büyük olur?",
+        "Ürün müdürü şimdi 180 günlük sayıyı istiyor. Ne dersin?"
+      ],
+      "redflag": "Raporu vaat eder, sonra eksik ayları bunu söylemeden bir tahminle doldurur."
+    }
+  ],
+  "case": {
+    "title": "Grafiği kandıran karışım",
+    "minutes": 35,
+    "brief": "Bir şirket online kurs satıyor. Pazarlama başkanı Mart'tan Nisan'a dönüşüm oranının düştüğünü söylüyor ve mobil kampanyayı durdurmak istiyor. Tablo ödeme sayfasına gelen ziyaretçileri cihaza göre ayırıyor. Bir sipariş, bir alıcının tamamladığı tek bir satın alma. Her cihazın kendi ödeme sayfası var.",
+    "table": {
+      "head": [
+        "Ay",
+        "Cihaz",
+        "Ziyaretçi",
+        "Sipariş",
+        "Dönüşüm"
+      ],
+      "rows": [
+        [
+          "Mart",
+          "Masaüstü",
+          "20.000",
+          "2.000",
+          "%10,0"
+        ],
+        [
+          "Mart",
+          "Mobil",
+          "20.000",
+          "600",
+          "%3,0"
+        ],
+        [
+          "Mart",
+          "Toplam",
+          "40.000",
+          "2.600",
+          "%6,5"
+        ],
+        [
+          "Nisan",
+          "Masaüstü",
+          "10.000",
+          "1.100",
+          "%11,0"
+        ],
+        [
+          "Nisan",
+          "Mobil",
+          "30.000",
+          "1.050",
+          "%3,5"
+        ],
+        [
+          "Nisan",
+          "Toplam",
+          "40.000",
+          "2.150",
+          "%5,4"
+        ]
+      ]
+    },
+    "ask": "İlk kontrolün ne olur ve kampanyayı durdurmak hakkında pazarlama başkanına ne söylersin?",
+    "points": [
+      "Genel oranları tam olarak hesaplar: Mart'ta 40.000 içinden 2.600, yani yüzde 6,5. Nisan'da 40.000 içinden 2.150, yani yüzde 5,375.",
+      "Masaüstünün yüzde 10,0'dan 11,0'a, mobilin yüzde 3,0'dan 3,5'e çıktığını görür. Yani iki segment de iyileşmiş.",
+      "Karışımın kaydığını fark eder: Mobil ziyaretçiler yarısından dörtte üçüne çıkmış ve mobil, masaüstünün yaklaşık üçte biri oranında dönüşüyor.",
+      "Nisan'ı Mart'ın karışımıyla yeniden hesaplar: 20.000 masaüstü ziyaretçi yüzde 11, 20.000 mobil ziyaretçi yüzde 3,5 ile yüzde 7,25 verir.",
+      "Mobil kampanyayı durdurmaz, çünkü mobil siparişler 600'den 1.050'ye, yani 450 artmış.",
+      "Ek 10.000 mobil ziyaretçinin nereden geldiğini sorar, değerini yargılamadan önce."
+    ],
+    "model": "Düşüş bir karışım etkisi, bozuk bir ödeme ekranı değil. Nisan'da her cihaz daha iyi dönüşüyor. Masaüstü yüzde 10,0'dan 11,0'a, mobil yüzde 3,0'dan 3,5'e çıkmış. Genel oran yine de yüzde 6,5'ten 5,375'e düşmüş, çünkü mobil ziyaretçiler yarısından dörtte üçüne çıkmış ve mobil, masaüstünün yaklaşık üçte biri oranında dönüşüyor. Bunu doğrulamak için Nisan'ı Mart'ın karışımıyla yeniden hesaplarım. 20.000 masaüstü ziyaretçi yüzde 11, 20.000 mobil ziyaretçi yüzde 3,5 ile 2.900 sipariş eder, yani yüzde 7,25. Demek ki ödeme ekranı iyileşmiş, karışım kaymış. Mobil kampanyayı durdurmam. Mart'a göre 450 sipariş daha getirdi. Sonraki sorum, o 10.000 ek mobil ziyaretçinin nereden geldiği. Ucuz bir yerleşim merak edip satın almayan insanları getirdiyse, asıl soru sipariş başına maliyettir ve bunu cevaplamak için harcama verisine ihtiyacım olur. Ayrıca her dashboard'da cihaz bazında oranı göstermek isterim. Böylece genel çizgi bir değişikliği bir daha saklayamaz.",
+    "trap": "Birçok aday mobil ödeme ekranında bir hata arar ya da yeniden tasarım önerir. İki cihaz da iyileşti, yani düşüş üründen değil, kimin geldiğinden kaynaklanıyor."
+  },
+  "proof": [
+    "Yazdığın tek sayfalık bir metrik tanımı: pay, payda, filtreler ve bir sınır durumu. İsimleri çıkar, kuralı tut.",
+    "Bir iş sorusunu yanıtlayan bir SQL sorgusu. Sonucuna güvenmeden önce çalıştırdığın satır sayısı kontrolüyle birlikte.",
+    "Bir kararı değiştiren kısa bir analiz: soru, grafik ve bunun getirdiği seçim."
+  ],
+  "ai": {
+    "helps": "AI düz bir sorudan ilk sorguyu yazmakta, uzun bir şemada kolonları bulmakta ve bir sonuç tablosunu kısa bir özete çevirmekte hızlıdır. Mekanik işte zaman kazandırır, ama sayının ne anlama geldiğine karar vermede değil.",
+    "breaks": "Sormadan bir payda seçer, bir karışım değişikliğine trend der ve hata vermeden çalışan ama satırları iki kez sayan bir sorgu yazar. Event takibinin mart ayında değiştiğini ya da bir iş ortağının bilerek bir ziyaretçi grubu gönderdiğini bilmez.",
+    "prompt": "Sen, başkalarının analizlerini kontrol eden kıdemli bir analistsin. Sana bir soru, bir sayım tablosu ve kullandığım tanımı vereceğim.\n\nSoru: [iş sorusu ve desteklediği karar]. Tablo: [kolonlar ve dönemler]. Tanım: [pay, payda, filtreler, saat dilimi].\n\nŞunları sırayla yap:\n1. Soruyu, birinin vermesi gereken bir karar olarak yeniden yaz.\n2. Her dönem için genel oranı, sonra her [segment kolonu] için oranı hesapla. Aritmetiği göster.\n3. Genel değişimin her segment değişimiyle aynı yöne işaret edip etmediğine bak. Etmiyorsa karışım etkisini adlandır ve önceki karışımla yeniden hesapla.\n4. Sayıların yanlış olabileceği üç nedeni listele, örneğin geciken bir event, bir çift kayıt ya da değişmiş bir filtre.\n5. Sonuca varmadan önce eksik kalan bir kolon varsa bana sor.",
+    "check": [
+      "Cevaptaki yüzdelere bakmadan, her oranı sayımlardan kendin yeniden hesapla.",
+      "Aynı sorguyu veri ambarında çalıştır ve iyi bildiğin bir gün için dashboard ile karşılaştır.",
+      "Cihaz yerine ülkeye göre ayırırsan sonucun hâlâ geçerli olup olmadığını sor."
+    ]
+  },
+  "ask": [
+    {
+      "q": "Hangi sayıyı raporlamayı bıraktın ve bunu kim fark etti?",
+      "why": "İyi bir analist yanıltıcı sayıları kaldırır. Cevap, temizlik yapıp yapmadıklarını ya da yalnızca daha fazla grafik eklediklerini gösterir."
+    },
+    {
+      "q": "Şirkette resmi gelir tanımının sahibi kim?",
+      "why": "Tanımların bir sahibi olup olmadığını, ya da her ekibin aynı sayının kendi versiyonunu tutup tutmadığını gösterir."
+    },
+    {
+      "q": "Bir hata bulduktan sonra geri aldığın son analiz hangisiydi?",
+      "why": "Dürüst geri dönüşler nadirdir. Cevap, bir toplantıya gitmeden önce kendi işlerini nasıl kontrol ettiklerini gösterir."
+    }
+  ],
+  "plan": [
+    "1. gün: Kullandığın bir sayı seç, örneğin gelir, ve tanımını beş satırla yaz. Finans raporuyla karşılaştır ve her farkı not et.",
+    "2. gün: Bu sayfadaki karışım vakasını süre tutarak çöz. Sonra cevaba bakmadan yeniden hesapla.",
+    "3. gün: İşinden iki hikâye yaz: biri bir kararı değiştiren bir analiz, biri yanlış yaptığın bir analiz. Her birinde bir sayı ve bir sonuç olsun.",
+    "4. gün: Kendin uydurduğun iki küçük tablo üzerinde bir join sorgusu yaz, satırları join'den önce ve sonra say, satır sayısındaki her değişikliği sesli açıkla.",
+    "5. gün: Üç soruyu her biri 90 saniye sürecek şekilde sesli cevapla, kendini kaydet ve hiçbir şey söylemeyen cümleyi çıkar."
+  ],
+  "own": {
+    "line": "İki ekibin aynı rakamda anlaşması için bir sayıyı tanımlamayı ve yanlış soruyu yanıtlayan grafiği fark etmeyi öğrenirsin.",
+    "take": [
+      { "skill": "Yazılı metrik tanımı", "use": "Takip ettiğin her sayıyı tek satırla yaz: neyi saydığını, dönemi ve kaynağı. Bu satırı ortakla ya da alıcıyla paylaştığın her grafiğin altına koy." },
+      { "skill": "İki raporu uzlaştırmak", "use": "İki rakam farklıysa, örneğin mağaza yazılımın ile banka ekstren, önce tarih kuralına ve iade kuralına bak. Formüle en son bak." },
+      { "skill": "Toplamı parçalara bölmek", "use": "Bir artışa inanmadan önce sayıyı cihaza, ülkeye ya da kanala göre böl. Toplam yükselirken her parça düşebilir, buna karışım değişimi denir." }
+    ],
+    "gap": "Bu iş sana sayıları tanımlamayı ve kontrol etmeyi öğretir. Küçük bir alıcıya cevabı satmayı ya da hangi sayıların gerçekten gerektiğini seçmeyi öğretmez.",
+    "business": ["bookkeeping", "niche-software"],
+    "first": "Herkese açık bir panelde gördüğün bir sayıyı seç, neyi saydığını tek satırla yaz ve sonucu değiştirecek bir bölünme bul."
+  },
+  "sources": [
+    {
+      "title": "Simpson's Paradox, Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/entries/paradox-simpson/",
+      "evidence": "emerges, disappears or reverses when the population is divided into subpopulations",
+      "why": "Her grup yükselirken bir oranın toplamda neden düşebildiğinin tam mekanizmasını verir."
+    },
+    {
+      "title": "Creating metrics, dbt Developer Hub",
+      "url": "https://docs.getdbt.com/docs/build/metrics-overview",
+      "evidence": "This page explains the different supported metric types you can add to your dbt project.",
+      "why": "Bir oran gibi bir metrik tipinin, diğer araçların yeniden kullanabileceği bir kural olarak nasıl tanımlandığını gösterir."
+    },
+    {
+      "title": "Aggregate Functions, PostgreSQL documentation",
+      "url": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+      "evidence": "which gives us one output row per city.",
+      "why": "GROUP BY'ın sonucun grain'ini belirlediğini açıklar. Her sayım buna bağlıdır."
+    }
+  ]
+}

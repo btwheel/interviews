@@ -1,0 +1,73 @@
+{
+  "junior": {
+    "bar": "Bir performans raporunu okuyabilir, başarısız metriği adlandırabilir ve sayfayı bozmadan bilinen tek bir nedeni düzeltebilirsin.",
+    "know": [
+      "LCP, INP ve CLS yükleme, tepki ve kararlılığı ölçer. İyi sınırları sırasıyla 2,5 saniye, 200 milisaniye ve 0,1'dir; ziyaretlerin 75. yüzdeliğinde alınır.",
+      "`width` ve `height` olmayan bir görsel geldiğinde metni kaydırır, çünkü tarayıcı ona yer ayırmaz.",
+      "JavaScript ve girdi aynı ana thread'i paylaşır, bu yüzden 300 ms çalışan bir handler arkasında bekleyen her tıklamayı geciktirir.",
+      "`loading=\"lazy\"` ilk ekranın altındaki görseller için kullanılır. Ana görselde isteği geciktirir ve LCP'yi kötüleştirir.",
+      "Network paneli bir isteğin ne zaman başladığını ve ne kadar sürdüğünü gösterir. Geç başlamak ve yavaş indirmek farklı düzeltmeler gerektirir."
+    ],
+    "task": "Bir ürün sayfası fotoğrafları yüklendiğinde zıplıyor ve ana fotoğraf geç görünüyor. HTML'in ve DevTools'un var. İki nedeni de bul ve düzelt.",
+    "strong": "Önce performance panelini açar ve layout kaymalarına bakarım. Fotoğrafların boyutu yok, bu yüzden `width` ve `height` ekler, oranı CSS'te korurum. Ana fotoğraf için network paneline bakarım: görselin lazy olduğu için istek geç başlıyor. `loading=\"lazy\"` özniteliğini yalnızca bu görselden kaldırır ve `fetchpriority=\"high\"` veririm. Sonra aynı throttling ile yeniden kaydeder ve LCP ile CLS'yi önce ve sonra karşılaştırırım. Daha aşağıdaki fotoğraflarda lazy loading'i korurum.",
+    "trap": "Ürünün hızlı olması için küçült, önbelleğe al ve sıkıştır gibi on ipucu listelemek, trace'i açmadan ve bu sayfanın hangisine ihtiyaç duyduğunu söylemeden."
+  },
+  "mid": {
+    "bar": "Bir özelliğin performansından sen sorumlusun: metriği parçalara ayırır, en büyük parça için bir düzeltme seçer ve sonucu gerçek kullanıcılarda ölçersin.",
+    "know": [
+      "LCP, ilk byte'a kadar süre, yükleme gecikmesi, yükleme süresi ve render gecikmesine ayrılır. İlk değişikliğin değmesi gereken yalnızca en büyük parçadır.",
+      "INP, girdi gecikmesi, işleme süresi ve sunum gecikmesine ayrılır. Hızlı bir handler bile büyük bir layout'a yol açarsa yavaş bir INP verebilir.",
+      "Bir stil değişikliğinden sonra `offsetHeight` okumak, tarayıcıyı layout'u hemen hesaplamaya zorlar. Bir döngüde bu her satır için tekrarlanır.",
+      "Uzun bir task'i bölmek, tarayıcıya aradaki sırası geldiğinde yardımcı olur: `scheduler.yield()` ile ya da yoksa `setTimeout` ile bekle.",
+      "Ortalamalar yavaş ziyaretleri gizler. Cihaz tipine ve route'a göre 75. yüzdeliği karşılaştır, çünkü yavaş telefon grubu toplamda kaybolabilir.",
+      "Bir bundle raporu neyin gönderildiğini, coverage paneli ise neyin çalıştığını gösterir. İlk route'ta gönderilen ama çalışmayan kod, ayırman gereken koddur."
+    ],
+    "task": "5.000 satırlık bir sipariş tablosunu filtrelemek Android telefonlarda takılıyor gibi. Bu route'ta p75 INP 480 ms. Bu sprint için işi planla.",
+    "strong": "Etkileşimi CPU throttling ile kaydeder ve 480 ms'yi parçalarına ayırırım. Sürenin çoğu satırları render etmeye gidiyorsa tabloyu sanallaştırırım, böylece yalnızca görünen satırlar var olur ve satır sayısını ve klavye erişimini ekran okuyucular için doğru tutarım. Filtrelemenin kendisi yavaşsa veriyi her tuş vuruşunda değil bir kez indekslerim. Metin alanı önce güncellenir, tablo güncellemesi bir transition olarak çalışır. Değişikliği bir flag ile kullanıcıların yarısına yayınlar, iki grup arasında Android'de p75 INP'yi karşılaştırır ve sayfadaki aramanın bir alternatifi olduğunu kontrol ederim.",
+    "trap": "Her yere `useMemo` eklemek ve önce bir profil olmadan, sonra bir sayı olmadan daha hızlı hissettirdiğini söylemek."
+  },
+  "senior": {
+    "bar": "Performansı sistemin bir özelliği haline getirirsin: atribüsyonlu saha verisi, sahipleri olan bütçeler ve hızlanma için ürünün neyden vazgeçeceğine dair bir karar.",
+    "know": [
+      "Saha verisi atribüsyon olmadan işe yaramaz: her metrikle LCP elemanını, en yavaş etkileşimin hedefini, sürümü ve route'u gönder. Yoksa bir gerilemenin adresi olmaz.",
+      "Bir yüzdelik, kullanıcı karışımı değiştiği için kayabilir. Bir sürümü suçlamadan önce trafiği ülkeye, cihaza ve önbellek durumuna göre kontrol et.",
+      "Hidrasyon maliyeti görünen içerikle değil, etkileşimli ağaçla büyür. Sunucu bileşenleri, adacıklar ve ertelenmiş hidrasyon hepsi bunu azaltır, ama her biri ekiplerin korumak zorunda olduğu sunucu ve istemci sınırını değiştirir.",
+      "Geri/ileri önbelleğinden (back/forward cache) yüklenen sayfalar neredeyse anında açılır. Bir `unload` handler bu önbelleği engelleyebilir, bu yüzden tek bir script'i kaldırmak haftalarca süren bundle işinden daha çok kazandırabilir.",
+      "Bütün gün açık kalan bir single-page app, bellekle bozulur: detached node'lar, sınırsız önbellekler ve unutulmuş abonelikler. Aynı işlem tekrarlandıktan sonra heap snapshot'larını karşılaştır.",
+      "Bir bütçe, bir merge'i engellediğinde, bir sahibi olduğunda ve istisna için yazılı bir yolu olduğunda işe yarar. Bunları kaydetmeyen bir dashboard gerilemeyi kayıt altına alır ama durdurmaz."
+    ],
+    "task": "Altı ayda dönüşüm %3 düştü. Aynı dönemde p75 INP 170'ten 260 ms'ye çıktı ve hiçbir sürüm öne çıkmıyor. Bu sayfaya dört ekip yayın yapıyor. Ne yaparsın?",
+    "strong": "Önce bağlantıyı test ederim: aynı cihaz ve ülke içinde INP grubuna göre dönüşüm, çünkü yavaş telefonlar farklı alıcılar da anlamına gelebilir. Sonra INP'yi sürüme, route'a, etkileşim hedefine ve script kaynağına göre atribüte ederim. Kötü tek bir sürüm olmadan yavaş bir artış birikimi düşündürür, çoğu zaman üçüncü taraf etiketleri ve büyüyen hidrasyon. Bir ekibin etiketlerini trafiğin bir payında geri tutarak maliyetlerini ölçerim. Ürüne rakamlarla bir seçim sunarım: hangi script'leri kaldıracağım, etkileşimden sonra yükleyeceğim ya da tutup bedelini ödeyeceğim. Sonra her ekibe kendi payı için, sahibi belli olan ve CI ile saha verisinde kontrol edilen bir bütçe verilir. Düzeltmeden sonra yavaş gruplar aynı oranda dönüşüyorsa yönümü değiştiririm.",
+    "trap": "INP ile dönüşüm arasındaki korelasyonu kanıt olarak sunmak ya da gecikmeye hangi script'in ve hangi etkileşimin neden olduğunu bilmeden yeniden yazmaya başlamak."
+  },
+  "questions": [
+    {
+      "q": "Yavaş indirme ile geç istek arasındaki fark nedir ve LCP için neden önemlidir?",
+      "level": "junior",
+      "listening": "Aday keşfi aktarımdan ayırır ve düzeltmeyi kanıta göre seçer.",
+      "answer": "Yavaş indirme, dosyanın büyük olduğu ya da bağlantının zayıf olduğu anlamına gelir, bu yüzden network panelindeki çubuk uzundur. Geç istek, tarayıcının dosyayı çok geç öğrendiği anlamına gelir, bu yüzden çubuk kısa olsa bile geç başlar. Ana görsel için bu önemlidir, çünkü düzeltmeler farklıdır. İndirme yavaşsa daha küçük bir boyut ve daha iyi bir format kullanır, CDN'den sunarım. İstek geçse sıkıştırma hiçbir şey yapmaz. Nedeni ararım: görsel bir CSS arka planı olabilir, JavaScript onu ekliyor olabilir ya da lazy olabilir. Sonra HTML'e koyar ya da preload ederim. Ardından sayfayı yeniden kaydeder ve LCP'nin hareket ettiğini kontrol ederim.",
+      "followups": [
+        "İsteğin geç başladığını DevTools'ta nasıl görürsün?",
+        "Bir preload sayfayı ne zaman yavaşlatabilir?"
+      ],
+      "redflags": [
+        "Yavaş her görsel için sıkıştırma önerir",
+        "Zamanlamanın nereden geldiğini söyleyemez"
+      ]
+    },
+    {
+      "q": "Bir sayfadaki ana görselde loading=\"lazy\" var. Bir meslektaşın lazy loading'in sayfaları her zaman hızlandırdığını söylüyor. Ona ne dersin?",
+      "level": "junior",
+      "listening": "Aday mekanizmayı bilir ve bir nedenle nazikçe itiraz edebilir.",
+      "answer": "Görselin nerede olduğuna bağlı olduğunu söylerim. Lazy loading tarayıcıya görselin görünür alana yakın olduğunu bilene kadar beklemesini söyler. Sayfanın çok aşağısındaki görseller için bant genişliği kazandırır ve önemli dosyalara yer bırakır. Ama ana görsel hemen görünür. Lazy loading ile tarayıcı önce layout'a ihtiyaç duyar ve ancak ondan sonra görseli ister, bu yüzden en önemli resim geç başlar ve LCP kötüleşir. O görselden özniteliği kaldırır, yüksek bir fetch önceliği eklerim ve diğerlerini lazy bırakırım. Bunu çözmek için sayfayı aynı throttling ile iki kez kaydeder ve meslektaşa iki sayıyı da gösterirdim.",
+      "followups": [
+        "Hangi görselin ilk olduğunu bilemediğinde, örneğin bir carousel'de ne yaparsın?",
+        "Görselin width ve height değerlerine de ihtiyacı var mı?"
+      ],
+      "redflags": [
+        "Lazy loading modern göründüğü için katılır",
+        "Her görselden lazy loading'i kaldırır"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "project-manager",
+  "title": "Project Manager",
+  "also": ["Delivery Manager", "Programme Manager", "Scrum Master"],
+  "line": "Gets a defined result delivered on a date, by planning the critical path, the risks and the decisions that move them.",
+  "real": "Hiring managers do not want someone who knows the names of every method. They want the person who can find the one chain of tasks that sets the end date, tell the sponsor the truth about it, and stop scope from moving the date without a decision.",
+  "levels": {
+    "junior": "Keeps the task list, the status and the RAID log for one team. Chases dependencies, updates the plan after each review, and raises a problem early with a proposed fix, not only the bad news.",
+    "mid": "Owns the schedule and the scope of one project. Calculates the critical path, runs change control with the sponsor, and manages stakeholders who disagree about priorities or dates.",
+    "senior": "Owns a programme of several projects that share people and systems. Plans the shared constraints, sets the governance that keeps delivery moving, and brings the board only the decisions that only the board can make."
+  },
+  "rounds": [
+    { "name": "Recruiter call", "tests": "Whether you have delivered a project with a date and a budget, and whether you can say how far it moved and why.", "prepare": "Two stories with the planned date, the real date, the cause of the slip and the decision that recovered part of it." },
+    { "name": "Planning exercise", "tests": "How you break down work, set dependencies and find the end date, with a timer and a whiteboard.", "prepare": "Practise with a plan of eight tasks. Calculate the earliest and latest dates and mark the critical path." },
+    { "name": "Stakeholder scenario", "tests": "How you handle a sponsor who wants a date that the plan does not support, without losing the sponsor.", "prepare": "Prepare the words you would use to say a date is not realistic, with the options and their cost." },
+    { "name": "Risk and change control", "tests": "How you log a risk, decide on a change and show its effect on time, budget and scope.", "prepare": "Know how you would write a change request for one new feature in a live project, in one page." },
+    { "name": "Senior or hiring manager", "tests": "Whether you can run several projects that share people, and whether you know when to escalate.", "prepare": "Know one escalation you made, the trigger that caused it, and what would have happened without it." }
+  ],
+  "numbers": [
+    { "name": "Critical path length", "how": "The longest chain of dependent tasks, in working days from the start. It sets the shortest possible end date.", "trap": "The longest single task is not always on the path. Check every chain, not only the biggest box." },
+    { "name": "Total float", "how": "Latest finish of a task minus its earliest finish, in working days. It is the slip the task can take without moving the end.", "trap": "Float is shared along a chain. A slip in one task uses up the float that the next task needed." },
+    { "name": "Schedule variance", "how": "Baseline end date minus forecast end date, in working days, measured at each status meeting.", "trap": "A variance of zero can hide a critical path that has moved onto a task with no buffer." },
+    { "name": "Open risks past due", "how": "Count of RAID entries with an owner and a due date that is earlier than today and that are still open.", "trap": "A long list of logged risks can look like control. Count the ones that are past their due date." }
+  ],
+  "words": [
+    { "term": "Critical path", "meaning": "The longest chain of dependent tasks, which sets the shortest possible end date for the whole project." },
+    { "term": "Float", "meaning": "The time a task can slip without moving the end date. Also called slack." },
+    { "term": "Dependency", "meaning": "A task that cannot start until another task finishes, or until an outside condition is met." },
+    { "term": "Milestone", "meaning": "A point in time with no duration, such as a sign-off or go-live, used to check progress against the plan." },
+    { "term": "RAID log", "meaning": "A register of risks, assumptions, issues and dependencies, each with an owner and a due date." },
+    { "term": "Change control", "meaning": "A process that records a requested change, its effect on time and cost, and who approves it before work starts." },
+    { "term": "Baseline", "meaning": "The approved plan of dates, scope and budget, kept fixed so that later changes can be measured against it." },
+    { "term": "Scope creep", "meaning": "Small additions made without a change request, which push the date while nobody decides to move it." },
+    { "term": "Sprint goal", "meaning": "The single objective a Scrum team commits to for one sprint, which guides which backlog items it takes on." },
+    { "term": "Escalation trigger", "meaning": "A rule agreed in advance, such as a critical task five days late, that sends a problem to the sponsor automatically." }
+  ],
+  "questions": [
+    { "level": "junior", "q": "How do you build a schedule for a project with twenty tasks?", "listening": "Lists tasks with dependencies, estimates in ranges with the people who do the work, and checks the calendar.", "answer": "I start with the outcome and the scope, then break the work into tasks that one person can own and finish in a few days. For each task I write what it depends on, not only its place in a list. Those dependencies form the network that shows the critical path. I estimate each task with the person who will do it, and I ask for a range, not one number. Then I add the calendar: holidays, shared people, and the days a reviewer is away. Only after that do I calculate the end date. I show the sponsor the date together with the tasks that could move it. A schedule the team has not checked line by line will be wrong on the first day.", "followups": ["How do you estimate a task that nobody on the team has done before?", "What do you do when two tasks need the same person in the same week?"], "redflag": "Puts the tasks in a list with start dates chosen to look good in a meeting." },
+    { "level": "junior", "q": "What is a RAID log, and how do you keep it useful?", "listening": "Knows the four parts, gives each entry an owner and a date, and reviews the log every week.", "answer": "RAID stands for risks, assumptions, issues and dependencies. A risk might happen, an assumption is treated as true without proof, an issue has already happened, and a dependency is work outside the team's control. I write each entry in one sentence, with an owner and a due date. The log stops being useful when entries sit there for months, so I review it at every status meeting. An assumption that turns out wrong becomes an issue. A solved issue is closed with the reason written down. If another team has not given a date for a dependency, I put that at the top of the list, because it is the one I cannot fix myself.", "followups": ["Which entry would you check first in a new project?", "How do you tell a risk from an issue in practice?"], "redflag": "Keeps one long document with no owners, no dates and no reviews." },
+    { "level": "junior", "q": "How does a Scrum sprint differ from a phase in a waterfall plan?", "listening": "Knows the fixed timebox, the sprint goal, and that scope rather than the date is adjusted inside the sprint.", "answer": "A sprint has a fixed length of one month or less, and the date stays fixed while the scope is adjusted. In a waterfall phase the scope is usually fixed, and the date moves when the work overruns. The sprint goal is the one objective the team commits to, and the backlog items are chosen to serve it. If the team finds a problem halfway through, it can drop items to keep the goal, but it should not add new work without the goal changing. The Scrum Guide calls the sprint the container for all other events, so planning, the daily check and the review all happen inside it. When a stakeholder asks for a change mid-sprint, the usual answer is the next sprint, unless the goal itself is at risk.", "followups": ["When would you consider extending a sprint, and who decides?", "What happens to the unfinished items at the end of a sprint?"], "redflag": "Says a sprint is just a two-week deadline for the whole project." },
+    { "level": "mid", "q": "How do you find the critical path, and why does it matter for the date you give to a sponsor?", "listening": "Forward and backward pass, float, and the case where two chains tie.", "answer": "I list each task with its duration and its dependencies. The forward pass gives each task an earliest start and finish, counted from day zero. The backward pass starts from the end date and works back to find the latest finish each task can have without moving the end. Tasks with zero float form the critical path. Two chains can tie, and then both are critical. That matters for the date: a slip on a critical task moves the end, while a slip on a task with float does not, until it uses up the float. I give the sponsor the end date and the names of the critical chains, so they know where help matters. I recalculate after every status update, because one late task can change which chain is critical.", "followups": ["What do you do when the critical path runs through a supplier's task you do not control?", "How would you show float to a sponsor who does not read plans?"], "redflag": "Names the longest single task as the critical path without calculating any chain." },
+    { "level": "mid", "q": "A stakeholder asks for a new feature in the middle of delivery. How do you handle it?", "listening": "Uses change control: the effect on scope, time and cost, a named decision owner, and a baseline that stays visible.", "answer": "I first ask what problem the feature solves and what happens if it waits. Then I write the change request: the work it adds, the tasks it moves, and the effect on the end date and the budget. I give the sponsor the options. We can add it and move the date, add it and cut scope elsewhere, or add it to the next release. The sponsor decides, and the decision goes in the log with their name. I do not accept a change with a yes in a meeting, because a quick yes is how scope creeps in. I update the baseline only after approval, so the original plan stays visible, and we can show later what the changes cost.", "followups": ["What if the sponsor refuses to choose between the options?", "When is a change small enough that it does not need a request?"], "redflag": "Says yes in the meeting and updates the plan later, if there is time." },
+    { "level": "mid", "q": "How do you manage an important stakeholder who keeps changing their mind?", "listening": "Finds the real worry behind the changes, agrees decision dates, and keeps a calm record that both sides can see.", "answer": "First I find out what the stakeholder needs to be sure of: a date, a budget, or a risk they can explain to their own boss. Their changes often come from a worry they have not named. I meet them once a week with the same short page: the baseline, the changes so far, and the decision waiting for them. I agree in advance which decisions I need, by which date, and what happens if they are late. When they change their mind, I show the cost of the change on the same page, in weeks and money, and ask them to confirm it. I do not argue about the past. I keep the record factual, so that if the project is late, both of us can see why.", "followups": ["What do you do when the stakeholder goes over your head to your manager?", "How do you handle a stakeholder who is never available for decisions?"], "redflag": "Avoids the stakeholder and sends every update by email." },
+    { "level": "senior", "q": "How do you decide between adding people to a late project and cutting its scope?", "listening": "Knows that new people slow a team that is already late, and that scope cuts belong to the sponsor.", "answer": "Adding people to a late project usually makes it later in the short run. New people need time to learn the system, and the people who know it stop their own work to teach them. That is a well-known pattern, and I would test it against our own numbers rather than trust a rule. I look at the critical path first. If an extra person can take a task off it, and the task can be split without a handover that costs more than it saves, adding help can work. If not, the choice is scope. I propose the smallest set of features that still meets the sponsor's goal, and I show what each cut saves. The sponsor owns that choice, not the project manager.", "followups": ["What evidence would make you add people anyway?", "How do you split a task so that a new person can finish it alone?"], "redflag": "Adds five people to the team on the first day of the delay." },
+    { "level": "senior", "q": "How do you set up governance so the team can move fast and the sponsor can still trust the numbers?", "listening": "Uses few decision rules, one source of truth for the reports, and escalation only on set triggers.", "answer": "I set up governance as a small set of rules the team can follow without asking. Decisions sit with the people closest to the work. Escalation happens only on a trigger we agree in advance, for example a critical task more than five days late, or a risk rated high for two weeks. The team keeps its own board, stand-ups and reviews, and the report to the sponsor is generated from that board, so the numbers match. The UK government service manual sets the principle that governance should not slow down delivery, and I check that the reports have the same source as the team's work. Trust comes from the numbers being right every week, not from more meetings.", "followups": ["Which escalation trigger would you set for your current team?", "How do you stop the status report from becoming a separate job?"], "redflag": "Adds a weekly report, a steering group and a second tracker, and removes nothing." },
+    { "level": "senior", "q": "Three projects depend on one shared team and one shared system. How do you plan the programme?", "listening": "Plans the shared constraint first, sees the dependencies between projects, and keeps one integrated plan with one critical path.", "answer": "I start by finding the constraint all three projects share: the team of six, the shared system, or one approval. Then I list the dependencies between the projects, not only the ones inside each. I build one integrated network, so the critical path can run through two projects, and a slip in one shows its effect on the others. Each project keeps its own dates, and the programme gets one date that follows from the constraints, with the float it has. I hold one RAID log for the programme, because a risk in one project is often an issue in another. The programme plan goes to the board with the decisions only the board can make, such as moving a person from one project to another.", "followups": ["Who decides when two projects need the same person in the same week?", "How would you show the board a date that has only a moderate chance of holding?"], "redflag": "Gives each project its own plan and date, and says the programme date is the sum of them." }
+  ],
+  "case": {
+    "title": "A booking move with one hidden chain",
+    "minutes": 35,
+    "brief": "A clinic group moves its appointment booking to a new system. The table lists eight tasks, their duration in working days, and what each task waits for. Day 0 is the first working day. The sponsor asks for the end date. Later, the user training task slips by 5 days. Find the critical path, the end date, and what the slip does to the end date.",
+    "table": {
+      "head": ["Task", "Duration (days)", "Depends on"],
+      "rows": [
+        ["A Requirements", "5", "None"],
+        ["B Data mapping", "4", "A"],
+        ["C Build API", "10", "A"],
+        ["D Build screens", "8", "A"],
+        ["E Migration test run", "6", "B"],
+        ["F Integration test", "4", "C, D, E"],
+        ["G User training", "3", "D"],
+        ["H Go-live", "1", "F, G"]
+      ]
+    },
+    "ask": "What end date do you give the sponsor, which chains do you name, and what does a 5 day slip in training do to go-live?",
+    "points": [
+      "Runs the forward pass: earliest start and finish for each task, counted in working days from day 0.",
+      "Finds two critical chains that both finish on day 20: A, C, F, H and A, B, E, F, H.",
+      "Notes that the longest single task, the API build, is not the only critical one, because the migration chain ties with it.",
+      "Calculates the float of training: it starts on day 13 and ends on day 16, and it can finish by day 19, so the float is 3 days.",
+      "Shows that a 5 day slip in training uses up the 3 days of float, so go-live finishes on day 22 instead of day 20.",
+      "Ends with the date to give the sponsor, the two chains to watch, and a weekly check of float on the screens and training tasks."
+    ],
+    "model": "The project takes 20 working days if nothing slips. Two chains tie at that length: requirements, API build, integration test and go-live, which is 5 plus 10 plus 4 plus 1 days. The other is requirements, data mapping, migration test run, integration test and go-live, which is 5 plus 4 plus 6 plus 4 plus 1 days. Both are critical, so a slip on either moves the end date. The API build looks like the main risk because it is the longest single task, but the migration chain has the same length, so the migration test run needs the same attention. User training starts on day 13, after the screens are built, and takes 3 days, so it ends on day 16. Go-live waits until day 19, so training has 3 days of float. A 5 day slip makes training end on day 21. Go-live then starts on day 21, which is 2 days after the planned start on day 19, and the project ends on day 22. For comparison, a 5 day slip in the screen build uses only 2 days of float and moves the end to day 23. I would tell the sponsor 20 working days, name the two chains, and ask for a fixed date for the migration test run.",
+    "trap": "Good candidates name the API build as the only critical task, because it is the longest box. They miss the migration chain, which ties with it, so a slip in the migration test run moves the date too."
+  },
+  "proof": [
+    "A one-page plan of a project you ran: the tasks, dependencies, the critical path, the planned and actual end dates, and the cause of each slip.",
+    "A small spreadsheet that calculates earliest and latest dates from a task list, and marks the tasks with zero float.",
+    "A change request you wrote for a live project, with the options, their cost in time and money, and the decision that was recorded."
+  ],
+  "ai": {
+    "helps": "AI is quick at turning meeting notes into a RAID log, checking a task list for missing dependencies, drafting a change request and calculating float from a table. It saves hours of formatting around each decision.",
+    "breaks": "It invents durations that look plausible, misses a dependency that was agreed in a corridor, and says the schedule is fine because the numbers add up. It cannot know that a supplier's holiday moved the release, or that a sponsor will not accept a partial scope.",
+    "prompt": "You are an experienced project manager reviewing a schedule before it goes to the sponsor.\n\nContext: the project is [goal] with a deadline of [date]. The team has [number] people. The tasks, durations in working days and dependencies are in the table below.\n\n[Paste the table]\n\nDo this in order:\n1. Calculate the earliest start and finish of each task, counting day 0 as the first working day. Show the working for each task.\n2. Calculate the latest finish of each task, and its float.\n3. List every chain with zero float, and say which one sets the end date.\n4. Tell me the new end date if [task] slips by [number] days.\n\nIf a duration or dependency looks wrong or is missing, ask me before you calculate.",
+    "check": [
+      "Recalculate the critical path by hand, chain by chain, and compare the result with the answer.",
+      "Check that every dependency in the table points to a task that exists and that no task depends on itself.",
+      "Ask whether the answer changes when the slipping task is on the critical path instead of the float."
+    ]
+  },
+  "ask": [
+    { "q": "Which project did you deliver late, and what did you tell the sponsor when you knew?", "why": "The answer shows whether the candidate reports bad news early with options, or late with excuses." },
+    { "q": "How does your team find out that a dependency has slipped?", "why": "A clear process with a named person and a day of the week shows that dependencies are tracked, not hoped for." },
+    { "q": "Who can approve a change to scope here, and how long does it usually take?", "why": "A short answer means change control works. A long silence means every change is a meeting." }
+  ],
+  "plan": [
+    "Day 1: take a small project you know, such as a move or a course you planned, and list every task with its duration and what it depends on.",
+    "Day 2: calculate the earliest and latest dates by hand and mark the critical path. Check your answer with a spreadsheet.",
+    "Day 3: solve the case on this page with a timer, then compare your answer with the points. Repeat the float calculation without looking at the answer.",
+    "Day 4: write a one-page change request for a feature someone asked you to add to a project, with the options and their cost in time.",
+    "Day 5: answer three questions aloud in 90 seconds each, record them, and remove every sentence that does not name a date, a task or a decision."
+  ],
+  "own": {
+    "line": "You learn to find the task chain that sets the end date, and to stop scope from moving it silently.",
+    "take": [
+      { "skill": "Finding the critical path", "use": "Draw your launch as tasks with days and what each one waits for. The longest chain is the only date you can honestly promise." },
+      { "skill": "Written scope change notes", "use": "Put every new request into a short change note with its days and its cost. Your buyer decides in writing whether the date moves or something else is cut." },
+      { "skill": "Risk and issue list", "use": "Keep one list of risks and open problems, each with an owner and a due date. Review it weekly; anything open for two weeks goes on the agenda." }
+    ],
+    "gap": "Project work teaches you to plan and to report dates. It does not teach you to find customers, to price a service, or to choose which project to drop.",
+    "business": ["consulting", "office-automation"],
+    "first": "Write the task chain of one personal project, such as moving your photos to a new drive, with days and what each task waits for."
+  },
+  "sources": [
+    { "title": "The Scrum Guide, Schwaber and Sutherland", "url": "https://scrumguides.org/scrum-guide.html", "evidence": "Sprint Goal is the single objective for the Sprint", "why": "The official definition of the sprint goal, which sets what a Scrum team commits to and what it may change mid-sprint." },
+    { "title": "Governance principles for agile service delivery, UK government service manual", "url": "https://www.gov.uk/service-manual/agile-delivery/governance-principles-for-agile-service-delivery", "evidence": "Everyone in the delivery team is responsible for and involved in its governance", "why": "Shows that governance is part of the team's work, not only a layer above it, which is the basis for lightweight reporting." },
+    { "title": "Deciding on priorities, UK government service manual", "url": "https://www.gov.uk/service-manual/agile-delivery/deciding-on-priorities", "evidence": "Decisions about what to prioritise should be made regularly", "why": "A public standard that treats prioritisation as a recurring decision, which is what change control needs." }
+  ]
+}

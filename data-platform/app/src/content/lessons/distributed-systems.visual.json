@@ -1,0 +1,87 @@
+{
+  "why": {
+    "problem": "A call can fail after the server did the work. The reply is lost, so the caller sees a timeout and does not know if the deposit or withdrawal was saved. A plain retry may move the money twice.",
+    "fix": "A timeout budget, retries only for temporary errors, and an idempotency key let you retry safely. The transfer runs once, even when the reply is lost.",
+    "useWhen": [
+      "Payment and transfer APIs that call other services",
+      "Backend calls to pricing, inventory or Redis",
+      "Stream and message consumers that fall behind",
+      "Gateways that call LLM providers"
+    ]
+  },
+  "picture": {
+    "title": "One call with a deadline, retries and a breaker",
+    "steps": [
+      {
+        "label": "Caller sends request",
+        "note": "The whole call gets one deadline, for example 800 ms.",
+        "icon": "app"
+      },
+      {
+        "label": "Attempt with timeout",
+        "note": "Each attempt gets its own short timeout.",
+        "icon": "clock"
+      },
+      {
+        "label": "Check the error type",
+        "note": "Retry only temporary errors, such as 503 or 429.",
+        "icon": "warn"
+      },
+      {
+        "label": "Wait with full jitter",
+        "note": "A random wait spreads retries from many clients.",
+        "icon": "clock"
+      },
+      {
+        "label": "Breaker opens on failures",
+        "note": "After enough failures in a row, calls fail fast.",
+        "icon": "gear"
+      },
+      {
+        "label": "Probe, then closed again",
+        "note": "One test call checks recovery. Success closes it.",
+        "icon": "check"
+      }
+    ]
+  },
+  "analogy": {
+    "title": "A circuit breaker is like a fuse box",
+    "text": "A fuse box cuts the power when one appliance keeps tripping it. That stops the wiring from overheating. You reset it after the fault is fixed. The analogy stops working here: a house breaker does not send one test call before it restores power.",
+    "icon": "warn"
+  },
+  "cheat": [
+    {
+      "q": "What happens when a call times out?",
+      "a": "The outcome is unknown. The server may have saved the work and lost the reply. Check by key, or reconcile later."
+    },
+    {
+      "q": "How do timeouts work across a call chain?",
+      "a": "Each child call gets only the time left in its parent's deadline. A longer child timeout keeps work running after the user has left."
+    },
+    {
+      "q": "Which errors do you retry?",
+      "a": "Only temporary errors: connection resets, 503, 429 and timeouts on idempotent calls. Never 400, 401, 403, 404 or validation errors."
+    },
+    {
+      "q": "What is full jitter?",
+      "a": "A random wait between 0 and the capped exponential delay. It spreads retries from many clients so they do not arrive in waves."
+    },
+    {
+      "q": "Why retry at only one layer?",
+      "a": "Each layer multiplies the attempts. Three layers with three attempts each send 27 requests for one user action."
+    },
+    {
+      "q": "How does a circuit breaker work?",
+      "a": "Closed passes calls. Open fails fast after the failure threshold. Half-open lets one probe through, then it closes or opens again."
+    },
+    {
+      "q": "How do you make a transfer safe to retry?",
+      "a": "Send an idempotency key. Store it with a unique constraint in the same transaction as the write, so a retry returns the first result."
+    },
+    {
+      "q": "Does Kafka keep order across partitions?",
+      "a": "No. Kafka orders records only inside one partition. Use one key for events that must stay in order, and a sequence number across partitions."
+    }
+  ],
+  "remember": "Set a deadline, retry only what is temporary, and never retry a write without a key."
+}

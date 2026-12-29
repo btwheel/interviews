@@ -1,0 +1,257 @@
+{
+  "id": "security",
+  "summary": "Kimlik doğrulama, yetkilendirme ve nesne düzeyinde kontroller; OAuth 2.0 ve OIDC, JWT ödünleri, SSRF, gizli bilgiler ve audit log.",
+  "signal": "Çağıranın kim olduğunu, neyi yapabileceğinden ayırırsın. Yalnızca girişi değil, her nesne erişimini de kontrol edersin.",
+  "minutes": 50,
+  "depth": {
+    "cold": [
+      "Kimlik doğrulama çağıranın kim olduğunu söyler; yetkilendirme ise bu kişinin tek bir nesne üzerinde ne yapabileceğine karar verir.",
+      "OAuth 2.0, bir istemci için izin temelli erişim token'ı verir; OpenID Connect ise kullanıcıyı tanımlayan bir ID token'ı ekler.",
+      "JWT imzalanır, şifrelenmez: onu elinde tutan herkes içindeki claim'leri okuyabilir.",
+      "Session ya da iptal listesi kontrol etmediğin sürece, geçerli bir JWT süresi dolana kadar geçerli kalır.",
+      "Nesne düzeyinde yetkilendirme hatası (BOLA), OWASP API Security Top 10 listesinin ilk maddesidir.",
+      "Beklenen JWT algoritmasını yapılandırmada sabitle ve gelen token'ın alg başlığına asla güvenme."
+    ],
+    "explain": [
+      "Sahiplik filtresinin, nesneyi yükledikten sonra sahipliği kontrol etmek yerine sorgunun içinde olması neden daha güvenlidir.",
+      "Kısa ömürlü bir JWT'nin ne zaman doğru seçim olduğunu, sunucu tarafı bir session'ın ne zaman doğru olduğunu.",
+      "SSRF iç servislere nasıl ulaşır ve izin listesi neden engel listesinden daha güvenlidir.",
+      "Bir gizli bilgiyi kesinti olmadan nasıl döndürürsün ve onu güvenle saklamak neden tek başına yetmez."
+    ],
+    "lookup": [
+      "JWT en iyi güncel uygulamalarındaki claim doğrulama kuralları.",
+      "OpenID Connect discovery belgesinin alanları.",
+      "Kimlik sağlayıcının varsayılan token ömürleri.",
+      "Log çerçevenin varsayılan olarak maskelediği başlık adları."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "OAuth 2.0 güvenlik en iyi güncel uygulaması",
+      "why": "Yönlendirmeler, PKCE ve token sızıntıları için güncel kurallar; IETF çalışma grubundan.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700",
+      "source": "IETF RFC 9700"
+    },
+    {
+      "topic": "JWT en iyi güncel uygulamaları",
+      "why": "JWT hatalarının çoğu birkaç atlanmış kontrolden gelir; bu belge bunları listeler.",
+      "url": "https://www.rfc-editor.org/rfc/rfc8725",
+      "source": "IETF RFC 8725"
+    },
+    {
+      "topic": "OWASP API güvenlik ilk 10 listesi",
+      "why": "Mülakatçıların adını bilmeni beklediği API riskleri; her biri nasıl oluştuğuna dair örneklerle.",
+      "url": "https://owasp.org/API-Security/",
+      "source": "OWASP"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "authentication",
+      "meaning": "Bir kimlik bilgisinden çağıranın kim olduğunu belirlemek.",
+      "say": "Kimlik doğrulama gateway'de yapılır, ama çağıranın neyi okuyabileceğine servis yine kendisi karar verir."
+    },
+    {
+      "term": "authorisation",
+      "meaning": "Bir kimliğin bir kaynak üzerinde işlem yapıp yapamayacağına karar vermek.",
+      "say": "Yetkilendirme sorgunun yanında çalışır; bu yüzden geçerli bir token tek başına başka bir müşterinin verisini açmaz."
+    },
+    {
+      "term": "BOLA",
+      "meaning": "Nesne düzeyinde yetkilendirme hatası: bir endpoint, çağıranın nesnenin sahibi olup olmadığını kontrol etmeden nesneyi döndürür.",
+      "say": "Hata BOLA'ydı: URL'deki fatura ID'si değiştirilince başkasının faturası dönüyordu."
+    },
+    {
+      "term": "OAuth 2.0",
+      "meaning": "Bir kullanıcı adına istemcilere sınırlı erişim token'ları vermek için bir çerçeve.",
+      "say": "Yetki devri için OAuth 2.0 kullanıyoruz; OpenID Connect'i yalnızca kullanıcının kimliğine ihtiyaç duyduğumuz yerde kullanıyoruz."
+    },
+    {
+      "term": "OpenID Connect",
+      "meaning": "OAuth 2.0'ın üstüne, kullanıcıyı tanımlayan bir ID token ekleyen bir kimlik katmanı.",
+      "say": "OpenID Connect'in ID token'ı uygulamaya kimin giriş yaptığını, access token ise API'ye neyin izinli olduğunu söyler."
+    },
+    {
+      "term": "PKCE",
+      "meaning": "Public istemciler için yetkilendirme kodu akışını koruyan bir kanıt anahtarı.",
+      "say": "Mobil uygulamamız PKCE kullanıyor; bu yüzden ele geçirilen bir yetkilendirme kodu tek başına işe yaramaz."
+    },
+    {
+      "term": "JWT",
+      "meaning": "Subject ve expiry gibi claim'leri taşıyan imzalı bir token; onu elinde tutan herkes okuyabilir.",
+      "say": "Bir JWT'yi yalnızca imzasını, issuer'ını, audience'ını ve expiry'sini kontrol ettikten sonra kabul ederiz."
+    },
+    {
+      "term": "SSRF",
+      "meaning": "Sunucu taraflı istek sahteciliği: bir sunucu, saldırganın seçtiği bir hedefe istek atmaya kandırılır.",
+      "say": "İçe aktarma özelliğinin bir izin listesine ihtiyacı var; aksi halde iç adreslere ulaşabilir."
+    },
+    {
+      "term": "allow list",
+      "meaning": "Yalnızca izin verilen değerlerin listesi; geri kalan her şey reddedilir.",
+      "say": "Dışa giden indirmeler için host izin listesi kullanıyoruz; bilinmeyen hedefler varsayılan olarak başarısız olur."
+    },
+    {
+      "term": "least privilege",
+      "meaning": "Her kimliğe yalnızca görevinin gerektirdiği erişimi vermek.",
+      "say": "Dışa aktarma işinin tek bir tabloya okuma erişimi var; bu en az yetki ilkesine uygun."
+    },
+    {
+      "term": "audit log",
+      "meaning": "Kimin hangi kaynak üzerinde ne yaptığının, inceleme için tutulan kaydı.",
+      "say": "Audit log, bir müşterinin faturasının her okunmasını kaydeder; böylece kimin neye eriştiğini yanıtlayabiliriz."
+    }
+  ],
+  "ai": {
+    "scenario": "Bir ekip, bir müşterinin faturalarını ZIP dosyası olarak dışa aktaran bir endpoint ile bir belgeyi URL'den içe aktaran ikinci bir endpoint ekliyor. Bu ikisini bir asistandan yazmasını isteyeceksin, sonra döndürdüğünü inceleyeceksin.",
+    "context": [
+      "Veri modeli; her kaydın sahiplik ilişkisi dahil",
+      "Kimlik sağlayıcı, token formatı ve token ömrü",
+      "Var olan roller ve her rolün yapabileceği işlemler",
+      "Servisin dışa istek atıp atamayacağı ve hangi host'lara atabileceği",
+      "Gizli bilgilerin bugün nerede durduğu ve servisin bunları nasıl aldığı"
+    ],
+    "weak": "Faturaları dışa aktaran bir endpoint ile bir belgeyi bir URL'den içe aktaran bir endpoint yaz.",
+    "strong": "Bir güvenlik incelemecisi gibi, benim için kod yaz. Her kontrolü açık tut.\n\nServis: FastAPI ve PostgreSQL ile Python'da billing API. Kullanıcılar OIDC ile giriş yapar. Access token, kimlik sağlayıcı tarafından RS256 ile imzalanmış bir JWT'dir ve ömrü 15 dakikadır.\nVeri: faturaların account_id kolonu var. Bir kullanıcı tek bir hesaba aittir. Roller: member ve admin.\nGörev A: GET /exports/invoices, bir tarih aralığı için çağıranın hesabındaki faturaların ZIP'ini döndürür.\nGörev B: POST /imports bir URL alır ve bir PDF'i indirip faturaya ekler.\n\nGereksinimler:\n- Her sorgu account_id'yi doğrulanmış token'dan alarak filtreler; asla istekten almaz.\n- İmzayı, issuer'ı, audience'ı ve expiry'yi doğrula; algoritma RS256 olarak sabitlenmiş olsun.\n- Görev B için: yalnızca yapılandırılmış listedeki host'a sahip https URL'lerine izin ver. DNS çözümlemesinden sonra özel ve link-local adresleri engelle. Yönlendirmeleri takip etme.\n- Kullanıcı ID'sini ve işlemi logla. Token'ı ya da dosya içeriğini asla loglama.\n\nÇıktı: iki endpoint'in kodu, iki hesap kullanan testler ve yaptığın her varsayımın listesi. Bir şey eksikse tahmin etmek yerine sor.",
+    "why": [
+      "account_id kuralı sahibi doğrulanmış token'dan alır; böylece nesne düzeyindeki açık kapanır.",
+      "Algoritmayı, issuer'ı ve audience'ı açıkça adlandırmak, modele yazması gereken tam kontrolleri verir.",
+      "DNS çözümlemesinden sonraki kontrol ve yönlendirme yasağı dahil SSRF kuralları, test edilebilecek kadar nettir.",
+      "İki hesapla test ve varsayımların listesini istemek, çıktıyı kontrol edilebilir kılar."
+    ],
+    "checks": [
+      "Sahibin nereden geldiğini ve asla istekten alınmadığını söyledin mi?",
+      "Her token kontrolünü adlandırdın mı: imza, issuer, audience, expiry ve algoritma?",
+      "Dışa giden URL çekme kurallarını verdin mi?",
+      "Asla loglanmaması gereken şeyi söyledin mi?",
+      "İkinci bir hesapla test istedin mi?",
+      "Modelden varsayımlarını listelemesini istedin mi?"
+    ],
+    "verify": [
+      "Dışa aktarmayı B hesabının token'ıyla çağır ve ZIP'te A hesabının hiçbir faturasının bulunmadığını doğrula.",
+      "alg none olan bir token ile bilinmeyen bir anahtarla imzalanmış bir token gönder; ikisi için de 401 bekle.",
+      "İçe aktarmayı 169.254.169.254 adresine ve localhost'a yönlendiren bir redirect'e yönelt; ikisi için de reddedilme bekle.",
+      "Bir test çalışmasının loglarında token dizgisini ve test PDF'inin baytlarını ara.",
+      "Yeni kodda bağımlılık taraması ve statik analiz çalıştır; yeni endpoint'lerdeki her bulguyu oku."
+    ],
+    "human": [
+      "İçe aktarma izin listesine hangi host'ların girmesi gerektiği; bu, ürün sahibiyle üzerinde anlaşılması gereken bir karar.",
+      "Dışa aktarmaların bir audit kaydı gerektirip gerektirmediği ve bu kaydın ne kadar tutulacağı.",
+      "Dışa aktarmayı kimin çağırabileceği; member ve admin'in verilere erişim kapsamı farklı olduğu için."
+    ]
+  },
+  "find": [
+    {
+      "need": "OAuth 2.0 güvenliğinin güncel kuralları",
+      "how": "En iyi güncel uygulamayı oku; yönlendirme ve token sızıntısı kurallarına odaklan.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700",
+      "source": "IETF RFC 9700"
+    },
+    {
+      "need": "Hangi API risklerinin test edileceği",
+      "how": "Listeyi oku, sonra her endpoint'i sahiplik kuralına göre kontrol et.",
+      "url": "https://owasp.org/API-Security/",
+      "source": "OWASP"
+    },
+    {
+      "need": "SSRF nasıl önlenir",
+      "how": "Önleme özetini oku ve izin listesi ile yönlendirme kurallarını dışa giden her çağrıya uygula.",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "source": "OWASP"
+    },
+    {
+      "need": "Bir JWT kontrolünün hangi claim'leri kapsaması gerektiği",
+      "how": "En iyi uygulamaları oku ve doğrulama kodunun yaptığı kontrolleri her satıra bir tane olacak şekilde listele.",
+      "url": "https://www.rfc-editor.org/rfc/rfc8725",
+      "source": "IETF RFC 8725"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Bir kullanıcının tek bir faturayı okuyabileceğini nasıl kontrol edersin?",
+      "level": "mid",
+      "listening": "Sahipliği veri yolunda kontrol edersin ve geçerli bir token'ın yetmediğini bilirsin.",
+      "answer": "Geçerli bir token kimin çağırdığını kanıtlar, neyi okuyabileceğini değil. Bu yüzden sahibi doğrulanmış token'dan alırım ve sahiplik koşulunu faturayı yükleyen sorguya koyarım: fatura ID'si ile çağıranın hesap ID'si birlikte. Satır dönmezse 404 dönerim; böylece saldırgan hangi ID'lerin var olduğunu öğrenemez. Önce faturayı yükleyip sonra kontrol etmem, çünkü bu kodun bir dalında unutulması kolaydır. Roller ikinci bir katman ekler: admin hesaplar arası okuyabilir, ama bu kural aynı yerde açık bir koşul olarak yazılır. Sonra iki hesapla test ederim, çünkü açık yalnızca bir hesap başka bir hesabın kaydını istediğinde ortaya çıkar. Ödün şu: her erişimde bir sorgu biraz daha karmaşık olur, ama bu bir veri ihlalinin maliyetinin yanında çok ucuzdur.",
+      "followups": [
+        "Paylaşılan bir faturayı iki hesap arasında nasıl ele alırsın?",
+        "Erişim reddedildiğinde neyi loglarsın?"
+      ],
+      "redflags": [
+        "Yalnızca token'ı kontrol eder",
+        "Nesneyi yükler, sonra karar verir"
+      ]
+    },
+    {
+      "q": "JWT, kullanıcıyı çıkış yaptırmak için neden zayıf bir yoldur?",
+      "level": "senior",
+      "listening": "Kendi içinde bağımsız bir token'ın tek başına geri çağrılamayacağını bilirsin.",
+      "answer": "JWT imzasıyla ve süresiyle kontrol edilir; bu yüzden token'ı yerel olarak doğrulayan bir servis, token'ın iptal edildiğine dair bir kayıt tutmaz. İstemcide çıkış yapmak yalnızca tarayıcıdaki kopyayı siler; çalınmış bir kopya süre dolana kadar çalışmaya devam eder. Çözümlerin hepsi durum ekler: window'u küçültmek için kısa ömür, her servisin kontrol ettiği iptal edilmiş token ID'lerinin bir engel listesi ya da çıkışta değişen ve hassas çağrılarda kontrol edilen bir session versiyonu. Ödün şu ki her çözüm ya doğrulamayı uzatır ya da bir arama geri getirir; bu yüzden birçok sistem access token'ları kısa tutar ve en hassas işlemler için sunucu tarafı session kullanır.",
+      "followups": [
+        "Engel listesi ne kadar büyük olmalı ve kayıtlar ne kadar kalmalı?",
+        "Bunun yerine ne zaman opak token seçerdin?"
+      ],
+      "redflags": [
+        "Token'ı istemcide silmenin yeterli olduğunu söyler",
+        "Süre sonu penceresini yok sayar"
+      ]
+    },
+    {
+      "q": "Kimlik doğrulama ile OAuth 2.0 arasındaki fark nedir?",
+      "level": "mid",
+      "listening": "OAuth 2.0'ın yetki devriyle ilgili olduğunu ve kimliğin ayrı bir katman gerektirdiğini bilirsin.",
+      "answer": "Kimlik doğrulama, kullanıcının kim olduğunu belirler. OAuth 2.0 ise yetki devri çerçevesidir: bir istemci, belirli scope'lar içinde bir API'yi çağırmasına izin veren bir access token alır. Token izni tanımlar, tek başına istemciye kullanıcının kim olduğunu söylemez. OpenID Connect, kimliği ekleyen katmandır ve kullanıcıyı tanımlayan bir ID token verir. Yetkilendirme kodu akışıyla yapılan bir girişte uygulama genellikle ikisini birden alır: kimlik için ID token, API için access token. İkisini karıştırmak, access token'ı kimlik kanıtı gibi kullanmak gibi hatalara yol açar. Ödün şu: daha fazla token, daha fazla doğrulama kuralı demektir ve her token'ın doğru audience için kontrol edilmesi gerekir.",
+      "followups": [
+        "Bir API neden ID token'ı access token olarak kabul etmemeli?",
+        "Audience claim neye karşı koruma sağlar?"
+      ],
+      "redflags": [
+        "OAuth 2.0'ı giriş yapmanın eş anlamlısı olarak kullanır",
+        "Scope'ların neyi sınırladığını söyleyemez"
+      ]
+    },
+    {
+      "q": "Bir servis müşterinin verdiği URL'leri çekmek zorunda. Bunu nasıl tasarlarsın?",
+      "level": "senior",
+      "listening": "Dışa giden istekleri bir risk yüzeyi olarak ele alır ve varsayılan olarak sınırlarsın.",
+      "answer": "URL'nin düşmanca olduğunu varsayarım. Servis yalnızca https'e, yalnızca yapılandırılmış izin listesindeki host'lara ve yalnızca ihtiyaç duyduğu portlara izin verir. Adı çözdükten sonra adresi kendim kontrol ederim ve özel, loopback ve link-local aralıkları reddederim; çünkü herkese açık bir ad iç bir adresi gösterebilir. Yönlendirmeler takip edilmez ya da her yeni hedef aynı kontrollerden geçer. İstek kısa bir timeout ve boyut sınırıyla, metadata servisine ya da iç veritabanlarına ulaşamayan bir ağ segmentinde çalışır. Her kuralı başarısız olması gereken bir durumla test ederim: iç bir adres, localhost'a bir redirect ve özel bir adrese çözülen bir host adı. Ödün şu: meşru URL'ler biri listeye eklenene kadar reddedilebilir; bunu güvenlik için kabul ettiğim bir işletme maliyeti olarak görüyorum.",
+      "followups": [
+        "Adresi neden DNS çözümlemesinden sonra kontrol ediyorsun?",
+        "Adresi sık değişen bir alan adını nasıl ele alırsın?"
+      ],
+      "redflags": [
+        "Bilinen kötü host'ların engel listesini kullanır",
+        "Yönlendirmeleri unutur"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "docs",
+      "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749",
+      "source": "IETF",
+      "why": "Temel spesifikasyon. Önce grant type bölümünü oku."
+    },
+    {
+      "kind": "docs",
+      "title": "OpenID Connect Core 1.0",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "source": "OpenID Foundation",
+      "why": "ID token'ın yetkili tanımı ve ona uygulanan kontroller."
+    },
+    {
+      "kind": "docs",
+      "title": "OWASP Authentication Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "source": "OWASP",
+      "why": "Giriş, parola sıfırlama ve session yönetimi için pratik kurallar."
+    },
+    {
+      "kind": "docs",
+      "title": "RFC 7636: Proof Key for Code Exchange",
+      "url": "https://www.rfc-editor.org/rfc/rfc7636",
+      "source": "IETF",
+      "why": "Public istemciler için yetkilendirme kodu akışını koruyan kısa bir spesifikasyon."
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "id": "pricing-unit-economics",
+  "summary": "Değeri baz alarak fiyat koy, sonra tek bir müşterinin kazanma ve hizmet maliyetini geri ödediğini kontrol et.",
+  "signal": "Mülakatçı doğru aritmetiğe, açık varsayımlara ve bir fiyat artışını testle deneme cesaretine bakar.",
+  "minutes": 45,
+  "depth": {
+    "cold": [
+      "Katkı payı, her satışla birlikte artan maliyetler düşüldükten sonra kalan fiyattır.",
+      "Geri ödeme süresi (ay), müşteri edinme maliyetinin aylık katkı payına bölünmesiyle bulunur.",
+      "Başabaş müşteri sayısı, sabit giderlerin müşteri başına katkı payına bölünmesidir.",
+      "Yaşam boyu değer müşteri kaybına ve katkı payına bağlıdır; geçmiş kısaysa bu bir tahmin olur.",
+      "Müşteri edinme maliyeti yalnızca reklamı değil, satış zamanını ve araçları da kapsar."
+    ],
+    "explain": [
+      "Nakit kısıtlıyken neden hızlı geri ödemenin, yüksek yaşam boyu değerden daha önemli olabileceği.",
+      "Maliyet artı, değer ve kullanım bazlı fiyatlandırma arasında nasıl karar verdiğin.",
+      "Fiyat artışından sonra ne kadar müşteri kaybedip yine aynı geliri koruyabileceğin.",
+      "Genç bir şirkette müşteri kaybının neden okunmasının zor olduğu."
+    ],
+    "lookup": [
+      "Ödeme altyapısı komisyonları.",
+      "Tüketiciler ve işletmeler için fiyatların vergilendirilmesi.",
+      "Rakiplerin fiyat sayfaları.",
+      "İndirim ve fiyat değişikliği konusundaki yasal kurallar."
+    ]
+  },
+  "deepen": [
+    {
+      "topic": "Fiyatlandırma bir muhakeme meselesidir",
+      "why": "Bir formül, alıcının bir sorunun ne kadar değerli olduğunu hissettiğini söyleyemez.",
+      "url": "https://www.sequoiacap.com/article/pricing-your-product/",
+      "source": "Sequoia Capital"
+    },
+    {
+      "topic": "Metrik tanımları",
+      "why": "Tanımlardaki küçük hatalar iki şirketi karşılaştırılamaz hale getirir.",
+      "url": "https://a16z.com/16-startup-metrics/",
+      "source": "Andreessen Horowitz"
+    },
+    {
+      "topic": "SaaS birim ekonomisi",
+      "why": "Müşteri edinme maliyetinin nasıl geri kazanıldığına dair ayrıntılı bir anlatım.",
+      "url": "https://www.forentrepreneurs.com/saas-metrics-2/",
+      "source": "For Entrepreneurs"
+    }
+  ],
+  "keywords": [
+    {
+      "term": "unit economics",
+      "meaning": "Tek bir müşterinin ya da tek bir satışın kâr ve zarar tablosu.",
+      "say": "Ölçeklemeden önce tek bir segmentte tutan birim ekonomisi istiyorum."
+    },
+    {
+      "term": "contribution margin",
+      "meaning": "Her satışın değişken maliyetlerinden sonra geriye ne kaldığı.",
+      "say": "Katkı payı marjı yüzde 80, demek ki gerçek sorunumuz sabit giderler."
+    },
+    {
+      "term": "customer acquisition cost",
+      "meaning": "Bir müşteriyi kazanmak için yapılan tüm satış ve pazarlama maliyeti.",
+      "say": "Müşteri edinme maliyetine kendi satış zamanım da dahil."
+    },
+    {
+      "term": "lifetime value",
+      "meaning": "Müşteri kaldığı sürece beklenen katkı payı.",
+      "say": "Burada yaşam boyu değer bir tahmin, çünkü altı aylık kayıp verimiz var."
+    },
+    {
+      "term": "payback period",
+      "meaning": "Bir müşterinin, onu kazanma maliyetini geri ödemesi için geçen ay sayısı.",
+      "say": "Geri ödeme süresi sekiz ay, bu da nakit akışımızın taşıyabileceği bir süre."
+    },
+    {
+      "term": "churn",
+      "meaning": "Belli bir dönemde ayrılan müşterilerin oranı.",
+      "say": "Aylık yüzde 4 kayıp, ortalama yaklaşık iki yıllık bir kalış süresi demektir."
+    },
+    {
+      "term": "value-based pricing",
+      "meaning": "Alıcının gördüğü değere göre belirlenen fiyat.",
+      "say": "Değer bazlı fiyatlandırmada, sorunun müşteriye ne maliyeti olduğundan başlarım."
+    },
+    {
+      "term": "price increase",
+      "meaning": "Müşterilerin ödediği tutarı artıran bir değişiklik.",
+      "say": "Fiyat artışını önce yeni müşterilerde test ederdim."
+    },
+    {
+      "term": "break-even",
+      "meaning": "Gelirin tüm maliyetleri karşıladığı nokta.",
+      "say": "Bugünkü maliyetlerle 300 müşteride başabaşa geliriz."
+    },
+    {
+      "term": "discount",
+      "meaning": "Bir gerekçeyle verilen daha düşük fiyat.",
+      "say": "İndirimin bir gerekçesi ve bir bitiş tarihi olmalı."
+    }
+  ],
+  "ai": {
+    "scenario": "Küçük dükkânlara abonelik satıyorsun ve ücretli reklamın değip değmediğini bilmek istiyorsun.",
+    "context": [
+      "Fiyat ve müşteri başına değişken maliyetler",
+      "Her kanala harcanan para ve saat, kazanılan müşteriler",
+      "Her ay ayrılan müşteri sayısı",
+      "Sabit giderler ve nakit"
+    ],
+    "weak": "Müşteri edinme maliyetim iyi mi?",
+    "strong": "Küçük dükkânlara ayda [50] karşılığında bir abonelik satıyorum. Müşteri başına değişken maliyet [10]. Kanal bazında harcama, saat ve aylık yeni müşteri sayısı: [buraya yapıştır]. Başlangıç ayına göre iptaller: [buraya yapıştır].\n\nKatkı payını hesapla. Kanal başına müşteri edinme maliyetini, kendi zamanımı dahil ederek [saat ücreti] üzerinden çıkar. Geri ödemeyi, kohort başına müşteri kaybını ve yaşam boyu değeri hesapla. Her formülü ve girdiyi göster. Çok küçük kalan kohortları işaretle. Açabileceğim bir bağlantı vermedikçe sektör ortalamalarını kullanma. Sonra reklamların değmesi için neyin doğru olması gerektiğini ve [tutar] bütçe sınırıyla iki haftalık bir test öner. İki satırı kendim yeniden hesaplayacağım.",
+    "why": [
+      "\"Kendi zamanımı dahil ederek\" sahte ucuz bir kanalı engeller.",
+      "\"Kohort başına\" müşteri kaybının başlangıç ayına göre değişip değişmediğini gösterir.",
+      "\"Çok küçük kohortları işaretle\" yanlış kesinliği engeller.",
+      "\"Bütçe sınırıyla bir test\" tahmini kanıta çevirir."
+    ],
+    "checks": [
+      "Fiyatı ve değişken maliyeti verdin mi?",
+      "Kendi zamanını dahil ettin mi?",
+      "Başlangıç ayına göre iptalleri verdin mi?",
+      "Kaynaksız ortalamaları yasakladın mı?",
+      "Formülleri istedin mi?",
+      "Test bütçesini sınırladın mı?"
+    ],
+    "verify": [
+      "Geri ödemeyi elle yeniden hesapla.",
+      "Kaybeden müşterileri sayarak müşteri kaybını kontrol et.",
+      "Bağlantılı her karşılaştırmayı aç.",
+      "Kanal toplamlarını reklam faturalarınla karşılaştır."
+    ],
+    "human": [
+      "Alıcılarına ve kendine göre hangi fiyatın adil göründüğü.",
+      "Büyüme için kabul ettiğin zararın miktarı.",
+      "İstemediğin müşteriler hangileri."
+    ]
+  },
+  "find": [
+    {
+      "need": "Fiyat üzerine düşünmek",
+      "how": "Kısa bir yatırımcı rehberini oku, sonra alıcılarla konuş.",
+      "url": "https://www.sequoiacap.com/article/pricing-your-product/",
+      "source": "Sequoia Capital"
+    },
+    {
+      "need": "Metrik tanımları",
+      "how": "Listeyi oku ve her birinin neyi dışarıda bıraktığını not et.",
+      "url": "https://a16z.com/16-startup-metrics/",
+      "source": "Andreessen Horowitz"
+    },
+    {
+      "need": "Yatırımcılar neden değer-maliyet oranını sorar",
+      "how": "Oranın nasıl tanımlandığını ve sınırlarını oku.",
+      "url": "https://a16z.com/why-do-investors-care-so-much-about-ltvcac/",
+      "source": "Andreessen Horowitz"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Birim ekonomisi nedir ve neden önemlidir?",
+      "level": "junior",
+      "listening": "Toplamlar değil, tek müşteri için doğru aritmetik.",
+      "answer": "Birim ekonomisi, tek bir müşterinin kâr ve zararıdır. Müşterinin ödediği tutarı alır, ona hizmet vermenin getirdiği maliyetleri çıkarır ve kalanı onu kazanmak için yapılan harcamayla karşılaştırırım. Örneğimde müşteri ayda 50 ödüyor ve hizmeti 10'a mal oluyor, yani 40 kalıyor. Kazanmak 320'ye mal olduysa, bunu sekiz ayda geri alırım. Önemli, çünkü bir şirket satışını büyütüp her satışta zarar edebilir. Sınırı, kira gibi sabit giderleri yok saymasıdır; bu yüzden bunları karşılamak için kaç müşteri gerektiğini de kontrol ederim. İki sayı birlikte bana büyüyüp büyümemem gerektiğini söyler.",
+      "followups": [
+        "Altı ay sonra ayrılırlarsa ne olur?",
+        "12.000 sabit gideri kaç müşteri karşılar?"
+      ],
+      "redflags": [
+        "Kalanı değil, geliri kullanır",
+        "Hizmet maliyetlerini yok sayar"
+      ]
+    },
+    {
+      "q": "Bu yıl müşteri edinme maliyeti iki katına çıktı. Ne yaparsın?",
+      "level": "mid",
+      "listening": "Kanala göre ayırır ve geri ödemeyi nakitle karşılaştırırsın.",
+      "answer": "Maliyeti kanala ve aya göre bölerim. Bir kanal pahalı hale gelmiş olabilir, öteki kanallar değilken. Kaybedilen verimliliğin tıklamada, kayıt olmada ya da kapanışta olup olmadığına bakarım, çünkü çözüm her biri için farklıdır. Sonra yeni geri ödeme süresini nakit payımızla karşılaştırırım: geri ödeme beklememizin mümkün olduğundan uzunsa, yaşam boyu değer hâlâ iyi görünse bile o kanalı yavaşlatırım. Yönlendirme gibi daha ucuz yolları ve deneme sürecinin satışa dönüşme oranını iyileştirmeyi test ederim. Bunun bedeli büyüme hızıdır. Parası geri dönen yavaş bir büyümeyi, yalnızca bir yatırımla kapanacak bir açıkla hızlı büyümeye tercih ederim.",
+      "followups": [
+        "Mevsimsel olduğunu nasıl anlarsın?",
+        "Geri ödeme sınırın nedir?"
+      ],
+      "redflags": [
+        "Tüm pazarlamayı keser",
+        "Yalnızca ortalamaya bakar"
+      ]
+    },
+    {
+      "q": "Fiyatı nasıl artırırsın?",
+      "level": "mid",
+      "listening": "Bir test, net bir mesaj ve mevcut müşterilere özen.",
+      "answer": "Önce, mevcut kâr seviyesini koruyarak kaç müşteri kaybedebileceğimi hesaplarım. 50'den 55'e, maliyet 10 iken yaklaşık dokuzda birini kaybedebilirim. Yeni fiyatı yeni alıcılarda test eder, kaçının evet dediğini ve neye itiraz ettiğini izlerim. Mevcut müşterilere önceden haber veririm, neyi aldıklarını anlatırım ve bir süre eski fiyatı koruyabilirim. Vaat etmediğimiz bir değeri vaat etmem. Bedeli güven ile paradır. Faturada sessizce yapılan bir fiyat değişikliği kazandığından çok güven kaybettirir; bu yüzden mesajı kendim yazar, yanıtları da kendim veririm.",
+      "followups": [
+        "Hangi durumda geri alırdın?",
+        "Eski fiyatı kim alır?"
+      ],
+      "redflags": [
+        "Sessizce artırır",
+        "Başarı ölçüsü yoktur"
+      ]
+    },
+    {
+      "q": "Satış ekibi anlaşmaları kapatmak için büyük indirimler istiyor. Ne yaparsın?",
+      "level": "senior",
+      "listening": "Kurallarla marjı korur ve nedenine bakarsın.",
+      "answer": "Neden indirim istediklerine bakarım: fiyat bu segment için mi yanlış, değer mi net değil, yoksa satış primi fiyat ne olursa olsun kapatmayı mı ödüllendiriyor? Sonra kuralı koyarım: indirim seviyeleri, kimin onayladığı ve müşterinin karşılığında ne verdiği, örneğin daha uzun sözleşme ya da referans. İndirim sonrası katkı payını hesaplar, taban fiyatın altındaki anlaşmaları reddederim. İndirimli her anlaşmayı aylık olarak yenileme ve destek maliyeti açısından gözden geçiririm. Bedeli bazı anlaşmaların kaybedilmesidir. Düşük marjlı bir anlaşmayı kaybetmek, liste fiyatının gerçek olmadığını piyasaya öğretmekten çoğu zaman daha iyidir.",
+      "followups": [
+        "İndirimlerin işe yarayıp yaramadığını nasıl ölçersin?",
+        "Satış prim planını değiştirir miydin?"
+      ],
+      "redflags": [
+        "Kapatan her şeyi onaylar",
+        "Nedenini bulmadan yasak koyar"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "article",
+      "title": "Pricing Your Product",
+      "url": "https://www.sequoiacap.com/article/pricing-your-product/",
+      "source": "Sequoia Capital",
+      "why": "Değere dayalı fiyat üzerine kısa bir rehber."
+    },
+    {
+      "kind": "article",
+      "title": "16 Startup Metrics",
+      "url": "https://a16z.com/16-startup-metrics/",
+      "source": "Andreessen Horowitz",
+      "why": "Gelir ve kâr metrikleriyle ilgili tanımlar ve sık yapılan hatalar."
+    },
+    {
+      "kind": "article",
+      "title": "SaaS Metrics 2.0",
+      "url": "https://www.forentrepreneurs.com/saas-metrics-2/",
+      "source": "For Entrepreneurs",
+      "why": "Müşteri edinme maliyeti, geri ödeme ve müşteri kaybı üzerine ayrıntılar."
+    },
+    {
+      "kind": "video",
+      "title": "Kevin Hale - Startup Pricing 101",
+      "url": "https://www.youtube.com/watch?v=jwXlo9gy_k4",
+      "source": "Y Combinator",
+      "why": "Fiyat belirleme ve test etme üzerine sade bir ders."
+    }
+  ]
+}

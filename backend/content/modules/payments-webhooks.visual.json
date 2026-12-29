@@ -1,0 +1,83 @@
+{
+  "oneLine": "Take each payment once, through states that repeat safely, and keep card numbers out of your own systems.",
+  "know": [
+    "A payment touches two systems that share no transaction, so either side can fail alone.",
+    "Retries and late webhooks repeat work, so each step must be safe to run twice.",
+    "Card numbers in your own systems bring the card environment into PCI DSS scope."
+  ],
+  "learn": [
+    "Send one idempotency key per order attempt, stored before the call.",
+    "Verify each webhook signature on the raw body, then apply its event id once.",
+    "Move orders only along allowed states, never from the success page.",
+    "Reconcile the provider's records with your orders every night."
+  ],
+  "why": {
+    "problem": "A customer clicks pay twice after a timeout. The first request charged the card, the second charged it again, and the order shows one payment.",
+    "fix": "Each attempt carries one stored idempotency key, so the provider returns the saved result, and reconciliation flags any gap the same night.",
+    "useWhen": [
+      "Taking a card or bank payment",
+      "Receiving webhooks from a payment provider",
+      "Issuing a full or partial refund",
+      "Designing checkout with PCI scope in mind"
+    ]
+  },
+  "flow": {
+    "title": "How one payment stays correct",
+    "steps": [
+      { "label": "Create attempt", "note": "Store one idempotency key with the order before the request is sent", "icon": "doc" },
+      { "label": "Charge", "note": "The provider authorises the card and reports the result", "icon": "server" },
+      { "label": "Webhook arrives", "note": "Check the signature, then record the event id once", "icon": "lock" },
+      { "label": "Move order", "note": "Change status only along allowed transitions, in one transaction", "icon": "db" },
+      { "label": "Reconcile", "note": "A nightly job lists charges with no order and orders with no charge", "icon": "chart" }
+    ]
+  },
+  "remember": "Assume every request can repeat and every event can be late, and make each step safe for both.",
+  "cheat": [
+    {
+      "q": "Why do you need an idempotency key if you already check the order status?",
+      "a": "A status check races with the request in flight. If the first request has not changed the order yet, a retry can start a second charge. The key makes the provider return the first result, so the duplicate never starts."
+    },
+    {
+      "q": "What do you do when a webhook arrives before your own write has finished?",
+      "a": "The handler should not assume the order is ready. It records the event first, returns 2xx, and applies the change in one transaction. For a case it cannot place, it reads the current object from the provider's API before it decides."
+    },
+    {
+      "q": "When is the webhook a better source of truth than the success page?",
+      "a": "Almost always. The customer can close the browser before the redirect, and a URL can be opened by hand. A signed webhook, or a server-side read of the payment status with your secret key, tells you what the provider recorded."
+    },
+    {
+      "q": "Why not store card numbers in your own database to make refunds easier?",
+      "a": "You do not need them. A refund uses the payment's identifier, and refunds go back to the original payment method only. Storing card numbers puts your systems in PCI DSS scope and makes every server part of the audit."
+    },
+    {
+      "q": "What does reconciliation catch that webhooks cannot?",
+      "a": "A webhook that was never delivered, a handler bug that skipped an event, or a dashboard action nobody recorded. Reconciliation compares the provider's records with yours by identifier and amount, so it sees a gap even when no event arrived."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Get Paid with Stripe in 100 Seconds",
+      "url": "https://www.youtube.com/watch?v=7edR32QVp_A",
+      "source": "Fireship",
+      "why": "A short first look at how a provider takes a payment, before the details of webhooks and states.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Receive Stripe events in your webhook endpoint",
+      "url": "https://docs.stripe.com/webhooks",
+      "source": "Stripe documentation",
+      "why": "The signature, retry and ordering rules, from the provider that sends the events.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "How Payment Intents and Setup Intents work",
+      "url": "https://docs.stripe.com/payments/paymentintents/lifecycle",
+      "source": "Stripe documentation",
+      "why": "The statuses a payment passes through, and what each one means for your order.",
+      "level": "deeper"
+    }
+  ]
+}

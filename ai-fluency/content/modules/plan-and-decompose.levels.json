@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "You ask who signs a result off, what it feeds and when it is due, then split the work so you can check the first part before you start the second.",
+    "know": [
+      "A request with no named owner or deadline is missing two fields a spec needs. Ask who signs the result off and by when, before you agree the scope.",
+      "A deliverable described by its audience can be checked. For the planning committee, one page is a test; a report is not.",
+      "Write the out-of-scope list as carefully as the scope. Excluded work returns quietly when nobody wrote down that it was excluded.",
+      "Give every number the model uses a date and a source. A figure with no date tends to be read as current, even when it is from last year.",
+      "When a later step depends on an earlier output, ask for the earlier output first and check it. A mistake in step one otherwise appears in every step after it."
+    ],
+    "task": "You are an architect's assistant. The practice lead asks for a room data schedule for a 12-classroom school extension, due Monday. The brief is two lines, and the budget is not known yet. Write the spec you need before the model drafts the schedule, and name your first checkpoint.",
+    "strong": "I ask the lead three things in writing: who signs the schedule off, what it feeds, and the budget ceiling. The spec lists the room types, the sizes from the brief and the space standard the practice uses, with its date. Out of scope: furniture, costs and the existing building. I ask the model to draft only the room list with areas first, and to mark any area it cannot source as ASSUMPTION. My first checkpoint is that room list, which I compare with the brief room by room. Only after it passes do I ask for totals, and I recalculate those myself.",
+    "trap": "Asking for a full room schedule from the two-line brief and forwarding the table, with invented areas, to the lead."
+  },
+  "mid": {
+    "bar": "You turn a request into a spec the team can work from, and you run the work in steps that each end in a check and a named reviewer.",
+    "know": [
+      "Put each decision next to its reason in one line. A reader then sees why a constraint exists and can tell whether the reason still holds.",
+      "Version the spec, and mark each change with its date and the person who approved it. A change nobody announced is a frequent source of rework in shared plans.",
+      "Split a job by the decisions it contains, not by the hours it takes. Each part should end in a decision someone can review, such as a structure choice or a budget line.",
+      "Two parts drafted in parallel need a shared list of names, units and dates. Mixed units, such as metres and feet, are a typical failure when two people draft separately.",
+      "Record the time each step takes against its check. A step that always overruns often hides two decisions that should be separate steps."
+    ],
+    "task": "You lead a team of four who prepare planning packs for residential projects: site constraints, room schedules and a cost range. Packs take three weeks, and reviewers keep returning them. Redesign the planning work so each step has a check and a reviewer, and say how you will measure the change.",
+    "strong": "I turn each pack into a one-page spec first: the site constraints, the decisions already made, and acceptance criteria such as every room has an area in square metres taken from the brief. I split the work by decision, so the site review, the room schedule and the cost range each end in one signed decision. Each part has a named reviewer and a short check. Units and names come from one shared list. I record the days each step takes against its check. Next quarter I compare the number of packs returned and the average time to sign-off, and I keep the new split only if both improve.",
+    "trap": "Asking the model for the whole pack in one request, then assigning the review to whoever has time on Friday."
+  },
+  "senior": {
+    "bar": "You decide how a practice splits a large AI-assisted project into stages with checks and owners, and when a stream of work must stop because it is going wrong.",
+    "know": [
+      "A stage gate earns its cost only when a failed gate changes the plan. A gate that is always passed becomes a formality that delays work without catching errors.",
+      "Place each check where an error is cheap to fix, or in front of a costly commitment. A check just before a commitment needs the most care, and an early one can stay light.",
+      "Parallel agent streams on one project must share one spec file and one owner for each decision. Otherwise each stream builds on different assumptions, and the merge becomes the first test.",
+      "Keep an assumptions register with an owner, a date to resolve each item and the work it blocks. An assumption nobody owns quietly becomes a fact in the next stage.",
+      "Agree in advance what stops a run: a number of failed checks, a budget overrun or a decision without an owner. A stop rule set beforehand avoids arguing about sunk cost in the middle of a run."
+    ],
+    "task": "An architecture practice of 60 people runs eight projects at once, each with its own AI-assisted planning. Three projects missed a permit milestone after their plans drifted. The partners want one way of working. Decide the structure, the stage gates and what each partner signs.",
+    "strong": "I would keep one planning spec template for the whole practice, but each project owns its spec and its assumptions register. There are three stage gates: brief, design freeze and permit submission. Each gate has a named partner who signs it, and a failed gate stops that project's agent work until the owner resolves it. Before changing anything, I measure the last year's drift: how many decisions changed after the freeze, and what each change cost in days. After two quarters I judge the new way of working on the same measure and on the milestone hit rate. I drop any gate that never changes a decision.",
+    "trap": "Issuing one mandatory template and a forty-page process for all eight projects, with no owners and no measure of whether drift fell."
+  },
+  "questions": [
+    {
+      "q": "How many steps should a plan have, and where does a checkpoint go?",
+      "level": "junior",
+      "listening": "The candidate sizes steps by what can be inspected, and places checks where a wrong output would spoil later work.",
+      "answer": "A step should end in something I can inspect in a few minutes, such as a list, a table or a single decision. If a step produces a whole report, I cannot see where it went wrong, so I split it. I put a checkpoint wherever a wrong output would invalidate the work after it. A wrong data source or a wrong assumption about the budget is an example, because every later step inherits it. I do not put a checkpoint after every sentence, since that makes the plan slow. A plan with five to seven steps, each with a check, is usually enough for a single piece of work. If I cannot name the check for a step, I rewrite the step until I can.",
+      "followups": [
+        "What would you do if a step has no obvious check?",
+        "How would you change the plan if a checkpoint fails?"
+      ],
+      "redflags": [
+        "Puts one checkpoint at the very end only",
+        "Cannot name the check for a step in the plan"
+      ]
+    },
+    {
+      "q": "One planning spec must serve five projects for different clients. What do you decide?",
+      "level": "senior",
+      "listening": "The candidate weighs reuse against confidentiality and project-specific constraints.",
+      "answer": "I would share the template and the rules, but not the content. The template covers the structure, the stage gates and the acceptance criteria, and the practice owns it. Each project keeps its own spec, because client names, budgets and site constraints must not flow into another project's documents or assistant sessions. I would check each client's contract for confidentiality terms before any shared tool is used. The trade-off is some repetition across projects. Repeating a spec costs less than one leak, and a shared template still gives reviewers the same checks everywhere. I would measure whether the template saves time, and I would change it only when several projects need the same change.",
+      "followups": [
+        "How would you decide which template changes are worth making for everyone?",
+        "What would you check in a client contract before using a shared tool?"
+      ],
+      "redflags": [
+        "Shares one spec with all clients to save effort",
+        "Ignores confidentiality because the work is only a plan"
+      ]
+    }
+  ]
+}

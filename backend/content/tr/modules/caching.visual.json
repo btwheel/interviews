@@ -1,0 +1,103 @@
+{
+  "oneLine": "Cache tazelik karşılığında hız kazandırır; bu yüzden her anahtarın ne kadar bayat olabileceğine ve hangi yazmanın onu kaldırdığına karar ver.",
+  "know": [
+    "Cache'lenmiş bir değer bir kopyadır, bu yüzden bayat olabilir.",
+    "TTL, yanlış bir değerin ne kadar yaşayacağını sınırlar ama yazmada onu kaldırmaz.",
+    "Sıcak tek bir anahtarda gelen çok sayıda miss, veritabanına birlikte gider."
+  ],
+  "learn": [
+    "Yeni değeri set etmek yerine yazmada anahtarı sil.",
+    "Eksik bir anahtarı bir çağrıcının yüklemesine izin ver; diğerleri onun sonucunu beklesin.",
+    "Birlikte yüklenen anahtarların birlikte sona ermemesi için TTL'lere jitter ekle.",
+    "Her anahtarın alabileceği bayatlığı yaz."
+  ],
+  "why": {
+    "problem": "Bir ürünün fiyatı değişir, ama sayfa beş dakika boyunca eski fiyatı gösterir. Bir okuyucu, yazma commit olmadan önce eski satırı yüklemişti ve yavaş set'i o değeri sakladı.",
+    "fix": "Yazıcı commit eder, sonra anahtarı siler. Bir sonraki okuma miss yapar ve commit edilmiş fiyatı yükler. Kısa bir TTL kalan her pencereyi sınırlar ve bir yük koruması veritabanını sakin tutar.",
+    "useWhen": [
+      "Okuma ağırlıklı ürün ya da katalog sayfaları",
+      "Birçok kullanıcı tarafından paylaşılan pahalı hesaplanmış sonuçlar",
+      "CDN edge'inden sunulan herkese açık yanıtlar",
+      "Bir bakiyenin hiç cache'lenip cache'lenmeyeceğine karar vermek"
+    ]
+  },
+  "flow": {
+    "title": "Cache-aside okuma ve yazma",
+    "steps": [
+      {
+        "label": "Cache'i oku",
+        "note": "Veritabanına dokunmadan önce anahtara bak",
+        "icon": "cache"
+      },
+      {
+        "label": "Miss: bir kez yükle",
+        "note": "Bir çağrıcı satırı yükler, diğerleri sonucunu bekler",
+        "icon": "lock"
+      },
+      {
+        "label": "TTL ile sakla",
+        "note": "Değeri jitter'lı bir süre sonuyla set et, böylece anahtarlar birlikte sona ermez",
+        "icon": "clock"
+      },
+      {
+        "label": "Yazmayı commit et",
+        "note": "Cache'e dokunulmadan önce kaynak güncellenir ve commit edilir",
+        "icon": "db"
+      },
+      {
+        "label": "Anahtarı sil",
+        "note": "Bir sonraki okuma miss yapar ve commit edilmiş değeri yeniden yükler",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Değeri, ne kadar bayat olabileceğini bilmeden cache'leme; değişikliğe yol açan her yazmada da kaldır.",
+  "cheat": [
+    {
+      "q": "Yeni değeri set etmek yerine yazmada cache anahtarını neden silersin?",
+      "a": "Her ikisi de bir anahtarı set eden iki yazıcı, eski değeri yerinde bırakabilir; bu yüzden silerim. Bir sonraki okuyucu commit edilmiş değeri yükler. Yavaş bir okuyucu yine de yazmadan sonra eski değeri saklayabilir; bu yüzden kısa bir TTL bu pencereyi sınırlar."
+    },
+    {
+      "q": "Sıcak bir anahtarın süresi dolduğunda stampede'i nasıl durdurursun?",
+      "a": "Değeri bir çağrıcının yüklemesine izin veririm, diğerleri sonucunu bekler; tek süreçte single-flight, instance'lar arasında paylaşılan cache'te kısa ömürlü bir kilit kullanırım. Ayrıca TTL'e jitter eklerim, böylece birlikte yüklenen anahtarlar birlikte sona ermez. Veritabanı yüzlerce değil tek sorgu görür."
+    },
+    {
+      "q": "Bir kullanıcının banka bakiyesini cache'leyebilir misin?",
+      "a": "Yalnızca belirtilmiş bir sınırla ve çoğu zaman hiç. Bakiye, kullanıcının az önce yaptığı bir yazmaya göre asla bayat olmamalıdır; bu yüzden önce doğruluk gereksinimi gelir. Cache'lersem TTL'i çok küçük tutar, her işlemde geçersiz kılar ve asla herkese açık işaretlemem."
+    },
+    {
+      "q": "Cache-Control private ve Vary ne yapar?",
+      "a": "private, paylaşılan bir cache'in yanıtı saklamaması gerektiği anlamına gelir; yalnızca kullanıcının kendi tarayıcısı tutar. no-store ise herhangi bir saklamayı yasaklar. Vary, yanıtı değiştiren istek başlıklarını adlandırır; böylece cache bu başlıkların her değeri için ayrı bir kopya tutar."
+    },
+    {
+      "q": "Bir deploy'dan hemen sonra veritabanın çöker. Muhtemel neden nedir?",
+      "a": "Restart cache'i boşalttı; bu yüzden tüm çalışma kümesi aynı anda miss yaptı ve her istek veritabanına ulaştı. Önce hit oranını kontrol ederim. Sonra trafik gelmeden en sık kullanılan anahtarları ısıtır, eşzamanlı miss'leri sınırlar ve ilk dakikalar için bir yedek yol tutarım."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "Cache-Control Headers: Browser Caching Explained",
+      "url": "https://www.youtube.com/watch?v=Leack-toB4c",
+      "source": "DebugBear",
+      "why": "Bu modülün tarayıcı tarafı için, tek başına Cache-Control başlığı.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "HTTP caching",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "source": "MDN",
+      "why": "Cache-Control, doğrulayıcılar ve Vary için her başlığın örnekleriyle açık bir rehber.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Key eviction",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "source": "Redis docs",
+      "why": "Bir Redis sunucusunun kullanabileceği eviction politikaları ve her birinin key'leri ne zaman kaldırdığı.",
+      "level": "deeper"
+    }
+  ]
+}

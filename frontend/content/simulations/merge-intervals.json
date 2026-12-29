@@ -1,0 +1,92 @@
+{
+  "id": "merge-intervals", "kind": "algorithm", "title": "The calendar that hides meetings", "level": "junior", "minutes": 20,
+  "from": "Tomas, frontend lead", "modules": ["javascript-runtime", "testing"],
+  "brief": "Our calendar draws busy time by merging meetings that overlap. This function came from an assistant and passed one example. Users say that some days show free time that is not free. Find out why and fix it.",
+  "files": [
+    {
+      "path": "busy.ts", "lang": "ts",
+      "code": [
+        "type Block = [start: number, end: number]",
+        "",
+        "// Minutes since midnight. Returns merged busy blocks.",
+        "export function mergeBusy(blocks: Block[]): Block[] {",
+        "  blocks.sort()",
+        "  const merged: Block[] = [blocks[0]]",
+        "  for (const [start, end] of blocks.slice(1)) {",
+        "    const last = merged[merged.length - 1]",
+        "    if (start <= last[1]) {",
+        "      last[1] = end",
+        "    } else {",
+        "      merged.push([start, end])",
+        "    }",
+        "  }",
+        "  return merged",
+        "}"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find", "say": "Read it before you run it. Which lines are wrong, and which input shows it?",
+      "issues": [
+        { "file": "busy.ts", "at": "blocks.sort()", "severity": "blocker", "title": "The sort compares text", "why": "Without a comparator, `sort` turns each pair into a string. `[1000, 1060]` comes before `[540, 600]` because `\"1\"` is less than `\"5\"`. The merge needs numeric order. The same call also reorders the caller's array.", "fix": "Copy and sort by number: `[...blocks].sort((a, b) => a[0] - b[0])`." },
+        { "file": "busy.ts", "at": "last[1] = end", "severity": "blocker", "title": "A short meeting inside a long one cuts the block", "why": "With `[540, 720]` and `[560, 580]` the end becomes 580. The calendar shows free time from 580 to 720. That is the report from users.", "fix": "Keep the later end: `last[1] = Math.max(last[1], end)`." },
+        { "file": "busy.ts", "at": "const merged: Block[] = [blocks[0]]", "severity": "major", "title": "An empty day and a shared pair", "why": "For an empty list the result is `[undefined]`. For any other list, the first result is the caller's own array, so `last[1] = end` changes the input.", "fix": "Start with an empty list and push copies." }
+      ],
+      "clean": [
+        { "file": "busy.ts", "at": "if (start <= last[1]) {", "why": "This is right when back-to-back meetings should become one block. It is worth asking, but it is not a bug." }
+      ]
+    },
+    {
+      "type": "fix", "say": "Fix it. The checks include the cases from the bug report.", "file": "busy.ts", "exports": ["mergeBusy"],
+      "starter": [
+        "type Block = [start: number, end: number]",
+        "",
+        "export function mergeBusy(blocks: Block[]): Block[] {",
+        "  blocks.sort()",
+        "  const merged: Block[] = [blocks[0]]",
+        "  for (const [start, end] of blocks.slice(1)) {",
+        "    const last = merged[merged.length - 1]",
+        "    if (start <= last[1]) {",
+        "      last[1] = end",
+        "    } else {",
+        "      merged.push([start, end])",
+        "    }",
+        "  }",
+        "  return merged",
+        "}"
+      ],
+      "solution": [
+        "type Block = [start: number, end: number]",
+        "",
+        "export function mergeBusy(blocks: Block[]): Block[] {",
+        "  const merged: Block[] = []",
+        "  for (const [start, end] of [...blocks].sort((a, b) => a[0] - b[0])) {",
+        "    const last = merged.at(-1)",
+        "    if (last && start <= last[1]) last[1] = Math.max(last[1], end)",
+        "    else merged.push([start, end])",
+        "  }",
+        "  return merged",
+        "}"
+      ],
+      "tests": [
+        { "name": "A short meeting inside a long one", "code": "eq(mergeBusy([[540, 720], [560, 580]]), [[540, 720]])" },
+        { "name": "Morning and evening stay in order", "code": "eq(mergeBusy([[1000, 1060], [540, 600]]), [[540, 600], [1000, 1060]])" },
+        { "name": "An empty day", "code": "eq(mergeBusy([]), [])" },
+        { "name": "Back-to-back meetings become one block", "code": "eq(mergeBusy([[600, 660], [540, 600]]), [[540, 660]])" },
+        { "name": "The input does not change", "code": "const input = [[600, 660], [540, 610]]; mergeBusy(input); eq(input, [[600, 660], [540, 610]])" }
+      ],
+      "hints": ["Write down what `['1000,1060', '540,600'].sort()` returns.", "When two blocks overlap, which end is the right one?"],
+      "note": "Sorting costs O(n log n), the merge is one pass. If the server already returns meetings in order, you can drop the sort, but only when the contract says so."
+    },
+    {
+      "type": "answer", "say": "The function had a test and still broke. Which tests would you add, and how do you pick them?",
+      "points": ["A block inside another block", "Unsorted input with different digit counts, such as 540 and 1000", "Empty and single-item input", "The input is not changed", "A property: the total busy time never shrinks when a meeting is added"],
+      "model": "I pick cases from the assumptions in the code. It assumes numeric order, so I test 1000 before 540. It assumes a later meeting ends later, so I put a short one inside a long one. It assumes at least one meeting, so I test an empty day. Then I check that the input is unchanged. For more safety I would add a property test: adding a meeting never makes the busy time smaller."
+    }
+  ],
+  "debrief": {
+    "strong": "Reads the code against its assumptions, names an input that breaks each one before running anything, and then fixes the cause.",
+    "weak": "Pastes the function back into an assistant until the checks turn green and cannot say which input failed."
+  }
+}

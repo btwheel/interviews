@@ -1,0 +1,71 @@
+{
+  "junior": {
+    "bar": "İş ilanının tek bir satırını sonucu olan kısa bir hikâyeye çevirebilirsin ve aşama başlamadan AI kuralları hakkında hangi soruyu soracağını bilirsin.",
+    "know": [
+      "İlandaki her gereksinim, mülakatçının soracağı bir sorudur. Her gereksinim için, kullandığın bir aracı değil verdiğin bir kararı adlandıran tek bir cümle yaz.",
+      "Özgeçmişte bir teknoloji listesi maruziyeti gösterir. Gerekçesi ve sonucu olan bir karar ise sahiplik gösterir; mülakatçılar ikincisini dinler.",
+      "Aşama formatını ve her aşamanın AI politikasını recruiter'dan yazılı iste. Yazılı cevap, kuralı mülakat sırasında değil mülakattan önce kontrol etmeni sağlar.",
+      "Bir hikâyenin dört parçası vardır: durum, seçtiğin şey, nedeni ve neyin değiştiği. Sonucu savunabileceğin tek bir sayıyla sınırla.",
+      "Sayılarını yüksek sesle söylemeyi pratik et. Notsuz tekrarlayamadığın bir rakam, doğru olsa bile uydurma gibi durur."
+    ],
+    "task": "İlan Go, Kubernetes, güvenilirlik ve on-call istiyor ve “güçlü sahiplik” bekliyor. Özgeçmişinde üç servis ve bir nöbet düzeni var. Bu rol için “bir servise sahip olduğun bir zamanı anlat” sorusunun cevabını yaklaşık iki dakikada hazırla.",
+    "strong": "Tasarladığım ve iki yıl boyunca işlettiğim ödeme retry servisini kullanacağım. Durum şuydu: sağlayıcı zaman aşımından sonraki yeniden denemeler haftada bir kez mükerrer ödeme çekiyordu. Her ödeme için bir idempotency key ve geri çekilmeli bir retry sınırı seçtim; nöbetteyken retry kuyruğunun uyarılarını da kendim yazdım. Nedeni şuydu: mükerrer ödemeler sağlayıcıdan değil istemciden geliyordu, bu yüzden düzeltme bizim servisimizde olmalıydı. Değişiklikten sonra sonraki otuz günde mükerrer ödemeler sıfıra indi ve o kuyruğun nöbet alarmları yarıya düştü. Mülakatçıya, servisin tasarımından gece arızalarına kadar sahibi olduğumu söylerdim.",
+    "trap": "İlandaki her teknolojiyi sırayla listelemek, tek bir karar ve sonucu olmadan."
+  },
+  "mid": {
+    "bar": "Bir SLO ve sayı içeren, bildiğin bir hatadan öğrendiğin güvenilirlik hikâyesi hazırlarsın ve bir aracı kullanmadan önce AI kurallarını yazılı olarak sorarsın.",
+    "know": [
+      "Bir SLO cümlesinin üç parçası vardır: gösterge, hedef ve pencere. Pencere yoksa, %99,9 gibi bir hedef mülakatçı tarafından kontrol edilemez.",
+      "Bir postmortem cevabı, hatanın olmasına izin veren koşulu ve o koşulu durduran değişikliği adlandırır. Değişikliği yapan kişiyi adlandırmaz.",
+      "Bir aşama AI araçlarına izin veriyorsa, hangilerini kullanacağını, neyi elle kontrol edeceğini ve düşünceni nasıl göstereceğini söyle. Mülakatçı yazma hızını değil muhakemeni test eder.",
+      "AI politikası sorusu tek cümlede sorulabilir: Bu aşamada AI kullanımına izin var mı ve yalnızca açıklama için mi yoksa kod için de mi? Aşama başlamadan önce sor.",
+      "Bir incident hikâyesi, kesintinin uzunluğuyla değil tekrarını durduran değişiklikle bitmelidir."
+    ],
+    "task": "Sana şunu soruyorlar: “Güvenilirliği bir zaman nasıl iyileştirdin ve bunu nasıl ölçtün?” Ekibinde yavaşlık yüzünden gece sık sık nöbetçiyi uyandıran bir checkout API'si vardı. Cevabını iki dakikanın altında bir SLO, değişiklik ve ölçümle kur.",
+    "strong": "Checkout API'miz gece yavaş yanıtlar yüzünden nöbetçi mühendisi haftada yaklaşık dört kez uyandırıyordu. Checkout isteklerinin %99,5'inin 30 gün boyunca 800 milisaniyenin altında yanıt vermesi için bir SLO koydum ve bunu ekibin güvenilirlik hedefi yaptım. Değişiklik, daha önce hiç sınırı olmayan en yavaş alt servis çağrısına bir zaman aşımı ve yedek bir yol eklemekti. Ölçüm, hedefin içinde kalan isteklerin payıydı ve her hafta panelimizden alındı. Sonraki altı hafta boyunca pay %99,6'ya çıktı ve gece alarmları kesildi. Mülakatçıya, SLO'nun güvenilirlik kelimesini ölçülebilir kıldığını ve sayıyı hareket ettiren düzeltmenin zaman aşımı olduğunu söylerdim.",
+    "trap": "Hedefi, pencereyi ve ölçümü olmadan servisin güvenilir hale geldiğini söylemek."
+  },
+  "senior": {
+    "bar": "Tüm döngü boyunca kararlar ve sayılarla konuşursun, ilanın tekrar eden gereksinimlerini hikâyelerinle eşleştirirsin ve her aşamadan önce AI ve kapsam kurallarını belirlersin.",
+    "know": [
+      "Birden fazla ilanda geçen her gereksinimi onu kapsayan tek bir hikâyeyle eşle. Tek bir hikâyeyi aşamalar arasında tekrar kullanmak ezberlenmiş bir cevap gibi durur; her tema için ikinci bir hikâye hazır tut.",
+      "Aşamaya uyan hikâyeyle aç. Mimari aşamasında bir tasarım seçimi ve ödünüyle, nöbet aşamasında incident'ı ve onu durduran değişikliğiyle aç.",
+      "Şirketin AI kullanımı hakkındaki kendi mühendislik açıklaması, herhangi bir forum yazısından ya da recruiter özetinden önce gelir. Aşaman için kuralı sorarken cümlesini alıntıla.",
+      "Ekibin ilk doksan günden ne beklediğini sor. Cevap rolün gerçek kapsamını gösterir ve son aşamanı buna bağlayabilirsin.",
+      "Bir projeyle, bir kararla ya da bir sayıyla gösteremediğin bir beceriyi iddia etme. Kıdemli bir döngüde, desteksiz bir iddia ilk takip sorusunun test ettiği şeydir."
+    ],
+    "task": "AI'a açık olduğunu söyleyen, sahiplik ve güvenilirlik isteyen bir şirkette dört aşaman var. İki hikâyen bir göç ve bir incident hakkında. Her aşamada hangi hikâyenin açılış yapacağını ve ilk aşamadan önce recruiter'a AI politikası hakkında ne soracağını planla.",
+    "strong": "Sistem tasarımı aşamasını, bir geri alma planı olan göç hikâyemle açardım, çünkü bu bir karar ve geri dönüş gösterir. Nöbet aşaması için, SLO'lu ve tekrarı durduran değişikliğin olduğu incident hikâyesini kullanırdım. Kodlama aşaması için, bir testle bulduğum bir hata hakkında bir hikâyeye ihtiyacım var, onu bir sonraki hazırlayacağım. İlk aşamadan önce recruiter'a her aşamada AI araçlarına izin verilip verilmediğini ve yalnızca açıklama için mi yoksa kod için mi izin olduğunu yazılı sorarım. Şirketin AI kullanımı hakkında kendi açıklaması varsa onu da okurum ve hangi kuralın geçerli olduğunu bilirim. Ardından ilk doksan günde ne beklendiğini sorarım, böylece son cevabım gerçek bir hedefe bağlanır.",
+    "trap": "Aynı hikâyeyi her aşamaya göndermek ya da AI kurallarında şirkete sormak yerine bir forum görüşüne güvenmek."
+  },
+  "questions": [
+    {
+      "q": "Bir backend iş ilanında sahiplik ne demek?",
+      "level": "junior",
+      "listening": "Aday, sahipliği tasarımdan üretime kadar sorumluluk olarak ve bir örnekle tanımlar.",
+      "answer": "Bir backend ilanında sahiplik, bir servisin tasarımından üretimdeki davranışına, arızalarını da içeren sorumluluğu almak demektir. Mülakatçı, yalnızca başkasının belirlediği kodu yazıp yazmadığını değil, karar verip bunların sonucuna katlanıp katlanmadığını bilmek ister. Bunu, tasarladığım bir servisle, verdiğim kararla ve üretimde gördüğüm sonuçla gösteririm. Arıza olduğunda bunu nasıl öğrendiğimi de söylerim, yazdığım bir uyarı gibi. Yalnızca ekibin araçlarını söyleyen bir cevap sahipliği göstermez, çünkü o araçları kullanmış herhangi bir mühendis de aynı şeyi söyleyebilir.",
+      "followups": [
+        "Bugün geri alırdığın bir karar neydi?",
+        "O servisteki bir arızayı nasıl öğrendin?"
+      ],
+      "redflags": [
+        "Sahipliği kodu yazmış olmak olarak tanımlar",
+        "Bir karar ya da sonuç olmadan araç adları sayar"
+      ]
+    },
+    {
+      "q": "Teknik bir mülakatta bir AI politikasına nasıl hazırlanmalısın?",
+      "level": "junior",
+      "listening": "Aday, kuralı şirketten yazılı ister ve tahmin etmez.",
+      "answer": "Recruiter'dan her aşama için politikayı yazılı istiyorum ve kuralın kodu, açıklamayı ya da ikisini de kapsayıp kapsamadığını soruyorum. Yazılı cevap, kuralı aşamadan önce kontrol etmemi sağlar ve kural değişirse beni korur. Bir forum yazısına ya da bir arkadaşın şirketin neye izin verdiğini söylemesine güvenmem. Şirket kendi mühendislik açıklamasını yayımlıyorsa onu okur ve sorumda cümlesini alıntılarım. Aşamanın kendisinde verilen kurala uyarım ve hangi aracı neden kullandığımı sesli söylerim. Politika ne olursa olsun kendi akıl yürütmemi anlatabilirim, çünkü mülakatçı muhakemeyi test eder.",
+      "followups": [
+        "Cevap hiç verilmezse ne yaparsın?",
+        "Bir araç kodu yazarken düşünceni nasıl gösterirsin?"
+      ],
+      "redflags": [
+        "AI kuralını bir forum yazısından varsayar",
+        "Kullanımı yasaklayan bir aşamada AI aracı kullanır"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "oneLine": "Kullanıcının hissedeceği bir SLO koy, sonra her retry, deadline ve kuyruğu sınırla ki yavaş tek bir bağımlılık yayılamasın.",
+  "know": [
+    "Bir SLO güvenilirliği bir hedefe çevirir; hata bütçesi de geriye kalandır.",
+    "Retry'lar yükü çarpar; üç katmanda üçer deneme, tek bir servise 27 çağrı gönderebilir.",
+    "Çoğu kesinti tek bir ölü makineden değil, yavaş bir bağımlılıktan yayılır."
+  ],
+  "learn": [
+    "Her çağrıya, zincirde aşağı indikçe küçülen bir deadline ver.",
+    "Retry'ı yalnızca tek bir katmanda, üstel backoff ve tam jitter ile yap.",
+    "Fazla yükü erken 503 ya da 429 ile reddet; terk edilmiş işi kuyruğa alma.",
+    "Hataları enjekte ederek failover'ı ve breaker'ları test et."
+  ],
+  "why": {
+    "problem": "Bir ödeme sağlayıcısı on saniyeliğine yeniden başlıyor. Her client aynı anda retry yapıyor, yeni instance'lar çöküyor ve kesinti yeniden başlamadan çok daha uzun sürüyor.",
+    "fix": "Retry'lar üstel backoff, tam jitter ve bir retry bütçesi kullanır. Breaker, patlama sırasında çağrıları hızlıca başarısız kılar; böylece sağlayıcı toparlanmak için alan bulur.",
+    "useWhen": [
+      "Kullanıcıya dönük bir istek için SLO koymak",
+      "Servisler arasında geçen bir çağrıya retry eklemek",
+      "Bir kampanyadan önce load shedding planlamak",
+      "RPO ve RTO ile bir kurtarma planı yazmak"
+    ]
+  },
+  "flow": {
+    "title": "Yavaş bir bağımlılık nasıl yayılır",
+    "steps": [
+      {
+        "label": "Bağımlılık yavaşlar",
+        "note": "Bir ödeme çağrısı daha uzun sürer ve bağlantıları meşgul kalır",
+        "icon": "alert"
+      },
+      {
+        "label": "Thread'ler kuyruğa girer",
+        "note": "Çağıranlar beklerken thread tutar, bu yüzden havuzları dolar",
+        "icon": "queue"
+      },
+      {
+        "label": "Çağıranlar retry yapar",
+        "note": "Her çağıran retry yapar ve yavaş bağımlılığın üzerindeki yük çarpılır",
+        "icon": "branch"
+      },
+      {
+        "label": "Breaker açılır",
+        "note": "Çağrılar hızlıca başarısız olur, bekleme durur ve bağımlılık nefes alır",
+        "icon": "lock"
+      },
+      {
+        "label": "Shed et ve geriye dön",
+        "note": "Load shedding ve azaltılmış bir sayfa, çekirdek görevi çalışır tutar",
+        "icon": "check"
+      }
+    ]
+  },
+  "remember": "Her beklemeye bir deadline ve bir sınır ver; çünkü sınırsız bir bekleme, yavaş tek bir bağımlılığın her şeyi aşağı çekme yoludur.",
+  "cheat": [
+    {
+      "q": "Kaç retry'a izin veriyorsun?",
+      "a": "Yalnızca tek bir retry katmanı, çünkü retry'lar çarpar: üç katmanda üçer deneme en derin servise 27 çağrı gönderebilir. Her retry üstel backoff ve tam jitter kullanır, bir deadline toplam süreyi sınırlar, bir retry bütçesi ekstra yükü sınırlar. Yalnızca güvenli işlemlerdeki geçici hatalar tekrar edilir."
+    },
+    {
+      "q": "Deadline ile timeout arasındaki fark nedir?",
+      "a": "Timeout, tek bir çağrı için bir bekleme sınırıdır. Deadline ise tüm isteğin artık işe yaramayacağı andır ve isteğle birlikte taşınır. Her aşağı akış çağrısı yalnızca kalan süreyi alır; böylece bir ödeme çağrısı kullanıcı vazgeçtikten sonra asla çalışmaz."
+    },
+    {
+      "q": "Load shedding'i kuyruğa almaya ne zaman tercih edersin?",
+      "a": "Talep, kapasiteyi uzun süre aşabildiğinde, çünkü kuyruk her bekleyen isteğe gecikme ekler. Çağıranı çoktan terk etmiş iş tamamen israftır. 503 ya da 429 ile erken reddetmek çağırana hızlı bir sinyal verir ve sunucuların tamamlayabildikleri istekleri bitirmesini sağlar."
+    },
+    {
+      "q": "Bir SLO'yu nasıl belirlersin ve hata bütçesi ne işe yarar?",
+      "a": "Kullanıcının hissettiği bir SLI seçerim, örneğin 300 ms'den kısa sürede başarılı istekler, ve 30 günde yüzde 99,9 gibi bir hedef. 100'e kalan fark hata bütçesidir. Bütçe sürdükçe ekip riskli değişiklikleri yayımlar. Bütçe bittiğinde özellik işi bekler."
+    },
+    {
+      "q": "Bir kurtarma planında RPO ve RTO ne anlama gelir?",
+      "a": "RPO, kaybedebileceğin en fazla veridir. RTO, kesintide kalabileceğin en uzun süredir. 40 dakika geride bir replica, failover'da en fazla 40 dakikalık yazmayı kaybetmek demektir. İki sayıyı da belirtir, sonra umduğum değil, gerçek bir geri yüklemeyi ölçerim."
+    }
+  ],
+  "media": [
+    {
+      "kind": "video",
+      "title": "AWS re:Invent 2019: Introducing The Amazon Builders’ Library (DOP328)",
+      "url": "https://youtu.be/sKRdemSirDM",
+      "source": "AWS Events",
+      "why": "Amazon Builders' Library'yi tanıtan AWS konuşması; timeout, retry ve backoff makalesi burada yayımlanmıştır.",
+      "level": "start"
+    },
+    {
+      "kind": "interactive",
+      "title": "Addressing Cascading Failures",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "source": "Google SRE book",
+      "why": "Aşırı yükün servis zinciri boyunca nasıl yayıldığı ve bunu durduran savunmalar.",
+      "level": "deeper"
+    },
+    {
+      "kind": "interactive",
+      "title": "Timeouts, retries and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter",
+      "source": "Amazon Builders' Library",
+      "why": "Retry fırtınalarının aritmetiği ve tam jitter'ın yükü sabit bir zamanlamadan neden daha iyi yaydığı.",
+      "level": "deeper"
+    }
+  ]
+}

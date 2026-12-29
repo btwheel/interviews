@@ -1,0 +1,127 @@
+{
+  "id": "ai-business-plan",
+  "kind": "ai-review",
+  "title": "A business plan that is too kind",
+  "level": "junior",
+  "minutes": 15,
+  "from": "Kerem, employee with a side idea",
+  "modules": [
+    "owner",
+    "pricing-unit-economics",
+    "ai-run-company"
+  ],
+  "brief": "I want to sell lunch boxes to offices while keeping my job. An assistant wrote this plan in one minute and it sounds great. Is it?",
+  "files": [
+    {
+      "path": "plan.md",
+      "lang": "markdown",
+      "code": [
+        "Lunch box business plan",
+        "",
+        "Studies show that 80% of office workers want healthier lunch.",
+        "Each box sells for 12 euros and costs 5 euros to make.",
+        "Monthly fixed costs are 1,400 euros, so you break even at 120 boxes.",
+        "You can cook 40 boxes a week, so you are profitable from month one.",
+        "A home kitchen needs no registration for small volumes.",
+        "Start with your current employer's client list to find your first offices."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "find",
+      "say": "Comment on every line that you would not act on.",
+      "issues": [
+        {
+          "file": "plan.md",
+          "at": "80% of office workers",
+          "severity": "major",
+          "title": "A figure with no source",
+          "why": "No study is named. It cannot be checked and may be invented.",
+          "fix": "Ask your own target offices, or cite a real source."
+        },
+        {
+          "file": "plan.md",
+          "at": "break even at 120 boxes",
+          "severity": "blocker",
+          "title": "The break-even is wrong",
+          "why": "Each box leaves 7 euros. 1,400 / 7 is 200 boxes, not 120.",
+          "fix": "Use 200."
+        },
+        {
+          "file": "plan.md",
+          "at": "profitable from month one",
+          "severity": "blocker",
+          "title": "Capacity is below break-even",
+          "why": "40 boxes a week is about 170 a month, under 200.",
+          "fix": "Raise price, cut fixed costs or plan capacity."
+        },
+        {
+          "file": "plan.md",
+          "at": "needs no registration",
+          "severity": "blocker",
+          "title": "A legal claim without an official source",
+          "why": "Food rules depend on the country and are often strict.",
+          "fix": "Check the official food authority before selling."
+        },
+        {
+          "file": "plan.md",
+          "at": "current employer's client list",
+          "severity": "blocker",
+          "title": "Using data that is not yours",
+          "why": "It likely breaks your contract and the law, and ends trust.",
+          "fix": "Build your own list of offices."
+        }
+      ],
+      "clean": [
+        {
+          "file": "plan.md",
+          "at": "sells for 12 euros",
+          "why": "12 minus 5 leaves 7 per box. The inputs are fine as estimates to test."
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "say": "What is your next step?",
+      "options": [
+        {
+          "text": "Buy the equipment now so that you can cook 200 boxes a month from the start.",
+          "verdict": "bad",
+          "why": "It spends money before anyone has paid and before rules are checked."
+        },
+        {
+          "text": "Check food rules and your contract, then sell a small paid batch to two offices you find yourself.",
+          "verdict": "best",
+          "why": "It removes the biggest risks and tests real demand cheaply."
+        },
+        {
+          "text": "Send the plan to friends and, if they like it, start cooking next week.",
+          "verdict": "bad",
+          "why": "Praise is not demand, and the plan has errors."
+        },
+        {
+          "text": "Ask the assistant to make the plan longer with more detailed market figures.",
+          "verdict": "ok",
+          "why": "More detail does not make figures true. Asking for sources would help more."
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "say": "Rewrite the numbers part honestly in a few sentences.",
+      "points": [
+        "Gives 7 euros per box",
+        "States 200 boxes to break even",
+        "Notes capacity of about 170",
+        "Lists what must be checked",
+        "Sets a test with a date"
+      ],
+      "model": "Each box leaves 7 euros after cost, so 1,400 of fixed costs need 200 boxes a month, about 46 a week. I can cook about 40 a week, so today I would not cover costs. Before anything I check food registration and my contract. Then in four weeks I sell 30 paid boxes to two offices and decide on price or capacity from what happens."
+    }
+  ],
+  "debrief": {
+    "strong": "Recalculates, asks for sources and protects itself on law and contract before spending.",
+    "weak": "Likes the confident tone and starts from the figures as they are."
+  }
+}
