@@ -61,6 +61,22 @@ try {
   for (const f of ['sitemap.xml', 'robots.txt', 'llms.txt']) save(f, await (await get(`/${f}`)).text())
 
   cpSync(PUBLIC, out, { recursive: true })
+  const card = JSON.parse(readFileSync(join(import.meta.dirname, '../server.json'), 'utf8'))
+  save(
+    '.well-known/ai-catalog.json',
+    JSON.stringify({
+      specVersion: '1.0',
+      host: { displayName: card.title, identifier: 'breakthewheel.org' },
+      entries: [
+        {
+          identifier: 'urn:air:breakthewheel.org:mcp:break-the-wheel',
+          displayName: card.title,
+          type: 'application/mcp-server-card+json',
+          data: { ...card, $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json' },
+        },
+      ],
+    }),
+  )
   cpSync(join(TUTOR, 'dist'), join(out, 'tutor'), { recursive: true })
   for (const s of skills()) save(`skills/${s.id}.zip`, s.zip())
   save(

@@ -96,6 +96,7 @@ const pages = {
   interviews: ['day', 'know'],
   business: ['mint', 'bridge'],
   contribute: ['night', 'network'],
+  privacy: ['night', 'know'],
 }
 // The scene and the ground follow the district of the job, so jobs of one department look alike.
 const districtLooks = {

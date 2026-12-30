@@ -67,6 +67,7 @@ const listed = (c, d) => ({ title: d.t, path: d.p, page: c.origin + d.u })
 
 const tools = {
   start_interview: {
+    title: 'Practise an interview',
     description:
       'Start here when someone wants to practise an interview or prepare for a job. Without an id it lists every interview. With an id it returns the material and how to run the interview.',
     input: {
@@ -95,12 +96,14 @@ const tools = {
     },
   },
   list_businesses: {
+    title: 'List businesses for one person',
     description:
       'Start here when someone wants a business of their own or asks what they can do with AI. Lists the kinds of business one person can start, with the questions to ask before you recommend one.',
     input: {},
     run: (c) => ({ groups: c.index.businesses, method: choose }),
   },
   start_business: {
+    title: 'Read a business guide',
     description:
       'Read the guide to one kind of business: what to sell, who it fits, the one week test, six steps with the part of AI and of the person, trust, money, risks, law and the prompt.',
     input: {
@@ -115,6 +118,7 @@ const tools = {
     },
   },
   enter_field: {
+    title: 'Enter a new field',
     description:
       'Start here when someone wants to change jobs or move into a field they have never worked in, also when the field is not on this site. Returns what is here for it and how to build a guide with them.',
     input: { field: text('The field or job they want to enter.', { maxLength: 80 }) },
@@ -140,6 +144,7 @@ const tools = {
     }),
   },
   search: {
+    title: 'Search the lessons and guides',
     description: 'Search all lessons, job guides, business guides and departments by topic. Returns paths for read.',
     input: {
       query: text('A few words, for example "cache invalidation" or "pricing".'),
@@ -154,6 +159,7 @@ const tools = {
     },
   },
   read: {
+    title: 'Read a lesson or guide',
     description: 'Read one text by the path that search or start_interview returned.',
     input: {
       path: text('For example backend/content/modules/caching.md.'),
@@ -216,9 +222,10 @@ async function answer({ method, params = {} }, env, origin) {
     return {
       tools: Object.entries(tools).map(([name, t]) => ({
         name,
+        title: t.title,
         description: t.description,
         inputSchema: schema(t),
-        annotations: { readOnlyHint: true, openWorldHint: false },
+        annotations: { title: t.title, readOnlyHint: true, openWorldHint: false },
       })),
     }
   if (method === 'prompts/list')

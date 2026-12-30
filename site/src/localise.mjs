@@ -6,7 +6,7 @@ import { seo } from './seo/head.mjs'
 const ATTRS =
   /\b(aria-label|placeholder|alt|content|data-(?:say|labels|pause|play|light|dark|done|fail|off|on|left|all|of|wait|more|skip|end))="([^"]+)"/g
 const PAGE_LINKS =
-  /href="\/(company\/[^"]*|roles\/[^"]*|how\/|mission\/|ai\/|interviews\/[^"]*|community\/[^"]*|business\/[^"]*|contribute\/|#[^"]*)?"/g
+  /href="\/(company\/[^"]*|roles\/[^"]*|how\/|mission\/|ai\/|interviews\/[^"]*|community\/[^"]*|business\/[^"]*|contribute\/|privacy\/|#[^"]*)?"/g
 const NUMBER = /\d[\d.,]*(?<![.,])/g
 // Whole elements that stay as they are, then comments, then single tags, then text.
 const PARTS =
