@@ -69,9 +69,9 @@ const tools = {
   start_interview: {
     title: 'Practise an interview',
     description:
-      'Start here when someone wants to practise an interview or prepare for a job. Without an id it lists every interview. With an id it returns the material and how to run the interview.',
+      'Returns the material for a practice interview or for job preparation: the rounds, the questions and how such an interview runs. Without an id it returns the list of interviews.',
     input: {
-      interview: text('An id from the list, for example data-analyst or backend.', { maxLength: 60 }),
+      interview: text('The id of an interview, for example data-analyst or backend.', { maxLength: 60 }),
       language: { type: 'string', enum: LANGS, description: 'Language of the job guide.' },
     },
     run: async (c, { interview, language }) => {
@@ -98,7 +98,7 @@ const tools = {
   list_businesses: {
     title: 'List businesses for one person',
     description:
-      'Start here when someone wants a business of their own or asks what they can do with AI. Lists the kinds of business one person can start, with the questions to ask before you recommend one.',
+      'Lists the kinds of business one person can start with the help of AI, and the questions that help to choose one.',
     input: {},
     run: (c) => ({ groups: c.index.businesses, method: choose }),
   },
@@ -107,7 +107,7 @@ const tools = {
     description:
       'Read the guide to one kind of business: what to sell, who it fits, the one week test, six steps with the part of AI and of the person, trust, money, risks, law and the prompt.',
     input: {
-      business: text('An id from list_businesses.', { maxLength: 60 }),
+      business: text('The id of a business, for example online-shop.', { maxLength: 60 }),
       language: { type: 'string', enum: LANGS, description: 'Language of the guide.' },
     },
     required: ['business'],
@@ -120,7 +120,7 @@ const tools = {
   enter_field: {
     title: 'Enter a new field',
     description:
-      'Start here when someone wants to change jobs or move into a field they have never worked in, also when the field is not on this site. Returns what is here for it and how to build a guide with them.',
+      'For a person who changes jobs or moves into a field they have never worked in. Returns the texts of this site about the field, and a method to build a guide to it, also for a field that is not on the site.',
     input: { field: text('The field or job they want to enter.', { maxLength: 80 }) },
     required: ['field'],
     run: (c, { field }) => ({
@@ -145,7 +145,8 @@ const tools = {
   },
   search: {
     title: 'Search the lessons and guides',
-    description: 'Search all lessons, job guides, business guides and departments by topic. Returns paths for read.',
+    description:
+      'Searches all lessons, job guides, business guides and departments by topic. Returns titles, paths and page addresses.',
     input: {
       query: text('A few words, for example "cache invalidation" or "pricing".'),
       limit: { type: 'integer', minimum: 1, maximum: 30, description: 'How many results. The default is 10.' },
@@ -160,7 +161,7 @@ const tools = {
   },
   read: {
     title: 'Read a lesson or guide',
-    description: 'Read one text by the path that search or start_interview returned.',
+    description: 'Returns one lesson or guide of the site by its path. Long texts come in parts.',
     input: {
       path: text('For example backend/content/modules/caching.md.'),
       offset: { type: 'integer', minimum: 0, description: 'Where to continue in a long text.' },
