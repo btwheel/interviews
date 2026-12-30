@@ -16,6 +16,7 @@ export const fixedPages = {
   business: '/business/',
   contribute: '/contribute/',
   privacy: '/privacy/',
+  terms: '/terms/',
 }
 export const fixedPageOf = (route) => Object.keys(fixedPages).find((name) => fixedPages[name] === route)
 

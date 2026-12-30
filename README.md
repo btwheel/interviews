@@ -37,9 +37,9 @@ The long version is on the [mission page](https://breakthewheel.org/mission/) an
 
 The site is in English and Turkish. So are the lessons of the frontend, backend, CEO and AI courses. The other courses are in English.
 
-## Use it with your own Claude
+## Use it with your own AI
 
-Connect the public server. It has no login and stores nothing:
+The public server has no login and stores nothing. In the Claude app, search for Break the Wheel under Customize, Connectors. In ChatGPT, open Plugins, choose Add, then Add custom MCP server, and paste `https://breakthewheel.org/mcp` without authentication. In Claude Code:
 
 ```
 claude mcp add --transport http break-the-wheel https://breakthewheel.org/mcp

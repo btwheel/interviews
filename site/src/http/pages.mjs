@@ -21,6 +21,7 @@ const fixed = {
   '/business/': businessIndex,
   '/contribute/': () => template('contribute.html'),
   '/privacy/': () => template('privacy.html'),
+  '/terms/': () => template('terms.html'),
 }
 
 export const isPage = (route) => Object.hasOwn(fixed, route) || Boolean(guideOf(route))

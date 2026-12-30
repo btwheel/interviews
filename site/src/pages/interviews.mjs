@@ -33,7 +33,7 @@ export function interviewsPage(community, lang) {
     .replace('<!--APP-->', () =>
       claude.local
         ? ''
-        : `<h3>In the Claude app</h3><p>Open Customize, then Connectors, add a custom connector and paste this address. It needs no account.</p><div class="paste"><button data-copy data-done="Copied" data-fail="Select the text to copy">Copy the address</button><pre tabindex="0"><code>${esc(claude.url)}</code></pre></div><h3>In Claude Code</h3>`,
+        : `<h3>In the Claude app</h3><p>Open Customize, then Connectors, and search for Break the Wheel. If it is not in the list yet, add a custom connector and paste the address below. It needs no account.</p><div class="paste"><button data-copy data-done="Copied" data-fail="Select the text to copy">Copy the address</button><pre tabindex="0"><code>${esc(claude.url)}</code></pre></div><h3>In ChatGPT</h3><p>Open Plugins, choose Add, then Add custom MCP server. Paste the same address and set the authentication to No authentication.</p><h3>In Claude Code</h3>`,
     )
     .replace('<!--LOCAL-->', claude.local ? 'data-local' : '')
     .replace('<!--SETUP-->', () => esc(claude.connectPrompt(lang)))

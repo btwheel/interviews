@@ -19,7 +19,7 @@ const VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const PAGE = 24_000
 const instructions =
   'Free interview preparation for any job, and guides for people who want a business of their own. To practise an interview: start_interview. To choose or start a business: list_businesses, then start_business. For work that is not here: enter_field. For any topic: search, then read. Read the material before you answer, and give the page address when you point to it. Speak the language of the person.'
-// Tools return material only. The method reaches Claude through a prompt that the person picks.
+// Tools return material only. The method reaches the assistant through a prompt that the person picks.
 const newField = fieldSteps
   .replace(
     /4\. Build the guide and save it with save_guide\./,
@@ -226,7 +226,13 @@ async function answer({ method, params = {} }, env, origin) {
         title: t.title,
         description: t.description,
         inputSchema: schema(t),
-        annotations: { title: t.title, readOnlyHint: true, openWorldHint: false },
+        annotations: {
+          title: t.title,
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        },
       })),
     }
   if (method === 'prompts/list')

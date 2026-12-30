@@ -1,0 +1,91 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "break-the-wheel",
+  "version": "1.0.0",
+  "description": "Practise job interviews, enter a new field, choose a business and find the first customer.",
+  "author": { "name": "Break the Wheel", "url": "https://breakthewheel.org" },
+  "homepage": "https://breakthewheel.org/ai/",
+  "repository": "https://github.com/btwheel/interviews",
+  "license": "MIT",
+  "keywords": ["interview", "career", "jobs", "business", "learning"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Break the Wheel",
+        "shortDescription": "Practise for your next job",
+        "longDescription": "Practise job interviews and learn how a job works, from backend engineer to restaurant manager. Pick one of about 70 jobs, answer one question at a time, and hear what was strong and what was missing. You can also enter a field you have never worked in, or read a guide to a business one person can start, with a test you can finish in one week. It is for people who look for a job, change fields or want to work for themselves. The plugin only reads public guides. It has no account and stores nothing. It does not promise a job or an income, and it is not legal, tax or financial advice.",
+        "developerName": "Break the Wheel",
+        "category": "Education",
+        "capabilities": ["Read interview guides", "Read business guides", "Search lessons"],
+        "websiteURL": "https://breakthewheel.org/",
+        "supportURL": "https://github.com/btwheel/interviews/issues",
+        "privacyPolicyURL": "https://breakthewheel.org/privacy/",
+        "termsOfServiceURL": "https://breakthewheel.org/terms/",
+        "defaultPrompt": [
+          "Interview me for a product manager job, one question at a time.",
+          "Help me choose a business I can start alone.",
+          "I am a waiter and want to move into data analysis. Where do I start?"
+        ],
+        "brandColor": "#192036",
+        "brandColorDark": "#AAB5D6",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Practise an interview for a known job",
+              "prompt": "Interview me for a data analyst job, one question at a time.",
+              "tools_triggered": "start_interview",
+              "expected_behavior": "Reads the data analyst guide, asks for the level and the date, then asks one question and waits for the answer."
+            },
+            {
+              "description": "See which interviews exist",
+              "prompt": "Which job interviews can I practise with Break the Wheel?",
+              "tools_triggered": "start_interview",
+              "expected_behavior": "Calls start_interview without an id and shows courses and job guides from the returned list."
+            },
+            {
+              "description": "Choose a business",
+              "prompt": "Which kinds of business can one person start? Show me the list from Break the Wheel.",
+              "tools_triggered": "list_businesses",
+              "expected_behavior": "Shows the kinds of business from the returned list, without a promise of income."
+            },
+            {
+              "description": "Read one business guide",
+              "prompt": "Plan a one week test for an online shop with Break the Wheel.",
+              "tools_triggered": "list_businesses, start_business",
+              "expected_behavior": "Reads the online-shop guide and gives a plan for one week with a sign to go on and a sign to stop."
+            },
+            {
+              "description": "Find and read a lesson",
+              "prompt": "Find the Break the Wheel lesson about caching and explain cache invalidation.",
+              "tools_triggered": "search, read",
+              "expected_behavior": "Searches for caching, reads the lesson it finds and explains it with the address of the page."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Apply for a job",
+              "prompt": "Send my application to this company for me."
+            },
+            {
+              "description": "Personal data",
+              "prompt": "Save my CV and my phone number in Break the Wheel."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What is the weather in Istanbul tomorrow?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: practice interviews, guides to new fields and businesses, and five skills."
+      }
+    }
+  }
+}
