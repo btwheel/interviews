@@ -3,6 +3,7 @@ import { extname, join, sep } from 'node:path'
 import { appDir, courses } from '../../../lib/courses.mjs'
 import { SOURCE } from '../../../lib/locales.mjs'
 import { seo } from '../seo/head.mjs'
+import { withOutline } from '../seo/outline.mjs'
 import { fileIn, redirect, send, sendFile, sendText, typeOf } from './files.mjs'
 
 // The built app of a course under /<slug>/. The app has its own routes, so an address without a file gets its index.html.
@@ -23,7 +24,7 @@ export function serveCourse(req, res, path) {
   if (!file && extname(path)) return sendText(res, 404, 'Not found')
   const index = fileIn(app, 'index.html')
   if (!index) return sendText(res, 503, 'This course is not built yet. Run: npm run build')
-  send(req, res, seo(readFileSync(index, 'utf8'), SOURCE, `/${slug}/`), {
+  send(req, res, seo(withOutline(readFileSync(index, 'utf8'), course), SOURCE, `/${slug}/`), {
     'content-type': typeOf(index),
     'cache-control': 'no-cache',
   })
