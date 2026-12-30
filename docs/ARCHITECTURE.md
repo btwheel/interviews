@@ -49,7 +49,7 @@ guides/  courses/  locales/        what people write
 | A page | A template in `site/pages/`, a line in `fixed` (`site/src/http/pages.mjs`) and in `fixedPages` (`site/src/routes.mjs`), a name in `locales/en/messages.json`, and a look in `site/tools/share-images.mjs` |
 | A door in the menu | `doors` in `site/src/nav.mjs` |
 | A field in all guides | The `rules.mjs` of that kind, then the page in `site/src/pages/` |
-| A tool for Claude | `mcp/methods.mjs` |
+| A tool for Claude | `mcp/worker.mjs`. Tools return material only. How to run a session goes into `mcp/methods.mjs` and reaches Claude through a prompt |
 
 ## Commands
 

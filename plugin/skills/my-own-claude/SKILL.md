@@ -22,7 +22,7 @@ Write at most one page, in their words:
 - Limits: what Claude must ask before it does. Sending, paying, publishing and promises belong here.
 - Unknown: what to say when a fact is missing. It must say "I do not know".
 
-Where it goes: the instructions of a Project in the Claude app, or `CLAUDE.md` in the folder of the work in Claude Code. No passwords, no customer data.
+Give it as text in the conversation. The person decides where to keep it, for example in the instructions of a Project in the Claude app. No passwords, no customer data.
 
 ## 3. Turn the task into a skill
 
@@ -33,7 +33,7 @@ A skill is a folder with a `SKILL.md`: a name, one description that says when to
 3. One check that would expose a wrong result: a sum that must match, a source that must open, a name that must exist.
 4. What stays with the person.
 
-Save it to `~/.claude/skills/<name>/SKILL.md` for Claude Code, or make a zip of the folder for the Claude app.
+Give the finished text in the conversation. Do not install it and do not change settings: the person reads it first and adds it in the settings for skills.
 
 ## 4. Try to break it
 
@@ -43,4 +43,4 @@ Run it on three cases: the normal one, one with missing information, one where t
 
 One connection for one task. Read access first. Say what each connection can see and how to remove it.
 
-End with the files, a sentence on how to start the skill, and the date to look at it again.
+End with the texts, a sentence on how to start the skill, and the date to look at it again.

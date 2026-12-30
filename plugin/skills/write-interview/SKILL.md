@@ -8,24 +8,17 @@ license: MIT
 
 People who do a job know what the books leave out. Get that out of them, prove the facts, and write it simply.
 
-## In a copy of the project
+## Steps
 
-1. Read `VISION.md`, then the format: `guides/roles/ROLES.md` for a job, `guides/business/BUSINESS.md` for a business, `kit/docs/AUTHORING.md` for an in-depth course.
-2. Read one finished example of the same kind.
-3. Set up the files: `npm run new role <id> <department>`, `npm run new business <id> <group>` or `npm run new course <id> "<title>"`.
-4. Ask the person what they know from doing the work: the mistake every beginner makes, the question that shows experience, a bad day and what they did. Keep names of people and companies out.
-5. Research the rest from primary sources. Open every source. Facts without a source are left out.
-6. Write the English file. Add the Turkish one only when the person can judge it: it must sound like a Turkish person wrote it.
-7. Run the check and fix all it reports:
-   - Job: `node guides/check.mjs roles <id> --links`
-   - Business: `node guides/check.mjs business <id> --links`
-   - Course: `node kit/tools/check.mjs --links <course>`
-8. Look at the page in the browser with `npm start`.
-9. Show the person the change. Commit and open a pull request only when they ask for it.
+1. Ask the person what they know from doing the work: the mistake every beginner makes, the question that shows experience, a bad day and what they did. Keep names of people and companies out.
+2. Research the rest from primary sources. Open every source. Facts without a source are left out.
+3. Write the guide as a document in the conversation: what the job is for, the rounds, real questions with strong answers, one case with numbers, what to study, and the sources.
+4. Write the English text. Add the Turkish one only when the person can judge it: it must sound like a Turkish person wrote it.
+5. Show the person the whole text and change what they correct.
 
-## Without a copy
+## To share it
 
-With the local MCP server connected, call `guide`, then `create_course` and `save_module`, or `save_guide` for a new field. With only the public address, write the guide as a document. It can be added to the project later.
+The project is https://github.com/btwheel/interviews. Its `CONTRIBUTING.md` explains the file format and the check. If the person has a copy open, write the guide in that format there. The person runs the check, looks at the page and sends the change.
 
 ## Quality
 

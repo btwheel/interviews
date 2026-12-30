@@ -19,6 +19,18 @@ const VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const PAGE = 24_000
 const instructions =
   'Free interview preparation for any job, and guides for people who want a business of their own. To practise an interview: start_interview. To choose or start a business: list_businesses, then start_business. For work that is not here: enter_field. For any topic: search, then read. Read the material before you answer, and give the page address when you point to it. Speak the language of the person.'
+// Tools return material only. The method reaches Claude through a prompt that the person picks.
+const newField = fieldSteps
+  .replace(
+    /4\. Build the guide and save it with save_guide\./,
+    '4. Build the guide in this conversation, and give it as a document they can keep.',
+  )
+  .replace(/, or call crawl_domain for a site/, '')
+  .replace(/The guide is private and usable at once\. Then work/, 'Then work')
+  .replace(
+    /\n6\. If they want[^\n]*/,
+    '\n6. To share the guide with others, they can add it to the open source project. The page https://breakthewheel.org/ai/ shows how.',
+  )
 const text = (description, extra = {}) => ({ type: 'string', maxLength: 200, description, ...extra })
 const plain = (s) => s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/ı/g, 'i')
 
@@ -69,14 +81,14 @@ const tools = {
   start_interview: {
     title: 'Practise an interview',
     description:
-      'Returns the material for a practice interview or for job preparation: the rounds, the questions and how such an interview runs. Without an id it returns the list of interviews.',
+      'Returns the material for a practice interview or for job preparation: the rounds, the questions and a case. Without an id it returns the list of interviews.',
     input: {
       interview: text('The id of an interview, for example data-analyst or backend.', { maxLength: 60 }),
       language: { type: 'string', enum: LANGS, description: 'Language of the job guide.' },
     },
     run: async (c, { interview, language }) => {
       const { courses, jobs, docs } = c.index
-      if (!interview) return { courses, jobs, next: 'Ask which one they want, then call start_interview with its id.' }
+      if (!interview) return { courses, jobs, next: 'start_interview with an id returns that interview.' }
       if (courses.some((x) => x.id === interview))
         return {
           interview,
@@ -84,23 +96,21 @@ const tools = {
           texts: docs
             .filter((d) => d.p.startsWith(`${interview}/`) && !isTranslation(d.p))
             .map(({ p, t }) => ({ title: t, path: p })),
-          next: 'Call read with the path of the topic you ask about.',
-          method: practice,
+          next: 'read returns the text of a path.',
         }
       const path = guidePaths('roles', interview, language).find((p) => docs.some((d) => d.p === p))
       if (!path)
         throw new Error(
           `No interview "${interview}". Call start_interview without an id for the list, or enter_field for new work.`,
         )
-      return { interview, page: `${c.origin}/interviews/${interview}/`, guide: await read(c, path), method: practice }
+      return { interview, page: `${c.origin}/interviews/${interview}/`, guide: await read(c, path) }
     },
   },
   list_businesses: {
     title: 'List businesses for one person',
-    description:
-      'Lists the kinds of business one person can start with the help of AI, and the questions that help to choose one.',
+    description: 'Lists the kinds of business one person can start with the help of AI.',
     input: {},
-    run: (c) => ({ groups: c.index.businesses, method: choose }),
+    run: (c) => ({ groups: c.index.businesses }),
   },
   start_business: {
     title: 'Read a business guide',
@@ -114,13 +124,13 @@ const tools = {
     run: async (c, { business, language }) => {
       const path = guidePaths('business', business, language).find((p) => c.index.docs.some((d) => d.p === p))
       if (!path) throw new Error(`No business "${business}". Call list_businesses for the ids.`)
-      return { page: `${c.origin}/business/${business}/`, guide: await read(c, path), method: weekSteps }
+      return { page: `${c.origin}/business/${business}/`, guide: await read(c, path) }
     },
   },
   enter_field: {
     title: 'Enter a new field',
     description:
-      'For a person who changes jobs or moves into a field they have never worked in. Returns the texts of this site about the field, and a method to build a guide to it, also for a field that is not on the site.',
+      'For a person who changes jobs or moves into a field they have never worked in. Returns the texts of this site about the field.',
     input: { field: text('The field or job they want to enter.', { maxLength: 80 }) },
     required: ['field'],
     run: (c, { field }) => ({
@@ -130,17 +140,6 @@ const tools = {
         field,
         10,
       ).map((d) => listed(c, d)),
-      method: fieldSteps
-        .replace(
-          /4\. Build the guide and save it with save_guide\./,
-          '4. Build the guide in this conversation, and give it as a document they can keep.',
-        )
-        .replace(/, or call crawl_domain for a site/, '')
-        .replace(/The guide is private and usable at once\. Then work/, 'Then work')
-        .replace(
-          /\n6\. If they want[^\n]*/,
-          `\n6. To share the guide with others, they can add it to the open source project. The page ${c.origin}/ai/ shows how.`,
-        ),
     }),
   },
   search: {
@@ -176,19 +175,20 @@ const prompts = {
     description: 'Practise a job interview, one question at a time',
     args: [['job', 'The job you want']],
     say: ({ job }) =>
-      `Use start_interview and interview me for this job: ${job || 'ask me which one'}. Ask one question at a time. After each answer tell me what was strong, what was missing and what to read next.`,
+      `Use start_interview and interview me for this job: ${job || 'ask me which one'}. Ask one question at a time. After each answer tell me what was strong, what was missing and what to read next.\n\n${practice}`,
   },
   my_business: {
     description: 'Find a business that fits you, and test it in one week',
     args: [],
     say: () =>
-      'Use list_businesses. Ask me about my work, my people, my time and my money, one question at a time. Then name two that fit me and one to avoid, and plan a one week test for the best one with start_business.',
+      'Use list_businesses. Ask me about my work, my people, my time and my money, one question at a time. Then name two that fit me and one to avoid, and plan a one week test for the best one with start_business.\n\n' +
+      `${choose}\n\n${weekSteps}`,
   },
   new_field: {
     description: 'Move into a field you do not know',
     args: [['field', 'The field you want to enter']],
     say: ({ field }) =>
-      `Use enter_field for ${field || 'the field I name'}. Ask what I do now, then teach me how people in that field think, which words they use and what I must be able to do. End with one thing I can make this week.`,
+      `Use enter_field for ${field || 'the field I name'}. Ask what I do now, then teach me how people in that field think, which words they use and what I must be able to do. End with one thing I can make this week.\n\n${newField}`,
   },
 }
 
