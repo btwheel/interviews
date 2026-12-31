@@ -20,17 +20,17 @@ export const keepWords = (words, id, kind) => `<aside class="keep"><h3>Keep thes
     <p>Take them with you as flashcards. The file opens in Mena, Studyink, Anki and most other card apps.</p>
     <button class="btn" data-cards="${esc(id)}" hidden>Save as flashcards</button>
     <div class="apps">${appLink('mena', `words_${kind}`, 'Draw how the words connect, then review them as cards.')}${appLink('studyink', `words_${kind}`, 'Tell it the date of your interview and it plans the days before it.')}</div>
-    <p class="keep-more"><a href="/study/">How to remember a guide</a> <span>Mena and Studyink are iPhone and iPad apps by the maker of this site.</span></p></aside>`
+    <p class="keep-more"><a href="/study/">How to remember a guide</a> <span><a href="https://www.menanotes.com/">Mena</a> and <a href="https://studyink.cihat.dev/">Studyink</a> are iPhone and iPad apps by the maker of this site.</span></p></aside>`
 
 export const sayAloud = `<aside class="keep"><h3>Hear yourself before they do</h3>
     <p>Record one answer with your phone, wait an hour, then watch it once. You will notice what a friend is too polite to say.</p>
     <div class="apps">${appLink('cue', 'aloud_roles', 'Your notes sit under the camera and move as you speak.')}</div>
-    <p class="keep-more"><span>Cue Cards is an iPhone app by the maker of this site.</span></p></aside>`
+    <p class="keep-more"><a href="https://konusma.cihat.dev/en/">How long will your answer take?</a> <span><a href="https://cue.cihat.dev/">Cue Cards</a> is an iPhone app by the maker of this site.</span></p></aside>`
 
 export const sendInvoice = `<aside class="keep"><h3>Send the first one today</h3>
     <p>A clear estimate before the work and an invoice on the day you deliver. Both can be one page.</p>
     <div class="apps">${appLink('paidly', 'invoice_business', 'Writes estimates, invoices and receipts, also without a connection.')}</div>
-    <p class="keep-more"><span>Paidly is an iPhone and iPad app by the maker of this site.</span></p></aside>`
+    <p class="keep-more"><a href="https://tooltab.org/business/freelance-rate-calculator/">Work out your hourly rate</a> <span><a href="https://paidly.cihat.dev/">Paidly</a> is an iPhone and iPad app by the maker of this site.</span></p></aside>`
 
 export const studyApps = (html) =>
   html.replace(/<!--APP (\w+) ([^>]+?)-->/g, (_, key, line) => appLink(key, 'study_page', line))
