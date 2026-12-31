@@ -4,6 +4,7 @@ import { messages } from '../../../lib/locales.mjs'
 import { choosePrompt } from '../claude.mjs'
 import { shop } from '../drawings/shops.mjs'
 import { esc, list } from '../html.mjs'
+import { keepWords, sendInvoice } from '../apps.mjs'
 import { improve } from '../repo.mjs'
 import { template } from '../template.mjs'
 
@@ -72,8 +73,8 @@ export function businessPage(id, lang) {
   <section id="ai"><h2>Work with AI</h2><div class="ai-two"><div><h3>Where it helps</h3><p>${esc(b.ai.helps)}</p></div><div><h3>Where it fails</h3><p>${esc(b.ai.breaks)}</p></div></div>
     <div class="prompt"><button data-copy data-done="Copied" data-fail="Select the text to copy">Copy the prompt</button><pre tabindex="0"><code>${esc(b.ai.prompt)}</code></pre></div>
     <h3>Then check the answer</h3>${list(b.ai.check)}</section>
-  <section id="words"><h2>Words of the trade</h2><dl class="words">${b.words.map((w) => `<div><dt>${esc(w.term)}</dt><dd>${esc(w.meaning)}</dd></div>`).join('')}</dl></section>
-  <section id="law"><h2>Before the first invoice</h2><p>${esc(b.law)}</p></section>
+  <section id="words"><h2>Words of the trade</h2><dl class="words">${b.words.map((w) => `<div><dt>${esc(w.term)}</dt><dd>${esc(w.meaning)}</dd></div>`).join('')}</dl>${keepWords(b.words, id, 'business')}</section>
+  <section id="law"><h2>Before the first invoice</h2><p>${esc(b.law)}</p>${group.id === 'sell' ? '' : sendInvoice}</section>
   <section id="jobs" class="near"><h2>Learn it while somebody pays you</h2><p>These jobs teach you this business from the inside. Read the guide, practise the interview, take the job, and keep what you learn.</p><ul>${jobs.map((j) => `<li><a href="/roles/${j.id}/">${esc(j.title)}</a></li>`).join('')}</ul></section>
   <section id="sources"><h2>Sources</h2><ul class="src">${b.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a> <span>${esc(s.why)}</span></li>`).join('')}</ul></section>
   ${improve('business', id, `/business/${id}/`)}

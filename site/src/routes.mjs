@@ -10,6 +10,7 @@ export const fixedPages = {
   mission: '/mission/',
   how: '/how/',
   ai: '/ai/',
+  study: '/study/',
   company: '/company/',
   roles: '/roles/',
   interviews: '/interviews/',

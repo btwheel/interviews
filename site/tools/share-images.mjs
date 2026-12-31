@@ -91,6 +91,7 @@ const pages = {
   mission: ['night', 'network'],
   how: ['sand', 'steps'],
   ai: ['night', 'howl'],
+  study: ['sand', 'know'],
   company: ['night', 'city'],
   roles: ['night', 'doors'],
   interviews: ['day', 'know'],

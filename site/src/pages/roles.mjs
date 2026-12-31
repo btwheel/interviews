@@ -6,6 +6,7 @@ import { courseLinks, coursesFor, coursesForEveryJob } from '../course-links.mjs
 import { building } from '../drawings/buildings.mjs'
 import { esc, list } from '../html.mjs'
 import { find } from '../nav.mjs'
+import { keepWords, sayAloud } from '../apps.mjs'
 import { improve } from '../repo.mjs'
 import { template } from '../template.mjs'
 
@@ -139,7 +140,7 @@ export function rolePage(id, lang, app = false) {
     <h3>Where good people slip</h3><p>${esc(c.trap)}</p>
   </details></div>
 </div></section>`
-  const plan = `  <section id="plan"><h2>Five days before the interview</h2>${list(r.plan, 'ol').replace('<ol>', '<ol class="plan">')}</section>`
+  const plan = `  <section id="plan"><h2>Five days before the interview</h2>${list(r.plan, 'ol').replace('<ol>', '<ol class="plan">')}${sayAloud}</section>`
   const body = `<header class="door" data-d="${d.id}">
   <div class="door-in"><div><h1>${esc(r.title)}</h1><p class="lead">${esc(r.line)}</p>
   <div class="door-go">${app ? '<a class="btn glow" href="#questions">Start the interview</a><a href="#case">Go to the case</a>' : `<a class="btn glow" href="${find(r.title)}">Practise this interview</a>`}${r.own ? '<a href="#own">What you take with you</a>' : ''}</div>
@@ -160,7 +161,7 @@ ${own(caseRoom)}
 ${rail('On this page, continued')}
 <div class="talk-side">
   <section id="numbers"><h2>Numbers you will be asked about</h2><div class="numbers">${r.numbers.map((x) => `<div><h3>${esc(x.name)}</h3><p>${esc(x.how)}</p><p><b>Where it lies:</b> <span>${esc(x.trap)}</span></p></div>`).join('')}</div></section>
-  <section id="words"><h2>Words of the trade</h2><dl class="words">${r.words.map((w) => `<div><dt>${esc(w.term)}</dt><dd>${esc(w.meaning)}</dd></div>`).join('')}</dl></section>
+  <section id="words"><h2>Words of the trade</h2><dl class="words">${r.words.map((w) => `<div><dt>${esc(w.term)}</dt><dd>${esc(w.meaning)}</dd></div>`).join('')}</dl>${keepWords(r.words, id, 'roles')}</section>
   <section id="proof"><h2>Bring proof</h2>${list(r.proof, 'ol')}</section>
   <section id="ai"><h2>Work with AI</h2><div class="ai-two"><div><h3>Where it helps</h3><p>${esc(r.ai.helps)}</p></div><div><h3>Where it fails</h3><p>${esc(r.ai.breaks)}</p></div></div>
     <div class="prompt"><button data-copy data-done="Copied" data-fail="Select the text to copy">Copy the prompt</button><pre tabindex="0"><code>${esc(r.ai.prompt)}</code></pre></div>

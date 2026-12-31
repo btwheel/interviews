@@ -6,7 +6,7 @@
 
 Learn how a job works, practise its interview with your own Claude, and take what you learn into a business of your own.
 
-It is free and open source. There are no accounts, no ads and no paid plan.
+It is free and open source. There are no accounts and no paid plan. Some pages show an app by the maker, and nobody can buy a place.
 
 ## Why this exists
 

@@ -1,3 +1,4 @@
+import { studyApps } from '../apps.mjs'
 import { ai } from '../pages/ai.mjs'
 import { businessIndex, businessPage } from '../pages/business.mjs'
 import { communityCourse, communityList } from '../pages/community.mjs'
@@ -20,6 +21,7 @@ const fixed = {
   '/roles/': rolesIndex,
   '/business/': businessIndex,
   '/contribute/': () => template('contribute.html'),
+  '/study/': () => studyApps(template('study.html')),
   '/privacy/': () => template('privacy.html'),
   '/terms/': () => template('terms.html'),
 }

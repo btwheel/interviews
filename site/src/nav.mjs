@@ -18,6 +18,12 @@ const doors = [
   { href: '/how/', name: 'How it works', line: 'Four steps, from the first page to a clear answer.' },
   { href: '/ai/', name: 'Work with AI', line: 'Learn to ask the question that gets the better answer.' },
   {
+    href: '/study/',
+    name: 'Remember it',
+    line: 'A week of small steps, so that you still know the guide in the interview.',
+    onwardOnly: true,
+  },
+  {
     href: '/contribute/',
     name: 'Contribute',
     line: 'This site is open source. Add what you know for the next person.',
@@ -35,7 +41,10 @@ const links = (list, on) =>
 export function header(route) {
   const nav = inApp(route)
     ? links(rooms, (d) => d.href === route)
-    : `${links(doors, (d) => route.startsWith(d.href))}<a class="enter" href="/interviews/">Open the interviews</a>`
+    : `${links(
+        doors.filter((d) => !d.onwardOnly),
+        (d) => route.startsWith(d.href),
+      )}<a class="enter" href="/interviews/">Open the interviews</a>`
   return `<a class="logo" href="/"><img src="/favicon.svg" width="34" height="34" alt=""><b translate="no">Break the Wheel</b></a>
   <nav id="site-menu" popover aria-label="Main">${nav}</nav>
   <a class="code" href="${REPO}" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub">${githubIcon}</a>

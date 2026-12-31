@@ -32,4 +32,4 @@ The wolf with the yellow scarf is the mascot. At first it runs in the wheel. It 
 
 ## What the project is
 
-Free and open source, at https://breakthewheel.org. No ads, no paid plan, no account. Everybody can contribute, and a place for the community comes later. People bring their own Claude: over the public address, or with a copy of this repository on their own computer. The site never pays for a model.
+Free and open source, at https://breakthewheel.org. No paid plan, no account, no advertising from others. Some pages show an app by the maker of the site, always named as such, next to a step that also works without it. Everybody can contribute, and a place for the community comes later. People bring their own Claude: over the public address, or with a copy of this repository on their own computer. The site never pays for a model.
