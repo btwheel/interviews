@@ -76,6 +76,7 @@ export function seo(html, lang, route) {
   const tags = [
     `<title>${esc(title)}</title>`,
     meta('name', 'description', page.description),
+    ...(route === '/' ? [meta('name', 'google-site-verification', 'fHGzSwRT34v1jbvpGIyDGWosf23uvqWmExXOHo7CYC0')] : []),
     `<link rel="canonical" href="${canonical}">`,
     ...(inApp
       ? []
